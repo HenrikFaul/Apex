@@ -213,3 +213,13 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   út, korlát, kerítés, autók magassága/dőlése és tapadása követi.
 - Daytona tri-ovál lelátófal, pontozótorony, infield tó/garázsok,
   kivetítők, hidak, festett aszfalt.
+
+## 2026-12-18 — Le Mans cinematic (falvak + Mulsanne)
+
+- 35 francia kőház zsalugáteres bőrrel 6 faluszakaszban, 2 templom
+  óratoronnyal, íves VELTRA-híd, óriáskerék, 4 lelátó, 4 kivetítő,
+  2 gyalogoshíd.
+- Mulsanne nyárfa-fasor (66 instanced fa), 16 reflektoroszlop,
+  50 kőfal-szakasz, festett LE MANS/MULSANNE/ARNAGE aszfalt.
+- Lelátó-kit tető világosítva. Mérés: 1583 mesh, 526 261
+  háromszög, regresszió 10/10 PASS, konzolhiba 0.

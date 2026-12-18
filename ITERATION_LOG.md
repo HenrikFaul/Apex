@@ -572,3 +572,46 @@ a chunk-csomag 356 MB / 4621 fájl, deploy előtt érdemes mérlegelni.
 - Caveat: környezet továbbra is generált low-poly; Godot ág nem
   változott, újraexport nem kellett. Következő: Le Mans falvak/
   Mulsanne, Miami stadion, Suzuka óriáskerék.
+
+## 2026-12-18 — Taxonómia 973 kategória + 40 ügynökös asset-gyártás
+- Taxonómia 397 → 973 kategória (+576), 16 ág, 1013 kapcsolat, validátor 0 hiba.
+- 40 párhuzamos gyártó ügynök: 40 csomag workspace/apex-assets/generated/ alatt, ~1164 asset-definíció, 817 JSON, 814 PNG, 17 WAV, 40 README, 40 generátor, 108,8 MB. Saját generált assetek, kitalált márkák.
+
+## Iteráció 2026-12-18 20:29 — Le Mans cinematic (falvak + Mulsanne)
+
+- Hiány: Le Mans generikus erdei pálya volt (baseline screenshot:
+  1341 mesh / 523 077 háromszög), falu, híd és Mulsanne-identitás
+  nélkül, miközben Vegas/Monaco/Abu Dhabi/Singapore/Baku/Daytona
+  már cinematic szintű.
+- Új típusok ugyanazzal a kittel: francia kőház (zsalugáteres,
+  virágládás canvas-bőr, meredek pala-/cseréptető prizma-geometriával),
+  templom óratoronnyal és sisakkal, íves endurance-híd
+  (VELTRA · LE MANS 24H banner, saját márka).
+- Összeállítás: 35 kőház 6 faluszakaszban (Mulsanne vége, Arnage,
+  Veltra-kanyarok, cél előtt; CAFE SARTHE / BOULANGERIE /
+  HOTEL DU CIRCUIT feliratok), 2 templom, íves híd a célegyenes
+  után, óriáskerék, 4 lelátó (Tertre Rouge, Arnage,
+  Veltra-kanyarok, Le Mans 24H), 4 kivetítő, 2 gyalogoshíd,
+  Mulsanne nyárfa-fasor (66 fa, instanced), 16 reflektoroszlop
+  (éjszakai endurance), 50 kőfal-szakasz (instanced), festett
+  LE MANS / MULSANNE / ARNAGE aszfalt. Landmark-kizárási zónák
+  a fák ellen (clearZones). Lelátó-kit tetőanyaga világosítva
+  (oldalnézetben sötét lap volt).
+- Screenshot-kör javítása: Veltra-kanyarok lelátó .82→.845 és
+  offset +38→+46 (kamera mellé lógott); mesh-keret miatt híd-
+  szegmens 13→8, kémények és lelátósorok ritkítva.
+- Mérés: 1583 mesh (+242 a baseline-hoz, kereten belül),
+  52 instanced (12 973 instance), 526 261 háromszög (+3184),
+  konzolhiba 0, node --check OK. Screenshotok:
+  screenshots/iter-lemans-*.png (baseline-lemans-*.png az előtte).
+  Vizuális regresszió Le Mans/Daytona/Monaco/Baku/Singapore
+  10/10 PASS, fekete-arány ≤0,032.
+- Caveat: környezet továbbra is generált low-poly, nem fotoreális;
+  Godot ág nem változott (böngészős iteráció), újraexport nem
+  kellett. Következő: Miami stadion, Suzuka óriáskerék/felüljáró,
+  Spa Eau Rouge.
+- Deploy-javítás: game.js.gz 105 807 B base64-ben túllépte a
+  MAX_ARG_STRLEN limitet, ezért a hosztolt build két részre
+  osztja (game.js.gz 51 504 B + game2.js.gz 55 618 B, loader
+  összefűzi). Vercel production HTTP 200: index, game.js.gz,
+  game2.js.gz, manifest.json.

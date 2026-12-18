@@ -623,7 +623,7 @@ scene.add(clouds);
    Forrás: workspace/apex-assets/tracks/tracks.json (27 pálya) beágyazott másolata.
    Kontrollpontok zárt CatmullRom spline, length_km alapján 0,45× játék-skála,
    environment+landmarks vezérli a díszletezést, time_of_day a világítást. */
-const TRACK_DB={"version":1,"description":"APEX Motorsport pálya-adatbázis. control_points: normalizált (0..1) zárt hurok menetirányban; Catmull-Rom spline-nal pályaközépvonal építhető, length_km-re skálázva. A pontok nyilvános pályatérképek alapján közelítettek, nem mérnöki pontosságúak.","coordinate_system":"x: kelet, y: észak, normalizált 0..1; a játékban x*scale, z=-y*scale javasolt","tracks":[{"id":"monaco","name":"Circuit de Monaco","country":"Monaco","city":"Monte Carlo","length_km":3.337,"corners":19,"type":"utcai","environment":"tengerpart/kikötő, város/felhőkarcoló","time_of_day":"nappal","priority":1,"series":"F1","landmarks":["kikötő jachtokkal","alagút","Casino tér","Fairmont hajszálkanyar","uszoda-sikán","sziklás domboldal lakótornyokkal","Sainte Dévote","Tabac","Rascasse"],"track_width_m":11,"elevation":"meredek városi emelkedők","control_points":[{"x":0.08,"y":0.46},{"x":0.11,"y":0.56},{"x":0.24,"y":0.62},{"x":0.37,"y":0.66},{"x":0.57,"y":0.69},{"x":0.47,"y":0.64},{"x":0.39,"y":0.6},{"x":0.59,"y":0.54},{"x":0.83,"y":0.46},{"x":0.93,"y":0.43},{"x":0.8,"y":0.35},{"x":0.63,"y":0.29},{"x":0.37,"y":0.31},{"x":0.17,"y":0.37}]},{"id":"las-vegas","name":"Las Vegas Strip Circuit","country":"USA","city":"Las Vegas","length_km":6.201,"corners":17,"type":"utcai","environment":"város/felhőkarcoló, sivatag","time_of_day":"éjszaka","priority":1,"series":"F1","landmarks":["Las Vegas Strip neonokkal","Sphere-gömb LED-felülettel","kaszinótornyok","hosszú egyenesek derékszögű kanyarokkal","óriáskerék","sivatagi háttérhegyek"],"track_width_m":11,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.12,"y":0.2},{"x":0.4,"y":0.18},{"x":0.62,"y":0.18},{"x":0.78,"y":0.22},{"x":0.88,"y":0.38},{"x":0.84,"y":0.62},{"x":0.7,"y":0.78},{"x":0.5,"y":0.74},{"x":0.42,"y":0.6},{"x":0.3,"y":0.62},{"x":0.2,"y":0.48},{"x":0.14,"y":0.34}]},{"id":"abu-dhabi","name":"Yas Marina Circuit","country":"Egyesült Arab Emírségek","city":"Abu Dhabi (Yas-sziget)","length_km":5.281,"corners":16,"type":"állandó","environment":"tengerpart/kikötő, sivatag","time_of_day":"alkony","priority":1,"series":"F1","landmarks":["világító W Hotel épület a pálya fölött","kikötő jachtokkal","alkonyatból éjszakába futó verseny","Ferrari World piros tető","pálmafák és reflektorok"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.15,"y":0.45},{"x":0.22,"y":0.65},{"x":0.36,"y":0.78},{"x":0.52,"y":0.76},{"x":0.7,"y":0.8},{"x":0.86,"y":0.7},{"x":0.88,"y":0.5},{"x":0.76,"y":0.36},{"x":0.6,"y":0.38},{"x":0.48,"y":0.28},{"x":0.34,"y":0.3},{"x":0.24,"y":0.36}]},{"id":"singapore","name":"Marina Bay Street Circuit","country":"Szingapúr","city":"Marina Bay","length_km":4.94,"corners":19,"type":"utcai","environment":"város/felhőkarcoló, tengerpart/kikötő","time_of_day":"éjszaka","priority":1,"series":"F1","landmarks":["Marina Bay felhőkarcolók éjszaka","Marina Bay Sands hajó-tető","Singapore Flyer óriáskerék","Esplanade kupolák","híd a pálya fölött","reflektoros éjszakai verseny"],"track_width_m":11,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.14,"y":0.3},{"x":0.42,"y":0.26},{"x":0.6,"y":0.34},{"x":0.58,"y":0.5},{"x":0.68,"y":0.62},{"x":0.84,"y":0.66},{"x":0.88,"y":0.8},{"x":0.72,"y":0.86},{"x":0.52,"y":0.82},{"x":0.4,"y":0.7},{"x":0.26,"y":0.66},{"x":0.16,"y":0.5}]},{"id":"baku","name":"Baku City Circuit","country":"Azerbajdzsán","city":"Baku","length_km":6.003,"corners":20,"type":"utcai","environment":"város/felhőkarcoló, tengerpart/kikötő","time_of_day":"nappal","priority":1,"series":"F1","landmarks":["középkori várfal szűk várnegyedi szakasz","2,2 km hosszú célegyenes","Flame Towers lángtornyok","Kaszpi-tenger partja","Szűz-torony","modern felhőkarcolók"],"track_width_m":11,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.08,"y":0.24},{"x":0.26,"y":0.22},{"x":0.44,"y":0.22},{"x":0.6,"y":0.24},{"x":0.72,"y":0.3},{"x":0.78,"y":0.42},{"x":0.74,"y":0.54},{"x":0.64,"y":0.6},{"x":0.58,"y":0.7},{"x":0.48,"y":0.78},{"x":0.4,"y":0.74},{"x":0.38,"y":0.64},{"x":0.3,"y":0.58},{"x":0.24,"y":0.48},{"x":0.26,"y":0.38},{"x":0.18,"y":0.3},{"x":0.1,"y":0.28}]},{"id":"hungaroring","name":"Hungaroring","country":"Magyarország","city":"Mogyoród (Budapest mellett)","length_km":4.381,"corners":14,"type":"állandó","environment":"erdő/hegy, dombos síkság","time_of_day":"nappal","priority":1,"series":"F1","landmarks":["dombos, kanyargós vonalvezetés","magyar zászló és lelátók","Mogyoród dombjai","poros, technikás középső szektor","célegyenes lejtővel"],"track_width_m":13,"elevation":"közepes dombok","control_points":[{"x":0.14,"y":0.4},{"x":0.42,"y":0.38},{"x":0.58,"y":0.44},{"x":0.6,"y":0.6},{"x":0.5,"y":0.72},{"x":0.58,"y":0.84},{"x":0.76,"y":0.86},{"x":0.88,"y":0.72},{"x":0.84,"y":0.52},{"x":0.7,"y":0.42},{"x":0.56,"y":0.3},{"x":0.36,"y":0.26},{"x":0.2,"y":0.3}]},{"id":"spa","name":"Circuit de Spa-Francorchamps","country":"Belgium","city":"Stavelot (Ardennek)","length_km":7.004,"corners":19,"type":"állandó","environment":"erdő/hegy","time_of_day":"nappal","priority":2,"series":"F1","landmarks":["Eau Rouge–Raidillon emelkedő","ardennes-i erdő","Kemmel-egyenes","Pouhon dupla balos","Blanchimont","ködös hegyi időjárás"],"track_width_m":13,"elevation":"nagy szintkülönbség, Eau Rouge","control_points":[{"x":0.2,"y":0.16},{"x":0.34,"y":0.2},{"x":0.4,"y":0.32},{"x":0.36,"y":0.46},{"x":0.42,"y":0.58},{"x":0.54,"y":0.66},{"x":0.68,"y":0.68},{"x":0.8,"y":0.62},{"x":0.86,"y":0.5},{"x":0.8,"y":0.38},{"x":0.68,"y":0.3},{"x":0.54,"y":0.28},{"x":0.44,"y":0.18},{"x":0.32,"y":0.1},{"x":0.22,"y":0.1}]},{"id":"silverstone","name":"Silverstone Circuit","country":"Nagy-Britannia","city":"Silverstone","length_km":5.891,"corners":18,"type":"állandó","environment":"síkság","time_of_day":"nappal","priority":2,"series":"F1","landmarks":["Maggotts–Becketts–Chapel gyors szekvencia","Copse","Stowe","régi repülőtér hangárok","BRDC épület"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.16,"y":0.3},{"x":0.3,"y":0.26},{"x":0.44,"y":0.3},{"x":0.52,"y":0.42},{"x":0.48,"y":0.56},{"x":0.56,"y":0.68},{"x":0.7,"y":0.74},{"x":0.84,"y":0.7},{"x":0.88,"y":0.56},{"x":0.8,"y":0.44},{"x":0.66,"y":0.4},{"x":0.58,"y":0.28},{"x":0.44,"y":0.18},{"x":0.28,"y":0.16},{"x":0.18,"y":0.2}]},{"id":"monza","name":"Autodromo Nazionale Monza","country":"Olaszország","city":"Monza","length_km":5.793,"corners":11,"type":"állandó","environment":"erdő/hegy, síkság","time_of_day":"nappal","priority":2,"series":"F1","landmarks":["Sebesség Temploma","Rettifilo sikán","Curva Grande","Lesmo kanyarok","Ascari sikán","Parabolica","királyi park fái","régi beton döntött ovál"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.14,"y":0.3},{"x":0.38,"y":0.24},{"x":0.62,"y":0.26},{"x":0.8,"y":0.36},{"x":0.86,"y":0.54},{"x":0.78,"y":0.72},{"x":0.64,"y":0.86},{"x":0.46,"y":0.84},{"x":0.34,"y":0.7},{"x":0.22,"y":0.58},{"x":0.15,"y":0.44},{"x":0.14,"y":0.36}]},{"id":"suzuka","name":"Suzuka Circuit","country":"Japán","city":"Suzuka","length_km":5.807,"corners":18,"type":"állandó","environment":"síkság, város","time_of_day":"nappal","priority":2,"series":"F1","landmarks":["nyolcas alakú vonalvezetés felüljáróval","Esses gyors szekvencia","Degner kanyarok","Spoon Curve","130R","óriáskerék"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.16,"y":0.24},{"x":0.3,"y":0.22},{"x":0.42,"y":0.28},{"x":0.48,"y":0.4},{"x":0.44,"y":0.52},{"x":0.52,"y":0.62},{"x":0.66,"y":0.66},{"x":0.8,"y":0.62},{"x":0.88,"y":0.5},{"x":0.84,"y":0.36},{"x":0.72,"y":0.28},{"x":0.6,"y":0.32},{"x":0.52,"y":0.44},{"x":0.4,"y":0.52},{"x":0.28,"y":0.48},{"x":0.18,"y":0.38}]},{"id":"interlagos","name":"Autódromo José Carlos Pace (Interlagos)","country":"Brazília","city":"São Paulo","length_km":4.309,"corners":15,"type":"állandó","environment":"város, dombos","time_of_day":"nappal","priority":2,"series":"F1","landmarks":["Senna S kanyar","dombos, óramutatóval ellentétes kör","tó a pálya mellett","favela és városi háttér","Junção emelkedő"],"track_width_m":13,"elevation":"dombos","control_points":[{"x":0.18,"y":0.3},{"x":0.32,"y":0.26},{"x":0.46,"y":0.3},{"x":0.54,"y":0.42},{"x":0.48,"y":0.54},{"x":0.38,"y":0.6},{"x":0.4,"y":0.72},{"x":0.54,"y":0.8},{"x":0.68,"y":0.78},{"x":0.8,"y":0.7},{"x":0.84,"y":0.56},{"x":0.76,"y":0.44},{"x":0.62,"y":0.4},{"x":0.5,"y":0.3},{"x":0.34,"y":0.2},{"x":0.2,"y":0.22}]},{"id":"cota","name":"Circuit of the Americas","country":"USA","city":"Austin, Texas","length_km":5.513,"corners":20,"type":"állandó","environment":"síkság, dombos","time_of_day":"nappal","priority":2,"series":"F1","landmarks":["meredek emelkedő az 1-es kanyarhoz","Esses szekvencia","kilátótorony","texasi dombok","hosszú hátsó egyenes"],"track_width_m":13,"elevation":"meredek 1-es kanyar","control_points":[{"x":0.14,"y":0.36},{"x":0.28,"y":0.4},{"x":0.38,"y":0.52},{"x":0.36,"y":0.64},{"x":0.44,"y":0.74},{"x":0.58,"y":0.78},{"x":0.72,"y":0.74},{"x":0.84,"y":0.64},{"x":0.86,"y":0.5},{"x":0.78,"y":0.38},{"x":0.64,"y":0.34},{"x":0.52,"y":0.26},{"x":0.38,"y":0.24},{"x":0.24,"y":0.28}]},{"id":"zandvoort","name":"Circuit Zandvoort","country":"Hollandia","city":"Zandvoort","length_km":4.259,"corners":14,"type":"állandó","environment":"tengerpart/kikötő, dűnék","time_of_day":"nappal","priority":2,"series":"F1","landmarks":["döntött kanyarok (Arie Luyendyk)","Északi-tenger partja","homokdűnék","Tarzanbocht","narancssárga lelátók"],"track_width_m":13,"elevation":"döntött kanyarok","control_points":[{"x":0.16,"y":0.32},{"x":0.3,"y":0.28},{"x":0.44,"y":0.32},{"x":0.52,"y":0.44},{"x":0.46,"y":0.56},{"x":0.52,"y":0.68},{"x":0.66,"y":0.76},{"x":0.8,"y":0.72},{"x":0.86,"y":0.58},{"x":0.78,"y":0.46},{"x":0.64,"y":0.42},{"x":0.54,"y":0.3},{"x":0.4,"y":0.2},{"x":0.24,"y":0.2},{"x":0.16,"y":0.24}]},{"id":"red-bull-ring","name":"Red Bull Ring","country":"Ausztria","city":"Spielberg (Stájerország)","length_km":4.318,"corners":10,"type":"állandó","environment":"erdő/hegy","time_of_day":"nappal","priority":2,"series":"F1","landmarks":["alpesi hegyek","meredek emelkedő a 3-as kanyarhoz","óriási bika szobor","három hosszú egyenes","zöld stájer dombok"],"track_width_m":13,"elevation":"erős emelkedők","control_points":[{"x":0.14,"y":0.3},{"x":0.3,"y":0.28},{"x":0.44,"y":0.34},{"x":0.5,"y":0.48},{"x":0.44,"y":0.62},{"x":0.52,"y":0.74},{"x":0.68,"y":0.8},{"x":0.82,"y":0.74},{"x":0.86,"y":0.6},{"x":0.78,"y":0.46},{"x":0.62,"y":0.4},{"x":0.48,"y":0.28},{"x":0.32,"y":0.18},{"x":0.18,"y":0.2}]},{"id":"bahrain","name":"Bahrain International Circuit","country":"Bahrein","city":"Sakhir","length_km":5.412,"corners":15,"type":"állandó","environment":"sivatag","time_of_day":"éjszaka","priority":3,"series":"F1","landmarks":["sivatagi reflektoros éjszakai verseny","Sakhir-torony","homokdűnék","hosszú egyenesek"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.16,"y":0.3},{"x":0.32,"y":0.26},{"x":0.46,"y":0.32},{"x":0.52,"y":0.46},{"x":0.46,"y":0.6},{"x":0.52,"y":0.72},{"x":0.66,"y":0.8},{"x":0.8,"y":0.76},{"x":0.86,"y":0.62},{"x":0.78,"y":0.48},{"x":0.64,"y":0.42},{"x":0.52,"y":0.3},{"x":0.36,"y":0.18},{"x":0.2,"y":0.2}]},{"id":"jeddah","name":"Jeddah Corniche Circuit","country":"Szaúd-Arábia","city":"Jeddah","length_km":6.174,"corners":27,"type":"utcai","environment":"tengerpart/kikötő, város","time_of_day":"éjszaka","priority":3,"series":"F1","landmarks":["Vörös-tenger partja","gyors utcai pálya falak között","éjszakai reflektorok","corniche sétány"],"track_width_m":11,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.14,"y":0.2},{"x":0.3,"y":0.18},{"x":0.46,"y":0.2},{"x":0.58,"y":0.26},{"x":0.62,"y":0.38},{"x":0.56,"y":0.5},{"x":0.62,"y":0.62},{"x":0.76,"y":0.68},{"x":0.88,"y":0.62},{"x":0.88,"y":0.48},{"x":0.8,"y":0.36},{"x":0.7,"y":0.26},{"x":0.56,"y":0.16},{"x":0.4,"y":0.12},{"x":0.24,"y":0.12},{"x":0.15,"y":0.15}]},{"id":"melbourne","name":"Albert Park Circuit","country":"Ausztrália","city":"Melbourne","length_km":5.278,"corners":14,"type":"utcai","environment":"város, tópart","time_of_day":"nappal","priority":3,"series":"F1","landmarks":["Albert Park tó","Melbourne belvárosi felhőkarcolók","parkos utcai pálya","pálmafák"],"track_width_m":11,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.14,"y":0.32},{"x":0.28,"y":0.26},{"x":0.44,"y":0.28},{"x":0.56,"y":0.36},{"x":0.58,"y":0.5},{"x":0.5,"y":0.62},{"x":0.56,"y":0.74},{"x":0.7,"y":0.8},{"x":0.84,"y":0.74},{"x":0.88,"y":0.6},{"x":0.8,"y":0.46},{"x":0.66,"y":0.4},{"x":0.52,"y":0.28},{"x":0.36,"y":0.18},{"x":0.2,"y":0.2}]},{"id":"shanghai","name":"Shanghai International Circuit","country":"Kína","city":"Sanghaj","length_km":5.451,"corners":16,"type":"állandó","environment":"síkság, város","time_of_day":"nappal","priority":3,"series":"F1","landmarks":["csiga alakú 1-2-es kanyar","hosszú hátsó egyenes","lótuszlevél tetős főépület"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.16,"y":0.34},{"x":0.28,"y":0.26},{"x":0.42,"y":0.28},{"x":0.48,"y":0.4},{"x":0.42,"y":0.52},{"x":0.48,"y":0.64},{"x":0.62,"y":0.72},{"x":0.78,"y":0.7},{"x":0.86,"y":0.58},{"x":0.8,"y":0.44},{"x":0.66,"y":0.38},{"x":0.54,"y":0.26},{"x":0.38,"y":0.16},{"x":0.22,"y":0.2}]},{"id":"miami","name":"Miami International Autodrome","country":"USA","city":"Miami Gardens","length_km":5.412,"corners":19,"type":"utcai","environment":"város, síkság","time_of_day":"nappal","priority":3,"series":"F1","landmarks":["Hard Rock Stadium","ál-kikötő jachtokkal","pálmafák","floridai napfény"],"track_width_m":11,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.14,"y":0.28},{"x":0.3,"y":0.24},{"x":0.46,"y":0.28},{"x":0.56,"y":0.38},{"x":0.52,"y":0.5},{"x":0.44,"y":0.58},{"x":0.48,"y":0.7},{"x":0.62,"y":0.78},{"x":0.76,"y":0.74},{"x":0.86,"y":0.62},{"x":0.84,"y":0.48},{"x":0.72,"y":0.4},{"x":0.58,"y":0.3},{"x":0.42,"y":0.18},{"x":0.26,"y":0.16},{"x":0.16,"y":0.2}]},{"id":"imola","name":"Autodromo Enzo e Dino Ferrari","country":"Olaszország","city":"Imola","length_km":4.909,"corners":19,"type":"állandó","environment":"erdő/hegy, folyópart","time_of_day":"nappal","priority":3,"series":"F1","landmarks":["Tamburello","Acque Minerali","Santerno folyó","olasz dombok és fák","Rivazza"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.16,"y":0.3},{"x":0.32,"y":0.26},{"x":0.46,"y":0.32},{"x":0.54,"y":0.44},{"x":0.48,"y":0.58},{"x":0.54,"y":0.7},{"x":0.68,"y":0.78},{"x":0.82,"y":0.74},{"x":0.86,"y":0.6},{"x":0.76,"y":0.48},{"x":0.62,"y":0.44},{"x":0.52,"y":0.32},{"x":0.38,"y":0.2},{"x":0.22,"y":0.2}]},{"id":"barcelona","name":"Circuit de Barcelona-Catalunya","country":"Spanyolország","city":"Montmeló (Barcelona)","length_km":4.657,"corners":14,"type":"állandó","environment":"síkság, dombos","time_of_day":"nappal","priority":3,"series":"F1","landmarks":["gyors 3-as kanyar","Campsa kanyar","katalán dombok","tesztpálya-hangulat"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.16,"y":0.32},{"x":0.3,"y":0.26},{"x":0.44,"y":0.3},{"x":0.52,"y":0.42},{"x":0.46,"y":0.56},{"x":0.52,"y":0.68},{"x":0.66,"y":0.76},{"x":0.8,"y":0.72},{"x":0.86,"y":0.58},{"x":0.78,"y":0.46},{"x":0.64,"y":0.42},{"x":0.54,"y":0.3},{"x":0.4,"y":0.2},{"x":0.24,"y":0.2}]},{"id":"montreal","name":"Circuit Gilles-Villeneuve","country":"Kanada","city":"Montreal","length_km":4.361,"corners":14,"type":"utcai","environment":"tengerpart/kikötő, sziget","time_of_day":"nappal","priority":3,"series":"F1","landmarks":["Bajnokok Fala","Notre Dame-sziget","Szent Lőrinc folyó","hosszú egyenesek sikánokkal","kaszinóépület"],"track_width_m":11,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.1,"y":0.4},{"x":0.24,"y":0.36},{"x":0.38,"y":0.38},{"x":0.48,"y":0.46},{"x":0.46,"y":0.58},{"x":0.54,"y":0.68},{"x":0.68,"y":0.72},{"x":0.82,"y":0.66},{"x":0.9,"y":0.54},{"x":0.86,"y":0.4},{"x":0.74,"y":0.32},{"x":0.6,"y":0.34},{"x":0.48,"y":0.28},{"x":0.32,"y":0.28},{"x":0.18,"y":0.32}]},{"id":"mexico-city","name":"Autódromo Hermanos Rodríguez","country":"Mexikó","city":"Mexikóváros","length_km":4.304,"corners":17,"type":"állandó","environment":"város, síkság (magaslati)","time_of_day":"nappal","priority":3,"series":"F1","landmarks":["stadionszakasz lelátóval","ritka magaslati levegő","hosszú célegyenes","városi háttér"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.14,"y":0.3},{"x":0.3,"y":0.26},{"x":0.46,"y":0.3},{"x":0.56,"y":0.4},{"x":0.52,"y":0.52},{"x":0.58,"y":0.64},{"x":0.72,"y":0.72},{"x":0.84,"y":0.66},{"x":0.88,"y":0.52},{"x":0.8,"y":0.4},{"x":0.66,"y":0.36},{"x":0.54,"y":0.26},{"x":0.38,"y":0.18},{"x":0.22,"y":0.2}]},{"id":"qatar","name":"Lusail International Circuit","country":"Katar","city":"Lusail (Doha)","length_km":5.419,"corners":16,"type":"állandó","environment":"sivatag","time_of_day":"éjszaka","priority":3,"series":"F1","landmarks":["reflektoros sivatagi éjszaka","gyors, áramló kanyarok","Doha fényei a távolban"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.16,"y":0.3},{"x":0.32,"y":0.24},{"x":0.46,"y":0.3},{"x":0.52,"y":0.44},{"x":0.46,"y":0.58},{"x":0.52,"y":0.7},{"x":0.66,"y":0.78},{"x":0.8,"y":0.74},{"x":0.86,"y":0.6},{"x":0.78,"y":0.46},{"x":0.64,"y":0.42},{"x":0.54,"y":0.3},{"x":0.4,"y":0.18},{"x":0.24,"y":0.18}]},{"id":"le-mans","name":"Circuit de la Sarthe (Le Mans)","country":"Franciaország","city":"Le Mans","length_km":13.626,"corners":38,"type":"állandó","environment":"erdő/hegy, síkság, falvak","time_of_day":"alkony","priority":2,"series":"Le Mans","landmarks":["Mulsanne egyenes sikánokkal","Dunlop-híd","Porsche-kanyarok","Arnage","éjszakai endurance reflektorokkal","falusi utak és erdő"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.12,"y":0.34},{"x":0.28,"y":0.26},{"x":0.46,"y":0.28},{"x":0.56,"y":0.42},{"x":0.52,"y":0.58},{"x":0.62,"y":0.72},{"x":0.78,"y":0.76},{"x":0.9,"y":0.62},{"x":0.88,"y":0.44},{"x":0.76,"y":0.3},{"x":0.6,"y":0.18},{"x":0.4,"y":0.14},{"x":0.22,"y":0.2}]},{"id":"daytona","name":"Daytona International Speedway (ovál)","country":"USA","city":"Daytona Beach, Florida","length_km":4.023,"corners":4,"type":"ovál","environment":"tengerpart/kikötő, síkság","time_of_day":"alkony","priority":2,"series":"NASCAR","landmarks":["31 fokos döntött kanyarok","tri-ovál célegyenes","hatalmas lelátók","Daytona 500 hangulat","pálmafák"],"track_width_m":18,"elevation":"31° döntés","control_points":[{"x":0.1,"y":0.5},{"x":0.16,"y":0.3},{"x":0.32,"y":0.16},{"x":0.52,"y":0.12},{"x":0.72,"y":0.16},{"x":0.86,"y":0.3},{"x":0.9,"y":0.5},{"x":0.86,"y":0.7},{"x":0.72,"y":0.84},{"x":0.52,"y":0.88},{"x":0.32,"y":0.84},{"x":0.16,"y":0.7}]},{"id":"nurburgring-gt","name":"Nürburgring Nordschleife (GT rövidített)","country":"Németország","city":"Nürburg (Eifel)","length_km":20.832,"corners":73,"type":"állandó","environment":"erdő/hegy","time_of_day":"nappal","priority":2,"series":"Gran Turismo","landmarks":["Zöld Pokol erdei emelkedőkkel","Karussell döntött beton kanyar","ködös Eifel-hegység","vár a dombtetőn","hosszú, hullámzó szakaszok"],"track_width_m":13,"elevation":"nagy szintkülönbség","control_points":[{"x":0.14,"y":0.34},{"x":0.28,"y":0.24},{"x":0.44,"y":0.26},{"x":0.54,"y":0.38},{"x":0.5,"y":0.54},{"x":0.6,"y":0.68},{"x":0.76,"y":0.72},{"x":0.88,"y":0.6},{"x":0.86,"y":0.42},{"x":0.74,"y":0.28},{"x":0.58,"y":0.16},{"x":0.38,"y":0.14},{"x":0.22,"y":0.2}]}]};
+const TRACK_DB={"version":1,"description":"APEX Motorsport pálya-adatbázis. control_points: normalizált (0..1) zárt hurok menetirányban; Catmull-Rom spline-nal pályaközépvonal építhető, length_km-re skálázva. A pontok nyilvános pályatérképek alapján közelítettek, nem mérnöki pontosságúak.","coordinate_system":"x: kelet, y: észak, normalizált 0..1; a játékban x*scale, z=-y*scale javasolt","tracks":[{"id":"monaco","name":"Circuit de Monaco","country":"Monaco","city":"Monte Carlo","length_km":3.337,"corners":19,"type":"utcai","environment":"tengerpart/kikötő, város/felhőkarcoló","time_of_day":"nappal","priority":1,"series":"F1","landmarks":["kikötő jachtokkal","alagút","Casino tér","Fairmont hajszálkanyar","uszoda-sikán","sziklás domboldal lakótornyokkal","Sainte Dévote","Tabac","Rascasse"],"track_width_m":11,"elevation":"meredek városi emelkedők","control_points":[{"x":0.08,"y":0.46},{"x":0.11,"y":0.56},{"x":0.24,"y":0.62},{"x":0.37,"y":0.66},{"x":0.57,"y":0.69},{"x":0.47,"y":0.64},{"x":0.39,"y":0.6},{"x":0.59,"y":0.54},{"x":0.83,"y":0.46},{"x":0.93,"y":0.43},{"x":0.8,"y":0.35},{"x":0.63,"y":0.29},{"x":0.37,"y":0.31},{"x":0.17,"y":0.37}]},{"id":"las-vegas","name":"Las Vegas Strip Circuit","country":"USA","city":"Las Vegas","length_km":6.201,"corners":17,"type":"utcai","environment":"város/felhőkarcoló, sivatag","time_of_day":"éjszaka","priority":1,"series":"F1","landmarks":["Las Vegas Strip neonokkal","Sphere-gömb LED-felülettel","kaszinótornyok","hosszú egyenesek derékszögű kanyarokkal","óriáskerék","sivatagi háttérhegyek"],"track_width_m":11,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.12,"y":0.2},{"x":0.4,"y":0.18},{"x":0.62,"y":0.18},{"x":0.78,"y":0.22},{"x":0.88,"y":0.38},{"x":0.84,"y":0.62},{"x":0.7,"y":0.78},{"x":0.5,"y":0.74},{"x":0.42,"y":0.6},{"x":0.3,"y":0.62},{"x":0.2,"y":0.48},{"x":0.14,"y":0.34}]},{"id":"abu-dhabi","name":"Yas Marina Circuit","country":"Egyesült Arab Emírségek","city":"Abu Dhabi (Yas-sziget)","length_km":5.281,"corners":16,"type":"állandó","environment":"tengerpart/kikötő, sivatag","time_of_day":"alkony","priority":1,"series":"F1","landmarks":["világító W Hotel épület a pálya fölött","kikötő jachtokkal","alkonyatból éjszakába futó verseny","Ferrari World piros tető","pálmafák és reflektorok"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.15,"y":0.45},{"x":0.22,"y":0.65},{"x":0.36,"y":0.78},{"x":0.52,"y":0.76},{"x":0.7,"y":0.8},{"x":0.86,"y":0.7},{"x":0.88,"y":0.5},{"x":0.76,"y":0.36},{"x":0.6,"y":0.38},{"x":0.48,"y":0.28},{"x":0.34,"y":0.3},{"x":0.24,"y":0.36}]},{"id":"singapore","name":"Marina Bay Street Circuit","country":"Szingapúr","city":"Marina Bay","length_km":4.94,"corners":19,"type":"utcai","environment":"város/felhőkarcoló, tengerpart/kikötő","time_of_day":"éjszaka","priority":1,"series":"F1","landmarks":["Marina Bay felhőkarcolók éjszaka","Marina Bay Sands hajó-tető","Singapore Flyer óriáskerék","Esplanade kupolák","híd a pálya fölött","reflektoros éjszakai verseny"],"track_width_m":11,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.14,"y":0.3},{"x":0.42,"y":0.26},{"x":0.6,"y":0.34},{"x":0.58,"y":0.5},{"x":0.68,"y":0.62},{"x":0.84,"y":0.66},{"x":0.88,"y":0.8},{"x":0.72,"y":0.86},{"x":0.52,"y":0.82},{"x":0.4,"y":0.7},{"x":0.26,"y":0.66},{"x":0.16,"y":0.5}]},{"id":"baku","name":"Baku City Circuit","country":"Azerbajdzsán","city":"Baku","length_km":6.003,"corners":20,"type":"utcai","environment":"város/felhőkarcoló, tengerpart/kikötő","time_of_day":"nappal","priority":1,"series":"F1","landmarks":["középkori várfal szűk várnegyedi szakasz","2,2 km hosszú célegyenes","Flame Towers lángtornyok","Kaszpi-tenger partja","Szűz-torony","modern felhőkarcolók"],"track_width_m":11,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.08,"y":0.24},{"x":0.26,"y":0.22},{"x":0.44,"y":0.22},{"x":0.6,"y":0.24},{"x":0.72,"y":0.3},{"x":0.78,"y":0.42},{"x":0.74,"y":0.54},{"x":0.64,"y":0.6},{"x":0.58,"y":0.7},{"x":0.48,"y":0.78},{"x":0.4,"y":0.74},{"x":0.38,"y":0.64},{"x":0.3,"y":0.58},{"x":0.24,"y":0.48},{"x":0.26,"y":0.38},{"x":0.18,"y":0.3},{"x":0.1,"y":0.28}]},{"id":"hungaroring","name":"Hungaroring","country":"Magyarország","city":"Mogyoród (Budapest mellett)","length_km":4.381,"corners":14,"type":"állandó","environment":"erdő/hegy, dombos síkság","time_of_day":"nappal","priority":1,"series":"F1","landmarks":["dombos, kanyargós vonalvezetés","magyar zászló és lelátók","Mogyoród dombjai","poros, technikás középső szektor","célegyenes lejtővel"],"track_width_m":13,"elevation":"közepes dombok","control_points":[{"x":0.14,"y":0.4},{"x":0.42,"y":0.38},{"x":0.58,"y":0.44},{"x":0.6,"y":0.6},{"x":0.5,"y":0.72},{"x":0.58,"y":0.84},{"x":0.76,"y":0.86},{"x":0.88,"y":0.72},{"x":0.84,"y":0.52},{"x":0.7,"y":0.42},{"x":0.56,"y":0.3},{"x":0.36,"y":0.26},{"x":0.2,"y":0.3}]},{"id":"spa","name":"Circuit de Spa-Francorchamps","country":"Belgium","city":"Stavelot (Ardennek)","length_km":7.004,"corners":19,"type":"állandó","environment":"erdő/hegy","time_of_day":"nappal","priority":2,"series":"F1","landmarks":["Eau Rouge–Raidillon emelkedő","ardennes-i erdő","Kemmel-egyenes","Pouhon dupla balos","Blanchimont","ködös hegyi időjárás"],"track_width_m":13,"elevation":"nagy szintkülönbség, Eau Rouge","control_points":[{"x":0.2,"y":0.16},{"x":0.34,"y":0.2},{"x":0.4,"y":0.32},{"x":0.36,"y":0.46},{"x":0.42,"y":0.58},{"x":0.54,"y":0.66},{"x":0.68,"y":0.68},{"x":0.8,"y":0.62},{"x":0.86,"y":0.5},{"x":0.8,"y":0.38},{"x":0.68,"y":0.3},{"x":0.54,"y":0.28},{"x":0.44,"y":0.18},{"x":0.32,"y":0.1},{"x":0.22,"y":0.1}]},{"id":"silverstone","name":"Silverstone Circuit","country":"Nagy-Britannia","city":"Silverstone","length_km":5.891,"corners":18,"type":"állandó","environment":"síkság","time_of_day":"nappal","priority":2,"series":"F1","landmarks":["Maggotts–Becketts–Chapel gyors szekvencia","Copse","Stowe","régi repülőtér hangárok","BRDC épület"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.16,"y":0.3},{"x":0.3,"y":0.26},{"x":0.44,"y":0.3},{"x":0.52,"y":0.42},{"x":0.48,"y":0.56},{"x":0.56,"y":0.68},{"x":0.7,"y":0.74},{"x":0.84,"y":0.7},{"x":0.88,"y":0.56},{"x":0.8,"y":0.44},{"x":0.66,"y":0.4},{"x":0.58,"y":0.28},{"x":0.44,"y":0.18},{"x":0.28,"y":0.16},{"x":0.18,"y":0.2}]},{"id":"monza","name":"Autodromo Nazionale Monza","country":"Olaszország","city":"Monza","length_km":5.793,"corners":11,"type":"állandó","environment":"erdő/hegy, síkság","time_of_day":"nappal","priority":2,"series":"F1","landmarks":["Sebesség Temploma","Rettifilo sikán","Curva Grande","Lesmo kanyarok","Ascari sikán","Parabolica","királyi park fái","régi beton döntött ovál"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.14,"y":0.3},{"x":0.38,"y":0.24},{"x":0.62,"y":0.26},{"x":0.8,"y":0.36},{"x":0.86,"y":0.54},{"x":0.78,"y":0.72},{"x":0.64,"y":0.86},{"x":0.46,"y":0.84},{"x":0.34,"y":0.7},{"x":0.22,"y":0.58},{"x":0.15,"y":0.44},{"x":0.14,"y":0.36}]},{"id":"suzuka","name":"Suzuka Circuit","country":"Japán","city":"Suzuka","length_km":5.807,"corners":18,"type":"állandó","environment":"síkság, város","time_of_day":"nappal","priority":2,"series":"F1","landmarks":["nyolcas alakú vonalvezetés felüljáróval","Esses gyors szekvencia","Degner kanyarok","Spoon Curve","130R","óriáskerék"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.16,"y":0.24},{"x":0.3,"y":0.22},{"x":0.42,"y":0.28},{"x":0.48,"y":0.4},{"x":0.44,"y":0.52},{"x":0.52,"y":0.62},{"x":0.66,"y":0.66},{"x":0.8,"y":0.62},{"x":0.88,"y":0.5},{"x":0.84,"y":0.36},{"x":0.72,"y":0.28},{"x":0.6,"y":0.32},{"x":0.52,"y":0.44},{"x":0.4,"y":0.52},{"x":0.28,"y":0.48},{"x":0.18,"y":0.38}]},{"id":"interlagos","name":"Autódromo José Carlos Pace (Interlagos)","country":"Brazília","city":"São Paulo","length_km":4.309,"corners":15,"type":"állandó","environment":"város, dombos","time_of_day":"nappal","priority":2,"series":"F1","landmarks":["Senna S kanyar","dombos, óramutatóval ellentétes kör","tó a pálya mellett","favela és városi háttér","Junção emelkedő"],"track_width_m":13,"elevation":"dombos","control_points":[{"x":0.18,"y":0.3},{"x":0.32,"y":0.26},{"x":0.46,"y":0.3},{"x":0.54,"y":0.42},{"x":0.48,"y":0.54},{"x":0.38,"y":0.6},{"x":0.4,"y":0.72},{"x":0.54,"y":0.8},{"x":0.68,"y":0.78},{"x":0.8,"y":0.7},{"x":0.84,"y":0.56},{"x":0.76,"y":0.44},{"x":0.62,"y":0.4},{"x":0.5,"y":0.3},{"x":0.34,"y":0.2},{"x":0.2,"y":0.22}]},{"id":"cota","name":"Circuit of the Americas","country":"USA","city":"Austin, Texas","length_km":5.513,"corners":20,"type":"állandó","environment":"síkság, dombos","time_of_day":"nappal","priority":2,"series":"F1","landmarks":["meredek emelkedő az 1-es kanyarhoz","Esses szekvencia","kilátótorony","texasi dombok","hosszú hátsó egyenes"],"track_width_m":13,"elevation":"meredek 1-es kanyar","control_points":[{"x":0.14,"y":0.36},{"x":0.28,"y":0.4},{"x":0.38,"y":0.52},{"x":0.36,"y":0.64},{"x":0.44,"y":0.74},{"x":0.58,"y":0.78},{"x":0.72,"y":0.74},{"x":0.84,"y":0.64},{"x":0.86,"y":0.5},{"x":0.78,"y":0.38},{"x":0.64,"y":0.34},{"x":0.52,"y":0.26},{"x":0.38,"y":0.24},{"x":0.24,"y":0.28}]},{"id":"zandvoort","name":"Circuit Zandvoort","country":"Hollandia","city":"Zandvoort","length_km":4.259,"corners":14,"type":"állandó","environment":"tengerpart/kikötő, dűnék","time_of_day":"nappal","priority":2,"series":"F1","landmarks":["döntött kanyarok (Arie Luyendyk)","Északi-tenger partja","homokdűnék","Tarzanbocht","narancssárga lelátók"],"track_width_m":13,"elevation":"döntött kanyarok","control_points":[{"x":0.16,"y":0.32},{"x":0.3,"y":0.28},{"x":0.44,"y":0.32},{"x":0.52,"y":0.44},{"x":0.46,"y":0.56},{"x":0.52,"y":0.68},{"x":0.66,"y":0.76},{"x":0.8,"y":0.72},{"x":0.86,"y":0.58},{"x":0.78,"y":0.46},{"x":0.64,"y":0.42},{"x":0.54,"y":0.3},{"x":0.4,"y":0.2},{"x":0.24,"y":0.2},{"x":0.16,"y":0.24}]},{"id":"red-bull-ring","name":"Red Bull Ring","country":"Ausztria","city":"Spielberg (Stájerország)","length_km":4.318,"corners":10,"type":"állandó","environment":"erdő/hegy","time_of_day":"nappal","priority":2,"series":"F1","landmarks":["alpesi hegyek","meredek emelkedő a 3-as kanyarhoz","óriási bika szobor","három hosszú egyenes","zöld stájer dombok"],"track_width_m":13,"elevation":"erős emelkedők","control_points":[{"x":0.14,"y":0.3},{"x":0.3,"y":0.28},{"x":0.44,"y":0.34},{"x":0.5,"y":0.48},{"x":0.44,"y":0.62},{"x":0.52,"y":0.74},{"x":0.68,"y":0.8},{"x":0.82,"y":0.74},{"x":0.86,"y":0.6},{"x":0.78,"y":0.46},{"x":0.62,"y":0.4},{"x":0.48,"y":0.28},{"x":0.32,"y":0.18},{"x":0.18,"y":0.2}]},{"id":"bahrain","name":"Bahrain International Circuit","country":"Bahrein","city":"Sakhir","length_km":5.412,"corners":15,"type":"állandó","environment":"sivatag","time_of_day":"éjszaka","priority":3,"series":"F1","landmarks":["sivatagi reflektoros éjszakai verseny","Sakhir-torony","homokdűnék","hosszú egyenesek"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.16,"y":0.3},{"x":0.32,"y":0.26},{"x":0.46,"y":0.32},{"x":0.52,"y":0.46},{"x":0.46,"y":0.6},{"x":0.52,"y":0.72},{"x":0.66,"y":0.8},{"x":0.8,"y":0.76},{"x":0.86,"y":0.62},{"x":0.78,"y":0.48},{"x":0.64,"y":0.42},{"x":0.52,"y":0.3},{"x":0.36,"y":0.18},{"x":0.2,"y":0.2}]},{"id":"jeddah","name":"Jeddah Corniche Circuit","country":"Szaúd-Arábia","city":"Jeddah","length_km":6.174,"corners":27,"type":"utcai","environment":"tengerpart/kikötő, város","time_of_day":"éjszaka","priority":3,"series":"F1","landmarks":["Vörös-tenger partja","gyors utcai pálya falak között","éjszakai reflektorok","corniche sétány"],"track_width_m":11,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.14,"y":0.2},{"x":0.3,"y":0.18},{"x":0.46,"y":0.2},{"x":0.58,"y":0.26},{"x":0.62,"y":0.38},{"x":0.56,"y":0.5},{"x":0.62,"y":0.62},{"x":0.76,"y":0.68},{"x":0.88,"y":0.62},{"x":0.88,"y":0.48},{"x":0.8,"y":0.36},{"x":0.7,"y":0.26},{"x":0.56,"y":0.16},{"x":0.4,"y":0.12},{"x":0.24,"y":0.12},{"x":0.15,"y":0.15}]},{"id":"melbourne","name":"Albert Park Circuit","country":"Ausztrália","city":"Melbourne","length_km":5.278,"corners":14,"type":"utcai","environment":"város, tópart","time_of_day":"nappal","priority":3,"series":"F1","landmarks":["Albert Park tó","Melbourne belvárosi felhőkarcolók","parkos utcai pálya","pálmafák"],"track_width_m":11,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.14,"y":0.32},{"x":0.28,"y":0.26},{"x":0.44,"y":0.28},{"x":0.56,"y":0.36},{"x":0.58,"y":0.5},{"x":0.5,"y":0.62},{"x":0.56,"y":0.74},{"x":0.7,"y":0.8},{"x":0.84,"y":0.74},{"x":0.88,"y":0.6},{"x":0.8,"y":0.46},{"x":0.66,"y":0.4},{"x":0.52,"y":0.28},{"x":0.36,"y":0.18},{"x":0.2,"y":0.2}]},{"id":"shanghai","name":"Shanghai International Circuit","country":"Kína","city":"Sanghaj","length_km":5.451,"corners":16,"type":"állandó","environment":"síkság, város","time_of_day":"nappal","priority":3,"series":"F1","landmarks":["csiga alakú 1-2-es kanyar","hosszú hátsó egyenes","lótuszlevél tetős főépület"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.16,"y":0.34},{"x":0.28,"y":0.26},{"x":0.42,"y":0.28},{"x":0.48,"y":0.4},{"x":0.42,"y":0.52},{"x":0.48,"y":0.64},{"x":0.62,"y":0.72},{"x":0.78,"y":0.7},{"x":0.86,"y":0.58},{"x":0.8,"y":0.44},{"x":0.66,"y":0.38},{"x":0.54,"y":0.26},{"x":0.38,"y":0.16},{"x":0.22,"y":0.2}]},{"id":"miami","name":"Miami International Autodrome","country":"USA","city":"Miami Gardens","length_km":5.412,"corners":19,"type":"utcai","environment":"város, síkság","time_of_day":"nappal","priority":3,"series":"F1","landmarks":["Hard Rock Stadium","ál-kikötő jachtokkal","pálmafák","floridai napfény"],"track_width_m":11,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.14,"y":0.28},{"x":0.3,"y":0.24},{"x":0.46,"y":0.28},{"x":0.56,"y":0.38},{"x":0.52,"y":0.5},{"x":0.44,"y":0.58},{"x":0.48,"y":0.7},{"x":0.62,"y":0.78},{"x":0.76,"y":0.74},{"x":0.86,"y":0.62},{"x":0.84,"y":0.48},{"x":0.72,"y":0.4},{"x":0.58,"y":0.3},{"x":0.42,"y":0.18},{"x":0.26,"y":0.16},{"x":0.16,"y":0.2}]},{"id":"imola","name":"Autodromo Enzo e Dino Ferrari","country":"Olaszország","city":"Imola","length_km":4.909,"corners":19,"type":"állandó","environment":"erdő/hegy, folyópart","time_of_day":"nappal","priority":3,"series":"F1","landmarks":["Tamburello","Acque Minerali","Santerno folyó","olasz dombok és fák","Rivazza"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.16,"y":0.3},{"x":0.32,"y":0.26},{"x":0.46,"y":0.32},{"x":0.54,"y":0.44},{"x":0.48,"y":0.58},{"x":0.54,"y":0.7},{"x":0.68,"y":0.78},{"x":0.82,"y":0.74},{"x":0.86,"y":0.6},{"x":0.76,"y":0.48},{"x":0.62,"y":0.44},{"x":0.52,"y":0.32},{"x":0.38,"y":0.2},{"x":0.22,"y":0.2}]},{"id":"barcelona","name":"Circuit de Barcelona-Catalunya","country":"Spanyolország","city":"Montmeló (Barcelona)","length_km":4.657,"corners":14,"type":"állandó","environment":"síkság, dombos","time_of_day":"nappal","priority":3,"series":"F1","landmarks":["gyors 3-as kanyar","Campsa kanyar","katalán dombok","tesztpálya-hangulat"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.16,"y":0.32},{"x":0.3,"y":0.26},{"x":0.44,"y":0.3},{"x":0.52,"y":0.42},{"x":0.46,"y":0.56},{"x":0.52,"y":0.68},{"x":0.66,"y":0.76},{"x":0.8,"y":0.72},{"x":0.86,"y":0.58},{"x":0.78,"y":0.46},{"x":0.64,"y":0.42},{"x":0.54,"y":0.3},{"x":0.4,"y":0.2},{"x":0.24,"y":0.2}]},{"id":"montreal","name":"Circuit Gilles-Villeneuve","country":"Kanada","city":"Montreal","length_km":4.361,"corners":14,"type":"utcai","environment":"tengerpart/kikötő, sziget","time_of_day":"nappal","priority":3,"series":"F1","landmarks":["Bajnokok Fala","Notre Dame-sziget","Szent Lőrinc folyó","hosszú egyenesek sikánokkal","kaszinóépület"],"track_width_m":11,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.1,"y":0.4},{"x":0.24,"y":0.36},{"x":0.38,"y":0.38},{"x":0.48,"y":0.46},{"x":0.46,"y":0.58},{"x":0.54,"y":0.68},{"x":0.68,"y":0.72},{"x":0.82,"y":0.66},{"x":0.9,"y":0.54},{"x":0.86,"y":0.4},{"x":0.74,"y":0.32},{"x":0.6,"y":0.34},{"x":0.48,"y":0.28},{"x":0.32,"y":0.28},{"x":0.18,"y":0.32}]},{"id":"mexico-city","name":"Autódromo Hermanos Rodríguez","country":"Mexikó","city":"Mexikóváros","length_km":4.304,"corners":17,"type":"állandó","environment":"város, síkság (magaslati)","time_of_day":"nappal","priority":3,"series":"F1","landmarks":["stadionszakasz lelátóval","ritka magaslati levegő","hosszú célegyenes","városi háttér"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.14,"y":0.3},{"x":0.3,"y":0.26},{"x":0.46,"y":0.3},{"x":0.56,"y":0.4},{"x":0.52,"y":0.52},{"x":0.58,"y":0.64},{"x":0.72,"y":0.72},{"x":0.84,"y":0.66},{"x":0.88,"y":0.52},{"x":0.8,"y":0.4},{"x":0.66,"y":0.36},{"x":0.54,"y":0.26},{"x":0.38,"y":0.18},{"x":0.22,"y":0.2}]},{"id":"qatar","name":"Lusail International Circuit","country":"Katar","city":"Lusail (Doha)","length_km":5.419,"corners":16,"type":"állandó","environment":"sivatag","time_of_day":"éjszaka","priority":3,"series":"F1","landmarks":["reflektoros sivatagi éjszaka","gyors, áramló kanyarok","Doha fényei a távolban"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.16,"y":0.3},{"x":0.32,"y":0.24},{"x":0.46,"y":0.3},{"x":0.52,"y":0.44},{"x":0.46,"y":0.58},{"x":0.52,"y":0.7},{"x":0.66,"y":0.78},{"x":0.8,"y":0.74},{"x":0.86,"y":0.6},{"x":0.78,"y":0.46},{"x":0.64,"y":0.42},{"x":0.54,"y":0.3},{"x":0.4,"y":0.18},{"x":0.24,"y":0.18}]},{"id":"le-mans","name":"Circuit de la Sarthe (Le Mans)","country":"Franciaország","city":"Le Mans","length_km":13.626,"corners":38,"type":"állandó","environment":"erdő/hegy, síkság, falvak","time_of_day":"alkony","priority":2,"series":"Le Mans","landmarks":["Mulsanne egyenes sikánokkal","Dunlop-híd","Porsche-kanyarok","Arnage","éjszakai endurance reflektorokkal","falusi utak és erdő"],"track_width_m":13,"elevation":"enyhe szintkülönbség","control_points":[{"x":0.12,"y":0.34},{"x":0.28,"y":0.26},{"x":0.46,"y":0.28},{"x":0.56,"y":0.42},{"x":0.52,"y":0.58},{"x":0.62,"y":0.72},{"x":0.78,"y":0.76},{"x":0.9,"y":0.62},{"x":0.88,"y":0.44},{"x":0.76,"y":0.3},{"x":0.6,"y":0.18},{"x":0.4,"y":0.14},{"x":0.22,"y":0.2}]},{"id":"daytona","name":"Daytona International Speedway (ovál)","country":"USA","city":"Daytona Beach, Florida","length_km":4.023,"corners":4,"type":"ovál","environment":"tengerpart/kikötő, síkság","time_of_day":"alkony","priority":2,"series":"NASCAR","landmarks":["31 fokos döntött kanyarok","tri-ovál célegyenes","hatalmas lelátók","Daytona 500 hangulat","pálmafák"],"track_width_m":18,"elevation":"31° döntés","control_points":[{"x":0.1,"y":0.5},{"x":0.16,"y":0.3},{"x":0.32,"y":0.16},{"x":0.52,"y":0.12},{"x":0.72,"y":0.16},{"x":0.86,"y":0.3},{"x":0.9,"y":0.5},{"x":0.86,"y":0.7},{"x":0.72,"y":0.84},{"x":0.52,"y":0.88},{"x":0.32,"y":0.84},{"x":0.16,"y":0.7}]},{"id":"nurburgring-gt","name":"Nürburgring Nordschleife (GT rövidített)","country":"Németország","city":"Nürburg (Eifel)","length_km":20.832,"corners":73,"type":"állandó","environment":"erdő/hegy","time_of_day":"nappal","priority":2,"series":"Gran Turismo","landmarks":["Zöld Pokol erdei emelkedőkkel","Karussell döntött beton kanyar","ködös Eifel-hegység","vár a dombtetőn","hosszú, hullámzó szakaszok"],"track_width_m":13,"elevation":"nagy szintkülönbség","control_points":[{"x":0.14,"y":0.34},{"x":0.28,"y":0.24},{"x":0.44,"y":0.26},{"x":0.54,"y":0.38},{"x":0.5,"y":0.54},{"x":0.6,"y":0.68},{"x":0.76,"y":0.72},{"x":0.88,"y":0.6},{"x":0.86,"y":0.42},{"x":0.74,"y":0.28},{"x":0.58,"y":0.16},{"x":0.38,"y":0.14},{"x":0.22,"y":0.2}]},{"id":"qiddiya","name":"Qiddiya Speed Park","country":"Szaúd-Arábia","city":"Qiddiya (Rijád mellett)","length_km":7.2,"corners":21,"type":"állandó","environment":"sivatag, sziklafal, szórakoztató negyed, vízpark","time_of_day":"éjszaka","priority":1,"series":"F1","landmarks":["emelt Blade kanyar LED-oldallal","Tuwaiq sziklafal fényvetítéssel","világító gyűrű","hullámvasút a pálya mellett","vízpark medencékkel","íves LED-stadiontető","tűzijáték és lézerfények","terasz-lelátók tömeggel"],"track_width_m":14,"elevation":"meredek emelkedők, emelt szakasz","control_points":[{"x":0.1,"y":0.42},{"x":0.24,"y":0.3},{"x":0.42,"y":0.24},{"x":0.58,"y":0.28},{"x":0.66,"y":0.4},{"x":0.6,"y":0.52},{"x":0.68,"y":0.64},{"x":0.82,"y":0.68},{"x":0.9,"y":0.56},{"x":0.86,"y":0.4},{"x":0.74,"y":0.3},{"x":0.62,"y":0.18},{"x":0.46,"y":0.12},{"x":0.28,"y":0.14},{"x":0.14,"y":0.24},{"x":0.08,"y":0.34}]}]};
 const APEX_ALPEN={id:"apex-alpen",name:"APEX Alpenring",country:"Ausztria (kitalált)",
   city:"Alpenring",length_km:4.35,corners:14,type:"állandó",
   environment:"erdő/hegy",time_of_day:"aranyóra",priority:0,series:"APEX",
@@ -1069,7 +1069,7 @@ function grandstandCine(o){
   crowd.position.set(0,1.9+rows*.56,-rows*1.17+5.4);
   crowd.rotation.x=-Math.atan2(rows*1.12,rows*2.35)+.06;g.add(crowd);
   const roof=new THREE.Mesh(kitBox(o.w+5,.4,rows*2.5),
-    new THREE.MeshStandardMaterial({color:0x39434e,roughness:.5,metalness:.45,emissive:0x141a20,emissiveIntensity:.6}));
+    new THREE.MeshStandardMaterial({color:0x66727e,roughness:.55,metalness:.35,emissive:0x2a333c,emissiveIntensity:.75}));
   roof.position.set(0,3.4+rows*1.12,-rows*1.12);roof.rotation.x=.09;g.add(roof);
   const trim=new THREE.Mesh(kitBox(o.w+5,.34,.34),
     new THREE.MeshBasicMaterial({color:o.trim||0xff3b1f}));
@@ -2076,6 +2076,384 @@ function buildBakuCinematic(){
 }
 
 
+/* ===== Qiddiya Speed Park cinematic (2026-12-18 iteráció) =====
+   László referencia-képei/videói alapján: Tuwaiq sziklafal vetítéssel,
+   világító Blade-gyűrű, emelt LED-oldalfalú szakasz, hullámvasút a pálya
+   fölött, tűzijáték, lézerek, vízpark, íves LED-stadiontető, terasz-lelátók.
+   Saját feliratok/márkák, valós logó nem másolva. Taxonómia: épület/
+   landmark, fény/lézer, effektek/tűzijáték, környezet/szikla, tömeg. */
+function tuwaiqCliff(){
+  const g=new THREE.Group();g.name="tuwaiqCliff";
+  const tex=canvasTex(1024,384,(x,w,h)=>{
+    const gr=x.createLinearGradient(0,0,0,h);
+    gr.addColorStop(0,"#2e2018");gr.addColorStop(.5,"#46301f");
+    gr.addColorStop(1,"#241812");x.fillStyle=gr;x.fillRect(0,0,w,h);
+    const r=rng(2024);
+    for(let i=0;i<46;i++){ // rétegzett kőzet sávok
+      const y=r()*h;x.fillStyle=`rgba(${120+r()*90|0},${80+r()*55|0},${48+r()*30|0},${.25+r()*.4})`;
+      x.beginPath();x.moveTo(0,y);
+      for(let px=0;px<=w;px+=64)x.lineTo(px,y+Math.sin(px*.01+i)*7+(r()-.5)*9);
+      x.lineTo(w,y+5+r()*15);x.lineTo(0,y+5+r()*15);x.closePath();x.fill();}
+    for(let i=0;i<2600;i++){x.fillStyle=`rgba(0,0,0,${r()*.3})`;
+      x.fillRect(r()*w,r()*h,2.4,2.4);}
+    // fényvetítés a sziklafalra: színes foltok + saját felirat
+    const cols=["rgba(55,224,139,.30)","rgba(55,200,224,.30)",
+      "rgba(255,79,163,.26)","rgba(255,180,0,.26)"];
+    for(let i=0;i<9;i++){const cx=r()*w,cy=h*.25+r()*h*.6,rad=90+r()*190;
+      const rg=x.createRadialGradient(cx,cy,8,cx,cy,rad);
+      rg.addColorStop(0,cols[i%4]);rg.addColorStop(1,"rgba(0,0,0,0)");
+      x.fillStyle=rg;x.fillRect(cx-rad,cy-rad,rad*2,rad*2);}
+    x.textAlign="center";x.shadowColor="#37e08b";x.shadowBlur=26;
+    x.fillStyle="rgba(190,255,220,.92)";x.font="900 86px Arial";
+    x.fillText("A P E X",w*.5,h*.46);
+    x.shadowColor="#37c8e0";x.fillStyle="rgba(190,240,255,.9)";
+    x.font="700 40px Arial";x.fillText("S P E E D   P A R K",w*.5,h*.62);
+  },2,1);
+  const mat=new THREE.MeshStandardMaterial({map:tex,emissive:0xffffff,
+    emissiveMap:tex,emissiveIntensity:.20,roughness:1});
+  const geo=new THREE.PlaneGeometry(1700,260,72,14);
+  const pos=geo.attributes.position,r=rng(777);
+  for(let i=0;i<pos.count;i++){
+    const px=pos.getX(i),py=pos.getY(i),t=(py+115)/230;
+    pos.setZ(i,Math.sin(px*.012)*26+Math.sin(px*.037+2)*13+(r()-.5)*7);
+    pos.setY(i,py+Math.sin(px*.006+1)*34*t);}
+  geo.computeVertexNormals();
+  const wall=new THREE.Mesh(geo,mat);wall.position.y=96;g.add(wall);
+  const skirt=new THREE.Mesh(new THREE.CylinderGeometry(760,820,26,40,1,true),
+    new THREE.MeshStandardMaterial({color:0x5e4630,roughness:1,
+      emissive:0x2a1c10,emissiveIntensity:.4,side:THREE.DoubleSide}));
+  skirt.position.y=4;g.add(skirt);
+  return g;
+}
+function bladeRing(){
+  const g=new THREE.Group();g.name="bladeRing";
+  const ringMat=new THREE.MeshBasicMaterial({color:0x8a7aff});
+  ringMat.color.multiplyScalar(1.7);
+  const ring2Mat=new THREE.MeshBasicMaterial({color:0xff4fa3});
+  ring2Mat.color.multiplyScalar(1.55);
+  for(const [rad,tube,mat,zo] of [[58,2.6,ringMat,0],[52,1.7,ring2Mat,5],
+      [64,1.3,ring2Mat,-5]]){
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(rad,tube,12,90),mat);
+    ring.position.set(0,74,zo);g.add(ring);}
+  // LED-pontok a gyűrűn
+  const dots=new THREE.InstancedMesh(new THREE.SphereGeometry(.72,8,6),
+    new THREE.MeshBasicMaterial({color:0xffffff}),72);
+  const col=new THREE.Color();
+  for(let i=0;i<72;i++){const a=i/72*Math.PI*2;
+    dummy.position.set(Math.cos(a)*58,74+Math.sin(a)*58,0);
+    dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);dummy.updateMatrix();
+    dots.setMatrixAt(i,dummy.matrix);
+    dots.setColorAt(i,col.setHSL((i/72+.62)%1,.9,.68).multiplyScalar(1.8));}
+  g.add(dots);
+  // támasztó pilonok + talapzat (koncerthelyszín a gyűrű alatt)
+  const steel=new THREE.MeshStandardMaterial({color:0x39424e,roughness:.35,
+    metalness:.75,emissive:0x37c8e0,emissiveIntensity:.22});
+  for(const sx of[-34,34]){const leg=new THREE.Mesh(kitBox(5,52,5),steel);
+    leg.position.set(sx,26,0);leg.rotation.z=sx<0?.34:-.34;g.add(leg);}
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(46,54,15,36),
+    skinMat(facadeSkin(2049,{lit:.85,rows:4,cols:36,warm:"#ffe2b0",
+      top:"#3a2c4e",bottom:"#1c1428"}),1.15));
+  base.position.y=7.5;g.add(base);
+  const sign=neonSignMesh("VELTRA ARENA","#b49aff",52,6);
+  sign.position.set(0,18,47);g.add(sign);
+  // lézersugarak a gyűrű közepéből
+  const beams=new THREE.Group();beams.position.y=74;g.add(beams);
+  for(let i=0;i<8;i++){
+    const bm=new THREE.MeshBasicMaterial({color:i%2?0x37e08b:0x37c8e0,
+      transparent:true,opacity:.30,blending:THREE.AdditiveBlending,
+      depthWrite:false,side:THREE.DoubleSide});
+    const cone=new THREE.Mesh(new THREE.ConeGeometry(7,190,10,1,true),bm);
+    cone.position.y=95;const holder=new THREE.Group();
+    holder.rotation.z=.62;holder.rotation.y=i/8*Math.PI*2;
+    holder.add(cone);beams.add(holder);}
+  cinematicAnims.push((t,dt)=>{
+    beams.rotation.y+=dt*(cinematicLow?.08:.22);
+    const hue=(.72+Math.sin(t*.24)*.14);
+    ringMat.color.setHSL(hue,.85,.66).multiplyScalar(1.7);
+    ring2Mat.color.setHSL((hue+.16)%1,.85,.62).multiplyScalar(1.55);});
+  return g;
+}
+function elevatedLedFascia(f0,f1){
+  // emelt szakasz LED-oldalfala a pálya két oldalán, saját felirattal
+  const tex=canvasTex(1024,128,(x,w,h)=>{
+    const gr=x.createLinearGradient(0,0,w,0);
+    gr.addColorStop(0,"#061c4e");gr.addColorStop(.5,"#0e5e8e");
+    gr.addColorStop(1,"#3a1e6e");x.fillStyle=gr;x.fillRect(0,0,w,h);
+    x.fillStyle="rgba(255,255,255,.16)";
+    for(let i=0;i<26;i++)x.fillRect(i*42,0,3,h);
+    x.textAlign="center";x.textBaseline="middle";
+    x.shadowColor="#ffffff";x.shadowBlur=18;x.fillStyle="#ffffff";
+    x.font="900 62px Arial";
+    x.fillText("APEX  ·  JÁTSSZ ÉLVE  ·  VELTRA SPEED",w/2,h/2+2);
+  },6,1);
+  const mat=new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide});
+  mat.color.setScalar(1.35);
+  for(const sgn of[-1,1]){
+    const steps=42,pos=[],uv=[],idx=[];
+    for(let k=0;k<=steps;k++){
+      const f=f0+(f1-f0)*k/steps,sm=sampleAt(trackLen*f);
+      const off=sgn*(ROAD_W/2+2.1);
+      const top=sm.pos.clone().addScaledVector(sm.side,off);
+      pos.push(top.x,sm.pos.y+1.1,top.z, top.x,sm.pos.y-13,top.z);
+      uv.push(k/steps*6,1, k/steps*6,0);
+      if(k<steps){const a=k*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+    geo.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+    geo.setIndex(idx);geo.computeVertexNormals();
+    const mesh=new THREE.Mesh(geo,mat);mesh.name="ledFascia";envGroup.add(mesh);
+    // támasztó oszlopok a deck alá
+    for(let k=0;k<=10;k++){
+      const f=f0+(f1-f0)*k/10,sm=sampleAt(trackLen*f);
+      const p=sm.pos.clone().addScaledVector(sm.side,sgn*(ROAD_W/2+3.4));
+      const col=new THREE.Mesh(new THREE.CylinderGeometry(1.5,2.1,26,10),
+        new THREE.MeshStandardMaterial({color:0x4a5462,roughness:.4,
+          metalness:.7,emissive:0x37c8e0,emissiveIntensity:.18}));
+      col.position.set(p.x,sm.pos.y-13,p.z);envGroup.add(col);}}
+  cinematicAnims.push((t,dt)=>{if(!cinematicLow)tex.offset.x-=dt*.045;});
+}
+function rollerCoaster(){
+  const g=new THREE.Group();g.name="rollerCoaster";
+  const pts=[[-230,8,-40],[-180,64,-24],[-120,96,-6],[-58,44,8],[0,26,14],
+    [58,78,6],[116,108,-8],[172,52,-22],[228,14,-36],[268,44,-70],
+    [210,84,-104],[120,60,-118],[20,92,-108],[-90,58,-116],[-190,80,-96],
+    [-252,36,-70]].map(p=>new THREE.Vector3(p[0],p[1],p[2]));
+  const curve=new THREE.CatmullRomCurve3(pts,true,"catmullrom",.5);
+  const railMat=new THREE.MeshStandardMaterial({color:0x2ee6c8,roughness:.3,
+    metalness:.6,emissive:0x18b898,emissiveIntensity:.85});
+  for(const zo of[-1.1,1.1]){
+    const shifted=pts.map(p=>new THREE.Vector3(p.x,p.y,p.z+zo));
+    const c2=new THREE.CatmullRomCurve3(shifted,true,"catmullrom",.5);
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(c2,220,.34,6,true),railMat));}
+  const tieMat=new THREE.MeshStandardMaterial({color:0xd8dee6,roughness:.4,
+    metalness:.7,emissive:0x8a9ab0,emissiveIntensity:.25});
+  const ties=new THREE.InstancedMesh(kitBox(.5,.4,3.1),tieMat,150);
+  for(let i=0;i<150;i++){const u=i/150,p=curve.getPointAt(u),
+      tan=curve.getTangentAt(u);
+    dummy.position.copy(p);dummy.position.y-=.55;
+    dummy.rotation.set(0,Math.atan2(tan.x,tan.z),0);
+    dummy.scale.set(1,1,1);dummy.updateMatrix();ties.setMatrixAt(i,dummy.matrix);}
+  dummy.rotation.set(0,0,0);g.add(ties);
+  const supMat=new THREE.MeshStandardMaterial({color:0xe8ecf2,roughness:.35,
+    metalness:.65,emissive:0x37c8e0,emissiveIntensity:.16});
+  for(let i=0;i<26;i++){const p=curve.getPointAt(i/26);
+    if(p.y<12)continue;
+    const sup=new THREE.Mesh(new THREE.CylinderGeometry(.8,1.2,p.y,8),supMat);
+    sup.position.set(p.x,p.y/2,p.z);g.add(sup);}
+  // mozgó szerelvény világító kocsikkal
+  const train=new THREE.Group();g.add(train);
+  const carCols=[0xff4fa3,0xffb400,0x37c8e0,0x37e08b,0xb49aff,0xff5a3c];
+  const cars=[];
+  for(let i=0;i<6;i++){
+    const car=new THREE.Mesh(kitBox(3.4,1.7,5.4),
+      new THREE.MeshStandardMaterial({color:carCols[i],roughness:.3,
+        metalness:.4,emissive:carCols[i],emissiveIntensity:.75}));
+    train.add(car);cars.push(car);}
+  let u0=.12;
+  cinematicAnims.push((t,dt)=>{
+    u0=(u0+dt*(cinematicLow?.012:.03))%1;
+    cars.forEach((car,i)=>{
+      const u=((u0-i*.0062)%1+1)%1,p=curve.getPointAt(u),
+        tan=curve.getTangentAt(u);
+      car.position.copy(p);car.position.y+=1.25;
+      car.rotation.set(0,Math.atan2(tan.x,tan.z),0);
+      car.rotateX(-Math.asin(THREE.MathUtils.clamp(tan.y,-1,1))*.8);});});
+  return g;
+}
+function fireworksShow(anchors){
+  const bursts=[];
+  const cols=[0xff4fa3,0xffd23c,0x37c8e0,0x37e08b,0xb49aff,0xff5a3c,0xffffff];
+  anchors.forEach((a,ai)=>{
+    const per=cinematicLow?130:280;
+    const geo=new THREE.BufferGeometry();
+    const pos=new Float32Array(per*3),vel=[];
+    const r=rng(5000+ai*131);
+    for(let i=0;i<per;i++){
+      const th=r()*Math.PI*2,ph=Math.acos(2*r()-1),sp=17+r()*21;
+      vel.push([Math.sin(ph)*Math.cos(th)*sp,Math.cos(ph)*sp*.92,
+        Math.sin(ph)*Math.sin(th)*sp]);}
+    geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+    const mat=new THREE.PointsMaterial({color:cols[ai%cols.length],size:1.9,
+      transparent:true,opacity:0,blending:THREE.AdditiveBlending,
+      depthWrite:false});
+    mat.color.multiplyScalar(1.9);
+    const points=new THREE.Points(geo,mat);points.name="fireworks";
+    points.position.copy(a);envGroup.add(points);
+    bursts.push({geo,mat,vel,per,phase:ai*1.37%4.6,period:4.6+ai*.53,
+      base:a.clone()});});
+  cinematicAnims.push((t)=>{
+    for(const b of bursts){
+      const lt=((t+b.phase)%b.period)/b.period;
+      const pos=b.geo.attributes.position;
+      if(lt<.14){ // felszálló rakéta
+        const k=lt/.14;
+        for(let i=0;i<b.per;i++)
+          pos.setXYZ(i,(i%5-2)*.5,-46*(1-k)+(i%7)*.6,(i%3-1)*.5);
+        b.mat.opacity=.95;}
+      else{const k=(lt-.14)/.62;
+        if(k>1){b.mat.opacity=0;}
+        else{const tt=k*2.6;
+          for(let i=0;i<b.per;i++){const v=b.vel[i];
+            pos.setXYZ(i,v[0]*tt,v[1]*tt-9.5*tt*tt*.5,v[2]*tt);}
+          b.mat.opacity=Math.max(0,1-k)*.98;}}
+      pos.needsUpdate=true;}});
+}
+function waterPark(){
+  const g=new THREE.Group();g.name="waterPark";
+  const poolMat=new THREE.MeshStandardMaterial({color:0x18c8e0,roughness:.06,
+    metalness:.35,emissive:0x0e7e9e,emissiveIntensity:.85});
+  const deckMat=new THREE.MeshStandardMaterial({color:0xcbb894,roughness:.95});
+  const deck=new THREE.Mesh(new THREE.CylinderGeometry(96,102,3,36),deckMat);
+  deck.position.y=1.5;deck.receiveShadow=true;g.add(deck);
+  [[-38,-16,44,26],[30,20,52,30],[42,-34,34,22],[-14,42,40,20]].forEach(
+    ([px,pz,w,d])=>{
+      const pool=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1.6,30),poolMat);
+      pool.scale.set(w/2,1,d/2);pool.position.set(px,3.4,pz);g.add(pool);
+      const rim=new THREE.Mesh(new THREE.TorusGeometry(1,.16,6,36),
+        new THREE.MeshBasicMaterial({color:0x9fe8ff}));
+      rim.material.color.multiplyScalar(1.6);
+      rim.rotation.x=Math.PI/2;rim.scale.set(w/2,d/2,1);
+      rim.position.set(px,4.25,pz);g.add(rim);});
+  // mesterséges sziklahegy vízeséssel
+  const rock=new THREE.Mesh(new THREE.ConeGeometry(30,52,9),
+    new THREE.MeshStandardMaterial({color:0xa84a34,roughness:1,flatShading:true,
+      emissive:0x5e2014,emissiveIntensity:.35}));
+  rock.position.set(6,26,-6);rock.castShadow=true;g.add(rock);
+  const fallMat=new THREE.MeshBasicMaterial({color:0x7ad8ff,transparent:true,
+    opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false,
+    side:THREE.DoubleSide});
+  for(let i=0;i<4;i++){const a=i/4*Math.PI*2+.5;
+    const fall=new THREE.Mesh(new THREE.PlaneGeometry(4.5,40),fallMat);
+    fall.position.set(6+Math.cos(a)*19,24,-6+Math.sin(a)*19);
+    fall.rotation.y=-a+Math.PI/2;fall.rotation.x=.22;g.add(fall);}
+  // színes csúszdák csőként
+  const slideCols=[0xff4fa3,0xffb400,0x37e08b,0xb49aff];
+  for(let i=0;i<4;i++){const a=i/4*Math.PI*2+.9;
+    const pts=[new THREE.Vector3(6,46,-6),
+      new THREE.Vector3(6+Math.cos(a)*26,34,-6+Math.sin(a)*26),
+      new THREE.Vector3(6+Math.cos(a+.8)*40,20,-6+Math.sin(a+.8)*40),
+      new THREE.Vector3(6+Math.cos(a)*52,6,-6+Math.sin(a)*52)];
+    const curve=new THREE.CatmullRomCurve3(pts);
+    const slide=new THREE.Mesh(new THREE.TubeGeometry(curve,40,1.5,8),
+      new THREE.MeshStandardMaterial({color:slideCols[i],roughness:.35,
+        emissive:slideCols[i],emissiveIntensity:.5}));
+    g.add(slide);}
+  const sign=neonSignMesh("LAGUNA PARK","#37c8e0",46,5.6);
+  sign.position.set(0,13,88);g.add(sign);
+  return g;
+}
+function ledStadium(){
+  const g=new THREE.Group();g.name="ledStadium";
+  const tex=canvasTex(1024,256,(x,w,h)=>{
+    const gr=x.createLinearGradient(0,0,w,0);
+    gr.addColorStop(0,"#123a8e");gr.addColorStop(.35,"#37c8e0");
+    gr.addColorStop(.62,"#ff4fa3");gr.addColorStop(1,"#ffb400");
+    x.fillStyle=gr;x.fillRect(0,0,w,h);
+    x.fillStyle="rgba(6,10,30,.55)";
+    for(let y=8;y<h;y+=17)x.fillRect(0,y,w,5);
+    x.textAlign="center";x.shadowColor="#ffffff";x.shadowBlur=20;
+    x.fillStyle="#ffffff";x.font="900 72px Arial";
+    x.fillText("VELTRA FESTIVAL",w/2,h*.58);
+  },3,1);
+  const shellMat=new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide});
+  shellMat.color.setScalar(1.3);
+  const shell=new THREE.Mesh(
+    new THREE.CylinderGeometry(88,88,150,36,1,true,-.72,1.44),shellMat);
+  shell.rotation.z=Math.PI/2;shell.rotation.y=Math.PI/2;
+  shell.scale.set(1,.52,1);shell.position.y=34;g.add(shell);
+  const bowl=new THREE.Mesh(new THREE.CylinderGeometry(64,50,26,30),
+    skinMat(facadeSkin(2063,{lit:.8,rows:5,cols:40,warm:"#ffe2b0",
+      top:"#4a3a5e",bottom:"#241a30"}),1.05));
+  bowl.scale.z=.72;bowl.position.y=13;g.add(bowl);
+  const pylonMat=new THREE.MeshStandardMaterial({color:0x8a94a4,roughness:.35,
+    metalness:.75,emissive:0xff4fa3,emissiveIntensity:.25});
+  for(const sx of[-52,52])for(const sz of[-26,26]){
+    const py=new THREE.Mesh(new THREE.CylinderGeometry(2.2,3.4,58,10),pylonMat);
+    py.position.set(sx*.82,29,sz);py.rotation.z=sx<0?.42:-.42;g.add(py);}
+  cinematicAnims.push((t,dt)=>{if(!cinematicLow)tex.offset.x+=dt*.02;});
+  return g;
+}
+function buildQiddiyaCinematic(){
+  screenVenue="APEX SPEED PARK · SIVATAG";
+  // fénycsíkok a pálya szélén (türkiz / magenta)
+  for(const sgn of[-1,1]){
+    const stripMat=new THREE.MeshBasicMaterial(
+      {color:sgn<0?0x37e0c8:0xff4fa3});
+    stripMat.color.multiplyScalar(1.5);
+    const strip=ribbon(sgn*(ROAD_W/2+1.85),.22,.03,stripMat,10);
+    strip.receiveShadow=false;}
+  // Tuwaiq sziklafal háttérben, több szegmensben
+  placeOnTrack(tuwaiqCliff(),.30,-780);
+  placeOnTrack(tuwaiqCliff(),.72,-820);
+  placeOnTrack(tuwaiqCliff(),.02,860);
+  // hero landmarkok
+  placeOnTrack(bladeRing(),.10,-185);
+  placeOnTrack(rollerCoaster(),.34,120);
+  placeOnTrack(waterPark(),.56,-140);
+  placeOnTrack(ledStadium(),.78,150);
+  placeOnTrack(ferrisWheel(54),.90,-120);
+  elevatedLedFascia(.045,.20);
+  elevatedLedFascia(.62,.74);
+  // szórakoztató negyed épületei saját feliratokkal
+  placeOnTrack(hotelTower({w:54,h:66,d:28,seed:2077,podium:true,
+    edge:0x37e0c8,verticalEdge:true,sign:"VELTRA",signColor:"#37e0c8",
+    signVertical:true,glow:1.05,
+    skin:{top:"#3a2c4e",bottom:"#1c1428",warm:"#ffe2b0",lit:.72,cols:17,
+      rows:24}}),.18,74);
+  placeOnTrack(hotelTower({w:48,h:84,d:26,seed:2089,podium:true,
+    edge:0xff4fa3,sign:"MIRAGE BAY",signColor:"#ff4fa3",glow:1.0,
+    skin:{top:"#2c2440",bottom:"#161020",warm:"#ffd9a0",lit:.68,cols:15,
+      rows:30}}),.26,-76);
+  placeOnTrack(curvedTower({r:46,h:62,seed:2099,sign:"NORDWALD",
+    logoColor:"#37e08b",fin:0x1e6e5e}),.44,-92);
+  placeOnTrack(hotelTower({w:58,h:58,d:28,seed:2111,podium:true,
+    edge:0xffb400,verticalEdge:true,sign:"ALPENRING",signColor:"#ffb400",
+    glow:1.0,skin:{top:"#34284a",bottom:"#1a1226",warm:"#ffe2b0",lit:.7,
+      cols:18,rows:21}}),.66,-78);
+  placeOnTrack(hotelTower({w:44,h:96,d:25,seed:2129,edge:0x37c8e0,
+    verticalEdge:true,sign:"APEX TOWER",signColor:"#37c8e0",glow:1.05,
+    skin:{top:"#2a3450",bottom:"#141c2e",warm:"#cfe8ff",lit:.66,cols:14,
+      rows:34}}),.84,-74);
+  placeOnTrack(hotelTower({w:50,h:72,d:26,seed:2141,podium:true,
+    edge:0xb49aff,sign:"LAGUNA",signColor:"#b49aff",glow:1.0,
+    skin:{top:"#3c2a44",bottom:"#1e1424",warm:"#ffe2b0",lit:.7,cols:16,
+      rows:26}}),.96,76);
+  // terasz-lelátók tömeggel, kivetítők, hidak
+  placeOnTrack(grandstandCine({w:116,rows:14,seed:2153,trim:0x37e0c8,
+    banner:"APEX SPEED PARK  ·  ÉJSZAKAI NAGYDÍJ",bannerBg:"#0a2e2a"}),.02,48);
+  placeOnTrack(grandstandCine({w:100,rows:13,seed:2161,trim:0xff4fa3,
+    banner:"VELTRA  ·  BLADE KANYAR",bannerBg:"#2e0e22"}),.14,-50);
+  placeOnTrack(grandstandCine({w:104,rows:13,seed:2179,trim:0xffb400,
+    banner:"LAGUNA  ·  APEX",bannerBg:"#2a2008"}),.50,50);
+  placeOnTrack(grandstandCine({w:108,rows:14,seed:2197,trim:0x37c8e0,
+    banner:"FESZTIVÁL TERASZ  ·  APEX",bannerBg:"#0a2432"}),.70,-50);
+  placeOnTrack(bigScreen("ÉLŐ",30,17),.06,-38);
+  placeOnTrack(bigScreen("IDŐMÉRŐ",28,16),.30,40);
+  placeOnTrack(bigScreen("ÉLŐ",28,16),.54,-40);
+  placeOnTrack(bigScreen("IDŐMÉRŐ",26,15),.82,38);
+  for(const f of[.22,.46,.88]){
+    const sm=sampleAt(trackLen*f),
+      bridge=pedBridge("APEX  ·  SPEED PARK","#37e0c8");
+    bridge.position.copy(sm.pos);bridge.position.y=sm.pos.y;
+    bridge.rotation.y=Math.atan2(sm.tan.x,sm.tan.z);
+    envGroup.add(bridge);}
+  palmRows([
+    {f0:.0,f1:.34,off:-(ROAD_W/2+8.5),step:.007},
+    {f0:.0,f1:.34,off:(ROAD_W/2+8.5),step:.007},
+    {f0:.40,f1:.72,off:-(ROAD_W/2+8),step:.008},
+    {f0:.40,f1:.72,off:(ROAD_W/2+8),step:.008},
+    {f0:.76,f1:.99,off:(ROAD_W/2+8.5),step:.008}]);
+  paintedAsphalt("SPEED PARK",.03,44,"#ffffff","APEX ÉJSZAKAI NAGYDÍJ");
+  paintedAsphalt("BLADE",.12,36,"#b49aff",null);
+  // tűzijáték a landmarkok fölött
+  const fwAnchors=[[.10,-150,150],[.34,120,140],[.56,-140,120],
+    [.78,150,130],[.02,60,120],[.90,-120,140]].map(([f,off,h])=>{
+      const sm=sampleAt(trackLen*f);
+      const p=sm.pos.clone().addScaledVector(sm.side,off);
+      p.y=sm.pos.y+h;return p;});
+  fireworksShow(fwAnchors);
+}
+
 /* ===== Daytona cinematic (2026-12-18 iteráció) =====
    Speedway: tri-ovál lelátófal, döntött kanyarok (banks), pontozótorony,
    infield tó + garázsok, pálmasorok. Külső oldal előjele signedCurv-ből. */
@@ -2160,6 +2538,261 @@ function buildDaytonaCinematic(){
   envStats.bankMaxDeg=Math.round(Math.max(...banks.map(Math.abs))*180/Math.PI);
 }
 
+
+/* ===== Le Mans cinematic (2026-12-18 iteracio) =====
+   Sarthe-identitas generikus erdo helyett: francia falvak kohazakkal es
+   templomtoronnyal, ives VELTRA-hid, Mulsanne nyarfa-fasor +
+   reflektoroszlopok (ejszakai endurance), oriaserek, lelatok,
+   kivetitok, gyalogoshidak, festett aszfaltfeliratok. Sajat markak. */
+function prismRoof(w,h,d,mat){
+  const hw=w/2,hd=d/2;
+  const v=[[-hw,0,-hd],[hw,0,-hd],[0,h,-hd],[-hw,0,hd],[hw,0,hd],[0,h,hd]];
+  const idx=[0,2,1, 3,4,5, 0,3,5,0,5,2, 1,2,5,1,5,4, 0,1,4,0,4,3];
+  const pos=[];for(const i of idx)pos.push(v[i][0],v[i][1],v[i][2]);
+  const g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  const uv=[];for(let i=0;i<idx.length;i++)uv.push((i%3)/2,Math.floor(i/3)%2);
+  g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+  g.computeVertexNormals();
+  const m=new THREE.Mesh(g,mat);m.castShadow=true;return m;
+}
+function frenchHouseSkin(seed,wall,shutter){
+  const r=rng(seed);
+  return canvasTex(256,256,(x,w,h)=>{
+    x.fillStyle=wall;x.fillRect(0,0,w,h);
+    for(let i=0;i<1400;i++){x.fillStyle="rgba(90,75,55,"+(r()*.16)+")";
+      x.fillRect(r()*w,r()*h,3,2);}
+    x.strokeStyle="rgba(80,66,48,.35)";x.lineWidth=1;
+    for(let j=0;j<h;j+=18){x.beginPath();x.moveTo(0,j+r()*3);x.lineTo(w,j+r()*3);x.stroke();}
+    for(let row=0;row<2;row++)for(let col=0;col<3;col++){
+      const wx=28+col*78,wy=34+row*104;
+      x.fillStyle=shutter;x.fillRect(wx-13,wy,11,58);x.fillRect(wx+34,wy,11,58);
+      x.fillStyle="rgba(0,0,0,.25)";
+      for(let k=0;k<6;k++){x.fillRect(wx-13,wy+6+k*9,11,2);x.fillRect(wx+34,wy+6+k*9,11,2);}
+      const lit=r()<.42;
+      x.fillStyle=lit?"#ffd9a0":"#2c4258";x.fillRect(wx,wy,32,58);
+      x.fillStyle="rgba(255,255,255,.5)";x.fillRect(wx,wy,32,3);
+      x.fillStyle="#f2ead8";x.fillRect(wx-3,wy-4,38,4);x.fillRect(wx-3,wy+58,38,4);
+      x.fillStyle="#7a3a3a";x.fillRect(wx-2,wy+62,36,7);
+      for(let k=0;k<7;k++){x.fillStyle=["#d84a5a","#e8e4da","#e0a52e"][k%3];
+        x.beginPath();x.arc(wx+3+k*5,wy+62,2.6,0,7);x.fill();}
+    }
+    x.fillStyle="rgba(60,48,34,.5)";x.fillRect(0,h-12,w,12);
+  },1,1);
+}
+function frenchHouse(o){
+  const g=new THREE.Group();g.name="frHouse";
+  const tex=frenchHouseSkin(o.seed,o.wall,o.shutter);
+  const body=new THREE.Mesh(kitBox(o.w,o.h,o.d),
+    new THREE.MeshStandardMaterial({map:tex,emissive:0xffffff,emissiveMap:tex,
+      emissiveIntensity:.34,roughness:.88}));
+  body.position.y=o.h/2;body.castShadow=true;body.receiveShadow=true;g.add(body);
+  const roof=prismRoof(o.w+1.4,o.h*.52,o.d+1.4,
+    new THREE.MeshStandardMaterial({color:o.roof,roughness:.82,flatShading:true}));
+  roof.position.y=o.h;g.add(roof);
+  if(o.sign){const sign=neonSignMesh(o.sign,o.signColor||"#ffd9a0",
+      Math.min(o.w*.9,13),2.1);
+    sign.position.set(0,o.h-1.5,o.d/2+.3);g.add(sign);}
+  return g;
+}
+function villageChurch(){
+  const g=new THREE.Group();g.name="church";
+  const stone=new THREE.MeshStandardMaterial({color:0xc9b896,roughness:.9});
+  const nave=new THREE.Mesh(kitBox(13,9,26),stone);
+  nave.position.y=4.5;nave.castShadow=true;g.add(nave);
+  const roof=prismRoof(14.5,5.5,27.5,
+    new THREE.MeshStandardMaterial({color:0x3d4a5c,roughness:.8,flatShading:true}));
+  roof.position.y=9;g.add(roof);
+  const tower=new THREE.Mesh(kitBox(6.5,24,6.5),stone);
+  tower.position.set(0,12,14);tower.castShadow=true;g.add(tower);
+  const clock=new THREE.Mesh(new THREE.CircleGeometry(2.1,24),
+    new THREE.MeshBasicMaterial({map:canvasTex(128,128,(x,w,h)=>{
+      x.fillStyle="#f2ead8";x.beginPath();x.arc(64,64,60,0,7);x.fill();
+      x.strokeStyle="#2c3540";x.lineWidth=6;x.stroke();
+      x.lineWidth=7;x.lineCap="round";
+      x.beginPath();x.moveTo(64,64);x.lineTo(64,26);x.stroke();
+      x.beginPath();x.moveTo(64,64);x.lineTo(92,78);x.stroke();
+    },1,1)}));
+  clock.position.set(0,19,17.35);g.add(clock);
+  const spire=new THREE.Mesh(new THREE.ConeGeometry(4.6,13,4),
+    new THREE.MeshStandardMaterial({color:0x2e3d52,roughness:.75,flatShading:true}));
+  spire.position.set(0,30.5,14);spire.rotation.y=Math.PI/4;g.add(spire);
+  const winMat=new THREE.MeshStandardMaterial({color:0x1a2430,
+    emissive:0xffc46b,emissiveIntensity:1.15,roughness:.3});
+  for(const sx of[-1,1])for(let i=0;i<3;i++){
+    const win=new THREE.Mesh(kitBox(.25,4.6,1.7),winMat);
+    win.position.set(sx*6.6,4.8,-8+i*8);g.add(win);}
+  return g;
+}
+function enduranceBridge(label){
+  const g=new THREE.Group();g.name="enduranceBridge";
+  const span=ROAD_W+30;
+  const steel=new THREE.MeshStandardMaterial({color:0x24403a,roughness:.45,metalness:.55});
+  const trimMat=new THREE.MeshBasicMaterial({color:0xffd23c});
+  trimMat.color.multiplyScalar(1.55);
+  for(const sx of[-1,1]){
+    const pier=new THREE.Mesh(kitBox(5,11,9),steel);
+    pier.position.set(sx*(span/2-1),5.5,0);pier.castShadow=true;g.add(pier);}
+  const segs=8;
+  for(let i=0;i<segs;i++){
+    const t0=i/segs,t1=(i+1)/segs;
+    const x0=-span/2+t0*span,x1=-span/2+t1*span;
+    const y0=10.6+Math.sin(t0*Math.PI)*3.4,y1=10.6+Math.sin(t1*Math.PI)*3.4;
+    const len=Math.hypot(x1-x0,y1-y0)+.25;
+    const seg=new THREE.Mesh(kitBox(len,1.15,7.6),steel);
+    seg.position.set((x0+x1)/2,(y0+y1)/2,0);
+    seg.rotation.z=Math.atan2(y1-y0,x1-x0);seg.castShadow=true;g.add(seg);
+    for(const sz of[-1,1]){
+      const rail=new THREE.Mesh(kitBox(len,.32,.32),trimMat);
+      rail.position.set((x0+x1)/2,(y0+y1)/2+1.55,sz*3.65);
+      rail.rotation.z=seg.rotation.z;g.add(rail);
+}}
+  for(const sz of[-1,1]){
+    const banner=new THREE.Mesh(new THREE.PlaneGeometry(span*.86,3.1),
+      new THREE.MeshBasicMaterial({map:cineBannerTex(label,"#12332c","#ffd23c"),
+        side:THREE.DoubleSide}));
+    banner.material.color.setScalar(1.35);
+    banner.position.set(0,12.35,sz*3.95);
+    if(sz<0)banner.rotation.y=Math.PI;
+    g.add(banner);}
+  return g;
+}
+function buildLeMansCinematic(clearZones){
+  screenVenue="LE MANS · 24H ENDURANCE";
+  const reserve=(f,off,r)=>{const sm=sampleAt(trackLen*f);
+    clearZones.push({x:sm.pos.x+sm.side.x*off,z:sm.pos.z+sm.side.z*off,r:r});};
+  const walls=["#e6dbc4","#dcc7a4","#efe4ce","#d8c2a8","#e9d8bc"];
+  const shutters=["#3d6b5c","#4a6a8a","#7a4a3a","#5c7a4a","#6b5a8a"];
+  const roofs=[0x3d4a5c,0x6b4238,0x4a4238,0x7a4a3a,0x35424e];
+  let houses=0;
+  const village=(f0,side,count,signs)=>{
+    for(let i=0;i<count;i++){
+      const f=f0+i*.0072;
+      const off=side*(ROAD_W/2+24+(i%3)*7);
+      const h=frenchHouse({w:11+(i%4)*2.2,h:7.5+(i%3)*1.6,d:9+(i%2)*2,
+        seed:2100+Math.floor(f0*10000)+i*17,
+        wall:walls[i%walls.length],shutter:shutters[i%shutters.length],
+        roof:roofs[i%roofs.length],
+        sign:signs&&signs[i]?signs[i]:null,signColor:"#ffd9a0"});
+      placeOnTrack(h,f,off);houses++;
+      reserve(f,off,17);
+    }
+  };
+  // Falvak: Mulsanne vege, Arnage, Veltra-kanyarok elott, cel elott
+  village(.545,-1,7,[null,"CAFE SARTHE",null,null,"BOULANGERIE",null,null]);
+  village(.552,1,6,[null,null,"HOTEL DU CIRCUIT",null,null,"RESTAURANT"]);
+  village(.665,-1,6,[null,"ARNAGE",null,null,null,null]);
+  village(.672,1,5,[null,null,null,"CAFE",null]);
+  village(.795,-1,5,[null,null,null,null,null]);
+  village(.925,1,6,[null,"LE MANS",null,null,"CAFE SARTHE",null]);
+  const church1=villageChurch();placeOnTrack(church1,.578,-(ROAD_W/2+44));
+  reserve(.578,-(ROAD_W/2+44),30);
+  const church2=villageChurch();placeOnTrack(church2,.695,(ROAD_W/2+46));
+  reserve(.695,(ROAD_W/2+46),30);
+  // Ives hid a celseyegyenes utan + gyalogoshidak
+  {const sm=sampleAt(trackLen*.045),br=enduranceBridge("VELTRA · LE MANS 24H");
+   br.position.copy(sm.pos);br.position.y=sm.pos.y;
+   br.rotation.y=Math.atan2(sm.tan.x,sm.tan.z);envGroup.add(br);}
+  for(const f of[.36,.76]){
+    const sm=sampleAt(trackLen*f),bridge=pedBridge("APEX · LE MANS","#ffd23c");
+    bridge.position.copy(sm.pos);bridge.position.y=sm.pos.y;
+    bridge.rotation.y=Math.atan2(sm.tan.x,sm.tan.z);envGroup.add(bridge);}
+  // Oriaserek a rajt szektorban
+  placeOnTrack(ferrisWheel(40),.075,-(ROAD_W/2+82));
+  reserve(.075,-(ROAD_W/2+82),58);
+  // Lelatok
+  [[.16,1,"TERTRE ROUGE · APEX","#14240f",0x37e08b],
+   [.64,-1,"ARNAGE · VELTRA","#241a08",0xffb400],
+   [.845,1,"VELTRA-KANYAROK","#0c1a2e",0x37c8e0],
+   [.94,-1,"LE MANS 24H · APEX","#12332c",0xffd23c]].forEach(([f,side,banner,bg,trim],i)=>{
+    placeOnTrack(grandstandCine({w:104,rows:10,seed:1401+i*11,trim:trim,
+      banner:banner,bannerBg:bg}),f,side*(ROAD_W/2+46));
+    reserve(f,side*(ROAD_W/2+46),52);});
+  // Kivetitok
+  placeOnTrack(bigScreen("ÉLŐ",28,16),.20,-(ROAD_W/2+26));
+  placeOnTrack(bigScreen("IDŐMÉRŐ",28,16),.48,(ROAD_W/2+26));
+  placeOnTrack(bigScreen("ÉLŐ",28,16),.72,-(ROAD_W/2+26));
+  placeOnTrack(bigScreen("IDŐMÉRŐ",26,15),.90,(ROAD_W/2+26));
+  // Mulsanne nyarfa-fasor mindket oldalon (instanced)
+  const poplarSpots=[];
+  for(let f=.235;f<=.435;f+=.0062)for(const sgn of[-1,1]){
+    const sm=sampleAt(trackLen*f);
+    const off=sgn*(ROAD_W/2+13.5);
+    poplarSpots.push({x:sm.pos.x+sm.side.x*off,y:sm.pos.y,
+      z:sm.pos.z+sm.side.z*off,s:.92+((poplarSpots.length*37)%10)/26,
+      rot:poplarSpots.length*2.399});}
+  const pTrunks=new THREE.InstancedMesh(
+    new THREE.CylinderGeometry(.16,.28,6.8,7),
+    new THREE.MeshStandardMaterial({color:0x5c4632,roughness:.95}),
+    poplarSpots.length);
+  const pCrowns=new THREE.InstancedMesh(
+    new THREE.IcosahedronGeometry(1.9,1),
+    new THREE.MeshStandardMaterial({color:0xffffff,roughness:.92,flatShading:true}),
+    poplarSpots.length*2);
+  {const col=new THREE.Color();let ci=0;
+   poplarSpots.forEach((sp,i)=>{
+     dummy.position.set(sp.x,sp.y+3.4*sp.s,sp.z);
+     dummy.rotation.set(0,sp.rot,0);dummy.scale.setScalar(sp.s);
+     dummy.updateMatrix();pTrunks.setMatrixAt(i,dummy.matrix);
+     for(const [yy,ss] of [[8.6,1],[12.2,.68]]){
+       dummy.position.set(sp.x,sp.y+yy*sp.s,sp.z);
+       dummy.rotation.set(0,sp.rot+yy,0);
+       dummy.scale.set(ss*sp.s,2.15*ss*sp.s,ss*sp.s);
+       dummy.updateMatrix();pCrowns.setMatrixAt(ci,dummy.matrix);
+       pCrowns.setColorAt(ci,col.setHSL(.29+((i*13)%10)*.006,.48,.24+((i*7)%10)*.012));
+       ci++;}});
+   pCrowns.count=ci;}
+  pTrunks.castShadow=true;pCrowns.castShadow=true;
+  envGroup.add(pTrunks);envGroup.add(pCrowns);
+  dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
+  // Reflektoroszlopok a Mulsanne menten (ejszakai endurance)
+  const floodSpots=[];
+  for(let f=.24;f<=.44;f+=.025)for(const sgn of[-1,1]){
+    const sm=sampleAt(trackLen*f),off=sgn*(ROAD_W/2+10.5);
+    floodSpots.push({x:sm.pos.x+sm.side.x*off,y:sm.pos.y,
+      z:sm.pos.z+sm.side.z*off,rot:Math.atan2(sm.tan.x,sm.tan.z)});}
+  const fPoles=new THREE.InstancedMesh(
+    new THREE.CylinderGeometry(.14,.22,17,7),
+    new THREE.MeshStandardMaterial({color:0x39424c,roughness:.5,metalness:.6}),
+    floodSpots.length);
+  const fHeads=new THREE.InstancedMesh(kitBox(2.6,1.1,.5),
+    new THREE.MeshStandardMaterial({color:0x111111,emissive:0xfff0cd,
+      emissiveIntensity:2.6,roughness:.4}),
+    floodSpots.length);
+  floodHeads.push(fHeads.material);
+  floodSpots.forEach((sp,i)=>{
+    dummy.position.set(sp.x,sp.y+8.5,sp.z);
+    dummy.rotation.set(0,sp.rot,0);dummy.scale.set(1,1,1);
+    dummy.updateMatrix();fPoles.setMatrixAt(i,dummy.matrix);
+    dummy.position.set(sp.x,sp.y+17.2,sp.z);
+    dummy.updateMatrix();fHeads.setMatrixAt(i,dummy.matrix);});
+  envGroup.add(fPoles);envGroup.add(fHeads);
+  dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
+  // Kofal-szakaszok a falvak elott (instanced)
+  const wallSpots=[];
+  for(const [f0,f1,sgn] of [[.54,.60,-1],[.545,.595,1],[.66,.71,-1],[.92,.965,1]]){
+    for(let f=f0;f<=f1;f+=.0042){
+      const sm=sampleAt(trackLen*f),off=sgn*(ROAD_W/2+8.6);
+      wallSpots.push({x:sm.pos.x+sm.side.x*off,y:sm.pos.y,
+        z:sm.pos.z+sm.side.z*off,rot:Math.atan2(sm.tan.x,sm.tan.z)});}}
+  const stoneWalls=new THREE.InstancedMesh(kitBox(1.1,1.5,9.5),
+    new THREE.MeshStandardMaterial({color:0xb8a888,roughness:.95}),
+    wallSpots.length);
+  wallSpots.forEach((sp,i)=>{
+    dummy.position.set(sp.x,sp.y+.75,sp.z);
+    dummy.rotation.set(0,sp.rot,0);dummy.scale.set(1,1,1);
+    dummy.updateMatrix();stoneWalls.setMatrixAt(i,dummy.matrix);});
+  stoneWalls.castShadow=true;stoneWalls.receiveShadow=true;
+  envGroup.add(stoneWalls);
+  dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
+  // Festett aszfaltfeliratok
+  paintedAsphalt("LE MANS",.028,42,"#ffffff","24H ENDURANCE");
+  paintedAsphalt("MULSANNE",.315,40,"#ffd7de",null);
+  paintedAsphalt("ARNAGE",.655,36,"#ffffff",null);
+  envStats.lemans={houses:houses,churches:2,poplars:poplarSpots.length,
+    floodPylons:floodSpots.length,stoneWallSegments:wallSpots.length};
+}
+
 function buildCityEnv(def,kind){
   const r=rng(trackSeed(def.id)^0x9e37);
   const env=def.environment||"",lm=(def.landmarks||[]).join(" ");
@@ -2214,10 +2847,15 @@ function buildCityEnv(def,kind){
     "daytona":{skip:.99,off:90,offR:60,hBase:8,hVar:16,neon:.05},
     "monaco":{skip:.58,off:20,offR:40,hBase:17,hVar:52,neon:.08},
     "abu-dhabi":{skip:.62,off:24,offR:52,hBase:24,hVar:88,neon:.3},
+    "qiddiya":{skip:.87,off:38,offR:56,hBase:12,hVar:30,neon:.30},
     "neon-city":{skip:.08,off:12,offR:38,hBase:30,hVar:120,neon:.55}}[def.id]
     ||{skip:.34,off:17,offR:46,hBase:26,hVar:105,neon:.16};
-  const landmarkAnchors=(def.id==="monaco"||def.id==="abu-dhabi"||def.id==="singapore"||def.id==="baku")?
-    (def.id==="baku"?
+  const landmarkAnchors=(def.id==="monaco"||def.id==="abu-dhabi"||def.id==="singapore"||def.id==="baku"||def.id==="qiddiya")?
+    (def.id==="qiddiya"?
+     [[.10,-150,110],[.34,120,150],[.56,-140,120],[.78,150,110],[.90,-120,80],
+      [.18,74,60],[.26,-76,60],[.44,-92,72],[.66,-78,62],[.84,-74,60],[.96,76,60],
+      [.02,48,64],[.14,-50,60],[.50,50,60],[.70,-50,62]]
+     :def.id==="baku"?
      [[.16,-110,96],[.60,58,40],[.72,-52,52],[.34,-66,52],[.86,66,54],
       [.96,84,64],[.48,76,60],[.06,56,54],[.26,-54,54],[.44,-86,66],
       [.68,58,54],[.80,-54,56],[.92,-54,52],[.02,44,58],[.52,-44,54],[.90,44,56]]
@@ -2350,6 +2988,7 @@ function buildCityEnv(def,kind){
   if(id==="singapore")buildSingaporeCinematic();
   if(id==="baku")buildBakuCinematic();
   if(id==="daytona")buildDaytonaCinematic();
+  if(id==="qiddiya")buildQiddiyaCinematic();
   if(id==="monaco"){
 
     // alagút íves tetővel + belső fények
@@ -2764,6 +3403,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
   }else{
     buildCityEnv(def,kind);
   }
+  if(def.id==="le-mans")buildLeMansCinematic(clearZones);
 /* Korlátok + gumifal (instanced) */
 {
   const railMat=new THREE.MeshStandardMaterial({color:0xd7dee6,roughness:.48,metalness:.28,envMapIntensity:.7,emissive:0x59636c,emissiveIntensity:.85});
