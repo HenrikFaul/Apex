@@ -1,0 +1,2182 @@
+{
+  "version": 1,
+  "description": "APEX Motorsport pálya-adatbázis. control_points: normalizált (0..1) zárt hurok menetirányban; Catmull-Rom spline-nal pályaközépvonal építhető, length_km-re skálázva. A pontok nyilvános pályatérképek alapján közelítettek, nem mérnöki pontosságúak.",
+  "coordinate_system": "x: kelet, y: észak, normalizált 0..1; a játékban x*scale, z=-y*scale javasolt",
+  "tracks": [
+    {
+      "id": "monaco",
+      "name": "Circuit de Monaco",
+      "country": "Monaco",
+      "city": "Monte Carlo",
+      "length_km": 3.337,
+      "corners": 19,
+      "type": "utcai",
+      "environment": "tengerpart/kikötő, város/felhőkarcoló",
+      "time_of_day": "nappal",
+      "priority": 1,
+      "series": "F1",
+      "landmarks": [
+        "kikötő jachtokkal",
+        "alagút",
+        "Casino tér",
+        "Fairmont hajszálkanyar",
+        "uszoda-sikán",
+        "sziklás domboldal lakótornyokkal",
+        "Sainte Dévote",
+        "Tabac",
+        "Rascasse"
+      ],
+      "track_width_m": 11,
+      "elevation": "meredek városi emelkedők",
+      "control_points": [
+        {
+          "x": 0.08,
+          "y": 0.46
+        },
+        {
+          "x": 0.11,
+          "y": 0.56
+        },
+        {
+          "x": 0.24,
+          "y": 0.62
+        },
+        {
+          "x": 0.37,
+          "y": 0.66
+        },
+        {
+          "x": 0.57,
+          "y": 0.69
+        },
+        {
+          "x": 0.47,
+          "y": 0.64
+        },
+        {
+          "x": 0.39,
+          "y": 0.6
+        },
+        {
+          "x": 0.59,
+          "y": 0.54
+        },
+        {
+          "x": 0.83,
+          "y": 0.46
+        },
+        {
+          "x": 0.93,
+          "y": 0.43
+        },
+        {
+          "x": 0.8,
+          "y": 0.35
+        },
+        {
+          "x": 0.63,
+          "y": 0.29
+        },
+        {
+          "x": 0.37,
+          "y": 0.31
+        },
+        {
+          "x": 0.17,
+          "y": 0.37
+        }
+      ]
+    },
+    {
+      "id": "las-vegas",
+      "name": "Las Vegas Strip Circuit",
+      "country": "USA",
+      "city": "Las Vegas",
+      "length_km": 6.201,
+      "corners": 17,
+      "type": "utcai",
+      "environment": "város/felhőkarcoló, sivatag",
+      "time_of_day": "éjszaka",
+      "priority": 1,
+      "series": "F1",
+      "landmarks": [
+        "Las Vegas Strip neonokkal",
+        "Sphere-gömb LED-felülettel",
+        "kaszinótornyok",
+        "hosszú egyenesek derékszögű kanyarokkal",
+        "óriáskerék",
+        "sivatagi háttérhegyek"
+      ],
+      "track_width_m": 11,
+      "elevation": "enyhe szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.12,
+          "y": 0.2
+        },
+        {
+          "x": 0.4,
+          "y": 0.18
+        },
+        {
+          "x": 0.62,
+          "y": 0.18
+        },
+        {
+          "x": 0.78,
+          "y": 0.22
+        },
+        {
+          "x": 0.88,
+          "y": 0.38
+        },
+        {
+          "x": 0.84,
+          "y": 0.62
+        },
+        {
+          "x": 0.7,
+          "y": 0.78
+        },
+        {
+          "x": 0.5,
+          "y": 0.74
+        },
+        {
+          "x": 0.42,
+          "y": 0.6
+        },
+        {
+          "x": 0.3,
+          "y": 0.62
+        },
+        {
+          "x": 0.2,
+          "y": 0.48
+        },
+        {
+          "x": 0.14,
+          "y": 0.34
+        }
+      ]
+    },
+    {
+      "id": "abu-dhabi",
+      "name": "Yas Marina Circuit",
+      "country": "Egyesült Arab Emírségek",
+      "city": "Abu Dhabi (Yas-sziget)",
+      "length_km": 5.281,
+      "corners": 16,
+      "type": "állandó",
+      "environment": "tengerpart/kikötő, sivatag",
+      "time_of_day": "alkony",
+      "priority": 1,
+      "series": "F1",
+      "landmarks": [
+        "világító W Hotel épület a pálya fölött",
+        "kikötő jachtokkal",
+        "alkonyatból éjszakába futó verseny",
+        "Ferrari World piros tető",
+        "pálmafák és reflektorok"
+      ],
+      "track_width_m": 13,
+      "elevation": "enyhe szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.15,
+          "y": 0.45
+        },
+        {
+          "x": 0.22,
+          "y": 0.65
+        },
+        {
+          "x": 0.36,
+          "y": 0.78
+        },
+        {
+          "x": 0.52,
+          "y": 0.76
+        },
+        {
+          "x": 0.7,
+          "y": 0.8
+        },
+        {
+          "x": 0.86,
+          "y": 0.7
+        },
+        {
+          "x": 0.88,
+          "y": 0.5
+        },
+        {
+          "x": 0.76,
+          "y": 0.36
+        },
+        {
+          "x": 0.6,
+          "y": 0.38
+        },
+        {
+          "x": 0.48,
+          "y": 0.28
+        },
+        {
+          "x": 0.34,
+          "y": 0.3
+        },
+        {
+          "x": 0.24,
+          "y": 0.36
+        }
+      ]
+    },
+    {
+      "id": "singapore",
+      "name": "Marina Bay Street Circuit",
+      "country": "Szingapúr",
+      "city": "Marina Bay",
+      "length_km": 4.94,
+      "corners": 19,
+      "type": "utcai",
+      "environment": "város/felhőkarcoló, tengerpart/kikötő",
+      "time_of_day": "éjszaka",
+      "priority": 1,
+      "series": "F1",
+      "landmarks": [
+        "Marina Bay felhőkarcolók éjszaka",
+        "Marina Bay Sands hajó-tető",
+        "Singapore Flyer óriáskerék",
+        "Esplanade kupolák",
+        "híd a pálya fölött",
+        "reflektoros éjszakai verseny"
+      ],
+      "track_width_m": 11,
+      "elevation": "enyhe szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.14,
+          "y": 0.3
+        },
+        {
+          "x": 0.42,
+          "y": 0.26
+        },
+        {
+          "x": 0.6,
+          "y": 0.34
+        },
+        {
+          "x": 0.58,
+          "y": 0.5
+        },
+        {
+          "x": 0.68,
+          "y": 0.62
+        },
+        {
+          "x": 0.84,
+          "y": 0.66
+        },
+        {
+          "x": 0.88,
+          "y": 0.8
+        },
+        {
+          "x": 0.72,
+          "y": 0.86
+        },
+        {
+          "x": 0.52,
+          "y": 0.82
+        },
+        {
+          "x": 0.4,
+          "y": 0.7
+        },
+        {
+          "x": 0.26,
+          "y": 0.66
+        },
+        {
+          "x": 0.16,
+          "y": 0.5
+        }
+      ]
+    },
+    {
+      "id": "baku",
+      "name": "Baku City Circuit",
+      "country": "Azerbajdzsán",
+      "city": "Baku",
+      "length_km": 6.003,
+      "corners": 20,
+      "type": "utcai",
+      "environment": "város/felhőkarcoló, tengerpart/kikötő",
+      "time_of_day": "nappal",
+      "priority": 1,
+      "series": "F1",
+      "landmarks": [
+        "középkori várfal szűk várnegyedi szakasz",
+        "2,2 km hosszú célegyenes",
+        "Flame Towers lángtornyok",
+        "Kaszpi-tenger partja",
+        "Szűz-torony",
+        "modern felhőkarcolók"
+      ],
+      "track_width_m": 11,
+      "elevation": "enyhe szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.08,
+          "y": 0.24
+        },
+        {
+          "x": 0.26,
+          "y": 0.22
+        },
+        {
+          "x": 0.44,
+          "y": 0.22
+        },
+        {
+          "x": 0.6,
+          "y": 0.24
+        },
+        {
+          "x": 0.72,
+          "y": 0.3
+        },
+        {
+          "x": 0.78,
+          "y": 0.42
+        },
+        {
+          "x": 0.74,
+          "y": 0.54
+        },
+        {
+          "x": 0.64,
+          "y": 0.6
+        },
+        {
+          "x": 0.58,
+          "y": 0.7
+        },
+        {
+          "x": 0.48,
+          "y": 0.78
+        },
+        {
+          "x": 0.4,
+          "y": 0.74
+        },
+        {
+          "x": 0.38,
+          "y": 0.64
+        },
+        {
+          "x": 0.3,
+          "y": 0.58
+        },
+        {
+          "x": 0.24,
+          "y": 0.48
+        },
+        {
+          "x": 0.26,
+          "y": 0.38
+        },
+        {
+          "x": 0.18,
+          "y": 0.3
+        },
+        {
+          "x": 0.1,
+          "y": 0.28
+        }
+      ]
+    },
+    {
+      "id": "hungaroring",
+      "name": "Hungaroring",
+      "country": "Magyarország",
+      "city": "Mogyoród (Budapest mellett)",
+      "length_km": 4.381,
+      "corners": 14,
+      "type": "állandó",
+      "environment": "erdő/hegy, dombos síkság",
+      "time_of_day": "nappal",
+      "priority": 1,
+      "series": "F1",
+      "landmarks": [
+        "dombos, kanyargós vonalvezetés",
+        "magyar zászló és lelátók",
+        "Mogyoród dombjai",
+        "poros, technikás középső szektor",
+        "célegyenes lejtővel"
+      ],
+      "track_width_m": 13,
+      "elevation": "közepes dombok",
+      "control_points": [
+        {
+          "x": 0.14,
+          "y": 0.4
+        },
+        {
+          "x": 0.42,
+          "y": 0.38
+        },
+        {
+          "x": 0.58,
+          "y": 0.44
+        },
+        {
+          "x": 0.6,
+          "y": 0.6
+        },
+        {
+          "x": 0.5,
+          "y": 0.72
+        },
+        {
+          "x": 0.58,
+          "y": 0.84
+        },
+        {
+          "x": 0.76,
+          "y": 0.86
+        },
+        {
+          "x": 0.88,
+          "y": 0.72
+        },
+        {
+          "x": 0.84,
+          "y": 0.52
+        },
+        {
+          "x": 0.7,
+          "y": 0.42
+        },
+        {
+          "x": 0.56,
+          "y": 0.3
+        },
+        {
+          "x": 0.36,
+          "y": 0.26
+        },
+        {
+          "x": 0.2,
+          "y": 0.3
+        }
+      ]
+    },
+    {
+      "id": "spa",
+      "name": "Circuit de Spa-Francorchamps",
+      "country": "Belgium",
+      "city": "Stavelot (Ardennek)",
+      "length_km": 7.004,
+      "corners": 19,
+      "type": "állandó",
+      "environment": "erdő/hegy",
+      "time_of_day": "nappal",
+      "priority": 2,
+      "series": "F1",
+      "landmarks": [
+        "Eau Rouge–Raidillon emelkedő",
+        "ardennes-i erdő",
+        "Kemmel-egyenes",
+        "Pouhon dupla balos",
+        "Blanchimont",
+        "ködös hegyi időjárás"
+      ],
+      "track_width_m": 13,
+      "elevation": "nagy szintkülönbség, Eau Rouge",
+      "control_points": [
+        {
+          "x": 0.2,
+          "y": 0.16
+        },
+        {
+          "x": 0.34,
+          "y": 0.2
+        },
+        {
+          "x": 0.4,
+          "y": 0.32
+        },
+        {
+          "x": 0.36,
+          "y": 0.46
+        },
+        {
+          "x": 0.42,
+          "y": 0.58
+        },
+        {
+          "x": 0.54,
+          "y": 0.66
+        },
+        {
+          "x": 0.68,
+          "y": 0.68
+        },
+        {
+          "x": 0.8,
+          "y": 0.62
+        },
+        {
+          "x": 0.86,
+          "y": 0.5
+        },
+        {
+          "x": 0.8,
+          "y": 0.38
+        },
+        {
+          "x": 0.68,
+          "y": 0.3
+        },
+        {
+          "x": 0.54,
+          "y": 0.28
+        },
+        {
+          "x": 0.44,
+          "y": 0.18
+        },
+        {
+          "x": 0.32,
+          "y": 0.1
+        },
+        {
+          "x": 0.22,
+          "y": 0.1
+        }
+      ]
+    },
+    {
+      "id": "silverstone",
+      "name": "Silverstone Circuit",
+      "country": "Nagy-Britannia",
+      "city": "Silverstone",
+      "length_km": 5.891,
+      "corners": 18,
+      "type": "állandó",
+      "environment": "síkság",
+      "time_of_day": "nappal",
+      "priority": 2,
+      "series": "F1",
+      "landmarks": [
+        "Maggotts–Becketts–Chapel gyors szekvencia",
+        "Copse",
+        "Stowe",
+        "régi repülőtér hangárok",
+        "BRDC épület"
+      ],
+      "track_width_m": 13,
+      "elevation": "enyhe szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.16,
+          "y": 0.3
+        },
+        {
+          "x": 0.3,
+          "y": 0.26
+        },
+        {
+          "x": 0.44,
+          "y": 0.3
+        },
+        {
+          "x": 0.52,
+          "y": 0.42
+        },
+        {
+          "x": 0.48,
+          "y": 0.56
+        },
+        {
+          "x": 0.56,
+          "y": 0.68
+        },
+        {
+          "x": 0.7,
+          "y": 0.74
+        },
+        {
+          "x": 0.84,
+          "y": 0.7
+        },
+        {
+          "x": 0.88,
+          "y": 0.56
+        },
+        {
+          "x": 0.8,
+          "y": 0.44
+        },
+        {
+          "x": 0.66,
+          "y": 0.4
+        },
+        {
+          "x": 0.58,
+          "y": 0.28
+        },
+        {
+          "x": 0.44,
+          "y": 0.18
+        },
+        {
+          "x": 0.28,
+          "y": 0.16
+        },
+        {
+          "x": 0.18,
+          "y": 0.2
+        }
+      ]
+    },
+    {
+      "id": "monza",
+      "name": "Autodromo Nazionale Monza",
+      "country": "Olaszország",
+      "city": "Monza",
+      "length_km": 5.793,
+      "corners": 11,
+      "type": "állandó",
+      "environment": "erdő/hegy, síkság",
+      "time_of_day": "nappal",
+      "priority": 2,
+      "series": "F1",
+      "landmarks": [
+        "Sebesség Temploma",
+        "Rettifilo sikán",
+        "Curva Grande",
+        "Lesmo kanyarok",
+        "Ascari sikán",
+        "Parabolica",
+        "királyi park fái",
+        "régi beton döntött ovál"
+      ],
+      "track_width_m": 13,
+      "elevation": "enyhe szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.14,
+          "y": 0.3
+        },
+        {
+          "x": 0.38,
+          "y": 0.24
+        },
+        {
+          "x": 0.62,
+          "y": 0.26
+        },
+        {
+          "x": 0.8,
+          "y": 0.36
+        },
+        {
+          "x": 0.86,
+          "y": 0.54
+        },
+        {
+          "x": 0.78,
+          "y": 0.72
+        },
+        {
+          "x": 0.64,
+          "y": 0.86
+        },
+        {
+          "x": 0.46,
+          "y": 0.84
+        },
+        {
+          "x": 0.34,
+          "y": 0.7
+        },
+        {
+          "x": 0.22,
+          "y": 0.58
+        },
+        {
+          "x": 0.15,
+          "y": 0.44
+        },
+        {
+          "x": 0.14,
+          "y": 0.36
+        }
+      ]
+    },
+    {
+      "id": "suzuka",
+      "name": "Suzuka Circuit",
+      "country": "Japán",
+      "city": "Suzuka",
+      "length_km": 5.807,
+      "corners": 18,
+      "type": "állandó",
+      "environment": "síkság, város",
+      "time_of_day": "nappal",
+      "priority": 2,
+      "series": "F1",
+      "landmarks": [
+        "nyolcas alakú vonalvezetés felüljáróval",
+        "Esses gyors szekvencia",
+        "Degner kanyarok",
+        "Spoon Curve",
+        "130R",
+        "óriáskerék"
+      ],
+      "track_width_m": 13,
+      "elevation": "enyhe szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.16,
+          "y": 0.24
+        },
+        {
+          "x": 0.3,
+          "y": 0.22
+        },
+        {
+          "x": 0.42,
+          "y": 0.28
+        },
+        {
+          "x": 0.48,
+          "y": 0.4
+        },
+        {
+          "x": 0.44,
+          "y": 0.52
+        },
+        {
+          "x": 0.52,
+          "y": 0.62
+        },
+        {
+          "x": 0.66,
+          "y": 0.66
+        },
+        {
+          "x": 0.8,
+          "y": 0.62
+        },
+        {
+          "x": 0.88,
+          "y": 0.5
+        },
+        {
+          "x": 0.84,
+          "y": 0.36
+        },
+        {
+          "x": 0.72,
+          "y": 0.28
+        },
+        {
+          "x": 0.6,
+          "y": 0.32
+        },
+        {
+          "x": 0.52,
+          "y": 0.44
+        },
+        {
+          "x": 0.4,
+          "y": 0.52
+        },
+        {
+          "x": 0.28,
+          "y": 0.48
+        },
+        {
+          "x": 0.18,
+          "y": 0.38
+        }
+      ]
+    },
+    {
+      "id": "interlagos",
+      "name": "Autódromo José Carlos Pace (Interlagos)",
+      "country": "Brazília",
+      "city": "São Paulo",
+      "length_km": 4.309,
+      "corners": 15,
+      "type": "állandó",
+      "environment": "város, dombos",
+      "time_of_day": "nappal",
+      "priority": 2,
+      "series": "F1",
+      "landmarks": [
+        "Senna S kanyar",
+        "dombos, óramutatóval ellentétes kör",
+        "tó a pálya mellett",
+        "favela és városi háttér",
+        "Junção emelkedő"
+      ],
+      "track_width_m": 13,
+      "elevation": "dombos",
+      "control_points": [
+        {
+          "x": 0.18,
+          "y": 0.3
+        },
+        {
+          "x": 0.32,
+          "y": 0.26
+        },
+        {
+          "x": 0.46,
+          "y": 0.3
+        },
+        {
+          "x": 0.54,
+          "y": 0.42
+        },
+        {
+          "x": 0.48,
+          "y": 0.54
+        },
+        {
+          "x": 0.38,
+          "y": 0.6
+        },
+        {
+          "x": 0.4,
+          "y": 0.72
+        },
+        {
+          "x": 0.54,
+          "y": 0.8
+        },
+        {
+          "x": 0.68,
+          "y": 0.78
+        },
+        {
+          "x": 0.8,
+          "y": 0.7
+        },
+        {
+          "x": 0.84,
+          "y": 0.56
+        },
+        {
+          "x": 0.76,
+          "y": 0.44
+        },
+        {
+          "x": 0.62,
+          "y": 0.4
+        },
+        {
+          "x": 0.5,
+          "y": 0.3
+        },
+        {
+          "x": 0.34,
+          "y": 0.2
+        },
+        {
+          "x": 0.2,
+          "y": 0.22
+        }
+      ]
+    },
+    {
+      "id": "cota",
+      "name": "Circuit of the Americas",
+      "country": "USA",
+      "city": "Austin, Texas",
+      "length_km": 5.513,
+      "corners": 20,
+      "type": "állandó",
+      "environment": "síkság, dombos",
+      "time_of_day": "nappal",
+      "priority": 2,
+      "series": "F1",
+      "landmarks": [
+        "meredek emelkedő az 1-es kanyarhoz",
+        "Esses szekvencia",
+        "kilátótorony",
+        "texasi dombok",
+        "hosszú hátsó egyenes"
+      ],
+      "track_width_m": 13,
+      "elevation": "meredek 1-es kanyar",
+      "control_points": [
+        {
+          "x": 0.14,
+          "y": 0.36
+        },
+        {
+          "x": 0.28,
+          "y": 0.4
+        },
+        {
+          "x": 0.38,
+          "y": 0.52
+        },
+        {
+          "x": 0.36,
+          "y": 0.64
+        },
+        {
+          "x": 0.44,
+          "y": 0.74
+        },
+        {
+          "x": 0.58,
+          "y": 0.78
+        },
+        {
+          "x": 0.72,
+          "y": 0.74
+        },
+        {
+          "x": 0.84,
+          "y": 0.64
+        },
+        {
+          "x": 0.86,
+          "y": 0.5
+        },
+        {
+          "x": 0.78,
+          "y": 0.38
+        },
+        {
+          "x": 0.64,
+          "y": 0.34
+        },
+        {
+          "x": 0.52,
+          "y": 0.26
+        },
+        {
+          "x": 0.38,
+          "y": 0.24
+        },
+        {
+          "x": 0.24,
+          "y": 0.28
+        }
+      ]
+    },
+    {
+      "id": "zandvoort",
+      "name": "Circuit Zandvoort",
+      "country": "Hollandia",
+      "city": "Zandvoort",
+      "length_km": 4.259,
+      "corners": 14,
+      "type": "állandó",
+      "environment": "tengerpart/kikötő, dűnék",
+      "time_of_day": "nappal",
+      "priority": 2,
+      "series": "F1",
+      "landmarks": [
+        "döntött kanyarok (Arie Luyendyk)",
+        "Északi-tenger partja",
+        "homokdűnék",
+        "Tarzanbocht",
+        "narancssárga lelátók"
+      ],
+      "track_width_m": 13,
+      "elevation": "döntött kanyarok",
+      "control_points": [
+        {
+          "x": 0.16,
+          "y": 0.32
+        },
+        {
+          "x": 0.3,
+          "y": 0.28
+        },
+        {
+          "x": 0.44,
+          "y": 0.32
+        },
+        {
+          "x": 0.52,
+          "y": 0.44
+        },
+        {
+          "x": 0.46,
+          "y": 0.56
+        },
+        {
+          "x": 0.52,
+          "y": 0.68
+        },
+        {
+          "x": 0.66,
+          "y": 0.76
+        },
+        {
+          "x": 0.8,
+          "y": 0.72
+        },
+        {
+          "x": 0.86,
+          "y": 0.58
+        },
+        {
+          "x": 0.78,
+          "y": 0.46
+        },
+        {
+          "x": 0.64,
+          "y": 0.42
+        },
+        {
+          "x": 0.54,
+          "y": 0.3
+        },
+        {
+          "x": 0.4,
+          "y": 0.2
+        },
+        {
+          "x": 0.24,
+          "y": 0.2
+        },
+        {
+          "x": 0.16,
+          "y": 0.24
+        }
+      ]
+    },
+    {
+      "id": "red-bull-ring",
+      "name": "Red Bull Ring",
+      "country": "Ausztria",
+      "city": "Spielberg (Stájerország)",
+      "length_km": 4.318,
+      "corners": 10,
+      "type": "állandó",
+      "environment": "erdő/hegy",
+      "time_of_day": "nappal",
+      "priority": 2,
+      "series": "F1",
+      "landmarks": [
+        "alpesi hegyek",
+        "meredek emelkedő a 3-as kanyarhoz",
+        "óriási bika szobor",
+        "három hosszú egyenes",
+        "zöld stájer dombok"
+      ],
+      "track_width_m": 13,
+      "elevation": "erős emelkedők",
+      "control_points": [
+        {
+          "x": 0.14,
+          "y": 0.3
+        },
+        {
+          "x": 0.3,
+          "y": 0.28
+        },
+        {
+          "x": 0.44,
+          "y": 0.34
+        },
+        {
+          "x": 0.5,
+          "y": 0.48
+        },
+        {
+          "x": 0.44,
+          "y": 0.62
+        },
+        {
+          "x": 0.52,
+          "y": 0.74
+        },
+        {
+          "x": 0.68,
+          "y": 0.8
+        },
+        {
+          "x": 0.82,
+          "y": 0.74
+        },
+        {
+          "x": 0.86,
+          "y": 0.6
+        },
+        {
+          "x": 0.78,
+          "y": 0.46
+        },
+        {
+          "x": 0.62,
+          "y": 0.4
+        },
+        {
+          "x": 0.48,
+          "y": 0.28
+        },
+        {
+          "x": 0.32,
+          "y": 0.18
+        },
+        {
+          "x": 0.18,
+          "y": 0.2
+        }
+      ]
+    },
+    {
+      "id": "bahrain",
+      "name": "Bahrain International Circuit",
+      "country": "Bahrein",
+      "city": "Sakhir",
+      "length_km": 5.412,
+      "corners": 15,
+      "type": "állandó",
+      "environment": "sivatag",
+      "time_of_day": "éjszaka",
+      "priority": 3,
+      "series": "F1",
+      "landmarks": [
+        "sivatagi reflektoros éjszakai verseny",
+        "Sakhir-torony",
+        "homokdűnék",
+        "hosszú egyenesek"
+      ],
+      "track_width_m": 13,
+      "elevation": "enyhe szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.16,
+          "y": 0.3
+        },
+        {
+          "x": 0.32,
+          "y": 0.26
+        },
+        {
+          "x": 0.46,
+          "y": 0.32
+        },
+        {
+          "x": 0.52,
+          "y": 0.46
+        },
+        {
+          "x": 0.46,
+          "y": 0.6
+        },
+        {
+          "x": 0.52,
+          "y": 0.72
+        },
+        {
+          "x": 0.66,
+          "y": 0.8
+        },
+        {
+          "x": 0.8,
+          "y": 0.76
+        },
+        {
+          "x": 0.86,
+          "y": 0.62
+        },
+        {
+          "x": 0.78,
+          "y": 0.48
+        },
+        {
+          "x": 0.64,
+          "y": 0.42
+        },
+        {
+          "x": 0.52,
+          "y": 0.3
+        },
+        {
+          "x": 0.36,
+          "y": 0.18
+        },
+        {
+          "x": 0.2,
+          "y": 0.2
+        }
+      ]
+    },
+    {
+      "id": "jeddah",
+      "name": "Jeddah Corniche Circuit",
+      "country": "Szaúd-Arábia",
+      "city": "Jeddah",
+      "length_km": 6.174,
+      "corners": 27,
+      "type": "utcai",
+      "environment": "tengerpart/kikötő, város",
+      "time_of_day": "éjszaka",
+      "priority": 3,
+      "series": "F1",
+      "landmarks": [
+        "Vörös-tenger partja",
+        "gyors utcai pálya falak között",
+        "éjszakai reflektorok",
+        "corniche sétány"
+      ],
+      "track_width_m": 11,
+      "elevation": "enyhe szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.14,
+          "y": 0.2
+        },
+        {
+          "x": 0.3,
+          "y": 0.18
+        },
+        {
+          "x": 0.46,
+          "y": 0.2
+        },
+        {
+          "x": 0.58,
+          "y": 0.26
+        },
+        {
+          "x": 0.62,
+          "y": 0.38
+        },
+        {
+          "x": 0.56,
+          "y": 0.5
+        },
+        {
+          "x": 0.62,
+          "y": 0.62
+        },
+        {
+          "x": 0.76,
+          "y": 0.68
+        },
+        {
+          "x": 0.88,
+          "y": 0.62
+        },
+        {
+          "x": 0.88,
+          "y": 0.48
+        },
+        {
+          "x": 0.8,
+          "y": 0.36
+        },
+        {
+          "x": 0.7,
+          "y": 0.26
+        },
+        {
+          "x": 0.56,
+          "y": 0.16
+        },
+        {
+          "x": 0.4,
+          "y": 0.12
+        },
+        {
+          "x": 0.24,
+          "y": 0.12
+        },
+        {
+          "x": 0.15,
+          "y": 0.15
+        }
+      ]
+    },
+    {
+      "id": "melbourne",
+      "name": "Albert Park Circuit",
+      "country": "Ausztrália",
+      "city": "Melbourne",
+      "length_km": 5.278,
+      "corners": 14,
+      "type": "utcai",
+      "environment": "város, tópart",
+      "time_of_day": "nappal",
+      "priority": 3,
+      "series": "F1",
+      "landmarks": [
+        "Albert Park tó",
+        "Melbourne belvárosi felhőkarcolók",
+        "parkos utcai pálya",
+        "pálmafák"
+      ],
+      "track_width_m": 11,
+      "elevation": "enyhe szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.14,
+          "y": 0.32
+        },
+        {
+          "x": 0.28,
+          "y": 0.26
+        },
+        {
+          "x": 0.44,
+          "y": 0.28
+        },
+        {
+          "x": 0.56,
+          "y": 0.36
+        },
+        {
+          "x": 0.58,
+          "y": 0.5
+        },
+        {
+          "x": 0.5,
+          "y": 0.62
+        },
+        {
+          "x": 0.56,
+          "y": 0.74
+        },
+        {
+          "x": 0.7,
+          "y": 0.8
+        },
+        {
+          "x": 0.84,
+          "y": 0.74
+        },
+        {
+          "x": 0.88,
+          "y": 0.6
+        },
+        {
+          "x": 0.8,
+          "y": 0.46
+        },
+        {
+          "x": 0.66,
+          "y": 0.4
+        },
+        {
+          "x": 0.52,
+          "y": 0.28
+        },
+        {
+          "x": 0.36,
+          "y": 0.18
+        },
+        {
+          "x": 0.2,
+          "y": 0.2
+        }
+      ]
+    },
+    {
+      "id": "shanghai",
+      "name": "Shanghai International Circuit",
+      "country": "Kína",
+      "city": "Sanghaj",
+      "length_km": 5.451,
+      "corners": 16,
+      "type": "állandó",
+      "environment": "síkság, város",
+      "time_of_day": "nappal",
+      "priority": 3,
+      "series": "F1",
+      "landmarks": [
+        "csiga alakú 1-2-es kanyar",
+        "hosszú hátsó egyenes",
+        "lótuszlevél tetős főépület"
+      ],
+      "track_width_m": 13,
+      "elevation": "enyhe szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.16,
+          "y": 0.34
+        },
+        {
+          "x": 0.28,
+          "y": 0.26
+        },
+        {
+          "x": 0.42,
+          "y": 0.28
+        },
+        {
+          "x": 0.48,
+          "y": 0.4
+        },
+        {
+          "x": 0.42,
+          "y": 0.52
+        },
+        {
+          "x": 0.48,
+          "y": 0.64
+        },
+        {
+          "x": 0.62,
+          "y": 0.72
+        },
+        {
+          "x": 0.78,
+          "y": 0.7
+        },
+        {
+          "x": 0.86,
+          "y": 0.58
+        },
+        {
+          "x": 0.8,
+          "y": 0.44
+        },
+        {
+          "x": 0.66,
+          "y": 0.38
+        },
+        {
+          "x": 0.54,
+          "y": 0.26
+        },
+        {
+          "x": 0.38,
+          "y": 0.16
+        },
+        {
+          "x": 0.22,
+          "y": 0.2
+        }
+      ]
+    },
+    {
+      "id": "miami",
+      "name": "Miami International Autodrome",
+      "country": "USA",
+      "city": "Miami Gardens",
+      "length_km": 5.412,
+      "corners": 19,
+      "type": "utcai",
+      "environment": "város, síkság",
+      "time_of_day": "nappal",
+      "priority": 3,
+      "series": "F1",
+      "landmarks": [
+        "Hard Rock Stadium",
+        "ál-kikötő jachtokkal",
+        "pálmafák",
+        "floridai napfény"
+      ],
+      "track_width_m": 11,
+      "elevation": "enyhe szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.14,
+          "y": 0.28
+        },
+        {
+          "x": 0.3,
+          "y": 0.24
+        },
+        {
+          "x": 0.46,
+          "y": 0.28
+        },
+        {
+          "x": 0.56,
+          "y": 0.38
+        },
+        {
+          "x": 0.52,
+          "y": 0.5
+        },
+        {
+          "x": 0.44,
+          "y": 0.58
+        },
+        {
+          "x": 0.48,
+          "y": 0.7
+        },
+        {
+          "x": 0.62,
+          "y": 0.78
+        },
+        {
+          "x": 0.76,
+          "y": 0.74
+        },
+        {
+          "x": 0.86,
+          "y": 0.62
+        },
+        {
+          "x": 0.84,
+          "y": 0.48
+        },
+        {
+          "x": 0.72,
+          "y": 0.4
+        },
+        {
+          "x": 0.58,
+          "y": 0.3
+        },
+        {
+          "x": 0.42,
+          "y": 0.18
+        },
+        {
+          "x": 0.26,
+          "y": 0.16
+        },
+        {
+          "x": 0.16,
+          "y": 0.2
+        }
+      ]
+    },
+    {
+      "id": "imola",
+      "name": "Autodromo Enzo e Dino Ferrari",
+      "country": "Olaszország",
+      "city": "Imola",
+      "length_km": 4.909,
+      "corners": 19,
+      "type": "állandó",
+      "environment": "erdő/hegy, folyópart",
+      "time_of_day": "nappal",
+      "priority": 3,
+      "series": "F1",
+      "landmarks": [
+        "Tamburello",
+        "Acque Minerali",
+        "Santerno folyó",
+        "olasz dombok és fák",
+        "Rivazza"
+      ],
+      "track_width_m": 13,
+      "elevation": "enyhe szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.16,
+          "y": 0.3
+        },
+        {
+          "x": 0.32,
+          "y": 0.26
+        },
+        {
+          "x": 0.46,
+          "y": 0.32
+        },
+        {
+          "x": 0.54,
+          "y": 0.44
+        },
+        {
+          "x": 0.48,
+          "y": 0.58
+        },
+        {
+          "x": 0.54,
+          "y": 0.7
+        },
+        {
+          "x": 0.68,
+          "y": 0.78
+        },
+        {
+          "x": 0.82,
+          "y": 0.74
+        },
+        {
+          "x": 0.86,
+          "y": 0.6
+        },
+        {
+          "x": 0.76,
+          "y": 0.48
+        },
+        {
+          "x": 0.62,
+          "y": 0.44
+        },
+        {
+          "x": 0.52,
+          "y": 0.32
+        },
+        {
+          "x": 0.38,
+          "y": 0.2
+        },
+        {
+          "x": 0.22,
+          "y": 0.2
+        }
+      ]
+    },
+    {
+      "id": "barcelona",
+      "name": "Circuit de Barcelona-Catalunya",
+      "country": "Spanyolország",
+      "city": "Montmeló (Barcelona)",
+      "length_km": 4.657,
+      "corners": 14,
+      "type": "állandó",
+      "environment": "síkság, dombos",
+      "time_of_day": "nappal",
+      "priority": 3,
+      "series": "F1",
+      "landmarks": [
+        "gyors 3-as kanyar",
+        "Campsa kanyar",
+        "katalán dombok",
+        "tesztpálya-hangulat"
+      ],
+      "track_width_m": 13,
+      "elevation": "enyhe szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.16,
+          "y": 0.32
+        },
+        {
+          "x": 0.3,
+          "y": 0.26
+        },
+        {
+          "x": 0.44,
+          "y": 0.3
+        },
+        {
+          "x": 0.52,
+          "y": 0.42
+        },
+        {
+          "x": 0.46,
+          "y": 0.56
+        },
+        {
+          "x": 0.52,
+          "y": 0.68
+        },
+        {
+          "x": 0.66,
+          "y": 0.76
+        },
+        {
+          "x": 0.8,
+          "y": 0.72
+        },
+        {
+          "x": 0.86,
+          "y": 0.58
+        },
+        {
+          "x": 0.78,
+          "y": 0.46
+        },
+        {
+          "x": 0.64,
+          "y": 0.42
+        },
+        {
+          "x": 0.54,
+          "y": 0.3
+        },
+        {
+          "x": 0.4,
+          "y": 0.2
+        },
+        {
+          "x": 0.24,
+          "y": 0.2
+        }
+      ]
+    },
+    {
+      "id": "montreal",
+      "name": "Circuit Gilles-Villeneuve",
+      "country": "Kanada",
+      "city": "Montreal",
+      "length_km": 4.361,
+      "corners": 14,
+      "type": "utcai",
+      "environment": "tengerpart/kikötő, sziget",
+      "time_of_day": "nappal",
+      "priority": 3,
+      "series": "F1",
+      "landmarks": [
+        "Bajnokok Fala",
+        "Notre Dame-sziget",
+        "Szent Lőrinc folyó",
+        "hosszú egyenesek sikánokkal",
+        "kaszinóépület"
+      ],
+      "track_width_m": 11,
+      "elevation": "enyhe szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.1,
+          "y": 0.4
+        },
+        {
+          "x": 0.24,
+          "y": 0.36
+        },
+        {
+          "x": 0.38,
+          "y": 0.38
+        },
+        {
+          "x": 0.48,
+          "y": 0.46
+        },
+        {
+          "x": 0.46,
+          "y": 0.58
+        },
+        {
+          "x": 0.54,
+          "y": 0.68
+        },
+        {
+          "x": 0.68,
+          "y": 0.72
+        },
+        {
+          "x": 0.82,
+          "y": 0.66
+        },
+        {
+          "x": 0.9,
+          "y": 0.54
+        },
+        {
+          "x": 0.86,
+          "y": 0.4
+        },
+        {
+          "x": 0.74,
+          "y": 0.32
+        },
+        {
+          "x": 0.6,
+          "y": 0.34
+        },
+        {
+          "x": 0.48,
+          "y": 0.28
+        },
+        {
+          "x": 0.32,
+          "y": 0.28
+        },
+        {
+          "x": 0.18,
+          "y": 0.32
+        }
+      ]
+    },
+    {
+      "id": "mexico-city",
+      "name": "Autódromo Hermanos Rodríguez",
+      "country": "Mexikó",
+      "city": "Mexikóváros",
+      "length_km": 4.304,
+      "corners": 17,
+      "type": "állandó",
+      "environment": "város, síkság (magaslati)",
+      "time_of_day": "nappal",
+      "priority": 3,
+      "series": "F1",
+      "landmarks": [
+        "stadionszakasz lelátóval",
+        "ritka magaslati levegő",
+        "hosszú célegyenes",
+        "városi háttér"
+      ],
+      "track_width_m": 13,
+      "elevation": "enyhe szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.14,
+          "y": 0.3
+        },
+        {
+          "x": 0.3,
+          "y": 0.26
+        },
+        {
+          "x": 0.46,
+          "y": 0.3
+        },
+        {
+          "x": 0.56,
+          "y": 0.4
+        },
+        {
+          "x": 0.52,
+          "y": 0.52
+        },
+        {
+          "x": 0.58,
+          "y": 0.64
+        },
+        {
+          "x": 0.72,
+          "y": 0.72
+        },
+        {
+          "x": 0.84,
+          "y": 0.66
+        },
+        {
+          "x": 0.88,
+          "y": 0.52
+        },
+        {
+          "x": 0.8,
+          "y": 0.4
+        },
+        {
+          "x": 0.66,
+          "y": 0.36
+        },
+        {
+          "x": 0.54,
+          "y": 0.26
+        },
+        {
+          "x": 0.38,
+          "y": 0.18
+        },
+        {
+          "x": 0.22,
+          "y": 0.2
+        }
+      ]
+    },
+    {
+      "id": "qatar",
+      "name": "Lusail International Circuit",
+      "country": "Katar",
+      "city": "Lusail (Doha)",
+      "length_km": 5.419,
+      "corners": 16,
+      "type": "állandó",
+      "environment": "sivatag",
+      "time_of_day": "éjszaka",
+      "priority": 3,
+      "series": "F1",
+      "landmarks": [
+        "reflektoros sivatagi éjszaka",
+        "gyors, áramló kanyarok",
+        "Doha fényei a távolban"
+      ],
+      "track_width_m": 13,
+      "elevation": "enyhe szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.16,
+          "y": 0.3
+        },
+        {
+          "x": 0.32,
+          "y": 0.24
+        },
+        {
+          "x": 0.46,
+          "y": 0.3
+        },
+        {
+          "x": 0.52,
+          "y": 0.44
+        },
+        {
+          "x": 0.46,
+          "y": 0.58
+        },
+        {
+          "x": 0.52,
+          "y": 0.7
+        },
+        {
+          "x": 0.66,
+          "y": 0.78
+        },
+        {
+          "x": 0.8,
+          "y": 0.74
+        },
+        {
+          "x": 0.86,
+          "y": 0.6
+        },
+        {
+          "x": 0.78,
+          "y": 0.46
+        },
+        {
+          "x": 0.64,
+          "y": 0.42
+        },
+        {
+          "x": 0.54,
+          "y": 0.3
+        },
+        {
+          "x": 0.4,
+          "y": 0.18
+        },
+        {
+          "x": 0.24,
+          "y": 0.18
+        }
+      ]
+    },
+    {
+      "id": "le-mans",
+      "name": "Circuit de la Sarthe (Le Mans)",
+      "country": "Franciaország",
+      "city": "Le Mans",
+      "length_km": 13.626,
+      "corners": 38,
+      "type": "állandó",
+      "environment": "erdő/hegy, síkság, falvak",
+      "time_of_day": "alkony",
+      "priority": 2,
+      "series": "Le Mans",
+      "landmarks": [
+        "Mulsanne egyenes sikánokkal",
+        "Dunlop-híd",
+        "Porsche-kanyarok",
+        "Arnage",
+        "éjszakai endurance reflektorokkal",
+        "falusi utak és erdő"
+      ],
+      "track_width_m": 13,
+      "elevation": "enyhe szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.12,
+          "y": 0.34
+        },
+        {
+          "x": 0.28,
+          "y": 0.26
+        },
+        {
+          "x": 0.46,
+          "y": 0.28
+        },
+        {
+          "x": 0.56,
+          "y": 0.42
+        },
+        {
+          "x": 0.52,
+          "y": 0.58
+        },
+        {
+          "x": 0.62,
+          "y": 0.72
+        },
+        {
+          "x": 0.78,
+          "y": 0.76
+        },
+        {
+          "x": 0.9,
+          "y": 0.62
+        },
+        {
+          "x": 0.88,
+          "y": 0.44
+        },
+        {
+          "x": 0.76,
+          "y": 0.3
+        },
+        {
+          "x": 0.6,
+          "y": 0.18
+        },
+        {
+          "x": 0.4,
+          "y": 0.14
+        },
+        {
+          "x": 0.22,
+          "y": 0.2
+        }
+      ]
+    },
+    {
+      "id": "daytona",
+      "name": "Daytona International Speedway (ovál)",
+      "country": "USA",
+      "city": "Daytona Beach, Florida",
+      "length_km": 4.023,
+      "corners": 4,
+      "type": "ovál",
+      "environment": "tengerpart/kikötő, síkság",
+      "time_of_day": "alkony",
+      "priority": 2,
+      "series": "NASCAR",
+      "landmarks": [
+        "31 fokos döntött kanyarok",
+        "tri-ovál célegyenes",
+        "hatalmas lelátók",
+        "Daytona 500 hangulat",
+        "pálmafák"
+      ],
+      "track_width_m": 18,
+      "elevation": "31° döntés",
+      "control_points": [
+        {
+          "x": 0.1,
+          "y": 0.5
+        },
+        {
+          "x": 0.16,
+          "y": 0.3
+        },
+        {
+          "x": 0.32,
+          "y": 0.16
+        },
+        {
+          "x": 0.52,
+          "y": 0.12
+        },
+        {
+          "x": 0.72,
+          "y": 0.16
+        },
+        {
+          "x": 0.86,
+          "y": 0.3
+        },
+        {
+          "x": 0.9,
+          "y": 0.5
+        },
+        {
+          "x": 0.86,
+          "y": 0.7
+        },
+        {
+          "x": 0.72,
+          "y": 0.84
+        },
+        {
+          "x": 0.52,
+          "y": 0.88
+        },
+        {
+          "x": 0.32,
+          "y": 0.84
+        },
+        {
+          "x": 0.16,
+          "y": 0.7
+        }
+      ]
+    },
+    {
+      "id": "nurburgring-gt",
+      "name": "Nürburgring Nordschleife (GT rövidített)",
+      "country": "Németország",
+      "city": "Nürburg (Eifel)",
+      "length_km": 20.832,
+      "corners": 73,
+      "type": "állandó",
+      "environment": "erdő/hegy",
+      "time_of_day": "nappal",
+      "priority": 2,
+      "series": "Gran Turismo",
+      "landmarks": [
+        "Zöld Pokol erdei emelkedőkkel",
+        "Karussell döntött beton kanyar",
+        "ködös Eifel-hegység",
+        "vár a dombtetőn",
+        "hosszú, hullámzó szakaszok"
+      ],
+      "track_width_m": 13,
+      "elevation": "nagy szintkülönbség",
+      "control_points": [
+        {
+          "x": 0.14,
+          "y": 0.34
+        },
+        {
+          "x": 0.28,
+          "y": 0.24
+        },
+        {
+          "x": 0.44,
+          "y": 0.26
+        },
+        {
+          "x": 0.54,
+          "y": 0.38
+        },
+        {
+          "x": 0.5,
+          "y": 0.54
+        },
+        {
+          "x": 0.6,
+          "y": 0.68
+        },
+        {
+          "x": 0.76,
+          "y": 0.72
+        },
+        {
+          "x": 0.88,
+          "y": 0.6
+        },
+        {
+          "x": 0.86,
+          "y": 0.42
+        },
+        {
+          "x": 0.74,
+          "y": 0.28
+        },
+        {
+          "x": 0.58,
+          "y": 0.16
+        },
+        {
+          "x": 0.38,
+          "y": 0.14
+        },
+        {
+          "x": 0.22,
+          "y": 0.2
+        }
+      ]
+    }
+  ]
+}
