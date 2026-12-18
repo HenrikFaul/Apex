@@ -766,3 +766,41 @@ a chunk-csomag 356 MB / 4621 fájl, deploy előtt érdemes mérlegelni.
   (kapu 2. pont: autó alatti kontaktárnyék, napirány/hosszú árnyék,
   égbolt-haze/expozíció), utána HUD.
 - Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
+
+## Iteráció 2026-12-19 00:28 — Fény/kontaktárnyék rendszer (minőségi kapu 2. pont)
+
+- Hiány (baseline screenshot, quality=medium): az autó lebegett —
+  a kontaktárnyék gyenge kör-gradiens volt (alpha .62), low
+  minőségen a shadowMap teljesen ki volt kapcsolva, az ég
+  kimosott rózsaszín, a hemi/fill fény elmosta az árnyékokat.
+- Javítás (közös rendszer, minden pálya): autó-formájú
+  kontaktárnyék-textúra (karosszéria-sziluett + 4 kerékfolt,
+  mag-alpha .82–.9, 3,5×6,6 m sík, polygonOffset, renderOrder 1),
+  időjárásonkénti opacitás (golden .96 / eső .78 / éj .9);
+  shadowMap low-on is be (1024), medium 2048, high 4096;
+  nap-árnyékkamera ±95→±70 m, radius 2,2→1,2, normalBias .02;
+  golden: nap 3,4→3,9, hemi .6→.42, fill .3→.18, expozíció
+  1,17→1,12, köd 210/2050, mélyebb ég (0x2c5a94/0xee9a5c);
+  égbolt-shader horizont-haze + nap-azimut meleg szórás;
+  éj: hemi .78→.6, holdfény .8→.55; eső: hemi .92→.8.
+- Teszt: előtte/utána screenshot ugyanarról a nézőpontról
+  (baseline-light-* vs iter-light-*, Hungaroring zöld /
+  Monaco városi / Singapore éjszakai, start+mid), konzolhiba 0
+  mind a 6 képen, node --check OK. Monaco-ban az autó most
+  földhöz kötött, épületárnyék látszik az úton; Hungaroringen
+  faárnyékok és sötétebb autó-alatti folt. A festett aszfalt
+  bloom-fénye továbbra is túl erős (anyag/HUD körben javítandó).
+- Geometria (külön jelentve): forrás-asset — autók medián
+  133 493 tri (cél ≥2M/autó, ~15x hiány), pályajelenet összesen
+  Hungaroring 445 713 / Monaco 213 946 / Singapore 269 362 tri
+  (cél: milliárdos forrás-assetkönyvtár, nagyságrendekkel alatta).
+  Renderelt tri/frame: a renderer.info több frame alatt
+  halmozódott SwiftShaderben (135k–553k), frame-pontos mérés
+  rAF-számlálóval következő körben pótlandó.
+- Őszinte pontozás (10-es skála): növényzet 5, fény/árnyék 4→5,
+  anyagok 4, mezőny/kamera 3, HUD 2, geometria-sűrűség 1.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: HUD (kapu 5. pont, 2/10 —
+  időkép-torony, sebesség/delta panel, minimap a látványterv
+  szerint), utána anyagok (aszfalt/fű részlet, paint-glow).
+- Godot ág nem változott (böngészős iteráció), újraexport nem kellett.

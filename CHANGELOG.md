@@ -1,5 +1,17 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-19 — Fény/kontaktárnyék rendszer
+
+- Autó-formájú kontaktárnyék (karosszéria-sziluett + kerékfoltok)
+  minden autón, időjárásonkénti opacitással; shadowMap low
+  minőségen is bekapcsolva (1024/2048/4096 minőség szerint),
+  szűkebb és élesebb nap-árnyékkamera (±70 m).
+- Golden preset kontrasztosabb: erősebb nap, kevesebb ambient,
+  mélyebb ég, horizont-haze az égbolt-shaderben; éjszaka/eső
+  ambient csökkentve.
+- Teszt: előtte/utána screenshot Hungaroring/Monaco/Singapore,
+  konzolhiba 0, node --check OK.
+
 ## 2026-12-19 — Alfa-lomb növényzetrendszer
 
 - A tömör faceted gömb/kúp lomb helyett procedurális alfa-levélfürt

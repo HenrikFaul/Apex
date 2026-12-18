@@ -545,7 +545,10 @@ function applyQuality(){
   const pr=q==="high"?Math.min(dpr,2):q==="low"?1:Math.min(dpr,1.6);
   renderer.setPixelRatio(pr);renderer.setSize(innerWidth,innerHeight);
   if(composer){composer.setPixelRatio(pr);composer.setSize(innerWidth,innerHeight);}
-  renderer.shadowMap.enabled=q!=="low";
+  renderer.shadowMap.enabled=true;
+  const sm=q==="high"?4096:q==="low"?1024:2048;
+  if(sun.shadow.mapSize.x!==sm){sun.shadow.mapSize.set(sm,sm);
+    if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}
   if(bloomPass)bloomPass.enabled=q!=="low";
   scene.traverse(o=>{if(o.material)o.material.needsUpdate=true;});
 }
@@ -568,8 +571,8 @@ function makeEnvTexture(top,mid,bottom,sunColor){
 }
 const sun=new THREE.DirectionalLight(0xffd9a8,3.2);
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
-sun.shadow.camera.left=-95;sun.shadow.camera.right=95;sun.shadow.camera.top=95;sun.shadow.camera.bottom=-95;
-sun.shadow.camera.near=1;sun.shadow.camera.far=560;sun.shadow.bias=-0.00035;sun.shadow.normalBias=.035;sun.shadow.radius=2.2;
+sun.shadow.camera.left=-70;sun.shadow.camera.right=70;sun.shadow.camera.top=70;sun.shadow.camera.bottom=-70;
+sun.shadow.camera.near=1;sun.shadow.camera.far=560;sun.shadow.bias=-0.0002;sun.shadow.normalBias=.02;sun.shadow.radius=1.2;
 scene.add(sun);scene.add(sun.target);
 const hemi=new THREE.HemisphereLight(0xbfd4e6,0x3d4a33,.8);scene.add(hemi);
 const fill=new THREE.DirectionalLight(0xbfd2e8,.5);fill.position.set(-160,120,180);scene.add(fill);scene.add(fill.target);
@@ -582,6 +585,9 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,32,16),new THREE.ShaderMa
   fragmentShader:"varying vec3 vW;uniform vec3 top,mid,bot,sunDir,sunCol;"+
    "void main(){float h=clamp(vW.y,-.08,1.0);vec3 c=mix(bot,mid,smoothstep(0.0,.16,h));c=mix(c,top,smoothstep(.12,.62,h));"+
    "float s=max(dot(vW,sunDir),0.0);c+=sunCol*(pow(s,420.0)*3.2+pow(s,24.0)*.55+pow(s,4.0)*.16);"+
+   "vec2 az=normalize(vW.xz+vec2(1e-4));vec2 saz=normalize(sunDir.xz+vec2(1e-4));"+
+   "float haze=pow(max(dot(az,saz),0.0),3.0)*exp(-max(h,0.0)*7.0);"+
+   "c+=sunCol*haze*.38;c=mix(c,bot,exp(-max(h,0.0)*11.0)*.45);"+
    "gl_FragColor=vec4(c,1.0);}"
 }));
 scene.add(sky);
@@ -4906,10 +4912,18 @@ function rimTex(accent,rimColor){return canvasTex(256,256,(x,w,h)=>{
   x.fillStyle="#"+new THREE.Color(accent).getHexString();
   x.beginPath();x.arc(128,128,26,0,7);x.fill();
   x.fillStyle="#14171c";x.beginPath();x.arc(128,128,11,0,7);x.fill();});}
-const shadowTex=(()=>{const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");
-  const g=x.createRadialGradient(128,128,18,128,128,126);
-  g.addColorStop(0,"rgba(0,0,0,.62)");g.addColorStop(.62,"rgba(0,0,0,.4)");g.addColorStop(1,"rgba(0,0,0,0)");
-  x.fillStyle=g;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c);})();
+const shadowTex=(()=>{const c=document.createElement("canvas");c.width=256;c.height=512;const x=c.getContext("2d");
+  const blob=(cx,cy,rx,ry,a)=>{x.save();x.translate(cx,cy);x.scale(rx,ry);
+    const g=x.createRadialGradient(0,0,.1,0,0,1);
+    g.addColorStop(0,"rgba(0,0,0,"+a+")");g.addColorStop(.68,"rgba(0,0,0,"+(a*.72)+")");
+    g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;
+    x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore();};
+  blob(128,256,124,250,.5);            // lagy kornyezeti sotetedes
+  blob(128,256,104,228,.72);           // karosszeria-sziluett
+  blob(128,256,84,196,.82);            // sotet mag az auto alatt
+  for(const wx of[38,218])for(const wy of[96,416])blob(wx,wy,34,58,.9); // kerekfoltok
+  return new THREE.CanvasTexture(c);})();
+const contactMats=[];
 const glowTex=(()=>{const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");
   const g=x.createRadialGradient(64,64,2,64,64,62);
   g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.35,"rgba(255,240,210,.5)");g.addColorStop(1,"rgba(255,240,210,0)");
@@ -5140,9 +5154,11 @@ function buildCar(kind,color,accent,num,isPlayer,sponsor){
     new THREE.MeshBasicMaterial({color:0xffe9bd,transparent:true,opacity:0,
       blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));
   beam.rotation.x=-Math.PI/2-.045;beam.position.set(0,.42,-10.6);g.add(beam);
-  const contact=new THREE.Mesh(_geo("contact",()=>new THREE.PlaneGeometry(3.2,6.1)),
-    new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));
-  contact.rotation.x=-Math.PI/2;contact.position.y=.025;g.add(contact);
+  const contactMat=new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,
+    polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+  contactMats.push(contactMat);
+  const contact=new THREE.Mesh(_geo("contact",()=>new THREE.PlaneGeometry(3.5,6.6)),contactMat);
+  contact.rotation.x=-Math.PI/2;contact.position.y=.03;contact.renderOrder=1;g.add(contact);
   let headlight=null;
   if(isPlayer){headlight=new THREE.SpotLight(0xffe9c4,0,110,.48,.5,1.05);
     headlight.position.set(0,.85,-1.7);g.add(headlight);g.add(headlight.target);
@@ -6281,11 +6297,11 @@ function applyWeather(){
   const w=cfg.weather;
   if(envTex)envTex.dispose();
   if(w==="golden"){
-    skyUni.top.value.set(0x35619c);skyUni.mid.value.set(0xf0a868);skyUni.bot.value.set(0xffdfae);
+    skyUni.top.value.set(0x2c5a94);skyUni.mid.value.set(0xee9a5c);skyUni.bot.value.set(0xffd9a8);
     skyUni.sunDir.value.set(.72,.20,-.45).normalize();skyUni.sunCol.value.set(0xffd9a0);
-    sun.color.set(0xffc98c);sun.intensity=3.4;hemi.color.set(0xbfd4e6);hemi.groundColor.set(0x4a5138);hemi.intensity=.6;
-    scene.fog.color.set(0xe6bd8f);scene.fog.near=260;scene.fog.far=2400;
-    renderer.toneMappingExposure=1.17;roadMat.roughness=.84;roadMat.metalness=.04;roadMat.envMapIntensity=.6;roadMat.color.set(0xffffff);kerbMat.roughness=.65;fill.intensity=.3;fill.color.set(0xffd9b0);
+    sun.color.set(0xffc98c);sun.intensity=3.9;hemi.color.set(0xbfd4e6);hemi.groundColor.set(0x4a5138);hemi.intensity=.42;
+    scene.fog.color.set(0xe2b183);scene.fog.near=210;scene.fog.far=2050;
+    renderer.toneMappingExposure=1.12;roadMat.roughness=.84;roadMat.metalness=.04;roadMat.envMapIntensity=.6;roadMat.color.set(0xffffff);kerbMat.roughness=.65;fill.intensity=.18;fill.color.set(0xffd9b0);
     rain.visible=false;stars.material.opacity=0;cloudMat.opacity=.7;cloudMat.color.set(0xffe2c4);
     if(bloomPass){bloomPass.strength=.5;bloomPass.threshold=.84;}
     envTex=makeEnvTexture("#35619c","#f0a868","#4a4034","rgba(255,205,140,1)");
@@ -6293,7 +6309,7 @@ function applyWeather(){
   }else if(w==="rain"){
     skyUni.top.value.set(0x46586a);skyUni.mid.value.set(0x93a7b4);skyUni.bot.value.set(0xc7d2d6);
     skyUni.sunDir.value.set(.55,.5,-.4).normalize();skyUni.sunCol.value.set(0xdfe8ee);
-    sun.color.set(0xd8e4ec);sun.intensity=2.0;hemi.color.set(0xaebfcc);hemi.groundColor.set(0x39423c);hemi.intensity=.92;
+    sun.color.set(0xd8e4ec);sun.intensity=2.0;hemi.color.set(0xaebfcc);hemi.groundColor.set(0x39423c);hemi.intensity=.8;
     scene.fog.color.set(0xa9b8c0);scene.fog.near=110;scene.fog.far=1350;
     renderer.toneMappingExposure=1.19;roadMat.roughness=.09;roadMat.metalness=.38;roadMat.envMapIntensity=2.1;roadMat.color.set(0x9fb2bd);kerbMat.roughness=.22;fill.intensity=.18;fill.color.set(0xaebfcc);
     rain.visible=true;stars.material.opacity=0;cloudMat.opacity=.95;cloudMat.color.set(0x8fa2b0);
@@ -6304,7 +6320,7 @@ function applyWeather(){
   }else{
     skyUni.top.value.set(0x050a18);skyUni.mid.value.set(0x10203a);skyUni.bot.value.set(0x2a3c55);
     skyUni.sunDir.value.set(-.4,.62,-.3).normalize();skyUni.sunCol.value.set(0xbcd2ff);
-    sun.color.set(0x9fb8e8);sun.intensity=.8;hemi.color.set(0x3d5c8a);hemi.groundColor.set(0x141a24);hemi.intensity=.78;
+    sun.color.set(0x9fb8e8);sun.intensity=.55;hemi.color.set(0x3d5c8a);hemi.groundColor.set(0x141a24);hemi.intensity=.6;
     scene.fog.color.set(0x0d1624);scene.fog.near=140;scene.fog.far=1500;
     renderer.toneMappingExposure=1.26;roadMat.roughness=.5;roadMat.metalness=.12;roadMat.envMapIntensity=1.0;roadMat.color.set(0xdfe8f2);kerbMat.roughness=.45;fill.intensity=.24;fill.color.set(0x7a96c8);
     rain.visible=false;stars.material.opacity=.9;cloudMat.opacity=.25;cloudMat.color.set(0x44597a);
@@ -6314,6 +6330,8 @@ function applyWeather(){
     b.innerHTML="ÉJSZAKAI ENDURANCE — <b>REFLEKTOROK BE</b>";
   }
   scene.environment=envTex;
+  const cOp=w==="golden"?.96:w==="rain"?.78:.9;
+  contactMats.forEach(m=>m.opacity=cOp);
   floodHeads.forEach((h,i)=>{if(h.material.emissiveIntensity!==undefined&&i>=5)
     h.material.emissiveIntensity=(w==="night"?3.4:w==="rain"?1.6:0);});
   floodCones.forEach((c,i)=>{c.material.opacity=w==="night"?(i%2?.07:.008):w==="rain"?(i%2?.04:.006):0;});
