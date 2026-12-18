@@ -546,3 +546,29 @@ a chunk-csomag 356 MB / 4621 fájl, deploy előtt érdemes mérlegelni.
 - Fájllista-elemzés: 4 773 fájl, 97% hash-nevű konténer, manifest-vezérelt csomagolás.
 - Implementálva: drift-lánc, near-miss, takedown, shockwave, stílus-HUD.
 - Következő: ramp/airtime, textúra-atlasz, s-ablak culling.
+
+## Iteráció 2026-12-18 20:04 — Daytona bankelés + speedway cinematic
+
+- Hiány: Daytona lapos, generikus park/kemping környezet volt, döntött
+  kanyar nélkül (baseline screenshot), pedig a 31 fokos bankelés a
+  pálya lényege.
+- Bankelés-rendszer (minden pályára): mintánkénti banks[] görbületből,
+  Daytona max 26 fok (valós 31 fok 18 m úton 10,8 m szintkülönbség
+  lenne), Zandvoort ~11 fok, máshol enyhe camber; körkörös simítás.
+  Út/kerb/runoff/korlát/kerítés/fal/festés követi (bankY), játékos és
+  AI magassága + karosszéria-dőlése is, tapadás-bónusz döntött íven
+  (játékos mu +38%·tan, AI kanyarsebesség +55%·tan).
+- Daytona cinematic: tri-ovál lelátófal (5 lelátó, 125-160 m),
+  pontozótorony APEX 500 táblával, infield tó + 5 garázs/vendéglátó
+  épület, 4 kivetítő, 2 gyalogoshíd, infield pálmasorok, festett
+  DAYTONA/TRI-OVAL aszfalt, zöld infield talaj, generikus tornyok
+  és kikötő/jachtok kikapcsolva. Lelátó-kit javítás: tömegsík
+  előrébb + erősebb emissive, világosabb beton/tető.
+- Mérés: 1523 mesh, 36 instanced (3580 instance), 225 878
+  háromszög, bankMax 26 fok, konzolhiba 0. Screenshotok:
+  screenshots/iter-daytona-*.png. Vizuális regresszió
+  Daytona/Zandvoort/Baku/Monaco/Le Mans 10/10 PASS,
+  fekete-arány <=0,016, node --check OK.
+- Caveat: környezet továbbra is generált low-poly; Godot ág nem
+  változott, újraexport nem kellett. Következő: Le Mans falvak/
+  Mulsanne, Miami stadion, Suzuka óriáskerék.

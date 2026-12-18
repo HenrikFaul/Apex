@@ -697,7 +697,7 @@ function buildTrackGeometry(def){
      fok 18 m széles úton 10,8 m szintkülönbség lenne), Zandvoort közepes,
      máshol enyhe camber. Előjel: signedCurv>0 esetén a külső ív +side felé
      emelkedik. Simítás körkörös mozgóátlaggal, hogy ne legyen törés. */
-  const bankCfg=def.id==="daytona"?{k:96,max:.46}:
+  const bankCfg=def.id==="daytona"?{k:112,max:.49}:
     def.id==="zandvoort"?{k:17,max:.20}:{k:6,max:.04};
   banks.length=0;
   for(let i=0;i<N;i++)banks.push(THREE.MathUtils.clamp(
@@ -1059,17 +1059,17 @@ function crowdSkin(seed){
 }
 function grandstandCine(o){
   const g=new THREE.Group(),rows=o.rows||12;
-  const conc=new THREE.MeshStandardMaterial({color:0x3a424c,roughness:.85,metalness:.25});
+  const conc=new THREE.MeshStandardMaterial({color:0x59636e,roughness:.85,metalness:.2});
   for(let rI=0;rI<rows;rI++){
     const tier=new THREE.Mesh(kitBox(o.w,1.15,2.6),conc);
     tier.position.set(0,.8+rI*1.12,-rI*2.35);tier.receiveShadow=true;g.add(tier);}
   const crowd=new THREE.Mesh(new THREE.PlaneGeometry(o.w,rows*2.62),
     new THREE.MeshStandardMaterial({map:crowdSkin(o.seed||5),roughness:.95,
-      emissive:0xffffff,emissiveMap:crowdSkin(o.seed||5),emissiveIntensity:.34}));
-  crowd.position.set(0,1.9+rows*.56,-rows*1.17+3.6);
+      emissive:0xffffff,emissiveMap:crowdSkin(o.seed||5),emissiveIntensity:.55}));
+  crowd.position.set(0,1.9+rows*.56,-rows*1.17+5.4);
   crowd.rotation.x=-Math.atan2(rows*1.12,rows*2.35)+.06;g.add(crowd);
   const roof=new THREE.Mesh(kitBox(o.w+5,.4,rows*2.5),
-    new THREE.MeshStandardMaterial({color:0x222a34,roughness:.45,metalness:.55}));
+    new THREE.MeshStandardMaterial({color:0x39434e,roughness:.5,metalness:.45,emissive:0x141a20,emissiveIntensity:.6}));
   roof.position.set(0,3.4+rows*1.12,-rows*1.12);roof.rotation.x=.09;g.add(roof);
   const trim=new THREE.Mesh(kitBox(o.w+5,.34,.34),
     new THREE.MeshBasicMaterial({color:o.trim||0xff3b1f}));

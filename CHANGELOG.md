@@ -206,3 +206,10 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - Drift-lánc stílusponttal és nitro-visszatöltéssel, near-miss +150,
   takedown boost-ütközésnél +750, shockwave teli nitróval dupla Shiftre,
   nitro-láng és FOV-kick. Módszertan: ASPHALT_METHODS.md (asset-másolás nélkül).
+
+## 2026-12-18 — Daytona bankelés + speedway
+
+- Döntött kanyarok: Daytona 26 fok, Zandvoort ~11 fok, máshol camber;
+  út, korlát, kerítés, autók magassága/dőlése és tapadása követi.
+- Daytona tri-ovál lelátófal, pontozótorony, infield tó/garázsok,
+  kivetítők, hidak, festett aszfalt.
