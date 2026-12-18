@@ -1,0 +1,212 @@
+{
+  "tool": "apex-verify-assets/1.0",
+  "root": "/home/hatch/workspace/your_files/apex-motorsport",
+  "vehicles": [
+    {
+      "path": "assets/models/vehicles/formula_apex_v24.glb",
+      "exists": false,
+      "errors": [
+        "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/models/vehicles/formula_apex_v24.glb"
+      ]
+    },
+    {
+      "path": "assets/models/vehicles/gt3_strada.glb",
+      "exists": false,
+      "errors": [
+        "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/models/vehicles/gt3_strada.glb"
+      ]
+    },
+    {
+      "path": "assets/models/vehicles/hypercar_vesper.glb",
+      "exists": false,
+      "errors": [
+        "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/models/vehicles/hypercar_vesper.glb"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "path": "assets/models/characters/driver_cockpit.glb",
+      "exists": false,
+      "errors": [
+        "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/models/characters/driver_cockpit.glb"
+      ]
+    },
+    {
+      "path": "assets/models/characters/pit_crew_rigged.glb",
+      "exists": false,
+      "errors": [
+        "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/models/characters/pit_crew_rigged.glb"
+      ]
+    },
+    {
+      "path": "assets/models/characters/driver_bust_highpoly.glb",
+      "exists": false,
+      "errors": [
+        "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/models/characters/driver_bust_highpoly.glb"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "path": "assets/models/props/gantry_lights.glb",
+      "exists": false,
+      "errors": [
+        "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/models/props/gantry_lights.glb"
+      ]
+    },
+    {
+      "path": "assets/models/props/tire_barrier.glb",
+      "exists": false,
+      "errors": [
+        "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/models/props/tire_barrier.glb"
+      ]
+    },
+    {
+      "path": "assets/models/props/kerb_segment.glb",
+      "exists": false,
+      "errors": [
+        "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/models/props/kerb_segment.glb"
+      ]
+    }
+  ],
+  "pbrSets": [
+    {
+      "path": "assets/textures/pbr/asphalt_dry",
+      "exists": true,
+      "channels": {
+        "albedo": [],
+        "normal": [],
+        "orm": []
+      },
+      "errors": [
+        "MISSING_ASSET_ERROR: assets/textures/pbr/asphalt_dry/ — hiányzó albedo csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+        "MISSING_ASSET_ERROR: assets/textures/pbr/asphalt_dry/ — hiányzó normal csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+        "MISSING_ASSET_ERROR: assets/textures/pbr/asphalt_dry/ — hiányzó orm csatorna (albedo + normal + ORM kötelező, 2K-4K)"
+      ]
+    },
+    {
+      "path": "assets/textures/pbr/asphalt_wet",
+      "exists": true,
+      "channels": {
+        "albedo": [],
+        "normal": [],
+        "orm": []
+      },
+      "errors": [
+        "MISSING_ASSET_ERROR: assets/textures/pbr/asphalt_wet/ — hiányzó albedo csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+        "MISSING_ASSET_ERROR: assets/textures/pbr/asphalt_wet/ — hiányzó normal csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+        "MISSING_ASSET_ERROR: assets/textures/pbr/asphalt_wet/ — hiányzó orm csatorna (albedo + normal + ORM kötelező, 2K-4K)"
+      ]
+    },
+    {
+      "path": "assets/textures/pbr/carbon_weave",
+      "exists": true,
+      "channels": {
+        "albedo": [],
+        "normal": [],
+        "orm": []
+      },
+      "errors": [
+        "MISSING_ASSET_ERROR: assets/textures/pbr/carbon_weave/ — hiányzó albedo csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+        "MISSING_ASSET_ERROR: assets/textures/pbr/carbon_weave/ — hiányzó normal csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+        "MISSING_ASSET_ERROR: assets/textures/pbr/carbon_weave/ — hiányzó orm csatorna (albedo + normal + ORM kötelező, 2K-4K)"
+      ]
+    },
+    {
+      "path": "assets/textures/pbr/alcantara_black",
+      "exists": true,
+      "channels": {
+        "albedo": [],
+        "normal": [],
+        "orm": []
+      },
+      "errors": [
+        "MISSING_ASSET_ERROR: assets/textures/pbr/alcantara_black/ — hiányzó albedo csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+        "MISSING_ASSET_ERROR: assets/textures/pbr/alcantara_black/ — hiányzó normal csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+        "MISSING_ASSET_ERROR: assets/textures/pbr/alcantara_black/ — hiányzó orm csatorna (albedo + normal + ORM kötelező, 2K-4K)"
+      ]
+    },
+    {
+      "path": "assets/textures/pbr/kerb_worn",
+      "exists": true,
+      "channels": {
+        "albedo": [],
+        "normal": [],
+        "orm": []
+      },
+      "errors": [
+        "MISSING_ASSET_ERROR: assets/textures/pbr/kerb_worn/ — hiányzó albedo csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+        "MISSING_ASSET_ERROR: assets/textures/pbr/kerb_worn/ — hiányzó normal csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+        "MISSING_ASSET_ERROR: assets/textures/pbr/kerb_worn/ — hiányzó orm csatorna (albedo + normal + ORM kötelező, 2K-4K)"
+      ]
+    }
+  ],
+  "portraits": [
+    {
+      "path": "assets/textures/portraits/driver_profile_4k.png",
+      "exists": false,
+      "errors": [
+        "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/textures/portraits/driver_profile_4k.png"
+      ]
+    }
+  ],
+  "hdri": [
+    {
+      "path": "assets/hdri/spa_sunset_4k.exr",
+      "exists": false,
+      "errors": [
+        "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/hdri/spa_sunset_4k.exr"
+      ]
+    },
+    {
+      "path": "assets/hdri/silverstone_day_4k.exr",
+      "exists": false,
+      "errors": [
+        "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/hdri/silverstone_day_4k.exr"
+      ]
+    },
+    {
+      "path": "assets/hdri/night_endurance_4k.exr",
+      "exists": false,
+      "errors": [
+        "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/hdri/night_endurance_4k.exr"
+      ]
+    }
+  ],
+  "errors": [
+    "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/models/vehicles/formula_apex_v24.glb",
+    "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/models/vehicles/gt3_strada.glb",
+    "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/models/vehicles/hypercar_vesper.glb",
+    "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/models/characters/driver_cockpit.glb",
+    "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/models/characters/pit_crew_rigged.glb",
+    "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/models/characters/driver_bust_highpoly.glb",
+    "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/models/props/gantry_lights.glb",
+    "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/models/props/tire_barrier.glb",
+    "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/models/props/kerb_segment.glb",
+    "MISSING_ASSET_ERROR: assets/textures/pbr/asphalt_dry/ — hiányzó albedo csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+    "MISSING_ASSET_ERROR: assets/textures/pbr/asphalt_dry/ — hiányzó normal csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+    "MISSING_ASSET_ERROR: assets/textures/pbr/asphalt_dry/ — hiányzó orm csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+    "MISSING_ASSET_ERROR: assets/textures/pbr/asphalt_wet/ — hiányzó albedo csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+    "MISSING_ASSET_ERROR: assets/textures/pbr/asphalt_wet/ — hiányzó normal csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+    "MISSING_ASSET_ERROR: assets/textures/pbr/asphalt_wet/ — hiányzó orm csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+    "MISSING_ASSET_ERROR: assets/textures/pbr/carbon_weave/ — hiányzó albedo csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+    "MISSING_ASSET_ERROR: assets/textures/pbr/carbon_weave/ — hiányzó normal csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+    "MISSING_ASSET_ERROR: assets/textures/pbr/carbon_weave/ — hiányzó orm csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+    "MISSING_ASSET_ERROR: assets/textures/pbr/alcantara_black/ — hiányzó albedo csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+    "MISSING_ASSET_ERROR: assets/textures/pbr/alcantara_black/ — hiányzó normal csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+    "MISSING_ASSET_ERROR: assets/textures/pbr/alcantara_black/ — hiányzó orm csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+    "MISSING_ASSET_ERROR: assets/textures/pbr/kerb_worn/ — hiányzó albedo csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+    "MISSING_ASSET_ERROR: assets/textures/pbr/kerb_worn/ — hiányzó normal csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+    "MISSING_ASSET_ERROR: assets/textures/pbr/kerb_worn/ — hiányzó orm csatorna (albedo + normal + ORM kötelező, 2K-4K)",
+    "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/textures/portraits/driver_profile_4k.png",
+    "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/hdri/spa_sunset_4k.exr",
+    "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/hdri/silverstone_day_4k.exr",
+    "MISSING_ASSET_ERROR: hiányzó kötelező asset: assets/hdri/night_endurance_4k.exr"
+  ],
+  "summary": {
+    "totalErrors": 28,
+    "status": "FAIL",
+    "note": "A hiányzó assetek nem helyettesítődnek procedurális geometriával. A böngészős prototípus a beépített autókat csak a játékos kifejezett menüválasztásával használja; lásd ARCHITECTURE.md."
+  }
+}
