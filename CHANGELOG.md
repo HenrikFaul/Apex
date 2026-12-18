@@ -201,3 +201,8 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   kivetítők, hidak, festett aszfalt.
 - Éjszakai síktükrözés gyengítve, kivetítő-feliratok
   helyszínenként helyesek.
+
+## 2026-12-18 — Asphalt-ihletű arcade réteg
+- Drift-lánc stílusponttal és nitro-visszatöltéssel, near-miss +150,
+  takedown boost-ütközésnél +750, shockwave teli nitróval dupla Shiftre,
+  nitro-láng és FOV-kick. Módszertan: ASPHALT_METHODS.md (asset-másolás nélkül).

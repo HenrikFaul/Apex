@@ -541,3 +541,8 @@ a chunk-csomag 356 MB / 4621 fájl, deploy előtt érdemes mérlegelni.
 - Caveat: környezet továbbra is generált low-poly, nem
   fotoreális; Godot ág nem változott, újraexport nem kellett.
   Következő: Daytona bankelés, Le Mans falvak/hosszú egyenes.
+
+## 2026-12-18 — Asphalt módszertan iteráció
+- Fájllista-elemzés: 4 773 fájl, 97% hash-nevű konténer, manifest-vezérelt csomagolás.
+- Implementálva: drift-lánc, near-miss, takedown, shockwave, stílus-HUD.
+- Következő: ramp/airtime, textúra-atlasz, s-ablak culling.

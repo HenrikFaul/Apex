@@ -417,7 +417,7 @@ h2.title span{color:var(--red)}
       <span class="flag" id="flag-pit">BOX: B</span>
     </div>
   </div>
-  <div id="toast"></div>
+  <div id="toast"></div><div id="stylebox" style="position:absolute;right:18px;top:120px;text-align:right;font-style:italic;font-weight:900;color:#ffb400;text-shadow:0 2px 8px #000;pointer-events:none"></div>
   <div id="count">3</div>
 </div>
 <div id="touch">
@@ -640,7 +640,7 @@ const NEON_CITY={id:"neon-city",name:"Neon City — éjszakai utcai pálya",coun
 const ALL_TRACKS=[APEX_ALPEN,NEON_CITY].concat(TRACK_DB.tracks);
 let currentTrack=APEX_ALPEN;
 let ROAD_W=15,trackLen=0,segLen=1;
-const samples=[],tangents=[],sides=[],curv=[],signedCurv=[];
+const samples=[],tangents=[],sides=[],curv=[],signedCurv=[],banks=[];
 const N=1000;
 function trackSeed(id){let h=2166136261;for(const c of id){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
 function rng(seed){let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
@@ -648,6 +648,7 @@ function rng(seed){let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a
 function trackEnvKind(def){
   const e=(def.environment||"")+" "+(def.landmarks||[]).join(" ");
   if(def.alpen)return"alpen";
+  if(def.id==="daytona")return"speedway";
   if(/város|felhőkarcoló|utcai/.test(e)||def.type==="utcai")return"city";
   if(/sivatag/.test(e))return"desert";
   if(/erdő|hegy|dombos/.test(e))return"nature";
@@ -692,12 +693,31 @@ function buildTrackGeometry(def){
     const t2=tangents[(i+6)%N];
     curv.push(Math.acos(Math.min(1,Math.max(-1,t.dot(t2))))/(6*segLen));
     signedCurv.push((t.z*t2.x-t.x*t2.z)/(6*segLen));}
+  /* Döntött kanyar (banking): Daytona erős (vizuálisan ~26 fok, a valós 31
+     fok 18 m széles úton 10,8 m szintkülönbség lenne), Zandvoort közepes,
+     máshol enyhe camber. Előjel: signedCurv>0 esetén a külső ív +side felé
+     emelkedik. Simítás körkörös mozgóátlaggal, hogy ne legyen törés. */
+  const bankCfg=def.id==="daytona"?{k:96,max:.46}:
+    def.id==="zandvoort"?{k:17,max:.20}:{k:6,max:.04};
+  banks.length=0;
+  for(let i=0;i<N;i++)banks.push(THREE.MathUtils.clamp(
+    signedCurv[i]*bankCfg.k,-bankCfg.max,bankCfg.max));
+  for(let pass=0;pass<3;pass++){
+    const src=banks.slice(),W=def.id==="daytona"?34:16;
+    for(let i=0;i<N;i++){let sum=0;
+      for(let k=-W;k<=W;k++)sum+=src[(i+k+N)%N];
+      banks[i]=sum/(2*W+1);}}
+}
+function bankY(idx,lat){ // útfelület magassága a középvonalhoz képest
+  const lim=ROAD_W/2+2.2;
+  return THREE.MathUtils.clamp(lat,-lim,lim)*Math.tan(banks[idx]||0);
 }
 function sampleAt(s){
   const f=((s%trackLen)+trackLen)%trackLen/segLen,i=Math.floor(f)%N,j=(i+1)%N,a=f-Math.floor(f);
   return {pos:samples[i].clone().lerp(samples[j],a),
     tan:tangents[i].clone().lerp(tangents[j],a).normalize(),
-    side:sides[i].clone().lerp(sides[j],a).normalize(),idx:i,curv:curv[i]};
+    side:sides[i].clone().lerp(sides[j],a).normalize(),idx:i,curv:curv[i],
+    bank:(banks[i]||0)*(1-a)+(banks[j]||0)*a};
 }
 function nearestIdx(pos,hint){
   let best=hint,bd=1e12;
@@ -777,8 +797,10 @@ const checkerTex=canvasTex(256,64,(x,w,h)=>{const s=32;
 function ribbon(offset,width,y,mat,uvScale){
   const pos=[],uv=[],idx=[];
   for(let i=0;i<=N;i++){const k=i%N,c=samples[k],s=sides[k];
-    const a=c.clone().addScaledVector(s,offset-width/2);a.y=c.y+y;
-    const b=c.clone().addScaledVector(s,offset+width/2);b.y=c.y+y;
+    const a=c.clone().addScaledVector(s,offset-width/2);
+    a.y=c.y+y+bankY(k,offset-width/2);
+    const b=c.clone().addScaledVector(s,offset+width/2);
+    b.y=c.y+y+bankY(k,offset+width/2);
     pos.push(a.x,a.y,a.z,b.x,b.y,b.z);uv.push(0,i*segLen/(uvScale||12),1,i*segLen/(uvScale||12));
     if(i<N){const q=i*2;idx.push(q,q+1,q+2,q+1,q+3,q+2);}}
   const g=new THREE.BufferGeometry();
@@ -878,7 +900,7 @@ function neonSignMesh(text,color,w,h,vertical){
 function placeOnTrack(obj,f,offset,yawExtra){
   const sm=sampleAt(trackLen*f);
   obj.position.copy(sm.pos).addScaledVector(sm.side,offset);
-  obj.position.y=sm.pos.y+(obj.userData.yOff||0);
+  obj.position.y=sm.pos.y+bankY(sm.idx,offset)+(obj.userData.yOff||0);
   obj.lookAt(sm.pos.x,obj.position.y,sm.pos.z);
   obj.rotateY(Math.PI); // +z homlokzat a pálya felé
   if(yawExtra)obj.rotateY(yawExtra);
@@ -1330,7 +1352,7 @@ function paintedAsphalt(text,f,length,color,sub){
   const pos=[],uv=[0,0,1,0,0,1,1,1];
   for(const [sm,off] of [[a,-ROAD_W/2+.7],[a,ROAD_W/2-.7],[b,-ROAD_W/2+.7],[b,ROAD_W/2-.7]]){
     const v=sm.pos.clone().addScaledVector(sm.side,off);
-    pos.push(v.x,sm.pos.y+.028,v.z);}
+    pos.push(v.x,sm.pos.y+.028+bankY(sm.idx,off),v.z);}
   const g=new THREE.BufferGeometry();
   g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
   g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
@@ -2053,6 +2075,91 @@ function buildBakuCinematic(){
   paintedAsphalt("CASPIAN BOULEVARD",.55,34,"#bfe8e0",null);
 }
 
+
+/* ===== Daytona cinematic (2026-12-18 iteráció) =====
+   Speedway: tri-ovál lelátófal, döntött kanyarok (banks), pontozótorony,
+   infield tó + garázsok, pálmasorok. Külső oldal előjele signedCurv-ből. */
+function scoringPylon(){
+  const g=new THREE.Group();
+  const steel=new THREE.MeshStandardMaterial({color:0x2c3540,roughness:.4,metalness:.7});
+  for(const sx of[-3.2,3.2]){
+    const leg=new THREE.Mesh(kitBox(1.1,44,1.1),steel);
+    leg.position.set(sx,22,0);leg.castShadow=true;g.add(leg);}
+  const board=new THREE.Mesh(kitBox(13,30,1.4),
+    new THREE.MeshStandardMaterial({color:0x10151d,roughness:.5,metalness:.4}));
+  board.position.y=30;g.add(board);
+  const face=new THREE.Mesh(new THREE.PlaneGeometry(12,29),
+    new THREE.MeshBasicMaterial({map:canvasTex(256,640,(x,w,h)=>{
+      x.fillStyle="#0a0e16";x.fillRect(0,0,w,h);
+      x.fillStyle="#ff3b1f";x.fillRect(0,0,w,64);
+      x.fillStyle="#fff";x.font="italic 900 40px Arial";x.textAlign="center";
+      x.fillText("APEX 500",w/2,46);
+      const names=["27 VÁRGA","4 MORETTI","11 KOVÁCS","9 WEBER","23 SATO",
+        "7 DUPONT","31 KELLER","18 ROSSI","2 NAGY","44 LINDQVIST"];
+      names.forEach((n,i)=>{const yy=118+i*50;
+        x.fillStyle=i===0?"#ffb400":"#dfe8f2";x.font="700 30px Arial";
+        x.textAlign="left";x.fillText(n,22,yy);
+        x.fillStyle="rgba(255,255,255,.65)";x.font="24px Arial";
+        x.textAlign="right";x.fillText(i===0?"LAP 142":"+"+(i*.83).toFixed(2),w-18,yy);});
+    },1,1),side:THREE.DoubleSide}));
+  face.material.color.setScalar(1.5);face.position.set(0,30,.78);g.add(face);
+  const cap=new THREE.Mesh(kitBox(14,.6,2),
+    new THREE.MeshBasicMaterial({color:0xffb400}));
+  cap.material.color.multiplyScalar(1.8);cap.position.y=45.4;g.add(cap);
+  return g;
+}
+function buildDaytonaCinematic(){
+  screenVenue="DAYTONA · APEX 500";
+  const outer=f=>{const sm=sampleAt(trackLen*f);
+    return (signedCurv[sm.idx]>0?1:-1);};
+  // fénycsíkok a fal tövében (vörös külső, cián belső)
+  for(const sgn of[-1,1]){
+    const stripMat=new THREE.MeshBasicMaterial(
+      {color:sgn>0?0xff3b1f:0x37c8e0});
+    stripMat.color.multiplyScalar(1.3);
+    const strip=ribbon(sgn*(ROAD_W/2+1.85),.2,.03,stripMat,10);
+    strip.receiveShadow=false;}
+  // tri-ovál lelátófal a célegyenes külső oldalán + kanyarlelátók
+  const o0=outer(0);
+  [[.955,150,16,"APEX 500  ·  DAYTONA","#3a0d08"],
+   [.015,160,17,"VELTRA  ·  SPEEDWAY","#0c1a2e"],
+   [.075,145,15,"APEX MOTORSPORT","#10151d"],
+   [.30,125,14,"TURN 2  ·  APEX","#14240f"],
+   [.80,125,14,"TURN 4  ·  VELTRA","#241a08"]].forEach(([f,w,rows,banner,bg],i)=>{
+    const st=grandstandCine({w:w,rows:rows,seed:811+i*7,
+      trim:[0xff3b1f,0x37c8e0,0xffb400,0x37e08b,0xff4fa3][i],
+      banner:banner,bannerBg:bg});
+    st.userData.yOff=-4; // bankelés emelését ellensúlyozza
+    placeOnTrack(st,f,outer(f)*(ROAD_W/2+56));});
+  // pontozótorony + infield: tó, garázssor, vendéglátó épületek
+  placeOnTrack(scoringPylon(),.045,-o0*(ROAD_W/2+30));
+  placeOnTrack(fountainLake({w:170,d:54}),.52,-outer(.52)*(ROAD_W/2+78));
+  for(let i=0;i<5;i++){
+    const f=.34+i*.085;
+    placeOnTrack(hotelTower({w:64,h:13+i%2*4,d:22,seed:1201+i*13,podium:true,
+      edge:0xffb400,sign:i%2?"VELTRA GARAGE":"APEX INFIELD",
+      signColor:"#ffb400",glow:.3,
+      skin:{top:"#7d94a8",bottom:"#54687c",warm:"#fff2d8",lit:.34,cols:18,
+        rows:5,darkWin:"#2c4258"}}),f,-outer(f)*(ROAD_W/2+52));}
+  placeOnTrack(bigScreen("ÉLŐ",30,17),.12,-outer(.12)*(ROAD_W/2+26));
+  placeOnTrack(bigScreen("IDŐMÉRŐ",28,16),.46,-outer(.46)*(ROAD_W/2+26));
+  placeOnTrack(bigScreen("ÉLŐ",28,16),.68,-outer(.68)*(ROAD_W/2+26));
+  placeOnTrack(bigScreen("IDŐMÉRŐ",26,15),.90,-outer(.90)*(ROAD_W/2+26));
+  for(const f of[.18,.62]){
+    const sm=sampleAt(trackLen*f),
+      bridge=pedBridge("APEX  ·  DAYTONA","#ff3b1f");
+    bridge.position.copy(sm.pos);
+    bridge.position.y=sm.pos.y+bankY(sm.idx,0);
+    bridge.rotation.y=Math.atan2(sm.tan.x,sm.tan.z);
+    envGroup.add(bridge);}
+  palmRows([
+    {f0:.36,f1:.64,off:-outer(.5)*(ROAD_W/2+15),step:.009},
+    {f0:.86,f1:.98,off:-outer(.92)*(ROAD_W/2+15),step:.009}]);
+  paintedAsphalt("DAYTONA",.03,42,"#ffffff","APEX 500");
+  paintedAsphalt("TRI-OVAL",.55,36,"#ffd7de",null);
+  envStats.bankMaxDeg=Math.round(Math.max(...banks.map(Math.abs))*180/Math.PI);
+}
+
 function buildCityEnv(def,kind){
   const r=rng(trackSeed(def.id)^0x9e37);
   const env=def.environment||"",lm=(def.landmarks||[]).join(" ");
@@ -2061,7 +2168,7 @@ function buildCityEnv(def,kind){
   const night=trackWeather(def)==="night";
   // talaj: városi beton / sivatagi homok
   const groundTex=canvasTex(256,256,(x,w,h)=>{
-    x.fillStyle=desert?"#9a7d55":"#3d434b";x.fillRect(0,0,w,h);
+    x.fillStyle=desert?"#9a7d55":kind==="speedway"?"#46683a":"#3d434b";x.fillRect(0,0,w,h);
     for(let i=0;i<2600;i++){x.fillStyle=`rgba(${desert?"210,180,130":"150,160,175"},${Math.random()*.16})`;
       x.fillRect(Math.random()*w,Math.random()*h,2,2);}
     if(!desert){x.strokeStyle="rgba(0,0,0,.35)";x.lineWidth=2;
@@ -2072,7 +2179,7 @@ function buildCityEnv(def,kind){
   ground.rotation.x=-Math.PI/2;ground.position.y=-.55;ground.receiveShadow=true;
   envGroup.add(ground);
   // kikötő vízfelület + jachtok
-  if(harbor){
+  if(harbor&&kind!=="speedway"){
     const water=new THREE.Mesh(new THREE.PlaneGeometry(1500,2400),
       new THREE.MeshStandardMaterial({color:0x14425e,roughness:.07,metalness:.55,envMapIntensity:2.2}));
     water.rotation.x=-Math.PI/2;
@@ -2104,6 +2211,7 @@ function buildCityEnv(def,kind){
   const dens={"singapore":{skip:.74,off:26,offR:52,hBase:30,hVar:92,neon:.3},
     "las-vegas":{skip:.55,off:46,offR:58,hBase:24,hVar:78,neon:.45},
     "baku":{skip:.76,off:24,offR:52,hBase:20,hVar:54,neon:.08},
+    "daytona":{skip:.99,off:90,offR:60,hBase:8,hVar:16,neon:.05},
     "monaco":{skip:.58,off:20,offR:40,hBase:17,hVar:52,neon:.08},
     "abu-dhabi":{skip:.62,off:24,offR:52,hBase:24,hVar:88,neon:.3},
     "neon-city":{skip:.08,off:12,offR:38,hBase:30,hVar:120,neon:.55}}[def.id]
@@ -2241,6 +2349,7 @@ function buildCityEnv(def,kind){
   if(id==="abu-dhabi")buildAbuDhabiCinematic();
   if(id==="singapore")buildSingaporeCinematic();
   if(id==="baku")buildBakuCinematic();
+  if(id==="daytona")buildDaytonaCinematic();
   if(id==="monaco"){
 
     // alagút íves tetővel + belső fények
@@ -2435,7 +2544,7 @@ ribbon(-ROAD_W/2-1.62,.62,.012,apronMat,10);ribbon(ROAD_W/2+1.62,.62,.012,apronM
 function flatQuad(s0,s1,off0,off1,y,mat){
   const a=sampleAt(s0),b=sampleAt(s1),pos=[],uv=[],idx=[0,1,2,1,3,2];
   for(const [sm,off] of [[a,off0],[a,off1],[b,off0],[b,off1]]){
-    const v=sm.pos.clone().addScaledVector(sm.side,off);pos.push(v.x,sm.pos.y+y,v.z);}
+    const v=sm.pos.clone().addScaledVector(sm.side,off);pos.push(v.x,sm.pos.y+y+bankY(sm.idx,off),v.z);}
   uv.push(0,0,1,0,0,1,1,1);
   const g=new THREE.BufferGeometry();
   g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
@@ -2665,7 +2774,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
     let n=0;
     for(let i=0;i<N;i+=6){for(const sgn of[-1,1]){
       const c=samples[i],sd=sides[i],t=tangents[i];
-      dummy.position.copy(c).addScaledVector(sd,sgn*(ROAD_W/2+5.6));dummy.position.y=c.y+ry;
+      dummy.position.copy(c).addScaledVector(sd,sgn*(ROAD_W/2+5.6));dummy.position.y=c.y+ry+bankY(i,sgn*(ROAD_W/2+5.6));
       dummy.rotation.set(0,Math.atan2(t.x,t.z),0);dummy.scale.set(1,1,1);dummy.updateMatrix();
       rails.setMatrixAt(n,dummy.matrix);
       rails.setColorAt(n,col.setHex((i/6)%16===0?0xc8102e:0xd7dde2));n++;
@@ -2676,7 +2785,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
     new THREE.MeshStandardMaterial({color:0x6a727a,roughness:.6,metalness:.6}),count);
   {let n=0;for(let i=0;i<N;i+=6){for(const sgn of[-1,1]){
     dummy.position.copy(samples[i]).addScaledVector(sides[i],sgn*(ROAD_W/2+5.78));
-    dummy.position.y=samples[i].y+.45;
+    dummy.position.y=samples[i].y+.45+bankY(i,sgn*(ROAD_W/2+5.78));
     dummy.rotation.set(0,Math.atan2(tangents[i].x,tangents[i].z),0);dummy.scale.set(1,1,1);
     dummy.updateMatrix();posts.setMatrixAt(n++,dummy.matrix);}}
    posts.count=n;envGroup.add(posts);}
@@ -2687,7 +2796,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
     const sgn=(tangents[i].x*tangents[(i+8)%N].z-tangents[i].z*tangents[(i+8)%N].x>0?1:-1);
     for(let row=0;row<2;row++)for(let hgt=0;hgt<3&&tn<1400;hgt++){
       dummy.position.copy(samples[i]).addScaledVector(sides[i],sgn*(ROAD_W/2+4.35+row*.82));
-      dummy.position.y=samples[i].y+.19+hgt*.37;dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
+      dummy.position.y=samples[i].y+.19+hgt*.37+bankY(i,sgn*(ROAD_W/2+4.35+row*.82));dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
       dummy.updateMatrix();stacks.setMatrixAt(tn,dummy.matrix);
       stacks.setColorAt(tn,col.setHex((i/8+hgt+row)%2?0xe8ecee:0xc8102e));tn++;}}
   stacks.count=tn;stacks.castShadow=true;stacks.receiveShadow=true;envGroup.add(stacks);
@@ -2885,7 +2994,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
       for(const k of[i,j]){
         const c=samples[k],sd=sides[k];
         const b=c.clone().addScaledVector(sd,sgn*(ROAD_W/2+6.4));
-        pos.push(b.x,c.y+botY,b.z,b.x,c.y+topY,b.z);
+        const by=c.y+bankY(k,sgn*(ROAD_W/2+6.4));pos.push(b.x,by+botY,b.z,b.x,by+topY,b.z);
         uv.push((k===j&&j===0?N:k)*segLen/4.4,0,(k===j&&j===0?N:k)*segLen/4.4,2.1);
       }
       idx.push(vi,vi+1,vi+2,vi+1,vi+3,vi+2);vi+=4;
@@ -2901,7 +3010,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
     Math.max(postList.length,1));
   postList.forEach((p,i)=>{
     dummy.position.copy(samples[p.i]).addScaledVector(sides[p.i],p.sgn*(ROAD_W/2+6.4));
-    dummy.position.y=samples[p.i].y+(topY+.3)/2;
+    dummy.position.y=samples[p.i].y+(topY+.3)/2+bankY(p.i,p.sgn*(ROAD_W/2+6.4));
     dummy.rotation.set(p.sgn*.09,Math.atan2(tangents[p.i].x,tangents[p.i].z),0);
     dummy.scale.set(1,topY+.3,1);dummy.updateMatrix();
     fencePosts.setMatrixAt(i,dummy.matrix);});
@@ -2913,7 +3022,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
     for(let i=0;i<N;i+=9)for(const sgn of[-1,1]){
       if(fenceOn[sgn<0?0:1][i]||fr()<.26)continue;
       const off=ROAD_W/2+7.7;
-      hedges.push({x:samples[i].x+sides[i].x*sgn*off,y:samples[i].y+.55,
+      hedges.push({x:samples[i].x+sides[i].x*sgn*off,y:samples[i].y+.55+bankY(i,sgn*off),
         z:samples[i].z+sides[i].z*sgn*off,yaw:Math.atan2(tangents[i].x,tangents[i].z),
         len:segLen*9*.94,h:.28+fr()*.06,sat:.4+fr()*.2,li:.10+fr()*.07});
     }
@@ -2937,7 +3046,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
       Math.max(walls.length,1));
     walls.forEach((t,i)=>{
       dummy.position.copy(samples[t.i]).addScaledVector(sides[t.i],t.sgn*(ROAD_W/2+6.15));
-      dummy.position.y=samples[t.i].y+.44;
+      dummy.position.y=samples[t.i].y+.44+bankY(t.i,t.sgn*(ROAD_W/2+6.15));
       dummy.rotation.set(0,Math.atan2(tangents[t.i].x,tangents[t.i].z),0);
       dummy.scale.set(1,1,segLen*6*1.02);dummy.updateMatrix();
       wm.setMatrixAt(i,dummy.matrix);
@@ -4840,8 +4949,9 @@ function clearRace(){if(raceGroup){scene.remove(raceGroup);}raceGroup=new THREE.
 function gridPose(slot){ // slot 0 = pole, eltolt rajtrács, nincs átfedés
   const row=Math.floor(slot/2),lat=(slot%2?3.4:-3.4),s=-24-row*12-(slot%2?5:0);
   const sm=sampleAt(s);
-  return {s:s,lat:lat,pos:sm.pos.clone().addScaledVector(sm.side,lat),
-          heading:Math.atan2(-sm.tan.x,-sm.tan.z)};
+  const pos=sm.pos.clone().addScaledVector(sm.side,lat);
+  pos.y=sm.pos.y+bankY(sm.idx,lat);
+  return {s:s,lat:lat,pos:pos,heading:Math.atan2(-sm.tan.x,-sm.tan.z)};
 }
 function buildRace(){
   clearRace();applyWeather();finished=false;raceT=0;
@@ -4897,7 +5007,7 @@ function buildRace(){
     const ai={name:r[0],isPlayer:false,visual:v,spec:spec,s:g.s,lat:g.lat,latT:g.lat,
       speed:0,skill:.918+Math.random()*.052,progress:g.s,lap:1,spin:0,react:.12+Math.random()*.5,
       pos:g.pos.clone(),heading:g.heading,finished:false,aggro:.4+Math.random()*.6};
-    v.group.position.copy(ai.pos);v.group.rotation.y=ai.heading;
+    v.group.position.copy(ai.pos);v.group.rotation.y=ai.heading;v.group.rotation.z=ai.bank||0;
     ais.push(ai);entries.push(ai);
   });
   camMode=0;camYaw=player.heading;
@@ -5000,6 +5110,12 @@ function pollInput(){
   input.right=(keys.KeyD||keys.ArrowRight||touch.right)?1:0;
   input.hand=keys.Space?1:0;
   input.boost=(keys.ShiftLeft||keys.ShiftRight||touch.boost)?1:0;
+  if(input.boost&&!input._boostPrev){const now=performance.now();
+    if(player&&player.ers>.97&&now-(input._boostTap||0)<380&&mode==="race"){
+      player.shockT=1.6;player.ers=.35;player.style=(player.style||0)+500;
+      toast("⚡ SHOCKWAVE +500",1600);radio("Shockwave! Most mindent bele!");}
+    input._boostTap=now;}
+  input._boostPrev=input.boost;
 }
 const touch={gas:0,brake:0,left:0,right:0,boost:0};
 document.querySelectorAll(".tbtn").forEach(b=>{
@@ -5044,6 +5160,7 @@ function stepPlayer(dt){
   const wingF=.9+cfg.wing*.028;
   const down=1+spec.downforce*wingF*Math.pow(Math.min(speed/72,1),2)*.34;
   if(p.offtrack)mu*=.52;
+  mu*=1+Math.abs(Math.tan(banks[p.idx]||0))*.38; // döntött ív tapadása
   const maxSteer=.52/(1+speed*.052)*(cfg.assist===2?.88:1);
   let yawRate=p.steer*maxSteer*THREE.MathUtils.clamp(speed,3.2,46)/2.9*mu;
   if(input.hand&&speed>7)yawRate*=1.75;                    // drift / kézifék
@@ -5063,6 +5180,8 @@ function stepPlayer(dt){
     const spin=(speed<14&&input.gas>.85&&cfg.assist===0)?.78:1; // kerékpörgés rajtban
     acc=spec.accel*input.gas*spin*Math.max(0,1-Math.max(vf,0)/topMS)*(cfg.assist===0?1:.985);
     if(boosting){acc+=spec.ers?5.2:3.4;p.ers=Math.max(0,p.ers-dt*.16);}
+    if(p.shockT>0){p.shockT-=dt;acc+=9.5;
+      for(let i=0;i<3;i++)flame.emit(p.pos.x-fwd.x*2.4+(Math.random()-.5)*.6,p.pos.y+.42,p.pos.z-fwd.z*2.4+(Math.random()-.5)*.6,-fwd.x*16,.3,-fwd.z*16,.28);}
     if(input.hand)acc*=.35;
   }
   if(input.brake>.02){
@@ -5104,7 +5223,7 @@ function stepPlayer(dt){
       radio("Falérintés! Sérülés "+Math.round(p.damage*100)+"%. Boxban javítható (B).");}
   }
   // magasság + progresszió
-  p.pos.y=c.y;
+  p.pos.y=c.y+bankY(p.idx,lat); p.bank=banks[p.idx]||0;
   const sNow=p.idx*segLen;
   let ds=sNow-p.prevS;
   if(ds>trackLen/2)ds-=trackLen;if(ds<-trackLen/2)ds+=trackLen;
@@ -5152,7 +5271,7 @@ function stepPlayer(dt){
   v.group.position.copy(p.pos);
   v.group.position.y+=Math.sin(raceT*31)*Math.min(speed/300,.012)+(p.offtrack?Math.sin(raceT*47)*.02:0);
   v.group.rotation.y=p.heading;
-  v.group.rotation.z=THREE.MathUtils.clamp(-yawRate*speed*.0016*(190/Math.max(cfg.spring,90)),-.06,.06);
+  v.group.rotation.z=(p.bank||0)+THREE.MathUtils.clamp(-yawRate*speed*.0016*(190/Math.max(cfg.spring,90)),-.06,.06);
   v.group.rotation.x=THREE.MathUtils.clamp(-acc*.0016,-.03,.03);
   p.spin+=vf/.37*dt;
   if(v.wheels)for(const k in v.wheels){const w=v.wheels[k];
@@ -5195,6 +5314,18 @@ function stepPlayer(dt){
       p.pos.z-fwd.z*1.6+(Math.random()-.5)*1.7,-p.vel.x*.14,1+Math.random()*1.4,-p.vel.z*.14,.8+Math.random()*.7);
   if(input.hand&&speed>9&&Math.random()<.8) // drift-füst
     smoke.emit(p.pos.x-fwd.x*1.8,p.pos.y+.3,p.pos.z-fwd.z*1.8,-p.vel.x*.12,1.2,-p.vel.z*.12,1);
+  // Asphalt-ihlet: drift-lánc, stíluspont, nitro-visszatöltés
+  const drifting=Math.abs(vr)>4.2&&speed>14&&!p.offtrack;
+  if(drifting){p.driftT=(p.driftT||0)+dt;p.driftChain=(p.driftChain||0)+dt*Math.abs(vr)*2.2;
+    p.ers=Math.min(1,p.ers+dt*.045);
+    if(p.driftT>1.2&&!p._driftToast){p._driftToast=1;toast("DRIFT-LÁNC 🔥",1300);}}
+  else if(p.driftChain>40){const pts=Math.round(p.driftChain);p.style=(p.style||0)+pts;
+    toast("DRIFT +"+pts,1500);p.driftChain=0;p.driftT=0;p._driftToast=0;}
+  else{p.driftChain=0;p.driftT=0;p._driftToast=0;}
+  // near-miss: közeli elhaladás ütközés nélkül
+  for(const ai of ais){const d=p.pos.distanceTo(ai.pos);
+    if(d>3.7&&d<5.4&&speed>24&&raceT-(ai._nmT||0)>6){ai._nmT=raceT;
+      p.style=(p.style||0)+150;p.ers=Math.min(1,p.ers+.06);toast("NEAR MISS +150",1200);}}
   // kipufogó-láng váltáskor és gázelvételnél
   if((p._flameGear!==undefined&&p.gear!==p._flameGear&&speed>14)||
      (p._prevGas>.85&&input.gas<.25&&speed>22))
@@ -5221,7 +5352,7 @@ function stepAI(ai,dt){
   for(let d=12;d<look;d+=14){
     const sm=sampleAt(ai.s+d);
     const cv=Math.max(sm.curv,.0004);
-    const vCorner=Math.sqrt(mu*9.81*1.02/cv);
+    const vCorner=Math.sqrt(mu*9.81*1.02*(1+Math.abs(Math.tan(sm.bank||0))*.55)/cv); // bankelés segít
     const vBrake=Math.sqrt(vCorner*vCorner+2*spec.brake*.82*d);
     if(vBrake<vAllow)vAllow=vBrake;
   }
@@ -5246,10 +5377,11 @@ function stepAI(ai,dt){
   ai.lap=Math.floor(ai.s/trackLen)+1;
   const sm=sampleAt(ai.s);
   ai.pos.copy(sm.pos).addScaledVector(sm.side,ai.lat);
+  ai.pos.y=sm.pos.y+bankY(sm.idx,ai.lat);ai.bank=sm.bank;
   const yawOff=THREE.MathUtils.clamp((ai.latT-ai.lat)*.03,-.12,.12);
   ai.heading=Math.atan2(-sm.tan.x,-sm.tan.z)+yawOff;
   const v=ai.visual;
-  v.group.position.copy(ai.pos);v.group.rotation.y=ai.heading;
+  v.group.position.copy(ai.pos);v.group.rotation.y=ai.heading;v.group.rotation.z=ai.bank||0;
   ai.spin+=ai.speed/.37*dt;
   if(v.wheels)for(const k in v.wheels){const w=v.wheels[k];w.spin.rotation.x=ai.spin;
     if(w.front)w.steerG.rotation.y=THREE.MathUtils.clamp(signedCurv[sm.idx]*900,-.42,.42);}
@@ -5297,7 +5429,7 @@ function updateCamera(dt){
   if(p.visual.helmet)p.visual.helmet.visible=camMode!==1;
   if(p.visual.cabin)p.visual.cabin.forEach(c=>c.visible=camMode!==1);
   const fwd=new THREE.Vector3(-Math.sin(p.heading),0,-Math.cos(p.heading));
-  let targetFov=62+Math.min(p.kmh/340,1)*13+(p.boosting?5:0);
+  let targetFov=62+Math.min(p.kmh/340,1)*13+(p.boosting?5:0)+(p.shockT>0?7:0);
   if(camMode===0){ // chase, cinematikus késleltetéssel
     let dh=p.heading-camYaw;
     while(dh>Math.PI)dh-=Math.PI*2;while(dh<-Math.PI)dh+=Math.PI*2;
@@ -5371,6 +5503,7 @@ function updateHUD(dt){
   if(!player)return;
   const p=player;
   $("speed").innerHTML=Math.round(p.kmh)+"<small> km/h</small>";
+  $("stylebox").innerHTML=(p.style?"STÍLUS "+p.style+"":"")+(p.driftChain>40?"<br>DRIFT +"+Math.round(p.driftChain):"")+(p.shockT>0?"<br>⚡ SHOCKWAVE":"");
   $("gear").textContent=p.gear===-1?"R":p.gear;
   $("rpmfill").style.width=(p.rpm*100)+"%";
   $("ersfill").style.width=(p.ers*100)+"%";
@@ -5797,7 +5930,11 @@ function animate(){
           for(let i=0;i<16;i++)sparks.emit(player.pos.x,player.pos.y+.4,player.pos.z,
             (Math.random()-.5)*8,Math.random()*4,(Math.random()-.5)*8,.5);
           radio("Érintkezés "+ai.name+" autójával! Sérülés "+Math.round(player.damage*100)+"%.");}
-        ai.speed*=.94;
+        if((player.boosting||player.shockT>0)&&rel>16&&raceT-(ai._tdT||0)>8){ai._tdT=raceT;
+          ai.speed*=.32;player.style=(player.style||0)+750;player.ers=Math.min(1,player.ers+.25);
+          player.shake=Math.min(.6,(player.shake||0)+.25);
+          toast("💥 TAKEDOWN "+ai.name+" +750",2000);radio("Takedown! "+ai.name+" kipördült!");}
+        else ai.speed*=.94;
       }
     }
     if(player.hitCool>0)player.hitCool-=dt;
@@ -5842,13 +5979,14 @@ setTimeout(startPreload,300);
        refreshSummary();buildShowcase();ensureCategoryAI();}
    });
  }}
-window.__apex={renderer:renderer,scene:scene,camera:camera,THREE:THREE,get player(){return player;},get ais(){return ais;},get mode(){return mode;},preloadState:preloadState,startPreload:startPreload,ensureCategoryAI:ensureCategoryAI,currentCategory:currentCategory,parsedLOD:_parsedLOD,modelCats:MODEL_CATS,startRace:(opts)=>startRace(opts),ensurePlayerGLB:ensurePlayerGLB,ensureAIField:ensureAIField,input:input,keys:keys,sampleAt:sampleAt,trackLen:trackLen,
+window.__apex={renderer:renderer,scene:scene,camera:camera,THREE:THREE,get player(){return player;},get ais(){return ais;},get mode(){return mode;},preloadState:preloadState,startPreload:startPreload,ensureCategoryAI:ensureCategoryAI,currentCategory:currentCategory,parsedLOD:_parsedLOD,modelCats:MODEL_CATS,startRace:(opts)=>startRace(opts),ensurePlayerGLB:ensurePlayerGLB,ensureAIField:ensureAIField,input:input,keys:keys,sampleAt:sampleAt,get trackLen(){return trackLen;},get banks(){return banks;},envStats:()=>envStats,
   skipCountdown:()=>{if(!player)return;countdownT=0;mode="race";raceT=0;if(player)player.lapStart=0;$("count").classList.remove("on");},
   step:(dt)=>{raceT+=dt;stepPlayer(dt);for(const ai of ais)stepAI(ai,dt);},
   setCam:(m)=>{camMode=m;updateCamera(1);updateHUD(1);},
   loadGLB:(buf,label,meta)=>loadGLBFromBuffer(buf,label||"test.glb",meta||{},null),loadF1:(id)=>loadF1Model(id),f1Models:F1_MODELS,loadGT3:(id)=>loadGT3Model(id),gt3Models:GT3_MODELS,loadModel:(sk,id)=>loadExtraModel(sk,id),extraSets:EXTRA_SETS,get cfg(){return cfg;},
   teleport:(sPos,lat,kmh)=>{if(!player)return;const sm=sampleAt(sPos);
     player.pos.copy(sm.pos).addScaledVector(sm.side,lat||0);
+    player.pos.y=sm.pos.y+bankY(sm.idx,lat||0);
     player.heading=Math.atan2(-sm.tan.x,-sm.tan.z);
     player.progress=sPos;player.prevS=((sPos%trackLen)+trackLen)%trackLen;
     player.idx=sm.idx;player.vel.copy(sm.tan).multiplyScalar((kmh||0)/3.6);
