@@ -1,5 +1,41 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-18 — GLB alapértelmezés + rajtkapu (Vale screenshotja alapján)
+
+- **Gyökérok:** alapértelmezésben `cfg.glb=null` volt, ezért a játékos
+  beépített low-poly autóval indult; a rajt nem várta meg az AI LOD
+  parse-t, így az ellenfelek is beépített doboz-autók voltak
+  (43-as számú karosszéria Vale képernyőképén).
+- **Alapértelmezett játékosautó GLB:** indításkor automatikusan,
+  kattintás nélkül töltődik az osztály alapmodellje (GT3: Porsche
+  992 GT3 R 240 609 háromszög, Formula: Red Bull RB16B, Hypercar:
+  Ferrari 499P). Osztálykártya-kattintás is GLB-t tölt. Beépített
+  low-poly csak külön „vész-tartalék" gombbal választható
+  (`cfg.builtinExplicit`, `?builtin=1` teszt-paraméter).
+- **Rajtkapu:** versenyindításkor töltőképernyő várja meg a játékos
+  GLB-t és legalább 6 AI LOD modellt (3 párhuzamos parse,
+  in-flight dedupe); az AI mezőny így mindig GLB. Low-poly mezőnnyel
+  csak az „AZONNALI RAJT BEÉPÍTETT AUTÓKKAL" külön gombbal lehet
+  indulni. GLB-hiba esetén explicit hibaüzenet, néma helyettesítés
+  nincs.
+- **Előtöltési prioritás:** aktuális kategória játékos high-poly →
+  aktuális LOD → aktuális high → többi LOD → többi high. Előtöltés
+  szünetel játékos-betöltés és rajtkapu alatt; AI LOD parse
+  kerék-szétválasztás nélkül gyorsabb (nevesített kerekek pivotot
+  kapnak). Fényszóró-kúp opacity csökkentve (óriás dómok ellen).
+- **Teszt** (`apex-assets/tools/test_glb_field.mjs`, headless
+  SwiftShader, Las Vegas): alapértelmezett Porsche GLB kattintás
+  nélkül 46,2 s, rajtkapu kész 226,1 s (CPU-renderelés, valódi
+  GPU-n nem mérvadó), játékos GLB 240 609 háromszög, **AI 11/11
+  GLB**, pool 8 modell (53 643–434 535 háromszög), konzolhiba 0,
+  PASS. Screenshot: `screenshots/glb-field-las-vegas.png`.
+  Vizuális regresszió kiemelt pályákon (Monaco, Las Vegas,
+  Hungaroring, Le Mans, Nürburgring GT): **10/10 PASS**, hiba 0.
+- **Godot ág ellenőrizve:** alapértelmezett autó ott is GLB
+  (2024 Porsche 992 GT3 R), AI 11 LOD modell, headless verseny
+  Las Vegas pályán hiba nélkül indult, MISSING_ASSET_ERROR nincs —
+  módosítás és újraexport nem kellett.
+
 ## 2026-12-18 — Las Vegas cinematic, automatikus autó-előtöltés, terep/kamera bugfix
 
 - **Las Vegas full cinematic** (cinematic-track-builder skill alapján,
