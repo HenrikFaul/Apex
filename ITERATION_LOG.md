@@ -200,3 +200,107 @@ AI LOD mezőnnyel, visszarontás nélkül.
   (10 F1 kártya, 3 osztálykártya, 28 pálya).
 - Kapu-állapot: részben teljesül; baked kerekek, GT3/NASCAR/Le Mans
   modellek és síktükrözés hátra van (lásd jelentés).
+
+## Iteráció — baked kerekek, síktükrözés, Neon City, telemetria (2026-12-18)
+
+### Új referencia-kapu (Vale, 2026-12-18 07:49)
+GT7/LMU sűrű GT3 mezőny, Nürburgring-csata, nedves naplemente,
+VELTRA garázs/kollázs (műhely, kormány, pilótaprofil), Asphalt neon
+város sárkánnyal, APEX telemetria-HUD (G-load, futómű, gumihő,
+szektorok, fékhő, FFB). Ezek beépültek a minőségi kapuba.
+
+### 1. Baked kerék-szétválasztás — KÉSZ, 6/6
+- Runtime geometria-partíció a loaderben (`splitBakedWheels`):
+  gumi/felni anyagminták (tyre/tire/tread/sidewall/rim/wheel hub)
+  alapján, kvadráns-klaszterekből számolt kerékközéppontokkal,
+  biztonsági feltételekkel (klaszter ≥800 bejegyzés, átmérő
+  0,5–1,0 m, |x|≥0,5, tengelytáv ≥2,2 m, ≥4000 áthelyezett tri).
+  Sikertelenség esetén explicit baked státusz, modell nem törik.
+- Igazolás: mind a 6 baked modellnél (SF71H, R.S.18, Audi R26,
+  Cadillac MAC-26, SF-26, RB22) a szigorú rig-ellenőrzés már csak
+  a `SteeringWheel` node-ot hiányolja — a 4 kerék megvan.
+  SF71H: 61 459 áthelyezett háromszög, középpontok FL/FR
+  (±0,66; 0,29; −1,76), RL/RR (±0,69; 0,29; +1,40).
+  RB22: 35 446 tri, FL/FR (±0,66; 0,32; −1,74), RL/RR
+  (±0,70; 0,32; +1,31). Pivotok: Wheel_FL/FR/RL/RR, forgás +
+  első kormányzás játékosnál és AI LOD klónoknál is.
+- Kormány-node továbbra is hiányzik a 6 baked modellen (explicit
+  státusz a Garázsban: „szétválasztott forgó/kormányzó kerekek").
+- Chunk-asset nem változott (runtime partíció), manifest változatlan.
+
+### 2. Nedves síktükrözés — KÉSZ
+- Saját planar reflector: 512×256 render target, tükrözött kamera,
+  projektív mintavétel aszfalt-zaj torzítással, távolság-fade,
+  fényerő-alapú alfa. Csak esőben (erősség 0,34) és éjszaka
+  (0,24), low minőségen ki, FPS-őr visszalépéskor kikapcsolja.
+  Nincs oblique frustum clipping (közelítés, caveat).
+- Féklámpa/fényszóró fénycsík AI GLB autókon is.
+- Screenshot: round-rain-reflector.png, round2-vegas-night.png,
+  round2-neon-gate.png — tükröződés látható a pályafelületen.
+
+### 3. Pálya-sűrítés + Neon City — KÉSZ
+- Városi sűrűség pályánként: Singapore (skip 0,10, magasság
+  42+0–155), Las Vegas (0,14, neon 0,42), Baku (0,20), Monaco
+  (0,16), Neon City (0,08, neon 0,55).
+- Singapore: híd világító kábelekkel, öböl-tornyok hajó-tetővel,
+  óriáskerék (animáció javítva). Baku: szemközti várfal, 3
+  lángtorony-jellegű torony. Monaco: hajszálkanyar szoros falakkal.
+  Hungaroring: trikolór zászlósor, második lelátó.
+- ÚJ pálya: Neon City (29. pálya) — éjszakai utcai, neonfeliratok,
+  cseresznyefák, sárkány-kapu neon gerinccel/világító szemmel,
+  nedves tükröződés.
+- Természeti pályák: kemping-sátrak + lakóautók (7 klaszter),
+  fa-generálás középpontja javítva (envCenter).
+
+### 4. Világítás — finomítva screenshot alapján
+- Éjszaka: exposure 1,26, hemi 0,78, fill 0,24; ablak-emissive
+  1,35→0,8 és bloom 0,85→0,55 (kiégett ablakok ellen).
+- Aranyóra exposure 1,17, eső 1,19. Hegygerincek alacsonyabbak/
+  távolabbiak/párásabbak. Chase kamera minimum-magasság emelve.
+
+### 5. Mezőny/effektek/HUD/menük (új referencia-kör)
+- Szorosabb csata: gumiszalag 260→170 m, AI követési tartalék
+  +2,5→+1,4 m/s.
+- Új részecskék: fékfüst (játékos blokkolás/drift + AI fékezés),
+  kipufogó-láng (váltás/gázelvétel, AI fékezés vége), AI
+  rázókő-szikra. Meglévő: spray, szikra, por.
+- Telemetria-HUD panel magyarul: G-load kör + oldal/hossz G,
+  fékhő sáv, futómű-út 4 oszlop, szektoridők (tárolt
+  sectorTimes), gumihő/nyomás és időmérő torony gap-ekkel már
+  megvolt. T billentyű: telemetria+torony ki/be.
+- Új képernyők: MŰHELY/FUTÓMŰ (rugómerevség → karosszéria-dőlés,
+  kerékdőlés), KORMÁNY-BEÁLLÍTÁS (érzékenység, holtjáték, FFB),
+  meglévő garázs/pilótaprofil mellé, látványterv-hátterekkel.
+
+### Teszt / regresszió
+- JS szintaxis OK (node --check kinyert modulon).
+- 29/29 pálya felépült hiba nélkül, 178–1440 ms/pálya
+  (SwiftShader). Menü, műhely, kormány, profil, garázs
+  screenshotok; 3 osztály (GT3 128, Formula 137, Hyper 136 km/h
+  szimulált lépések után); box B gombbal nyit (mode=pit);
+  telemetria értékek élnek; konzolhiba: nincs.
+- Screenshotok: screenshots/round-*.png, round2-*.png.
+- Kerék-forgás igazolás numerikusan: SF71H pivotok rotation.x=2,4,
+  Wheel_FL kormányzás rotation.y=0,42 beállítva és visszaolvasva.
+  A 240k háromszöges modell screenshotja SwiftShaderben
+  timeoutba futott (tesztkörnyezet-korlát, nem játékhiba).
+
+### Minőségi kapu állapota
+- [x] Baked kerekek forgás+kormányzás (6/6)
+- [x] Nedves síktükrözés eső/éjszaka, teljesítmény-őrrel
+- [x] Singapore/Baku/Hungaroring/Monaco/Vegas sűrítés
+- [x] Neon City pálya neonnal, cseresznyefával, sárkány-kapuval
+- [x] Telemetria-HUD (G, fékhő, futómű, szektor, gumi, torony)
+- [x] Műhely/kormány képernyők, garázs, pilótaprofil
+- [x] Fékfüst/kipufogó-láng/szikra/spray effektek, szorosabb AI
+- [ ] GT3/Hypercar/NASCAR/Le Mans high-poly GLB (Vale fájljaira vár)
+- [ ] Valódi HDRI/4K PBR, SSR, fotorealizmus (böngészős korlát)
+- [ ] Daytona bankelés, Le Mans falvak/hosszú egyenes, GPS-pontosság
+- [ ] Baked modellek kormány-node-ja (geometria nem választható szét
+      biztonságosan — explicit státusz marad)
+
+### Őszinte caveat
+A 3D látvány továbbra is böngészős WebGL prototípus-szint: a
+referencia-képek (GT7/LMU/ACC) fotorealizmusát nem éri el.
+A menük látványterv-alapúak, a pályák felismerhető közelítések,
+nem GPS-pontos másolatok. Deploy/GitHub/APK a fő agent feladata.

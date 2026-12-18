@@ -1,5 +1,20 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-18 — Baked kerekek, síktükrözés, Neon City, telemetria
+
+- 6 baked F1 modell (SF71H, R.S.18, Audi R26, Cadillac MAC-26,
+  SF-26, RB22) kerekei geometria alapján szétválasztva: forognak
+  és az elsők kormányoznak, játékosnál és AI LOD mezőnynél is.
+- Nedves síktükrözés esős/éjszakai pályán (planar reflector
+  512×256, FPS-őrrel kapcsolható), AI fénycsíkok.
+- Új pálya: Neon City (29 pálya összesen) neonfeliratokkal,
+  cseresznyefákkal, sárkány-kapuval; Singapore/Baku/Monaco/
+  Vegas/Hungaroring sűrítés, kemping-sátrak természeti pályákon.
+- Telemetria-HUD: G-load, fékhő, futómű-út, szektoridők (T gomb).
+- Műhely/Futómű és Kormány-beállítás képernyők működő csúszkákkal.
+- Fékfüst, kipufogó-láng, AI rázókő-szikra, szorosabb AI-csaták.
+- Éjszakai világítás finomítva (ablak-emissive, bloom, exposure).
+
 ## 2026-12-18 — F1 GLB modellek
 
 - 10 valódi F1 modell a Garázsban (Ferrari SF71H/SF-26/F60, Red Bull
