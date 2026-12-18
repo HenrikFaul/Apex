@@ -149,6 +149,10 @@ h2.title span{color:var(--red)}
   <div class="wrap">
     <h2 class="title">GARÁZS <span>/</span> BEÁLLÍTÁS</h2>
     <div class="grid" id="car-cards"></div>
+    <h3 style="margin-top:26px;letter-spacing:2px">FORMULA 1 MODELLEK <span style="color:var(--amber)">/ VALÓDI GLB</span></h3>
+    <p style="color:var(--mut);max-width:900px">Vale gyűjteményéből optimalizált high-poly F1 autók (Meshopt + WebP). Kattintásra töltődik be a játékos autója; az AI mezőny LOD változatokat kap. Licenc: ismeretlen, nem kereskedelmi használat — lásd Kreditek.</p>
+    <div class="grid" id="f1-cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))"></div>
+    <p id="f1-status" style="color:var(--mut)"></p>
     <div class="grid">
       <div class="card">
         <h3>Verseny</h3>
@@ -191,7 +195,7 @@ h2.title span{color:var(--red)}
       </div>
       <div class="card">
         <h3>Külső 3D asset (GLB)</h3>
-        <p>A specifikáció szerinti pipeline: tölts be saját, külön kerekekre bontott <b>.glb</b> versenyautót (Wheel_FL/FR/RL/RR, SteeringWheel node-okkal — lásd vehicle_rig_map.json). A betöltő név-minta alapján köti be a kerekeket és a kormányt. Draco/Meshopt tömörítés nem támogatott: ilyenkor explicit hibát kapsz.</p>
+        <p>A specifikáció szerinti pipeline: tölts be saját, külön kerekekre bontott <b>.glb</b> versenyautót (Wheel_FL/FR/RL/RR, SteeringWheel node-okkal — lásd vehicle_rig_map.json). A betöltő név-minta alapján köti be a kerekeket és a kormányt. Meshopt tömörítés támogatott, Draco nem: ilyenkor explicit hibát kapsz.</p>
         <label class="lab">SAJÁT GLB FÁJL</label>
         <input type="file" id="file-glb" accept=".glb">
         <label class="lab">MODELL SZERZŐJE (KREDITEKHEZ)</label>
@@ -401,6 +405,7 @@ import {RenderPass} from "three/addons/postprocessing/RenderPass.js";
 import {UnrealBloomPass} from "three/addons/postprocessing/UnrealBloomPass.js";
 import {OutputPass} from "three/addons/postprocessing/OutputPass.js";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+import {MeshoptDecoder} from "three/addons/libs/meshopt_decoder.module.js";
 "use strict";
 /* APEX MOTORSPORT SIMULATION — böngészős cinematikus prototípus.
    Őszinte határok: Three.js WebGL, beépített formázott autók; valódi
@@ -476,8 +481,8 @@ sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 sun.shadow.camera.left=-95;sun.shadow.camera.right=95;sun.shadow.camera.top=95;sun.shadow.camera.bottom=-95;
 sun.shadow.camera.near=1;sun.shadow.camera.far=560;sun.shadow.bias=-0.00035;sun.shadow.normalBias=.035;sun.shadow.radius=2.2;
 scene.add(sun);scene.add(sun.target);
-const hemi=new THREE.HemisphereLight(0xbfd4e6,0x3d4a33,.55);scene.add(hemi);
-const fill=new THREE.DirectionalLight(0xbfd2e8,.32);fill.position.set(-160,120,180);scene.add(fill);
+const hemi=new THREE.HemisphereLight(0xbfd4e6,0x3d4a33,.8);scene.add(hemi);
+const fill=new THREE.DirectionalLight(0xbfd2e8,.5);fill.position.set(-160,120,180);scene.add(fill);scene.add(fill.target);
 
 /* Égbolt-shader napkoronggal */
 const skyUni={top:{value:new THREE.Color(0x3a6ea8)},mid:{value:new THREE.Color(0xf2b879)},bot:{value:new THREE.Color(0xffe3bb)},sunDir:{value:new THREE.Vector3(.6,.28,-.5).normalize()},sunCol:{value:new THREE.Color(0xffdfae)}};
@@ -667,14 +672,22 @@ const floodHeads=[];const trackFlags=[];const floodCones=[];
 let envCenter={x:90,z:-40};
 /* ===== Városi / sivatagi környezet-generátor (environment+landmarks alapján) ===== */
 const cityWinMats=[];
-function buildingTexture(seed,warm){
+function buildingTexture(seed,warm,night){
   const r=rng(seed);
-  return canvasTex(128,256,(x,w,h)=>{
-    x.fillStyle="#141a22";x.fillRect(0,0,w,h);
-    for(let j=6;j<h-8;j+=13)for(let i=6;i<w-8;i+=13){
-      const on=r()<.62;
-      x.fillStyle=on?(r()<.72?(warm?"#ffd9a0":"#cfe8ff"):"#fff3d0"):"#232c38";
-      x.fillRect(i,j,8,8);}
+  return canvasTex(256,512,(x,w,h)=>{
+    const facades=night?["#10151d","#141a24","#0d1219"]:["#9a8d7c","#8b93a0","#a89a86","#7e8a96"];
+    x.fillStyle=facades[Math.floor(r()*facades.length)];x.fillRect(0,0,w,h);
+    for(let i=0;i<900;i++){x.fillStyle=`rgba(${night?"255,255,255":"40,35,30"},${r()*.07})`;
+      x.fillRect(r()*w,r()*h,3,3);}
+    for(let j=10;j<h-12;j+=17){
+      if(r()<.12)continue;
+      for(let i=10;i<w-12;i+=17){
+        const lit=r()<(night?.58:.14);
+        x.fillStyle=lit?(r()<.7?(warm?"#ffd9a0":"#cfe8ff"):"#fff3d0")
+          :(night?"#1c2531":(r()<.5?"#33506b":"#4a6a86"));
+        x.fillRect(i,j,10,11);
+        x.fillStyle="rgba(255,255,255,.18)";x.fillRect(i,j,10,2);}}
+    x.fillStyle=night?"rgba(0,0,0,.5)":"rgba(60,50,40,.35)";x.fillRect(0,h-14,w,14);
   },1,1);
 }
 function neonTexture(text,color){
@@ -731,7 +744,7 @@ function buildCityEnv(def,kind){
   }
   // felhőkarcolók világító ablakokkal (instanced, 3 textúra-variáns)
   cityWinMats.length=0;
-  const winTex=[buildingTexture(11,true),buildingTexture(23,false),buildingTexture(37,true)];
+  const winTex=[buildingTexture(11,true,night),buildingTexture(23,false,night),buildingTexture(37,true,night)];
   const placements=[[],[],[]];
   const neonSpots=[];
   for(let i=0;i<N;i+=7){
@@ -755,7 +768,7 @@ function buildCityEnv(def,kind){
   placements.forEach((list,vi)=>{
     if(!list.length)return;
     const mat=new THREE.MeshStandardMaterial({map:winTex[vi],emissive:0xffffff,
-      emissiveMap:winTex[vi],emissiveIntensity:night?1.15:.28,roughness:.72,metalness:.18});
+      emissiveMap:winTex[vi],emissiveIntensity:night?.9:.05,roughness:.72,metalness:.18});
     cityWinMats.push(mat);
     const inst=new THREE.InstancedMesh(boxGeo,mat,list.length);
     list.forEach((b,j)=>{
@@ -875,7 +888,7 @@ function buildCityEnv(def,kind){
     // világító hotel-ív a pálya fölött
     const sm=sampleAt(trackLen*.8);
     const ang=Math.atan2(sm.tan.x,sm.tan.z);
-    const hotelTex=buildingTexture(51,true);
+    const hotelTex=buildingTexture(51,true,true);
     const hm=new THREE.MeshStandardMaterial({map:hotelTex,emissive:0xffffff,emissiveMap:hotelTex,
       emissiveIntensity:1.25,roughness:.55,metalness:.25});
     cityWinMats.push(hm);
@@ -1773,10 +1786,10 @@ function buildCar(kind,color,accent,num,isPlayer,sponsor){
    - AI mezőny: beépített optimalizált autók (LOD-stratégia), játékos: teljes GLB
    Hiányzó kötelező node esetén explicit MISSING_ASSET_ERROR, néma fallback nincs. */
 const RIG_PATTERNS={
-  Wheel_FL:/wheel[ _.-]?(fl|front[ _.-]?left)|front[ _.-]?left[ _.-]?(wheel|tire|tyre)/i,
-  Wheel_FR:/wheel[ _.-]?(fr|front[ _.-]?right)|front[ _.-]?right[ _.-]?(wheel|tire|tyre)/i,
-  Wheel_RL:/wheel[ _.-]?(rl|rear[ _.-]?left)|rear[ _.-]?left[ _.-]?(wheel|tire|tyre)/i,
-  Wheel_RR:/wheel[ _.-]?(rr|rear[ _.-]?right)|rear[ _.-]?right[ _.-]?(wheel|tire|tyre)/i,
+  Wheel_FL:/wheel[ _.-]?(fl|lf|front[ _.-]?left)|front[ _.-]?left[ _.-]?(wheel|tire|tyre)|(^|_)lf(_|$)/i,
+  Wheel_FR:/wheel[ _.-]?(fr|rf|front[ _.-]?right)|front[ _.-]?right[ _.-]?(wheel|tire|tyre)|(^|_)rf(_|$)/i,
+  Wheel_RL:/wheel[ _.-]?(rl|lr|rear[ _.-]?left)|rear[ _.-]?left[ _.-]?(wheel|tire|tyre)|(^|_)lr(_|$)/i,
+  Wheel_RR:/wheel[ _.-]?(rr|rear[ _.-]?right)|rear[ _.-]?right[ _.-]?(wheel|tire|tyre)|(^|_)rr(_|$)/i,
   SteeringWheel:/steering[ _.-]?wheel|kormany/i,DRS_Flap:/drs/i,Wiper_Blade:/wiper/i};
 function glbProgress(pct,label){
   const ov=$("glb-loading");
@@ -1814,7 +1827,7 @@ function bindGLB(root,label,meta){
         if(!m)return;mats.add(m);
         if(m.map){texs.add(m.map);m.map.anisotropy=8;}
         if(m.normalMap)m.normalMap.anisotropy=8;
-        if("envMapIntensity" in m)m.envMapIntensity=Math.max(m.envMapIntensity||1,1.15);
+        if("envMapIntensity" in m)m.envMapIntensity=Math.max(m.envMapIntensity||1,1.55);
         const paintLike=/paint|body|livery|carpaint|exterior/i.test(m.name||"")||
           ((m.roughness??1)<.45&&(m.metalness??0)<.65&&m.map);
         if(paintLike&&m.isMeshStandardMaterial&&!m.isMeshPhysicalMaterial){
@@ -1855,12 +1868,12 @@ function bindGLB(root,label,meta){
     }
   }
   const missing=wheelKeys.concat(["SteeringWheel"]).filter(k=>!found[k]);
-  if(missing.length)throw new Error("MISSING_ASSET_ERROR: "+label+" — hiányzó kötelező node-ok: "+
+  if(missing.length&&!meta.allowBaked)throw new Error("MISSING_ASSET_ERROR: "+label+" — hiányzó kötelező node-ok: "+
     missing.join(", ")+" (lásd vehicle_rig_map.json). A modell NEM került használatba, néma helyettesítés nincs.");
   // kerék-pivotok: forgás a kerékközéppont körül, kormányzás elöl
   const pivots={};
   for(const k of wheelKeys){
-    const node=found[k];
+    const node=found[k];if(!node)continue;
     const b=new THREE.Box3().setFromObject(node),center=b.getCenter(new THREE.Vector3());
     const pivot=new THREE.Group();
     pivot.position.copy(wrap.worldToLocal(center.clone()));
@@ -1869,15 +1882,17 @@ function bindGLB(root,label,meta){
   }
   const stats={triangles:Math.round(tris),meshes:meshes,materials:mats.size,textures:texs.size,
     lengthM:+(size.z*scale).toFixed(2)};
+  stats.baked=missing.length>0;stats.missing=missing;
   return {group:wrap,root:root,nodes:found,pivots:pivots,label:label,stats:stats,
-    author:meta.author||"",license:meta.license||"",flip:false};
+    author:meta.author||"",license:meta.license||"",flip:!!meta.flip,
+    cockpit:meta.cockpit||null,f1id:meta.f1id||null};
 }
 function loadGLBFromBuffer(buf,label,meta,onPhase){
   return new Promise((resolve,reject)=>{
     if(onPhase)onPhase(.55,"GLB feldolgozása ("+(buf.byteLength/1048576).toFixed(1)+" MB)…");
     // a parse blokkolhat nagy modellnél: előbb engedjük kirajzolni a töltőképernyőt
     setTimeout(()=>{
-      new GLTFLoader().parse(buf,"",gltf=>{
+      const _loader=new GLTFLoader();_loader.setMeshoptDecoder(MeshoptDecoder);_loader.parse(buf,"",gltf=>{
         try{
           if(onPhase)onPhase(.85,"Kerekek és kormány bekötése (rig-map)…");
           const bound=bindGLB(gltf.scene,label,meta);
@@ -1885,7 +1900,7 @@ function loadGLBFromBuffer(buf,label,meta,onPhase){
           resolve(bound);
         }catch(e){reject(e);}
       },err=>reject(new Error("MISSING_ASSET_ERROR: "+label+" nem tölthető be ("+
-        (err&&err.message?err.message:err)+"). Draco/Meshopt tömörítésű GLB-t a böngészős loader nem dekódol — exportáld tömörítetlenül, vagy lásd az ARCHITECTURE.md optimalizálási pipeline-ját.")));
+        (err&&err.message?err.message:err)+"). Draco tömörítésű GLB-t a loader nem dekódol (Meshopt támogatott) — lásd az ARCHITECTURE.md optimalizálási pipeline-ját.")));
     },30);
   });
 }
@@ -1900,6 +1915,92 @@ async function readWithProgress(source,total,label){
   for(const ch of chunks){buf.set(ch,off);off+=ch.length;}
   return buf.buffer;
 }
+
+/* ================= F1 GLB modellek (Vale gyűjteménye) =================
+   Betöltés: 1) közvetlen fájl assets/models/vehicles/f1/<id>.glb (helyi/APK),
+   2) ha nincs, chunk-manifest assets/chunks/manifest.json alapján
+      <90 KB-os darabokból összerakva (Vercel argumentum-korlát miatt).
+   Manifest formátum: {"version":1,"chunkSize":81920,"models":{"<id>":
+     {"file":"f1/<id>.glb","size":123,"sha256":"…","chunks":["f1/<id>/0000.bin",…]},
+     "<id>-lod":{...}}} — chunk útvonalak az assets/chunks/ mappához képest. */
+const F1_MODELS=[
+ {id:"2018-ferrari-sf71h",name:"Ferrari SF71H",year:2018,team:"Ferrari",mb:4.7,tris:240198,cockpit:[0,1.02,.42]},
+ {id:"2021-redbull-rb16b",name:"Red Bull RB16B",year:2021,team:"Red Bull Racing",mb:3.0,tris:213980,cockpit:[0,1.0,.4]},
+ {id:"2026-ferrari-sf-26",name:"Ferrari SF-26",year:2026,team:"Ferrari",mb:3.1,tris:239917,cockpit:[0,1.02,.42]},
+ {id:"2026-redbull-rb22",name:"Red Bull RB22",year:2026,team:"Red Bull Racing",mb:3.2,tris:240012,cockpit:[0,1.0,.4]},
+ {id:"2026-audi-r26",name:"Audi R26",year:2026,team:"Audi",mb:2.9,tris:238603,cockpit:[0,1.0,.4]},
+ {id:"2026-cadillac-mac-26",name:"Cadillac MAC-26",year:2026,team:"Cadillac",mb:2.8,tris:233748,cockpit:[0,1.0,.4]},
+ {id:"2018-renault-rs18",name:"Renault R.S.18",year:2018,team:"Renault",mb:2.7,tris:151740,cockpit:[0,1.02,.42]},
+ {id:"2008-mclaren-mp423",name:"McLaren MP4/23",year:2008,team:"McLaren",mb:2.9,tris:113110,cockpit:[0,1.0,.35]},
+ {id:"2009-ferrari-f60",name:"Ferrari F60",year:2009,team:"Ferrari",mb:4.3,tris:249386,cockpit:[0,1.0,.35]},
+ {id:"2001-minardi-ps01",name:"Minardi PS01",year:2001,team:"Minardi",mb:3.8,tris:252402,cockpit:[0,.98,.3]}];
+let _chunkManifest=null;
+async function fetchModelBuffer(relPath,manifestKey,label,silent){
+  try{
+    const r=await fetch(relPath);
+    if(r.ok){const total=+r.headers.get("content-length")||0;
+      return (!silent&&r.body)?await readWithProgress(r.body,total,label):await r.arrayBuffer();}
+  }catch(e){/* chunk út következik */}
+  if(!_chunkManifest){
+    const mr=await fetch("assets/chunks/manifest.json");
+    if(!mr.ok)throw new Error("MISSING_ASSET_ERROR: "+label+" nem található sem fájlként ("+relPath+"), sem chunk-manifestben.");
+    _chunkManifest=await mr.json();
+  }
+  const entry=_chunkManifest.models[manifestKey];
+  if(!entry)throw new Error("MISSING_ASSET_ERROR: "+label+" nincs a chunk-manifestben ("+manifestKey+").");
+  const buf=new Uint8Array(entry.size);let off=0;
+  for(let i=0;i<entry.chunks.length;i++){
+    const cr=await fetch("assets/chunks/"+entry.chunks[i]);
+    if(!cr.ok)throw new Error("MISSING_ASSET_ERROR: chunk hiányzik: "+entry.chunks[i]);
+    const part=new Uint8Array(await cr.arrayBuffer());
+    buf.set(part,off);off+=part.length;
+    if(!silent)glbProgress(Math.min(off/entry.size,1)*.5,label+" letöltése chunkokból… "+(i+1)+"/"+entry.chunks.length);
+  }
+  return buf.buffer;
+}
+async function loadF1Model(id){
+  const m=F1_MODELS.find(x=>x.id===id);if(!m)return;
+  cfg.car="formula";
+  const meta={author:"ismeretlen szerző (Vale gyűjteménye)",f1id:id,cockpit:m.cockpit,
+    license:"Ismeretlen licenc — csak nem kereskedelmi célra",allowBaked:true};
+  glbProgress(0,m.name+" betöltése…");
+  try{
+    const buf=await fetchModelBuffer("assets/models/vehicles/f1/"+id+".glb",id,m.name);
+    const bound=await loadGLBFromBuffer(buf,m.year+" "+m.name,meta,(p,l)=>glbProgress(p,l));
+    applyGLB(bound);buildF1Cards();
+    $("f1-status").textContent="Aktív F1 modell: "+m.year+" "+m.name+" ("+m.team+") — "+
+      bound.stats.triangles.toLocaleString("hu-HU")+" háromszög"+
+      (bound.stats.baked?", baked kerekek (statikus)":", forgó/kormányzó kerekek")+
+      ". AI LOD mezőny töltődik a háttérben…";
+    preloadF1AI(id);
+  }catch(err){showAssetError(err.message);
+    $("f1-status").textContent="Az F1 modell nem töltődött be (lásd a hibát).";}
+  finally{setTimeout(()=>glbProgress(null),450);}
+}
+async function preloadF1AI(playerId){
+  cfg.f1AI=[];
+  const others=F1_MODELS.filter(m=>m.id!==playerId).slice(0,6);
+  for(const m of others){
+    try{
+      const buf=await fetchModelBuffer("assets/models/vehicles/f1-lod/"+m.id+".glb",m.id+"-lod",m.name+" LOD",true);
+      const bound=await loadGLBFromBuffer(buf,m.name+" (AI LOD)",
+        {allowBaked:true,f1id:m.id,author:"",license:""},null);
+      cfg.f1AI.push(bound);
+    }catch(e){console.warn("AI LOD nem töltődött:",m.id,e.message);}
+  }
+  if(cfg.f1AI.length)$("f1-status").textContent+=" AI mezőny: "+cfg.f1AI.length+" LOD modell kész.";
+}
+function buildF1Cards(){
+  const grid=$("f1-cards");if(!grid)return;grid.innerHTML="";
+  for(const m of F1_MODELS){
+    const b=document.createElement("button");
+    b.className="track-card"+(cfg.glb&&cfg.glb.f1id===m.id?" sel":"");
+    b.innerHTML="<span class='prio'>"+m.year+" · FORMULA 1</span><b>"+m.name+"</b><small>"+
+      m.team+"<br>"+m.tris.toLocaleString("hu-HU")+" háromszög · "+m.mb.toFixed(1).replace(".",",")+" MB</small>";
+    b.onclick=()=>loadF1Model(m.id);
+    grid.appendChild(b);
+  }
+}
 function applyGLB(bound){
   cfg.glb=bound;
   const st=bound.stats;
@@ -1912,6 +2013,8 @@ function applyGLB(bound){
     (bound.license?"<br>Licenc: "+bound.license:"")+
     "<br>"+st.triangles.toLocaleString("hu-HU")+" háromszög · "+st.meshes+" mesh · "+
     st.textures+" textúra</p>";
+  $("credits-list").innerHTML+="<p><b>F1 modellek (Vale gyűjteménye, licenc ismeretlen, nem kereskedelmi):</b><br>"+
+    F1_MODELS.map(m=>m.year+" "+m.name).join(" · ")+"</p>";
   buildCarCards();refreshSummary();
 }
 
@@ -2027,9 +2130,18 @@ function buildRace(){
   // Játékos a 10. rajtkockában — van kit előzni
   const pSlot=9,gp=gridPose(pSlot);
   let visual;
-  if(cfg.glb){visual={group:cfg.glb.group,wheels:null,nodes:cfg.glb.nodes,pivots:cfg.glb.pivots,glb:true,
-      discMat:null,tailMat:null,glow:null,beam:null,drsFlap:cfg.glb.nodes.DRS_Flap||null,steerWheel:null,headlight:null,
-      cockpit:null,wiper:null,droplets:null,helmet:null,tailStreak:null,headStreak:null};
+  if(cfg.glb){
+    const mkStreak=(color,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1.7,9),
+      new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:0,
+        blending:THREE.AdditiveBlending,depthWrite:false}));
+      m.rotation.x=-Math.PI/2;m.position.set(0,.04,z);cfg.glb.group.add(m);return m;};
+    const glbHead=new THREE.SpotLight(0xfff2d8,0,90,.62,.55,1.2);
+    glbHead.position.set(0,1,-2.4);cfg.glb.group.add(glbHead);
+    glbHead.target.position.set(0,0,-30);cfg.glb.group.add(glbHead.target);
+    visual={group:cfg.glb.group,wheels:null,nodes:cfg.glb.nodes,pivots:cfg.glb.pivots,glb:true,
+      discMat:null,tailMat:null,glow:null,beam:null,drsFlap:cfg.glb.nodes.DRS_Flap||null,steerWheel:null,headlight:glbHead,
+      cockpit:null,wiper:null,droplets:null,helmet:null,
+      tailStreak:mkStreak(0xff2a1a,7),headStreak:mkStreak(0xfff0cd,-7.2)};
     if(cfg.glb.root)cfg.glb.root.rotation.y=cfg.glb.flip?Math.PI:0;}
   else visual=buildCar(cfg.car,spec.color,spec.accent,27,true);
   raceGroup.add(visual.group);
@@ -2044,7 +2156,14 @@ function buildRace(){
   RIVALS.forEach((r,i)=>{
     if(slot===pSlot)slot++;
     const g=gridPose(slot);slot++;
-    const v=buildCar(cfg.car,r[1],r[2],3+i*4,false,r[3]);
+    let v;
+    if(cfg.car==="formula"&&cfg.f1AI&&cfg.f1AI.length){
+      const src=cfg.f1AI[i%cfg.f1AI.length];
+      const g=src.group.clone(true);
+      v={group:g,wheels:null,nodes:null,pivots:null,glb:true,discMat:null,tailMat:null,
+         glow:null,beam:null,drsFlap:null,steerWheel:null,headlight:null,cockpit:null,
+         wiper:null,droplets:null,helmet:null,tailStreak:null,headStreak:null};
+    }else v=buildCar(cfg.car,r[1],r[2],3+i*4,false,r[3]);
     raceGroup.add(v.group);
     const ai={name:r[0],isPlayer:false,visual:v,spec:spec,s:g.s,lat:g.lat,latT:g.lat,
       speed:0,skill:.918+Math.random()*.052,progress:g.s,lap:1,spin:0,react:.12+Math.random()*.5,
@@ -2415,9 +2534,9 @@ function updateCamera(dt){
     while(dh>Math.PI)dh-=Math.PI*2;while(dh<-Math.PI)dh+=Math.PI*2;
     camYaw+=dh*Math.min(1,dt*(2.1+Math.min(p.kmh/90,2.4)));
     const back=keys.KeyL?-1:1;
-    const dist=7.3+Math.min(p.kmh/70,2.6);
+    const dist=6.1+Math.min(p.kmh/80,2.2);
     const desired=p.pos.clone().add(new THREE.Vector3(
-      Math.sin(camYaw)*dist*back,2.55+Math.min(p.kmh/200,.8),Math.cos(camYaw)*dist*back));
+      Math.sin(camYaw)*dist*back,2.05+Math.min(p.kmh/240,.7),Math.cos(camYaw)*dist*back));
     camPos.lerp(desired,Math.min(1,dt*5.2));
     camera.position.copy(camPos);
     const shake=Math.min(p.kmh/300,1)*.035+(p.offtrack&&p.kmh>25?.07:0)+(p.shake||0);
@@ -2426,7 +2545,7 @@ function updateCamera(dt){
     camera.position.y=Math.max(camera.position.y,p.pos.y+1.5);
     camera.lookAt(p.pos.x+fwd.x*9*back,p.pos.y+1.15,p.pos.z+fwd.z*9*back);
   }else{
-    const local=camMode===1?(cfg.car==="formula"?new THREE.Vector3(0,1.04,.3):new THREE.Vector3(0,1.18,.5)):
+    const local=camMode===1?(cfg.glb&&cfg.glb.cockpit?new THREE.Vector3(...cfg.glb.cockpit):cfg.car==="formula"?new THREE.Vector3(0,1.04,.3):new THREE.Vector3(0,1.18,.5)):
                 camMode===2?new THREE.Vector3(0,.92,-1.5):new THREE.Vector3(0,1.52,.95);
     const world=local.clone().applyAxisAngle(new THREE.Vector3(0,1,0),p.heading).add(p.pos);
     camera.position.copy(world);
@@ -2441,6 +2560,8 @@ function updateCamera(dt){
   const sd=skyUni.sunDir.value;
   sun.position.copy(p.pos).addScaledVector(sd,240);
   sun.target.position.copy(p.pos);
+  fill.position.set(p.pos.x+Math.sin(p.heading)*90,p.pos.y+70,p.pos.z+Math.cos(p.heading)*90);
+  fill.target.position.copy(p.pos);
 }
 
 /* ================= HUD ================= */
@@ -2682,7 +2803,7 @@ function buildCarCards(){
       "<div class='spec'><div><b>"+c.power+"</b>LE</div><div><b>"+c.top+"</b>km/h</div>"+
       "<div><b>"+c.mass+"</b>kg</div><div><b>"+(c.ers?"ERS":"—")+"</b>hibrid</div>"+
       "<div><b>"+(c.drs?"DRS":"—")+"</b>aero</div></div>";
-    d.onclick=()=>{cfg.car=k;cfg.glb=null;
+    d.onclick=()=>{cfg.car=k;cfg.glb=null;cfg.f1AI=null;buildF1Cards();
       $("glb-status").textContent="Jelenleg: beépített autó (a te tudatos választásod).";
       buildCarCards();refreshSummary();buildShowcase();};
     wrap.appendChild(d);
@@ -2845,14 +2966,15 @@ setupComposer();
  if(q.get("quality")){cfg.quality=q.get("quality");$("sel-quality").value=cfg.quality;}
  if(q.get("track"))selectTrack(q.get("track"),!!q.get("weather"));
  if(q.get("weather")){cfg.weather=q.get("weather");$("sel-weather").value=cfg.weather;}
- if(q.get("car")&&CARS[q.get("car")])cfg.car=q.get("car");}
-applyQuality();buildCarCards();syncCfg();buildShowcase();refreshSummary();
+ if(q.get("car")&&CARS[q.get("car")])cfg.car=q.get("car");
+ if(q.get("f1"))loadF1Model(q.get("f1"));}
+applyQuality();buildCarCards();buildF1Cards();syncCfg();buildShowcase();refreshSummary();
 animate();
 window.__apex={renderer:renderer,scene:scene,get player(){return player;},get ais(){return ais;},get mode(){return mode;},startRace:()=>startRace(),input:input,keys:keys,sampleAt:sampleAt,trackLen:trackLen,
   skipCountdown:()=>{countdownT=0;mode="race";raceT=0;if(player)player.lapStart=0;$("count").classList.remove("on");},
   step:(dt)=>{raceT+=dt;stepPlayer(dt);for(const ai of ais)stepAI(ai,dt);},
   setCam:(m)=>{camMode=m;updateCamera(1);updateHUD(1);},
-  loadGLB:(buf,label)=>loadGLBFromBuffer(buf,label||"test.glb",{},null),
+  loadGLB:(buf,label)=>loadGLBFromBuffer(buf,label||"test.glb",{},null),loadF1:(id)=>loadF1Model(id),f1Models:F1_MODELS,get cfg(){return cfg;},
   teleport:(sPos,lat,kmh)=>{if(!player)return;const sm=sampleAt(sPos);
     player.pos.copy(sm.pos).addScaledVector(sm.side,lat||0);
     player.heading=Math.atan2(-sm.tan.x,-sm.tan.z);

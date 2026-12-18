@@ -1,5 +1,14 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-18 — F1 GLB modellek
+
+- 10 valódi F1 modell a Garázsban (Ferrari SF71H/SF-26/F60, Red Bull
+  RB16B/RB22, Audi R26, Cadillac MAC-26, Renault R.S.18, McLaren
+  MP4/23, Minardi PS01), optimalizálva: 2,7–4,7 MB, Meshopt + WebP.
+- AI mezőny LOD változatokkal, töltőképernyő, modellenkénti cockpit.
+- Chunk-manifest hosztoláshoz (80 KB-os darabok + sha256).
+- Licenc ismeretlen — csak nem kereskedelmi használat, lásd Kreditek.
+
 ## 2026-12-18 — Első játszható böngészős kiadás
 
 - Főmenü, garázs/setup, pilótaprofil, irányítás képernyők a jóváhagyott

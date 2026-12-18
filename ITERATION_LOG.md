@@ -143,3 +143,60 @@ Abu Dhabi, Singapore, Baku, Hungaroring kiemelten; NASCAR/GT/Le Mans irány.
 - Következő: pályánkénti finomítás (Monaco hajszálkanyar-szűkítés, Vegas
   Strip-egyenes neon-sűrűség), NASCAR ovál-specifikus bankelés, Le Mans
   hosszú egyenes + falvak, nedves síktükrözés.
+
+## Iteráció — F1 GLB modellek bekötése (2026-12-18)
+
+### Cél
+Vale 10 feltöltött F1 modellje (SF71H, RB16B, SF-26, RB22, Audi R26,
+Cadillac MAC-26, R.S.18, MP4/23, F60, PS01) játszható Formula autóként,
+AI LOD mezőnnyel, visszarontás nélkül.
+
+### Mérés (audit)
+- Nyers GLB összesen ~337 MB, 125k–739k háromszög modellenként.
+- 6 modell összeolvasztott mesh (baked kerekek), 4 modellen nevesített
+  kerék-node, RB16B-n DRS node. Részletek: workspace/apex-assets/f1/AUDIT.md.
+
+### Változtatás
+- Optimalizálás glTF-Transformmal: dedup/prune/weld/simplify
+  (meshoptimizer), WebP textúra (játékos max 1024, LOD 512), Meshopt
+  geometria-tömörítés. Játékos: 2,7–4,7 MB / 113k–252k tri;
+  AI LOD: 1,0–2,5 MB / 45k–104k tri.
+- Meshopt dekóder bekötve (lib/addons/libs/meshopt_decoder.module.js,
+  MIT), GLTFLoader.setMeshoptDecoder.
+- Garázs: FORMULA 1 MODELLEK kártyák (év, csapat, háromszög, MB),
+  töltőképernyő, automatikus skálázás 5,6 m-re, földre ültetés,
+  modellenkénti cockpit-kamera, baked modelleknél statikus kerék
+  (allowBaked, explicit jelöléssel a státuszban), nevesített
+  kerekeknél forgás+kormányzás (LF/RF/LR/RR mintákkal bővítve).
+- AI mezőny: 6 LOD modell háttérben előtöltve, klónozva (megosztott
+  geometria/anyag), amíg nincs kész, beépített autók.
+- Hosztolás: közvetlen fájl (assets/models/vehicles/f1/) vagy
+  chunk-manifest (assets/chunks/manifest.json, 80 KB-os darabok,
+  sha256 ellenőrzéssel előkészítve: workspace/apex-vercel-assets/).
+- Licenc: ismeretlen, nem kereskedelmi, Kreditek + ASSETS_LICENSES.md.
+
+### Teszt
+- Headless Chromium screenshotok: SF71H Monaco, RB16B Las Vegas,
+  SF-26 Abu Dhabi + regresszió (menü, garázs F1 kártyák, 28 pálya).
+- Hibajavítás teszt közben: baked modellnél hiányzó kerék-pivot
+  összeomlást okozott — javítva, explicit státuszjelzéssel.
+
+### Értékelés / következő
+- A játékos autó most valódi high-poly F1 modell; a baked kerekek
+  statikusak (6 modell), kerék-szétválasztás geometria alapján
+  következő iteráció lehet.
+- GT3/NASCAR/Le Mans modellek Vale feltöltésére várnak; ugyanez a
+  pipeline fogadja őket.
+
+### Iteráció 2 — fény/kamera/környezet (screenshot-összevetés alapján)
+- Hiány: Monaco/Abu Dhabi épületek sötét kockák, Vegas túl sötét,
+  GLB autó ellenfényben fekete, chase kamera távoli.
+- Javítás: nappali/éjszakai épület-textúra (világos homlokzat,
+  tükröződő ablakok nappal; kisebb lit ablakok éjjel), hemi/fill
+  erősítés, játékost követő derítőfény, GLB envMapIntensity 1,55,
+  közelebbi/alacsonyabb chase kamera, GLB fénycsíkok + fényszóró
+  (eső/éjszaka), AI-előtöltés csendes (nem takarja a képernyőt).
+- Teszt: Monaco screenshot újra, konzolhiba nincs, regresszió OK
+  (10 F1 kártya, 3 osztálykártya, 28 pálya).
+- Kapu-állapot: részben teljesül; baked kerekek, GT3/NASCAR/Le Mans
+  modellek és síktükrözés hátra van (lásd jelentés).
