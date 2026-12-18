@@ -21,3 +21,30 @@
   screenshotok, fizika-szimuláció (kör teljesítés, AI tempó), konzolhiba nélkül.
   Javítva teszt közben: NaN HUD-értékek, fekete composer-kép (UnsignedByte RT),
   tükrözött táblák, kamera terep alá kerülése, AI tempó/gumikopás egyensúly.
+
+## 2026-12-18 — Iteráció 1: látványugrás + cockpit + GLB-pipeline
+
+Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
+
+- Részletes autók (szárny/rajtszám/splitter/canard/diffúzor/tükör/LED/
+  rács/karbon/kerékjárat), egyedi AI livery-k, játékos GT3 arany felni.
+- Cockpit-belsőtér: bukókeret, műszerfal-kijelző, gombos kormány kesztyűs
+  kezekkel, tükrök, animált ablaktörlő, esőcseppek a szélvédőn.
+- Pálya: kopott aszfalt, rajtvonal/rajtkockák/boxfestés, dupla korlát,
+  drótkerítés, féktávtáblák, lelátó zászlókkal, boxépület garázsajtókkal,
+  irányítótorony, hegygerinc-sziluettek, rétegelt erdő.
+- Nedves tükröződés-érzet, féklámpa-fénycsíkok, sűrűbb spray, reflektor-kúpok.
+- Játékélmény: analóg pedálok, AI rajtreakció/gumiszalag, szélzaj, HUD gap-ek
+  és pozícióváltozás, utolsó kör/legjobb kör jelzés, konfetti dobogónál.
+- Nagy GLB (35–90 MB) betöltés töltőképernyővel, auto-orientáció/skálázás,
+  kerék-pivotok, anyagfinomítás, statisztika, szerző/licenc → Kreditek
+  képernyő, ASSETS_LICENSES.md, szintetikus GLB loader-teszt.
+
+## 2026-12-18 — Iteráció 2: 28 pálya (F1 + Le Mans + Daytona + Nordschleife)
+
+- Adatvezérelt pályarendszer tracks.json alapján, pályaválasztó képernyő.
+- Kiemelt pályák landmarkokkal: Monaco (alagút, kikötő, kaszinó), Las Vegas
+  (éjszakai neon, LED-gömb), Abu Dhabi (hotel-ív, kikötő), Singapore
+  (óriáskerék), Baku (várfal), Hungaroring (dombos erdő).
+- Városi/sivatagi/kikötői környezet-generátor világító ablakokkal és
+  neonfeliratokkal (saját márkák).
