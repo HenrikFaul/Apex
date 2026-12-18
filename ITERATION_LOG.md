@@ -358,3 +358,55 @@ A modellek valódi high-poly GLB-k, de a környezet továbbra is
 generált low-poly, a pályák közelítések; GT7/LMU fotorealizmus
 böngészőben nem érhető el. Deploy/GitHub/APK a fő agent feladata;
 a chunk-csomag 356 MB / 4621 fájl, deploy előtt érdemes mérlegelni.
+
+
+## Iteráció — Las Vegas cinematic + előtöltés + terep-bugfix (2026-12-18)
+
+### Las Vegas
+- Cinematic kit (újrahasznosítható típusok + canvas-skinek):
+  hotelTorony, íves torony, LED-gömb, neonfelirat, pálmasor,
+  lelátó tömeggel, gyalogoshíd, óriáskivetítő, szökőkút-tó,
+  óriáskerék, Eiffel-torony, festett aszfalt, távoli skyline.
+  Skill: workspace/custom-skills/cinematic-track-builder/SKILL.md.
+- Screenshot-körök javításai: homlokzat-irány (placeOnTrack +z a
+  pálya felé), híd-orientáció és tükrözött felirat, íves torony
+  homlokzata kifelé, Sphere/óriáskerék közelebb és nagyobb,
+  generikus épületek ritkítása + landmark-kizárási sugarak,
+  pálmafrond orientáció/alpha, kerítés dupla-repeat és korlát
+  fémesség okozta fekete sávok megszüntetése.
+- Mérés (headless, SwiftShader): 1674 mesh, 18 instanced,
+  3730 instance, 259 604 háromszög, konzolhiba 0.
+  Screenshotok: screenshots/vegas-1..6-*.png.
+
+### Automatikus előtöltés
+- 156 fájl (78 LOD + 78 high), sorrend: aktuális kategória LOD ->
+  többi LOD -> aktuális high -> többi high; 3 worker, chunk-fetch
+  limiter 8, Cache Storage apex-models-v1.
+- Teszt: 1. futás 12 LOD / 26,3 MB letöltve, cache 12 kulcs;
+  2. futás ugyanaz a 12 cache-ből, 0 MB letöltés. Parsed LOD
+  LRU max 14; versenyben AI 11/11 GLB klón. Konzolhiba 0.
+- Őszinte szám: teljes első letöltés ~356 MB (manifest-méret),
+  utána cache-ből megy; adatspórolás (saveData) esetén csak az
+  aktuális kategória töltődik. Verseny közben a nem lényeges
+  előtöltés szünetel.
+
+### Terep/kamera bugfix (Vale screenshotjai)
+- Gyökérok (igazolt): korlát/oszlop InstancedMesh túlcsordulás
+  (332 férőhely, 334 instance) -> szemét instance-mátrixok óriás
+  síkokként. Emellett: durva terep-facettek (22,6 m rács) gyors domb-
+  felfutással átvágták a pályát/kamerát; hegygerinc-gyűrűk túl
+  közel/magasan (1700 m, 250-440 m) tömör síkként hatottak;
+  chase kamerának nem volt ütközésvizsgálata (pörgéskor épületbe
+  ment); nearestIdx ±70 ablaka párhuzamos pályaszakaszra ugorhatott.
+- Javítás: 150-es terep-rács (14 m), 85 m lapos folyosó,
+  dombok 560 m-en felfutva, by-9..by+24 korláttal, 34 m-en belül
+  terep mindig út alatt; gerincek extent+1750/2300/2900 m,
+  68/125/190 m; kamera raycast-ütközés + minimum-magasság;
+  nearestIdx ±28.
+- Vizuális regresszió (WebCaseDriver-módszer): pályánként
+  rajt+közép screenshot, fekete-arány < 0,45, |lat| < 14,
+  konzolhiba 0, egy újrapróbálás. Részhalmaz (Monaco, Vegas,
+  Le Mans, Nürburgring, Hungaroring): 10/10 PASS,
+  fekete-arány 0-0,06.
+- Regresszió: 29/29 pálya épül, box B -> pit mód, telemetria OK,
+  konzolhiba 0.

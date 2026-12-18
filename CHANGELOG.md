@@ -1,5 +1,38 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-18 — Las Vegas cinematic, automatikus autó-előtöltés, terep/kamera bugfix
+
+- **Las Vegas full cinematic** (cinematic-track-builder skill alapján,
+  alap asset-típusok + canvas-skinek): LED-gömb animált „Welcome to
+  Las Vegas" mintával és fényudvarral, íves vörös VELTRA RESORT torony
+  LED-logóval, arany PALAZZO torony függőleges neonnal, kaszinó-sor
+  (NORDWALD, MIRAGE BAY, LAGUNA, ALPENRING, APEX TOWER/CASINO),
+  Bellagio-jellegű szökőkút-tó animált vízsugarakkal és világító
+  gyűrűkkel, Eiffel-torony sziluett, High Roller óriáskerék világító
+  kabinokkal, gyalogoshidak, animált óriáskivetítők, lelátók
+  tömeg-textúrával, festett „LAS VEGAS" aszfaltfelirat, pálmasorok,
+  út menti neon fénycsíkok, távoli skyline és hegygerinc-sziluett.
+  Saját márkák, valós logó nincs másolva. Mérés: 1674 mesh,
+  18 instanced mesh (3730 instance), 259 604 háromszög a jelenetben,
+  konzolhiba nélkül.
+- **Automatikus előtöltés**: indításkor minden autó töltődik
+  háttérben — először az aktuális kategória AI LOD modelljei, utána
+  a többi LOD, majd a high-poly játékos modellek (156 fájl, 78 autó).
+  Cache Storage perzisztens cache (apex-models-v1), párhuzamos
+  chunk-letöltés, garázs-státusz és kártya-jelölés („✓ kész"),
+  AI mezőny kategória-LOD klónokból, menet közbeni csere ha még tölt.
+  Parsed LOD LRU max 14, high-poly parse csak választáskor.
+- **Terep/kamera bugfix** (Vale éles tesztje alapján): finomabb
+  terep-rács, széles lapos pályafolyosó, korlátozott dombok,
+  hegygerincek távolabb/alacsonyabban, chase kamera ütközésvizsgálat
+  épületekkel, szűkebb pályapozíció-keresés. Valódi gyökérok:
+  korlát/oszlop InstancedMesh darabszám-túlcsordulás
+  (Math.floor(N/6)*2=332 helyett 334 instance) — a túlcsordult
+  instance-mátrixok óriás síkokként jelentek meg a pályán.
+- **Vizuális regresszió**: minden pályán rajt+közép screenshot,
+  fekete-képpont arány és állapot-ellenőrzés
+  (tools/test_visual_regression.mjs, WebCaseDriver-módszer).
+
 ## 2026-12-18 — Sketchfab modellek: GT3, Hypercar, NASCAR, Formula, utcai sport
 
 - 68 Sketchfab modell bekötve CC-licenccel, szerzőmegjelöléssel:
