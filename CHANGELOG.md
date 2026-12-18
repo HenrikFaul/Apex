@@ -1,5 +1,16 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-18 — Baku cinematic
+
+- Lángtorony-hármas LED lángnyelv-bőrrel, Szűz-torony jellegű
+  kőtorony, feltekert szőnyeg-múzeum, csavart torony,
+  zászlórúd-tér hullámzó zászlóval, óriáskerék, szökőkút-tó,
+  világos feliratos toronysor, lelátók, kivetítők, gyalogoshidak,
+  festett BAKU aszfalt; várfal kőtextúrával, generikus díszlet
+  ritkítva landmark-kizárással.
+- Teszt: vizuális regresszió 8/8 PASS (Baku/Singapore/Las Vegas/
+  Monaco), konzolhiba 0; Baku 246 652 háromszög, 1666 mesh.
+
 ## 2026-12-18 — Monaco + Abu Dhabi cinematic
 
 - Monaco: mediterrán lakótornyok, sziklaoldalak, uszoda-sikán

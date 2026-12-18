@@ -513,3 +513,31 @@ a chunk-csomag 356 MB / 4621 fájl, deploy előtt érdemes mérlegelni.
   fotoreális; Godot ág nem változott, újraexport nem kellett.
   Következő: Daytona bankelés, Le Mans falvak/hosszú egyenes,
   Baku cinematic.
+
+## Iteráció 2026-12-18 19:39 — Baku cinematic
+
+- Hiány: Vegas/Monaco/Abu Dhabi/Singapore cinematic szintje mellett
+  Baku generikus toronyerdő volt, durva kúp-lángtornyokkal és
+  textúra nélküli várfallal.
+- Új típusok ugyanazzal a kittel: lángtorony-hármas (lathe-profil,
+  148/172/132 m, LED lángnyelv-bőr, pulzáló emissive), Szűz-torony
+  jellegű kőtorony (csipkézett párkány, támpillér), feltekert
+  szőnyeg-múzeum mintás bőrrel és spirál-véggel, csavart torony
+  (17 forgatott szint), zászlórúd-tér hullámzó APEX-zászlóval,
+  óriáskerék, szökőkút-tó, 6 világos kő/üveg feliratos torony
+  nappali bőrrel, 3 lelátó, 4 kivetítő, 2 gyalogoshíd
+  (APEX · BAKU), pálmasorok, festett BAKU/CASPIAN BOULEVARD
+  aszfalt, türkiz/vörös fénycsíkok. Régi kúp-lángtornyok törölve;
+  várfal kőtextúrát kapott.
+- Screenshot-körök javításai: lángtornyok közelebb/magasabbra és
+  a takaró szálloda átkerült a túloldalra; generikus sűrűség
+  ritkítva (skip .20→.76, magasság 26+105→20+54),
+  landmark-kizárási sugarak; íves torony fin-színe kőszínre
+  (zöld lapként lógott ki); Szűz-torony távolabb a pályahuroktól.
+- Mérés: 1666 mesh, 41 instanced (4163 instance), 246 652
+  háromszög, konzolhiba 0. Vizuális regresszió Baku/Singapore/
+  Las Vegas/Monaco 8/8 PASS, fekete-arány ≤0,076. node --check OK.
+  Screenshotok: screenshots/iter-baku-*.png.
+- Caveat: környezet továbbra is generált low-poly, nem
+  fotoreális; Godot ág nem változott, újraexport nem kellett.
+  Következő: Daytona bankelés, Le Mans falvak/hosszú egyenes.
