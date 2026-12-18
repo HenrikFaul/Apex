@@ -1,5 +1,20 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-18 — Sketchfab modellek: GT3, Hypercar, NASCAR, Formula, utcai sport
+
+- 68 Sketchfab modell bekötve CC-licenccel, szerzőmegjelöléssel:
+  GT3 20 (Porsche 992 GT3 R, Ferrari 296/488, Mustang, AMG, BMW,
+  McLaren, Huracán, Audi, Aston, Toyota, Lexus, Nissan, Acura,
+  Corvette, Bentley…), Hypercar 12 (Ferrari 499P, Toyota GR010,
+  Porsche 963, BMW M Hybrid V8, Peugeot 9X8…), NASCAR 6,
+  Formula +8 (MCL38, RB19/RB20, SF-23, Formula E, IndyCar…),
+  utcai sport 22 (Revuelto, Jesko, LaFerrari, Senna, AMG One…).
+- Optimalizálva Meshopt + WebP: játékos 1,2–5,7 MB, AI LOD mezőny
+  klónokkal, töltőképernyő, modellenkénti cockpit-kamera.
+- Auto menetirány-fordítás és kerék-node validálás.
+- Chunk-manifest 156 modellre bővítve (sha256 ellenőrizve).
+- Kreditek és ASSETS_LICENSES.md frissítve szerzőnként.
+
 ## 2026-12-18 — Baked kerekek, síktükrözés, Neon City, telemetria
 
 - 6 baked F1 modell (SF71H, R.S.18, Audi R26, Cadillac MAC-26,

@@ -304,3 +304,57 @@ A 3D látvány továbbra is böngészős WebGL prototípus-szint: a
 referencia-képek (GT7/LMU/ACC) fotorealizmusát nem éri el.
 A menük látványterv-alapúak, a pályák felismerhető közelítések,
 nem GPS-pontos másolatok. Deploy/GitHub/APK a fő agent feladata.
+
+## 2026-12-18 — Sketchfab GT3 + Hypercar + NASCAR + Formula + utcai sport (68 modell)
+
+### Cél
+Vale Sketchfab API-tokenjével letöltött 68 modell bekötése:
+GT3 20, Hypercar 12, NASCAR 6, Formula 8 (a meglévő 10 F1 mellé),
+utcai sport 22. Audit: workspace/apex-assets/sketchfab/AUDIT.md.
+
+### Változtatás
+- Audit minden modellre (tri, mesh, textúra, kerék-node, méret,
+  szerző, licenc). McLaren 720S / Huracán EVO és néhány további
+  modell textúra nélküli, anyag-színű forrás.
+- Optimalizálás glTF-Transform + WebP + Meshopt: játékos
+  jellemzően 108–299k tri / 1,2–5,7 MB (Audi R8 LMS 687k / 8,0 MB,
+  simplify-korlát), AI LOD 42–114k tri.
+- Garázs-kártyák kategóriánként (GT3 20, Hypercar 12, NASCAR 6,
+  Formula 8, utcai 22, F1 10 = 78 autó), név/szerző/licenc/tri/MB,
+  töltőképernyő, skálázás (GT3 4,85 m, Hypercar 5,0 m, NASCAR
+  5,3 m, Formula 5,6 m, utcai modellenként), földre ültetés,
+  modellenkénti cockpit-kamera, AI LOD mezőny klónokkal.
+- Auto menetirány-fordítás kerékpozíció alapján (vecarz modellek
+  orra +Z felé nézett: Ferrari 296, Mustang screenshottal igazolva),
+  kerék-node validálás (lebegő kerék ellen), baseRotY megőrzés.
+- Chunk-manifest 20 → 156 modell (4621 chunk, 356 MB), sha256
+  visszaillesztéssel ellenőrizve; F1 chunkok változatlanok.
+- Kreditek + ASSETS_LICENSES.md szerzőnként/licencenként
+  (CC BY / CC BY-NC-SA, nem kereskedelmi).
+
+### Mérés / teszt
+- Kártyák: GT3 20, Hypercar 12, NASCAR 6, Formula 8, utcai 22,
+  F1 10; 29 pálya.
+- Screenshotok: Porsche 992 GT3 R Nürburgring, Ferrari 296 GT3
+  Monaco, Mustang GT3 Daytona, Ferrari 499P Le Mans, NASCAR
+  Camaro Daytona, Revuelto Neon City, McLaren MCL38 Silverstone.
+- SwiftShaderben modellbetöltés 70–150 s (CPU-renderelés, nem
+  mérvadó GPU-ra); AI LOD háttértöltés ugyanígy lassú, ezért a
+  screenshotokon az AI mezőny részben beépített autókból állt,
+  korábban GT3 LOD klónok igazolva (11 AI GLB).
+- Regresszió: menü/garázs, box B gomb, telemetria, konzolhiba.
+
+### Minőségi kapu állapota
+- [x] GT3 high-poly GLB játékos + LOD mezőny (20 modell)
+- [x] Hypercar high-poly GLB (12), NASCAR (6), Formula +8, utcai 22
+- [x] Szerző/licenc minden modellen, Kreditekben is
+- [ ] Audi R8 LMS simplify (687k tri marad), McLaren LOD 210k
+- [ ] Néhány modell tengelyaránya szokatlan (GR010, Porsche 963,
+      NASCAR Camry, Chiron) — vizuális finomítás következő kör
+- [ ] Valódi HDRI/4K PBR, SSR, fotorealizmus (böngészős korlát)
+
+### Őszinte caveat
+A modellek valódi high-poly GLB-k, de a környezet továbbra is
+generált low-poly, a pályák közelítések; GT7/LMU fotorealizmus
+böngészőben nem érhető el. Deploy/GitHub/APK a fő agent feladata;
+a chunk-csomag 356 MB / 4621 fájl, deploy előtt érdemes mérlegelni.

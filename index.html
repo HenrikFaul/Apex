@@ -163,6 +163,26 @@ h2.title span{color:var(--red)}
     <p style="color:var(--mut);max-width:900px">Vale gyűjteményéből optimalizált high-poly F1 autók (Meshopt + WebP). Kattintásra töltődik be a játékos autója; az AI mezőny LOD változatokat kap. Licenc: ismeretlen, nem kereskedelmi használat — lásd Kreditek.</p>
     <div class="grid" id="f1-cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))"></div>
     <p id="f1-status" style="color:var(--mut)"></p>
+    <h3 style="margin-top:26px;letter-spacing:2px">GT3 MODELLEK <span style="color:var(--amber)">/ SKETCHFAB GLB</span></h3>
+    <p style="color:var(--mut);max-width:900px">Sketchfabról letöltött, optimalizált high-poly GT3 autók (Meshopt + WebP), szerzőmegjelöléssel, CC-licenccel, nem kereskedelmi használatra. Kattintásra töltődik be a játékos autója; az AI mezőny GT3 LOD változatokat kap.</p>
+    <div class="grid" id="gt3-cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))"></div>
+    <p id="gt3-status" style="color:var(--mut)"></p>
+    <h3 style="margin-top:26px;letter-spacing:2px">HYPERCAR MODELLEK <span style="color:var(--amber)">/ SKETCHFAB GLB</span></h3>
+    <p style="color:var(--mut);max-width:900px">Le Mans Hypercar / LMDh modellek Sketchfabról, CC-licenccel, szerzőmegjelöléssel. AI mezőny LOD változatokkal.</p>
+    <div class="grid" id="hyper-cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))"></div>
+    <p id="hyper-status" style="color:var(--mut)"></p>
+    <h3 style="margin-top:26px;letter-spacing:2px">NASCAR MODELLEK <span style="color:var(--amber)">/ SKETCHFAB GLB</span></h3>
+    <p style="color:var(--mut);max-width:900px">NASCAR stock car modellek — Daytona oválra hangolva. AI mezőny LOD változatokkal.</p>
+    <div class="grid" id="nascar-cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))"></div>
+    <p id="nascar-status" style="color:var(--mut)"></p>
+    <h3 style="margin-top:26px;letter-spacing:2px">FORMULA MODELLEK <span style="color:var(--amber)">/ SKETCHFAB GLB</span></h3>
+    <p style="color:var(--mut);max-width:900px">További Formula autók Sketchfabról (F1, Formula E, IndyCar) a meglévő F1 gyűjtemény mellé.</p>
+    <div class="grid" id="formula-cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))"></div>
+    <p id="formula-status" style="color:var(--mut)"></p>
+    <h3 style="margin-top:26px;letter-spacing:2px">UTCAI SPORT / GRAN TURISMO <span style="color:var(--amber)">/ SKETCHFAB GLB</span></h3>
+    <p style="color:var(--mut);max-width:900px">Utcai sportautók, hypercarok és rallyautók Sketchfabról, CC-licenccel. AI mezőny LOD változatokkal.</p>
+    <div class="grid" id="street-cards" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))"></div>
+    <p id="street-status" style="color:var(--mut)"></p>
     <div class="grid">
       <div class="card">
         <h3>Verseny</h3>
@@ -2216,10 +2236,12 @@ function bindGLB(root,label,meta){
   meta=meta||{};
   const wrap=new THREE.Group();wrap.add(root);
   // orientáció: ha a modell szélessége (x) nagyobb a hosszánál (z), fordítsuk
+  if(meta.axisFix==="y-length")root.rotation.x-=Math.PI/2; // hossz az Y tengelyen (pl. BMW M4 GT3)
   let bb=new THREE.Box3().setFromObject(root),size=bb.getSize(new THREE.Vector3());
   if(size.x>size.z)root.rotation.y+=Math.PI/2;
+  if(meta.flip)root.rotation.y+=Math.PI; // orr +Z felé néz: menetirány -Z
   bb=new THREE.Box3().setFromObject(root);size=bb.getSize(new THREE.Vector3());
-  const targetLen={formula:5.6,gt3:4.85,hyper:5.1}[cfg.car]||4.85;
+  const targetLen=meta.lengthM||{formula:5.6,gt3:4.85,hyper:5.1}[cfg.car]||4.85;
   const scale=targetLen/Math.max(size.z,.0001);root.scale.multiplyScalar(scale);
   bb=new THREE.Box3().setFromObject(root);
   const c=bb.getCenter(new THREE.Vector3());
@@ -2258,6 +2280,14 @@ function bindGLB(root,label,meta){
       });
     }
   });
+  // kerék-node validálás: gyanús méret/pozíció esetén elvetjük
+  // (pl. NASCAR modell 1093 kerék-szerű node-dal, rossz találat lebegő kereket ad)
+  for(const k of["Wheel_FL","Wheel_FR","Wheel_RL","Wheel_RR"]){
+    if(!found[k])continue;
+    const b=new THREE.Box3().setFromObject(found[k]),sz=b.getSize(new THREE.Vector3()),
+      c=wrap.worldToLocal(b.getCenter(new THREE.Vector3()));
+    if(Math.max(sz.x,sz.y,sz.z)>1.3||c.y>.85||Math.abs(c.x)<.35)delete found[k];
+  }
   // tartalék kerék-felismerés pozíció alapján (legnagyobb 4 kerék-szerű node)
   const wheelKeys=["Wheel_FL","Wheel_FR","Wheel_RL","Wheel_RR"];
   if(wheelKeys.some(k=>!found[k])&&wheelCandidates.length>=4){
@@ -2287,6 +2317,30 @@ function bindGLB(root,label,meta){
       console.warn("Kerék-szétválasztás sikertelen ("+label+"):",e.message);splitInfo=null;}
     if(splitInfo)for(const k of wheelKeys)if(!found[k])found[k]=splitInfo.pivots[k];
   }
+  // auto menetirány: ha az első kerekek +Z felé esnek (orr hátrafelé),
+  // fordítsuk meg a modellt (Sketchfab modellek egy része így érkezik)
+  let autoFlip=false;
+  {
+    let fz=null,rz=null;
+    if(splitInfo){fz=(splitInfo.centers.FL.z+splitInfo.centers.FR.z)/2;
+      rz=(splitInfo.centers.RL.z+splitInfo.centers.RR.z)/2;}
+    else if(found.Wheel_FL&&found.Wheel_RL){
+      const cz=n=>{const b=new THREE.Box3().setFromObject(n);
+        return wrap.worldToLocal(b.getCenter(new THREE.Vector3())).z;};
+      fz=(cz(found.Wheel_FL)+cz(found.Wheel_FR))/2;
+      rz=(cz(found.Wheel_RL)+cz(found.Wheel_RR))/2;
+    }
+    if(fz!==null&&fz>rz+.3){
+      autoFlip=true;root.rotation.y+=Math.PI;wrap.updateMatrixWorld(true);
+      bb=new THREE.Box3().setFromObject(root);
+      const c2=bb.getCenter(new THREE.Vector3());
+      root.position.x-=c2.x;root.position.z-=c2.z;root.position.y-=bb.min.y;
+      if(splitInfo)for(const k in splitInfo.pivots){
+        const pv=splitInfo.pivots[k];pv.position.x*=-1;pv.position.z*=-1;pv.rotation.y=Math.PI;
+        splitInfo.centers[k].x*=-1;splitInfo.centers[k].z*=-1;}
+      wrap.updateMatrixWorld(true);
+    }
+  }
   const missing=wheelKeys.concat(["SteeringWheel"]).filter(k=>!found[k]);
   if(missing.length&&!meta.allowBaked)throw new Error("MISSING_ASSET_ERROR: "+label+" — hiányzó kötelező node-ok: "+
     missing.join(", ")+" (lásd vehicle_rig_map.json). A modell NEM került használatba, néma helyettesítés nincs.");
@@ -2302,12 +2356,13 @@ function bindGLB(root,label,meta){
   }
   const stats={triangles:Math.round(tris),meshes:meshes,materials:mats.size,textures:texs.size,
     lengthM:+(size.z*scale).toFixed(2)};
-  stats.baked=wheelKeys.some(k=>!found[k]);stats.missing=missing;
+  stats.baked=wheelKeys.some(k=>!found[k]);stats.missing=missing;stats.autoFlip=autoFlip;
   stats.wheelSplit=splitInfo?{movedTris:splitInfo.movedTris,
     centers:Object.fromEntries(Object.entries(splitInfo.centers).map(([k,c])=>[k,[+c.x.toFixed(2),+c.y.toFixed(2),+c.z.toFixed(2)]]))}:null;
   return {group:wrap,root:root,nodes:found,pivots:pivots,label:label,stats:stats,
-    author:meta.author||"",license:meta.license||"",flip:!!meta.flip,
-    cockpit:meta.cockpit||null,f1id:meta.f1id||null};
+    author:meta.author||"",license:meta.license||"",flip:false,baseRotY:root.rotation.y,
+    cockpit:meta.cockpit||null,f1id:meta.f1id||null,gt3id:meta.gt3id||null,
+    setKey:meta.setKey||null,modelId:meta.modelId||null};
 }
 function loadGLBFromBuffer(buf,label,meta,onPhase){
   return new Promise((resolve,reject)=>{
@@ -2367,6 +2422,9 @@ async function fetchModelBuffer(relPath,manifestKey,label,silent){
     const mr=await fetch("assets/chunks/manifest.json");
     if(!mr.ok)throw new Error("MISSING_ASSET_ERROR: "+label+" nem található sem fájlként ("+relPath+"), sem chunk-manifestben.");
     _chunkManifest=await mr.json();
+    if(_chunkManifest.parts){const models={};
+      for(const part of _chunkManifest.parts){const pr=await fetch("assets/chunks/"+part);const pj=await pr.json();Object.assign(models,pj.models);}
+      _chunkManifest.models=models;}
   }
   const entry=_chunkManifest.models[manifestKey];
   if(!entry)throw new Error("MISSING_ASSET_ERROR: "+label+" nincs a chunk-manifestben ("+manifestKey+").");
@@ -2382,7 +2440,7 @@ async function fetchModelBuffer(relPath,manifestKey,label,silent){
 }
 async function loadF1Model(id){
   const m=F1_MODELS.find(x=>x.id===id);if(!m)return;
-  cfg.car="formula";
+  cfg.car="formula";cfg.gt3AI=null;
   const meta={author:"ismeretlen szerző (Vale gyűjteménye)",f1id:id,cockpit:m.cockpit,
     license:"Ismeretlen licenc — csak nem kereskedelmi célra",allowBaked:true};
   glbProgress(0,m.name+" betöltése…");
@@ -2410,6 +2468,7 @@ async function preloadF1AI(playerId){
       cfg.f1AI.push(bound);
     }catch(e){console.warn("AI LOD nem töltődött:",m.id,e.message);}
   }
+  cfg.aiPool=cfg.f1AI;
   if(cfg.f1AI.length)$("f1-status").textContent+=" AI mezőny: "+cfg.f1AI.length+" LOD modell kész.";
 }
 function buildF1Cards(){
@@ -2421,6 +2480,184 @@ function buildF1Cards(){
       m.team+"<br>"+m.tris.toLocaleString("hu-HU")+" háromszög · "+m.mb.toFixed(1).replace(".",",")+" MB</small>";
     b.onclick=()=>loadF1Model(m.id);
     grid.appendChild(b);
+  }
+}
+/* ================= GT3 GLB modellek (Sketchfab) =================
+   Betöltés ugyanúgy, mint az F1: közvetlen fájl
+   assets/models/vehicles/gt3/<id>.glb, vagy chunk-manifest
+   ("<id>" és "<id>-lod" kulcsok, gt3/ előtagú chunk-útvonalak). */
+const GT3_MODELS=[
+ {id:"porsche-992-gt3r",name:"Porsche 992 GT3 R",year:2024,author:"Dave Love SketchFab",license:"CC BY",mb:3.18,tris:240609,cockpit:[0,1.12,.18]},
+ {id:"toyota-gr-gt3",name:"Toyota GR GT3",year:2025,author:"toddeppe",license:"CC BY",mb:3.53,tris:202291,cockpit:[0,1.12,.18]},
+ {id:"bmw-m4-gt3-evo",name:"BMW M4 GT3 EVO",year:2025,author:"MattDoesBlender",license:"CC BY",mb:3.49,tris:221781,cockpit:[0,1.12,.18],axisFix:"y-length"},
+ {id:"mclaren-720s-gt3",name:"McLaren 720S GT3",year:2023,author:"MattDoesBlender",license:"CC BY",mb:2.6,tris:298794,cockpit:[0,1.12,.18]},
+ {id:"ford-mustang-gt3",name:"Ford Mustang GT3",year:2024,author:"vecarz",license:"CC BY",mb:5.69,tris:240694,cockpit:[0,1.12,.18]},
+ {id:"mercedes-amg-gt3-evo",name:"Mercedes-AMG GT3 Evo",year:2020,author:"vecarz",license:"CC BY",mb:5.52,tris:239912,cockpit:[0,1.12,.18]},
+ {id:"audi-r8-lms-gt3",name:"Audi R8 LMS GT3",year:2022,author:"srush651",license:"CC BY",mb:8.01,tris:687248,cockpit:[0,1.12,.18]},
+ {id:"ferrari-296-gt3",name:"Ferrari 296 GT3",year:2025,author:"Dave Love SketchFab",license:"CC BY",mb:4.78,tris:241453,cockpit:[0,1.12,.18]},
+ {id:"huracan-gt3-evo",name:"Lamborghini Huracán GT3 EVO",year:2022,author:"kevin (ケビン)",license:"CC BY",mb:1.52,tris:241026,cockpit:[0,1.12,.18]},
+ {id:"aston-vantage-gt3",name:"Aston Martin Vantage GT3",year:2024,author:"Design Studio Poland",license:"CC BY",mb:5.71,tris:229752,cockpit:[0,1.12,.18]},
+ {id:"huracan-gt3-evo2",name:"Lamborghini Huracán GT3 EVO2",year:2023,author:"Kevin Love SketchFab",license:"CC BY",mb:4.3,tris:239721,cockpit:[0,1.12,.18]},
+ {id:"ferrari-488-gt3",name:"Ferrari 488 GT3",year:2020,author:"vecarz",license:"CC BY",mb:3.71,tris:240063,cockpit:[0,1.12,.18]},
+ {id:"lexus-rcf-gt3",name:"Lexus RC F GT3",year:2018,author:"Dave Love SketchFab",license:"CC BY",mb:4.91,tris:240298,len:4.85},
+ {id:"nissan-gtr-nismo-gt3",name:"Nissan GT-R NISMO GT3",year:2018,author:"Dave Love SketchFab",license:"CC BY",mb:2.64,tris:239945,len:4.85},
+ {id:"acura-nsx-gt3",name:"Acura NSX GT3",year:2017,author:"DisneyCars",license:"CC BY",mb:2.91,tris:188519,len:4.85},
+ {id:"corvette-z06-gt3r",name:"Corvette Z06 GT3.R",year:2024,author:"MattDoesBlender",license:"CC BY",mb:1.58,tris:173522,len:4.85},
+ {id:"bentley-continental-gt3",name:"Bentley Continental GT3",year:2020,author:"vecarz",license:"CC BY",mb:3.25,tris:243556,len:4.9},
+ {id:"mercedes-amg-gt3-redbull",name:"Mercedes-AMG GT3 Red Bull",year:2023,author:"VTX",license:"CC BY-NC-SA",mb:5.53,tris:239912,len:4.85},
+ {id:"porsche-911-gt3r-991",name:"Porsche 911 GT3 R (991)",year:2019,author:"MattDoesBlender",license:"CC BY-NC-SA",mb:1.63,tris:240013,len:4.85},
+ {id:"bentley-gt3-pikes-peak",name:"Bentley Continental GT3 Pikes Peak",year:2021,author:"Ddiaz Design",license:"CC BY-NC-SA",mb:4.91,tris:197399,len:4.9}];
+async function loadGT3Model(id){
+  const m=GT3_MODELS.find(x=>x.id===id);if(!m)return;
+  cfg.car="gt3";cfg.f1AI=null;
+  const meta={author:m.author,gt3id:id,cockpit:m.cockpit,flip:!!m.flip,axisFix:m.axisFix,
+    license:m.license+" — csak nem kereskedelmi célra",allowBaked:true};
+  glbProgress(0,m.name+" betöltése…");
+  try{
+    const buf=await fetchModelBuffer("assets/models/vehicles/gt3/"+id+".glb",id,m.name);
+    const bound=await loadGLBFromBuffer(buf,m.name,meta,(p,l)=>glbProgress(p,l));
+    applyGLB(bound);buildF1Cards();buildGT3Cards();
+    $("gt3-status").textContent="Aktív GT3 modell: "+m.name+" — szerző: "+m.author+" ("+m.license+"), "+
+      bound.stats.triangles.toLocaleString("hu-HU")+" háromszög"+
+      (bound.stats.baked?", baked kerekek (statikus)":bound.stats.wheelSplit?", szétválasztott forgó/kormányzó kerekek":", forgó/kormányzó kerekek")+
+      ". AI GT3 LOD mezőny töltődik a háttérben…";
+    preloadGT3AI(id);
+  }catch(err){showAssetError(err.message);
+    $("gt3-status").textContent="A GT3 modell nem töltődött be (lásd a hibát).";}
+  finally{setTimeout(()=>glbProgress(null),450);}
+}
+async function preloadGT3AI(playerId){
+  cfg.gt3AI=[];
+  const others=GT3_MODELS.filter(m=>m.id!==playerId).slice(0,6);
+  for(const m of others){
+    try{
+      const buf=await fetchModelBuffer("assets/models/vehicles/gt3-lod/"+m.id+".glb",m.id+"-lod",m.name+" LOD",true);
+      const bound=await loadGLBFromBuffer(buf,m.name+" (AI LOD)",
+        {allowBaked:true,gt3id:m.id,author:m.author,license:m.license,flip:!!m.flip,axisFix:m.axisFix},null);
+      cfg.gt3AI.push(bound);
+    }catch(e){console.warn("AI GT3 LOD nem töltődött:",m.id,e.message);}
+  }
+  cfg.aiPool=cfg.gt3AI;
+  if(cfg.gt3AI.length)$("gt3-status").textContent+=" AI mezőny: "+cfg.gt3AI.length+" GT3 LOD modell kész.";
+}
+function buildGT3Cards(){
+  const grid=$("gt3-cards");if(!grid)return;grid.innerHTML="";
+  for(const m of GT3_MODELS){
+    const b=document.createElement("button");
+    b.className="track-card"+(cfg.glb&&cfg.glb.gt3id===m.id?" sel":"");
+    b.innerHTML="<span class='prio'>"+m.year+" · GT3</span><b>"+m.name+"</b><small>"+
+      m.author+" · "+m.license+"<br>"+m.tris.toLocaleString("hu-HU")+" háromszög · "+
+      m.mb.toFixed(1).replace(".",",")+" MB</small>";
+    b.onclick=()=>loadGT3Model(m.id);
+    grid.appendChild(b);
+  }
+}
+/* ================= További Sketchfab modellkészletek =================
+   Hypercar / NASCAR / Formula / utcai sport — ugyanaz a betöltő és
+   chunk-manifest, mint F1/GT3 (assets/models/vehicles/<set>/<id>.glb,
+   chunk kulcs "<id>" és "<id>-lod", "<set>/" előtagú útvonalak). */
+const EXTRA_SETS={
+ hyper:{label:"HYPERCAR",car:"hyper",cockpit:[0, 1.05, 0.25],models:[
+ {id:"ferrari-499p",name:"Ferrari 499P",year:2023,author:"vecarz",license:"CC BY",mb:3.39,tris:242809,len:5.0},
+ {id:"toyota-gr010",name:"Toyota GR010 Hybrid",year:2023,author:"MattDoesBlender",license:"CC BY",mb:4.52,tris:250778,len:5.0},
+ {id:"porsche-963",name:"Porsche 963 LMDh",year:2023,author:"MattDoesBlender",license:"CC BY",mb:2.87,tris:240017,len:5.0},
+ {id:"bmw-m-hybrid-v8",name:"BMW M Hybrid V8",year:2026,author:"typh12",license:"CC BY",mb:2.7,tris:242024,len:5.0},
+ {id:"peugeot-9x8",name:"Peugeot 9X8",year:2023,author:"kilianhoffmann13",license:"CC BY",mb:3.61,tris:257889,len:5.0},
+ {id:"alpine-a424",name:"Alpine A424",year:2024,author:"Dave Love SketchFab",license:"CC BY",mb:4.27,tris:240541,len:5.0},
+ {id:"cadillac-vseries-r",name:"Cadillac V-Series.R",year:2023,author:"Dave Love SketchFab",license:"CC BY",mb:2.42,tris:237862,len:5.0},
+ {id:"acura-arx06",name:"Acura ARX-06",year:2023,author:"MattDoesBlender",license:"CC BY",mb:1.7,tris:249696,len:5.0},
+ {id:"lamborghini-sc63",name:"Lamborghini SC63",year:2024,author:"MattDoesBlender",license:"CC BY",mb:3.72,tris:239865,len:5.0},
+ {id:"isotta-tipo6",name:"Isotta Fraschini Tipo 6 LMH-C",year:2024,author:"MattDoesBlender",license:"CC BY",mb:3.68,tris:239540,len:5.0},
+ {id:"alpine-a480",name:"Alpine A480",year:2022,author:"vecarz",license:"CC BY",mb:1.38,tris:130105,len:4.7},
+ {id:"aston-valkyrie-lmh",name:"Aston Martin Valkyrie LMH",year:2026,author:"typh12",license:"CC BY",mb:3.23,tris:240574,len:5.0}]},
+ nascar:{label:"NASCAR",car:"gt3",cockpit:[0, 1.15, 0.3],models:[
+ {id:"nascar-stock-car-12",name:"NASCAR Stock Car #12",year:2023,author:"zairiq-123",license:"CC BY",mb:2.87,tris:239901,len:5.3},
+ {id:"nascar-camaro-earnhardt",name:"NASCAR Camaro ZL1 Earnhardt",year:2022,author:"Tim Mosca",license:"CC BY",mb:2.56,tris:137759,len:5.3},
+ {id:"nascar-camry",name:"NASCAR Toyota Camry",year:2023,author:"Nieve5677",license:"CC BY",mb:2.47,tris:267566,len:5.3},
+ {id:"nascar-camaro-nextgen",name:"NASCAR Camaro ZL1 Next Gen",year:2022,author:"Ddiaz Design",license:"CC BY",mb:4.08,tris:141602,len:5.3,flip:true},
+ {id:"nascar-mustang-2025",name:"NASCAR Mustang",year:2025,author:"MattDoesBlender",license:"CC BY-NC-SA",mb:4.64,tris:243572,len:5.3},
+ {id:"nascar-camry-18",name:"NASCAR Camry #18 Kyle Busch",year:2022,author:"gilles_3DR",license:"CC BY",mb:1.38,tris:239996,len:5.3}]},
+ formula:{label:"FORMULA",car:"formula",cockpit:[0, 1.0, 0.4],models:[
+ {id:"mclaren-mcl38",name:"McLaren MCL38",year:2024,author:"MattDoesBlender",license:"CC BY-NC-SA",mb:2.99,tris:239112,len:5.6},
+ {id:"formula-e-gen4",name:"Formula E Gen4",year:2026,author:"typh12",license:"CC BY",mb:2.52,tris:248388,len:5.0},
+ {id:"ferrari-f1-2019",name:"Ferrari F1 SF90",year:2019,author:"valvetin",license:"CC BY",mb:1.73,tris:200501,len:5.6},
+ {id:"redbull-rb19",name:"Red Bull RB19",year:2023,author:"Redgrund",license:"CC BY",mb:2.02,tris:239995,len:5.6},
+ {id:"ferrari-sf23",name:"Ferrari SF-23",year:2023,author:"Redgrund",license:"CC BY",mb:2.3,tris:239983,len:5.6},
+ {id:"indycar",name:"IndyCar",year:2024,author:"MattDoesBlender",license:"CC BY",mb:1.16,tris:240037,len:5.1},
+ {id:"redbull-rb20",name:"Red Bull RB20",year:2024,author:"Dave Love SketchFab",license:"CC BY",mb:3.09,tris:239103,len:5.6},
+ {id:"williams-2024",name:"Williams FW46",year:2024,author:"JC_YTB",license:"CC BY",mb:1.32,tris:240049,len:5.6}]},
+ street:{label:"UTCAI SPORT",car:"gt3",cockpit:[0, 1.05, 0.2],models:[
+ {id:"lamborghini-revuelto",name:"Lamborghini Revuelto",year:2024,author:"Anatolian Studios",license:"CC BY",mb:2.86,tris:228844,len:4.95},
+ {id:"skyline-gtr-gt500",name:"Nissan Skyline GT-R GT500",year:1999,author:"Free Vehicle Archive",license:"CC BY",mb:2.91,tris:229187,len:4.6},
+ {id:"koenigsegg-jesko",name:"Koenigsegg Jesko Attack",year:2024,author:"HYPR:IMPS 3D",license:"CC BY",mb:5.23,tris:245229,len:4.6},
+ {id:"ferrari-laferrari",name:"Ferrari LaFerrari",year:2013,author:"XENVOR creations",license:"CC BY",mb:1.72,tris:171952,len:4.7},
+ {id:"mclaren-senna",name:"McLaren Senna",year:2018,author:"crxw.cgi",license:"CC BY",mb:2.4,tris:255677,len:4.75},
+ {id:"toyota-supra-gt",name:"Toyota Supra GT",year:2020,author:"Alien1974555",license:"CC BY",mb:1.4,tris:136880,len:4.4},
+ {id:"aston-valkyrie-amr",name:"Aston Martin Valkyrie AMR Pro",year:2020,author:"kevin (ケビン)",license:"CC BY",mb:1.18,tris:239946,len:4.5},
+ {id:"mercedes-amg-one",name:"Mercedes-AMG One",year:2022,author:"kevin (ケビン)",license:"CC BY",mb:2.75,tris:215136,len:4.75},
+ {id:"bugatti-chiron-pursport",name:"Bugatti Chiron Pur Sport",year:2020,author:"crxw.cgi",license:"CC BY",mb:2.74,tris:289109,len:4.55},
+ {id:"ferrari-sf90-xx",name:"Ferrari SF90 XX Stradale",year:2023,author:"Jumping Jax",license:"CC BY",mb:2.63,tris:237535,len:4.7},
+ {id:"porsche-911-gt3rs",name:"Porsche 911 GT3 RS Manthey",year:2024,author:"HYPR:IMPS 3D",license:"CC BY",mb:4.37,tris:250533,len:4.57},
+ {id:"mclaren-p1",name:"McLaren P1",year:2014,author:"Jumping Jax",license:"CC BY",mb:3.12,tris:240644,len:4.6},
+ {id:"pagani-huayra",name:"Pagani Huayra",year:2012,author:"Black Snow",license:"CC BY",mb:1.69,tris:239991,len:4.6},
+ {id:"huracan-sto",name:"Lamborghini Huracán STO",year:2021,author:"awesomeonion",license:"CC BY",mb:1.28,tris:231226,len:4.55},
+ {id:"ford-gt-lm",name:"Ford GT LM Spec II",year:2006,author:"kevin (ケビン)",license:"CC BY",mb:1.78,tris:140229,len:4.65},
+ {id:"hyundai-i20-wrc",name:"Hyundai i20 WRC",year:2023,author:"vecarz",license:"CC BY",mb:3.21,tris:191852,len:4.1},
+ {id:"toyota-gr-yaris-wrc",name:"Toyota GR Yaris Rally1 WRC",year:2023,author:"vecarz",license:"CC BY",mb:2.39,tris:182580,len:4.1},
+ {id:"audi-r8-v10",name:"Audi R8 V10 Performance",year:2021,author:"DisneyCars",license:"CC BY",mb:1.61,tris:183954,len:4.43},
+ {id:"bmw-m8-gte",name:"BMW M8 GTE",year:2018,author:"Dave Love SketchFab",license:"CC BY",mb:2.59,tris:176512,len:4.98},
+ {id:"nissan-gtr-nismo",name:"Nissan GT-R R35 Nismo",year:2020,author:"vecarz",license:"CC BY",mb:1.59,tris:242476,len:4.71},
+ {id:"mclaren-p1-gtr",name:"McLaren P1 GTR",year:2014,author:"Ddiaz Design",license:"CC BY",mb:2.24,tris:107547,len:4.6},
+ {id:"toyota-gr-yaris",name:"Toyota GR Yaris",year:2021,author:"007",license:"CC BY",mb:2.42,tris:234674,len:4.0}]},
+};
+async function loadExtraModel(setKey,id){
+  const set=EXTRA_SETS[setKey];if(!set)return;
+  const m=set.models.find(x=>x.id===id);if(!m)return;
+  cfg.car=set.car;cfg.f1AI=null;cfg.gt3AI=null;
+  const meta={author:m.author,setKey:setKey,modelId:id,cockpit:set.cockpit,
+    flip:!!m.flip,axisFix:m.axisFix,lengthM:m.len,
+    license:m.license+" — csak nem kereskedelmi célra",allowBaked:true};
+  glbProgress(0,m.name+" betöltése…");
+  try{
+    const buf=await fetchModelBuffer("assets/models/vehicles/"+setKey+"/"+id+".glb",id,m.name);
+    const bound=await loadGLBFromBuffer(buf,m.name,meta,(p,l)=>glbProgress(p,l));
+    applyGLB(bound);buildF1Cards();buildGT3Cards();buildExtraCards();
+    $(setKey+"-status").textContent="Aktív modell: "+m.name+" — szerző: "+m.author+" ("+m.license+"), "+
+      bound.stats.triangles.toLocaleString("hu-HU")+" háromszög"+
+      (bound.stats.baked?", baked kerekek (statikus)":bound.stats.wheelSplit?", szétválasztott forgó/kormányzó kerekek":", forgó/kormányzó kerekek")+
+      ". AI LOD mezőny töltődik a háttérben…";
+    preloadExtraAI(setKey,id);
+  }catch(err){showAssetError(err.message);
+    $(setKey+"-status").textContent="A modell nem töltődött be (lásd a hibát).";}
+  finally{setTimeout(()=>glbProgress(null),450);}
+}
+async function preloadExtraAI(setKey,playerId){
+  const set=EXTRA_SETS[setKey];cfg.aiPool=[];
+  const others=set.models.filter(m=>m.id!==playerId).slice(0,6);
+  for(const m of others){
+    try{
+      const buf=await fetchModelBuffer("assets/models/vehicles/"+setKey+"-lod/"+m.id+".glb",m.id+"-lod",m.name+" LOD",true);
+      const bound=await loadGLBFromBuffer(buf,m.name+" (AI LOD)",
+        {allowBaked:true,setKey:setKey,modelId:m.id,author:m.author,license:m.license,
+         flip:!!m.flip,axisFix:m.axisFix,lengthM:m.len},null);
+      cfg.aiPool.push(bound);
+    }catch(e){console.warn("AI LOD nem töltődött:",m.id,e.message);}
+  }
+  if(cfg.aiPool.length)$(setKey+"-status").textContent+=" AI mezőny: "+cfg.aiPool.length+" LOD modell kész.";
+}
+function buildExtraCards(){
+  for(const setKey in EXTRA_SETS){
+    const set=EXTRA_SETS[setKey],grid=$(setKey+"-cards");if(!grid)continue;
+    grid.innerHTML="";
+    for(const m of set.models){
+      const b=document.createElement("button");
+      b.className="track-card"+(cfg.glb&&cfg.glb.setKey===setKey&&cfg.glb.modelId===m.id?" sel":"");
+      b.innerHTML="<span class='prio'>"+m.year+" · "+set.label+"</span><b>"+m.name+"</b><small>"+
+        m.author+" · "+m.license+"<br>"+m.tris.toLocaleString("hu-HU")+" háromszög · "+
+        m.mb.toFixed(1).replace(".",",")+" MB</small>";
+      b.onclick=()=>loadExtraModel(setKey,m.id);
+      grid.appendChild(b);
+    }
   }
 }
 function applyGLB(bound){
@@ -2435,6 +2672,13 @@ function applyGLB(bound){
     (bound.license?"<br>Licenc: "+bound.license:"")+
     "<br>"+st.triangles.toLocaleString("hu-HU")+" háromszög · "+st.meshes+" mesh · "+
     st.textures+" textúra</p>";
+  $("credits-list").innerHTML+="<p><b>GT3 modellek (Sketchfab, CC-licenc, nem kereskedelmi):</b><br>"+
+    GT3_MODELS.map(m=>m.name+" — "+m.author+" ("+m.license+")").join("<br>")+"</p>";
+  for(const setKey in EXTRA_SETS){
+    $("credits-list").innerHTML+="<p><b>"+EXTRA_SETS[setKey].label+
+      " modellek (Sketchfab, CC-licenc, nem kereskedelmi):</b><br>"+
+      EXTRA_SETS[setKey].models.map(m=>m.name+" — "+m.author+" ("+m.license+")").join("<br>")+"</p>";
+  }
   $("credits-list").innerHTML+="<p><b>F1 modellek (Vale gyűjteménye, licenc ismeretlen, nem kereskedelmi):</b><br>"+
     F1_MODELS.map(m=>m.year+" "+m.name).join(" · ")+"</p>";
   buildCarCards();refreshSummary();
@@ -2566,7 +2810,7 @@ function buildRace(){
       discMat:null,tailMat:null,glow:null,beam:null,drsFlap:cfg.glb.nodes.DRS_Flap||null,steerWheel:null,headlight:glbHead,
       cockpit:null,wiper:null,droplets:null,helmet:null,
       tailStreak:mkStreak(0xff2a1a,7),headStreak:mkStreak(0xfff0cd,-7.2)};
-    if(cfg.glb.root)cfg.glb.root.rotation.y=cfg.glb.flip?Math.PI:0;}
+    if(cfg.glb.root)cfg.glb.root.rotation.y=(cfg.glb.baseRotY||0)+(cfg.glb.flip?Math.PI:0);}
   else visual=buildCar(cfg.car,spec.color,spec.accent,27,true);
   raceGroup.add(visual.group);
   player={name:"V. Márk",isPlayer:true,visual:visual,spec:spec,pos:gp.pos.clone(),heading:gp.heading,
@@ -2581,8 +2825,9 @@ function buildRace(){
     if(slot===pSlot)slot++;
     const g=gridPose(slot);slot++;
     let v;
-    if(cfg.car==="formula"&&cfg.f1AI&&cfg.f1AI.length){
-      const src=cfg.f1AI[i%cfg.f1AI.length];
+    const aiSrc=cfg.glb?cfg.aiPool:null;
+    if(aiSrc&&aiSrc.length){
+      const src=aiSrc[i%aiSrc.length];
       const g=src.group.clone(true);
       const aiPivots={};
       g.traverse(o=>{if(/^Wheel_(FL|FR|RL|RR)$/.test(o.name||""))aiPivots[o.name]=o;});
@@ -3284,7 +3529,7 @@ function buildCarCards(){
       "<div class='spec'><div><b>"+c.power+"</b>LE</div><div><b>"+c.top+"</b>km/h</div>"+
       "<div><b>"+c.mass+"</b>kg</div><div><b>"+(c.ers?"ERS":"—")+"</b>hibrid</div>"+
       "<div><b>"+(c.drs?"DRS":"—")+"</b>aero</div></div>";
-    d.onclick=()=>{cfg.car=k;cfg.glb=null;cfg.f1AI=null;buildF1Cards();
+    d.onclick=()=>{cfg.car=k;cfg.glb=null;cfg.f1AI=null;cfg.gt3AI=null;cfg.aiPool=null;buildF1Cards();buildGT3Cards();buildExtraCards();
       $("glb-status").textContent="Jelenleg: beépített autó (a te tudatos választásod).";
       buildCarCards();refreshSummary();buildShowcase();};
     wrap.appendChild(d);
@@ -3466,14 +3711,16 @@ setupComposer();
  if(q.get("track"))selectTrack(q.get("track"),!!q.get("weather"));
  if(q.get("weather")){cfg.weather=q.get("weather");$("sel-weather").value=cfg.weather;}
  if(q.get("car")&&CARS[q.get("car")])cfg.car=q.get("car");
- if(q.get("f1"))loadF1Model(q.get("f1"));}
-applyQuality();buildCarCards();buildF1Cards();syncCfg();buildShowcase();refreshSummary();
+ if(q.get("f1"))loadF1Model(q.get("f1"));
+ if(q.get("gt3"))loadGT3Model(q.get("gt3"));
+ if(q.get("model")){const [sk,mid]=q.get("model").split(":");loadExtraModel(sk,mid);}}
+applyQuality();buildCarCards();buildF1Cards();buildGT3Cards();buildExtraCards();syncCfg();buildShowcase();refreshSummary();
 animate();
 window.__apex={renderer:renderer,scene:scene,get player(){return player;},get ais(){return ais;},get mode(){return mode;},startRace:()=>startRace(),input:input,keys:keys,sampleAt:sampleAt,trackLen:trackLen,
   skipCountdown:()=>{countdownT=0;mode="race";raceT=0;if(player)player.lapStart=0;$("count").classList.remove("on");},
   step:(dt)=>{raceT+=dt;stepPlayer(dt);for(const ai of ais)stepAI(ai,dt);},
   setCam:(m)=>{camMode=m;updateCamera(1);updateHUD(1);},
-  loadGLB:(buf,label,meta)=>loadGLBFromBuffer(buf,label||"test.glb",meta||{},null),loadF1:(id)=>loadF1Model(id),f1Models:F1_MODELS,get cfg(){return cfg;},
+  loadGLB:(buf,label,meta)=>loadGLBFromBuffer(buf,label||"test.glb",meta||{},null),loadF1:(id)=>loadF1Model(id),f1Models:F1_MODELS,loadGT3:(id)=>loadGT3Model(id),gt3Models:GT3_MODELS,loadModel:(sk,id)=>loadExtraModel(sk,id),extraSets:EXTRA_SETS,get cfg(){return cfg;},
   teleport:(sPos,lat,kmh)=>{if(!player)return;const sm=sampleAt(sPos);
     player.pos.copy(sm.pos).addScaledVector(sm.side,lat||0);
     player.heading=Math.atan2(-sm.tan.x,-sm.tan.z);
