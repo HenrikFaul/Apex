@@ -732,6 +732,51 @@ buildTrackGeometry(APEX_ALPEN);
 function canvasTex(w,h,draw,rx,ry){const c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx||1,ry||1);
  t.anisotropy=8;t.colorSpace=THREE.SRGBColorSpace;return t;}
+
+/* ===== Alfa-lomb rendszer (2026-12-19, minőségi kapu 1. pont) =====
+   Procedurális levélfürt-textúra alfa-lyukakkal: a lomb nem tömör
+   faceted gömb/kúp többé, hanem rétegzett, átlátszó részekkel tagolt
+   korona. A textúra értékmintája (sötét alap + világos levélcsúcsok)
+   az instance-színnel szorzódik, így minden fa saját árnyalatot kap. */
+function foliageTexture(seed,clusters,leafLen,base,hi){
+  let a=seed>>>0;const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
+    t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  return canvasTex(256,256,(x,w,h)=>{
+    x.clearRect(0,0,w,h);
+    for(let c=0;c<clusters;c++){ // levélfürtök: középpont köré sűrűsödő levelek
+      const cx=rnd()*w,cy=rnd()*h,cr=14+rnd()*30,n=90+rnd()*90|0;
+      for(let i=0;i<n;i++){
+        const ang=rnd()*6.283,rr=Math.pow(rnd(),.55)*cr;
+        const lx=cx+Math.cos(ang)*rr,ly=cy+Math.sin(ang)*rr*.82;
+        const v=base+rnd()*(hi-base),warm=rnd()<.14;
+        x.fillStyle=warm?`rgb(${v*255|0},${v*215|0},${v*140|0})`
+                        :`rgb(${v*225|0},${v*255|0},${v*205|0})`;
+        x.save();x.translate(lx,ly);x.rotate(rnd()*6.283);
+        const L=leafLen*(.6+rnd()*.9);
+        x.beginPath();x.ellipse(0,0,L,L*.38,0,0,6.283);x.fill();x.restore();
+      }
+    }
+    // világos levélcsúcsok a napfény-érzethez
+    for(let i=0;i<700;i++){const v=.82+rnd()*.18;
+      x.fillStyle=`rgba(${v*255|0},${v*255|0},${v*225|0},.85)`;
+      x.beginPath();x.ellipse(rnd()*w,rnd()*h,1.6+rnd()*2.6,1+rnd()*1.4,rnd()*3,0,6.283);x.fill();}
+  },3,2);
+}
+const leafTex=foliageTexture(0x1eaf,46,7,.30,1.0);      // lombos fa / bokor / sövény
+const needleTex=foliageTexture(0x9eed,64,4.6,.22,.82);  // fenyő: sűrűbb, sötétebb
+const blossomTex=foliageTexture(0x5a41,40,6.4,.55,1.0); // sakura: világos virágfürt
+function foliageMat(tex,rough){
+  const m=new THREE.MeshStandardMaterial({color:0xffffff,map:tex,alphaTest:.42,
+    side:THREE.DoubleSide,roughness:rough||.95,flatShading:true});
+  m.color.setRGB(1.5,1.5,1.42); // textúra-érték szorzás kompenzálása
+  return m;
+}
+/* Fa-kontaktárnyék korong textúra (radial gradient) */
+const treeShadowTex=(()=>{const c=document.createElement("canvas");c.width=c.height=128;
+  const x=c.getContext("2d");const g=x.createRadialGradient(64,64,4,64,64,62);
+  g.addColorStop(0,"rgba(8,14,6,.52)");g.addColorStop(.62,"rgba(8,14,6,.30)");
+  g.addColorStop(1,"rgba(8,14,6,0)");x.fillStyle=g;x.fillRect(0,0,128,128);
+  const t=new THREE.CanvasTexture(c);return t;})();
 const asphaltTex=canvasTex(512,512,(x,w,h)=>{
   x.fillStyle="#474d54";x.fillRect(0,0,w,h);
   for(let i=0;i<34000;i++){const g=44+Math.random()*58;x.fillStyle="rgb("+g+","+(g+3)+","+(g+8)+")";
@@ -3298,8 +3343,9 @@ function buildSuzukaCinematic(clearZones){
   const sTrunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.17,.3,3.8,7),
     new THREE.MeshStandardMaterial({color:0x3a2a20,roughness:1}),sakuraSpots.length);
   const sBlobs=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.75,1),
-    new THREE.MeshStandardMaterial({color:0xf2a8c4,roughness:.92,flatShading:true,
-      emissive:0x8a3a5c,emissiveIntensity:.22}),sakuraSpots.length*3);
+    new THREE.MeshStandardMaterial({color:0xffffff,map:blossomTex,alphaTest:.42,
+      side:THREE.DoubleSide,roughness:.92,flatShading:true,
+      emissive:0x8a3a5c,emissiveIntensity:.16}),sakuraSpots.length*3);
   {let bn=0;const col=new THREE.Color();
    sakuraSpots.forEach((sp,j)=>{
      dummy.position.set(sp.x,sp.y+1.9*sp.s,sp.z);dummy.rotation.set(.04,j*2.39,.03);
@@ -3311,7 +3357,7 @@ function buildSuzukaCinematic(clearZones){
        dummy.rotation.set(k,j*1.7+k,k*.6);
        dummy.scale.setScalar(sp.s*(1.05-k*.18));dummy.updateMatrix();
        sBlobs.setMatrixAt(bn,dummy.matrix);
-       sBlobs.setColorAt(bn,col.setHSL(.94, .52, .74+((j+k)%5)*.035));bn++;}});
+       sBlobs.setColorAt(bn,col.setHSL(.94, .62, .60+((j+k)%5)*.03));bn++;}});
    sBlobs.count=bn;}
   sTrunks.castShadow=true;sBlobs.castShadow=true;
   sTrunks.name="sakuraTrunks";sBlobs.name="sakuraBlobs";
@@ -3669,14 +3715,14 @@ function buildCityEnv(def,kind){
     const fronds=new THREE.InstancedMesh(frondGeo,
       new THREE.MeshStandardMaterial({map:frondTex,transparent:true,alphaTest:.45,
         side:THREE.DoubleSide,roughness:.9,emissive:0x1e5c38,emissiveIntensity:.3}),
-      palmSpots.length*5);
+      palmSpots.length*8);
     let fn2=0;
     palmSpots.forEach((s,j)=>{
       dummy.position.set(s.p.x,s.y+3.2*s.s,s.p.z);dummy.rotation.set(.06,s.rot,.05);
       dummy.scale.set(s.s,s.s,s.s);dummy.updateMatrix();trunks.setMatrixAt(j,dummy.matrix);
-      for(let k=0;k<5;k++){
+      for(let k=0;k<8;k++){
         dummy.position.set(s.p.x,s.y+6.5*s.s,s.p.z);
-        dummy.rotation.set(0,s.rot+k*Math.PI*2/5,0);
+        dummy.rotation.set((k%2)*.14,s.rot+k*Math.PI*2/8,(k%3)*.07);
         dummy.scale.setScalar(s.s);dummy.updateMatrix();
         fronds.setMatrixAt(fn2++,dummy.matrix);}});
     fronds.count=fn2;fronds.name="palmFronds";trunks.name="palmTrunks";
@@ -4267,13 +4313,13 @@ function ridgeRing(radius,baseH,varH,color,seed){
     dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
     m.setColorAt(i,col.setHSL(t.h,t.sat,t.li));};
   inst(jitter(new THREE.IcosahedronGeometry(1,1),.34,101),
-    new THREE.MeshStandardMaterial({color:0xffffff,roughness:.95,flatShading:true}),blobsNear,blobFill);
+    foliageMat(leafTex),blobsNear,blobFill);
   inst(jitter(new THREE.IcosahedronGeometry(1,0),.4,202),
-    new THREE.MeshStandardMaterial({color:0xffffff,roughness:.97,flatShading:true}),blobsFar,blobFill,false);
-  inst(jitter(new THREE.ConeGeometry(1,1,7),.16,303),
-    new THREE.MeshStandardMaterial({color:0xffffff,roughness:.97,flatShading:true}),pineLayers,blobFill,false);
-  inst(jitter(new THREE.IcosahedronGeometry(1,0),.36,404),
-    new THREE.MeshStandardMaterial({color:0xffffff,roughness:.95,flatShading:true}),poplars,blobFill);
+    foliageMat(leafTex,.97),blobsFar,blobFill,false);
+  inst(jitter(new THREE.ConeGeometry(1,1,9),.2,303),
+    foliageMat(needleTex,.97),pineLayers,blobFill,false);
+  inst(jitter(new THREE.IcosahedronGeometry(1,1),.36,404),
+    foliageMat(leafTex),poplars,blobFill);
   // Bokrok/sövénycsomók a pálya közelében
   const bushes=[];
   guard=0;
@@ -4285,8 +4331,25 @@ function ridgeRing(radius,baseH,varH,color,seed){
     bushes.push({x:px,y:samples[idx].y+.42,z:pz,sx:.9+tr()*1.5,sy:.55+tr()*.65,
       rot:tr()*6.28,h:.27+tr()*.07,sat:.42+tr()*.2,li:.11+tr()*.09});
   }
-  inst(jitter(new THREE.IcosahedronGeometry(1,0),.42,505),
-    new THREE.MeshStandardMaterial({color:0xffffff,roughness:.97,flatShading:true}),bushes,blobFill);
+  inst(jitter(new THREE.IcosahedronGeometry(1,1),.42,505),
+    foliageMat(leafTex,.97),bushes,blobFill);
+  // Kontaktárnyék-korongok a közeli/közepes fák és bokrok alatt:
+  // földhöz köti a növényzetet akkor is, ha a shadow-map nem fedi.
+  const shadowSpots=spots.filter(sp=>sp.tier<2);
+  const tsh=new THREE.InstancedMesh(new THREE.CircleGeometry(1,20),
+    new THREE.MeshBasicMaterial({map:treeShadowTex,transparent:true,depthWrite:false}),
+    Math.max(shadowSpots.length+bushes.length,1));
+  {let sn=0;
+   for(const sp of shadowSpots){const R=(sp.type==="pine"?2.5:3.1)*sp.s;
+     dummy.position.set(sp.x+1.1*sp.s,sp.y+.32,sp.z+.7*sp.s);
+     dummy.rotation.set(-Math.PI/2,0,sp.rot);dummy.scale.set(R,R*.82,1);
+     dummy.updateMatrix();tsh.setMatrixAt(sn++,dummy.matrix);}
+   for(const b of bushes){
+     dummy.position.set(b.x+.5,b.y-.30,b.z+.3);
+     dummy.rotation.set(-Math.PI/2,0,b.rot);dummy.scale.set(b.sx*1.5,b.sx*1.25,1);
+     dummy.updateMatrix();tsh.setMatrixAt(sn++,dummy.matrix);}
+   tsh.count=sn;tsh.renderOrder=1;tsh.name="treeContactShadows";envGroup.add(tsh);
+   envStats.treeContactShadows=sn;}
   dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);
   envStats.trees={total:spots.length,near:spots.filter(s2=>s2.tier===0).length,
     mid:spots.filter(s2=>s2.tier===1).length,far:spots.filter(s2=>s2.tier===2).length,
@@ -4373,8 +4436,8 @@ function ridgeRing(radius,baseH,varH,color,seed){
         z:samples[i].z+sides[i].z*sgn*off,yaw:Math.atan2(tangents[i].x,tangents[i].z),
         len:segLen*9*.94,h:.28+fr()*.06,sat:.4+fr()*.2,li:.10+fr()*.07});
     }
-    const hm=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,0),
-      new THREE.MeshStandardMaterial({color:0xffffff,roughness:.97,flatShading:true}),
+    const hm=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),
+      foliageMat(leafTex,.97),
       Math.max(hedges.length,1));
     hedges.forEach((t,i)=>{dummy.position.set(t.x,t.y,t.z);
       dummy.rotation.set(0,t.yaw,0);dummy.scale.set(1.2,.78,t.len/2);

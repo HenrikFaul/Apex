@@ -1,5 +1,14 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-19 — Alfa-lomb növényzetrendszer
+
+- A tömör faceted gömb/kúp lomb helyett procedurális alfa-levélfürt
+  textúrák minden pályán: lombos fa, fenyő (tűlevél), nyárfa, bokor,
+  sövény és Suzuka sakura; pálmakorona 5→8 levél.
+- Instanced kontaktárnyék-korongok a fák/bokrok alatt.
+- Teszt: előtte/utána screenshot Hungaroring/Monaco/Singapore/Suzuka,
+  konzolhiba 0, node --check OK. Hungaroring 445 713 háromszög.
+
 ## 2026-12-18 — Suzuka cinematic
 
 - Suzuka zöld parkos pályaként épül újra (generikus toronyerdő helyett):

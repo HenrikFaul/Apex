@@ -741,3 +741,28 @@ a chunk-csomag 356 MB / 4621 fájl, deploy előtt érdemes mérlegelni.
   viszont lefutott. Godot ág nem változott (böngészős iteráció),
   újraexport nem kellett. Következő: Spa Eau Rouge, Silverstone
   hangárok, Zandvoort dűnék.
+
+## Iteráció 2026-12-19 00:12 — Alfa-lomb növényzetrendszer (minőségi kapu 1. pont)
+
+- Irányváltás szerint nem új landmark, hanem közös vizuális rendszer:
+  a tömör faceted gömb/kúp lomb helyett procedurális alfa-levélfürt
+  textúrák (leafTex lombos/bokor/sövény, needleTex fenyő, blossomTex
+  sakura), alphaTest .42, DoubleSide, instance-színnel szorozva,
+  1,5x anyag-fényerő kompenzációval. Pálmakorona 5→8 levél.
+- Fa/bokor kontaktárnyék-korongok instanced (Hungaroring 953,
+  Suzuka 1291), a növényzet földhöz kötése shadow-map nélkül is.
+- Előtte/utána screenshot ugyanarról a nézőpontról:
+  screenshots/baseline-foliage-*.png vs iter-foliage-*.png
+  (Hungaroring zöld, Monaco városi, Singapore éjszakai, Suzuka sakura).
+  Konzolhiba 0 mind a 4 pályán, node --check OK.
+- Mérés: Hungaroring 1617 mesh, 9892 instance, 445 713 háromszög
+  (367 751-ről, +21% a részletesebb bokor/nyárfa/sövény + árnyék-
+  korongok miatt); Monaco 213 946, Singapore 269 362, Suzuka 505 719 tri.
+- Őszinte pontozás a látványtervhez (10-es skála): növényzet 3→5,
+  fény/árnyék 4, anyagok 4, mezőny/kamera 3, HUD 2. Nem "cinematic
+  kész": a lomb sziluettje továbbra is low-poly, csak a felület és a
+  rétegzettség javult.
+- Következő legnagyobb hiány: fény/kontaktárnyék rendszer az autón
+  (kapu 2. pont: autó alatti kontaktárnyék, napirány/hosszú árnyék,
+  égbolt-haze/expozíció), utána HUD.
+- Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
