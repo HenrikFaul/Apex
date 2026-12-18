@@ -709,3 +709,35 @@ a chunk-csomag 356 MB / 4621 fájl, deploy előtt érdemes mérlegelni.
   Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
   Következő: Spa Eau Rouge, Hungaroring lelátók/magyar zászló,
   Silverstone hangárok.
+
+## Iteráció 2026-12-18 22:56 — Hungaroring cinematic (Mogyoród)
+
+- Hiány: a Hungaroring generikus erdei pálya volt 14 kis zászlóval és
+  egy klónozott lelátóval, miközben Vegas/Monaco/Abu Dhabi/Singapore/
+  Baku/Daytona/Le Mans/Miami/Suzuka/Qiddiya már cinematic szintű.
+- Új buildHungaroringCinematic(clearZones) ugyanazzal a kittel:
+  domboldali HUNGARORING felirat trikolór-sávokkal, íves kapu a
+  célegyenes fölött (HUNGARORING · APEX), 4 nevesített lelátó
+  (1-es kanyar, Sikán, Mogyoród, Célegyenes), 3 óriáskivetítő,
+  2 gyalogoshíd (APEX · HUNGARORING), Mogyoród falu 18 házzal
+  3 csoportban (CSÁRDA/LÁNGOS/FAGYIZÓ/VENDÉGHÁZ/BOROZÓ/PÉKSÉG/
+  KÁVÉZÓ feliratok) + templom óratoronnyal, 20 animált zászló
+  (magyar trikolór + APEX) a célegyenes mentén, poros középső
+  szektor (29 porfolt + 6 szalmabála instanced), piros/zöld
+  fénycsíkok, festett HUNGARORING/MOGYORÓD, SIKÁN, APEX aszfalt.
+  A régi kis zászlósor + klón-lelátó blokk törölve.
+- Screenshot-kör javításai: neonTexture automatikus betűméret-
+  illesztés (a híd felirata levágódott: „EX · HUNGARORI"), a
+  dombfelirat közelebb/magasabbra és előrébb (.55/-105 -> .585/-88),
+  hogy chase-kamerából látszódjon.
+- Mérés (headless, SwiftShader, quality=low): 1616 mesh,
+  53 instanced (8987 instance), 373 802 háromszög, konzolhiba 0,
+  node --check OK. Screenshotok: screenshots/iter-hungaroring-*.png
+  (start/hillsign/village/final). Vizuális regresszió Hungaroring/
+  Suzuka/Monaco/Baku 8/8 PASS, fekete-arány <=0,007, hiba 0.
+- Caveat: környezet továbbra is generált low-poly, nem fotoreális;
+  a gép CPU-túlterhelése (load 16-60, párhuzamos futások) miatt a
+  baseline és az első screenshot-körök timeoutoltak, a végső kör
+  viszont lefutott. Godot ág nem változott (böngészős iteráció),
+  újraexport nem kellett. Következő: Spa Eau Rouge, Silverstone
+  hangárok, Zandvoort dűnék.

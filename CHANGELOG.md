@@ -252,3 +252,14 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   50 kőfal-szakasz, festett LE MANS/MULSANNE/ARNAGE aszfalt.
 - Lelátó-kit tető világosítva. Mérés: 1583 mesh, 526 261
   háromszög, regresszió 10/10 PASS, konzolhiba 0.
+
+## 2026-12-18 — Hungaroring cinematic (Mogyoród)
+
+- Domboldali HUNGARORING felirat trikolórral, íves kapu, 4 nevesített
+  lelátó (1-es kanyar/Sikán/Mogyoród/Célegyenes), 3 kivetítő, 2 híd.
+- Mogyoród falu: 18 ház (csárda/lángos/fagyizó/vendégház feliratok) +
+  templom; 20 animált magyar/APEX zászló a célegyenes mentén.
+- Poros középső szektor porfoltokkal és szalmabálákkal, piros/zöld
+  fénycsíkok, festett aszfaltfeliratok.
+- Neonfelirat betűméret-illesztés (hosszú felirat nem vágódik le).
+- Mérés: 1616 mesh, 373 802 háromszög, regresszió 8/8 PASS, hiba 0.

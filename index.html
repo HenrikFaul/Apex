@@ -842,7 +842,9 @@ function buildingTexture(seed,warm,night){
 function neonTexture(text,color){
   return canvasTex(512,96,(x,w,h)=>{
     x.fillStyle="#05070c";x.fillRect(0,0,w,h);
-    x.font="italic 900 58px Arial";x.textAlign="center";x.textBaseline="middle";
+    let fs=58;x.font="italic 900 "+fs+"px Arial";
+    while(x.measureText(text).width>w-28&&fs>20){fs-=4;x.font="italic 900 "+fs+"px Arial";}
+    x.textAlign="center";x.textBaseline="middle";
     x.shadowColor=color;x.shadowBlur=22;x.fillStyle=color;
     x.fillText(text,w/2,h/2);x.shadowBlur=8;x.fillStyle="#ffffff";
     x.globalAlpha=.75;x.fillText(text,w/2,h/2);
@@ -3352,6 +3354,145 @@ function buildSuzukaCinematic(clearZones){
 }
 
 
+
+function hungaroHillSign(){
+  const g=new THREE.Group();g.name="hungaroHillSign";
+  const tex=canvasTex(1024,256,(x,w,h)=>{
+    x.clearRect(0,0,w,h);
+    x.fillStyle="#c8102e";x.fillRect(60,18,w-120,26);
+    x.fillStyle="#f6f4ee";x.fillRect(60,44,w-120,26);
+    x.fillStyle="#2e7d32";x.fillRect(60,70,w-120,26);
+    x.font="900 118px Arial";x.textAlign="center";
+    x.lineWidth=14;x.strokeStyle="rgba(20,26,20,.85)";
+    x.strokeText("HUNGARORING",w/2,212);
+    x.fillStyle="#ffffff";x.fillText("HUNGARORING",w/2,212);
+  },1,1);
+  const board=new THREE.Mesh(new THREE.PlaneGeometry(150,37.5),
+    new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));
+  board.material.color.setScalar(1.15);
+  board.position.y=21;board.rotation.x=-.32;g.add(board);
+  const postMat=new THREE.MeshStandardMaterial({color:0x4a4238,roughness:.9});
+  for(const px of[-62,-31,0,31,62]){
+    const post=new THREE.Mesh(kitBox(1.2,17,1.2),postMat);
+    post.position.set(px,8.5,-6);g.add(post);}
+  return g;
+}
+function buildHungaroringCinematic(clearZones){
+  screenVenue="HUNGARORING · MOGYORÓD";
+  const reserve=(f,off,r)=>{const sm=sampleAt(trackLen*f);
+    clearZones.push({x:sm.pos.x+sm.side.x*off,z:sm.pos.z+sm.side.z*off,r:r});};
+  // Trikolor fenycsikok a palya menten (piros / zold)
+  for(const sgn of[-1,1]){
+    const stripMat=new THREE.MeshBasicMaterial(
+      {color:sgn>0?0xc8102e:0x2e9d5b});
+    stripMat.color.multiplyScalar(1.05);
+    const strip=ribbon(sgn*(ROAD_W/2+1.85),.2,.03,stripMat,10);
+    strip.receiveShadow=false;}
+  // Domboldali HUNGARORING felirat trikolorral
+  placeOnTrack(hungaroHillSign(),.585,-(ROAD_W/2+88));
+  reserve(.585,-(ROAD_W/2+88),85);
+  // Ives kapu a celgyenes folott
+  {const sm=sampleAt(trackLen*.012),br=enduranceBridge("HUNGARORING · APEX");
+   br.position.copy(sm.pos);br.position.y=sm.pos.y+bankY(sm.idx,0);
+   br.rotation.y=Math.atan2(sm.tan.x,sm.tan.z);envGroup.add(br);}
+  // Lelatok nevesitett kanyarokban
+  [[.12,1,"1-ES KANYAR · APEX","#3a0d12",0xc8102e],
+   [.38,-1,"SIKÁN · VELTRA","#0d2e1a",0x37e08b],
+   [.62,1,"MOGYORÓD · APEX","#2e0f1c",0xffd23c],
+   [.86,-1,"CÉLEGYENES · VELTRA","#0c1a2e",0xffffff]].forEach(([f,side,banner,bg,trim],i)=>{
+    placeOnTrack(grandstandCine({w:104,rows:11,seed:2101+i*17,trim:trim,
+      banner:banner,bannerBg:bg}),f,side*(ROAD_W/2+50));
+    reserve(f,side*(ROAD_W/2+50),58);});
+  placeOnTrack(bigScreen("ÉLŐ",28,16),.20,-(ROAD_W/2+27),Math.PI);
+  placeOnTrack(bigScreen("IDŐMÉRŐ",28,16),.50,(ROAD_W/2+27),Math.PI);
+  placeOnTrack(bigScreen("ÉLŐ",26,15),.78,-(ROAD_W/2+27),Math.PI);
+  for(const f of[.30,.70]){
+    const sm=sampleAt(trackLen*f),bridge=pedBridge("APEX  ·  HUNGARORING","#37e08b");
+    bridge.position.copy(sm.pos);
+    bridge.position.y=sm.pos.y+bankY(sm.idx,0);
+    bridge.rotation.y=Math.atan2(sm.tan.x,sm.tan.z);
+    envGroup.add(bridge);}
+  // Mogyorod falu: hazak harom csoportban + templom
+  const walls=["#efe3cc","#e8d5b4","#f2ead8","#e2c9a8","#ead9c0"];
+  const shutters=["#2e7d32","#7a4a3a","#4a6a8a","#c8102e","#5c7a4a"];
+  const roofs=[0x8a3a2a,0x6b3a2e,0x4a4238,0x7a4a3a];
+  const signs=[null,"CSÁRDA",null,"LÁNGOS",null,"FAGYIZÓ",null,"VENDÉGHÁZ",
+    null,"APEX HOTEL",null,"BOROZÓ",null,null,"PÉKSÉG",null,null,"KÁVÉZÓ"];
+  let houseN=0;
+  for(const [f0,sgn] of [[.24,1],[.47,-1],[.90,1]]){
+    for(let i=0;i<6;i++){
+      const f=f0+i*.011,off=sgn*(ROAD_W/2+52+(i%3)*17);
+      placeOnTrack(frenchHouse({w:13+(i%3)*2.5,h:7.5+(i%2)*1.6,d:11,
+        seed:6400+houseN*31,wall:walls[houseN%5],shutter:shutters[houseN%5],
+        roof:roofs[houseN%4],sign:signs[houseN],signColor:"#ffd9a0"}),f,off);
+      reserve(f,off,30);houseN++;}}
+  placeOnTrack(villageChurch(),.505,-(ROAD_W/2+88));
+  reserve(.505,-(ROAD_W/2+88),44);
+  // Magyar zaszlosor a celgyenes ket oldalan (animált)
+  const huTex=canvasTex(256,160,(x,w,h)=>{
+    x.fillStyle="#c8102e";x.fillRect(0,0,w,h/3);
+    x.fillStyle="#f6f4ee";x.fillRect(0,h/3,w,h/3);
+    x.fillStyle="#2e7d32";x.fillRect(0,2*h/3,w,h/3);},1,1);
+  const apexTex=canvasTex(256,160,(x,w,h)=>{
+    x.fillStyle="#101820";x.fillRect(0,0,w,h);
+    x.fillStyle="#ff3b1f";x.fillRect(0,h-26,w,26);
+    x.font="900 62px Arial";x.textAlign="center";x.fillStyle="#ffffff";
+    x.fillText("APEX",w/2,h/2+16);},1,1);
+  const flagSpots=[];
+  for(let i=0;i<20;i++){const f=.955+i*.0045,sgn=i%2?1:-1;
+    const sm=sampleAt(trackLen*f),off=sgn*(ROAD_W/2+10);
+    flagSpots.push({x:sm.pos.x+sm.side.x*off,y:sm.pos.y,
+      z:sm.pos.z+sm.side.z*off,rot:Math.atan2(sm.tan.x,sm.tan.z),hu:i%3!==2});}
+  const poles=new THREE.InstancedMesh(new THREE.CylinderGeometry(.09,.12,12,7),
+    new THREE.MeshStandardMaterial({color:0xb9c2ca,roughness:.4,metalness:.6}),
+    flagSpots.length);
+  flagSpots.forEach((sp,j)=>{
+    dummy.position.set(sp.x,sp.y+6,sp.z);dummy.rotation.set(0,0,0);
+    dummy.scale.set(1,1,1);dummy.updateMatrix();poles.setMatrixAt(j,dummy.matrix);
+    const flag=new THREE.Mesh(new THREE.PlaneGeometry(5,3.1,8,1),
+      new THREE.MeshStandardMaterial({map:sp.hu?huTex:apexTex,
+        side:THREE.DoubleSide,roughness:.85,emissive:0xffffff,
+        emissiveMap:sp.hu?huTex:apexTex,emissiveIntensity:.16}));
+    flag.position.set(sp.x+Math.cos(sp.rot)*2.5,sp.y+10.2,sp.z-Math.sin(sp.rot)*2.5);
+    flag.rotation.y=sp.rot+Math.PI/2;envGroup.add(flag);
+    cinematicAnims.push((t)=>{flag.rotation.y=sp.rot+Math.PI/2+Math.sin(t*1.9+j*1.3)*.14;});});
+  envGroup.add(poles);
+  dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
+  // Poros kozepso szektor: porfoltok + szalmabalak a kifutasokban
+  const dustSpots=[],baleSpots=[];
+  for(let f=.34;f<.68;f+=.012){
+    const sm=sampleAt(trackLen*f),sgn=(Math.floor(f*100)%2)?1:-1;
+    const off=sgn*(ROAD_W/2+6.5+((Math.floor(f*1000)*29)%9));
+    dustSpots.push({x:sm.pos.x+sm.side.x*off,y:sm.pos.y,z:sm.pos.z+sm.side.z*off,
+      s:2.6+((Math.floor(f*1000)*41)%10)/4,rot:f*40});
+    if(Math.floor(f*100)%3===0){
+      const boff=-sgn*(ROAD_W/2+7.5);
+      baleSpots.push({x:sm.pos.x+sm.side.x*boff,y:sm.pos.y,
+        z:sm.pos.z+sm.side.z*boff,rot:f*57});}}
+  const dust=new THREE.InstancedMesh(new THREE.CircleGeometry(1,18),
+    new THREE.MeshStandardMaterial({color:0xc9a86e,roughness:1,
+      transparent:true,opacity:.55}),dustSpots.length);
+  dustSpots.forEach((sp,j)=>{
+    dummy.position.set(sp.x,sp.y+.04,sp.z);
+    dummy.rotation.set(-Math.PI/2,0,sp.rot);dummy.scale.set(sp.s,sp.s*.62,1);
+    dummy.updateMatrix();dust.setMatrixAt(j,dummy.matrix);});
+  dust.receiveShadow=true;envGroup.add(dust);
+  const bales=new THREE.InstancedMesh(new THREE.CylinderGeometry(.85,.85,1.25,14),
+    new THREE.MeshStandardMaterial({color:0xd8b45e,roughness:.95}),baleSpots.length);
+  bales.castShadow=true;
+  baleSpots.forEach((sp,j)=>{
+    dummy.position.set(sp.x,sp.y+.85,sp.z);
+    dummy.rotation.set(Math.PI/2,0,sp.rot);dummy.scale.set(1,1,1);
+    dummy.updateMatrix();bales.setMatrixAt(j,dummy.matrix);});
+  envGroup.add(bales);
+  dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
+  paintedAsphalt("HUNGARORING",.035,44,"#ffffff","MOGYORÓD");
+  paintedAsphalt("SIKÁN",.385,34,"#c8f2dc",null);
+  paintedAsphalt("APEX",.845,34,"#ffd7d7",null);
+  envStats.hungaroring={hillSign:1,gate:1,grandstands:4,houses:houseN,
+    church:1,flags:flagSpots.length,dust:dustSpots.length,bales:baleSpots.length};
+}
+
 function buildCityEnv(def,kind){
   const r=rng(trackSeed(def.id)^0x9e37);
   const env=def.environment||"",lm=(def.landmarks||[]).join(" ");
@@ -3969,6 +4110,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
   }
   if(def.id==="le-mans")buildLeMansCinematic(clearZones);
   if(def.id==="suzuka")buildSuzukaCinematic(clearZones);
+  if(def.id==="hungaroring")buildHungaroringCinematic(clearZones);
 /* Korlátok + gumifal (instanced) */
 {
   const railMat=new THREE.MeshStandardMaterial({color:0xd7dee6,roughness:.48,metalness:.28,envMapIntensity:.7,emissive:0x59636c,emissiveIntensity:.85});
@@ -4428,25 +4570,7 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
     flag.position.set(-36+i*9+1.08,15.2,-14);stand.add(flag);trackFlags.push(flag);}
   stand.position.copy(st.pos).addScaledVector(st.side,-(ROAD_W/2+22));
   stand.rotation.y=Math.atan2(st.tan.x,st.tan.z)+Math.PI/2;envGroup.add(stand);
-  if(def.id==="hungaroring"){
-    // magyar trikolór zászlósor a célegyenesben + második lelátó
-    const huTex=canvasTex(128,72,(x,w,h)=>{
-      x.fillStyle="#c8102e";x.fillRect(0,0,w,h/3);
-      x.fillStyle="#ffffff";x.fillRect(0,h/3,w,h/3);
-      x.fillStyle="#2e7d32";x.fillRect(0,2*h/3,w,h/3);},1,1);
-    for(let i=0;i<14;i++){
-      const sm=sampleAt(-90+i*15),sgn=i%2?1:-1;
-      const pole=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,7,6),conc);
-      pole.position.copy(sm.pos).addScaledVector(sm.side,sgn*(ROAD_W/2+6.4));
-      pole.position.y=sm.pos.y+3.5;envGroup.add(pole);
-      const flag=new THREE.Mesh(new THREE.PlaneGeometry(3,1.7),
-        new THREE.MeshStandardMaterial({map:huTex,side:THREE.DoubleSide,roughness:.85}));
-      flag.position.copy(pole.position);flag.position.y=sm.pos.y+6.1;
-      flag.position.x+=1.5;envGroup.add(flag);trackFlags.push(flag);}
-    const st2=sampleAt(trackLen*.45),stand2=stand.clone();
-    stand2.position.copy(st2.pos).addScaledVector(st2.side,ROAD_W/2+24);
-    stand2.rotation.y=Math.atan2(st2.tan.x,st2.tan.z)-Math.PI/2;envGroup.add(stand2);
-  }
+  // Hungaroring: buildHungaroringCinematic (zaszlosor + lelátók ott)
   // További lelátók közönséggel több ponton (természeti pályák), instanced alkatrészekkel
   if(nature){
     const crowdTex=canvasTex(512,256,(x,w,h)=>{
