@@ -483,3 +483,33 @@ a chunk-csomag 356 MB / 4621 fájl, deploy előtt érdemes mérlegelni.
   Godot ág ebben a körben nem változott (böngészős iteráció),
   újraexport nem kellett. Következő: Daytona bankelés, Le Mans
   falvak/hosszú egyenes, Singapore cinematic.
+
+## Iteráció 2026-12-18 18:30 — Singapore cinematic
+
+- Hiány: Vegas/Monaco/Abu Dhabi cinematic szintje mellett Singapore
+  generikus toronyerdő volt, durva óriáskerékkel és hajó-tető
+  dobozzal.
+- Új típusok ugyanazzal a kittel: hajó-tetős hármas torony
+  (VELTRA BAY felirat, fedélzeti medence-sáv, fák), tüskés
+  kupolapár (300 instanced tüske, pulzáló emissive), 7 fás
+  szuperfa-liget (instanced fénypontok, színciklus), lótusz-
+  múzeum, Flyer óriáskerék, szökőkút-tó, 6 feliratos torony,
+  3 lelátó, 4 kivetítő, 2 gyalogoshíd (APEX · SINGAPORE),
+  pálmasorok, festett SINGAPORE/MARINA BAY aszfalt, fehér-kék
+  fénycsíkok. Régi durva Singapore-blokk törölve.
+- Screenshot-körök javításai: landmark-offsetek (hajó-torony
+  távolabb, kupola/lótusz/Flyer takarásból ki), generikus
+  sűrűség ritkítva (skip .10→.74, magasság 42+155→30+92),
+  landmark-kizárási sugarak; éjszakai síktükrözés .24→.13
+  (túl tükörszerű volt száraz éjszakai pályán); tömeg-textúra
+  emissive .52→.34; íves torony fin-emissive .34→.16;
+  óriáskivetítő helyszín-felirat paraméterezve (korábban minden
+  pályán LAS VEGAS állt).
+- Mérés: 1715 mesh, 43 instanced (4556 instance), 268 900 tri,
+  konzolhiba 0. Vizuális regresszió Singapore/Vegas/Monaco/
+  Abu Dhabi 8/8 PASS, fekete-arány ≤0,121. node --check OK.
+  Screenshotok: screenshots/iter-singapore-*.png.
+- Caveat: környezet továbbra is generált low-poly, nem
+  fotoreális; Godot ág nem változott, újraexport nem kellett.
+  Következő: Daytona bankelés, Le Mans falvak/hosszú egyenes,
+  Baku cinematic.

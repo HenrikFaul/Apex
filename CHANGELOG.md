@@ -181,3 +181,12 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - Teszt: BMW 2,06×1,44×4,85 m minY 0; McLaren 720S narancs, 1,30 m;
   Alpine A424 1,32 m, AI mezőny magasság 1,28–1,34 m, minYrel 0;
   JS szintaxis OK. Skill: `custom-skills/vehicle-integration/`.
+
+## 2026-12-18 — Singapore cinematic + éjszakai tükrözés finomítás
+
+- Singapore Marina Bay cinematic szintre emelve: hajó-tetős
+  hármas torony, tüskés kupolapár, szuperfa-liget, lótusz-
+  múzeum, Flyer, szökőkút, feliratos tornyok, lelátók,
+  kivetítők, hidak, festett aszfalt.
+- Éjszakai síktükrözés gyengítve, kivetítő-feliratok
+  helyszínenként helyesek.
