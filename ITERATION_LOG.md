@@ -6,6 +6,24 @@ Minden kör végén regresszió-ellenőrzés: menü, garázs, 3 autóosztály, 3
 box (B), telemetria, érintőgombok, konzolhiba-mentesség, screenshot-összevetés
 a referenciákkal. Csak javuló screenshot fogadható el.
 
+## Iteráció 2026-12-18 — Qiddiya Speed Park cinematic (László referencia-képei/videói)
+
+- Új pálya: qiddiya (30. pálya a választóban), 21 kanyar, 7,2 km névleges,
+  éjszakai preset, meredek emelkedők, tracks.json + beágyazott TRACK_DB.
+- Cinematic elemek saját assetekkel/feliratokkal: Tuwaiq sziklafal
+  fényvetítéssel (3 szegmens), világító Blade-gyűrű LED-pontokkal és
+  forgó lézersugarakkal, emelt szakasz LED-oldalfala görgő felirattal
+  (2 szakasz), hullámvasút mozgó szerelvénnyel, vízpark medencékkel/
+  csúszdákkal/vízeséses sziklaheggyel, íves LED-stadiontető, tűzijáték
+  rendszer (6 kilövő, rakéta+robbanás fázis), terasz-lelátók tömeggel,
+  kivetítők, gyalogoshidak, pálmasorok, festett SPEED PARK/BLADE aszfalt.
+- Mérés: 1682 mesh, 39 instanced (4489 instance), 262 731 háromszög,
+  konzolhiba 0. Vizuális regresszió Qiddiya/Las Vegas/Monaco/Baku
+  8/8 PASS, fekete-arány <=0,084.
+- Screenshotok: screenshots/iter-qiddiya-{blade,coaster,waterpark,
+  stadium,start}.png. Caveat: böngészős WebGL, képkocka-pontos másolás
+  nem lehetséges; felismerhető cinematic hatás procedurális skinekkel.
+
 ## Iteráció 2026-12-18 — GLB alapértelmezés + rajtkapu (Vale screenshotja alapján)
 
 - **Gyökérok:** alapértelmezésben `cfg.glb=null` volt, ezért a játékos
@@ -615,3 +633,44 @@ a chunk-csomag 356 MB / 4621 fájl, deploy előtt érdemes mérlegelni.
   osztja (game.js.gz 51 504 B + game2.js.gz 55 618 B, loader
   összefűzi). Vercel production HTTP 200: index, game.js.gz,
   game2.js.gz, manifest.json.
+
+## 2026-12-18 Qiddiya fotorealisztikus iteráció (2 kör)
+- Referencia-összevetés: legnagyobb eltérés a ritka/sötét környezet, fehér ablakrács-tornyok, láthatatlan sziklafal, lapos pálmák, tükör-aszfalt volt.
+- 1. kör: sűrű meleg szórakoztató negyed (4 skin, 600 instanced épület pályaszakasz-ellenőrzéssel), 2600 városi fénypont, 36 reflektor fényfolttal, sziklafal 2048px rétegzett textúra 130 sávval, Blade-gyűrű 58→76 m sugár.
+- 2. kör: ablakok finomítása (26x22 rács, lit .42), épületek távolabb/alacsonyabbak, fényfolt és éjszakai tükrözés visszafogva (.13→.055), pálma emissive csökkentve, tornyok melegebbek.
+- Mérés: 1794 mesh, 43 instanced (5089 instance), 278 739 tri, 5 nézőpont screenshot, konzolhiba 0.
+- Caveat: WebGL procedurális skinekkel nem fotorealisztikus; következő körök: tetőteraszok, tömeg-teraszok, vízpark részletek, sziklafal láthatóság chase-nézetből.
+
+## Iteráció 2026-12-18 21:15 — Miami cinematic (stadion + marina)
+
+- Hiány: Miami generikus bézs toronykanyon volt (baseline screenshot:
+  1467 mesh / 218 146 háromszög), stadion és ál-kikötő nélkül, pedig
+  a landmark-lista ezt ígéri; Vegas/Monaco/Abu Dhabi/Singapore/Baku/
+  Daytona/Le Mans/Qiddiya már cinematic szintű.
+- Új típusok ugyanazzal a kittel: ovális VELTRA STADIUM íves
+  ablakos homlokzat-bőrrel, belső üléssor-tállal, pályával,
+  tetőgyűrűvel, 4 sarokpilonnal + kábelekkel, reflektorokkal,
+  VELTRA STADIUM / MIAMI felirattal; ál-kikötő (marina) türkiz
+  vízfelülettel, 5 stéggel, 10 jachttal/vitorlással (színes csík,
+  flybridge, vitorla), MARINA · APEX kapuval, 3 vízimentőtoronnyal
+  és napernyőkkel; 6 pasztell art-deco hotel (LAGUNA, CORAL BAY,
+  VELTRA PALMS, APEX SHORES, NORDWALD, MIRAGE); 3 lelátó, 4 kivetítő,
+  2 gyalogoshíd (APEX · MIAMI), pálmasorok, festett MIAMI/MARINA
+  aszfalt, türkiz/korall fénycsíkok. Generikus sűrűség ritkítva
+  (skip .34→.74, magasság 26+105→16+55), landmark-kizárási sugarak;
+  a régi generikus kikötő (durva jachtok) Miami-n kikapcsolva.
+- Screenshot-kör javításai: feliratok a pályától elfelé néztek
+  (stadion/marina/hotel táblák átfordítva, marina-banner tükrözve
+  látszott); marina közelebb (offset 102→88) és emelve, jachtok
+  nagyobbak; deco pasztell telítettebb, emissive .38→.2 (kimosott
+  fehér volt).
+- Mérés: 1638 mesh (+171), 36 instanced (3783 instance),
+  227 299 háromszög (+9153), konzolhiba 0, node --check OK.
+  Screenshotok: screenshots/iter-miami-*.png (baseline-miami-*.png
+  az előtte). Vizuális regresszió Miami/Las Vegas/Monaco/Baku/
+  Daytona 10/10 PASS, fekete-arány ≤0,058.
+- Caveat: környezet továbbra is generált low-poly, nem fotoreális;
+  a marina vize chase-kamerából alig látszik (jachtok+banner viszi);
+  Godot ág nem változott (böngészős iteráció), újraexport nem
+  kellett. Következő: Suzuka óriáskerék/felüljáró, Spa Eau Rouge,
+  Hungaroring lelátók/magyar zászló.

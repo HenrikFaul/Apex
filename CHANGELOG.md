@@ -1,5 +1,23 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-18 — Miami cinematic
+
+- Ovális VELTRA STADIUM íves ablakos homlokzattal, üléssor-tállal,
+  tetőgyűrűvel és 4 sarokpilonnal; ál-kikötő 10 jachttal/vitorlással,
+  MARINA · APEX kapuval és vízimentőtornyokkal; 6 pasztell art-deco
+  hotel, lelátók, kivetítők, gyalogoshidak, festett MIAMI aszfalt;
+  generikus toronyerdő ritkítva landmark-kizárással.
+- Teszt: vizuális regresszió 10/10 PASS (Miami/Las Vegas/Monaco/
+  Baku/Daytona), konzolhiba 0; Miami 227 299 háromszög, 1638 mesh.
+
+## 2026-12-18 — Qiddiya Speed Park cinematic
+
+- Új éjszakai pálya (30. a választóban): Tuwaiq sziklafal vetítéssel,
+  Blade-gyűrű lézerekkel, emelt LED-oldalfal, hullámvasút mozgó
+  szerelvénnyel, vízpark, LED-stadion, tűzijáték, terasz-lelátók.
+- Teszt: vizuális regresszió 8/8 PASS, konzolhiba 0;
+  Qiddiya 262 731 háromszög, 1682 mesh, 4489 instance.
+
 ## 2026-12-18 — Baku cinematic
 
 - Lángtorony-hármas LED lángnyelv-bőrrel, Szűz-torony jellegű
