@@ -654,6 +654,7 @@ function trackEnvKind(def){
   return"park";
 }
 function trackWeather(def){
+  if(def.id==="abu-dhabi")return"night"; // alkonyból éjszakába: LED-ív olvasható
   const t=def.time_of_day||"";
   if(/éjszaka/.test(t))return"night";
   return"golden"; // nappal/alkony/aranyóra -> aranyóra preset
@@ -1062,7 +1063,7 @@ function grandstandCine(o){
     bn.position.set(0,1.7,2.6);g.add(bn);}
   return g;
 }
-function pedBridge(){
+function pedBridge(label,color){
   const g=new THREE.Group();g.name="pedBridge";const span=ROAD_W+34;
   const steel=new THREE.MeshStandardMaterial({color:0x2c3540,roughness:.4,metalness:.7});
   const deck=new THREE.Mesh(kitBox(span,1.1,6.4),steel);
@@ -1084,7 +1085,7 @@ function pedBridge(){
       new THREE.MeshBasicMaterial({color:0xffb400}));
     cap.material.color.multiplyScalar(1.7);
     cap.position.set(sx*(span/2-1),11.7,0);g.add(cap);}
-  const sign=neonSignMesh("APEX  ·  LAS VEGAS","#ff4fa3",26,3.4);
+  const sign=neonSignMesh(label||"APEX  ·  LAS VEGAS",color||"#ff4fa3",26,3.4);
   sign.position.set(0,13.4,0);sign.rotation.y=Math.PI;g.add(sign);
   return g;
 }
@@ -1451,6 +1452,154 @@ function buildLasVegasCinematic(){
   paintedAsphalt("LAS VEGAS",.335,34,"#ffd7de",null);
 }
 
+
+/* ===== Monaco + Abu Dhabi cinematic (2026-12-18 iteráció) =====
+   Ugyanaz a kit, más skinek: Monaco világos mediterrán homlokzatok,
+   teraszos lakótornyok, sziklaoldal, uszoda-sikán, kikötő;
+   Abu Dhabi alkonyi LED-épületek, vörös tetős aréna, marina.
+   Saját feliratok, valós logó nincs. */
+function rockCliff(w,h,seed){
+  const g=new THREE.Group();g.name="rockCliff";const r=rng(seed);
+  const mats=[0x8a7a66,0x77685a,0x9a8a74,0x6b5f52].map(c=>
+    new THREE.MeshStandardMaterial({color:c,roughness:1,flatShading:true}));
+  for(let i=0;i<26;i++){
+    const rock=new THREE.Mesh(new THREE.ConeGeometry(6+r()*9,h*(.4+r()*.6),6),
+      mats[i%4]);
+    rock.position.set(-w/2+r()*w,h*.18,-10-r()*30);
+    rock.rotation.set((r()-.5)*.24,r()*6.28,(r()-.5)*.24);
+    rock.scale.z=.62;rock.castShadow=true;rock.receiveShadow=true;g.add(rock);}
+  // teraszfalak a sziklaoldalon
+  const wallMat=new THREE.MeshStandardMaterial({color:0xd8cdb8,roughness:.9});
+  for(let tI=0;tI<3;tI++){
+    const wall=new THREE.Mesh(kitBox(w*(.92-tI*.14),2.2,3),wallMat);
+    wall.position.set(0,7+tI*11,-4-tI*9);g.add(wall);}
+  return g;
+}
+function poolDeck(){
+  const g=new THREE.Group();g.name="poolDeck";
+  const deck=new THREE.Mesh(kitBox(64,1.2,30),
+    new THREE.MeshStandardMaterial({color:0xd9d2c2,roughness:.85}));
+  deck.position.y=.6;deck.receiveShadow=true;g.add(deck);
+  const waterMat=new THREE.MeshStandardMaterial({color:0x1b7fa8,roughness:.08,
+    metalness:.35,envMapIntensity:2.0,emissive:0x0a4a66,emissiveIntensity:.5});
+  for(const px of[-17,17]){
+    const pool=new THREE.Mesh(new THREE.PlaneGeometry(26,17),waterMat);
+    pool.rotation.x=-Math.PI/2;pool.position.set(px,1.26,0);g.add(pool);
+    const rim=new THREE.Mesh(kitBox(27.4,.5,18.4),
+      new THREE.MeshStandardMaterial({color:0xf2ecdc,roughness:.7}));
+    rim.position.set(px,1.0,0);g.add(rim);}
+  const umbMat=new THREE.MeshStandardMaterial({color:0xf4f0e4,roughness:.8});
+  const poleMat=new THREE.MeshStandardMaterial({color:0x8a8f96,roughness:.5,metalness:.6});
+  for(let i=0;i<10;i++){
+    const px=-28+i*6.2,pz=i%2?11.5:-11.5;
+    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,3.4,6),poleMat);
+    pole.position.set(px,2.9,pz);g.add(pole);
+    const umb=new THREE.Mesh(new THREE.ConeGeometry(2.3,1.0,10),umbMat);
+    umb.position.set(px,4.7,pz);umb.castShadow=true;g.add(umb);}
+  return g;
+}
+function redRoofArena(){
+  const g=new THREE.Group();g.name="redRoofArena";
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(58,64,15,36),
+    skinMat(facadeSkin(401,{top:"#2a2118",bottom:"#140f0a",warm:"#ffe2b0",
+      lit:.72,cols:30,rows:5}),.9));
+  base.position.y=7.5;g.add(base);
+  const roof=new THREE.Mesh(new THREE.SphereGeometry(66,40,18,0,Math.PI*2,0,Math.PI/2.7),
+    new THREE.MeshStandardMaterial({color:0xb80f2e,roughness:.38,metalness:.32,
+      emissive:0x6e0819,emissiveIntensity:.55,flatShading:true}));
+  roof.scale.y=.42;roof.position.y=14;roof.castShadow=true;g.add(roof);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(61,1.1,8,48),
+    new THREE.MeshBasicMaterial({color:0xffe9bd}));
+  rim.material.color.multiplyScalar(1.7);
+  rim.rotation.x=Math.PI/2;rim.position.y=15.4;g.add(rim);
+  const sign=neonSignMesh("APEX ARENA","#ff5a3c",34,4.6);
+  sign.position.set(0,10.5,63.5);g.add(sign);
+  return g;
+}
+function buildMonacoCinematic(){
+  const med=(seed,top,bottom)=>({skin:{top,bottom,warm:"#fff0d0",lit:.16,
+    cols:24,rows:38,darkWin:"#5d6d7c",vertical:"rgba(240,230,210,.9)"}});
+  // teraszos lakótornyok a domboldalon (világos mediterrán homlokzat)
+  placeOnTrack(hotelTower({w:44,h:58,d:22,seed:201,edge:0xe8ddc4,glow:.22,
+    sign:"VELTRA MONTE",signColor:"#ffb400",...med(201,"#c9b896","#8a7a5e")}),.10,-52);
+  placeOnTrack(hotelTower({w:38,h:72,d:20,seed:213,edge:0xf2ecdc,glow:.22,
+    ...med(213,"#d8c8a8","#9a8a6e")}),.18,-58);
+  placeOnTrack(hotelTower({w:48,h:46,d:24,seed:225,podium:true,edge:0xc8102e,glow:.25,
+    sign:"APEX HARBOUR",signColor:"#ff5a3c",...med(225,"#e0d0b0","#a89474")}),.30,54);
+  placeOnTrack(hotelTower({w:40,h:64,d:21,seed:237,edge:0xe8ddc4,glow:.22,
+    ...med(237,"#c4b090","#86765c")}),.52,-56);
+  placeOnTrack(hotelTower({w:52,h:52,d:24,seed:249,podium:true,edge:0x37c8e0,glow:.25,
+    sign:"LAGUNA",signColor:"#37c8e0",...med(249,"#d4c2a2","#948264")}),.72,56);
+  placeOnTrack(hotelTower({w:36,h:80,d:20,seed:261,edge:0xf2ecdc,glow:.22,
+    ...med(261,"#ccba9c","#8e7e64")}),.86,-60);
+  placeOnTrack(hotelTower({w:46,h:50,d:23,seed:273,edge:0xe8ddc4,glow:.22,
+    sign:"NORDWALD",signColor:"#ffd23c",...med(273,"#dccaae","#9c8a6c")}),.94,54);
+  // sziklaoldalak az alagút és a hajszálkanyar körül
+  placeOnTrack(rockCliff(120,44,301),.62,-88);
+  placeOnTrack(rockCliff(100,38,313),.38,-90);
+  placeOnTrack(rockCliff(110,40,327),.05,-94);
+  // uszoda-sikán medencékkel + kikötői lelátók
+  placeOnTrack(poolDeck(),.80,34);
+  placeOnTrack(grandstandCine({w:92,rows:11,seed:31,trim:0xc8102e,
+    banner:"MONACO  ·  APEX MOTORSPORT",bannerBg:"#141c2c"}),.24,52);
+  placeOnTrack(grandstandCine({w:80,rows:10,seed:37,trim:0xffb400,
+    banner:"VELTRA  ·  HARBOUR",bannerBg:"#1c1410"}),.68,-54);
+  placeOnTrack(bigScreen("ÉLŐ",26,15),.14,36);
+  placeOnTrack(bigScreen("IDŐMÉRŐ",24,13.5),.46,38);
+  placeOnTrack(bigScreen("ÉLŐ",24,13.5),.82,-38);
+  const sm=sampleAt(trackLen*.34),bridge=pedBridge("APEX  ·  MONACO","#ffb400");
+  bridge.position.copy(sm.pos);bridge.position.y=sm.pos.y;
+  bridge.rotation.y=Math.atan2(sm.tan.x,sm.tan.z);envGroup.add(bridge);
+  palmRows([
+    {f0:.02,f1:.30,off:(ROAD_W/2+7.5),step:.009},
+    {f0:.66,f1:.96,off:(ROAD_W/2+7.5),step:.009},
+    {f0:.44,f1:.56,off:-(ROAD_W/2+7.5),step:.009}]);
+  paintedAsphalt("MONACO",.02,36,"#ffffff","APEX GP");
+}
+function buildAbuDhabiCinematic(){
+  distantSkyline();
+  // alkonyi fénycsíkok a pálya szélén (cián/magenta, hotel-ív színei)
+  for(const sgn of[-1,1]){
+    const stripMat=new THREE.MeshBasicMaterial({color:sgn<0?0x37c8e0:0xff4fa3});
+    stripMat.color.multiplyScalar(1.45);
+    const strip=ribbon(sgn*(ROAD_W/2+1.85),.2,.03,stripMat,10);
+    strip.receiveShadow=false;}
+  placeOnTrack(redRoofArena(),.34,-92);
+  placeOnTrack(curvedTower({r:50,h:88,seed:41,sign:"APEX MARINA",
+    logoColor:"#37c8e0",fin:0x0e5a72}),.12,-92);
+  placeOnTrack(hotelTower({w:54,h:96,d:26,seed:53,podium:true,edge:0xff4fa3,
+    verticalEdge:true,sign:"VELTRA YAS",signColor:"#ff4fa3",
+    skin:{top:"#1c1426",bottom:"#0c0814",warm:"#ffc4e0",lit:.62,cols:17,rows:36}}),.46,-56);
+  placeOnTrack(hotelTower({w:62,h:72,d:25,seed:67,podium:true,edge:0x37c8e0,
+    sign:"LAGUNA",signColor:"#37c8e0",
+    skin:{top:"#10202e",bottom:"#08121c",warm:"#cfe8ff",lit:.66,cols:19,rows:27}}),.58,58);
+  placeOnTrack(hotelTower({w:46,h:112,d:28,seed:79,edge:0xffc46b,verticalEdge:true,
+    sign:"PALAZZO",signColor:"#ffb400",signVertical:true,
+    skin:{top:"#3a2c16",bottom:"#1a1208",warm:"#ffe9bd",lit:.6,cols:15,rows:42,
+      vertical:"#c89a4e"}}),.68,-58);
+  placeOnTrack(curvedTower({r:44,h:76,seed:83,sign:"MIRAGE BAY",
+    logoColor:"#ff4fa3",fin:0x72104a}),.92,88);
+  placeOnTrack(fountainLake({w:170,d:54}),.20,66);
+  placeOnTrack(grandstandCine({w:110,rows:13,seed:43,trim:0x37c8e0,
+    banner:"ABU DHABI  ·  APEX MOTORSPORT",bannerBg:"#0c1a26"}),.06,44);
+  placeOnTrack(grandstandCine({w:96,rows:12,seed:47,trim:0xff4fa3,
+    banner:"VELTRA  ·  TWILIGHT RACE",bannerBg:"#1a0c14"}),.52,42);
+  placeOnTrack(ferrisWheel(42),.38,92);
+  placeOnTrack(bigScreen("ÉLŐ",28,16),.16,-36);
+  placeOnTrack(bigScreen("IDŐMÉRŐ",26,15),.62,-36);
+  placeOnTrack(bigScreen("ÉLŐ",24,13.5),.86,36);
+  for(const f of[.24,.74]){
+    const sm=sampleAt(trackLen*f),bridge=pedBridge("APEX  ·  ABU DHABI","#37c8e0");
+    bridge.position.copy(sm.pos);bridge.position.y=sm.pos.y;
+    bridge.rotation.y=Math.atan2(sm.tan.x,sm.tan.z);envGroup.add(bridge);}
+  palmRows([
+    {f0:.02,f1:.26,off:-(ROAD_W/2+8.5),step:.008},
+    {f0:.02,f1:.26,off:(ROAD_W/2+8.5),step:.008},
+    {f0:.42,f1:.70,off:-(ROAD_W/2+8),step:.009},
+    {f0:.78,f1:.98,off:(ROAD_W/2+8),step:.009}]);
+  paintedAsphalt("ABU DHABI",.03,40,"#ffffff","APEX TWILIGHT GP");
+}
+
 function buildCityEnv(def,kind){
   const r=rng(trackSeed(def.id)^0x9e37);
   const env=def.environment||"",lm=(def.landmarks||[]).join(" ");
@@ -1502,10 +1651,20 @@ function buildCityEnv(def,kind){
   const dens={"singapore":{skip:.1,off:13,offR:40,hBase:42,hVar:155,neon:.2},
     "las-vegas":{skip:.55,off:46,offR:58,hBase:24,hVar:78,neon:.45},
     "baku":{skip:.2,off:15,offR:42,hBase:26,hVar:105,neon:.14},
-    "monaco":{skip:.16,off:13,offR:36,hBase:17,hVar:52,neon:.1},
+    "monaco":{skip:.58,off:20,offR:40,hBase:17,hVar:52,neon:.08},
+    "abu-dhabi":{skip:.62,off:24,offR:52,hBase:24,hVar:88,neon:.3},
     "neon-city":{skip:.08,off:12,offR:38,hBase:30,hVar:120,neon:.55}}[def.id]
     ||{skip:.34,off:17,offR:46,hBase:26,hVar:105,neon:.16};
-  const landmarkAnchors=def.id==="las-vegas"?
+  const landmarkAnchors=(def.id==="monaco"||def.id==="abu-dhabi")?
+    (def.id==="monaco"?
+     [[.10,-52,52],[.18,-58,50],[.30,54,54],[.52,-56,50],[.72,56,56],
+      [.86,-60,50],[.94,54,52],[.62,-62,70],[.38,-66,62],[.05,-70,66],
+      [.78,40,46],[.24,42,52],[.68,-44,48]]
+     :[[.30,-118,86],[.12,-92,70],[.46,-56,56],[.58,58,58],[.68,-58,54],
+      [.92,88,66],[.20,66,74],[.06,44,58],[.52,42,54],[.38,92,60]])
+    .map(([f,off,rad])=>{const sm=sampleAt(trackLen*f);
+      const pt=sm.pos.clone().addScaledVector(sm.side,off);pt.userDataRad=rad;return pt;})
+    :def.id==="las-vegas"?
     [[.072,-112,76],[.112,-52,56],[.148,-50,56],[.155,64,74],[.184,-50,56],
      [.198,118,60],[.205,86,62],[.222,-56,60],[.258,-50,56],[.332,42,64],
      [.34,-78,84],[.47,-58,60],[.53,-104,72],[.585,-54,60],[.615,40,58],
@@ -1617,6 +1776,8 @@ function buildCityEnv(def,kind){
   // ===== Landmarkok =====
   const id=def.id;
   if(id==="las-vegas")buildLasVegasCinematic();
+  if(id==="monaco")buildMonacoCinematic();
+  if(id==="abu-dhabi")buildAbuDhabiCinematic();
   if(id==="monaco"){
 
     // alagút íves tetővel + belső fények

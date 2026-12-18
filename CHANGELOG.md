@@ -1,5 +1,16 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-18 — Monaco + Abu Dhabi cinematic
+
+- Monaco: mediterrán lakótornyok, sziklaoldalak, uszoda-sikán
+  medencékkel, kikötői lelátók, kivetítők, gyalogoshíd, festett
+  MONACO aszfalt, ritkított generikus díszlet landmark-kizárással.
+- Abu Dhabi: éjszakai preset, vörös tetős APEX ARENA, íves
+  LED-tornyok, hotel-tornyok, szökőkút-tó, óriáskerék, lelátók,
+  gyalogoshidak helyes felirattal, fénycsíkok, festett aszfalt.
+- Teszt: vizuális regresszió 6/6 PASS (Monaco/Abu Dhabi/Las Vegas),
+  konzolhiba 0; Monaco 213k, Abu Dhabi 245k háromszög.
+
 ## 2026-12-18 — GLB alapértelmezés + rajtkapu (Vale screenshotja alapján)
 
 - **Gyökérok:** alapértelmezésben `cfg.glb=null` volt, ezért a játékos

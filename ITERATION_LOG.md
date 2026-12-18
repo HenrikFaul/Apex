@@ -457,3 +457,29 @@ a chunk-csomag 356 MB / 4621 fájl, deploy előtt érdemes mérlegelni.
   screenshotok screenshots/models/, screenshots/env-*.png.
 - Caveat: BMW livery részben fehér marad (forrásanyag), Godot csomag
   újraexport hátravan, minden 78 autó vizuális ellenőrzése nem teljes.
+
+## Iteráció 2026-12-18 16:30 — Monaco + Abu Dhabi cinematic
+
+- Hiány: Vegas cinematic szintje mellett Monaco/Abu Dhabi generikus
+  városi díszlet volt (sötét kockák, kevés landmark).
+- Monaco: 7 világos mediterrán lakótorony (saját feliratok), 3
+  sziklaoldal teraszfalakkal, uszoda-sikán medencékkel/napernyőkkel,
+  2 kikötői lelátó, 3 óriáskivetítő, gyalogoshíd (MONACO felirat),
+  pálmasorok, festett MONACO aszfalt; generikus sűrűség ritkítva
+  (skip .16→.58), landmark-kizárási sugarak.
+- Abu Dhabi: éjszakai preset (alkonyból éjszakába, LED olvasható),
+  vörös tetős APEX ARENA, 2 íves LED-torony, 3 hotel-torony,
+  szökőkút-tó, óriáskerék, 2 lelátó, 3 kivetítő, 2 gyalogoshíd
+  (ABU DHABI felirat — korábban LAS VEGAS maradt, javítva),
+  cián/magenta fénycsíkok, pálmasorok, festett ABU DHABI aszfalt;
+  generikus skip .62. Meglévő hotel-ív megmaradt.
+- Javítás screenshot-körben: szikla-kúpok pályára lógtak → kisebb,
+  távolabb; lelátó-tető túl közel → offset növelve; aréna közelebb.
+- Mérés: Monaco 1728 mesh / 213 466 tri, Abu Dhabi 1590 mesh /
+  245 312 tri (SwiftShader). Vizuális regresszió Monaco/Abu
+  Dhabi/Las Vegas 6/6 PASS, fekete-arány ≤0,055, konzolhiba 0,
+  node --check OK. Screenshotok: screenshots/iter-*.png.
+- Caveat: környezet továbbra is generált low-poly, nem fotoreális;
+  Godot ág ebben a körben nem változott (böngészős iteráció),
+  újraexport nem kellett. Következő: Daytona bankelés, Le Mans
+  falvak/hosszú egyenes, Singapore cinematic.
