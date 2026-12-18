@@ -674,3 +674,38 @@ a chunk-csomag 356 MB / 4621 fájl, deploy előtt érdemes mérlegelni.
   Godot ág nem változott (böngészős iteráció), újraexport nem
   kellett. Következő: Suzuka óriáskerék/felüljáró, Spa Eau Rouge,
   Hungaroring lelátók/magyar zászló.
+
+## Iteráció 2026-12-18 22:00 — Suzuka cinematic (vidámpark + felüljáró)
+
+- Hiány: Suzuka generikus városi toronyerdő volt (kind=city a "város"
+  környezet-szó miatt), miközben Vegas/Monaco/Abu Dhabi/Singapore/
+  Baku/Daytona/Le Mans/Miami/Qiddiya már cinematic szintű; a valós
+  Suzuka zöld, vidámparkos pálya óriáskerékkel és nyolcas-felüljáróval.
+- Javítás: trackEnvKind suzuka -> park (terep, erdő, kemping), új
+  buildSuzukaCinematic(clearZones) ugyanazzal a kittel: óriáskerék
+  (36 m), hullámvasút zárt CatmullRom csősínnel + mozgó szerelvénnyel
+  (1,35x/1,55x méretezés), körhinta 12 lóval és csíkos tetővel,
+  nyolcas-felüljáró útpálya-deckkel, korlátokkal, pillérekkel és
+  SUZUKA · APEX bannerrel, boxépület SUZUKA/VELTRA felirattal és
+  irányítótoronnyal, 4 alacsony paddock-épület világos bőrrel,
+  3 lelátó (Esses/Spoon/130R), 3 kivetítő, 2 gyalogoshíd
+  (APEX · SUZUKA), 61 cseresznyevirág-fa instanced lombbal,
+  16 zászló (japán + APEX) a célegyenes mentén, piros/zöld
+  fénycsíkok, festett SUZUKA/130R/SPOON aszfalt. Landmark-zónák
+  clearZones-szal a fák ellen.
+- Screenshot-kör javításai: felüljáró-orientáció (pillér az út
+  közepén volt -> forgatás javítva, banner olvasható), kivetítők
+  hátoldala látszott -> Math.PI yaw, hullámvasút/körhinta közelebb
+  és nagyobb, zászlósor a célegyenesre áthelyezve, sakura-lomb
+  kisebb (2,15 -> 1,75).
+- Mérés (headless, SwiftShader, quality=low): 1592 mesh,
+  55 instanced (9503 instance), 421 167 háromszög, konzolhiba 0,
+  node --check OK. Screenshotok: screenshots/iter-suzuka-*.png
+  (start/ferris/coaster/overpass/spoon).
+- Caveat: környezet továbbra is generált low-poly, nem fotoreális;
+  a gép CPU-túlterhelése (load 16-41, párhuzamos futások) miatt a
+  quality=high betöltés és a 4 pályás vizuális regresszió timeoutolt,
+  a Suzuka screenshot-kör (4 nézőpont, errors 0) viszont lefutott.
+  Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
+  Következő: Spa Eau Rouge, Hungaroring lelátók/magyar zászló,
+  Silverstone hangárok.

@@ -1,5 +1,16 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-18 — Suzuka cinematic
+
+- Suzuka zöld parkos pályaként épül újra (generikus toronyerdő helyett):
+  vidámpark óriáskerékkel, hullámvasúttal (mozgó szerelvény) és
+  körhintával, nyolcas-felüljáró SUZUKA · APEX bannerrel, boxépület
+  irányítótoronnyal, 61 cseresznyevirág-fa, 16 zászló a célegyenesen,
+  Esses/Spoon/130R lelátók, kivetítők, gyalogoshidak, festett aszfalt.
+- Teszt: screenshot-kör 4 nézőpont, konzolhiba 0, node --check OK;
+  Suzuka 1592 mesh, 421 167 háromszög. A 4 pályás vizuális regresszió
+  a gép CPU-túlterhelése miatt timeoutolt (következő körben pótlandó).
+
 ## 2026-12-18 — Miami cinematic
 
 - Ovális VELTRA STADIUM íves ablakos homlokzattal, üléssor-tállal,

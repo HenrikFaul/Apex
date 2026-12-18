@@ -649,6 +649,7 @@ function trackEnvKind(def){
   const e=(def.environment||"")+" "+(def.landmarks||[]).join(" ");
   if(def.alpen)return"alpen";
   if(def.id==="daytona")return"speedway";
+  if(def.id==="suzuka")return"park";
   if(/város|felhőkarcoló|utcai/.test(e)||def.type==="utcai")return"city";
   if(/sivatag/.test(e))return"desert";
   if(/erdő|hegy|dombos/.test(e))return"nature";
@@ -3098,6 +3099,259 @@ function buildMiamiCinematic(){
     grandstands:3,lifeguardTowers:3};
 }
 
+/* ===== Suzuka cinematic (2026-12-18 iteracio) =====
+   Suzuka identitas generikus varosi toronyerdo helyett: zold parkos
+   palya (kind=park), vidampark oriaserekkel + hullamvasuttal +
+   korhintaval, nyolcas-feluljaro a palya folott, fo lelato/boxepulet,
+   cseresznyevirag-fasor az Esses menten, zaszlosor, lelátok
+   (Esses/Spoon/130R), kivetitok, gyalogoshidak, festett aszfalt.
+   Sajat markak (VELTRA/APEX), valos szponzorfelirat nincs. */
+function suzukaCoaster(){
+  const g=new THREE.Group();g.name="suzukaCoaster";
+  const pts=[];
+  for(let i=0;i<14;i++){const a=i/14*Math.PI*2;
+    pts.push(new THREE.Vector3(Math.cos(a)*(34+Math.sin(a*3)*9),
+      16+Math.sin(a*2+1)*11+Math.cos(a*5)*3,Math.sin(a)*22));}
+  const curve=new THREE.CatmullRomCurve3(pts,true);
+  const railMat=new THREE.MeshStandardMaterial({color:0xc8102e,roughness:.35,
+    metalness:.55,emissive:0x5c0a18,emissiveIntensity:.5});
+  const rail=new THREE.Mesh(new THREE.TubeGeometry(curve,140,.42,6,true),railMat);
+  g.add(rail);
+  const rail2=new THREE.Mesh(new THREE.TubeGeometry(curve,140,.2,5,true),
+    new THREE.MeshStandardMaterial({color:0xf2f4f6,roughness:.4,metalness:.5}));
+  rail2.position.y=.85;g.add(rail2);
+  const supMat=new THREE.MeshStandardMaterial({color:0x39434e,roughness:.5,metalness:.6});
+  const sup=new THREE.InstancedMesh(new THREE.CylinderGeometry(.32,.42,1,7),supMat,28);
+  for(let i=0;i<28;i++){const pt=curve.getPointAt(i/28);
+    dummy.position.set(pt.x,pt.y/2,pt.z);dummy.rotation.set(0,0,0);
+    dummy.scale.set(1,Math.max(pt.y,1),1);dummy.updateMatrix();
+    sup.setMatrixAt(i,dummy.matrix);}
+  dummy.scale.set(1,1,1);g.add(sup);
+  const train=new THREE.Group();
+  for(let i=0;i<4;i++){const car=new THREE.Mesh(kitBox(2.2,1.1,3.4),
+      new THREE.MeshStandardMaterial({color:[0xffd23c,0x37c8e0,0xff4fa3,0x37e08b][i],
+        roughness:.35,metalness:.3,emissive:[0xffd23c,0x37c8e0,0xff4fa3,0x37e08b][i],
+        emissiveIntensity:.35}));
+    car.position.z=-i*3.9;train.add(car);}
+  g.add(train);
+  cinematicAnims.push((t)=>{const u=(t*.028)%1;
+    const pt=curve.getPointAt(u),pt2=curve.getPointAt((u+.012)%1);
+    train.position.copy(pt).y+=1.1;train.lookAt(pt2.x,pt2.y+1.1,pt2.z);});
+  return g;
+}
+function suzukaCarousel(){
+  const g=new THREE.Group();g.name="suzukaCarousel";
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(13,13.6,1.4,24),
+    new THREE.MeshStandardMaterial({color:0x8a2e4a,roughness:.7}));
+  base.position.y=.7;g.add(base);
+  const poleMat=new THREE.MeshStandardMaterial({color:0xd8b25a,roughness:.3,metalness:.7});
+  const horseCols=[0xf2f4f6,0xff9db4,0x9fd8f2,0xffe29a,0xb4e8c8,0xd8b4f2];
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2;
+    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,7.4,6),poleMat);
+    pole.position.set(Math.cos(a)*10.4,5.1,Math.sin(a)*10.4);g.add(pole);
+    const horse=new THREE.Mesh(kitBox(1.1,1.5,3.1),
+      new THREE.MeshStandardMaterial({color:horseCols[i%6],roughness:.5,
+        emissive:horseCols[i%6],emissiveIntensity:.18}));
+    horse.position.set(Math.cos(a)*10.4,3.4+(i%2)*1.1,Math.sin(a)*10.4);
+    horse.rotation.y=-a;g.add(horse);}
+  const roofTex=canvasTex(512,128,(x,w,h)=>{
+    for(let i=0;i<16;i++){x.fillStyle=i%2?"#f6e8ee":"#c8104e";
+      x.fillRect(i*w/16,0,w/16,h);}
+    x.fillStyle="#ffd23c";x.fillRect(0,h-12,w,12);},2,1);
+  const roof=new THREE.Mesh(new THREE.ConeGeometry(15.5,6.4,24,1,true),
+    new THREE.MeshStandardMaterial({map:roofTex,emissive:0xffffff,
+      emissiveMap:roofTex,emissiveIntensity:.28,roughness:.7,side:THREE.DoubleSide}));
+  roof.position.y=12.4;g.add(roof);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(2.6,3.2,8.6,12),
+    skinMat(facadeSkin(5150,{lit:.85,rows:5,cols:10,warm:"#ffe2b0"}),.8));
+  hub.position.y=5.6;g.add(hub);
+  const spinner=new THREE.Group();spinner.add(roof);g.add(spinner);
+  cinematicAnims.push((t,dt)=>{g.rotation.y+=dt*.14;});
+  return g;
+}
+function suzukaOverpass(){
+  // Nyolcas-feluljaro: utpalya-deck a verseny palya folott korlatokkal,
+  // pillerekkel es SUZUKA bannerrel (a valos palya keresztezodesenek jele)
+  const g=new THREE.Group();g.name="suzukaOverpass";
+  const span=ROAD_W+52;
+  const deckMat=new THREE.MeshStandardMaterial({color:0x3a4149,roughness:.85});
+  const deck=new THREE.Mesh(kitBox(span,1.6,15),deckMat);
+  deck.position.y=10.4;deck.castShadow=true;g.add(deck);
+  const roadTop=new THREE.Mesh(kitBox(span,.22,12.6),
+    new THREE.MeshStandardMaterial({color:0x2c3138,roughness:.92}));
+  roadTop.position.y=11.3;g.add(roadTop);
+  const lineMat=new THREE.MeshBasicMaterial({color:0xffffff});
+  for(let i=0;i<9;i++){const dash=new THREE.Mesh(kitBox(3.4,.1,.42),lineMat);
+    dash.position.set(-span/2+6+i*(span-12)/8,11.46,0);g.add(dash);}
+  const railMat=new THREE.MeshStandardMaterial({color:0xd7dee6,roughness:.45,
+    metalness:.35,emissive:0x59636c,emissiveIntensity:.5});
+  for(const sz of[-1,1])for(const ry of[12.1,12.9]){
+    const rail=new THREE.Mesh(kitBox(span,.22,.22),railMat);
+    rail.position.set(0,ry,sz*7.1);g.add(rail);}
+  const kerbMat=new THREE.MeshStandardMaterial({color:0xc8102e,roughness:.7});
+  for(const sz of[-1,1]){const kerb=new THREE.Mesh(kitBox(span,.5,.9),kerbMat);
+    kerb.position.set(0,11.55,sz*6.7);g.add(kerb);}
+  const conc=new THREE.MeshStandardMaterial({color:0x9aa2ab,roughness:.85});
+  for(const sx of[-1,1]){
+    const pier=new THREE.Mesh(kitBox(3.2,10.4,11),conc);
+    pier.position.set(sx*(span/2-4),5.2,0);pier.castShadow=true;g.add(pier);
+    const embank=new THREE.Mesh(new THREE.ConeGeometry(11,7,4),
+      new THREE.MeshStandardMaterial({color:0x4a7a42,roughness:1,flatShading:true}));
+    embank.position.set(sx*(span/2+5),3.2,0);embank.rotation.y=Math.PI/4;
+    embank.scale.set(1.4,1,.85);g.add(embank);}
+  const banner=new THREE.Mesh(new THREE.PlaneGeometry(38,4.6),
+    new THREE.MeshBasicMaterial({map:cineBannerTex("SUZUKA  ·  APEX","#8f0f2e","#ffffff"),
+      side:THREE.DoubleSide}));
+  banner.material.color.setScalar(1.3);
+  banner.position.set(0,8.2,7.65);banner.rotation.y=Math.PI;g.add(banner);
+  const banner2=banner.clone();banner2.position.z=-7.65;banner2.rotation.y=0;g.add(banner2);
+  return g;
+}
+function suzukaPitBuilding(){
+  const g=new THREE.Group();g.name="suzukaPit";
+  const tex=facadeSkin(5200,{top:"#e8ecec",bottom:"#b9c4c6",lit:.34,cols:30,rows:7,
+    warm:"#fff2d8",darkWin:"#274b56"});
+  const body=new THREE.Mesh(kitBox(120,19,22),skinMat(tex,.22,.55));
+  body.position.y=9.5;body.castShadow=true;body.receiveShadow=true;g.add(body);
+  const roof=new THREE.Mesh(kitBox(126,1.1,27),
+    new THREE.MeshStandardMaterial({color:0x39434e,roughness:.5,metalness:.4}));
+  roof.position.y=19.6;g.add(roof);
+  const stripe=new THREE.Mesh(kitBox(120.6,1.5,22.6),
+    new THREE.MeshBasicMaterial({color:0xc8102e}));
+  stripe.material.color.multiplyScalar(1.25);stripe.position.y=16.8;g.add(stripe);
+  const sign=neonSignMesh("SUZUKA","#ff3355",34,6);
+  sign.position.set(0,13.2,11.4);g.add(sign);
+  const sign2=neonSignMesh("VELTRA  ·  APEX","#ffd23c",30,3.6);
+  sign2.position.set(0,6.4,11.4);g.add(sign2);
+  const tower=new THREE.Mesh(kitBox(11,30,11),skinMat(facadeSkin(5211,
+    {top:"#dfe7e8",bottom:"#aebcbe",lit:.4,cols:6,rows:14,warm:"#fff2d8",
+     darkWin:"#274b56"}),.3,.55));
+  tower.position.set(52,15,0);tower.castShadow=true;g.add(tower);
+  const cab=new THREE.Mesh(kitBox(13.5,3.6,13.5),
+    new THREE.MeshStandardMaterial({color:0x1c3038,roughness:.15,metalness:.4,
+      emissive:0x2a6a8a,emissiveIntensity:.5}));
+  cab.position.set(52,31.8,0);g.add(cab);
+  return g;
+}
+function buildSuzukaCinematic(clearZones){
+  screenVenue="SUZUKA · VELTRA PARK";
+  const reserve=(f,off,r)=>{const sm=sampleAt(trackLen*f);
+    clearZones.push({x:sm.pos.x+sm.side.x*off,z:sm.pos.z+sm.side.z*off,r:r});};
+  for(const sgn of[-1,1]){
+    const stripMat=new THREE.MeshBasicMaterial(
+      {color:sgn>0?0xc8102e:0x37e08b});
+    stripMat.color.multiplyScalar(1.05);
+    const strip=ribbon(sgn*(ROAD_W/2+1.85),.2,.03,stripMat,10);
+    strip.receiveShadow=false;}
+  // Vidampark: oriaserek + hullamvasut + korhinta (a palya ikonja)
+  placeOnTrack(ferrisWheel(36),.14,-(ROAD_W/2+88));
+  reserve(.14,-(ROAD_W/2+88),60);
+  {const coaster=suzukaCoaster();coaster.scale.set(1.35,1.55,1.35);
+   placeOnTrack(coaster,.30,(ROAD_W/2+58));}
+  reserve(.30,(ROAD_W/2+58),60);
+  placeOnTrack(suzukaCarousel(),.22,(ROAD_W/2+50));
+  reserve(.22,(ROAD_W/2+50),32);
+  // Nyolcas-feluljaro a palya folott
+  {const sm=sampleAt(trackLen*.46),br=suzukaOverpass();
+   br.position.copy(sm.pos);br.position.y=sm.pos.y+bankY(sm.idx,0);
+   br.rotation.y=Math.atan2(sm.tan.x,sm.tan.z);envGroup.add(br);}
+  // Fo boxepulet + iranyitotorony a rajtszakaszon
+  placeOnTrack(suzukaPitBuilding(),.985,-(ROAD_W/2+42),Math.PI);
+  reserve(.985,-(ROAD_W/2+42),72);
+  // Alacsony paddock/hotel epuletek vilagos borrel (nem toronyerdo)
+  const low=[[.06,58,"VELTRA PARK","#ff8fb4","#f2e6da","#d8c4ae"],
+    [.52,-60,"APEX LODGE","#ffd23c","#e6e2d4","#c4bca4"],
+    [.68,62,"SAKURA INN","#ff8fb4","#f4e4e4","#dcbcbc"],
+    [.84,-62,"NORDWALD","#7ad8f2","#dde6e8","#b4c4c8"]];
+  low.forEach(([f,off,sign,signColor,top,bottom],i)=>{
+    placeOnTrack(hotelTower({w:42,h:20+(i%2)*6,d:22,seed:5300+i*29,podium:true,
+      edge:i%2?0x37e08b:0xc8102e,sign:sign,signColor:signColor,glow:.18,
+      skin:{top:top,bottom:bottom,warm:"#fff6e0",lit:.2,cols:13,rows:9,
+        darkWin:"#274b56"}}),f,off,Math.PI);
+    reserve(f,off,50);});
+  // Lelatok: Esses, Spoon, 130R/Casio
+  [[.10,1,"ESSES  ·  APEX","#12332c",0x37e08b],
+   [.58,-1,"SPOON  ·  VELTRA","#2e0f1c",0xff8fb4],
+   [.90,1,"130R  ·  SUZUKA","#0c1a2e",0x37c8e0]].forEach(([f,side,banner,bg,trim],i)=>{
+    placeOnTrack(grandstandCine({w:108,rows:11,seed:1601+i*13,trim:trim,
+      banner:banner,bannerBg:bg}),f,side*(ROAD_W/2+48));
+    reserve(f,side*(ROAD_W/2+48),56);});
+  placeOnTrack(bigScreen("ÉLŐ",28,16),.18,-(ROAD_W/2+26),Math.PI);
+  placeOnTrack(bigScreen("IDŐMÉRŐ",28,16),.62,(ROAD_W/2+26),Math.PI);
+  placeOnTrack(bigScreen("ÉLŐ",26,15),.88,-(ROAD_W/2+26),Math.PI);
+  for(const f of[.38,.76]){
+    const sm=sampleAt(trackLen*f),bridge=pedBridge("APEX  ·  SUZUKA","#ff8fb4");
+    bridge.position.copy(sm.pos);
+    bridge.position.y=sm.pos.y+bankY(sm.idx,0);
+    bridge.rotation.y=Math.atan2(sm.tan.x,sm.tan.z);
+    envGroup.add(bridge);}
+  // Cseresznyevirag-fasor az Esses es a cel menten (instanced lomb + torzs)
+  const sakuraSpots=[];
+  for(const [f0,f1,sgn] of [[.03,.20,1],[.03,.20,-1],[.80,.97,-1]]){
+    for(let f=f0;f<=f1;f+=.0085){
+      const sm=sampleAt(trackLen*f);
+      const off=sgn*(ROAD_W/2+11+((Math.floor(f*1000)*37)%7));
+      sakuraSpots.push({x:sm.pos.x+sm.side.x*off,y:sm.pos.y,
+        z:sm.pos.z+sm.side.z*off,s:.85+((Math.floor(f*1000)*53)%10)/26});}}
+  const sTrunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.17,.3,3.8,7),
+    new THREE.MeshStandardMaterial({color:0x3a2a20,roughness:1}),sakuraSpots.length);
+  const sBlobs=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.75,1),
+    new THREE.MeshStandardMaterial({color:0xf2a8c4,roughness:.92,flatShading:true,
+      emissive:0x8a3a5c,emissiveIntensity:.22}),sakuraSpots.length*3);
+  {let bn=0;const col=new THREE.Color();
+   sakuraSpots.forEach((sp,j)=>{
+     dummy.position.set(sp.x,sp.y+1.9*sp.s,sp.z);dummy.rotation.set(.04,j*2.39,.03);
+     dummy.scale.setScalar(sp.s);dummy.updateMatrix();
+     sTrunks.setMatrixAt(j,dummy.matrix);
+     for(let k=0;k<3;k++){
+       dummy.position.set(sp.x+Math.sin(j*7+k*2.1)*1.15*sp.s,
+         sp.y+(4.3+k*.95)*sp.s,sp.z+Math.cos(j*5+k*2.4)*1.15*sp.s);
+       dummy.rotation.set(k,j*1.7+k,k*.6);
+       dummy.scale.setScalar(sp.s*(1.05-k*.18));dummy.updateMatrix();
+       sBlobs.setMatrixAt(bn,dummy.matrix);
+       sBlobs.setColorAt(bn,col.setHSL(.94, .52, .74+((j+k)%5)*.035));bn++;}});
+   sBlobs.count=bn;}
+  sTrunks.castShadow=true;sBlobs.castShadow=true;
+  sTrunks.name="sakuraTrunks";sBlobs.name="sakuraBlobs";
+  envGroup.add(sTrunks);envGroup.add(sBlobs);
+  dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
+  // Zaszlosor a celsegyenes menten (japan + APEX zaszlok, instanced rud)
+  const flagTex=canvasTex(256,160,(x,w,h)=>{
+    x.fillStyle="#f6f4ee";x.fillRect(0,0,w,h);
+    x.fillStyle="#c8102e";x.beginPath();x.arc(w/2,h/2,42,0,7);x.fill();},1,1);
+  const flagTex2=canvasTex(256,160,(x,w,h)=>{
+    x.fillStyle="#101820";x.fillRect(0,0,w,h);
+    x.fillStyle="#ff3b1f";x.fillRect(0,h-26,w,26);
+    x.font="900 62px Arial";x.textAlign="center";x.fillStyle="#ffffff";
+    x.fillText("APEX",w/2,h/2+16);},1,1);
+  const flagSpots=[];
+  for(let i=0;i<16;i++){const f=.008+i*.0042;
+    const sm=sampleAt(trackLen*f),off=(ROAD_W/2+9);
+    flagSpots.push({x:sm.pos.x+sm.side.x*off,y:sm.pos.y,
+      z:sm.pos.z+sm.side.z*off,rot:Math.atan2(sm.tan.x,sm.tan.z),jp:i%2===0});}
+  const poles=new THREE.InstancedMesh(new THREE.CylinderGeometry(.09,.12,11,7),
+    new THREE.MeshStandardMaterial({color:0xb9c2ca,roughness:.4,metalness:.6}),
+    flagSpots.length);
+  flagSpots.forEach((sp,j)=>{
+    dummy.position.set(sp.x,sp.y+5.5,sp.z);dummy.rotation.set(0,0,0);
+    dummy.scale.set(1,1,1);dummy.updateMatrix();poles.setMatrixAt(j,dummy.matrix);
+    const flag=new THREE.Mesh(new THREE.PlaneGeometry(4.6,2.9,8,1),
+      new THREE.MeshStandardMaterial({map:sp.jp?flagTex:flagTex2,
+        side:THREE.DoubleSide,roughness:.85,emissive:0xffffff,
+        emissiveMap:sp.jp?flagTex:flagTex2,emissiveIntensity:.18}));
+    flag.position.set(sp.x+Math.cos(sp.rot)*2.3,sp.y+9.4,sp.z-Math.sin(sp.rot)*2.3);
+    flag.rotation.y=sp.rot+Math.PI/2;envGroup.add(flag);
+    cinematicAnims.push((t)=>{flag.rotation.y=sp.rot+Math.PI/2+Math.sin(t*1.7+j)*.13;});});
+  envGroup.add(poles);
+  dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
+  paintedAsphalt("SUZUKA",.035,42,"#ffffff","VELTRA PARK");
+  paintedAsphalt("130R",.885,34,"#ffd7e4",null);
+  paintedAsphalt("SPOON",.575,34,"#c8f2dc",null);
+  envStats.suzuka={ferris:1,coaster:1,carousel:1,overpass:1,pit:1,
+    sakura:sakuraSpots.length,flags:flagSpots.length,grandstands:3};
+}
+
+
 function buildCityEnv(def,kind){
   const r=rng(trackSeed(def.id)^0x9e37);
   const env=def.environment||"",lm=(def.landmarks||[]).join(" ");
@@ -3714,6 +3968,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
     buildCityEnv(def,kind);
   }
   if(def.id==="le-mans")buildLeMansCinematic(clearZones);
+  if(def.id==="suzuka")buildSuzukaCinematic(clearZones);
 /* Korlátok + gumifal (instanced) */
 {
   const railMat=new THREE.MeshStandardMaterial({color:0xd7dee6,roughness:.48,metalness:.28,envMapIntensity:.7,emissive:0x59636c,emissiveIntensity:.85});
