@@ -156,3 +156,17 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   (óriáskerék), Baku (várfal), Hungaroring (dombos erdő).
 - Városi/sivatagi/kikötői környezet-generátor világító ablakokkal és
   neonfeliratokkal (saját márkák).
+
+## 2026-12-18 — Modell-orientáció mélyjavítás + környezet-kör (Vale screenshotjai)
+
+- 156 fájlos modell-audit (`apex-assets/MODEL_AUDIT.md`): 82 gyanús fájl,
+  hossz Y-on (BMW M4 GT3, NASCAR Camry), duplikált/tükrözött geometria,
+  7 textúra nélküli modell, alpha=0 rim-blur.
+- Explicit `MODEL_FIX` tábla, outlier-pruning visible-only bboxszal,
+  végső földre ültetés pivotokkal, kerék-pivot validálás, textúra nélküli
+  fehér anyagokra tint, eltolt rajtrács (12 m sor, ±3,4 m oldal).
+- Környezet: rétegelt lombkoronás fák, terep-textúra, kerítés csak ahol
+  kell, reklámtáblák/lelátók/épületek sűrítése, felhő javítás.
+- Teszt: BMW 2,06×1,44×4,85 m minY 0; McLaren 720S narancs, 1,30 m;
+  Alpine A424 1,32 m, AI mezőny magasság 1,28–1,34 m, minYrel 0;
+  JS szintaxis OK. Skill: `custom-skills/vehicle-integration/`.

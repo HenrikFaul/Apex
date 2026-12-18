@@ -446,3 +446,14 @@ a chunk-csomag 356 MB / 4621 fájl, deploy előtt érdemes mérlegelni.
   fekete-arány 0-0,06.
 - Regresszió: 29/29 pálya épül, box B -> pit mód, telemetria OK,
   konzolhiba 0.
+
+## Iteráció 2026-12-18 — Orientáció + környezet (Vale: fejjel lefelé autók, gyerekrajz környezet)
+
+- Audit 156 fájl, 82 gyanús; gyökérokok: Y-hossz, duplikált geometria,
+  visible-only bbox hiánya (Box3 rejtett mesh-t is számol), fehér anyagok.
+- Javítás: MODEL_FIX, pruning 0,32 magasságarány-küszöbbel, ground-pass,
+  pivot-validálás, tint, rajtrács-eltolás, környezet-sűrítés.
+- Mérés: BMW magasság 2,96→1,44 m; Alpine 1,32 m; AI minYrel 0;
+  screenshotok screenshots/models/, screenshots/env-*.png.
+- Caveat: BMW livery részben fehér marad (forrásanyag), Godot csomag
+  újraexport hátravan, minden 78 autó vizuális ellenőrzése nem teljes.
