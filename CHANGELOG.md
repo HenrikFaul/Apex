@@ -1,5 +1,16 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-19 — HUD-takarás csökkentése + delta-bekötés
+
+- Delta-panel bekötve a speedboxba (eddig teljes szélességű rejtett
+  sávként sosem látszott); kompakt HUD kis képernyőn valódi
+  méretcsökkentéssel minden pályán.
+- Mért HUD-unió 640×360-on: 53,89% → 23,06% (Hungaroring/Monaco),
+  54,83% → 27,92% (Singapore bannerrel); screenshot előtte/utána
+  3 pályán, konzolhiba 0. Forrás-census külön: 7 076 126 /
+  5 945 144 / 6 638 854 tri; renderelt/frame 4 667 980 /
+  7 072 776 / 7 406 816 tri (low, 640×360).
+
 ## 2026-12-19 — Kamera-ütközés rendszer
 
 - Rajt-kamera spline-alapon 5,6 m-ről indul (nem 9 m-ről, a mögöttes

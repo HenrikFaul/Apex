@@ -1423,3 +1423,41 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   rendszerben (kis képernyőn is), PN A/B (?tri4x=pn), UE5/Nanite
   előkészítés.
 - Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
+
+## Iteráció 2026-12-19 16:42 CET — HUD-takarás + delta-bekötés (kapu 5. pont)
+- Hiány (méréssel): 640×360-on a HUD-panelek uniója 53,89%
+  (Hungaroring/Monaco), Singapore bannerrel 54,83%. A korábbi
+  kis-képernyős media query-ket a későbbi HUD-blokk felülírta.
+  Külön hiba: a delta-panel a speedboxon kívül, position:static-kal
+  teljes szélességű (640×53) rejtett sávként ült a kép tetején,
+  sosem látszott.
+- Javítás (közös rendszer, minden pálya): delta bekötve a
+  speedboxba (egy soros felirat+érték); kompakt HUD
+  max-width:980px / max-height:600px alatt valódi méretcsökkentéssel
+  (posbox 161×111→125×57, torony 138×138→134×109, minimap
+  115×97→98×77, tyrebox 184×121→152×48 a részlet-rács
+  elrejtésével, speedbox 255×119→170×97), érintős (coarse pointer)
+  eltolás megtartva, cockpit-sűrűség tovább szűkít.
+  Patch: hidden_files/iter-hud-apply.py + apply2/apply3.
+- Teszt: node --check OK; headless screenshot ugyanarról a
+  rajtrács-nézőpontról Hungaroring (zöld) / Monaco (városi) /
+  Singapore (éjszakai), 640×360, quality=low, pixelRatio=1,
+  iter-hud-before/after-*.png, konzolhiba 0, requestFailed 0.
+  HUD-unió: 53,89%→23,06% (Hungaroring/Monaco),
+  54,83%→27,92% (Singapore, bannerrel). Delta most látszik.
+- Geometria (külön jelentve, ebben a körben változatlan):
+  forrás-asset — játékosautó 233 759 → 935 036 tri (4,000×
+  subdivision, cél ≥2M/autó, ~2,1× hiány); jelenet-census
+  (instanced kibontva, low, AI-LOD időzítéstől függően) after:
+  Hungaroring 7 076 126, Monaco 5 945 144, Singapore 6 638 854 tri
+  (cél: milliárdos forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame (low, 640×360, rajtrács, after):
+  Hungaroring 4 667 980 / 1 280 call, Monaco 7 072 776 / 1 032,
+  Singapore 7 406 816 / 1 169. SwiftShader-idő nem FPS-mérés.
+- Őszinte pontozás (10-es skála): növényzet 6 (blob/kúp lomb
+  továbbra is), fény/árnyék 5, anyagok 6, mezőny/kamera 6,
+  HUD 5→6 (takarás felezve, delta él; 640×360-on még 23%),
+  geometria-sűrűség 4. Nem "cinematic kész".
+- Következő legnagyobb hiány: PN A/B (?tri4x=pn repedés-ellenőrzés),
+  fény/kontaktárnyék (kapu 2. pont), UE5/Nanite előkészítés.
+- Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
