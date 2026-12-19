@@ -1,5 +1,41 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-19 — TRI4X integráció (01-cars + 02-env tune + 03-terrain)
+
+- 01-cars patch alkalmazva (runtime midpoint subdivision,
+  ?tri4x=0/high/pn kapcsolók), 02-env v1 már bent volt, a
+  tune_patch delta (11 csere) alkalmazva, 03-terrain már bent volt.
+- Forrás-census (medium, autó nélkül): Hungaroring 9 831 190,
+  Singapore 5 179 884, Monaco 4 053 088 tri. Renderelt/frame
+  (start, árnyékpass-szal): 9 817 188 / 4 955 694 / 4 623 498 tri.
+- Autó: Porsche 992 GT3 R forrás 233 759 → 935 036 tri (4,000×,
+  skipped 0, 182 ms); AI LOD-ok szintén 4,000×. Autóval együtt
+  Hungaroring renderelt 11 691 996 tri/1 060 call (medium).
+- Teszt: node --check OK, konzolhiba 0 (3 pálya + autó-GLB),
+  screenshot mindhárom pályán. CSS-kommentben lévő záró
+  style-tag javítva (csonkította a hosztolt style.css-t).
+
+## 2026-12-19 — Autó 4× (tri4x/01-cars) QA-kapu
+
+- Midpoint subdivision integrálva (párhuzamos kör), független
+  QA ebben a körben: Porsche 992 GT3 R forrás 233 759 →
+  935 036 tri (4,000×, skipped 0); screenshot Hungaroring/
+  Monaco/Singapore, konzolhiba 0, production HTTP 200.
+- Renderelt (low, 640×360): Hungaroring 4 594 878 tri/1 270
+  call, Monaco 3 622 238/1 429, Singapore 7 893 100/1 074.
+  Forrás-census külön: 7 075 680 / 3 842 134 / 6 638 480 tri.
+
+## 2026-12-19 — Környezet 4× (tri4x/02-env)
+
+- Növényzet/épület/prop sűrítés minden pályán (88 csere):
+  erdősáv 1,8 m + 3. sor, lomb-blob és lombkártya részletesebb,
+  aljnövényzet 28 000, épületlépés 3, pálmalevél 42 tri,
+  ültetőláda-bokrok; chunk/instancing változatlan, low TD=0,45.
+- Teszt: node --check OK, screenshot Hungaroring/Monaco/Singapore,
+  konzolhiba 0. Forrás-census (low) Hungaroring
+  2 596 764→6 769 404 tri; renderelt 1 594 058→4 229 422 tri/frame
+  (low, 640×360), draw call 1 320→1 325.
+
 ## 2026-12-19 — Terep/aszfalt-ribbon 4× (tri4x/03)
 
 - Ribbon-sűrítés ×4 tri (Hermite hosszirány ×2, 3 oszlopos
@@ -399,3 +435,17 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 
 ## 2026-12-19 — Competitor2
 - Nedves városi éjszaka, természeti tájak, nitro láng, HUD üveg/torony, fény/motion hangolás integrálva (10 210→11 389 sor).
+
+## 2026-12-19 — Sprint40 integráció batch A+B+C
+
+- 0–1. fázis: 29-perf chunk-culling/árnyék-ütemezés/tükröződés-ritkítás
+  (?noperf29=1 kill switch), 01-feny bloom-plafon 1920×1080 + smoothWidth
+  0,65, 38-teszt hook (applyWeather/perf29), 32-menu magyar javítások.
+- 5. fázis: 22-singapore neon, 23-miami marina V2 + pálmasorok,
+  24-suzuka sakura óriáskerék.
+- 4. fázis: 13-hang új hangmotor (6 osztálypreset), 19-sebesseg 3D
+  szélcsíkok (1 draw call, max 280 instance), CSS speedlines kikapcsolva.
+- Screenshot-kapu low 640×360: Hungaroring 592 draw call / 2 031 240
+  renderelt tri, Singapore éjjel 781 call / 650 170 tri, konzolhiba 0
+  (diag). Miami/Suzuka kapu SwiftShader-timeout párhuzamos tri4x
+  terhelés alatt, vizuálisan még nem igazolt.
