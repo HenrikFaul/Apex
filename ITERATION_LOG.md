@@ -1245,3 +1245,93 @@ regresszió orientáció/GLB/pixel kapukkal, deploy+push (fő agent, cron-iterá
   integráció (környezet/autó 4×, horgony-drift javítással), draw
   call 1 320–1 436, táblahátoldalak, UE5/Nanite előkészítés.
 - Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
+
+## Iteráció 2026-12-19 14:07 CET — Környezet 4× (tri4x/02-env integráció, kapu 1. és 6. pont)
+
+- Hiány: környezet-assetek ritkák (fa 3 200, bokor 1 450,
+  lombkártya 44 726 Hungaroringen; városi épület 164/199
+  Monaco/Singapore), a tri4x/02-env patch (88 csere) kész volt,
+  de nem integrált. Horgony-ellenőrzés az aktuális indexen:
+  88/88 OK, drift nélkül alkalmazva.
+- Javítás (közös rendszer, minden pálya): erdősáv 2,7→1,8 m +
+  3. sor, mező 2 350→4 800, távoli gyűrű 850→1 900 fa (medium),
+  lomb-blob 5/4/3→8/6/4, mid-blob 80→320 tri, far 20→80,
+  lombkártya ~1,9× és 2→8 tri/kártya, aljnövényzet
+  11 800→28 000, bokor 1 450→3 400; épületlépés 5→3, skyline
+  9→5, homlokzati fin/sáv ~2,2×; pálma lépés 10→6, levél
+  14→22 és 2→42 tri/levél, új ültetőláda-bokorsor; korlát/
+  gumifal/kerítés/tábla/lámpa/tömeg/kemping sűrítve.
+  Chunkolás és instancing változatlan, low-on TD=0,45.
+- Teszt: node --check OK; headless screenshot ugyanarról a
+  rajtrács-nézőpontról Hungaroring (zöld) / Monaco (városi) /
+  Singapore (éjszakai), 640×360, quality=low, pixelRatio=1,
+  iter-env4x-after-*.png, konzolhiba 0, requestFailed 0.
+  Vizuálisan sűrűbb erdősáv és városfal, regresszió nincs;
+  rózsaszín táblahátoldal Singapore-on továbbra is látszik.
+  Mért (low): Hungaroring fa-közeli 247→432, lombkártya
+  44 726→66 443, instance 84 378→118 153; Monaco épület
+  164→344, pálma 57→92; Singapore épület 199→490, pálma 52→112.
+- Geometria (külön jelentve): forrás-asset — autók high medián
+  ~240 000 tri (cél ≥2M/autó, a cél 12%-a, ~8× hiány, ebben a
+  körben változatlan, tri4x/01-cars még nem integrált);
+  jelenet-census (instanced kibontva, builtin mezőnnyel, low)
+  Hungaroring 2 596 764→6 769 404 tri (medium census a
+  párhuzamos mérésben 11 646 036), Monaco 983 220→2 641 818,
+  Singapore 1 336 950→3 330 592 (cél: milliárdos
+  forrás-assetkönyvtár — továbbra is nagyságrendekkel alatta).
+  Renderelt tri/frame (low, 640×360, pixelRatio=1, rajtrács):
+  Hungaroring 1 594 058→4 229 422 / 1 320→1 325 call,
+  Monaco 638 814→2 165 186 / 1 392→1 468 call,
+  Singapore 789 922→2 487 954 / 1 436→1 535 call.
+  A renderelt tri ~2,7–3,4× nőtt közel változatlan draw call
+  mellett; SwiftShader-idő nem FPS-mérés, célgépen mérendő.
+- Őszinte pontozás (10-es skála): növényzet 6, fény/árnyék 5,
+  anyagok 6, mezőny/kamera 5, HUD 5 (takarás továbbra is nagy),
+  geometria-sűrűség 3. Nem "cinematic kész": builtin autó
+  dobozos, lomb továbbra is blob-alapú, forrás-autó 8× a cél alatt.
+- Következő legnagyobb hiány: tri4x/01-cars integráció
+  (autó 240k→960k medián, PN A/B screenshottal), táblahátoldalak,
+  HUD-takarás, UE5/Nanite előkészítés.
+- Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
+
+## 2026-12-19 sprint40 batch A+B+C
+29-perf, 01-feny cherry-pick, 38 hook, 32-menu részleges, 22/23/24 pálya,
+13-hang, 19 szélcsík integrálva. Kapu: Hungaroring 592 call/2,03M tri,
+Singapore 781 call/650k tri, screenshot iter-sprint40-*.png.
+Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
+03-aszfalt, 06+10, 28-ai kalibrálással, Miami/Suzuka screenshot pótlás.
+
+## Iteráció 2026-12-19 14:25 CET — Autó 4× (tri4x/01-cars) QA-kapu, kapu 6. pont
+- Állapot: a tri4x/01-cars patch (midpoint subdivision, merge után,
+  ?tri4x=0/high/pn kapcsolókkal) a párhuzamos sprint40-körben
+  integrálódott (index 14:27, deploy+push 14:28–14:29, commit
+  004338a); ez a kör a független screenshot-kapu és mérés volt,
+  ütközés elkerülésére index-írás nélkül.
+- Teszt: headless, 640×360, quality=low, pixelRatio=1, GLB
+  játékosautó (Porsche 992 GT3 R), rajtrács-nézőpont Hungaroring
+  (zöld) / Monaco (városi) / Singapore (éjszakai),
+  iter-cars4x-after-*.png + iter-cars4x-after-report.json,
+  konzolhiba 0, requestFailed 0. Production index/game/manifest
+  HTTP 200.
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  233 759 → 935 036 tri pontosan 4,000× (64 mesh, skipped 0,
+  subdivision 671 ms ezen a VM-en; medián high 240 074 → 960 296,
+  cél ≥2M/autó, tehát továbbra is ~2,1× hiány, a sík felezés
+  önmagában nem ad új részletet — PN A/B még hátra van).
+  Jelenet-census (instanced kibontva, low): Hungaroring
+  7 075 680, Monaco 3 842 134, Singapore 6 638 480 tri
+  (cél milliárdos forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame (low, 640×360, rajtrács): Hungaroring
+  4 594 878 / 1 270 call, Monaco 3 622 238 / 1 429 call,
+  Singapore 7 893 100 / 1 074 call (ott már 11 GLB LOD AI is
+  betöltött: AI-autó 2 368 828 tri subdivided LOD-dal).
+  SwiftShader-idő nem FPS-mérés, célgépen mérendő.
+- Őszinte pontozás (10-es skála): növényzet 6 (blob/kúp lomb
+  továbbra is), fény/árnyék 5, anyagok 5 (rózsaszín táblahátoldal
+  Singapore-on továbbra is látszik), mezőny/kamera 5, HUD 5
+  (takarás ~40%+ 640×360-on), geometria-sűrűség 3→4.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: táblahátoldalak közös javítása
+  (kétoldalas olvasható tábla minden pályán), PN A/B screenshot
+  (?tri4x=pn repedés-ellenőrzés), HUD-takarás, UE5/Nanite.
+- Godot ág nem változott (böngészős QA-kör), újraexport nem kellett.

@@ -1,20 +1,5 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
-## 2026-12-19 — TRI4X integráció (01-cars + 02-env tune + 03-terrain)
-
-- 01-cars patch alkalmazva (runtime midpoint subdivision,
-  ?tri4x=0/high/pn kapcsolók), 02-env v1 már bent volt, a
-  tune_patch delta (11 csere) alkalmazva, 03-terrain már bent volt.
-- Forrás-census (medium, autó nélkül): Hungaroring 9 831 190,
-  Singapore 5 179 884, Monaco 4 053 088 tri. Renderelt/frame
-  (start, árnyékpass-szal): 9 817 188 / 4 955 694 / 4 623 498 tri.
-- Autó: Porsche 992 GT3 R forrás 233 759 → 935 036 tri (4,000×,
-  skipped 0, 182 ms); AI LOD-ok szintén 4,000×. Autóval együtt
-  Hungaroring renderelt 11 691 996 tri/1 060 call (medium).
-- Teszt: node --check OK, konzolhiba 0 (3 pálya + autó-GLB),
-  screenshot mindhárom pályán. CSS-kommentben lévő záró
-  style-tag javítva (csonkította a hosztolt style.css-t).
-
 ## 2026-12-19 — Autó 4× (tri4x/01-cars) QA-kapu
 
 - Midpoint subdivision integrálva (párhuzamos kör), független
