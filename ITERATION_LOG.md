@@ -1663,3 +1663,59 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   (kapu 1. pont), boot-blokk szétterítés (p0-boot jelentés:
   modul ~20 s + első frame shader-compile), HUD felső átfedés.
 - Godot ág nem változott, újraexport nem kellett.
+
+## 2026-12-19 P0 mobil/hővédelem (20:51 CET László telefonja)
+- Mobil alapértelmezés: low, DPR max 1, MSAA 0, shadow 512, bloom/SSAO/
+  planar ki, tri4x/PN ki, AI csak LOD (maxHigh 0), előtöltés tilos,
+  textúra-cap 1024 (TEX_CAPS integrálva), menüben nincs 3D render
+  low/mobilon, versenyben 30 FPS cél, háttérben RAF-render leáll,
+  hővédelem tartós <24 FPS-nél 3 lépcsőben + figyelmeztetés.
+- Boot: minőség env-építés előtt olvasódik, ?track dupla env-építés
+  megszűnt, low/mobilon env és showcase halasztva (menü először),
+  low-on composer helyett közvetlen render.
+- Mérés headless low menü: boot 8,4 s, JS heap 25,8 MB használt /
+  29,6 MB összes, konzolhiba 0, pageerror 0, buffer 960x540 MSAA0,
+  estBuffer 25 MiB. Screenshot: screenshots/p0-menu.png (CSS-szivárgás nincs).
+- Pálya-kapu low 640x360: Las Vegas draw 2881 tri 4,96M fekete 2,63%
+  luma 79,1; Hungaroring draw 3252 tri 8,08M fekete 2,75% luma 121,1;
+  Miami draw 2744 tri 6,03M fekete 4,25% luma 85,1; konzolhiba 0 mind.
+  Őszinte KPI-hiány: draw <300 és tri <1,5M mobil cél NINCS elérve,
+  további merge/LOD munka kell. László telefonon még ne nyissa meg.
+- Deploy dpl_2x4TbPuUBYf7i6Q1Xf4BiPbQmX2J.
+
+## Iteráció 2026-12-19 21:34 CET — közös pálma-frond rendszer (kapu 1. pont)
+- Hiány: mind az 6 pálmarendszer (palmRows, Miami V2, palm2, palmRow,
+  frondTex2, desert/city) vonalrajz-textúrával, lapos síkkal és
+  transparent+alphaTest+generateMipmaps=false anyaggal futott —
+  lapos neon-legyező, rendezetlen átlátszóság (VB-audit szabálysértés:
+  Miami 11, Singapore 9 frond-mesh).
+- Javítás (közös rendszer, minden pálya): palmFrondTex (512×256,
+  72 levélkepár kitöltött, lágy peremű levélkékkel, sötét tő →
+  világos hegy gradiens, száraz levélkék, gerinc), palmFrondGeo
+  (14×5 szegmens, lehajlás + V-hajtás, 140 tri/frond), palmFrondMat
+  (VB.frondMaterial: opaque sor, A2C, mip, alfa-élesítés,
+  emissive .14–.55 → .07). Miami sway láncolva a blendPatch elé,
+  alfa-mélységanyag sway-jel; palmRows castShadow + alfa-árnyék.
+  Patch: hidden_files/iter-frond-apply.py + iter-frond-apply2.py.
+- Teszt: node --check OK; screenshot-kapu 640×360 low ugyanarról a
+  start-nézőpontról Miami (városi) / Singapore (éjszakai) /
+  Hungaroring (zöld, regresszió): frond-szabálysértés 11/9/0 → 0/0/0,
+  konzolhiba 0, pageerror 0, failedReq 0. Képek:
+  iter-frond-before-{miami,singapore,hungaroring}.png,
+  iter-frond-after2-{miami,singapore,hungaroring}.png. A pálmák
+  sötétebbek, lehajlók, nem neon-legyezők; még stilizáltak.
+- Geometria (külön jelentve): forrás-asset — játékosautó 233 759 →
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census (low,
+  start, after2) Miami 4 324 314 / Singapore 4 555 639 /
+  Hungaroring 5 630 032 tri (cél milliárdos forrás-assetkönyvtár —
+  nagyságrendekkel alatta; a frond-geometria önmagában ~+1,3M tri
+  Miami jelenetben, 9 735 frond × 140 tri). Renderelt tri/frame
+  (low, 640×360, after2): Miami 3 623 811 / 1 491 call, Singapore
+  3 813 774 / 1 120, Hungaroring 4 938 001 / 1 024.
+- Őszinte pontozás (10-es skála): növényzet 5→6 (pálma rendben,
+  lombkorona még blob), fény/árnyék 5, anyagok 6, mezőny/kamera 6,
+  HUD 6, geometria-sűrűség 4. Nem "cinematic kész".
+- Következő legnagyobb hiány: lombkorona alfa-kártya rétegzés
+  (sprint40/15 foliage-density még nincs integrálva), boot-blokk
+  szétterítés (p0-boot), HUD felső átfedés, SSAO fekete-jelenet.
+- Godot ág nem változott, újraexport nem kellett.

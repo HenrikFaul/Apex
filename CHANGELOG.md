@@ -1,5 +1,18 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-19 — Közös pálma-frond rendszer
+
+- Mind a 6 pálmarendszer egységesítve: kitöltött levélkés
+  512×256 textúra (nem vonalrajz), lehajló/V-hajtott 140 tri
+  frond-geometria, VB.frondMaterial (opaque sor, alphaToCoverage,
+  mip, alfa-élesítés), emissive visszafogva — vége a lapos
+  neon-legyezőnek és a rendezetlen átlátszóságnak.
+- Teszt: screenshot Miami/Singapore/Hungaroring előtte/utána,
+  frond-anyag szabálysértés 11/9 → 0/0, konzolhiba 0.
+  Forrás-census külön: Miami 4 324 314 / Singapore 4 555 639 /
+  Hungaroring 5 630 032 tri; renderelt/frame 3 623 811 /
+  3 813 774 / 4 938 001 tri (low, 640×360).
+
 ## 2026-12-19 — PN-triangle simítás alapból bekapcsolva
 
 - Az autó-geometria 4× subdivisionja mostantól PN-triangle
