@@ -878,3 +878,43 @@ a chunk-csomag 356 MB / 4621 fájl, deploy előtt érdemes mérlegelni.
   sűrű mezőny a képen, közeli chase, Monaco kamera-kollízió),
   utána geometria-sűrűség (UE5/Nanite előkészítés).
 - Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
+
+## Iteráció 2026-12-19 02:25 — Geometria-sűrűség kör (minőségi kapu 6. pont)
+
+- Hiány (László 01:41 korrekciója): pályák szétesnek/kockásodnak, kevés
+  a háromszög. Auditált okok: pixelRatio-plafon 1,6 + FPS-őr egy lépésben
+  1,0-ra, FXAA/SMAA nincs, épületek egység-box (12 tri), gömb/kúp/henger
+  alacsony szegmens, AI-autó mindig LOD (közelről is), aszfalt 512px.
+- Javítás (közös rendszer, minden pálya; modulok:
+  workspace/apex-assets/geometry-fix/01–06): pixelRatio high 2,5 /
+  medium+auto 2,0 / low 1,25, FPS-őr 0,85× lépcsőkkel, padló 1,25,
+  visszaépüléssel; MSAA min(8,maxSamples) + luma-FXAA az OutputPass
+  után; anizotrópia eszközmaximum; chamferelt épület-prizma (12→32 tri,
+  landmark 44 tri, külön tetőanyag — nincs ablakos tető); szegmensemelés
+  18 gömb / 13 kúp / 59 henger / 8 icosahedron lomb; aszfalt albedo
+  2048 + normal/roughness 1024 (158×186 px/m), fű 1024 + PBR, apron
+  UV-nyúlás megszüntetve; autó távolság-LOD hiszterézissel (auto: max
+  4 közeli AI high 90/115 m, high: 6 AI 120/150 m), clearcoat-osztályozás,
+  kerék/szárny prune-védelem. Integrálás közbeni canvasTex-hiba
+  (t is not defined) javítva.
+- Teszt: screenshot Hungaroring (zöld) / Monaco (városi) / Singapore
+  (éjszakai) start nézőpont, 1280×720, quality=auto (headless DPR=1,
+  tényleges pixelRatio=1 — a plafonemelés valós eszközön hat),
+  iter-geometry-*-start.png; node --check OK. A friss teljes census
+  (forrás-tri pályánként) SwiftShader-lassúság miatt részleges maradt.
+- Geometria (külön jelentve): forrás-asset — autók high medián
+  ~240 000 tri (cél ≥2M/autó, a cél 12%-a, ~8x hiány), pályakörnyezet
+  baseline 135 192–295 528 tri/pálya (cél: milliárdos forrás-assetkönyvtár,
+  nagyságrendekkel alatta — ez hiány, nem eredmény). Renderelt
+  tri/frame: Hungaroring chase 1 119 504 tri / 1 598 draw call
+  (960×540, medium, pixelRatio=1, builtin GT3); autó-renderelt auto
+  minőségben medián modellekkel ~1,65M tri/frame csak autóra.
+  A draw call (1 598) túl sok: szektor-chunkolás kell.
+- Őszinte pontozás (10-es skála): növényzet 5, fény/árnyék 5,
+  anyagok 6, mezőny/kamera 3, HUD 6, geometria-sűrűség 1→2.
+  Nem "cinematic kész": a forrás-geometria továbbra is nagyságrendekkel
+  a cél alatt, a pálma/épület sziluett még lapos.
+- Következő legnagyobb hiány: szektor-chunkolás + növényzet/épület
+  sűrűség (geometry-fix/06 javaslat: fa 1 360→~2 600, bokor 430→1 200,
+  épület-sűrűség és második skyline-sor), utána mezőny/kamera.
+- Godot ág nem változott (böngészős iteráció), újraexport nem kellett.

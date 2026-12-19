@@ -1,5 +1,22 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-19 — Geometria-sűrűség kör
+
+- Kockásodás ellen: pixelRatio-plafon high 2,5 / medium+auto 2,0 /
+  low 1,25; FPS-őr lassú 0,85× lépcsőkkel, 1,25 padlóval és
+  visszaépüléssel (nem zuhan egy lépésben 1,0-ra); MSAA 8× + FXAA;
+  anizotrópia eszközmaximum.
+- Épületek chamferelt prizmával (12→32 tri, landmark 44 tri, külön
+  tetőanyag), gömb/kúp/henger/lomb szegmensemelés minden pályán.
+- Aszfalt 2048 albedo + 1024 normal/roughness PBR, fű 1024 + PBR,
+  apron UV-nyúlás javítva.
+- Autó távolság-LOD: a közeli AI is high-poly (auto max 4, high max 6),
+  clearcoat-osztályozás, kerék/szárny védelem.
+- Teszt: screenshot Hungaroring/Monaco/Singapore, node --check OK.
+  Forrás-tri (autó medián ~240k, cél ≥2M) és renderelt tri/frame
+  (Hungaroring chase 1 119 504) külön mérve — a geometria továbbra is
+  a legnagyobb hiány.
+
 ## 2026-12-19 — Anyagrendszer
 
 - Festett aszfalt: neon glow megszüntetve, világított, kopott festék
