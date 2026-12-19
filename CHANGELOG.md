@@ -1,5 +1,18 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-19 — Broadcast HUD
+
+- Időkép-torony ÁLLÁS fejléccel: helyezés, csapat-színsáv, név,
+  gumikeverék-chip (S/M/H/I), gap; játékos-sor kiemelve.
+- Posbox pálya/időjárás címkével és kör-progressz sávval; minimap
+  hármas vonallal, rajtjellel, színes ellenfél-pontokkal és
+  játékos-gyűrűvel; delta ±2 s vizuális sávval; amber fokozat-chip
+  váltásjelzéssel.
+- Telemetria-panel alapból rejtett ([T] kapcsolja); HUD-takarás
+  25,6% → 21,2% (1280×720, Hungaroring).
+- Teszt: előtte/utána screenshot Hungaroring/Monaco/Singapore,
+  konzolhiba 0, node --check OK.
+
 ## 2026-12-19 — Fény/kontaktárnyék rendszer
 
 - Autó-formájú kontaktárnyék (karosszéria-sziluett + kerékfoltok)

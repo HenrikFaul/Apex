@@ -53,14 +53,18 @@ h2.title span{color:var(--red)}
 #hud{position:fixed;inset:0;z-index:10;pointer-events:none;display:none;font-variant-numeric:tabular-nums}
 #hud.on{display:block}
 #vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.5) 100%)}
-.hudbox{position:absolute;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(6px);padding:9px 13px}
-#posbox{top:16px;left:16px;min-width:190px}
+.hudbox{position:absolute;background:linear-gradient(135deg,rgba(7,11,17,.9),rgba(7,11,17,.66));border:1px solid rgba(255,255,255,.14);border-left:3px solid var(--red);box-shadow:0 6px 24px rgba(0,0,0,.45);backdrop-filter:blur(6px);padding:8px 12px}
+#posbox{top:14px;left:14px;width:264px;padding:7px 12px}
+#h-track{color:var(--mut);font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:168px;display:inline-block;vertical-align:2px}
+#lapbar{height:4px;background:rgba(255,255,255,.16);margin-top:6px;overflow:hidden}
+#lapbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--amber))}
 #posbox .apex{font-weight:900;font-style:italic;font-size:19px}
 #posbox .apex b{color:var(--red)}
-#posbox .big{font-size:31px;font-weight:900;font-style:italic;line-height:1.05}
+#posbox .big{font-size:28px;font-weight:900;font-style:italic;line-height:1.05}
 #posbox .big small{font-size:15px;color:var(--mut)}
 #h-posdelta{font-size:16px;font-weight:900;margin-left:6px}
-#h-gap{color:#cfdae5;font-size:12.5px;margin-top:2px}
+#h-gap{color:#cfdae5;font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#h-laptime{white-space:nowrap}
 #h-gap b{color:var(--amber)}
 .confetti{position:absolute;top:-14px;width:9px;height:15px;opacity:.95;animation:confFall linear forwards;z-index:3}
 @keyframes confFall{to{transform:translateY(112vh) rotate(720deg)}}
@@ -78,28 +82,36 @@ h2.title span{color:var(--red)}
 #glb-bar{height:12px;background:#1c2531;margin:14px 0 8px;overflow:hidden}
 #glb-barfill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--amber));transition:width .2s}
 #speedlines{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(255,255,255,.10) 82%,transparent 100%);transition:opacity .25s}
-#tower{top:172px;left:16px;font-size:11.5px;line-height:1.5;min-width:196px}
-#tower .me{color:var(--amber);font-weight:800}
-#tower .gap{color:var(--mut);float:right;margin-left:16px}
+#tower{top:146px;left:14px;font-size:11.5px;line-height:1.28;width:218px;padding:0 0 4px;border-left:none}
+#tower .thead{display:flex;justify-content:space-between;background:linear-gradient(90deg,var(--red),#8f1608);color:#fff;font-weight:900;font-style:italic;letter-spacing:.1em;font-size:11.5px;padding:4px 10px;margin-bottom:3px;white-space:nowrap}
+#tower .thead span:last-child{overflow:hidden;text-overflow:ellipsis;margin-left:10px}
+#tower .trow{display:grid;grid-template-columns:24px 4px 1fr auto auto;gap:7px;align-items:center;padding:1.6px 10px;color:#dbe5ee}
+#tower .trow .tp{font-weight:900;font-style:italic;color:#fff}
+#tower .trow .tbar2{width:4px;height:14px}
+#tower .trow .gap{color:var(--mut);font-variant-numeric:tabular-nums}
+#tower .trow.me{background:linear-gradient(90deg,rgba(255,59,31,.42),rgba(255,180,0,.16));color:#fff;font-weight:800}
+#tower .chip{display:block;padding:0;box-sizing:border-box;font-size:9.5px;font-weight:900;border:1px solid currentColor;border-radius:50%;width:15px;height:15px;line-height:14px;text-align:center;justify-self:center}
 #banner{top:16px;left:50%;transform:translateX(-50%);width:min(500px,42vw);font-weight:800;letter-spacing:.08em;font-size:13px;text-align:center;max-width:94vw}
 #banner b{color:var(--amber)}
-#speedbox{right:16px;bottom:16px;text-align:right;min-width:236px}
+#speedbox{right:14px;bottom:14px;text-align:right;min-width:210px;border-left:none;border-right:3px solid var(--red)}
 #rpmbar{height:9px;background:#222b37;margin-bottom:7px;overflow:hidden}
 #rpmfill{height:100%;width:0;background:linear-gradient(90deg,#37e08b 55%,#ffb400 78%,#ff3b1f 94%)}
-#speed{font-size:56px;font-weight:900;font-style:italic;line-height:.95}
+#speed{font-size:47px;font-weight:900;font-style:italic;line-height:.95}
 #speed small{font-size:15px;color:var(--mut)}
-#gear{font-size:34px;font-weight:900;color:var(--amber)}
+#gear{font-size:30px;font-weight:900;font-style:italic;color:#10141a;background:var(--amber);padding:0 9px;margin-right:6px;vertical-align:6px}
+#gear.shift{background:var(--red);color:#fff}
 #ersbar{height:6px;background:#222b37;margin-top:6px}#ersfill{height:100%;background:#37c8e0;width:70%}
 .flags{display:flex;gap:8px;justify-content:flex-end;margin-top:7px;font-size:12px;font-weight:800;letter-spacing:.08em}
 .flag{border:1px solid var(--line);padding:3px 9px;color:var(--mut)}
 .flag.on{color:#06121a;background:var(--grn);border-color:var(--grn)}
 .flag.warn{color:#1a1002;background:var(--amber);border-color:var(--amber)}
-#tyrebox{left:16px;bottom:16px;font-size:12.5px;line-height:1.5;min-width:210px}
+#tyrebox{left:14px;bottom:14px;font-size:11px;line-height:1.42;width:232px}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px 14px}
-#radio{right:16px;top:16px;max-width:330px;font-size:13.5px;line-height:1.45}
+#radio{right:14px;top:14px;width:240px;font-size:12px;line-height:1.4;border-left:none;border-right:3px solid var(--amber)}
 #radio b{color:var(--amber);letter-spacing:.08em;font-size:11.5px}
-#minimap{right:16px;top:126px;padding:6px}
-#telebox{right:16px;bottom:150px;font-size:11.5px;min-width:190px;line-height:1.55}
+#minimap{right:14px;top:104px;width:187px;box-sizing:border-box;padding:6px 6px 4px;border-left:none;border-right:3px solid var(--red)}
+#maplabel{display:flex;justify-content:space-between;gap:8px;white-space:nowrap;overflow:hidden;color:var(--mut);font-size:10px;font-weight:800;letter-spacing:.12em;padding:2px 2px 0}
+#telebox{right:14px;bottom:148px;font-size:11.5px;min-width:190px;line-height:1.55}
 #telebox .tbar{height:6px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden;margin:2px 0 5px}
 #telebox .tbar i{display:block;height:100%;background:linear-gradient(90deg,#37e08b,#ffb400,#ff5a3c)}
 #telebox .susp{display:flex;gap:5px;align-items:flex-end;height:26px;margin:2px 0}
@@ -107,7 +119,10 @@ h2.title span{color:var(--red)}
 #gdot{position:relative;width:54px;height:54px;border:1px solid rgba(255,255,255,.35);border-radius:50%;margin:3px 0}
 #gdot i{position:absolute;width:9px;height:9px;border-radius:50%;background:#ff5a3c;left:50%;top:50%}
 @media(max-width:760px){#telebox{display:none}}
-#delta{left:50%;bottom:18px;transform:translateX(-50%);font-size:21px;font-weight:900;text-align:center}
+#delta{left:50%;bottom:14px;transform:translateX(-50%);font-size:21px;font-weight:900;text-align:center;min-width:164px;border-left:none;border-bottom:3px solid var(--amber)}
+#delta-bar{position:relative;height:5px;background:rgba(255,255,255,.16);margin-top:5px;overflow:hidden}
+#delta-bar i{position:absolute;top:0;height:100%;width:0}
+#delta-bar::after{content:'';position:absolute;left:50%;top:0;width:2px;height:100%;background:#fff}
 #delta small{display:block;font-size:11px;color:var(--mut);letter-spacing:.16em}
 #count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:clamp(90px,18vw,220px);font-weight:900;font-style:italic;text-shadow:0 10px 60px #000;color:#fff}
 #count.on{display:flex}
@@ -384,21 +399,21 @@ h2.title span{color:var(--red)}
 <div id="hud">
   <div id="vignette"></div><div id="speedlines"></div>
   <div class="hudbox" id="posbox">
-    <div class="apex">APE<b>X</b></div>
+    <div class="apex">APE<b>X</b> <span id="h-track"></span></div>
     <div class="big"><span id="h-pos">P12</span><small id="h-posof">/12</small><span id="h-posdelta"></span> · <span id="h-lap">1</span><small id="h-lapof">/3 KÖR</small></div>
     <div id="h-gap">Előtted: — · Mögötted: —</div>
-    <div id="h-laptime" style="color:var(--mut);font-size:13px">Köridő --:--.--- · Legjobb --:--.---</div>
+    <div id="h-laptime" style="color:var(--mut);font-size:12.5px">Köridő --:--.--- · Legjobb --:--.---</div><div id="lapbar"><i id="lapfill"></i></div>
   </div>
   <div class="hudbox" id="tower"></div>
   <div class="hudbox" id="banner" style="display:none"></div>
   <div class="hudbox" id="radio"><b>TEAM RÁDIÓ</b><div id="radio-txt">Rádióellenőrzés kész. Jó versenyt, Márk!</div></div>
-  <div class="hudbox" id="minimap"><canvas id="map" width="168" height="128"></canvas></div>
+  <div class="hudbox" id="minimap"><canvas id="map" width="172" height="124"></canvas><div id="maplabel"><span id="map-track">PÁLYA</span><span id="map-lap"></span></div></div>
   <div class="hudbox" id="tyrebox">
     <div>GUMI <b id="h-compound">M</b> · kopás <b id="h-wear">0%</b> · üzemanyag <b id="h-fuel">100%</b></div>
     <div class="tgrid" id="h-tyres"></div>
     <div>Féktárcsa <b id="h-brake-temp">320°C</b> · Sérülés <b id="h-damage">0%</b></div>
   </div>
-  <div class="hudbox" id="telebox">
+  <div class="hudbox" id="telebox" style="display:none">
     <div><b>TELEMETRIA</b> <span style="color:var(--mut)">[T] részletesség</span></div>
     <div style="display:flex;gap:10px;align-items:center"><div id="gdot"><i id="gdot-i"></i></div>
     <div>G-LOAD<br><b id="h-glat">0,0 G</b> oldal<br><b id="h-glon">0,0 G</b> hossz</div></div>
@@ -406,7 +421,7 @@ h2.title span{color:var(--red)}
     <div>FUTÓMŰ-ÚT (BE·BJ·HE·HJ)</div><div class="susp" id="h-susp"><i></i><i></i><i></i><i></i></div>
     <div id="h-sectors">Szektor 1 — · 2 — · 3 —</div>
   </div>
-  <div class="hudbox" id="delta"><small>DELTA A LEGJOBB KÖRHÖZ</small><span id="h-delta">--.---</span></div>
+  <div class="hudbox" id="delta"><small>DELTA A LEGJOBB KÖRHÖZ</small><span id="h-delta">--.---</span><div id="delta-bar"><i id="delta-fill"></i></div></div>
   <div class="hudbox" id="speedbox">
     <div id="rpmbar"><div id="rpmfill"></div></div>
     <span id="gear">N</span> <span id="speed">0<small> km/h</small></span>
@@ -417,7 +432,7 @@ h2.title span{color:var(--red)}
       <span class="flag" id="flag-pit">BOX: B</span>
     </div>
   </div>
-  <div id="toast"></div><div id="stylebox" style="position:absolute;right:18px;top:120px;text-align:right;font-style:italic;font-weight:900;color:#ffb400;text-shadow:0 2px 8px #000;pointer-events:none"></div>
+  <div id="toast"></div><div id="stylebox" style="position:absolute;left:50%;top:66px;transform:translateX(-50%);text-align:center;font-style:italic;font-weight:900;color:#ffb400;text-shadow:0 2px 8px #000;pointer-events:none"></div>
   <div id="count">3</div>
 </div>
 <div id="touch">
@@ -6385,7 +6400,7 @@ function buildRace(){
     if(cfg.glb.root)cfg.glb.root.rotation.y=(cfg.glb.baseRotY||0)+(cfg.glb.flip?Math.PI:0);}
   else visual=buildCar(cfg.car,spec.color,spec.accent,27,true);
   raceGroup.add(visual.group);
-  player={name:"V. Márk",isPlayer:true,visual:visual,spec:spec,pos:gp.pos.clone(),heading:gp.heading,
+  player={name:"V. Márk",isPlayer:true,color:spec.color,visual:visual,spec:spec,pos:gp.pos.clone(),heading:gp.heading,
     vel:new THREE.Vector3(),steer:0,idx:nearestIdx(gp.pos,0),progress:gp.s,prevS:gp.s,lap:1,
     lapStart:0,lastLap:null,bestLap:null,sector:0,sectorStart:0,bestTrace:null,curTrace:[],
     compound:cfg.compound,wear:0,fuel:72,damage:0,ers:.7,drs:false,drsAvail:false,
@@ -6414,7 +6429,7 @@ function buildRace(){
          tailStreak:mkAiStreak(0xff2a1a,7),headStreak:mkAiStreak(0xfff0cd,-7.2)};
     }else v=buildCar(cfg.car,r[1],r[2],3+i*4,false,r[3]);
     raceGroup.add(v.group);
-    const ai={name:r[0],isPlayer:false,visual:v,spec:spec,s:g.s,lat:g.lat,latT:g.lat,
+    const ai={name:r[0],isPlayer:false,color:r[1],compound:["soft","medium","hard"][i%3],visual:v,spec:spec,s:g.s,lat:g.lat,latT:g.lat,
       speed:0,skill:.918+Math.random()*.052,progress:g.s,lap:1,spin:0,react:.12+Math.random()*.5,
       pos:g.pos.clone(),heading:g.heading,finished:false,aggro:.4+Math.random()*.6};
     v.group.position.copy(ai.pos);v.group.rotation.y=ai.heading;v.group.rotation.z=ai.bank||0;
@@ -6899,14 +6914,22 @@ function drawMap(){
     for(const s of samples){mnx=Math.min(mnx,s.x);mxx=Math.max(mxx,s.x);
       mnz=Math.min(mnz,s.z);mxz=Math.max(mxz,s.z);}
     mapBounds={mnx,mxx,mnz,mxz};}
-  const x=mapCtx,W=168,H=128,b=mapBounds;
+  const x=mapCtx,W=$("map").width,H=$("map").height,b=mapBounds;
   const px=v=>8+(v-b.mnx)/(b.mxx-b.mnx)*(W-16),pz=v=>8+(v-b.mnz)/(b.mxz-b.mnz)*(H-16);
   x.clearRect(0,0,W,H);
-  x.strokeStyle="rgba(255,255,255,.85)";x.lineWidth=3;x.beginPath();
-  samples.forEach((s,i)=>{if(i%8)return;const X=px(s.x),Y=pz(s.z);i===0?x.moveTo(X,Y):x.lineTo(X,Y);});
-  x.closePath();x.stroke();
-  for(const e of entries){x.fillStyle=e.isPlayer?"#ffb400":"#dfe7ee";
-    x.beginPath();x.arc(px(e.pos.x),pz(e.pos.z),e.isPlayer?4:2.6,0,7);x.fill();}
+  const trace=(w,col)=>{x.strokeStyle=col;x.lineWidth=w;x.lineJoin="round";x.beginPath();
+    samples.forEach((s,i)=>{if(i%6)return;const X=px(s.x),Y=pz(s.z);i===0?x.moveTo(X,Y):x.lineTo(X,Y);});
+    x.closePath();x.stroke();};
+  trace(7,"rgba(0,0,0,.55)");trace(4.5,"rgba(255,255,255,.92)");trace(1.6,"rgba(255,59,31,.85)");
+  // rajt/cél jel
+  x.fillStyle="#fff";x.fillRect(px(samples[0].x)-3,pz(samples[0].z)-3,6,6);
+  for(const e of entries){if(e.isPlayer)continue;
+    x.fillStyle="#"+((e.color||0xdfe7ee).toString(16).padStart(6,"0"));
+    x.strokeStyle="rgba(0,0,0,.7)";x.lineWidth=1;
+    x.beginPath();x.arc(px(e.pos.x),pz(e.pos.z),3,0,7);x.fill();x.stroke();}
+  if(player){const X=px(player.pos.x),Y=pz(player.pos.z);
+    x.strokeStyle="#ffb400";x.lineWidth=2;x.beginPath();x.arc(X,Y,7,0,7);x.stroke();
+    x.fillStyle="#ffb400";x.beginPath();x.arc(X,Y,3.6,0,7);x.fill();}
 }
 let hudAcc=0;
 function updateHUD(dt){
@@ -6914,7 +6937,7 @@ function updateHUD(dt){
   const p=player;
   $("speed").innerHTML=Math.round(p.kmh)+"<small> km/h</small>";
   $("stylebox").innerHTML=(p.style?"STÍLUS "+p.style+"":"")+(p.driftChain>40?"<br>DRIFT +"+Math.round(p.driftChain):"")+(p.shockT>0?"<br>⚡ SHOCKWAVE":"");
-  $("gear").textContent=p.gear===-1?"R":p.gear;
+  $("gear").textContent=p.gear===-1?"R":p.gear;$("gear").className=p.rpm>.92?"shift":"";
   $("rpmfill").style.width=(p.rpm*100)+"%";
   $("ersfill").style.width=(p.ers*100)+"%";
   const fe=$("flag-ers");fe.textContent=(p.spec.ers?"ERS ":"NITRO ")+Math.round(p.ers*100)+"%";
@@ -6946,14 +6969,23 @@ function updateHUD(dt){
   $("h-pos").textContent="P"+pos;$("h-posof").textContent="/"+entries.length;
   $("h-lap").textContent=Math.min(p.lap,cfg.laps);
   $("h-laptime").textContent="Köridő "+fmtTime(raceT-p.lapStart)+" · Legjobb "+fmtTime(p.bestLap);
-  let tower="";
-  sorted.slice(0,12).forEach((e,i)=>{
+  const chipCol={S:"#ff5a3c",M:"#ffb400",H:"#e8e4da",I:"#37e08b"};
+  const trow=(e,i)=>{
     const gap=i===0?"VEZET":"+"+((sorted[0].progress-e.progress)/Math.max(p.kmh/3.6,18)).toFixed(1);
-    tower+="<div class='"+(e.isPlayer?"me":"")+"'>"+(i+1)+" · "+e.name+"<span class='gap'>"+gap+"</span></div>";});
-  if(pos>12){const e=sorted[pos-1];
-    tower+="<div class='me'>"+pos+" · "+e.name+"<span class='gap'>+"+
-      ((sorted[0].progress-e.progress)/Math.max(p.kmh/3.6,18)).toFixed(1)+"</span></div>";}
+    const lab=COMPOUNDS[e.compound||"medium"].label;
+    return "<div class='trow"+(e.isPlayer?" me":"")+"'><span class='tp'>"+(i+1)+"</span>"+
+      "<span class='tbar2' style='background:#"+((e.color||0xdfe7ee).toString(16).padStart(6,"0"))+"'></span>"+
+      "<span>"+e.name+"</span><span class='chip' style='color:"+chipCol[lab]+"'>"+lab+"</span>"+
+      "<span class='gap'>"+gap+"</span></div>";};
+  let tower="<div class='thead'><span>ÁLLÁS</span><span>"+currentTrack.name.toUpperCase()+"</span></div>";
+  sorted.slice(0,12).forEach((e,i)=>{tower+=trow(e,i);});
+  if(pos>12)tower+=trow(sorted[pos-1],pos-1);
   $("tower").innerHTML=tower;
+  $("h-track").textContent=currentTrack.name+" · "+WEATHERS[cfg.weather].label.split(",")[0];
+  $("map-track").textContent=currentTrack.name.toUpperCase();$("map-track").style.overflow="hidden";$("map-track").style.textOverflow="ellipsis";
+  $("map-lap").textContent="KÖR "+Math.min(p.lap,cfg.laps)+"/"+cfg.laps;
+  {const frac=((p.progress%trackLen)+trackLen)%trackLen/trackLen;
+   $("lapfill").style.width=Math.min(100,((Math.min(p.lap,cfg.laps)-1+frac)/cfg.laps)*100)+"%";}
   $("h-compound").textContent=COMPOUNDS[p.compound].label;
   $("h-wear").textContent=Math.round(p.wear*100)+"%";
   $("h-fuel").textContent=Math.round(p.fuel/72*100)+"%";
@@ -6970,7 +7002,10 @@ function updateHUD(dt){
     const ref=p.bestTrace[p.idx-(p.idx%8)];
     if(ref!=null){const d=(raceT-p.lapStart)-ref;
       deltaTxt=(d>=0?"+":"")+d.toFixed(3);
-      $("h-delta").style.color=d<=0?"#37e08b":"#ff5a3c";}
+      $("h-delta").style.color=d<=0?"#37e08b":"#ff5a3c";
+      const df=$("delta-fill"),w=Math.min(Math.abs(d)/2,1)*50;
+      df.style.background=d<=0?"#37e08b":"#ff5a3c";
+      df.style.left=(d<=0?50-w:50)+"%";df.style.width=w+"%";}
   }
   $("h-delta").textContent=deltaTxt;
   { // telemetria-panel: G-load, fékhő, futómű, szektorok

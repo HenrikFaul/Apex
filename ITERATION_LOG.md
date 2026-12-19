@@ -804,3 +804,45 @@ a chunk-csomag 356 MB / 4621 fájl, deploy előtt érdemes mérlegelni.
   időkép-torony, sebesség/delta panel, minimap a látványterv
   szerint), utána anyagok (aszfalt/fű részlet, paint-glow).
 - Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
+
+## Iteráció 2026-12-19 01:25 — Broadcast HUD (minőségi kapu 5. pont)
+
+- Hiány (baseline screenshot, HUD-dal, 1280×720, quality=medium):
+  a HUD a képernyő 25,6%-át (Singapore bannerrel 27,7%) takarta,
+  a telemetria-panel alapból is látszott, a torony sima szöveglista
+  volt csapat-szín és gumikeverék nélkül, a minimap vékony fehér
+  vonal, a delta csak szám. A korábbi körök screenshotjai a HUD-ot
+  elrejtették, ezért nem látszott a probléma.
+- Javítás (közös rendszer, minden pálya): broadcast-panelstílus
+  (gradiens + piros/amber él, árnyék); időkép-torony ÁLLÁS fejléccel
+  (pályanév), soronként helyezés + csapat-színsáv + név +
+  gumikeverék-chip (S/M/H/I) + gap, játékos-sor kiemelve;
+  posbox pálya/időjárás címkével és kör-progressz sávval;
+  minimap vastagabb hármas vonallal (sötét kontúr/fehér/piros),
+  rajtjel, színes ellenfél-pontok, játékos gyűrűvel, pálya+kör
+  felirat; delta ±2 s-os vizuális sávval; sebességdoboz amber
+  fokozat-chippel (váltásjelzés pirosan rpm>.92); telemetria-panel
+  alapból rejtett ([T] kapcsolja); rádió/minimap/stylebox
+  átfedések megszüntetve; hosszú pályanevek ellipszissel vágva.
+  AI-autók gumikeveréket és színt kaptak a toronyhoz.
+- Teszt: előtte/utána screenshot ugyanarról a nézőpontról
+  (baseline-hud-* vs iter-hud-*, Hungaroring zöld / Monaco városi /
+  Singapore éjszakai, start+mid), konzolhiba 0 mind a 6 képen,
+  node --check OK. HUD-takarás 25,6% → 21,2% (Hungaroring végső mérés;
+  Monaco 22,2–22,3%, Singapore bannerrel 27,7% → 24,0% a
+  chip-padding javítás előtt, utána ~0,9%-kal kevesebb). Megfigyelés: Monaco mid nézőpontban a
+  kamera szikla-geometriába lóg (korábbi hiba, nem HUD).
+- Geometria (külön jelentve): forrás-asset — autók medián
+  133 493 tri (cél ≥2M/autó, ~15x hiány), pályajelenet összesen
+  Hungaroring 445 713 / Monaco 213 946 / Singapore 269 362 tri
+  (cél: milliárdos forrás-assetkönyvtár, nagyságrendekkel alatta).
+  Renderelt tri/frame (egy explicit render-pass, árnyékkal):
+  Hungaroring 483 693–541 925, Monaco 135 220–188 966,
+  Singapore 159 042–171 504; draw call/frame 306–1253.
+- Őszinte pontozás (10-es skála): növényzet 5, fény/árnyék 5,
+  anyagok 4, mezőny/kamera 3, HUD 2→6, geometria-sűrűség 1.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: anyagok (kapu 3. pont — aszfalt/fű
+  részlet, festett aszfalt bloom-fénye túl erős), utána
+  mezőny/kamera (sűrű mezőny, közeli chase, Monaco kamera-kollízió).
+- Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
