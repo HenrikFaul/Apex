@@ -1110,3 +1110,45 @@ regresszió orientáció/GLB/pixel kapukkal, deploy+push (fő agent, cron-iterá
   mezőny/kamera 6, HUD 7, geometria 2. Nem cinematic kész.
 - Következő hiány: screenshot/QA nyugodt gépen, statikus környezet
   merge, geometria-sűrűség, UE5/Nanite.
+
+## Iteráció 2026-12-19 11:35 CET — Statikus környezet-merge (draw call)
+
+- Hiány: statikus (nem instanced) környezet mesh-enként rajzolva;
+  előző kör diagnózisa ~1 750 mesh/frame a jelenetben, draw call
+  Hungaroring 1 159 / Monaco 588 / Singapore 714 (640×360, low,
+  pixelRatio=1, iter-envmerge-before-* = physchunk-after állapot).
+- Javítás (közös rendszer, minden pálya): mergeStaticEnv() a
+  buildEnvironment végén — anyag + attribútum-aláírás + renderOrder +
+  árnyék-flagek + 520 m cella szerint összeolvasztás világ-koordinátába.
+  Kizárva: instanced, átlátszó, többanyagos, animált gyökér
+  (userData.noMerge: óriáskerék, beams, vonat, körhinta, zászlók),
+  élő hivatkozású (floodHeads/floodCones/trackFlags/reflMesh),
+  tükrözött/morph/skinned. Kamera-colliderek az eredeti mesh-eket
+  tartják (collect merge előtt, külső collect őrrel). ?nomergeenv=1
+  kill switch. Patch: hidden_files/iter-envmerge-apply.py.
+- Teszt: node --check OK; headless screenshot Hungaroring (zöld) /
+  Monaco (városi) / Singapore (éjszakai), 640×360, quality=low,
+  pixelRatio=1, iter-envmerge-after-*.png, konzolhiba 0, reqFail 0,
+  vizuális regresszió nincs. Merge mért: Hungaroring 187→24 mesh,
+  Monaco 371→54, Singapore 308→49 (összesen 866→127, -85%),
+  failedGroups 0, camColliders 244/418/384 megmaradt.
+  Draw call utána: 903 / 639 / 716 — Monaco/Singapore közben más
+  körök környezet-bővítése is bekerült (chunkedSystems 38→74/77),
+  ezért a draw call nem tisztán összevethető; a mesh-összeolvasztás
+  a közvetlen bizonyíték. Fizika változatlan: GT3 287,1 /
+  Formula 331,4 / Hyper 340,3 km/h.
+- Geometria (külön jelentve): forrás-asset — autók high medián
+  ~240 000 tri (cél ≥2M/autó, a cél 12%-a, ~8x hiány),
+  pályakörnyezet-census korábbi Hungaroring 1 931 870 / Monaco
+  630 986 tri (cél: milliárdos forrás-assetkönyvtár —
+  nagyságrendekkel alatta, hiány). Renderelt tri/frame (low,
+  640×360, builtin mezőny): Hungaroring 1 718 910, Monaco 319 086,
+  Singapore 294 960. Ebben a körben forrás-geometria nem változott;
+  a merge a sűrítés draw-call költségét csökkenti.
+- Őszinte pontozás (10-es skála): növényzet 5, fény/árnyék 5,
+  anyagok 6, mezőny/kamera 5, HUD 6, geometria-sűrűség 2.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: növényzet/épület sűrűség
+  (kapu 1. és 6. pont, geometry-fix/06: fa 1 360→~2 600,
+  bokor 430→1 200, második skyline-sor), utána UE5/Nanite előkészítés.
+- Godot ág nem változott (böngészős iteráció), újraexport nem kellett.

@@ -369,3 +369,10 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   242→166, Monaco 115→84, Singapore 117→96, konzolhiba 0.
 - pollInput frame-enként egyszer fut (nem fizika-al-lépésenként):
   gáz/fék simítás és shockwave-duplatap frame-pontos.
+
+## 2026-12-19 — Statikus környezet-merge
+
+- A statikus pályakörnyezet anyag+szektor szerint összeolvasztva:
+  Hungaroring 187→24, Monaco 371→54, Singapore 308→49 mesh
+  (animált/élő elemek kizárva, kamera-collider megmarad).
+  Konzolhiba 0, 3 pályán screenshot-tesztelve, ?nomergeenv=1 kapcsoló.
