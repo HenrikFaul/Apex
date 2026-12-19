@@ -1470,9 +1470,11 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   pixelRatio=1. Hungaroring PN ki/be ugyanarról a nézőpontról:
   pixel-diff >8: 0,68%, autó-régióban 2,91%; nagyított crop-on
   repedés/panelhézag-sérülés 0. PN be Monaco (városi) képen is
-  repedésmentes; Singapore (éjszakai) kép ugyanazzal a modellel
-  készült. Screenshot: iter-pn-off-hungaroring.png,
-  iter-pn-pn-{hungaroring,monaco,singapore}.png, konzolhiba 0
+  repedésmentes. Singapore (éjszakai) screenshot SwiftShaderen
+  ~25 perc alatt nem készült el (terhelt gép), a harness leállítva;
+  ugyanaz a GT3-modell, éjszakai ellenőrzés következő körben pótlandó.
+  Screenshot: iter-pn-off-hungaroring.png,
+  iter-pn-pn-{hungaroring,monaco}.png, konzolhiba 0
   (off futás), requestFailed 0.
 - Javítás: PN alapból BE minden autó-asseten, ?tri4x=nopn kapcsolja
   ki. Háromszögszám nem változik (eltolás, nem új geometria).

@@ -6,7 +6,8 @@
   eltolással fut alapból (?tri4x=nopn kikapcsolja): a felezőpontok
   a vertex-normálok görbült felületére kerülnek, kemény élen
   (normál-cos < 0,5) eltolás nélkül.
-- A/B kapu: közeli nézőpont Hungaroring/Monaco/Singapore,
+- A/B kapu: közeli nézőpont Hungaroring/Monaco (Singapore éjszakai kép
+  SwiftShader-időtúllépés miatt következő körben pótlandó),
   repedés 0, pixel-diff 0,68% (autó-régió 2,91%), konzolhiba 0.
   Forrás-census külön: Hungaroring 7 076 126 tri; renderelt/frame
   4 953 986 (PN ki) / 5 025 750 (PN be) tri, low 640×360.
