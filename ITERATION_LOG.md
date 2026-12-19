@@ -1620,3 +1620,46 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   referencia-számolt env dispose pályaváltáskor (__apexEnvDispose).
 - Deploy dpl_95TFxDP9CzaPFou2csR7TTY9ZR4g, végpontok 200.
   Screenshot-kapu Las Vegas/Hungaroring/Miami auto folyamatban.
+
+## Iteráció 2026-12-19 21:08 CET — P0 textúra-cap integráció (kapu 3. pont / memória)
+- Hiány: kész, nem integrált p0-texture patch (polished/12 adaptáció);
+  auto minőségen nem volt osztályonkénti canvas-textúra plafon, a
+  homlokzat/banner/crowd textúrák authored méretben mentek VRAM-ba
+  (fekete képernyő / memória-nyomás egyik oka László gépén).
+- Javítás (közös rendszer, minden pálya): 44 horgonyos patch
+  alkalmazva, előtte a mobil-cap horgony adaptálva (IS_MOBILE 1024-es
+  plafon capTexSize-ban megőrizve). TEX_CAPS/ANISO_CAPS osztályonként
+  (facade/banner/crowd/screen/foliage/livery…), canvasTex authored
+  koordinátában rajzol skálázott kontextussal, facade-aux userData
+  textúrák dispose-a, _kitGeo védelem, InstancedMesh-buffer dispose,
+  __apexTexDispose alias, __apexRenderInfo texQuality/texCount.
+  Modell (p0-texture README): városi canvas-VRAM auto 355,6→192,7 MiB
+  (−46%), low →59,6 MiB; természeti auto 205,4→142,8 MiB (−30%).
+  Párhuzamos kör +2 sora is bent: quality URL/mobil-low már
+  env-építés előtt cfg-be íródik.
+- Teszt: node --check OK, egyetlen záró style tag; screenshot-kapu
+  640×360 low ugyanarról a start-nézőpontról Hungaroring (zöld) /
+  Monaco (városi) / Singapore (éjszakai): 3/3 pass, konzolhiba 0,
+  pageerror 0, failedReq 0. Képek: iter-texcap-before-{hungaroring,
+  las-vegas}.png, iter-texcap-after-{hungaroring,monaco,singapore}.png.
+  A p0-texture egységteszt integrálás után már nem futtatható
+  (már patch-elt fájlon hibával áll le, tervezett viselkedés).
+- Geometria (külön jelentve, ebben a körben változatlan):
+  forrás-asset — játékosautó 233 759 → 935 036 tri (4,000× PN
+  subdivision, cél ≥2M/autó, ~2,1× hiány); jelenet-census legutóbbi:
+  Hungaroring 7 076 126 / Monaco 5 945 144 / Singapore 6 638 854 tri
+  (cél milliárdos forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame (low, 640×360, start, after): Hungaroring
+  8 084 146 / 3 252 call, Monaco 5 231 920 / 3 137, Singapore
+  5 675 130 / 3 642. Textúrák: Hungaroring 245 db.
+- Deploy: dpl_6AnR8tdifQVZMKE7GCVSC9rJkLnC, apex-alpha.vercel.app
+  index/game.js.gz/game6.js.gz/style.css/manifest HTTP 200.
+- Őszinte pontozás (10-es skála): növényzet 5 (pálmalevél lapos,
+  neon-zöld sík Monaco/Singapore képen), fény/árnyék 5, anyagok 6
+  (aszfalt jó, VRAM-plafon most osztályozott), mezőny/kamera 6,
+  HUD 6 (felül még átfedés 640×360-on), geometria-sűrűség 4.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: növényzet alfa-lomb/pálma-anyag
+  (kapu 1. pont), boot-blokk szétterítés (p0-boot jelentés:
+  modul ~20 s + első frame shader-compile), HUD felső átfedés.
+- Godot ág nem változott, újraexport nem kellett.

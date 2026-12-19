@@ -505,3 +505,15 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - HDR env fény/GI, SSAO v2, interior-mapping, PBR autó, nedves aszfalt
   blending, víz/terep/növényzet blending, spray/eső/szikra, tűzijáték.
 - Boot pageerror-javítások (asphaltWD, uCloudCover), hosztolt build 6 rész.
+
+## 2026-12-19 — P0 textúra-cap integráció
+
+- Osztályonkénti canvas-textúra és anizotrópia plafon minden pályán
+  (facade/banner/crowd/screen/foliage/livery), mobil 1024-es plafon
+  megőrizve; facade-aux dispose, InstancedMesh-buffer dispose.
+- Modell: városi canvas-VRAM auto 355,6→192,7 MiB (−46%), low
+  →59,6 MiB. Teszt: screenshot-kapu Hungaroring/Monaco/Singapore
+  3/3 pass, konzolhiba 0; renderelt 8 084 146 / 5 231 920 /
+  5 675 130 tri/frame (low, 640×360), forrás-census külön:
+  7 076 126 / 5 945 144 / 6 638 854 tri.
+- Deploy dpl_6AnR8tdifQVZMKE7GCVSC9rJkLnC, végpontok HTTP 200.
