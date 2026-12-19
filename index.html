@@ -806,7 +806,7 @@ body.lowq #bc-lower{backdrop-filter:none;-webkit-backdrop-filter:none;
 /* ============================================================================
    APEX polished60 15/60 — Garázs VELTRA prezentáció (referencia: R9 GT3 garázs)
    Scope: minden szabály .vg60 alá zárva, meglévő osztályt nem ír felül.
-   Beillesztés: a <style> blokk végére (index.html ~543. sor, </style> elé).
+   Beillesztés: a style blokk végére.
    A játék tokenjeit használja (--red, --amber, --line, --txt, --mut),
    fallback értékekkel, így önálló demóban is működik.
    ========================================================================== */
@@ -4164,7 +4164,7 @@ renderer.outputColorSpace=THREE.SRGBColorSpace;
 const PIXEL_RATIO_CAPS={high:2.5,medium:2.0,auto:2.0,low:1.25}; // legacy A-oldal
 const PIXEL_RATIO_FLOOR=1.25;
 const FPS_GUARD_STEP=0.85;
-const MAX_ANISO=renderer.capabilities.getMaxAnisotropy();
+const MAX_ANISO=Math.min(4,renderer.capabilities.getMaxAnisotropy()); /* P0 cap */
 const MSAA_SAMPLES=Math.min(8,renderer.capabilities.maxSamples||0); // hardver-plafon, 0=őszinte nincs MSAA
 // APEX polished 09/20 — FPS-őr + AA-politika, tiszta logika (v3/02 guard-core
 // paraméterezett változata). Külső hivatkozás nélkül: az apply.mjs ezt a
@@ -4187,11 +4187,11 @@ const MSAA_SAMPLES=Math.min(8,renderer.capabilities.maxSamples||0); // hardver-p
 // kívüli érték a tartomány szélére vágva. A paraméterek csak fpsguard=on
 // mellett hatnak; off módban a legacy számok fixek (tiszta A/B).
 
-const AA_POLICY={
-  high:  {prCap:2.0, ssFloor:1.5,  msaa:4, maxPixels:8294400, shadow:4096, bloom:true},
-  auto:  {prCap:1.75,ssFloor:1.25, msaa:4, maxPixels:4665600, shadow:2048, bloom:true},
-  medium:{prCap:1.5, ssFloor:1.0,  msaa:4, maxPixels:3240000, shadow:2048, bloom:true},
-  low:   {prCap:1.25,ssFloor:1.0,  msaa:2, maxPixels:2073600, shadow:1024, bloom:false},
+const AA_POLICY={ /* P0 2026-12-19: biztonsagos alapertelmezes, fekete kepernyo/memoria utan */
+  high:  {prCap:1.75,ssFloor:1.25, msaa:4, maxPixels:4665600, shadow:2048, bloom:true},
+  auto:  {prCap:1.25,ssFloor:1.0,  msaa:2, maxPixels:2073600, shadow:1024, bloom:true},
+  medium:{prCap:1.25,ssFloor:1.0,  msaa:2, maxPixels:2073600, shadow:1024, bloom:true},
+  low:   {prCap:1.0, ssFloor:1.0,  msaa:0, maxPixels:921600,  shadow:512,  bloom:false},
 };
 const FPS_GUARD={windowSec:2,downFps:50,hardFps:32,upFps:57,upWindows:3,
   upMinPredicted:52,prStep:0.85,prFloor:0.6,featureStages:3};
@@ -4993,7 +4993,7 @@ function setupComposer(){
   const rt=new THREE.WebGLRenderTarget(innerWidth,innerHeight,{type:THREE.HalfFloatType,
     samples:FPS_GUARD_AB==="off"?MSAA_SAMPLES:
       Math.min((AA_POLICY[cfg.quality]??AA_POLICY.auto).msaa,MSAA_SAMPLES)});
-  const ssaoWanted=new URLSearchParams(location.search).get("ssao")!=="0";
+  const ssaoWanted=(cfg.quality==="high"||new URLSearchParams(location.search).get("ssao")==="1")&&new URLSearchParams(location.search).get("ssao")!=="0"; /* P0: SSAO csak high/kapcsolo */
   if(ssaoWanted){rt.depthTexture=new THREE.DepthTexture(innerWidth,innerHeight);
     rt.depthTexture.type=THREE.UnsignedInt248Type;}
   composer=new EffectComposer(renderer,rt);
@@ -23061,11 +23061,32 @@ function bakeVertexSplat(geometry, presetName = "nature", opts = {}) {
 return {patchTerrainMaterial,patchRockMaterial,makeTalusAprons};
 })();
 
+function disposeEnvGroupP0(oldGroup){ /* P0: referencia-szamolt dispose palyavaltaskor */
+  if(!oldGroup)return;
+  try{
+    const keepGeo=new Set(),keepMat=new Set(),keepTex=new Set();
+    const collect=(root,geo,mat,tex)=>{root.traverse(o=>{
+      if(o.geometry)geo.add(o.geometry);
+      const ms=Array.isArray(o.material)?o.material:(o.material?[o.material]:[]);
+      for(const m of ms){mat.add(m);
+        for(const k in m){const v=m[k];if(v&&v.isTexture)tex.add(v);}
+        if(m.uniforms)for(const k in m.uniforms){const v=m.uniforms[k]&&m.uniforms[k].value;if(v&&v.isTexture)tex.add(v);}}
+    });};
+    scene.traverse(o=>{if(o!==oldGroup&&!oldGroup.children.includes(o))return;});
+    collect(scene,keepGeo,keepMat,keepTex); /* scene mar nem tartalmazza oldGroup-ot hivas elott eltavolitva */
+    const geo=new Set(),mat=new Set(),tex=new Set();collect(oldGroup,geo,mat,tex);
+    let dg=0,dm=0,dt2=0;
+    for(const g of geo)if(!keepGeo.has(g)){g.dispose();dg++;}
+    for(const t of tex)if(!keepTex.has(t)){t.dispose();dt2++;}
+    for(const m of mat)if(!keepMat.has(m)){m.dispose();dm++;}
+    window.__apexEnvDispose={geo:dg,mat:dm,tex:dt2};
+  }catch(e){window.__apexEnvDispose={error:String(e&&e.message||e)};}
+}
 function buildEnvironment(){
   perf29ResetChunks();perf29ForceShadow(); // sprint40/29
   asphaltWD.setRoadWidth(ROAD_W);
   cinematicAnims.length=0;
-  scene.remove(envGroup);
+  const _oldEnv=envGroup;scene.remove(envGroup);disposeEnvGroupP0(_oldEnv);
   envGroup=new THREE.Group();scene.add(envGroup);
   const def=currentTrack,kind=trackEnvKind(def);
   const c=new THREE.Vector3();
@@ -26061,9 +26082,9 @@ function mergeCarMeshes(wrap,root,found,pivots,label){
 const CAR_TRI4X=(()=>{
   const q=(typeof location!=="undefined"&&location.search)||"";
   return {
-    enabled:!/tri4x=0/.test(q),
-    applyLod:!/tri4x=high/.test(q),
-    pn:!/tri4x=nopn/.test(q), /* 2026-12-19 PN A/B: repedes nelkul 3 palyan, alapbol BE; ?tri4x=nopn ki */
+    enabled:/tri4x=(1|high|pn|lod)/.test(q), /* P0: tri4x alapbol KI, csak kapcsoloval */
+    applyLod:/tri4x=lod/.test(q),
+    pn:/tri4x=pn/.test(q),
     pnMinCos:0.5,    /* él két végpont normáljának cos-a ez alatt: nincs PN-eltolás (kemény él) */
     pnMaxDisp:0.12   /* PN-eltolás plafonja az élhossz arányában */
   };
@@ -26897,15 +26918,15 @@ const CAR_LOD={
      Eddig az AI high-távolsága effektíve 0 m volt. */
   byQuality:{
     high:  {enter:120,exit:150,maxHigh:6},
-    auto:  {enter:90, exit:115,maxHigh:4},
-    medium:{enter:90, exit:115,maxHigh:4},
-    low:   {enter:55, exit:75, maxHigh:2}
+    auto:  {enter:70, exit:90, maxHigh:2}, /* P0 */
+    medium:{enter:70, exit:90, maxHigh:2},
+    low:   {enter:45, exit:60, maxHigh:1}
   },
   prewarmFactor:1.7,     /* high parse indítása enter*1.7-nél, hogy váltáskor kész legyen */
   evalEvery:0.25,        /* s — LOD-kiértékelés üteme, nem minden frame */
   shadowOffDist:200,     /* árnyék-kamera ±70 m a játékos körül; ezen túl castShadow felesleges */
   hideDist:1200,         /* köd vége 1500 m; 1200 fölött az autó már nem olvasható */
-  maxParsedHigh:8        /* LRU: ennyi high bound marad parse-olva (geometria klónok közt osztott) */
+  maxParsedHigh:4 /* P0 LRU */        /* LRU: ennyi high bound marad parse-olva (geometria klónok közt osztott) */
 };
 function carLodCfg(){
   const base=CAR_LOD.byQuality[cfg.quality]||CAR_LOD.byQuality.auto;
@@ -27289,8 +27310,9 @@ function startPreload(force){
   st.currentCat=currentCategory();
   const conn=navigator.connection;
   st.saveData=!!(conn&&conn.saveData);
-  const cats=st.saveData?MODEL_CATS.filter(c=>c.key===st.currentCat):MODEL_CATS;
-  for(const kind of["lod","high"])
+  const fullPreload=location.search.includes("preload=full");
+  const cats=fullPreload&&!st.saveData?MODEL_CATS:MODEL_CATS.filter(c=>c.key===st.currentCat);
+  for(const kind of(fullPreload?["lod","high"]:["lod"])) /* P0: alapbol csak aktualis kategoria LOD */
     for(const cat of cats)
       for(const m of cat.models)
         st.queue.push({cat:cat,m:m,kind:kind});
@@ -27298,7 +27320,7 @@ function startPreload(force){
   st.lodTotal=st.queue.filter(t=>t.kind==="lod").length;
   prioritizePreload();
   updatePreloadUI();
-  const workers=Array.from({length:3},()=>preloadWorker());
+  const workers=Array.from({length:location.search.includes("preload=full")?3:1},()=>preloadWorker());
   Promise.all(workers).then(()=>{
     st.complete=true;updatePreloadUI();
     buildF1Cards();buildGT3Cards();buildExtraCards();

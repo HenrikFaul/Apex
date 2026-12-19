@@ -1557,3 +1557,66 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Screenshot-kapu: Miami kétszer waitApex timeout pageerrorral (fent javítva),
   harmadik futás folyamatban. Vizuális kész állapot screenshot nélkül NEM
   jelenthető; pontozás a kapu után frissítendő. Nem cinematic kész.
+
+## Iteráció 2026-12-19 20:30 CET — UE5 AI sebességprofil + SSAO fekete-jelenet lelet
+- Állapot: párhuzamos P0 javítás fut a főmenü nyers CSS-szivárgására
+  (.vg60 szabályok szövegként, László 20:19-es screenshotja) és
+  screenshot-kapu (las-vegas/hungaroring/miami) is megy, load ~7-11,
+  ezért ez a kör index/deploy/push érintése nélkül az UE5-ágon dolgozott.
+  Élő oldal ellenőrzés: apex-alpha.vercel.app index/style.css/
+  game.js.gz/game6.js.gz/manifest cache-bypass HTTP 200 mind.
+- LELET (következő kör P0-ja): SSAO bekapcsolva fekete jelenet —
+  iter-ssao-after-hungaroring.png és iter-ssao-diag-on1/on3.png
+  azonos hash (5a2ce997…), csak HUD látszik, 3D fekete; diag-off
+  eltér. A polished60 SSAO v2 integráció screenshot-kapuja így
+  NEM ment át, amíg ez nincs javítva (depth-texture/composer sorrend
+  gyanú). Fény/árnyék pont ezért nem emelhető.
+- Javítás (UE5 tananyag: spline AI): minden spline-pontra
+  ai_target_speed_kmh (görbületből, a_lat 15,5 m/s², v_max 286,6
+  km/h a mért GT3-végsebességből), ai_lookahead_m sebességfüggően
+  (8–55 m, tananyag-alap 500 cm), ai_braking jelölés; fék- (13
+  m/s²) és gyorsítási (7,5 m/s²) korlát zárt hurkon iterálva.
+  BP_CarAI: Delta Rotator → Map Range -90..90 → -1..1 kormányzás,
+  gáz/fék a célsebesség-hibából, nem állandó 0,5.
+  Fájlok: apex-ue5/Tracks/convert_tracks_to_ue5.py + 4 spline JSON,
+  szinkronizálva apex-motorsport-repo/ue5/Tracks alá.
+  Patch: hidden_files/iter-ue5-ai-apply.py.
+- Teszt: convert + validate_tracks.py mind a 4 pályán figyelmeztetés
+  nélkül zöld; új AI-kapu: féktáv-sértés 0 (legrosszabb szükséges
+  lassulás 13,04–13,07 m/s² ≈ korlát), köridő-konzisztencia OK.
+  Profilok: Miami 116–287 km/h, átl. 245, 8 féktáv, kör ~84,5 s;
+  Qiddiya 125–287, átl. 259, 7 féktáv, ~104,9 s; Singapore
+  110–287, átl. 221, 9 féktáv, ~86,1 s; Suzuka 111–287, átl. 241,
+  9 féktáv, ~91,9 s. Caveat: greybox-sugarak (min 60–77 m, nincs
+  hajtű), ezért a min. kanyarsebesség és köridő optimista;
+  UE-ben kézi ívfinomítás után újra kell számolni.
+- Geometria (külön jelentve, ebben a körben változatlan):
+  forrás-asset — játékosautó 233 759 → 935 036 tri (4,000× PN
+  subdivision, cél ≥2M/autó, ~2,1× hiány); jelenet-census
+  Hungaroring 7 076 126 / Monaco 5 945 144 / Singapore 6 638 854
+  tri (cél milliárdos forrás-assetkönyvtár — nagyságrendekkel
+  alatta). Renderelt tri/frame (low, 640×360, legutóbbi mérés):
+  4 667 980 / 7 072 776 / 7 406 816.
+- Őszinte pontozás (10-es skála, változatlan): növényzet 6,
+  fény/árnyék 5 (SSAO fekete-jelenet lelet miatt nem emelhető),
+  anyagok 6, mezőny/kamera 6, HUD 6, geometria-sűrűség 4.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: SSAO fekete-jelenet javítása +
+  3 pályás screenshot-kapu, főmenü CSS-szivárgás lezárása
+  (párhuzamos P0), utána növényzet alfa-lomb (kapu 1. pont).
+- Godot ág nem változott, újraexport nem kellett.
+
+## 2026-12-19 P0 javítás (20:13-20:19 CET László fotói)
+- Gyökérok menü: garázs CSS kommentben literális záró style tag volt,
+  ez kiszakította a style blokkot, nyers .vg60 CSS ömlött a menübe és
+  a hosztolt style.css csonka volt (45 371 B -> javítás után 58 268 B,
+  root 39 455 -> 26 518 B). Javítva, egyetlen záró style tag maradt.
+- Memória/fekete képernyő: auto DPR plafon 1,75->1,25, MSAA 4->2,
+  pixelszám 4,67->2,07 Mpx, shadow 2048->1024, low MSAA 0/shadow 512,
+  SSAO csak high vagy kapcsolóval, tri4x alapból KI (kapcsolóval),
+  preload alapból csak aktuális kategória LOD 1 workerrel (full kapcsoló),
+  AI high slot auto 4->2, LRU 8->4, anizotrópia cap 4.
+- Dispose: buildEnvironment eddig csak scene.remove-ot hívott;
+  referencia-számolt env dispose pályaváltáskor (__apexEnvDispose).
+- Deploy dpl_95TFxDP9CzaPFou2csR7TTY9ZR4g, végpontok 200.
+  Screenshot-kapu Las Vegas/Hungaroring/Miami auto folyamatban.
