@@ -1,0 +1,262 @@
+{
+  "note_hu": "APEX UE5 pályapresetek (2026-12-19). Kiinduló értékek László Windows/RTX gépére; FPS és renderelt háromszög csak ott mérhető. source_tris_budget = forrás-asset könyvtár-cél (Nanite), nem renderelt érték. Csak licencelt/saját asset; EA/Codemasters ERP mod és rippelt Asphalt/Sochi/Qiddiya EGO asset tilos.",
+  "common": {
+    "engine": "UE 5.6, DX12",
+    "nanite": {
+      "project_enabled": true,
+      "max_pixels_per_edge": {
+        "cinematic": 1.0,
+        "quality": 1.0,
+        "performance": 2.0
+      }
+    },
+    "lumen": {
+      "gi_method": 1,
+      "reflection_method": 1,
+      "reflections_max_roughness_to_trace": {
+        "cinematic": 0.4,
+        "quality": 0.4,
+        "performance": 0.25
+      },
+      "surface_cache_card_texel_density_scale": {
+        "cinematic": 100,
+        "quality": 100,
+        "performance": 50
+      }
+    },
+    "vsm": {
+      "enable": 1,
+      "clipmap_levels": {
+        "cinematic": 6,
+        "quality": 6,
+        "performance": 4
+      },
+      "max_physical_pages": {
+        "cinematic": 6144,
+        "quality": 4096,
+        "performance": 2048
+      }
+    },
+    "anti_aliasing": "TSR (r.AntiAliasingMethod=4), Screen % 100/100/75-85",
+    "volumetric_fog": {
+      "grid_pixel_size": {
+        "cinematic": 8,
+        "quality": 8,
+        "performance": 16
+      },
+      "grid_size_z": {
+        "cinematic": 128,
+        "quality": 128,
+        "performance": 64
+      }
+    },
+    "streaming_pool_size_mb": {
+      "cinematic": 8192,
+      "quality": 6000,
+      "performance": 4096
+    },
+    "road_mesh": "Spline Mesh 10 m szegmens szerkesztéshez; build: 250 m darabokban sütve, Nanite, egyszerűsített collision",
+    "hlod": "Nanite proxy / merged simplification; városi tömb HLOD proxy 800 m-en túl",
+    "doc": "Docs/Tracks/00_KOZOS_PRESET_NANITE_LUMEN_VSM_WP.md"
+  },
+  "tracks": {
+    "qiddiya": {
+      "level": "L_Qiddiya",
+      "time_of_day": "éjszaka, nedves",
+      "cell_cm": 25600,
+      "loading_cm": 76800,
+      "landscape_km": [
+        4,
+        4
+      ],
+      "data_layers": [
+        "DL_Track",
+        "DL_Landmarks",
+        "DL_NightFX",
+        "DL_Crowd"
+      ],
+      "lumen_fg_quality": 2.0,
+      "vsm_max_physical_pages": 6144,
+      "view_distance_scale": 1.2,
+      "fog_density": [
+        0.01,
+        0.01
+      ],
+      "asphalt_roughness": [
+        0.2,
+        0.3
+      ],
+      "puddle_roughness": 0.05,
+      "clear_coat": 0.35,
+      "grip_factor": 0.85,
+      "real_spotlights_approx": 35,
+      "doc": "Docs/Tracks/QIDDIYA.md",
+      "length_target_m": 7200.0,
+      "spline_points": 288,
+      "checkpoints": 14,
+      "track_width_m": 14.0,
+      "bounds_size_m": [
+        1653.7,
+        2400.0,
+        45.3
+      ],
+      "min_radius_m": 77.4,
+      "min_radius_at_m": 7175,
+      "max_yaw_change_deg_per_25m": 18.5,
+      "max_yaw_change_delta_deg": 7.9,
+      "landmark_count": 5,
+      "landmark_source_tris_budget_total": 255000000,
+      "landmarks_file": "Tracks/landmarks.json",
+      "spline_file": "Tracks/qiddiya_spline.json"
+    },
+    "singapore": {
+      "level": "L_Singapore",
+      "time_of_day": "éjszaka, nedves",
+      "cell_cm": 12800,
+      "loading_cm": 51200,
+      "landscape_km": [
+        3,
+        3
+      ],
+      "data_layers": [
+        "DL_Track",
+        "DL_City",
+        "DL_Landmarks",
+        "DL_NightFX",
+        "DL_Crowd"
+      ],
+      "lumen_fg_quality": 2.0,
+      "vsm_max_physical_pages": 6144,
+      "view_distance_scale": 1.0,
+      "fog_density": [
+        0.012,
+        0.015
+      ],
+      "asphalt_roughness": [
+        0.15,
+        0.28
+      ],
+      "puddle_roughness": 0.05,
+      "clear_coat": 0.4,
+      "grip_factor": 0.82,
+      "real_spotlights_approx": 45,
+      "doc": "Docs/Tracks/SINGAPORE.md",
+      "length_target_m": 4940.0,
+      "spline_points": 198,
+      "checkpoints": 10,
+      "track_width_m": 11.0,
+      "bounds_size_m": [
+        1267.9,
+        1682.0,
+        4.0
+      ],
+      "min_radius_m": 59.7,
+      "min_radius_at_m": 2545,
+      "max_yaw_change_deg_per_25m": 23.9,
+      "max_yaw_change_delta_deg": 10.1,
+      "landmark_count": 7,
+      "landmark_source_tris_budget_total": 166500000,
+      "landmarks_file": "Tracks/landmarks.json",
+      "spline_file": "Tracks/singapore_spline.json"
+    },
+    "miami": {
+      "level": "L_Miami",
+      "time_of_day": "aranyóra, száraz",
+      "cell_cm": 12800,
+      "loading_cm": 51200,
+      "landscape_km": [
+        3.5,
+        3.5
+      ],
+      "data_layers": [
+        "DL_Track",
+        "DL_City",
+        "DL_Nature",
+        "DL_Landmarks",
+        "DL_Crowd"
+      ],
+      "lumen_fg_quality": 1.5,
+      "vsm_max_physical_pages": 4096,
+      "view_distance_scale": 1.0,
+      "fog_density": [
+        0.005,
+        0.005
+      ],
+      "asphalt_roughness": [
+        0.5,
+        0.65
+      ],
+      "puddle_roughness": null,
+      "clear_coat": 0.0,
+      "grip_factor": 1.0,
+      "real_spotlights_approx": 0,
+      "doc": "Docs/Tracks/MIAMI.md",
+      "length_target_m": 5412.0,
+      "spline_points": 216,
+      "checkpoints": 11,
+      "track_width_m": 11.0,
+      "bounds_size_m": [
+        1478.2,
+        1693.3,
+        6.2
+      ],
+      "min_radius_m": 67.3,
+      "min_radius_at_m": 5262,
+      "max_yaw_change_deg_per_25m": 21.3,
+      "max_yaw_change_delta_deg": 12.4,
+      "landmark_count": 5,
+      "landmark_source_tris_budget_total": 240000000,
+      "landmarks_file": "Tracks/landmarks.json",
+      "spline_file": "Tracks/miami_spline.json"
+    },
+    "suzuka": {
+      "level": "L_Suzuka",
+      "time_of_day": "aranyóra, száraz",
+      "cell_cm": 25600,
+      "loading_cm": 64000,
+      "landscape_km": [
+        3.5,
+        3.5
+      ],
+      "data_layers": [
+        "DL_Track",
+        "DL_Nature",
+        "DL_Landmarks",
+        "DL_Crowd"
+      ],
+      "lumen_fg_quality": 1.5,
+      "vsm_max_physical_pages": 4096,
+      "view_distance_scale": 1.1,
+      "fog_density": [
+        0.006,
+        0.006
+      ],
+      "asphalt_roughness": [
+        0.52,
+        0.68
+      ],
+      "puddle_roughness": null,
+      "clear_coat": 0.0,
+      "grip_factor": 1.0,
+      "real_spotlights_approx": 0,
+      "doc": "Docs/Tracks/SUZUKA.md",
+      "length_target_m": 5807.0,
+      "spline_points": 232,
+      "checkpoints": 12,
+      "track_width_m": 13.0,
+      "bounds_size_m": [
+        1094.0,
+        1863.8,
+        16.2
+      ],
+      "min_radius_m": 61.4,
+      "min_radius_at_m": 1427,
+      "max_yaw_change_deg_per_25m": 23.4,
+      "max_yaw_change_delta_deg": 9.0,
+      "landmark_count": 5,
+      "landmark_source_tris_budget_total": 118000000,
+      "landmarks_file": "Tracks/landmarks.json",
+      "spline_file": "Tracks/suzuka_spline.json"
+    }
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "ai": {
+    "brake_from_curvature": "v_cel = sqrt(mu*g*radius_m); radius a spline_points radius_m mezőjéből, féktáv előrenézéssel",
+    "course_test_mode": "Abszolut 500 Nm / 3500 RPM korlat (tananyag sablonautó), csak teszt; eles mezonyben relativ skalazas",
+    "difficulty_scaling": "Ugyesseg 0..1 -> MaxTorque x(0.72+0.28*u), MaxRPM x(0.80+0.20*u), gazplafon 0.5+0.5*u (AApexVehiclePawn::SzamolAIHangolas)",
+    "example_skill_0_85": {
+      "F1": {
+        "max_rpm": 14550,
+        "max_torque_nm": 766
+      },
+      "GT3": {
+        "max_rpm": 8245,
+        "max_torque_nm": 623
+      },
+      "Hypercar": {
+        "max_rpm": 9215,
+        "max_torque_nm": 862
+      },
+      "NASCAR": {
+        "max_rpm": 8730,
+        "max_torque_nm": 958
+      },
+      "Street": {
+        "max_rpm": 6790,
+        "max_torque_nm": 431
+      },
+      "rpm_scale": 0.97,
+      "throttle_cap": 0.925,
+      "torque_scale": 0.958
+    },
+    "lookahead_base_cm": 500,
+    "lookahead_max_cm": 4500,
+    "lookahead_speed_scale_cm_per_kmh": 18,
+    "note": "Sebességfüggő lookahead és görbület-alapú fék a tananyag fix 500 cm / állandó 0.5 gáz APEX-bővítése",
+    "steering_map_deg": [
+      -90,
+      90
+    ],
+    "steering_output": [
+      -1,
+      1
+    ],
+    "throttle_base": 0.5
+  },
+  "classes": {
+    "F1": {
+      "brake_torque_nm": 4200,
+      "com_height_cm": 28,
+      "diff_type": "limited_slip",
+      "downforce_coefficient": 3.0,
+      "drag_coefficient": 0.55,
+      "drs": true,
+      "drs_downforce_scale": 0.6,
+      "drs_drag_scale": 0.55,
+      "drs_min_speed_kmh": 120,
+      "ers": true,
+      "ers_capacity_mj": 4.0,
+      "ers_power_kw": 120,
+      "ers_regen_kw": 120,
+      "final_drive": 3.4,
+      "gear_ratios": [
+        3.1,
+        2.4,
+        1.9,
+        1.55,
+        1.3,
+        1.1,
+        0.95,
+        0.82
+      ],
+      "handbrake_torque_nm": 0,
+      "idle_rpm": 4000,
+      "mass_kg": 798,
+      "max_rpm": 15000,
+      "max_steer_deg_high_speed": 7,
+      "max_steer_deg_low_speed": 24,
+      "max_torque_nm": 800,
+      "nitro": false,
+      "nitro_power_kw": 0,
+      "pit_limiter_kmh": 80,
+      "shift_time_s": 0.05,
+      "suspension_damping_ratio": 0.85,
+      "suspension_stiffness_n_m": 180000,
+      "target_peak_power_kw": 560,
+      "target_top_speed_kmh": 350,
+      "tire_friction_absolute": 2.5,
+      "tire_friction_scale": 1.25
+    },
+    "GT3": {
+      "brake_torque_nm": 3200,
+      "com_height_cm": 38,
+      "diff_type": "limited_slip",
+      "downforce_coefficient": 1.8,
+      "drag_coefficient": 0.42,
+      "drs": false,
+      "ers": false,
+      "ers_power_kw": 0,
+      "final_drive": 3.6,
+      "gear_ratios": [
+        2.9,
+        2.1,
+        1.65,
+        1.35,
+        1.12,
+        0.95
+      ],
+      "handbrake_torque_nm": 0,
+      "idle_rpm": 1200,
+      "mass_kg": 1300,
+      "max_rpm": 8500,
+      "max_steer_deg_high_speed": 10,
+      "max_steer_deg_low_speed": 32,
+      "max_torque_nm": 650,
+      "nitro": false,
+      "nitro_power_kw": 0,
+      "pit_limiter_kmh": 60,
+      "shift_time_s": 0.08,
+      "suspension_damping_ratio": 0.75,
+      "suspension_stiffness_n_m": 120000,
+      "target_peak_power_kw": 410,
+      "target_top_speed_kmh": 290,
+      "tire_friction_absolute": 2.2,
+      "tire_friction_scale": 1.1
+    },
+    "Hypercar": {
+      "brake_torque_nm": 3800,
+      "com_height_cm": 32,
+      "diff_type": "limited_slip",
+      "downforce_coefficient": 2.2,
+      "drag_coefficient": 0.38,
+      "drs": false,
+      "ers": true,
+      "ers_capacity_mj": 3.0,
+      "ers_power_kw": 200,
+      "ers_regen_kw": 150,
+      "final_drive": 3.3,
+      "gear_ratios": [
+        3.0,
+        2.3,
+        1.8,
+        1.45,
+        1.2,
+        1.0,
+        0.85
+      ],
+      "handbrake_torque_nm": 0,
+      "idle_rpm": 1400,
+      "mass_kg": 1030,
+      "max_rpm": 9500,
+      "max_steer_deg_high_speed": 8,
+      "max_steer_deg_low_speed": 28,
+      "max_torque_nm": 900,
+      "nitro": false,
+      "nitro_power_kw": 0,
+      "pit_limiter_kmh": 60,
+      "shift_time_s": 0.06,
+      "suspension_damping_ratio": 0.8,
+      "suspension_stiffness_n_m": 140000,
+      "target_peak_power_kw": 500,
+      "target_top_speed_kmh": 330,
+      "tire_friction_absolute": 2.36,
+      "tire_friction_scale": 1.18
+    },
+    "NASCAR": {
+      "brake_torque_nm": 2800,
+      "com_height_cm": 42,
+      "diff_type": "locked",
+      "downforce_coefficient": 0.9,
+      "drag_coefficient": 0.45,
+      "drs": false,
+      "ers": false,
+      "ers_power_kw": 0,
+      "final_drive": 3.8,
+      "gear_ratios": [
+        2.6,
+        1.9,
+        1.45,
+        1.12,
+        0.95
+      ],
+      "handbrake_torque_nm": 0,
+      "idle_rpm": 1500,
+      "mass_kg": 1500,
+      "max_rpm": 9000,
+      "max_steer_deg_high_speed": 9,
+      "max_steer_deg_low_speed": 30,
+      "max_torque_nm": 1000,
+      "nitro": false,
+      "nitro_power_kw": 0,
+      "pit_limiter_kmh": 60,
+      "shift_time_s": 0.1,
+      "suspension_damping_ratio": 0.7,
+      "suspension_stiffness_n_m": 90000,
+      "target_peak_power_kw": 500,
+      "target_top_speed_kmh": 320,
+      "tire_friction_absolute": 2.0,
+      "tire_friction_scale": 1.0
+    },
+    "Street": {
+      "brake_torque_nm": 2200,
+      "com_height_cm": 48,
+      "diff_type": "open",
+      "downforce_coefficient": 0.5,
+      "drag_coefficient": 0.32,
+      "drs": false,
+      "ers": false,
+      "ers_power_kw": 0,
+      "final_drive": 3.9,
+      "gear_ratios": [
+        3.4,
+        2.2,
+        1.55,
+        1.18,
+        0.94,
+        0.78
+      ],
+      "handbrake_torque_nm": 1800,
+      "idle_rpm": 900,
+      "mass_kg": 1450,
+      "max_rpm": 7000,
+      "max_steer_deg_high_speed": 12,
+      "max_steer_deg_low_speed": 36,
+      "max_torque_nm": 450,
+      "nitro": true,
+      "nitro_capacity_mj": 0.44,
+      "nitro_power_kw": 110,
+      "pit_limiter_kmh": 60,
+      "shift_time_s": 0.12,
+      "suspension_damping_ratio": 0.65,
+      "suspension_stiffness_n_m": 70000,
+      "target_peak_power_kw": 260,
+      "target_top_speed_kmh": 270,
+      "tire_friction_absolute": 1.84,
+      "tire_friction_scale": 0.92
+    }
+  },
+  "note": "APEX Chaos Vehicles preset — egyetlen futasideju forras a C++ (Source/ApexMotorsport/ApexVehiclePawn.cpp GetOsztalyPreset); ez a JSON annak gepi tukre, elteres eseten a C++ az iranyado. Core ertekek (MaxTorque/MaxRPM/tomeg/aero) valtozatlanok; NASCAR Next Gen 5 fokozat, felfuggesztes-merevseg az AssetPipeline realisabb ertekeire egysegesitve (70-180 kN/m), gumi abszolut FrictionMultiplier = relativ skala x2.0. Kerek/valto/felfuggesztes mezok Blueprint/DataAsset (WheelClass/TransmissionSetup) beallitasi terv; C++ kozvetlenul motort/tomeget/aerot/DRS/ERS/nitro/boxlimitert alkalmaz. GPU-s editorban merendo/hangolando, nem igazolt fizika. Tananyag-alap: AI throttle 0.5, Max Torque 500 / Max RPM 3500 teszt, lookahead 500 cm, Map Range -90..90 -> -1..1, Delta Rotator relativ szog.",
+  "physics": {
+    "gravity_z_cm_s2": -980,
+    "max_substep_delta_time_s": 0.016667,
+    "max_substeps": 6,
+    "note": "DefaultEngine.ini PhysicsSettings; 60 Hz fizika 6 substeppel = 360 Hz kerékszimuláció felső korlát, nem 1000 Hz ígéret",
+    "substepping": true
+  },
+  "track_surface": {
+    "miami": {
+      "ai_throttle_cap": 1.0,
+      "grip_factor": 1.0,
+      "spray": "NS_Dust padkáról",
+      "surface": "száraz aszfalt aranyóra"
+    },
+    "qiddiya": {
+      "ai_throttle_cap": 0.9,
+      "grip_factor": 0.85,
+      "spray": "NS_TireSpray",
+      "surface": "nedves aszfalt éjszaka, emelt Blade"
+    },
+    "singapore": {
+      "ai_throttle_cap": 0.88,
+      "grip_factor": 0.82,
+      "spray": "NS_TireSpray kötelező",
+      "surface": "nedves utcai aszfalt éjszaka"
+    },
+    "suzuka": {
+      "ai_throttle_cap": 1.0,
+      "grip_factor": 1.0,
+      "spray": "NS_Dust + NS_Petals",
+      "surface": "száraz aszfalt aranyóra, kavicságy"
+    }
+  }
+}

@@ -5047,8 +5047,8 @@ function buildCityEnv(def,kind){
   // pálmafák
   if(desert||harbor||kind==="city"){
     const palmSpots=[];
-    for(let i=0;i<N;i+=13)for(const sgn of[-1,1]){
-      if(r()<.45)continue;
+    for(let i=0;i<N;i+=10)for(const sgn of[-1,1]){
+      if(r()<.38)continue;
       const p=samples[i].clone().addScaledVector(sides[i],sgn*(ROAD_W/2+6.5+r()*7));
       palmSpots.push({p,y:samples[i].y,s:.8+r()*.55,rot:r()*6.28});}
     const palmTrunkGeo=new THREE.CylinderGeometry(.14,.24,6.4,12);
@@ -5072,11 +5072,11 @@ function buildCityEnv(def,kind){
       dummy.scale.set(t.s,t.s,t.s);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);},
       {pad:12,cell:430,name:"palmTrunks"});
     const frondList=[];
-    palmList.forEach(t=>{for(let k=0;k<12;k++)
+    palmList.forEach(t=>{for(let k=0;k<14;k++)
       frondList.push({x:t.x,y:t.y+6.5*t.s,z:t.z,s:t.s,rot:t.rot,k:k});});
     chunkedInst(frondGeo,frondMat,frondList,(t,i,m)=>{
       dummy.position.set(t.x,t.y,t.z);
-      dummy.rotation.set((t.k%2)*.14,t.rot+t.k*Math.PI*2/12,(t.k%3)*.07);
+      dummy.rotation.set((t.k%2)*.14,t.rot+t.k*Math.PI*2/14,(t.k%3)*.07);
       dummy.scale.setScalar(t.s);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);},
       {shadow:false,pad:14,cell:430,name:"palmFronds"});
     envStats.palms=palmList.length;
@@ -5696,21 +5696,21 @@ function ridgeRing(radius,baseH,varH,color,seed){
     return true;};
   // Erdősávok a pálya mentén, szektoronként változó sűrűséggel
   const ph1=tr()*6.28,ph2=tr()*6.28;
-  for(let sPos=0;sPos<trackLen;sPos+=3.6){
+  for(let sPos=0;sPos<trackLen;sPos+=2.7){
     const dens=.5+.5*Math.sin(sPos/trackLen*Math.PI*4+ph1)*Math.sin(sPos/trackLen*Math.PI*2+ph2);
     for(const sgn of[-1,1]){
-      if(tr()>0.36+dens*.58)continue;
-      const off=34+Math.pow(tr(),1.55)*135;
+      if(tr()>0.28+dens*.62)continue;
+      const off=30+Math.pow(tr(),1.9)*128;
       const sm=sampleAt(sPos+(tr()-.5)*14);
-      addSpot(sm.pos.x+sm.side.x*sgn*off,sm.pos.z+sm.side.z*sgn*off,off<88?0:1);
-      if(tr()<.46+dens*.44){ // második sor a sáv mögött
-        const off2=off+16+tr()*46;
+      addSpot(sm.pos.x+sm.side.x*sgn*off,sm.pos.z+sm.side.z*sgn*off,off<95?0:1);
+      if(tr()<.55+dens*.40){ // második sor a sáv mögött
+        const off2=off+14+tr()*42;
         addSpot(sm.pos.x+sm.side.x*sgn*off2,sm.pos.z+sm.side.z*sgn*off2,1);}
     }
   }
   // Belső/külső mezők feltöltése
   let guard=0;
-  while(spots.length<1750&&guard++<26000){
+  while(spots.length<2350&&guard++<34000){
     const x=envCenter.x+(tr()-.5)*1600,z=envCenter.z+(tr()-.5)*1600;
     const [d]=distTrack(x,z);
     if(d<36)continue;
@@ -5718,7 +5718,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
   }
   // Távoli sziluett-gyűrű
   guard=0;let farAdded=0;
-  while(farAdded<650&&guard++<16000){
+  while(farAdded<850&&guard++<20000){
     const a=tr()*Math.PI*2,r=640+tr()*460;
     const x=envCenter.x+Math.cos(a)*r,z=envCenter.z+Math.sin(a)*r;
     const [d]=distTrack(x,z);
@@ -5734,7 +5734,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
       const o=seen[key];
       p.setXYZ(i,p.getX(i)+o[0],p.getY(i)+o[1],p.getZ(i)+o[2]);}
     geo.computeVertexNormals();return geo;};
-  const trunks=[],blobsNear=[],blobsFar=[],pineLayers=[],poplars=[];
+  const trunks=[],blobsNear=[],blobsMid=[],blobsFar=[],pineLayers=[],poplars=[];
   for(const sp of spots){
     trunks.push(sp);
     if(sp.type==="pine"){
@@ -5760,12 +5760,12 @@ function ridgeRing(radius,baseH,varH,color,seed){
           z:sp.z+Math.sin(a)*rr,sx:rad,sy:rad*(.72+tr()*.22),rot:tr()*6.28,tier:sp.tier,
           h:autumn?.07+tr()*.045:.235+tr()*.115,sat:.36+tr()*.24,
           li:(sp.tier===2?.09:.115)+tr()*.10};
-        (sp.tier===0?blobsNear:blobsFar).push(it);
+        (sp.tier===0?blobsNear:sp.tier===1?blobsMid:blobsFar).push(it);
       }
     }
   }
   const inst=(geo,mat,list,fill,shadow)=>
-    chunkedInst(geo,mat,list,fill,{shadow:shadow,pad:17,name:"trees"});
+    chunkedInst(geo,mat,list,fill,{shadow:shadow,pad:17,cell:340,name:"trees"});
   inst(new THREE.CylinderGeometry(.13,.30,3.4,12,1,true),
     new THREE.MeshStandardMaterial({color:0x4a3826,roughness:1}),trunks,
     (t,i,m)=>{dummy.position.set(t.x,t.y+1.7*t.s,t.z);
@@ -5778,6 +5778,8 @@ function ridgeRing(radius,baseH,varH,color,seed){
   inst(jitter(new THREE.IcosahedronGeometry(1,2),.34,101),
     foliageMat(leafTex),blobsNear,blobFill);
   inst(jitter(new THREE.IcosahedronGeometry(1,1),.4,202),
+    foliageMat(leafTex,.97),blobsMid,blobFill,false);
+  inst(jitter(new THREE.IcosahedronGeometry(1,0),.46,606),
     foliageMat(leafTex,.97),blobsFar,blobFill,false);
   inst(jitter(new THREE.ConeGeometry(1,1,18),.2,303),
     foliageMat(needleTex,.97),pineLayers,blobFill,false);
@@ -5786,9 +5788,9 @@ function ridgeRing(radius,baseH,varH,color,seed){
   // Bokrok/sövénycsomók a pálya közelében
   const bushes=[];
   guard=0;
-  while(bushes.length<950&&guard++<12000){
+  while(bushes.length<1450&&guard++<18000){
     const idx=Math.floor(tr()*N),sgn=tr()<.5?-1:1;
-    const off=ROAD_W/2+8+tr()*19;
+    const off=ROAD_W/2+8+tr()*23;
     const px=samples[idx].x+sides[idx].x*sgn*off,pz=samples[idx].z+sides[idx].z*sgn*off;
     const [d]=distTrack(px,pz);if(d<ROAD_W/2+6.5)continue;
     bushes.push({x:px,y:samples[idx].y+.42,z:pz,sx:.9+tr()*1.5,sy:.55+tr()*.65,
@@ -5806,14 +5808,14 @@ function ridgeRing(radius,baseH,varH,color,seed){
         y:b.y+Math.cos(ph)*b.sy*rr,z:b.z+Math.sin(ph)*Math.sin(a)*b.sx*rr,
         s:b.sx*scale*(.75+tr()*.5),rot:tr()*6.28,tilt:(tr()-.5)*1.1,
         h:b.h,sat:b.sat,li:Math.min(.34,b.li+.05)});}};
-    addCards(blobsNear,12,.95);addCards(blobsFar,4,.9);
+    addCards(blobsNear,12,.95);addCards(blobsMid,5,.9);addCards(blobsFar,3,.95);
     addCards(poplars,8,.85);addCards(bushes,7,.9);
     chunkedInst(new THREE.PlaneGeometry(1,1),foliageMat(leafTex,.97),cardSpots,
       (c,i,m)=>{dummy.position.set(c.x,c.y,c.z);
         dummy.rotation.set(c.tilt,c.rot,c.tilt*.6);dummy.scale.set(c.s,c.s*.82,1);
         dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
         m.setColorAt(i,col.setHSL(c.h,c.sat,c.li));},
-      {shadow:false,pad:9,cell:430,name:"canopyCards"});
+      {shadow:false,pad:9,cell:340,name:"canopyCards"});
     // Aljnövényzet: 3 keresztkártyás fű/bozótcsomó, csak pályaközelben (LOD)
     const tuftPos=[],tuftUv=[],tuftIdx=[];
     for(let q=0;q<3;q++){const a=q*Math.PI/3,dx=Math.cos(a)*.5,dz=Math.sin(a)*.5,base=q*4;
@@ -5825,7 +5827,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
     tuftGeo.setAttribute("uv",new THREE.Float32BufferAttribute(tuftUv,2));
     tuftGeo.setIndex(tuftIdx);tuftGeo.computeVertexNormals();
     const tufts=[];let tGuard=0;
-    while(tufts.length<8200&&tGuard++<34000){
+    while(tufts.length<11800&&tGuard++<48000){
       const idx=Math.floor(tr()*N),sgn=tr()<.5?-1:1;
       const off=ROAD_W/2+7.5+Math.pow(tr(),1.4)*22;
       const px=samples[idx].x+sides[idx].x*sgn*off,pz=samples[idx].z+sides[idx].z*sgn*off;
@@ -5841,7 +5843,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
       (c,i,m)=>{dummy.position.set(c.x,c.y,c.z);dummy.rotation.set(0,c.rot,0);
         dummy.scale.set(c.w,c.h,c.w);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
         m.setColorAt(i,col.setHSL(c.hue,c.sat,c.li));},
-      {shadow:false,pad:4,cell:390,name:"undergrowthTufts"});
+      {shadow:false,pad:4,cell:320,name:"undergrowthTufts"});
     envStats.canopyCards=cardSpots.length;envStats.undergrowthTufts=tufts.length;
     dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);
   }
@@ -5866,7 +5868,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
     pine:spots.filter(s2=>s2.type==="pine").length,
     leafy:spots.filter(s2=>s2.type==="leafy").length,
     poplar:spots.filter(s2=>s2.type==="poplar").length,
-    canopyInstances:blobsNear.length+blobsFar.length+pineLayers.length+poplars.length,
+    canopyInstances:blobsNear.length+blobsMid.length+blobsFar.length+pineLayers.length+poplars.length,
     bushes:bushes.length};
 }
   }

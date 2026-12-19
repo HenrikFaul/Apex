@@ -1152,3 +1152,46 @@ regresszió orientáció/GLB/pixel kapukkal, deploy+push (fő agent, cron-iterá
   (kapu 1. és 6. pont, geometry-fix/06: fa 1 360→~2 600,
   bokor 430→1 200, második skyline-sor), utána UE5/Nanite előkészítés.
 - Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
+
+## Iteráció 2026-12-19 12:27 CET — Növényzet-sűrűség + lomb-LOD (kapu 1. és 6. pont)
+
+- Hiány: Hungaroring 2 400 fa, de csak 143 közeli (tier0), bokor 950,
+  aljnövényzet 8 200, lombkártya 31 806; városi pálmasor ritka.
+- Javítás (közös rendszer, minden természeti/városi pálya): erdősáv
+  lépés 3,6→2,7 m, pályához közelebb torlódó offset-eloszlás, második
+  sor valószínűsége fel, mezőkitöltés 1 750→2 350, távoli gyűrű
+  650→850 (fa-cél 2 400→3 200); bokor 950→1 450, aljnövényzet
+  8 200→11 800; lomb-LOD szétválasztva (tier1 detail1, tier2
+  detail0, 80→20 tri), növényzet chunk-cella 520/430/390→340/340/320 m;
+  városi pálma lépés 13→10, skip .45→.38, levél 12→14/pálma.
+  Patch: hidden_files/iter-veg-apply.py (assertált cserék).
+- Teszt: node --check OK; headless screenshot ugyanarról a
+  rajtrács-nézőpontról Hungaroring (zöld) / Monaco (városi) /
+  Singapore (éjszakai), 640×360, quality=low, pixelRatio=1,
+  iter-veg-before/after-*.png, konzolhiba 0, requestFailed 0,
+  vizuális regresszió nincs. Első after-futás 420 s timeouttal
+  elakadt (load 27, párhuzamos futások), 900 s timeouttal kész.
+  Mért Hungaroring: fa 2 400→3 200 (közeli 143→247, közép
+  698→813, távoli 1 559→2 140), bokor 950→1 450, lombkártya
+  31 806→44 726, aljnövényzet 8 200→11 800, kontaktárnyék
+  1 791→2 510, instance 63 259→84 378.
+- Geometria (külön jelentve): forrás-asset — autók high medián
+  ~240 000 tri (cél ≥2M/autó, a cél 12%-a, ~8x hiány);
+  jelenet-census (instanced kibontva, builtin mezőnnyel)
+  Hungaroring 2 184 232→2 386 572 tri, Monaco 871 070→874 454,
+  Singapore 1 203 476→1 207 144 (cél: milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta, hiány).
+  Renderelt tri/frame (low, 640×360, pixelRatio=1, rajtrács):
+  Hungaroring 2 149 718→2 550 358 / 2 322→2 467 call,
+  Monaco 830 286→837 054 / 2 335 call,
+  Singapore 952 794→960 130 / 2 332 call. A Hungaroring
+  renderelt +19%-a a közeli sűrítés ára; draw call továbbra is
+  magas (2 300+), a következő teljesítmény-lépés ez.
+- Őszinte pontozás (10-es skála): növényzet 5→6, fény/árnyék 5,
+  anyagok 6, mezőny/kamera 5, HUD 6, geometria-sűrűség 2.
+  Nem "cinematic kész": a forrás-geometria nagyságrendekkel a
+  cél alatt, builtin autó továbbra is dobozos.
+- Következő legnagyobb hiány: draw call (2 300–2 470/frame,
+  árnyékpass + apró mesh-ek) és fény/kontaktárnyék (kapu 2. pont),
+  utána UE5/Nanite előkészítés.
+- Godot ág nem változott (böngészős iteráció), újraexport nem kellett.

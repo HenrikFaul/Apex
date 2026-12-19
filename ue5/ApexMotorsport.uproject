@@ -1,0 +1,44 @@
+{
+  "Category": "Games",
+  "Description": "APEX Motorsport — UE5 versenyjáték (F1/GT3/Hypercar/NASCAR/utcai). Pályák: Qiddiya, Singapore, Miami, Suzuka. Magyar HUD. Váz + forrás Linux VM-ben készült; futtatás László Windows/RTX gépén: F:\\ApexMotorsport_UE5\\",
+  "EngineAssociation": "5.6",
+  "FileVersion": 3,
+  "Modules": [
+    {
+      "AdditionalDependencies": [
+        "Engine",
+        "ChaosVehicles",
+        "Niagara",
+        "MetasoundEngine"
+      ],
+      "LoadingPhase": "Default",
+      "Name": "ApexMotorsport",
+      "Type": "Runtime"
+    }
+  ],
+  "Plugins": [
+    {
+      "Enabled": true,
+      "Name": "ChaosVehiclesPlugin"
+    },
+    {
+      "Enabled": true,
+      "Name": "Niagara"
+    },
+    {
+      "Enabled": true,
+      "Name": "Metasound"
+    },
+    {
+      "Enabled": true,
+      "Name": "EnhancedInput"
+    },
+    {
+      "Enabled": true,
+      "Name": "ModelingToolsEditorMode",
+      "TargetAllowList": [
+        "Editor"
+      ]
+    }
+  ]
+}

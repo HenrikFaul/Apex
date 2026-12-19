@@ -376,3 +376,12 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   Hungaroring 187→24, Monaco 371→54, Singapore 308→49 mesh
   (animált/élő elemek kizárva, kamera-collider megmarad).
   Konzolhiba 0, 3 pályán screenshot-tesztelve, ?nomergeenv=1 kapcsoló.
+
+## 2026-12-19 — Növényzet-sűrűség + lomb-LOD
+
+- Természeti pályákon fa 2 400→3 200 (közeli 143→247), bokor
+  950→1 450, aljnövényzet 8 200→11 800, lombkártya 31 806→44 726
+  (Hungaroring mérés); távoli lomb olcsóbb LOD-dal, finomabb
+  chunk-culling. Városi pálmasor sűrűbb, 14 levél/pálma.
+- Konzolhiba 0, 3 pályán (zöld/városi/éjszakai) előtte/utána
+  screenshot ugyanarról a nézőpontról.
