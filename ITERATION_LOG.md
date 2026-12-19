@@ -1502,3 +1502,58 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   nedves aszfalt metalness .30→0; expozíció golden 1,24 / night 1,42.
 - 19/20 sáv kész, patch-ek: workspace/apex-assets/v3/, SZINTEZIS_V3.md.
 - Pontozás: 6/5,5/6/6/6/4. Nem cinematic kész.
+
+## Iteráció 2026-12-19 19:13 CET — UE5 szektorhatár checkpointra igazítva (párhuzamos SSAO-kör mellett)
+- Állapot: a sprint40/17 SSAO+kontakt integráció párhuzamos futásban
+  folyamatban (index 17:43 és 18:13 UTC módosítva, after-screenshot
+  még nincs, load ~23-27), ezért ez a kör ütközés nélkül az UE5-ágon
+  dolgozott, index/deploy/push érintése nélkül.
+- Javítás (UE5 tananyag: checkpoint/kör): a szektorhatár eddig a
+  pályahossz harmadánál volt, checkpoint nélkül (validator 3/4 pályán
+  figyelmeztetett), külön szektoridő-logikát igényelve. Most a
+  harmadhoz legközelebbi checkpoint a szektorhatár
+  (checkpoint_index + is_sector_boundary jelöléssel, a checkpoint
+  sector mezője is ehhez igazítva): Miami 1968/3444 m (cp 4/7),
+  Qiddiya 2571/4629 m (cp 5/9), Singapore 1482/3458 m (cp 3/7),
+  Suzuka 1936/3871 m (cp 4/8, változatlan, eleve checkpointon volt).
+  Egy Track Gate adja a checkpoint- és szektoridőt is.
+  Fájlok: apex-ue5/Tracks/convert_tracks_to_ue5.py + 4 spline JSON,
+  szinkronizálva apex-motorsport-repo/ue5/Tracks alá.
+- Teszt: convert + validate_tracks.py mind a 4 pályán
+  figyelmeztetés nélkül zöld (hosszhiba 0,000 m, checkpoint
+  11/14/10/12, rács 12); sprint40/36 budget.test OK (13,5 ms GPU).
+  Böngészős screenshot ebben a körben nem készült (párhuzamos
+  SSAO-teszt terheli a gépet, load 23+).
+- Geometria (külön jelentve, ebben a körben változatlan):
+  forrás-asset — játékosautó 233 759 → 935 036 tri (4,000× PN
+  subdivision, cél ≥2M/autó, ~2,1× hiány); jelenet-census
+  Hungaroring 7 076 126 / Monaco 5 945 144 / Singapore 6 638 854 tri
+  (cél milliárdos forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame (low, 640×360, legutóbbi mérés):
+  4 667 980 / 7 072 776 / 7 406 816.
+- Őszinte pontozás (10-es skála, változatlan): növényzet 6,
+  fény/árnyék 5 (SSAO-kapu még fut), anyagok 6, mezőny/kamera 6,
+  HUD 6, geometria-sűrűség 4. Nem "cinematic kész".
+- Következő legnagyobb hiány: SSAO after-screenshot-kapu 3 pályán
+  + deploy/push lezárás, utána növényzet alfa-lomb (kapu 1. pont).
+- Godot ág nem változott, újraexport nem kellett.
+
+## 2026-12-19 polished 60 ügynökös kör — köztes integráció (19:47 CET)
+- Integrálva és élesítve több batchben: szín/expozíció, planar oblique,
+  neon város 1+2, Miami polished+round2, Singapore éj+probe2, Qiddiya
+  sziklafal/Blade/stadion, sivatagi autópálya pálya, hó preset Alpenringre,
+  autópálya-felüljáró/graffiti/Singapore panoráma, interior-mapping
+  homlokzat, bloom/grade, motion, kamera-blend, cockpit, FPS-őr A/B,
+  égbolt-presetek, táblarendszer, Suzuka60, fény/GI HDR env, PBR autó,
+  aszfalt nedves/száraz blending, Monaco polished, Hungaroring polished,
+  tűzijáték/lézer, növényzet blending H0/H1, broadcast HUD+telemetria,
+  garázs VELTRA stúdió, tömeg/lelátó crowd60, víz shader, terep blending,
+  SSAO v2, spray/eső/szikra.
+- Hibajavítások screenshot-kapu alapján: asphaltWD IIFE-ből kiemelve
+  (pageerror volt), Miami uCloudCover szám→uniform .value (pageerror volt),
+  boot: animate első frame RAF-ra halasztva, hogy __apex regisztrálódjon.
+- Hosztolt build 6 részre osztva (game.js.gz..game6.js.gz), minden végpont
+  cache-bypass HTTP 200, legutóbbi deploy dpl_5FZwX1jNZcuNWtQdsuCna9HuKPhy.
+- Screenshot-kapu: Miami kétszer waitApex timeout pageerrorral (fent javítva),
+  harmadik futás folyamatban. Vizuális kész állapot screenshot nélkül NEM
+  jelenthető; pontozás a kapu után frissítendő. Nem cinematic kész.

@@ -498,3 +498,10 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 ## V3 (2026-12-19)
 - HUD üvegpanel viewport-arányos, bloom/puddle/nedves aszfalt/expozíció
   hangolás referencia pixel-metrika alapján (lum 58,4 vs ref 90,0).
+
+## 2026-12-19 — Polished 60 (köztes)
+- Miami/Qiddiya/Singapore/Suzuka/Monaco/Hungaroring jelenet-polish,
+  sivatagi és havas autópálya, neon város, garázs stúdió, broadcast HUD.
+- HDR env fény/GI, SSAO v2, interior-mapping, PBR autó, nedves aszfalt
+  blending, víz/terep/növényzet blending, spray/eső/szikra, tűzijáték.
+- Boot pageerror-javítások (asphaltWD, uCloudCover), hosztolt build 6 rész.
