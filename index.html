@@ -530,12 +530,196 @@ $("bg-tracks").style.backgroundImage="url("+IMG.rain+")";
 $("bg-workshop").style.backgroundImage="url("+IMG.garage+")";
 $("bg-wheel").style.backgroundImage="url("+IMG.rain+")";
 const CARS={
- formula:{name:"Formula Apex V24",cls:"FORMULA",desc:"Nyitott kerekű, Halo, DRS, hibrid ERS. Brutális leszorítóerő, késői fékezés, érzékeny gumik.",power:735,top:342,accel:13.5,grip:1.32,brake:17.5,mass:798,downforce:1.5,drag:.62,color:0x14181f,accent:0xff3b1f,ers:true,drs:true},
- gt3:{name:"VELTRA R9 GT3",cls:"GT3",desc:"4,0 L V8, hátsókerék-hajtás, 6 fokozatú szekvenciális váltó. Kiegyensúlyozott, megbocsátó, endurance-karakter.",power:560,top:298,accel:10.2,grip:1.12,brake:14.5,mass:1280,downforce:.95,drag:.8,color:0xe8e4da,accent:0xff3b1f,ers:false,drs:false},
- hyper:{name:"Hypercar Vesper",cls:"HYPERCAR",desc:"Le Mans prototípus zárt canopyval, hibrid hajtással és óriási végsebességgel az egyenesekben.",power:707,top:352,accel:12.4,grip:1.22,brake:16.2,mass:1030,downforce:1.25,drag:.58,color:0x1b2a4a,accent:0x37c8e0,ers:true,drs:true}
+ formula:{name:"Formula Apex V24",cls:"FORMULA",desc:"Nyitott kerekű, Halo, DRS, hibrid ERS. Brutális leszorítóerő, késői fékezés, érzékeny gumik.",power:735,top:342,accel:12.6,grip:1.32,brake:24,mass:798,downforce:1.5,drag:.62,color:0x14181f,accent:0xff3b1f,ers:true,drs:true},
+ gt3:{name:"VELTRA R9 GT3",cls:"GT3",desc:"4,0 L V8, hátsókerék-hajtás, 6 fokozatú szekvenciális váltó. Kiegyensúlyozott, megbocsátó, endurance-karakter.",power:560,top:298,accel:9.2,grip:1.12,brake:17,mass:1280,downforce:.95,drag:.8,color:0xe8e4da,accent:0xff3b1f,ers:false,drs:false},
+ hyper:{name:"Hypercar Vesper",cls:"HYPERCAR",desc:"Le Mans prototípus zárt canopyval, hibrid hajtással és óriási végsebességgel az egyenesekben.",power:707,top:352,accel:11.6,grip:1.22,brake:20,mass:1030,downforce:1.25,drag:.58,color:0x1b2a4a,accent:0x37c8e0,ers:true,drs:true}
 };
 const COMPOUNDS={soft:{label:"S",grip:1.06,wear:1.7,wet:.82},medium:{label:"M",grip:1.0,wear:1.0,wet:.86},hard:{label:"H",grip:.955,wear:.55,wet:.84},inter:{label:"I",grip:.93,wear:.8,wet:1.08}};
 const WEATHERS={golden:{label:"Aranyóra, száraz",grip:1.0,wet:0},rain:{label:"Esős, felszáradó",grip:.8,wet:1},night:{label:"Éjszakai endurance",grip:.97,wet:0}};
+/* APEX_PHYS fizika-modul (parallel/11-physics) */
+/* APEX Motorsport — fizika patch (11/20 párhuzamos feladat)
+ * Beilleszthető, függőségmentes modul. A közös játékfájlt NEM módosítja.
+ * Használat: illeszd be a CARS/COMPOUNDS definíciók után, majd alkalmazd
+ * a BEILLESZTES.md lépéseit (stepPlayer / ütközés / box / AI blokkok).
+ * Node alatt tesztelhető: module.exports is elérhető.
+ */
+const APEX_PHYS = (() => {
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const G = 9.81;
+  const LAT_FACTOR = 1.28;    // arcade tapadási tartalék oldalirányban
+  const BRAKE_FACTOR = 1.32;  // slick csúcs-tapadás fékezésben
+
+  /* --- Gumi hőmérséklet: optimum-görbe (a régi monoton tempF helyett) --- */
+  // Régi: tempF = clamp(.82+(T-55)/90,.8,1.05) -> 76°C felett örökre max,
+  // túlmelegedés sosem büntetett, és csak a bal első gumi számított.
+  const OPT = { soft: 102, medium: 108, hard: 112, inter: 74 };
+  function tempFactorOne(t, compound) {
+    const opt = OPT[compound] ?? 108, d = t - opt;
+    // hidegen meredekebb veszteség, melegen fokozatos "zsírosodás"
+    const loss = d < 0 ? 0.30 * Math.pow(Math.min(-d, 70) / 70, 1.4)
+                       : 0.26 * Math.pow(Math.min(d, 60) / 60, 1.8);
+    return clamp(1 - loss, 0.68, 1.0);
+  }
+  function tempFactor(temps, compound) {
+    // mind a 4 gumi számít, a legrosszabb tengely extra súllyal
+    const f = temps.map(t => tempFactorOne(t, compound));
+    const avg = f.reduce((a, b) => a + b, 0) / 4;
+    return clamp(avg * 0.75 + Math.min(...f) * 0.25, 0.68, 1.0);
+  }
+
+  /* --- Kopás: lineáris + "cliff" 75% felett (régi: 1-wear*.28, cliff nélkül) --- */
+  function wearFactor(wear) {
+    const cliff = Math.pow(clamp((wear - 0.75) / 0.25, 0, 1), 1.6) * 0.30;
+    return clamp(1 - wear * 0.20 - cliff, 0.45, 1);
+  }
+  // Kopási sebesség 1/s. Régi: comp.wear*(0.0008+load*0.0021)
+  //  -> közepes gumival ~22%/90s kör (load=0.8), lágy ~38%/kör: 3 kör alatt vége.
+  // Új cél: közepes ~7-8%/kör, lágy ~13%/kör, kemény ~4%/kör (load=0.8-nál).
+  function wearRate(comp, load, opts = {}) {
+    let r = comp.wear * (0.00022 + load * 0.00072);
+    if (opts.wet) r *= 0.55;
+    if (opts.slip) r *= 1 + Math.min(Math.abs(opts.slip) / 6, 1.2); // drift/blokkolás
+    if (opts.hand) r *= 2.4;
+    if (opts.locked) r *= 3.0;
+    if (opts.interDry) r *= 1.9; // intermediate szárazon szétfő
+    return r;
+  }
+
+  function camberFactor(camber) {
+    // eddig cfg.camber fizikailag hatástalan volt (csak UI)
+    return clamp(1 - 0.014 * Math.abs(camber + 3.2), 0.93, 1.0);
+  }
+
+  /* --- Tapadás (mu) --- */
+  function mu(spec, comp, compound, weather, temps, wear, damage, offtrack, bank, camber) {
+    const wet = weather.wet > 0;
+    let m = spec.grip * (wet ? comp.wet * weather.grip : comp.grip);
+    m *= tempFactor(temps, compound) * wearFactor(wear);
+    m *= (1 - 0.10 * damage) * camberFactor(camber ?? -3.4);
+    if (offtrack) m *= 0.55;
+    m *= 1 + Math.abs(Math.tan(bank || 0)) * 0.38;
+    return m;
+  }
+
+  /* --- Leszorítóerő --- */
+  function downFactor(spec, wing, speed, drs, dmgAero = 0) {
+    const wingF = 0.82 + wing * 0.03;               // régi: .9+wing*.028 (marad közel)
+    let d = 1 + spec.downforce * wingF * Math.pow(Math.min(speed / 72, 1), 2) * 0.34;
+    if (drs) d = 1 + (d - 1) * 0.80;                // DRS: kevesebb leszorítás = kockázat
+    return 1 + (d - 1) * (1 - 0.35 * dmgAero);
+  }
+
+  /* --- Oldalirányú korlát: EZ HIÁNYZOTT. Régi yawRate korlátlan volt:
+   * GT3 teljes kormánnyal 100 km/h-nál 6,8 G / R=11,6 m, 300 km/h-nál
+   * 15,4 G / R=45,8 m adódott (tapadási határ ~1,24 G / 1,58 G lenne). --- */
+  function latCap(muVal, down) { return muVal * G * down * LAT_FACTOR; }
+  function yawCapped(demandYaw, vf, muVal, down, longUtil = 0, hand = false) {
+    const speed = Math.abs(vf);
+    if (speed < 4) return demandYaw;
+    // súrlódási kör: fékezés/gáz oldalirányú tapadást vesz el
+    const circle = Math.sqrt(Math.max(0.12, 1 - Math.pow(clamp(longUtil, 0, 1), 2)));
+    const cap = latCap(muVal, down) * circle * (hand ? 1.22 : 1) / speed;
+    return clamp(demandYaw, -cap, cap);
+  }
+
+  /* --- Hosszirány: motor / légellenállás / gördülés ---
+   * Régi hiba: acc = accel*(1-v/top) lineáris + drag .00042*v^2*drag*1.56
+   * + gördülés .045*v. Egyensúlyi végsebesség (wing 6, gáz, boost nélkül):
+   * GT3 186 km/h (spec 298!), Formula 226 (342), Hyper 226 (352).
+   * ERS-szel is csak 239/302/308. Az AI viszont spec.top körül ment. --- */
+  function topMS(spec, wing, drs, dmgAero = 0) {
+    return spec.top / 3.6 * (1.04 - wing * 0.008) * (drs ? 1.045 : 1) * (1 - 0.12 * dmgAero);
+  }
+  function engineAcc(spec, vf, top, gas, assist) {
+    const x = clamp(Math.max(vf, 0) / top, 0, 1.05);
+    return spec.accel * gas * Math.max(0, 1 - Math.pow(x, 3)) * (assist === 0 ? 1 : 0.985);
+  }
+  function dragAcc(spec, vf, wing, drs) {
+    const k = 0.000055 * spec.drag * (0.82 + wing * 0.03) * (drs ? 0.65 : 1);
+    return -vf * Math.abs(vf) * k - vf * 0.006; // gördülés .045 -> .006
+  }
+  function ersAcc(spec, vf, top) {
+    // régi: fix +5.2/+3.4 m/s2 végsebesség felett is, korlátlanul
+    return (spec.ers ? 3.4 : 2.2) * clamp(1 - Math.max(vf, 0) / (top * 1.10), 0, 1);
+  }
+  const ERS = { drain: 0.11, regenBrake: 0.055, regenCoast: 0.008, regenDrift: 0.03,
+                nearMiss: 0.03, shockCost: 0.45, shockAcc: 4.5, shockTime: 1.2 };
+  // régi: drain .16 (6,25 s), regen fék .075 / gurulás .028 / drift .045,
+  // shockwave +9.5 m/s2 1,6 s-ig és ERS .97->.35.
+
+  /* --- Fékezés ---
+   * Régi: spec.brake*(0.82..1.18 bias szerint monoton!)*min(mu*1.15,1.25)
+   *  -> 64% első bias mindig a legjobb volt, blokkolás/fade/ABS nem létezett,
+   *  Formula/Hypernél a mu-tag szinte mindig a capen ült (gumiállapot hatástalan).
+   * Új: tapadási cap, bias-optimum, fade, ABS/blokkolás. --- */
+  function brakeDecel(o) {
+    // o: {spec,mu,down,bias,brakeTemp,assist,brakeInput,speed,dmgBrake}
+    const cap = o.mu * G * o.down * BRAKE_FACTOR;
+    const optBias = o.spec.drs ? 58 : 56;
+    const biasF = 1 - 0.0055 * Math.abs(o.bias - optBias);
+    const fade = o.brakeTemp > 720 ? clamp(1 - (o.brakeTemp - 720) / 260 * 0.45, 0.58, 1)
+               : o.brakeTemp < 250 ? 0.92 : 1;
+    let demand = o.spec.brake * o.brakeInput * biasF * fade * (1 - 0.18 * (o.dmgBrake || 0));
+    let locked = false;
+    if (o.assist >= 1) demand = Math.min(demand, cap * (o.assist === 2 ? 0.94 : 0.99));
+    else if (demand > cap * 1.04 && o.speed > 12) { locked = true; demand = cap * 0.82; }
+    else demand = Math.min(demand, cap * 1.04);
+    // túlzott első bias ABS nélkül: első blokkolás, kormányzás elvész
+    const frontLock = o.assist === 0 && o.bias > optBias + 4 && o.brakeInput > 0.85 && o.speed > 15;
+    return { decel: demand, cap, locked: locked || frontLock, fade, biasF };
+  }
+  function brakeHeatRate(speed, brakeInput, bias) {
+    // régi: +260*(speed/60) °C/s (60 m/s-nál 260/s, 980-as capig), fade nélkül
+    return brakeInput * speed * 2.6 * (0.75 + bias / 200);
+  }
+  function brakeCoolTarget(wet) { return wet ? 210 : 320; }
+  function brakeCoolRate(speed) { return 0.10 + speed * 0.0016; } // régi: fix .16
+
+  /* --- Drift / kézifék ---
+   * Régi: acc -= vf*0.9 -> 108 km/h-ról 1 s alatt 42, 2 s alatt 16 km/h.
+   * A drift gyakorlatilag megállította az autót. Új: ~0.20-as együttható. --- */
+  function handDecel(vf) { return -(vf * 0.20 + Math.sign(vf) * 1.1); }
+  const DRIFT = { yawBoost: 1.45, gripRate: 1.7, engineKeep: 0.25 };
+  // régi: yaw*1.75, gripRate 2.0, engine*.35
+
+  /* --- DRS ---
+   * Régi: topMS*1.07 ÉS drag*.55 egyszerre (dupla nyereség), 55 m-es
+   * progress-különbség bármely "egyenesben" (curv<.0022), körkorlát nélkül.
+   * Új: top*1.045 + drag*.65 + downforce-veszteség, 1,0 s-os időrés. --- */
+  function drsAvailable(spec, gapM, speed, curv, lap) {
+    return !!(spec.drs && lap >= 2 && speed > 42 && curv < 0.0022 &&
+              gapM > 0 && gapM < Math.min(55, speed * 1.0));
+  }
+
+  /* --- Sérülés ---
+   * Régi fal: damage += impact*.012 (10 m/s -> 12%), cooldown nélkül.
+   * Régi AI-érintkezés: rel = SAJÁT sebesség (nem relatív!), +2%/FRAME,
+   * cooldown nélkül -> 50 km/h felett ~50 frame (0,83 s) alatt 100%.
+   * Hatás is alig volt: mu*(1-.12d), top*(1-.1d), 100%-on is vezethető. --- */
+  function damageFromImpact(impact, type) {
+    if (type === 'wall') return Math.pow(clamp((impact - 3) / 22, 0, 1), 1.5) * 0.45;
+    return Math.pow(clamp((impact - 4) / 18, 0, 1), 1.5) * 0.35; // 'car', relatív sebesség
+  }
+  // komponens-hatások: aero -> top/downforce, susp -> mu + kormányhúzás, brake -> fék
+  function splitDamage(total, frontHit) {
+    return frontHit ? { aero: total * 0.55, susp: total * 0.25, brake: total * 0.20 }
+                    : { aero: total * 0.30, susp: total * 0.55, brake: total * 0.15 };
+  }
+
+  /* --- Gumi hőmérséklet-cél (régi: (wet?58:76)+load*46, bal/jobb azonos) --- */
+  function tyreTarget(wet, load, isFront, bias, sideLoad) {
+    // sideLoad: -1..1, előjeles oldalgyorsulásból (külső gumi melegebb)
+    return (wet ? 54 : 84) + load * 34 + (isFront ? (bias - 54) * 0.8 : (54 - bias) * 0.8)
+           + sideLoad * 7;
+  }
+
+  return { clamp, G, LAT_FACTOR, BRAKE_FACTOR, OPT, tempFactor, tempFactorOne,
+           wearFactor, wearRate, camberFactor, mu, downFactor, latCap, yawCapped,
+           topMS, engineAcc, dragAcc, ersAcc, ERS, brakeDecel, brakeHeatRate,
+           brakeCoolTarget, brakeCoolRate, handDecel, DRIFT, drsAvailable,
+           damageFromImpact, splitDamage, tyreTarget };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = APEX_PHYS;
 const cfg={spring:165,camber:-3.4,steerSens:1,deadzone:0,ffb:.78,car:"gt3",weather:"golden",laps:3,ai:.97,quality:"auto",wing:6,compound:"medium",brakeBias:56,assist:1,glb:null,aiPool:null,f1AI:null,gt3AI:null,builtinExplicit:false};
 const RIVALS=[["K. Piastri",0x2a6df4,0xffd400,"NORDWALD"],["L. Moretti",0xd40000,0xffffff,"ROSSO CORSA"],["M. Costa",0x00a651,0x10141a,"VERDE"],["T. Keller",0xff8a00,0x14202e,"ALPENRING"],["A. Beinder",0x7a3cff,0x37c8e0,"MIRAGE"],["J. Terama",0xffd400,0xc8102e,"SOLARIS"],["R. Gork",0x00b8c8,0xffffff,"LAGUNA"],["C. Jeffen",0xe8e4da,0x2a6df4,"ARGENT"],["J. Martin",0x222831,0xffb400,"NOIR GT"],["G. Judge",0x8a5a2b,0xf2e4c8,"HERITAGE"],["S. Nionza",0xff4fa3,0x10141a,"SAKURA"]];
 
@@ -803,7 +987,91 @@ function buildTrackGeometry(def){
     for(let i=0;i<N;i++){let sum=0;
       for(let k=-W;k<=W;k++)sum+=src[(i+k+N)%N];
       banks[i]=sum/(2*W+1);}}
+  buildRacingLine();
 }
+/* AI modul eleje (parallel/12-ai) — TDZ miatt a buildTrackGeometry első hívása előtt */
+const AI_TUNE = {
+  gripCal: 1.045,        // kalibráció: a vonalgörbület-modell + arányos fék
+                         // megszünteti a régi túlfékezés-csalást (~5% apex-
+                         // sebesség), ez adja vissza a köridő-paritást
+  skillSpread: 0.0017,   // tempóesés rajtkockánként (mezőny-sűrűség gomb)
+  draftMax: 0.045,       // szélárnyék max. végsebesség-bónusz
+  defendCooldown: 11,    // s — egy védekező mozdulat / ~kanyarcsoport
+  commitTime: 2.6,       // s — előzési oldal elköteleződés (hiszterézis)
+  recoverTime: 2.4,      // s — takedown utáni kipörgés/visszaállás
+};
+
+let lineLat = null, lineCurv = null;   // versenyvonal: laterális offset + görbület
+function aiMaxLat() { return Math.max(2.6, ROAD_W / 2 - 1.35); }
+
+/* Versenyvonal: minimum-görbületű relaxáció a pályaszélesség korlátai között.
+   A pontokat a szomszédaik felezőpontja felé húzza, oldalirányban vetítve,
+   ±aiMaxLat() korlátokkal → magától adódik a kint–bent–kint (out-in-out) ív.
+   Egyszer fut pályaépítéskor: 320 iteráció × 1000 pont, néhány ms. */
+function buildRacingLine() {
+  const maxLat = aiMaxLat();
+  lineLat = new Float64Array(N); lineCurv = new Float64Array(N);
+  const lat = lineLat, old = new Float64Array(N);
+  for (let it = 0; it < 320; it++) {
+    old.set(lat);
+    for (let i = 0; i < N; i++) {
+      const im = (i - 1 + N) % N, ip = (i + 1) % N;
+      const ax = (samples[im].x + sides[im].x * old[im] +
+                  samples[ip].x + sides[ip].x * old[ip]) / 2;
+      const az = (samples[im].z + sides[im].z * old[im] +
+                  samples[ip].z + sides[ip].z * old[ip]) / 2;
+      const v = (ax - samples[i].x) * sides[i].x + (az - samples[i].z) * sides[i].z;
+      lat[i] = THREE.MathUtils.clamp(v, -maxLat, maxLat);
+    }
+  }
+  // a vonal saját görbülete (nem a középvonalé!) — ez jutalmazza a jó ívet
+  const px = new Float64Array(N), pz = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    px[i] = samples[i].x + sides[i].x * lat[i];
+    pz[i] = samples[i].z + sides[i].z * lat[i];
+  }
+  const raw = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    const a = (i - 6 + N) % N, c = (i + 6) % N;
+    const v1x = px[i] - px[a], v1z = pz[i] - pz[a];
+    const v2x = px[c] - px[i], v2z = pz[c] - pz[i];
+    const n1 = Math.hypot(v1x, v1z) || 1, n2 = Math.hypot(v2x, v2z) || 1;
+    const dot = THREE.MathUtils.clamp((v1x * v2x + v1z * v2z) / (n1 * n2), -1, 1);
+    raw[i] = Math.acos(dot) / Math.max(6 * segLen, 1e-6);
+  }
+  for (let i = 0; i < N; i++) {
+    let s = 0; for (let k = -3; k <= 3; k++) s += raw[(i + k + N) % N];
+    lineCurv[i] = s / 7;
+  }
+}
+function aiLineLat(s) {
+  if (!lineLat) return 0;
+  const f = (((s % trackLen) + trackLen) % trackLen) / segLen;
+  const i = Math.floor(f) % N, a = f - Math.floor(f);
+  return lineLat[i] * (1 - a) + lineLat[(i + 1) % N] * a;
+}
+function aiIdx(s) {
+  return Math.floor((((s % trackLen) + trackLen) % trackLen) / segLen) % N;
+}
+
+/* Személyiség: determinisztikus (névhez/rajtkockához kötött, nem versenyenként
+   újradobott), a tempó a rajthelyhez kötött → nincs "pole-ból leglassabb". */
+function aiInit(ai, slot, i) {
+  const r = rng(1234 + i * 777);
+  ai.skill = THREE.MathUtils.clamp(
+    0.966 - slot * AI_TUNE.skillSpread + (r() - 0.5) * 0.006, 0.940, 0.970);
+  ai.aggro = 0.35 + r() * 0.6;              // támadó kedv / védekezés
+  ai.consistency = 0.55 + r() * 0.45;       // hibaesemény-gyakoriság
+  ai.react = 0.14 + r() * 0.42;
+  ai.latVel = 0; ai.acc = 0;
+  ai.commitT = 0; ai.attackSide = 0;         // előzés-állapotgép
+  ai.defendCd = 0;                           // védekezés cooldown
+  ai.recoverT = 0; ai.spinYaw = 0;           // takedown-recovery
+  ai.mistakeT = 0; ai.mistakeLat = 0;
+  ai._prevAcc = 0;
+  return ai;
+}
+
 function bankY(idx,lat){ // útfelület magassága a középvonalhoz képest
   const lim=ROAD_W/2+2.2;
   return THREE.MathUtils.clamp(lat,-lim,lim)*Math.tan(banks[idx]||0);
@@ -7697,7 +7965,8 @@ function buildRace(){
     vel:new THREE.Vector3(),steer:0,idx:nearestIdx(gp.pos,0),progress:gp.s,prevS:gp.s,lap:1,
     lapStart:0,lastLap:null,bestLap:null,sector:0,sectorStart:0,bestTrace:null,curTrace:[],
     compound:cfg.compound,wear:0,fuel:72,damage:0,ers:.7,drs:false,drsAvail:false,
-    tyreTemp:[64,64,62,62],brakeTemp:320,gear:1,rpm:0,offtrack:false,spin:0,finished:false,kmh:0,vf:0,vr:0,lat:0,latG:0,gapAhead:999,boosting:false,position:10,prevPos:10,posDelta:0,shake:0,hitCool:0,finalLapShown:false};
+    tyreTemp:[82,82,80,80],brakeTemp:320,gear:1,rpm:0,offtrack:false,spin:0,finished:false,kmh:0,vf:0,vr:0,lat:0,latG:0,gapAhead:999,boosting:false,position:10,prevPos:10,posDelta:0,shake:0,hitCool:0,finalLapShown:false,
+    dmgAero:0,dmgSusp:0,dmgBrake:0,dmgCool:0,locked:false};
   visual.group.position.copy(player.pos);visual.group.rotation.y=player.heading;
   entries.push(player);
   let slot=0;
@@ -7726,6 +7995,7 @@ function buildRace(){
     const ai={name:r[0],isPlayer:false,color:r[1],compound:["soft","medium","hard"][i%3],visual:v,spec:spec,s:g.s,lat:g.lat,latT:g.lat,
       speed:0,skill:.918+Math.random()*.052,progress:g.s,lap:1,spin:0,react:.12+Math.random()*.5,
       pos:g.pos.clone(),heading:g.heading,finished:false,aggro:.4+Math.random()*.6};
+    aiInit(ai,slot-1,i);
     v.group.position.copy(ai.pos);v.group.rotation.y=ai.heading;v.group.rotation.z=ai.bank||0;
     ais.push(ai);entries.push(ai);
   });
@@ -7735,7 +8005,7 @@ function buildRace(){
   $("h-compound").textContent=COMPOUNDS[cfg.compound].label;
   radio(cfg.weather==="rain"?"Eső a pályán, felszáradó ív. Intermediate gumi ajánlott, óvatosan a rázóköveken!":
         cfg.weather==="night"?"Éjszakai etap, reflektorok égnek. Koncentrálj a féktávokra, Márk.":
-        "Aranyóra, száraz pálya, gumik 64 fokon. Jó rajtot, Márk!");
+        "Aranyóra, száraz pálya, gumik 82 fokon. Jó rajtot, Márk!");
 }
 /* Menü-showcase: három autó a célegyenesben, lassú kamera */
 function buildShowcase(){
@@ -7829,16 +8099,16 @@ function pollInput(){
   input.brake+=THREE.MathUtils.clamp(brkT-input.brake,-pdt*9,pdt*6.5);
   input.left=(keys.KeyA||keys.ArrowLeft||touch.left)?1:0;
   input.right=(keys.KeyD||keys.ArrowRight||touch.right)?1:0;
-  input.hand=keys.Space?1:0;
+  input.hand=(keys.Space||touch.hand)?1:0;
   input.boost=(keys.ShiftLeft||keys.ShiftRight||touch.boost)?1:0;
   if(input.boost&&!input._boostPrev){const now=performance.now();
     if(player&&player.ers>.97&&now-(input._boostTap||0)<380&&mode==="race"){
-      player.shockT=1.6;player.ers=.35;player.style=(player.style||0)+500;
+      player.shockT=APEX_PHYS.ERS.shockTime;player.ers=Math.max(0,player.ers-APEX_PHYS.ERS.shockCost);player.style=(player.style||0)+500;
       toast("⚡ SHOCKWAVE +500",1600);radio("Shockwave! Most mindent bele!");}
     input._boostTap=now;}
   input._boostPrev=input.boost;
 }
-const touch={gas:0,brake:0,left:0,right:0,boost:0};
+const touch={gas:0,brake:0,left:0,right:0,boost:0,hand:0};
 document.querySelectorAll(".tbtn").forEach(b=>{
   const k=b.dataset.k;
   const on=e=>{e.preventDefault();touch[k]=1;AudioSys.init();};
@@ -7873,54 +8143,63 @@ function stepPlayer(dt){
   if(Math.abs(steerIn)<cfg.deadzone)steerIn=0;
   const steerRate=(steerIn!==0?7.5:9)*cfg.steerSens;
   p.steer+=THREE.MathUtils.clamp(steerIn-p.steer,-steerRate*dt,steerRate*dt);
-  // tapadás
-  const tempF=THREE.MathUtils.clamp(.82+ (p.tyreTemp[0]-55)/90,.8,1.05);
-  let mu=spec.grip*comp.grip*tempF*(1-p.wear*.28)*(1-p.damage*.12);
-  if(wet)mu*=comp.wet*WEATHERS[cfg.weather].grip/comp.grip*comp.grip; // eső: keverékfüggő
-  if(wet)mu=spec.grip*comp.wet*WEATHERS[cfg.weather].grip*tempF*(1-p.wear*.2);
-  const wingF=.9+cfg.wing*.028;
-  const down=1+spec.downforce*wingF*Math.pow(Math.min(speed/72,1),2)*.34;
-  if(p.offtrack)mu*=.52;
-  mu*=1+Math.abs(Math.tan(banks[p.idx]||0))*.38; // döntött ív tapadása
+  // tapadás (APEX_PHYS)
+  const mu=APEX_PHYS.mu(spec,comp,p.compound,WEATHERS[cfg.weather],p.tyreTemp,
+    p.wear,p.dmgSusp,p.offtrack,banks[p.idx]||0,cfg.camber);
+  const down=APEX_PHYS.downFactor(spec,cfg.wing,speed,p.drs,p.dmgAero);
+  // hosszirányú erők először (súrlódási körhöz)
+  const topMS=APEX_PHYS.topMS(spec,cfg.wing,p.drs,p.dmgAero);
+  let acc=0;
+  const boosting=input.boost&&p.ers>.02&&vf>2&&input.gas>.02;
+  if(input.gas>.02&&p.fuel>0){
+    const spin=(speed<14&&input.gas>.85&&cfg.assist===0)?.78:1;
+    acc=APEX_PHYS.engineAcc(spec,vf,topMS,input.gas*spin,cfg.assist);
+    if(boosting){acc+=APEX_PHYS.ersAcc(spec,vf,topMS);
+      p.ers=Math.max(0,p.ers-dt*APEX_PHYS.ERS.drain);}
+    if(p.shockT>0){p.shockT-=dt;acc+=APEX_PHYS.ERS.shockAcc*
+      APEX_PHYS.clamp(1-Math.max(vf,0)/(topMS*1.1),0,1);
+      for(let i=0;i<3;i++)flame.emit(p.pos.x-fwd.x*2.4+(Math.random()-.5)*.6,p.pos.y+.42,p.pos.z-fwd.z*2.4+(Math.random()-.5)*.6,-fwd.x*16,.3,-fwd.z*16,.28);}
+    if(input.hand)acc*=APEX_PHYS.DRIFT.engineKeep;
+  }
+  p.locked=false;
+  if(input.brake>.02){
+    if(vf>.6){const bd=APEX_PHYS.brakeDecel({spec,mu,down,bias:cfg.brakeBias,
+        brakeTemp:p.brakeTemp,assist:cfg.assist,brakeInput:input.brake,
+        speed,dmgBrake:p.dmgBrake});
+      acc-=bd.decel;p.locked=bd.locked;
+      p.brakeTemp=Math.min(980,p.brakeTemp+dt*APEX_PHYS.brakeHeatRate(speed,input.brake,cfg.brakeBias));}
+    else acc=Math.max(acc-6.5,-(vf+11)*2); // tolatás
+  }
+  acc+=APEX_PHYS.dragAcc(spec,vf,cfg.wing,p.drs);
+  if(p.offtrack)acc-=vf*.28;
+  if(input.hand&&vf>0)acc+=APEX_PHYS.handDecel(vf);
+  // kormányzás tapadási korláttal + súrlódási körrel
   const maxSteer=.52/(1+speed*.052)*(cfg.assist===2?.88:1);
-  let yawRate=p.steer*maxSteer*THREE.MathUtils.clamp(speed,3.2,46)/2.9*mu;
-  if(input.hand&&speed>7)yawRate*=1.75;                    // drift / kézifék
-  if(Math.abs(vr)>speed*.55&&speed>16)yawRate*=.82;        // snap-oversteer csillapítás
-  if(cfg.assist>0&&speed>18)yawRate-=THREE.MathUtils.clamp(vr*.012,-.16,.16)*cfg.assist*.5; // ellen-kormány segéd
-  if(vf<-.5)yawRate*=-1;
+  let yawDemand=p.steer*maxSteer*THREE.MathUtils.clamp(speed,3.2,46)/2.9;
+  if(input.hand&&speed>7)yawDemand*=APEX_PHYS.DRIFT.yawBoost;
+  if(Math.abs(vr)>speed*.55&&speed>16)yawDemand*=.82;
+  if(cfg.assist>0&&speed>18)yawDemand-=THREE.MathUtils.clamp(vr*.012,-.16,.16)*cfg.assist*.5;
+  if(p.locked)yawDemand*=.45;                    // blokkolt első kerék nem fordul
+  if(vf<-.5)yawDemand*=-1;
+  const longUtil=Math.abs(acc)/Math.max(APEX_PHYS.latCap(mu,down),1);
+  const yawRate=APEX_PHYS.yawCapped(yawDemand,vf,mu,down,longUtil,!!input.hand)
+    + (p.dmgSusp>.15?Math.sign(p._dmgSide||1)*p.dmgSusp*.05*Math.min(speed/30,1):0);
+  const saturated=Math.abs(yawDemand)>Math.abs(yawRate)*1.02&&speed>10;
   p.heading+=yawRate*dt;
   const latG=Math.abs(yawRate*vf)/9.81;
   // oldalirányú súrlódás (csúszás)
-  const gripRate=(input.hand?2.0:7.2)*mu*down*(cfg.assist===2?1.18:1);
+  const gripRate=(input.hand?APEX_PHYS.DRIFT.gripRate:saturated?2.2:6.5)
+    *mu*down*(cfg.assist===2?1.18:1);
   vr*=Math.exp(-gripRate*dt);
-  // hosszirányú erők
-  const topMS=spec.top/3.6*(1.04-cfg.wing*.008)*(p.drs?1.07:1)*(1-p.damage*.1);
-  let acc=0;
-  const boosting=input.boost&&p.ers>.02&&vf>2;
-  if(input.gas>.02&&p.fuel>0){
-    const spin=(speed<14&&input.gas>.85&&cfg.assist===0)?.78:1; // kerékpörgés rajtban
-    acc=spec.accel*input.gas*spin*Math.max(0,1-Math.max(vf,0)/topMS)*(cfg.assist===0?1:.985);
-    if(boosting){acc+=spec.ers?5.2:3.4;p.ers=Math.max(0,p.ers-dt*.16);}
-    if(p.shockT>0){p.shockT-=dt;acc+=9.5;
-      for(let i=0;i<3;i++)flame.emit(p.pos.x-fwd.x*2.4+(Math.random()-.5)*.6,p.pos.y+.42,p.pos.z-fwd.z*2.4+(Math.random()-.5)*.6,-fwd.x*16,.3,-fwd.z*16,.28);}
-    if(input.hand)acc*=.35;
-  }
-  if(input.brake>.02){
-    if(vf>.6){acc-=spec.brake*input.brake*(0.82+ (cfg.brakeBias-48)/16*.36)*Math.min(mu*1.15,1.25);
-      p.brakeTemp=Math.min(980,p.brakeTemp+dt*260*(speed/60));}
-    else acc=Math.max(acc-6.5,-(vf+11)*2); // tolatás
-  }
-  acc-=vf*Math.abs(vf)*.00042*spec.drag*(p.drs?.55:1)*(2.1-cfg.wing*.09); // légellenállás
-  acc-=vf*(p.offtrack?.55:.045);                                          // gördülés / fű
-  if(input.hand)acc-=vf*.9;
+  if(saturated&&!input.hand)vr+=Math.sign(yawDemand)*dt*speed*.35; // alulkormányzottság-csúszás
   vf+=acc*dt;
-  if(!input.boost)p.ers=Math.min(1,p.ers+dt*(input.brake?.075:.028)*(spec.ers?1:.7));
-  if(p.drs&&(input.brake||Math.abs(p.steer)>.42||speed<28))p.drs=false;
-  // DRS elérhetőség: előttünk lévő autó 55 m-en belül, egyenesben
+  if(!boosting)p.ers=Math.min(1,p.ers+dt*(input.brake>.05&&speed>15
+    ?APEX_PHYS.ERS.regenBrake*input.brake:APEX_PHYS.ERS.regenCoast)*(spec.ers?1:.7));
+  if(p.drs&&(input.brake>.05||Math.abs(p.steer)>.35||speed<30))p.drs=false;
   let gapAhead=1e9;
   for(const a of ais){const d=a.progress-p.progress;if(d>0&&d<gapAhead)gapAhead=d;}
-  p.drsAvail=spec.drs&&gapAhead<55&&speed>42&&curv[p.idx]<.0022;
-  p.gapAhead=gapAhead;
+  p.drsAvail=APEX_PHYS.drsAvailable(spec,gapAhead,speed,curv[p.idx],p.lap);
+  p.gapAhead=gapAhead;p._mu=mu;p._down=down;p._acc=acc;
   // új sebességvektor az új irányban
   const nf=new THREE.Vector3(-Math.sin(p.heading),0,-Math.cos(p.heading));
   const nr=new THREE.Vector3(Math.cos(p.heading),0,-Math.sin(p.heading));
@@ -7936,9 +8215,16 @@ function stepPlayer(dt){
     const over=Math.abs(lat)-lim;
     p.pos.addScaledVector(side,-Math.sign(lat)*over);
     const impact=Math.abs(p.vel.dot(side));
-    p.vel.addScaledVector(side,-Math.sign(lat)*impact*1.35);
-    p.vel.multiplyScalar(.72);
-    if(impact>2.2){p.damage=Math.min(1,p.damage+impact*.012);
+    p.vel.addScaledVector(side,-Math.sign(lat)*impact*1.25);
+    p.vel.multiplyScalar(impact>6?.78:.92);   // súrolás nem vág 28%-ot
+    if(impact>3&&p.dmgCool<=0){p.dmgCool=.8;
+      const d=APEX_PHYS.damageFromImpact(impact,'wall');
+      const sp=APEX_PHYS.splitDamage(d,Math.abs(vf)>Math.abs(vr));
+      p.dmgAero=Math.min(1,p.dmgAero+sp.aero);
+      p.dmgSusp=Math.min(1,p.dmgSusp+sp.susp);
+      p.dmgBrake=Math.min(1,p.dmgBrake+sp.brake);
+      p._dmgSide=Math.sign(lat);
+      p.damage=Math.min(1,p.damage+d);
       for(let i=0;i<26;i++)sparks.emit(p.pos.x,p.pos.y+.3,p.pos.z,
         (Math.random()-.5)*9,Math.random()*5,(Math.random()-.5)*9,.5+Math.random()*.5);
       radio("Falérintés! Sérülés "+Math.round(p.damage*100)+"%. Boxban javítható (B).");}
@@ -7967,15 +8253,21 @@ function stepPlayer(dt){
     p.sectorTimes[p.sector]=raceT-p.sectorStart;
     p.sector=sec;p.sectorStart=raceT;}
   if(p.progress>0&&p.idx%8===0)p.curTrace[p.idx]=raceT-p.lapStart;
-  // gumi / üzemanyag / fékhő
+  // gumi / üzemanyag / fékhő (APEX_PHYS)
   const load=latG*.5+Math.abs(acc)/22+(Math.abs(vr)>3?.5:0);
+  const sideLoad=THREE.MathUtils.clamp(yawRate*vf/9.81/2,-1,1);
   for(let i=0;i<4;i++){
-    const target=(wet?58:76)+load*46+(i<2?cfg.brakeBias-54:54-cfg.brakeBias);
-    p.tyreTemp[i]+=(target-p.tyreTemp[i])*dt*.14;
+    const target=APEX_PHYS.tyreTarget(wet,load,i<2,cfg.brakeBias,
+      (i%2===0?-1:1)*sideLoad);
+    p.tyreTemp[i]+=(target-p.tyreTemp[i])*dt*(.06+speed*.0012);
   }
-  p.wear=Math.min(1,p.wear+dt*comp.wear*(0.0008+load*.0021)*(wet?.55:1));
+  p.wear=Math.min(1,p.wear+dt*APEX_PHYS.wearRate(comp,load,{wet:!!wet,
+    slip:vr,hand:!!input.hand,locked:p.locked,
+    interDry:p.compound==="inter"&&!wet}));
   p.fuel=Math.max(0,p.fuel-dt*(input.gas?.052:.012)*(spec.power/560));
-  p.brakeTemp+=( (wet?210:320)-p.brakeTemp)*dt*.16;
+  p.brakeTemp+=(APEX_PHYS.brakeCoolTarget(wet)-p.brakeTemp)
+    *dt*APEX_PHYS.brakeCoolRate(speed);
+  if(p.dmgCool>0)p.dmgCool-=dt;
   if(p.fuel<=0&&input.gas)radio("Üzemanyag elfogyott! Boxba kell jönnöd (B a célegyenesben).");
   // fokozat / RPM
   const kmh=Math.abs(vf)*3.6;
@@ -8038,7 +8330,7 @@ function stepPlayer(dt){
   // Asphalt-ihlet: drift-lánc, stíluspont, nitro-visszatöltés
   const drifting=Math.abs(vr)>4.2&&speed>14&&!p.offtrack;
   if(drifting){p.driftT=(p.driftT||0)+dt;p.driftChain=(p.driftChain||0)+dt*Math.abs(vr)*2.2;
-    p.ers=Math.min(1,p.ers+dt*.045);
+    p.ers=Math.min(1,p.ers+dt*APEX_PHYS.ERS.regenDrift);
     if(p.driftT>1.2&&!p._driftToast){p._driftToast=1;toast("DRIFT-LÁNC 🔥",1300);}}
   else if(p.driftChain>40){const pts=Math.round(p.driftChain);p.style=(p.style||0)+pts;
     toast("DRIFT +"+pts,1500);p.driftChain=0;p.driftT=0;p._driftToast=0;}
@@ -8046,7 +8338,7 @@ function stepPlayer(dt){
   // near-miss: közeli elhaladás ütközés nélkül
   for(const ai of ais){const d=p.pos.distanceTo(ai.pos);
     if(d>3.7&&d<5.4&&speed>24&&raceT-(ai._nmT||0)>6){ai._nmT=raceT;
-      p.style=(p.style||0)+150;p.ers=Math.min(1,p.ers+.06);toast("NEAR MISS +150",1200);}}
+      p.style=(p.style||0)+150;p.ers=Math.min(1,p.ers+APEX_PHYS.ERS.nearMiss);toast("NEAR MISS +150",1200);}}
   // kipufogó-láng váltáskor és gázelvételnél
   if((p._flameGear!==undefined&&p.gear!==p._flameGear&&speed>14)||
      (p._prevGas>.85&&input.gas<.25&&speed>22))
@@ -8064,75 +8356,295 @@ function stepPlayer(dt){
 }
 
 /* ================= AI ================= */
-function stepAI(ai,dt){
-  const spec=ai.spec,wet=WEATHERS[cfg.weather].wet;
-  const mu=spec.grip*(wet?.8:1)*(.9+cfg.wing*.02);
-  // féktáv-előretekintés: a következő ív megengedett sebessége
-  let vAllow=spec.top/3.6*ai.skill*cfg.ai*(1.03-cfg.wing*.006);
-  const look=Math.max(40,ai.speed*2.4);
-  for(let d=12;d<look;d+=14){
-    const sm=sampleAt(ai.s+d);
-    const cv=Math.max(sm.curv,.0004);
-    const vCorner=Math.sqrt(mu*9.81*1.02*(1+Math.abs(Math.tan(sm.bank||0))*.55)/cv); // bankelés segít
-    const vBrake=Math.sqrt(vCorner*vCorner+2*spec.brake*.82*d);
-    if(vBrake<vAllow)vAllow=vBrake;
+/* ================= AI =================
+   Belső rész-lépés: dt-től független viselkedés (a régi AI egyszer lépett
+   akár 1/12 s-mal, miközben a játékos rész-lépéseket kapott). */
+function stepAI(ai, dt) {
+  const n = Math.max(1, Math.ceil(dt / (1 / 60)));
+  for (let k = 0; k < n; k++) stepAIInner(ai, dt / n);
+}
+
+function stepAIInner(ai, dt) {
+  const spec = ai.spec, wet = WEATHERS[cfg.weather].wet;
+  const clamp = THREE.MathUtils.clamp;
+  const maxLat = aiMaxLat();
+  if (ai.latVel === undefined) aiInit(ai, 5, 0);   // biztonsági háló
+
+  // tempó: skill × nehézség a kanyarsebességben IS érvényesül (régen csak
+  // a végsebességben, kanyargós pályán a nehézség mérhetően hatástalan volt)
+  const pace = ai.skill * cfg.ai / 0.97;
+  const wetF = wet ? (ai.compound === "inter" ? .93 : .70) : 1;
+  let mu = spec.grip * wetF * 1.02 *
+           (AI_TUNE.gripCal + (pace - 0.945) * 0.85);
+  mu = clamp(mu, spec.grip * 0.62, spec.grip * 1.2);
+  let vTop = spec.top / 3.6 * ai.skill * cfg.ai * 0.994;
+
+  // gumiszalag: folytonos, csak végsebességre (régen ±170 m-nél 3,8%-os
+  // ugrás volt, és a kanyarlimitet is szorozta → tapadás-sértés)
+  if (player) {
+    const rel = ai.progress - player.progress;
+    vTop *= 1 + clamp((-rel - 120) / 1400, -0.012, 0.018);
   }
-  // előzés / követés
-  let latT=THREE.MathUtils.clamp(signedCurv[Math.floor(((ai.s%trackLen)+trackLen)%trackLen/segLen)]*1500,-4.4,4.4);
-  for(const o of entries){if(o===ai)continue;
-    const gap=o.progress-ai.progress;
-    const oLat=o.isPlayer?(o.lat||0):o.lat;
-    if(gap>0&&gap<17&&Math.abs(oLat-ai.lat)<2.4){
-      latT=THREE.MathUtils.clamp(ai.lat+(ai.lat<=oLat?-3.4:3.4)*ai.aggro,-5.2,5.2);
-      if(gap<8)vAllow=Math.min(vAllow,(o.isPlayer?Math.abs(o.vf||0):o.speed)+1.4);
-    }}
-  ai.latT=latT;
-  ai.lat+=(latT-ai.lat)*Math.min(1,dt*(.55+ai.aggro*.5));
-  // enyhe gumiszalag: a mezőny együtt marad, de nem csal nyilvánvalóan
-  if(player){const rel=ai.progress-player.progress;
-    if(rel>170)vAllow*=.982;else if(rel<-170)vAllow*=1.02;}
-  if(mode==="race"&&raceT<ai.react)vAllow=0; // rajtreakció
-  const acc=ai.speed<vAllow?spec.accel*.82*Math.max(.15,1-ai.speed/(spec.top/3.6)):-spec.brake*.9;
-  ai.speed=Math.max(0,ai.speed+acc*dt);
-  ai.s+=ai.speed*dt;ai.progress=ai.s;
-  ai.lap=Math.floor(ai.s/trackLen)+1;
-  const sm=sampleAt(ai.s);
-  ai.pos.copy(sm.pos).addScaledVector(sm.side,ai.lat);
-  ai.pos.y=sm.pos.y+bankY(sm.idx,ai.lat);ai.bank=sm.bank;
-  const yawOff=THREE.MathUtils.clamp((ai.latT-ai.lat)*.03,-.12,.12);
-  ai.heading=Math.atan2(-sm.tan.x,-sm.tan.z)+yawOff;
-  const v=ai.visual;
-  v.group.position.copy(ai.pos);v.group.rotation.y=ai.heading;v.group.rotation.z=ai.bank||0;
-  ai.spin-=ai.speed/.37*dt;
-  if(v.wheels)for(const k in v.wheels){const w=v.wheels[k];w.spin.rotation.x=ai.spin;
-    if(w.front)w.steerG.rotation.y=THREE.MathUtils.clamp(signedCurv[sm.idx]*900,-.42,.42);}
-  if(v.pivots){for(const k of["Wheel_FL","Wheel_FR","Wheel_RL","Wheel_RR"]){
-      const pv=v.pivots[k];if(!pv)continue;
-      pv.rotation.x-=ai.speed/.37*dt;
-      if(k[6]==="F")pv.rotation.y=THREE.MathUtils.clamp(signedCurv[sm.idx]*900,-.42,.42);}}
-  if(v.glow)v.glow.material.opacity=cfg.weather==="night"?.85:cfg.weather==="rain"?.5:.12;
-  if(v.beam)v.beam.material.opacity=cfg.weather==="night"?.035:cfg.weather==="rain"?.02:0;
-  if(v.rainLight&&cfg.weather==="rain")
-    v.rainLight.material.emissiveIntensity=Math.sin(raceT*9+ai.s)>.1?5:.4;
-  if(v.tailStreak)v.tailStreak.material.opacity=
-    cfg.weather==="rain"?(acc<-4?.5:.3):cfg.weather==="night"?.22:0;
-  if(v.headStreak)v.headStreak.material.opacity=
-    cfg.weather==="rain"?.28:cfg.weather==="night"?.32:0;
-  if(v.tailMat)v.tailMat.emissiveIntensity=acc<-4?4:1.6;
-  if(v.discMat)v.discMat.emissiveIntensity=acc<-6?1.1:Math.max(0,v.discMat.emissiveIntensity-dt*.5);
-  if(acc<-6.5&&ai.speed>18&&Math.random()<.55) // AI fékfüst
-    smoke.emit(ai.pos.x-sm.tan.x*1.7+(Math.random()-.5)*1.6,ai.pos.y+.3,
-      ai.pos.z-sm.tan.z*1.7+(Math.random()-.5)*1.6,-sm.tan.x*ai.speed*.12,1.1,-sm.tan.z*ai.speed*.12,.9);
-  if(ai._prevAcc!==undefined&&ai._prevAcc<-5&&acc>-1&&ai.speed>20) // AI kipufogó-láng fékezés végén
-    for(let _k=0;_k<5;_k++)flame.emit(ai.pos.x-sm.tan.x*2.35,ai.pos.y+.42,ai.pos.z-sm.tan.z*2.35,
-      -sm.tan.x*8,.4,-sm.tan.z*8,.22);
-  ai._prevAcc=acc;
-  if(Math.abs(ai.lat)>ROAD_W/2&&ai.speed>26&&Math.random()<.3) // AI rázókő-szikra
-    sparks.emit(ai.pos.x,ai.pos.y+.12,ai.pos.z,(Math.random()-.5)*6,2+Math.random()*3,(Math.random()-.5)*6,.45);
-  if(wet&&ai.speed>12&&Math.random()<.95){for(let _k=0;_k<2;_k++){
-    const back=sm.tan.clone().multiplyScalar(-2.2);
-    spray.emit(ai.pos.x+back.x+(Math.random()-.5)*1.5,ai.pos.y+.25,ai.pos.z+back.z+(Math.random()-.5)*1.5,
-      -sm.tan.x*ai.speed*.3,1.8+Math.random()*2.4,-sm.tan.z*ai.speed*.3,.9);}}
+
+  // szélárnyék: előzési eszköz + mezőny-összetartás egyenesben
+  let draft = 0;
+  for (const o of entries) {
+    if (o === ai) continue;
+    const gap = o.progress - ai.progress;
+    if (gap > 4 && gap < 35 && Math.abs(o.lat - ai.lat) < 1.9 &&
+        curv[aiIdx(ai.s)] < 0.0035)
+      draft = Math.max(draft, AI_TUNE.draftMax * (1 - gap / 35));
+  }
+  let vAllow = vTop * (1 + draft);
+
+  // féktáv-előretekintés: a tényleges féktávolságig néz (régen max 2,4×v,
+  // 70 m/s-ról 25 m/s-ra 180 m kell, de csak 168 m-t látott → túlfékezés),
+  // a versenyvonal görbületével, sűrűbb mintavétellel, d=0-tól
+  const look = clamp((ai.speed * ai.speed - 225) / (2 * spec.brake * 0.72) + 34, 60, 340);
+  for (let d = 0; d < look; d += d < 90 ? 7 : 14) {
+    const cv = Math.max(lineCurv ? lineCurv[aiIdx(ai.s + d)] : curv[aiIdx(ai.s + d)], 0.0004);
+    const sm = sampleAt(ai.s + d);
+    const bankF = 1 + Math.abs(Math.tan(sm.bank || 0)) * 0.55;
+    const A = mu * 9.81 * 1.02 * bankF;
+    const kDown = spec.downforce * (0.82 + 6 * 0.03) * 0.34 / (72 * 72);
+    const vCorner = Math.sqrt(A / Math.max(cv - A * kDown, cv * 0.35));
+    const vBrake = Math.sqrt(vCorner * vCorner + 2 * spec.brake * 0.80 * d);
+    if (vBrake < vAllow) vAllow = vBrake;
+  }
+
+  // alap célív: a versenyvonal, sebességarányos előrenézéssel
+  let latT = aiLineLat(ai.s + clamp(ai.speed * 0.55, 10, 42));
+
+  // legközelebbi autó elöl / hátul
+  let ahead = null, behind = null;
+  for (const o of entries) {
+    if (o === ai) continue;
+    const gap = o.progress - ai.progress;
+    if (gap > 0 && (!ahead || gap < ahead.gap)) ahead = { gap, o };
+    if (gap < 0 && (!behind || gap > behind.gap)) behind = { gap, o };
+  }
+  ai.commitT = Math.max(0, ai.commitT - dt);
+  ai.defendCd = Math.max(0, ai.defendCd - dt);
+  const spdOf = o => o.isPlayer ? Math.abs(o.vf || 0) : o.speed;
+
+  /* --- előzés: elköteleződés + szabad oldal választása ---
+     Régen: a célív az AI saját lat-jához képest mozdult 3,4×aggro-t
+     (aggro<0,68-nál ez <2,3 m elválasztás = garantált átfedés), és amint
+     az oldalirányú távolság elérte a 2,4 m-t, a cél visszaugrott a
+     versenyvonalra → félbehagyott előzés, szövés. */
+  let attacking = false;
+  if (ahead && ahead.gap < 26) {
+    const { gap, o } = ahead, oSpd = spdOf(o);
+    const closing = ai.speed - oSpd;
+    const want = ai.commitT > 0 ||
+      (gap < 19 && (closing > 0.7 || ai.skill > (o.skill || 0.945) + 0.004 || draft > 0.012));
+    if (want && Math.abs(o.lat - ai.lat) < 3.1) {
+      if (ai.commitT <= 0) {
+        let best = null;
+        for (const sgn of [-1, 1]) {
+          const cand = clamp(o.lat + sgn * 2.75, -maxLat, maxLat);
+          if (Math.abs(cand - o.lat) < 2.35) continue;      // nincs hely
+          const blocked = entries.some(x => x !== ai && x !== o &&
+            Math.abs(x.progress - ai.progress) < 9 && Math.abs(x.lat - cand) < 2.3);
+          const score = Math.abs(cand - ai.lat) + (blocked ? 6 : 0);
+          if (!best || score < best.score) best = { score, sgn };
+        }
+        if (best) { ai.attackSide = best.sgn; ai.commitT = AI_TUNE.commitTime; }
+      }
+      if (ai.commitT > 0) {
+        latT = clamp(o.lat + ai.attackSide * 2.75, -maxLat, maxLat);
+        attacking = true;
+      }
+    }
+    if (attacking && gap < 15 && Math.abs(o.lat - ai.lat) > 1.9)
+      vAllow += 1.15;                       // támadó lendület / késői fék
+    if (!attacking || Math.abs(o.lat - ai.lat) < 2.3) {
+      // arányos követés (régen: gap<8-nál o.speed+1,4 fal, TTC nélkül)
+      const gapT = attacking ? 4.4 : 6.2 + ai.speed * 0.055;
+      const vFollow = oSpd + clamp((gap - gapT) * (attacking ? 0.55 : 0.38),
+                                   -7, attacking ? 4.5 : 3.2);
+      if (gap < gapT + 7) vAllow = Math.min(vAllow, Math.max(vFollow, 0));
+    }
+  }
+
+  /* --- védekezés: egy mozdulat, belső ív takarása ---
+     Régen az AI egyáltalán nem nézett hátra (csak gap>0-t vizsgált):
+     védekezés nem létezett. Cooldown + csak valódi közeledésre reagál,
+     és egymás mellett már nem mozdul bele a támadóba (lásd lent). */
+  if (behind && !attacking) {
+    const { gap, o } = behind;
+    if (gap > -17 && gap < -5 && spdOf(o) > ai.speed + 1.1 &&
+        ai.defendCd <= 0 && ai.aggro > 0.35) {
+      const inside = signedCurv[aiIdx(ai.s + 55)] > 0 ? -1 : 1;
+      latT = clamp(inside * maxLat * 0.58, -maxLat, maxLat);
+      ai.defendCd = AI_TUNE.defendCooldown;
+    }
+  }
+
+  /* --- egymás mellett: térhagyás minden irányban ---
+     Régen a mellette/mögötte lévő autót az AI nem látta, rákormányzott. */
+  for (const o of entries) {
+    if (o === ai) continue;
+    const gap = o.progress - ai.progress;
+    if (Math.abs(gap) < 5.2 && Math.abs(o.lat - ai.lat) < 2.6) {
+      const keep = clamp(o.lat + (ai.lat >= o.lat ? 2.35 : -2.35), -maxLat, maxLat);
+      if (Math.abs(latT - o.lat) < 2.35) latT = keep;
+    }
+    // kipörgő autó nagyobb ívben kerülendő
+    if (o.recoverT > 0 && gap > 0 && gap < 22 && Math.abs(o.lat - ai.lat) < 3.4)
+      latT = clamp(o.lat + (ai.lat <= o.lat ? -3.6 : 3.6), -maxLat, maxLat);
+  }
+
+  /* --- ritka hibaesemény: ívhiba + lift, előzési esélyt teremt --- */
+  if (ai.mistakeT > 0) {
+    ai.mistakeT -= dt;
+    latT = clamp(latT + ai.mistakeLat, -maxLat, maxLat);
+    vAllow *= 0.965;
+  } else if (raceT > 15 && Math.random() < dt / (46 - 26 * (1 - ai.consistency))) {
+    ai.mistakeT = 1.1;
+    ai.mistakeLat = (Math.random() < 0.5 ? -1 : 1) * (0.6 + Math.random() * 0.7);
+  }
+
+  /* --- takedown-recovery: kipörgés, nem azonnali sebességfelezés --- */
+  if (ai.recoverT > 0) {
+    ai.recoverT -= dt;
+    latT = clamp(ai.lat + ai.attackSide * 1.2, -maxLat, maxLat);
+    vAllow = Math.min(vAllow, ai.speed + 2.0);   // nincs azonnali visszagyorsítás
+    ai.spinYaw *= Math.max(0, 1 - dt * 1.4);
+  }
+
+  ai.latT = latT;
+  // laterális PD sebesség- és gyorsuláskorláttal (régen elsőrendű lag:
+  // akár 6,3 m/s oldalirányú sebesség, sebességtől függetlenül)
+  const latRateMax = clamp(2.0 + ai.speed * 0.055, 2.4, 6.2);
+  const desired = clamp((latT - ai.lat) * 1.9, -latRateMax, latRateMax);
+  ai.latVel += clamp(desired - ai.latVel, -15 * dt, 15 * dt);
+  ai.lat = clamp(ai.lat + ai.latVel * dt, -maxLat - 0.4, maxLat + 0.4);
+
+  if (mode === "race" && raceT < ai.react) vAllow = 0;   // rajtreakció
+  // arányos gáz/fék jerk-korláttal (régen bang-bang: ~4,4 fék ki/be / s)
+  const accCurve = spec.accel * 0.92 *
+    Math.max(0.12, 1 - Math.pow(ai.speed / (spec.top / 3.6), 3)) * (1 + draft * 2);
+  const accT = clamp((vAllow - ai.speed) * 1.7, -spec.brake * 0.88, accCurve);
+  ai.acc += clamp(accT - ai.acc, -34 * dt, 34 * dt);
+  if (mode === "race" && raceT < ai.react) ai.acc = Math.min(ai.acc, 0);
+  const acc = ai.acc;
+  ai.speed = Math.max(0, ai.speed + acc * dt);
+  ai.s += ai.speed * dt; ai.progress = ai.s;
+  ai.lap = Math.floor(ai.s / trackLen) + 1;
+  const sm = sampleAt(ai.s);
+  ai.pos.copy(sm.pos).addScaledVector(sm.side, ai.lat);
+  ai.pos.y = sm.pos.y + bankY(sm.idx, ai.lat); ai.bank = sm.bank;
+  const yawOff = clamp(ai.latVel * 0.022, -0.14, 0.14) + (ai.spinYaw || 0);
+  ai.heading = Math.atan2(-sm.tan.x, -sm.tan.z) + yawOff;
+  const v = ai.visual;
+  v.group.position.copy(ai.pos); v.group.rotation.y = ai.heading;
+  v.group.rotation.z = ai.bank || 0;
+  ai.spin += ai.speed / 0.37 * dt;
+  if (v.wheels) for (const k in v.wheels) { const w = v.wheels[k]; w.spin.rotation.x = ai.spin;
+    if (w.front) w.steerG.rotation.y = clamp(signedCurv[sm.idx] * 900, -0.42, 0.42); }
+  if (v.pivots) { for (const k of ["Wheel_FL", "Wheel_FR", "Wheel_RL", "Wheel_RR"]) {
+      const pv = v.pivots[k]; if (!pv) continue;
+      pv.rotation.x += ai.speed / 0.37 * dt;
+      if (k[6] === "F") pv.rotation.y = clamp(signedCurv[sm.idx] * 900, -0.42, 0.42); } }
+  if (v.glow) v.glow.material.opacity = cfg.weather === "night" ? 0.85 : cfg.weather === "rain" ? 0.5 : 0.12;
+  if (v.beam) v.beam.material.opacity = cfg.weather === "night" ? 0.035 : cfg.weather === "rain" ? 0.02 : 0;
+  if (v.rainLight && cfg.weather === "rain")
+    v.rainLight.material.emissiveIntensity = Math.sin(raceT * 9 + ai.s) > 0.1 ? 5 : 0.4;
+  if (v.tailStreak) v.tailStreak.material.opacity =
+    cfg.weather === "rain" ? (acc < -4 ? 0.5 : 0.3) : cfg.weather === "night" ? 0.22 : 0;
+  if (v.headStreak) v.headStreak.material.opacity =
+    cfg.weather === "rain" ? 0.28 : cfg.weather === "night" ? 0.32 : 0;
+  if (v.tailMat) v.tailMat.emissiveIntensity = acc < -4 ? 4 : 1.6;
+  if (v.discMat) v.discMat.emissiveIntensity =
+    acc < -6 ? 1.1 : Math.max(0, v.discMat.emissiveIntensity - dt * 0.5);
+  if (acc < -6.5 && ai.speed > 18 && Math.random() < 0.55)
+    smoke.emit(ai.pos.x - sm.tan.x * 1.7 + (Math.random() - 0.5) * 1.6, ai.pos.y + 0.3,
+      ai.pos.z - sm.tan.z * 1.7 + (Math.random() - 0.5) * 1.6,
+      -sm.tan.x * ai.speed * 0.12, 1.1, -sm.tan.z * ai.speed * 0.12, 0.9);
+  if (ai._prevAcc !== undefined && ai._prevAcc < -5 && acc > -1 && ai.speed > 20)
+    for (let _k = 0; _k < 5; _k++) flame.emit(ai.pos.x - sm.tan.x * 2.35, ai.pos.y + 0.42,
+      ai.pos.z - sm.tan.z * 2.35, -sm.tan.x * 8, 0.4, -sm.tan.z * 8, 0.22);
+  ai._prevAcc = acc;
+  if (Math.abs(ai.lat) > ROAD_W / 2 && ai.speed > 26 && Math.random() < 0.3)
+    sparks.emit(ai.pos.x, ai.pos.y + 0.12, ai.pos.z,
+      (Math.random() - 0.5) * 6, 2 + Math.random() * 3, (Math.random() - 0.5) * 6, 0.45);
+  if (wet && ai.speed > 12 && Math.random() < 0.95) { for (let _k = 0; _k < 2; _k++) {
+    const back = sm.tan.clone().multiplyScalar(-2.2);
+    spray.emit(ai.pos.x + back.x + (Math.random() - 0.5) * 1.5, ai.pos.y + 0.25,
+      ai.pos.z + back.z + (Math.random() - 0.5) * 1.5,
+      -sm.tan.x * ai.speed * 0.3, 1.8 + Math.random() * 2.4, -sm.tan.z * ai.speed * 0.3, 0.9); } }
+}
+
+/* Ütközések + takedown — összevont: AI patch (AI–AI lágy ütközés, recovery)
+   + fizika patch (relatív sebesség, komponens-sérülés, cooldown). */
+function aiCollisionStep(dt) {
+  const clamp = THREE.MathUtils.clamp, maxLat = aiMaxLat();
+  // AI–AI lágy ütközés: szétnyomás + sebesség-egyeztetés, nincs szellemjárás
+  for (let i = 0; i < ais.length; i++) for (let j = i + 1; j < ais.length; j++) {
+    const a = ais[i], b = ais[j];
+    const ds = b.progress - a.progress, dl = b.lat - a.lat;
+    if (Math.abs(ds) < 4.7 && Math.abs(dl) < 2.05) {
+      const push = (2.05 - Math.abs(dl)) / 2 * (dl >= 0 ? 1 : -1);
+      a.lat = clamp(a.lat - push, -maxLat - 0.4, maxLat + 0.4);
+      b.lat = clamp(b.lat + push, -maxLat - 0.4, maxLat + 0.4);
+      a.latVel -= push * 2; b.latVel += push * 2;
+      const slow = Math.min(a.speed, b.speed);
+      a.speed += (slow - a.speed) * Math.min(1, dt * 3);
+      b.speed += (slow - b.speed) * Math.min(1, dt * 3);
+    }
+  }
+  // játékos–AI
+  for (const ai of ais) {
+    const d = player.pos.distanceTo(ai.pos);
+    if (d >= 3.6 || d <= 0.01) continue;
+    const push = player.pos.clone().sub(ai.pos).normalize();
+    player.pos.addScaledVector(push, (3.6 - d) * 0.6);
+    const aiVel = sampleAt(ai.s).tan.multiplyScalar(ai.speed);
+    const rel = player.vel.clone().sub(aiVel).length();  // vektor-alapú relatív
+    const closing = (player.vf || 0) - ai.speed;
+    player.vel.multiplyScalar(Math.exp(-3.2 * dt)); // frame-független scrub
+    ai.speed *= Math.exp(-2.2 * dt);
+    if (rel > 5 && player.hitCool <= 0) {
+      player.shake = Math.min(0.5, rel * 0.014); player.hitCool = 1.2;
+      AudioSys.thud(Math.min(1, rel / 34));
+    }
+    if (rel > 4 && player.dmgCool <= 0) {
+      player.dmgCool = 0.8;
+      const dd = APEX_PHYS.damageFromImpact(rel, 'car');
+      const sp = APEX_PHYS.splitDamage(dd, false);
+      player.dmgAero = Math.min(1, player.dmgAero + sp.aero);
+      player.dmgSusp = Math.min(1, player.dmgSusp + sp.susp);
+      player.dmgBrake = Math.min(1, player.dmgBrake + sp.brake);
+      player._dmgSide = player.lat >= ai.lat ? 1 : -1;
+      player.damage = Math.min(1, player.damage + dd);
+      for (let i = 0; i < 16; i++) sparks.emit(player.pos.x, player.pos.y + 0.4,
+        player.pos.z, (Math.random() - 0.5) * 8, Math.random() * 4,
+        (Math.random() - 0.5) * 8, 0.5);
+      radio("Érintkezés " + ai.name + " autójával! Sérülés " +
+            Math.round(player.damage * 100) + "%.");
+    }
+    const takedown = (player.boosting || player.shockT > 0) &&
+                     closing > 5 && rel > 12 && raceT - (ai._tdT || 0) > 8;
+    if (takedown || (closing > 10.5 && ai.recoverT <= 0)) {
+      ai._tdT = raceT;
+      ai.recoverT = takedown ? AI_TUNE.recoverTime : 1.2;
+      ai.spinYaw = (ai.lat >= player.lat ? 1 : -1) * 0.85;   // látható kipörgés
+      ai.attackSide = ai.lat >= player.lat ? 1 : -1;          // kifelé sodródik
+      ai.latVel += ai.attackSide * 3.2;
+      ai.speed *= takedown ? 0.45 : 0.7;
+      ai.aggro = Math.min(1, ai.aggro + 0.15);                // bosszúvágy
+      if (takedown) {
+        player.style = (player.style || 0) + 750;
+        player.ers = Math.min(1, player.ers + 0.25);
+        player.shake = Math.min(0.6, (player.shake || 0) + 0.25);
+        toast("💥 TAKEDOWN " + ai.name + " +750", 2000);
+        radio("Takedown! " + ai.name + " kipördült!");
+      }
+    }
+  }
+  if (player.hitCool > 0) player.hitCool -= dt;
+  if (player.shake > 0) player.shake = Math.max(0, player.shake - dt * 0.9);
 }
 
 /* ================= Kamera ================= */
@@ -8358,7 +8870,7 @@ $("btn-pit-go").onclick=()=>{
   if(!pitState||pitState.executing)return;
   const fuel=+$("pit-fuel").value,repair=+$("pit-repair").value;
   pitState.executing=true;pitState.t=0;
-  pitState.dur=2.3+fuel/46*1.7+repair*2.6;
+  pitState.dur=2.3+fuel/46*1.7+repair*(1.5+player.damage*6);
   pitState.compound=$("pit-compound").value;pitState.fuel=fuel;pitState.repair=repair;
   AudioSys.beep(880,.15);
 };
@@ -8369,9 +8881,10 @@ function stepPit(dt){
     $("pitTimer").textContent=pitState.t.toFixed(3).replace(".",",")+" s";
     if(pitState.t>=pitState.dur){
       player.compound=pitState.compound;player.wear=0;
-      player.tyreTemp=[72,72,70,70];
+      player.tyreTemp=[82,82,80,80];player.brakeTemp=320;
       player.fuel=Math.min(72,player.fuel+pitState.fuel);
-      if(pitState.repair)player.damage=0;
+      if(pitState.repair){player.damage=0;player.dmgAero=0;
+        player.dmgSusp=0;player.dmgBrake=0;}
       $("modal-pit").classList.remove("on");
       mode="race";pitState=null;
       toast("KIHAJTÁS — "+COMPOUNDS[player.compound].label+" GUMI",2000);
@@ -8683,29 +9196,7 @@ function animate(){
     const steps=Math.min(5,Math.max(1,Math.ceil(dt/0.0167))),sdt=dt/steps;
     for(let i=0;i<steps;i++)stepPlayer(sdt);
     for(const ai of ais)stepAI(ai,dt);
-    // játékos-AI ütközés
-    for(const ai of ais){
-      const d=player.pos.distanceTo(ai.pos);
-      if(d<3.6&&d>.01){
-        const push=player.pos.clone().sub(ai.pos).normalize();
-        player.pos.addScaledVector(push,(3.6-d)*.6);
-        const rel=Math.abs(player.vel.length()-Math.abs(ai.speed||0));
-        player.vel.multiplyScalar(Math.pow(.82,dt*60));
-        if(rel>9&&player.hitCool<=0){player.shake=Math.min(.5,rel*.014);player.hitCool=1.2;
-          AudioSys.thud(Math.min(1,rel/34));}
-        if(rel>14&&player.hitCool<=0){player.damage=Math.min(1,player.damage+.02);player.hitCool=1.2;
-          for(let i=0;i<16;i++)sparks.emit(player.pos.x,player.pos.y+.4,player.pos.z,
-            (Math.random()-.5)*8,Math.random()*4,(Math.random()-.5)*8,.5);
-          radio("Érintkezés "+ai.name+" autójával! Sérülés "+Math.round(player.damage*100)+"%.");}
-        if((player.boosting||player.shockT>0)&&rel>16&&raceT-(ai._tdT||0)>8){ai._tdT=raceT;
-          ai.speed*=.32;player.style=(player.style||0)+750;player.ers=Math.min(1,player.ers+.25);
-          player.shake=Math.min(.6,(player.shake||0)+.25);
-          toast("💥 TAKEDOWN "+ai.name+" +750",2000);radio("Takedown! "+ai.name+" kipördült!");}
-        else ai.speed*=Math.pow(.94,dt*60);
-      }
-    }
-    if(player.hitCool>0)player.hitCool-=dt;
-    if(player.shake>0)player.shake=Math.max(0,player.shake-dt*.9);
+    aiCollisionStep(dt);
     updateHUD(dt);
   }else if(mode==="pit"){
     raceT+=dt;stepPit(dt);updateHUD(dt);
@@ -8748,7 +9239,7 @@ setTimeout(startPreload,300);
        refreshSummary();buildShowcase();ensureCategoryAI();}
    });
  }}
-window.__apex={renderer:renderer,scene:scene,camera:camera,THREE:THREE,get player(){return player;},get ais(){return ais;},get mode(){return mode;},preloadState:preloadState,startPreload:startPreload,ensureCategoryAI:ensureCategoryAI,currentCategory:currentCategory,parsedLOD:_parsedLOD,modelCats:MODEL_CATS,startRace:(opts)=>startRace(opts),ensurePlayerGLB:ensurePlayerGLB,ensureAIField:ensureAIField,input:input,keys:keys,sampleAt:sampleAt,get trackLen(){return trackLen;},get banks(){return banks;},envStats:()=>envStats,
+window.__apex={renderer:renderer,scene:scene,camera:camera,THREE:THREE,phys:APEX_PHYS,aiTune:AI_TUNE,aiCollisionStep:aiCollisionStep,get player(){return player;},get ais(){return ais;},get mode(){return mode;},preloadState:preloadState,startPreload:startPreload,ensureCategoryAI:ensureCategoryAI,currentCategory:currentCategory,parsedLOD:_parsedLOD,modelCats:MODEL_CATS,startRace:(opts)=>startRace(opts),ensurePlayerGLB:ensurePlayerGLB,ensureAIField:ensureAIField,input:input,keys:keys,sampleAt:sampleAt,get trackLen(){return trackLen;},get banks(){return banks;},envStats:()=>envStats,
   skipCountdown:()=>{if(!player)return;countdownT=0;mode="race";raceT=0;if(player)player.lapStart=0;$("count").classList.remove("on");},
   step:(dt)=>{raceT+=dt;stepPlayer(dt);for(const ai of ais)stepAI(ai,dt);},
   setCam:(m)=>{camMode=m;updateCamera(1);updateHUD(1);},

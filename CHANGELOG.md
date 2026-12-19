@@ -340,3 +340,13 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   megmaradnak): Porsche 992 GT3 R 126→64, McLaren 720S LOD 182→13 mesh.
 - Rajtrács sűrítve (8,6 m sor), chase-kamera közelebb (5,3–7,3 m):
   a mezőny sűrűn látszik a képen. Konzolhiba 0, 3 pályán tesztelve.
+
+## 2026-12-19 — Fizika/AI bekötés (APEX_PHYS + versenyvonal-AI)
+
+- Valós végsebesség: GT3 186 → 286,5 km/h játékban mérve, 0–100 3,32 s,
+  oldal-G 200 km/h-nál 14,1 → 1,66 G (súrlódási kör, leszorítás).
+- AI: versenyvonal, előzés/védekezés, determinisztikus skill,
+  AI–AI ütközés; 90 s mezőnyteszt: átfedés 0 pár-s, max 256,7 km/h.
+- Sérülés komponensenként (aero/futómű/fék), boxban javítható;
+  oldalsó érintés nem sérít, ráfutás arányosan igen. Konzolhiba 0,
+  3 pályán screenshot-tesztelve.

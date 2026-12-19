@@ -1000,3 +1000,44 @@ regresszió orientáció/GLB/pixel kapukkal, deploy+push (fő agent, cron-iterá
   (sprint19/03, végsebesség 186→287+ km/h) + környezet
   draw call (chunkolás), utána UE5/Nanite előkészítés.
 - Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
+
+## Iteráció 2026-12-19 10:15 — Fizika/AI patch bekötése (sprint19/03)
+
+- Hiány: fizika/AI patch kész, de bekötetlen volt (APEX_PHYS 0 előfordulás);
+  GT3 végsebesség 186 km/h (spec 298), oldal-G 14,1 G 200 km/h-nál,
+  AI ütközés-sérülés halott ág, AI–AI ütközés nem létezett.
+- Javítás (közös rendszer, minden pálya/modell): sprint19/03 bekötve
+  assertált cserékkel (hidden_files/iter-physics-apply.py): APEX_PHYS modul,
+  spec accel/brake, stepPlayer-mag (súrlódási kör, leszorítás, DRS/ERS),
+  gumi/fékhő/kopás, komponens-sérülés (aero/futómű/fék) fallal és autóval,
+  AI versenyvonal-relaxáció + előzés/védekezés + determinisztikus skill
+  (0,947–0,965), 7.1–7.4 igazítások (rögzített szárny, eső-paritás,
+  leszorításos kanyarlimit, köbös gyorsulás), összevont aiCollisionStep
+  (AI–AI lágy ütközés, vektor-relatív sérülés, takedown-recovery),
+  box javítási idő/sérülés-reset, érintő kézifék-állapot.
+- Teszt: node --check OK, fizika unit 30/30 PASS; headless screenshot
+  Hungaroring (zöld) / Monaco (városi) / Singapore (éjszakai) rajt,
+  960×540, quality=low, pixelRatio=1, iter-physics-*-start.png,
+  konzolhiba 0, vizuális regresszió nincs (előtte: iter-merge-*).
+  Mért játékban: GT3 végsebesség 286,5 km/h (186 → 286,5), 0–100 3,32 s,
+  oldal-G 200 km/h-nál 1,66 G (14,1 → 1,66), oldalsó érintés sérülés 0,
+  10 m/s ráfutás +6,7% egyszer; AI mezőny 90 s Hungaroringen:
+  minden AI 3 844–4 065 m, max 256,7 km/h, AI–AI átfedés 0 pár-s.
+  Megfigyelés: parkoló játékos mögött 2 AI megáll (követési logika),
+  mozgó mezőnyben nem jelentkezik.
+- Geometria (külön jelentve): forrás-asset — autók high medián
+  ~240 000 tri (cél ≥2M/autó, a cél 12%-a, ~8x hiány), pályakörnyezet-census
+  korábbi Hungaroring 1 931 870 / Monaco 630 986 tri (cél: milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta, hiány).
+  Renderelt tri/frame (árnyékkal, low, 960×540, builtin mezőny):
+  Hungaroring 1 845 210 tri / 2 428 call, Monaco 460 010 / 2 325,
+  Singapore 584 206 / 2 302. Ebben a körben geometria nem változott;
+  a call-szám környezet-chunkolást kér.
+- Őszinte pontozás (10-es skála): növényzet 5, fény/árnyék 5,
+  anyagok 6, mezőny/kamera 5, HUD 6, geometria-sűrűség 2.
+  Nem "cinematic kész": a fizika/AI most valós, de a látvány és a
+  forrás-geometria továbbra is a látványterv alatt.
+- Következő legnagyobb hiány: környezet draw call / szektor-chunkolás
+  (2 300–2 400 call/frame) + növényzet/épület sűrűség (kapu 1. és 6. pont),
+  utána UE5/Nanite előkészítés.
+- Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
