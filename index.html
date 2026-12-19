@@ -752,7 +752,7 @@ buildTrackGeometry(APEX_ALPEN);
 /* Canvas-textúrák */
 function canvasTex(w,h,draw,rx,ry){const c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx||1,ry||1);
- t.anisotropy=8;t.colorSpace=THREE.SRGBColorSpace;return t;}
+ t.anisotropy=16;t.colorSpace=THREE.SRGBColorSpace;return t;}
 
 /* ===== Alfa-lomb rendszer (2026-12-19, minőségi kapu 1. pont) =====
    Procedurális levélfürt-textúra alfa-lyukakkal: a lomb nem tömör
@@ -799,7 +799,7 @@ const treeShadowTex=(()=>{const c=document.createElement("canvas");c.width=c.hei
   g.addColorStop(1,"rgba(8,14,6,0)");x.fillStyle=g;x.fillRect(0,0,128,128);
   const t=new THREE.CanvasTexture(c);return t;})();
 const asphaltTex=canvasTex(512,512,(x,w,h)=>{
-  x.fillStyle="#474d54";x.fillRect(0,0,w,h);
+  x.fillStyle="#383d43";x.fillRect(0,0,w,h);
   for(let i=0;i<34000;i++){const g=44+Math.random()*58;x.fillStyle="rgb("+g+","+(g+3)+","+(g+8)+")";
     x.fillRect(Math.random()*w,Math.random()*h,1.7,1.7);}
   for(let i=0;i<46;i++){x.fillStyle="rgba(18,19,22,"+(.10+Math.random()*.22)+")"; // javított foltok
@@ -813,7 +813,12 @@ const asphaltTex=canvasTex(512,512,(x,w,h)=>{
   x.fillStyle=line;x.fillRect(0,0,w,h);
   for(let i=0;i<240;i++){x.fillStyle="rgba(0,0,0,"+(Math.random()*.3)+")"; // gumitörmelék
     x.fillRect(w*.2+Math.random()*w*.6,Math.random()*h,2.4,1.4);}
-  x.fillStyle="rgba(242,246,248,.95)";x.fillRect(5,0,8,h);x.fillRect(w-13,0,8,h);
+  for(let i=0;i<5200;i++){const g=120+Math.random()*110; // csillogó adalékanyag
+    x.fillStyle="rgba("+g+","+(g+4)+","+(g+10)+","+(.25+Math.random()*.5)+")";
+    x.fillRect(Math.random()*w,Math.random()*h,1.3,1.3);}
+  x.fillStyle="rgba(10,11,13,.5)";x.fillRect(0,0,w,3); // kátrányvarrat csempénként
+  x.fillStyle="rgba(255,255,255,.06)";x.fillRect(0,3,w,2);
+  x.fillStyle="rgba(232,238,240,.92)";x.fillRect(5,0,8,h);x.fillRect(w-13,0,8,h);
   for(let i=0;i<500;i++){x.fillStyle="rgba(40,42,46,"+(Math.random()*.5)+")"; // kopott festék
     x.fillRect(Math.random()<.5?5+Math.random()*8:w-13+Math.random()*8,Math.random()*h,2,2);}
 },1,1);
@@ -876,11 +881,11 @@ function ribbon(offset,width,y,mat,uvScale){
   g.setIndex(idx);g.computeVertexNormals();
   const m=new THREE.Mesh(g,mat);m.receiveShadow=true;envGroup.add(m);return m;
 }
-const roadMat=new THREE.MeshStandardMaterial({map:asphaltTex,roughnessMap:asphaltTex,roughness:.9,metalness:.04,envMapIntensity:.6});
-const kerbMat=new THREE.MeshStandardMaterial({map:kerbTex,roughness:.7,metalness:0});
-const runoffMat=new THREE.MeshStandardMaterial({map:gravelTex,roughness:1,metalness:0});
+const roadMat=new THREE.MeshStandardMaterial({map:asphaltTex,bumpMap:asphaltTex,bumpScale:.35,roughness:.94,metalness:0,envMapIntensity:.35});
+const kerbMat=new THREE.MeshStandardMaterial({map:kerbTex,bumpMap:kerbTex,bumpScale:.2,roughness:.78,metalness:0});
+const runoffMat=new THREE.MeshStandardMaterial({map:gravelTex,bumpMap:gravelTex,bumpScale:.5,roughness:1,metalness:0});
 const apronTex=grassTex.clone();apronTex.repeat.set(1,1.1);apronTex.needsUpdate=true;
-const apronMat=new THREE.MeshStandardMaterial({map:apronTex,color:0xcfe0bd,roughness:.95});
+const apronMat=new THREE.MeshStandardMaterial({map:apronTex,bumpMap:apronTex,bumpScale:.25,color:0xcfe0bd,roughness:1});
 let envGroup=new THREE.Group();scene.add(envGroup);
 const ridgeMats=[];const dummy=new THREE.Object3D();let envStats={};
 const floodHeads=[];const trackFlags=[];const floodCones=[];
@@ -1406,16 +1411,19 @@ function paintedAsphalt(text,f,length,color,sub){
     x.textAlign="center";
     x.font="900 148px Arial";
     x.strokeStyle=color||"#ffffff";x.lineWidth=5;
-    x.shadowColor=color||"#fff";x.shadowBlur=16;
-    x.strokeText(text,0,sub?-30:52);
-    if(sub){x.font="900 64px Arial";x.fillStyle="#37e08b";
-      x.shadowColor="#37e08b";x.fillText(sub,0,92);}
+    x.globalAlpha=.88;x.strokeText(text,0,sub?-30:52);x.globalAlpha=1;
+    if(sub){x.font="900 64px Arial";x.fillStyle="#2fae6e";
+      x.globalAlpha=.85;x.fillText(sub,0,92);x.globalAlpha=1;}
     x.restore();
-    x.fillStyle="rgba(255,210,60,.9)";
+    x.fillStyle="rgba(216,178,52,.85)";
     for(let i=0;i<3;i++){const yy=70+i*54;
       x.beginPath();x.moveTo(90,yy+34);x.lineTo(w/2,yy);x.lineTo(w-90,yy+34);
       x.lineTo(w-90,yy+58);x.lineTo(w/2,yy+24);x.lineTo(90,yy+58);
-      x.closePath();x.globalAlpha=.75-i*.18;x.fill();x.globalAlpha=1;}
+      x.closePath();x.globalAlpha=.6-i*.15;x.fill();x.globalAlpha=1;}
+    x.globalCompositeOperation="destination-out"; // kopott festék: aszfalt átüt
+    for(let i=0;i<9000;i++){x.fillStyle="rgba(0,0,0,"+(.25+Math.random()*.75)+")";
+      x.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*3.2,1+Math.random()*2.2);}
+    x.globalCompositeOperation="source-over";
   },1,1);
   const a=sampleAt(trackLen*f-length/2),b=sampleAt(trackLen*f+length/2);
   const pos=[],uv=[0,0,1,0,0,1,1,1];
@@ -1426,9 +1434,10 @@ function paintedAsphalt(text,f,length,color,sub){
   g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
   g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
   g.setIndex([0,1,2,1,3,2]);g.computeVertexNormals();
-  const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:tex,transparent:true,
-    opacity:.92,depthWrite:false}));
-  m.renderOrder=1;envGroup.add(m);return m;
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:tex,transparent:true,
+    opacity:.9,roughness:.94,metalness:0,depthWrite:false,
+    polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+  m.renderOrder=1;m.receiveShadow=true;envGroup.add(m);return m;
 }
 function distantSkyline(){
   const tex=facadeSkin(777,{lit:.62,cols:16,rows:40});
@@ -4136,7 +4145,7 @@ flatQuad(-1.1,1.1,-ROAD_W/2,ROAD_W/2,.02,new THREE.MeshStandardMaterial({map:che
   }
   g.setAttribute("color",new THREE.BufferAttribute(cols,3));
   g.computeVertexNormals();
-  const ground=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:grassTex,vertexColors:true,roughness:1,metalness:0}));
+  const ground=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:grassTex,bumpMap:grassTex,bumpScale:.4,vertexColors:true,roughness:1,metalness:0}));
   ground.receiveShadow=true;ground.name="terrain";envGroup.add(ground);
 }
 /* Hegygerincek a horizonton: zajos sziluett-sávok, két réteg haze-zel */
@@ -6316,7 +6325,7 @@ function applyWeather(){
     skyUni.sunDir.value.set(.72,.20,-.45).normalize();skyUni.sunCol.value.set(0xffd9a0);
     sun.color.set(0xffc98c);sun.intensity=3.9;hemi.color.set(0xbfd4e6);hemi.groundColor.set(0x4a5138);hemi.intensity=.42;
     scene.fog.color.set(0xe2b183);scene.fog.near=210;scene.fog.far=2050;
-    renderer.toneMappingExposure=1.12;roadMat.roughness=.84;roadMat.metalness=.04;roadMat.envMapIntensity=.6;roadMat.color.set(0xffffff);kerbMat.roughness=.65;fill.intensity=.18;fill.color.set(0xffd9b0);
+    renderer.toneMappingExposure=1.12;roadMat.roughness=.93;roadMat.metalness=0;roadMat.envMapIntensity=.32;roadMat.color.set(0xffffff);kerbMat.roughness=.65;fill.intensity=.18;fill.color.set(0xffd9b0);
     rain.visible=false;stars.material.opacity=0;cloudMat.opacity=.7;cloudMat.color.set(0xffe2c4);
     if(bloomPass){bloomPass.strength=.5;bloomPass.threshold=.84;}
     envTex=makeEnvTexture("#35619c","#f0a868","#4a4034","rgba(255,205,140,1)");
@@ -6337,7 +6346,7 @@ function applyWeather(){
     skyUni.sunDir.value.set(-.4,.62,-.3).normalize();skyUni.sunCol.value.set(0xbcd2ff);
     sun.color.set(0x9fb8e8);sun.intensity=.55;hemi.color.set(0x3d5c8a);hemi.groundColor.set(0x141a24);hemi.intensity=.6;
     scene.fog.color.set(0x0d1624);scene.fog.near=140;scene.fog.far=1500;
-    renderer.toneMappingExposure=1.26;roadMat.roughness=.5;roadMat.metalness=.12;roadMat.envMapIntensity=1.0;roadMat.color.set(0xdfe8f2);kerbMat.roughness=.45;fill.intensity=.24;fill.color.set(0x7a96c8);
+    renderer.toneMappingExposure=1.26;roadMat.roughness=.66;roadMat.metalness=.05;roadMat.envMapIntensity=.7;roadMat.color.set(0xdfe8f2);kerbMat.roughness=.45;fill.intensity=.24;fill.color.set(0x7a96c8);
     rain.visible=false;stars.material.opacity=.9;cloudMat.opacity=.25;cloudMat.color.set(0x44597a);
     if(bloomPass){bloomPass.strength=.55;bloomPass.threshold=.8;}
     envTex=makeEnvTexture("#0a1626","#1c3050","#0a0e14","rgba(190,215,255,.9)");

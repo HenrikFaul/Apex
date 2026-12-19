@@ -846,3 +846,35 @@ a chunk-csomag 356 MB / 4621 fájl, deploy előtt érdemes mérlegelni.
   részlet, festett aszfalt bloom-fénye túl erős), utána
   mezőny/kamera (sűrű mezőny, közeli chase, Monaco kamera-kollízió).
 - Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
+
+## Iteráció 2026-12-19 01:58 — Anyagrendszer (minőségi kapu 3. pont)
+
+- Hiány (baseline screenshot): a festett aszfalt neonfényben úszott
+  (MeshBasicMaterial + shadowBlur glow, bloom felerősítette), az út
+  aranyórában is vizes tükörként csillogott — a roughnessMap maga az
+  aszfalttextúra volt, így a roughness ~0,25-re szorzódott.
+- Javítás (közös rendszer, minden pálya): roughnessMap eltávolítva,
+  bumpMap az útra/szegélyre/kifutóra/fűre/apronra, anizotrópia 8→16;
+  aszfalt sötétebb alap, csillogó adalékanyag, kátrányvarrat;
+  golden preset matt (roughness .93, envMap .32), éj .66/.7;
+  festett aszfalt világított MeshStandardMaterial, glow nélkül,
+  9000 kopás-pötty (destination-out), polygonOffset, árnyékfogadás.
+- Teszt: előtte/utána screenshot ugyanarról a nézőpontról
+  (baseline-mat-* vs iter-mat-*, Hungaroring zöld / Monaco városi /
+  Singapore éjszakai, start+mid), konzolhiba 0 mind a 6 képen,
+  node --check OK. A MOGYORÓD/SINGAPORE festés olvasható, nem neon;
+  az út matt, gumicsík és szemcse látszik.
+- Geometria (külön jelentve): forrás-asset — autók medián
+  133 493 tri (cél ≥2M/autó, ~15x hiány), pályajelenet összesen
+  Hungaroring 445 713 / Monaco 213 946 / Singapore 269 362 tri
+  (cél: milliárdos forrás-assetkönyvtár, nagyságrendekkel alatta).
+  Renderelt tri/frame: Hungaroring 483 693–540 725,
+  Monaco 135 220–188 994, Singapore 159 044–171 504;
+  draw call/frame 307–1202. Ebben a körben geometria nem változott.
+- Őszinte pontozás (10-es skála): növényzet 5, fény/árnyék 5,
+  anyagok 4→6, mezőny/kamera 3, HUD 6, geometria-sűrűség 1.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: mezőny/kamera (kapu 4. pont —
+  sűrű mezőny a képen, közeli chase, Monaco kamera-kollízió),
+  utána geometria-sűrűség (UE5/Nanite előkészítés).
+- Godot ág nem változott (böngészős iteráció), újraexport nem kellett.

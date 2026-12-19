@@ -1,5 +1,13 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-19 — Anyagrendszer
+
+- Festett aszfalt: neon glow megszüntetve, világított, kopott festék
+  minden pályán; az út matt (roughnessMap-hiba javítva), bumpMap
+  útra/szegélyre/kifutóra/fűre, anizotrópia 16.
+- Teszt: előtte/utána screenshot Hungaroring/Monaco/Singapore,
+  konzolhiba 0, node --check OK.
+
 ## 2026-12-19 — Broadcast HUD
 
 - Időkép-torony ÁLLÁS fejléccel: helyezés, csapat-színsáv, név,
