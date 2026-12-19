@@ -1304,8 +1304,9 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 ## Iteráció 2026-12-19 14:25 CET — Autó 4× (tri4x/01-cars) QA-kapu, kapu 6. pont
 - Állapot: a tri4x/01-cars patch (midpoint subdivision, merge után,
   ?tri4x=0/high/pn kapcsolókkal) a párhuzamos sprint40-körben
-  integrálódott (index 14:27, deploy+push 14:28–14:29, commit
-  004338a); ez a kör a független screenshot-kapu és mérés volt,
+  integrálódott (index 14:27); ez a kör a független
+  screenshot-kapu, mérés, deploy (dpl_4qVQ6tnE5xpgggML3dUWUgrF9R99)
+  és push (7c1af30) volt,
   ütközés elkerülésére index-írás nélkül.
 - Teszt: headless, 640×360, quality=low, pixelRatio=1, GLB
   játékosautó (Porsche 992 GT3 R), rajtrács-nézőpont Hungaroring
@@ -1335,3 +1336,45 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   (kétoldalas olvasható tábla minden pályán), PN A/B screenshot
   (?tri4x=pn repedés-ellenőrzés), HUD-takarás, UE5/Nanite.
 - Godot ág nem változott (böngészős QA-kör), újraexport nem kellett.
+
+## Iteráció 2026-12-19 15:15 CET — Táblarendszer: olvasható feliratok minden irányból (kapu 3. pont)
+- Hiány: Singapore rajtrács-screenshoton tömör pasztell téglalapok
+  (rózsaszín/mentazöld/kék) lebegtek a pálya mellett: az üzletsávok
+  (shopBands) textúra nélküli, egyszínű dobozok voltak 1,45×
+  fényerővel; a szponzortáblák hátoldala üres volt (csak előlap).
+- Javítás (közös rendszer, minden városi/természeti pálya):
+  üzletsáv márkánkénti textúrás tábla (sötét alap, neon keret,
+  márkanév + APEX MOTORSPORT, 1024×112 canvas), doboz előlap/hátlap
+  külön UV-val, mindkét oldalon olvasható, nem tükrözött; fényerő
+  éjjel 1,45→1,35 textúrával. Szponzortáblák (big + low panel)
+  hátoldali olvasható feliratot kaptak (180° fordítva, keret mögött).
+  Patch: hidden_files/iter-signs-apply.py (3 assertált csere).
+- Teszt: node --check OK; headless screenshot ugyanarról a
+  rajtrács-nézőpontról Hungaroring (zöld) / Monaco (városi) /
+  Singapore (éjszakai), 640×360, quality=low, pixelRatio=1,
+  iter-signs-before/after-*.png, konzolhiba 0, requestFailed 0.
+  Singapore: pasztell sávok eltűntek, olvasható neon feliratok
+  (pl. LAGUNA) látszanak. Monaco kamera továbbra is falban a
+  rajtnál (előtte/utána azonos, nem ez a kör okozta).
+  Táblák: Hungaroring 46 big + 177 low, Monaco 38+153 (üzletsáv 46),
+  Singapore 38+149 (üzletsáv 70); hátoldal minden táblára.
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  233 759 → 935 036 tri (4,000× subdivision, cél ≥2M/autó,
+  továbbra is ~2,1× hiány); jelenet-census (instanced kibontva,
+  low, GLB/AI-LOD betöltési időzítéstől függően) after:
+  Hungaroring 7 076 126, Monaco 5 945 144, Singapore 6 458 144 tri
+  (cél: milliárdos forrás-assetkönyvtár — nagyságrendekkel alatta).
+  A tábla-javítás forrás-deltája: +446/+382/+374 tri (hátlapok),
+  üzletsáv tri változatlan. Renderelt tri/frame (low, 640×360,
+  rajtrács, after): Hungaroring 4 670 218 / 1 298 call,
+  Monaco 7 574 746 / 1 075, Singapore 6 460 662 / 991
+  (AI LOD betöltöttség miatt a before-nal nem tisztán összevethető;
+  a tiszta részfutásban Hungaroring renderelt +432 tri / +21 call).
+- Őszinte pontozás (10-es skála): növényzet 6, fény/árnyék 5,
+  anyagok 5→6, mezőny/kamera 5 (Monaco kamera falban), HUD 5
+  (takarás ~40% 640×360-on), geometria-sűrűség 4.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: Monaco rajtkamera falban
+  (kamera-collider/rajtpozíció), HUD-takarás, PN A/B (?tri4x=pn),
+  UE5/Nanite előkészítés.
+- Godot ág nem változott (böngészős iteráció), újraexport nem kellett.

@@ -189,7 +189,7 @@ h2.title span{color:var(--red)}
   #minimap{transform:scale(.5);transform-origin:top right;top:60px}}
 @media(prefers-reduced-motion:reduce){#prox{transition:none}.tbtn.pressed{transform:none}}
 /* APEX 04 — HUD üvegpanelek, takarás-csökkentés (PATCH.md P1/P3/P4/P5/P9)
-   Beillesztés: </style> elé, a meglévő HUD-szabályok UTÁN (felülírja őket).
+   Beillesztés: a style-blokk vége elé, a meglévő HUD-szabályok UTÁN.
    Cél: 1920x1080 chase 9,1% -> 4,8%, cockpit -> 4,0% takarás. */
 
 /* Üvegpanel-alap: alacsony alfa, világos él, belső fénycsík.
@@ -6104,20 +6104,37 @@ function buildCityWetPatch2(def,kind,dens,night,landmarkAnchors){
     gap.forEach((b,j)=>{
       const inw=-b.sgn,fx=b.p.x+sides[b.i].x*inw*(b.dep/2+.14),
             fz=b.p.z+sides[b.i].z*inw*(b.dep/2+.14);
-      bandList.push({x:fx,y:b.p.y+1.7,z:fz,yaw:b.rot,w:b.wid*.92,
-        c:new THREE.Color(neonDefs[j%8][1]).getHex()});
+      bandList.push({x:fx,y:b.p.y+1.7,z:fz,yaw:b.rot,w:b.wid*.92,bi:j%8});
       awnList.push({x:b.p.x+sides[b.i].x*inw*(b.dep/2+.85),y:b.p.y+2.65,
         z:b.p.z+sides[b.i].z*inw*(b.dep/2+.85),yaw:b.rot,w:b.wid*.96});
       streakSrc.push({x:fx+sides[b.i].x*inw*2.2,y:b.p.y+.05,
         z:fz+sides[b.i].z*inw*2.2,yaw:b.rot,w:3.2,l:13,
         c:new THREE.Color(neonDefs[j%8][1]).getHex()});});
-    const bandMat=new THREE.MeshBasicMaterial({color:0xffffff});
-    bandMat.color.setScalar(night?1.45:.75);
-    chunkedInst(new THREE.BoxGeometry(1,.95,.18),bandMat,bandList,(t,j,m)=>{
-      dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.yaw,0);
-      dummy.scale.set(t.w,1,1);dummy.updateMatrix();
-      m.setMatrixAt(j,dummy.matrix);m.setColorAt(j,col.setHex(t.c));},
-      {shadow:false,pad:12,cell:430,name:"shopBands"});
+    // Textúrás üzletfelirat: sötét tábla, neon keret + márkanév, mindkét
+    // oldalon olvasható (doboz előlap/hátlap külön UV-val, nem tükrözött).
+    const bandEdge=new THREE.MeshStandardMaterial({color:0x141a21,
+      roughness:.55,metalness:.35});
+    neonDefs.forEach(([txt,cc],bi)=>{
+      const list=bandList.filter(t=>t.bi===bi);
+      if(!list.length)return;
+      const tex=canvasTex(1024,112,(x,w,h)=>{
+        x.fillStyle="#0a0e14";x.fillRect(0,0,w,h);
+        x.strokeStyle=cc;x.lineWidth=7;x.strokeRect(7,7,w-14,h-14);
+        x.fillStyle=cc;x.globalAlpha=.18;x.fillRect(0,h-20,w,20);
+        x.globalAlpha=1;x.textAlign="center";x.textBaseline="middle";
+        x.shadowColor=cc;x.shadowBlur=18;x.fillStyle=cc;
+        x.font="italic 900 58px Arial";
+        x.fillText(txt,w/2-120,h/2+2);
+        x.shadowBlur=0;x.fillStyle="#e8eef4";x.font="700 30px Arial";
+        x.fillText("· APEX MOTORSPORT",w/2+225,h/2+4);},1,1);
+      const face=new THREE.MeshBasicMaterial({map:tex});
+      face.color.setScalar(night?1.35:.92);
+      chunkedInst(new THREE.BoxGeometry(1,.95,.18),
+        [bandEdge,bandEdge,bandEdge,bandEdge,face,face],list,(t,j,m)=>{
+        dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.yaw,0);
+        dummy.scale.set(t.w,1,1);dummy.updateMatrix();
+        m.setMatrixAt(j,dummy.matrix);},
+        {shadow:false,pad:12,cell:430,name:"shopBands"});});
     chunkedInst(new THREE.BoxGeometry(1,.14,1.7),
       new THREE.MeshStandardMaterial({color:0x1c222b,roughness:.6,metalness:.3}),
       awnList,(t,j,m)=>{
@@ -8313,13 +8330,22 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
       const list=placements.filter(p=>p.brand===bi&&p.big===bigPass);
       if(!list.length)continue;
       const tex=bigPass?bannerTex(b[0],b[1],b[2]):bannerTexLow(b[0],b[1],b[2]);
-      chunkedInst(new THREE.PlaneGeometry(1,1),
-        new THREE.MeshStandardMaterial({map:tex,roughness:.6,
-          emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.16}),
+      const boardMat=new THREE.MeshStandardMaterial({map:tex,roughness:.6,
+        emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.16});
+      chunkedInst(new THREE.PlaneGeometry(1,1),boardMat,
         list,(p,i,m)=>{dummy.position.set(p.x,p.y,p.z);
           dummy.rotation.set(0,p.yaw,0);dummy.scale.set(p.w,p.h,1);
           dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);},
         {shadow:false,pad:18,cell:520,name:"boards"});
+      // Hátoldal: ugyanaz a felirat olvashatóan (nem tükrözve), a tábla
+      // síkja mögött; low panelnél ez adja a hiányzó hátlapot is.
+      chunkedInst(new THREE.PlaneGeometry(1,1),boardMat,
+        list,(p,i,m)=>{const back=bigPass?.30:.07;
+          dummy.position.set(p.x-Math.sin(p.yaw)*back,p.y,
+            p.z-Math.cos(p.yaw)*back);
+          dummy.rotation.set(0,p.yaw+Math.PI,0);dummy.scale.set(p.w,p.h,1);
+          dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);},
+        {shadow:false,pad:18,cell:520,name:"boardBacks"});
      }
     });
     const big=placements.filter(p=>p.big);
