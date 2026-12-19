@@ -4744,6 +4744,9 @@ function collectCamColliders(){
 function chunkedInst(geo,mat,list,fill,opts){
   opts=opts||{};
   if(!list||!list.length)return [];
+  // Azonos anyagokból álló anyag-tömb (pl. [trim,trim]) csoportonként
+  // külön draw callt adna ugyanarra a látványra — egy anyagra omlasztjuk.
+  if(Array.isArray(mat)&&mat.length&&mat.every(x=>x===mat[0]))mat=mat[0];
   // Térbeli rács-chunkok (nem szög-szektor: annak bounding sphere-je
   // az egész pályát lefedte, a mérés szerint nem cullolt). Cella ~520 m:
   // kompakt pályán a 260 m-es cella alig cullolt, de hívást triplázott.
@@ -4756,23 +4759,55 @@ function chunkedInst(geo,mat,list,fill,opts){
     let b=bucketMap.get(k);if(!b){b=[];bucketMap.set(k,b);}
     b.push(it);
   }
-  const buckets=[...bucketMap.values()];
+  let buckets=[...bucketMap.values()].filter(b=>b.length);
+  // Ritka chunkok (<10 példány) összeolvasztása a legközelebbi szomszédba:
+  // egy draw call megtakarítása többet ér, mint a gömb enyhe növekedése.
+  // Csak CELL-en belüli centroid-távolságnál, hogy a culling ne romoljon.
+  const centroid=b=>{let x=0,z=0;for(const it of b){x+=px(it);z+=pz(it);}
+    return[x/b.length,z/b.length];};
+  let merged=0;
+  if(buckets.length>1){
+    const kept=buckets.filter(b=>b.length>=10);
+    const sparse=buckets.filter(b=>b.length<10);
+    for(const b of sparse){
+      if(kept.length){
+        const[cx,cz]=centroid(b);let best=null,bd=1e18;
+        for(const k of kept){const[kx,kz]=centroid(k);
+          const d=(kx-cx)*(kx-cx)+(kz-cz)*(kz-cz);if(d<bd){bd=d;best=k;}}
+        if(best&&bd<CELL*CELL){best.push(...b);merged++;continue;}
+      }
+      kept.push(b);
+    }
+    buckets=kept;
+  }
   const out=[];
   for(const bucket of buckets){
     if(!bucket.length)continue;
     let cx=0,cy=0,cz=0;
-    for(const it of bucket){cx+=px(it);cy+=py(it);cz+=pz(it);}
+    let mnx=1e18,mny=1e18,mnz=1e18,mxx=-1e18,mxy=-1e18,mxz=-1e18;
+    for(const it of bucket){const x=px(it),y=py(it),z=pz(it);
+      cx+=x;cy+=y;cz+=z;
+      if(x<mnx)mnx=x;if(y<mny)mny=y;if(z<mnz)mnz=z;
+      if(x>mxx)mxx=x;if(y>mxy)mxy=y;if(z>mxz)mxz=z;}
     cx/=bucket.length;cy/=bucket.length;cz/=bucket.length;
-    let r=0;
+    // Szorosabb bounding sphere: centroid és AABB-középpont közül a
+    // kisebb sugarú (mindkettő garantáltan tartalmaz minden pontot).
+    const ax=(mnx+mxx)/2,ay=(mny+mxy)/2,az=(mnz+mxz)/2;
+    let r=0,ra=0;
     for(const it of bucket){
       const d=Math.hypot(px(it)-cx,py(it)-cy,pz(it)-cz);
       if(d>r)r=d;
+      const da=Math.hypot(px(it)-ax,py(it)-ay,pz(it)-az);
+      if(da>ra)ra=da;
     }
+    if(ra<r){cx=ax;cy=ay;cz=az;r=ra;}
     const g=geo.clone();
     g.boundingSphere=new THREE.Sphere(new THREE.Vector3(cx,cy,cz),r+(opts.pad||14));
     const m=new THREE.InstancedMesh(g,mat,bucket.length);
     bucket.forEach((it,i)=>fill(it,i,m));
     m.count=bucket.length;
+    m.matrixAutoUpdate=false;m.updateMatrix();
+    m.instanceMatrix.setUsage(THREE.StaticDrawUsage);
     m.castShadow=opts.shadow!==false;
     m.receiveShadow=opts.receive!==false;
     if(opts.name)m.name=opts.name;
@@ -4782,6 +4817,7 @@ function chunkedInst(geo,mat,list,fill,opts){
   envStats.chunkedSystems=(envStats.chunkedSystems||0)+1;
   envStats.chunkedMeshes=(envStats.chunkedMeshes||0)+out.length;
   envStats.chunkedInstances=(envStats.chunkedInstances||0)+list.length;
+  envStats.chunkedMerged=(envStats.chunkedMerged||0)+merged;
   return out;
 }
 function buildEnvironment(){
@@ -8133,7 +8169,9 @@ function resetToTrack(){
 /* ================= Fizika (játékos) ================= */
 function stepPlayer(dt){
   const p=player,spec=p.spec,comp=COMPOUNDS[p.compound],wet=WEATHERS[cfg.weather].wet;
-  pollInput();
+  // pollInput() az animate()-ben fut egyszer frame-enként (patch 10. pont):
+  // al-lépésenként hívva a valós idejű pdt többször simította a gázt/féket,
+  // és a shockwave-duplatap is frame-pontatlan volt.
   const fwd=new THREE.Vector3(-Math.sin(p.heading),0,-Math.cos(p.heading));
   const right=new THREE.Vector3(Math.cos(p.heading),0,-Math.sin(p.heading));
   let vf=p.vel.dot(fwd),vr=p.vel.dot(right);
@@ -9192,7 +9230,7 @@ function animate(){
       setTimeout(()=>$("count").classList.remove("on"),650);
       radio("Rajt! Tiszta első kanyart, Márk!");}
   }else if(mode==="race"){
-    raceT+=dt;
+    raceT+=dt;pollInput();
     const steps=Math.min(5,Math.max(1,Math.ceil(dt/0.0167))),sdt=dt/steps;
     for(let i=0;i<steps;i++)stepPlayer(sdt);
     for(const ai of ais)stepAI(ai,dt);
