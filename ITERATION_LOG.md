@@ -1378,3 +1378,48 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   (kamera-collider/rajtpozíció), HUD-takarás, PN A/B (?tri4x=pn),
   UE5/Nanite előkészítés.
 - Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
+
+## Iteráció 2026-12-19 15:45 CET — Kamera-ütközés rendszer (kapu 4. pont, mezőny/kamera)
+- Hiány (diagnózis méréssel): Monaco rajtrács-screenshoton a kép alsó
+  kétharmadát tömör barna felület töltötte ki. Ok nem fal: a rajt-kamera
+  9 m-ről indult a játékos mögött, a mögöttes AI (slot 11) 8,6 m-re áll
+  ugyanabban a sávban — a kamera az AI autóba lógott (mért camDist
+  8,44 m, camLat 3,39). Második hiba: collectCamColliders kizárta az
+  összes InstancedMesh-t, így az instanced épületek/falak/táblák sosem
+  voltak kamera-colliderek; a behúzás padlója 2,3 m + y-emelés tall
+  épületbe is visszanyomhatta a kamerát, és a simított camPos-t
+  szennyezte (pop-in/out).
+- Javítás (közös rendszer, minden pálya): (1) rajt-kamera spline-alapon
+  5,6 m-re, játékos-sávban, 1,95 m magasan indul; teleport 8→5,6 m.
+  (2) Instanced nagy rendszerek (city*/building/villageHouses/
+  desertMesas/extraStands/boards/hedges/lowWalls) AABB-proxy dobozokat
+  kapnak (magasság ≥2 m, lábnyom ≥2,5 m), szakasz-slab teszttel.
+  (3) AI-autók OBB-proxyja is ütközik a kamerával. (4) Behúzási határ
+  simítva (be k=18, ki k=4, snap nagy dt-nél), camPos nem szennyeződik,
+  padló 2,3→1,35 m, nincs y-visszanyomás. Patch:
+  hidden_files/iter-cam-apply.py (5 assertált csere), segBoxT egységteszt OK.
+- Teszt: node --check OK; headless screenshot ugyanarról a
+  rajtrács-nézőpontról Hungaroring (zöld) / Monaco (városi) /
+  Singapore (éjszakai), 640×360, quality=low, pixelRatio=1,
+  iter-cam-before/after-*.png, konzolhiba 0, requestFailed 0.
+  Monaco: barna felület eltűnt, mezőny+város látszik; camDist
+  8,44→3,89 m (közeli akadály miatt behúzva), Hungaroring 8,45→5,91,
+  Singapore 5,78. Proxy-doboz: Hungaroring 104, Monaco 715,
+  Singapore 969; nem-instanced collider 274/448/422.
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  233 759 → 935 036 tri (4,000× subdivision, cél ≥2M/autó, ~2,1×
+  hiány); jelenet-census (instanced kibontva, low, AI-LOD
+  betöltési időzítéstől függően) after: Hungaroring 7 076 126,
+  Monaco 3 842 516 (AI-LOD még nem töltött be teljesen),
+  Singapore 6 638 854 tri (cél: milliárdos forrás-assetkönyvtár —
+  nagyságrendekkel alatta). Ebben a körben forrás-geometria nem
+  változott. Renderelt tri/frame (low, 640×360, rajtrács, after):
+  Hungaroring 4 661 596 / 1 277 call, Monaco 3 615 494 / 1 437,
+  Singapore 7 406 816 / 1 169.
+- Őszinte pontozás (10-es skála): növényzet 6, fény/árnyék 5,
+  anyagok 6, mezőny/kamera 5→6, HUD 5 (takarás ~40% 640×360-on),
+  geometria-sűrűség 4. Nem "cinematic kész".
+- Következő legnagyobb hiány: HUD-takarás csökkentése közös
+  rendszerben (kis képernyőn is), PN A/B (?tri4x=pn), UE5/Nanite
+  előkészítés.
+- Godot ág nem változott (böngészős iteráció), újraexport nem kellett.

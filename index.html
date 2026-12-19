@@ -6786,12 +6786,35 @@ function updateReflection(){
   reflMesh.visible=true;
 }
 let camColliders=[];
+let camProxyBoxes=[]; // instanced nagy rendszerek AABB-proxyjai kamera-ütközéshez
+let _camAllowed=Infinity; // simított behúzási határ (pop-in ellen)
 let _collidersForEnv=null;
+const CAM_PROXY_RE=/city|building|villageHouses|desertMesas|extraStands|^boards$|^boardBacks$|hedges|lowWalls/i;
 function collectCamColliders(){
   if(_collidersForEnv===envGroup)return; // merge elott gyujtve, eredeti mesh-ekkel
   _collidersForEnv=envGroup;
-  camColliders=[];
+  camColliders=[];camProxyBoxes=[];
+  const _m4=new THREE.Matrix4(),_v=new THREE.Vector3();
   envGroup.traverse(o=>{
+    if(o.isMesh&&o.isInstancedMesh&&CAM_PROXY_RE.test(o.name||"")&&o.geometry){
+      const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();
+      const bb=g.boundingBox;
+      if(bb)for(let j=0;j<o.count;j++){
+        o.getMatrixAt(j,_m4);
+        let mnx=1e18,mny=1e18,mnz=1e18,mxx=-1e18,mxy=-1e18,mxz=-1e18;
+        for(const cx of[bb.min.x,bb.max.x])for(const cy of[bb.min.y,bb.max.y])
+        for(const cz of[bb.min.z,bb.max.z]){
+          _v.set(cx,cy,cz).applyMatrix4(_m4);
+          if(_v.x<mnx)mnx=_v.x;if(_v.x>mxx)mxx=_v.x;
+          if(_v.y<mny)mny=_v.y;if(_v.y>mxy)mxy=_v.y;
+          if(_v.z<mnz)mnz=_v.z;if(_v.z>mxz)mxz=_v.z;}
+        if(mxy-mny>=2&&Math.max(mxx-mnx,mxz-mnz)>=2.5)
+          camProxyBoxes.push({mnx,mny,mnz,mxx,mxy,mxz,
+            cx:(mnx+mxx)/2,cy:(mny+mxy)/2,cz:(mnz+mxz)/2,
+            r:Math.hypot(mxx-mnx,mxy-mny,mxz-mnz)/2});
+      }
+      return;
+    }
     if(!o.isMesh||o.isInstancedMesh||o.isPoints||o.isLineSegments)return;
     if(["terrain","ridge","fence","rails","palmFronds","palmTrunks"].includes(o.name))return;
     const mat=Array.isArray(o.material)?o.material[0]:o.material;
@@ -6800,6 +6823,22 @@ function collectCamColliders(){
     if(!/Box|Cylinder|Cone|Sphere|Torus/.test(gt))return;
     camColliders.push(o);
   });
+  if(typeof envStats!=="undefined"){
+    envStats.camProxyBoxes=camProxyBoxes.length;
+    envStats.camColliders=camColliders.length;}
+}
+/* Szakasz-AABB metszés (slab): legkisebb t 0..1, vagy -1. */
+function segBoxT(ax,ay,az,dx,dy,dz,b){
+  let t0=0,t1=1;
+  const axv=[ax,ay,az],dxv=[dx,dy,dz];
+  const mn=[b.mnx,b.mny,b.mnz],mx=[b.mxx,b.mxy,b.mxz];
+  for(let i=0;i<3;i++){
+    if(Math.abs(dxv[i])<1e-9){if(axv[i]<mn[i]||axv[i]>mx[i])return -1;}
+    else{let ta=(mn[i]-axv[i])/dxv[i],tb=(mx[i]-axv[i])/dxv[i];
+      if(ta>tb){const tt=ta;ta=tb;tb=tt;}
+      if(ta>t0)t0=ta;if(tb<t1)t1=tb;if(t0>t1)return -1;}
+  }
+  return t0;
 }
 
 /* Szektor-chunkolt instancing (2026-12-19 sűrűség-kör): a nagy instanced
@@ -11554,7 +11593,7 @@ function buildRace(){
     ais.push(ai);entries.push(ai);
   });
   camMode=0;camYaw=player.heading;
-  camPos.copy(player.pos).add(new THREE.Vector3(Math.sin(player.heading)*9,3.4,Math.cos(player.heading)*9));
+  {const _cs=sampleAt(gp.s-5.6);camPos.copy(_cs.pos).addScaledVector(_cs.side,gp.lat);camPos.y=player.pos.y+1.95;_camAllowed=Infinity;}
   $("h-lapof").textContent="/"+cfg.laps+" KÖR";
   $("h-compound").textContent=COMPOUNDS[cfg.compound].label;
   radio(cfg.weather==="rain"?"Eső a pályán, felszáradó ív. Intermediate gumi ajánlott, óvatosan a rázóköveken!":
@@ -12680,21 +12719,42 @@ function updateCamera(dtRaw){
       Math.cos(camYaw)*dist*back-Math.sin(camYaw)*latOff));
     if(camPos.distanceTo(desired)>34)camPos.copy(desired);
     camPos.lerp(desired,dampF(7,dt));
-    { // kamera-ütközés (változatlan logika)
+    const camOut=camPos.clone();
+    { // kamera-ütközés: nem-instanced raycast + instanced proxy-AABB + AI-autó
       const head=p.pos.clone();head.y+=1.25;
       const toCam=camPos.clone().sub(head);
       const camDist=toCam.length();
-      if(camDist>2.4&&camColliders.length){
-        const rc=new THREE.Raycaster(head,toCam.normalize(),.5,camDist);
-        const hits=rc.intersectObjects(camColliders,false);
-        if(hits.length){
-          const pull=Math.max(hits[0].distance-.55,2.3);
-          camPos.copy(head).addScaledVector(toCam,pull);
-          camPos.y=Math.max(camPos.y,p.pos.y+2.3);
+      if(camDist>1.4){
+        const dir=toCam.clone().multiplyScalar(1/camDist);
+        let limit=camDist;
+        if(camColliders.length){
+          const rc=new THREE.Raycaster(head,dir,.5,camDist);
+          const hits=rc.intersectObjects(camColliders,false);
+          if(hits.length)limit=Math.min(limit,hits[0].distance-.55);
         }
-      }
+        for(const b of camProxyBoxes){
+          const dcx=b.cx-head.x,dcy=b.cy-head.y,dcz=b.cz-head.z;
+          if(dcx*dcx+dcy*dcy+dcz*dcz>(camDist+b.r)*(camDist+b.r))continue;
+          const t=segBoxT(head.x,head.y,head.z,toCam.x,toCam.y,toCam.z,b);
+          if(t>=0)limit=Math.min(limit,t*camDist-.45);
+        }
+        for(const ai of ais){ // mögöttes AI autóba se lógjon a kamera (rajtrács!)
+          const dx=ai.pos.x-head.x,dz=ai.pos.z-head.z;
+          if(dx*dx+dz*dz>(camDist+4)*(camDist+4))continue;
+          const cs=Math.cos(ai.heading),sn=Math.sin(ai.heading);
+          const lx=dx*cs-dz*sn,lz=dx*sn+dz*cs;
+          const ldx=toCam.x*cs-toCam.z*sn,ldz=toCam.x*sn+toCam.z*cs;
+          const t=segBoxT(-lx,head.y-(ai.pos.y+.8),-lz,ldx,toCam.y,ldz,
+            {mnx:-1.15,mny:-.85,mnz:-2.5,mxx:1.15,mxy:.85,mxz:2.5});
+          if(t>=0)limit=Math.min(limit,t*camDist-.4);
+        }
+        if(!isFinite(_camAllowed)||dtRaw>=.25)_camAllowed=limit;
+        else _camAllowed+=(limit-_camAllowed)*dampF(limit<_camAllowed?18:4,dt);
+        if(_camAllowed<camDist)
+          camOut.copy(head).addScaledVector(dir,Math.max(_camAllowed,1.35));
+      }else _camAllowed=Infinity;
     }
-    camera.position.copy(camPos);
+    camera.position.copy(camOut);
     const shakeAmp=.006+speed01*speed01*.032+(p.offtrack&&p.kmh>25?.05:0)+Math.min(p.shake||0,.6)*.3;
     camera.position.y+=Math.sin(raceT*13.7)*shakeAmp+Math.sin(raceT*23.3+1.3)*shakeAmp*.45;
     camera.position.x+=Math.sin(raceT*11.3+1.7)*shakeAmp*.6;
@@ -13715,7 +13775,7 @@ window.__apex={renderer:renderer,scene:scene,camera:camera,THREE:THREE,phys:APEX
     player.progress=sPos;player.prevS=((sPos%trackLen)+trackLen)%trackLen;
     player.idx=sm.idx;player.vel.copy(sm.tan).multiplyScalar((kmh||0)/3.6);
     camYaw=player.heading;
-    camPos.copy(player.pos).add(new THREE.Vector3(Math.sin(camYaw)*8,2.8,Math.cos(camYaw)*8));},
+    camPos.copy(player.pos).add(new THREE.Vector3(Math.sin(camYaw)*5.6,1.95,Math.cos(camYaw)*5.6));_camAllowed=Infinity;},
   applyWeather:(w)=>{cfg.weather=w;applyWeather();perf29ForceShadow();},perf29:()=>window.__apexPerf29,camMode:()=>camMode,track:()=>currentTrack,selectTrack:(id)=>selectTrack(id),tracks:ALL_TRACKS};
 if(new URLSearchParams(location.search).get("autostart"))startRace();
 </script>

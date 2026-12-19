@@ -1,5 +1,17 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-19 — Kamera-ütközés rendszer
+
+- Rajt-kamera spline-alapon 5,6 m-ről indul (nem 9 m-ről, a mögöttes
+  AI autó helyéről); teleport-kamera 8→5,6 m.
+- Instanced épületek/falak/táblák/lelátók AABB-proxy kamera-collidert
+  kaptak (Hungaroring 104, Monaco 715, Singapore 969 doboz), AI-autók
+  OBB-proxyval; behúzási határ simítva, pop-in nélkül.
+- Teszt: screenshot Hungaroring/Monaco/Singapore előtte/utána,
+  konzolhiba 0; Monaco camDist 8,44→3,89 m, a barna takarófelület
+  eltűnt. Forrás-census külön: 7 076 126 / 3 842 516 / 6 638 854 tri;
+  renderelt/frame 4 661 596 / 3 615 494 / 7 406 816 tri (low, 640×360).
+
 ## 2026-12-19 — Táblarendszer (olvasható feliratok)
 
 - Üzletsávok: egyszínű pasztell doboz helyett márkánkénti textúrás,
