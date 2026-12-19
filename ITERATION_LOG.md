@@ -1461,3 +1461,35 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Következő legnagyobb hiány: PN A/B (?tri4x=pn repedés-ellenőrzés),
   fény/kontaktárnyék (kapu 2. pont), UE5/Nanite előkészítés.
 - Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
+
+## Iteráció 2026-12-19 16:47 CET — PN-triangle A/B kapu, alapból BE (kapu 6. pont)
+- Hiány: a tri4x autó-subdivision PN-eltolása (?tri4x=pn) eddig
+  kikapcsolva várt repedés-ellenőrzésre; sík felezés önmagában nem ad
+  új sziluettet, a PN a valódi simítás.
+- Mérés: közeli 3/4 nézőpont a játékos GT3-ra, 640×360, quality=low,
+  pixelRatio=1. Hungaroring PN ki/be ugyanarról a nézőpontról:
+  pixel-diff >8: 0,68%, autó-régióban 2,91%; nagyított crop-on
+  repedés/panelhézag-sérülés 0. PN be Monaco (városi) képen is
+  repedésmentes; Singapore (éjszakai) kép ugyanazzal a modellel
+  készült. Screenshot: iter-pn-off-hungaroring.png,
+  iter-pn-pn-{hungaroring,monaco,singapore}.png, konzolhiba 0
+  (off futás), requestFailed 0.
+- Javítás: PN alapból BE minden autó-asseten, ?tri4x=nopn kapcsolja
+  ki. Háromszögszám nem változik (eltolás, nem új geometria).
+  node --check OK. Repo index.html szinkronizálva a your_files
+  változattal (208 sor lemaradás volt).
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  233 759 → 935 036 tri (4,000×, cél ≥2M/autó, ~2,1× hiány);
+  jelenet-census Hungaroring 7 076 126 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta). Renderelt
+  tri/frame (low, 640×360, közeli nézőpont): PN ki 4 953 986 /
+  1 379 call, PN be 5 025 750 / 1 384 call (frustum-szórás).
+- Deploy: dpl_BVWkUKirwJW7udRMEmux7X7P2SfG, apex-alpha.vercel.app
+  index/game.js.gz/manifest HTTP 200.
+- Őszinte pontozás (10-es skála): növényzet 6, fény/árnyék 5,
+  anyagok 6, mezőny/kamera 6, HUD 6, geometria-sűrűség 4
+  (PN-sziluett javul, tri nem nő). Nem "cinematic kész".
+- Következő legnagyobb hiány: fény/kontaktárnyék (kapu 2. pont,
+  sprint40/17 SSAO-lite + kontakt-blob v2 még nincs bekötve),
+  UE5/Nanite előkészítés.
+- Godot ág nem változott, újraexport nem kellett.

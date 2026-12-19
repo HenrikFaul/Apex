@@ -1,5 +1,16 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-19 — PN-triangle simítás alapból bekapcsolva
+
+- Az autó-geometria 4× subdivisionja mostantól PN-triangle
+  eltolással fut alapból (?tri4x=nopn kikapcsolja): a felezőpontok
+  a vertex-normálok görbült felületére kerülnek, kemény élen
+  (normál-cos < 0,5) eltolás nélkül.
+- A/B kapu: közeli nézőpont Hungaroring/Monaco/Singapore,
+  repedés 0, pixel-diff 0,68% (autó-régió 2,91%), konzolhiba 0.
+  Forrás-census külön: Hungaroring 7 076 126 tri; renderelt/frame
+  4 953 986 (PN ki) / 5 025 750 (PN be) tri, low 640×360.
+
 ## 2026-12-19 — HUD-takarás csökkentése + delta-bekötés
 
 - Delta-panel bekötve a speedboxba (eddig teljes szélességű rejtett

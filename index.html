@@ -332,6 +332,214 @@ body.lowq .hudbox{backdrop-filter:none;-webkit-backdrop-filter:none;
   #delta small{display:none}
   #delta::before{content:"DELTA ";color:var(--mut);font-size:8px;letter-spacing:.14em}
 }
+
+/* hud-v3 (V3 sáv13) */
+/* ============================================================
+   APEX V3 / sáv 13 — HUD takarás-csökkentés
+   Beillesztés: a meglévő style-blokk VÉGÉRE (minden korábbi
+   HUD-szabály UTÁN), vagy külön stylesheetként utána töltve.
+   (Kommentbe záró style-tagot írni tilos: lezárja a blokkot!)
+   Elrendezés a Singapore/Suzuka magyar HUD-referenciák szerint:
+   bal: pozíció + kompakt torony (max 7 sor), jobb fent: minimap,
+   jobb lent: sebesség/fokozat/delta. Rádió/banner csak eseménykor,
+   telemetria alapból rejtve ([T]).
+   Méretezés viewport-arányos: minden panel clamp(min, vw, max),
+   így 640x360-tól 1920x1080-ig arányosan skáláz, nem ugrik.
+   ============================================================ */
+#hud{
+  --g:clamp(6px,.94vw,14px);                 /* képernyőszél-távolság */
+  --pos-w:clamp(132px,15.6vw,224px);
+  --pos-h:clamp(42px,5.8vw,76px);
+  --tower-w:clamp(132px,14.4vw,196px);
+  --map-w:clamp(92px,11.6vw,160px);
+  --speed-w:clamp(148px,15vw,212px);
+  --fs:clamp(9px,.86vw,12px);                /* alapszöveg */
+  --fs-s:clamp(8px,.74vw,10.5px);            /* címke */
+  font-variant-numeric:tabular-nums;
+}
+
+/* --- áttetsző üvegpanel-alap ---
+   Alacsony alfa (a pálya átlátszik), világos felső él, finom
+   árnyék. Blur CSAK a 4 állandó panelen (GPU-költség); a
+   szövegolvashatóságot text-shadow biztosítja világos háttér
+   (ég/aszfalt-csillogás) felett is. */
+#hud .hudbox{
+  background:linear-gradient(160deg,rgba(14,21,32,.46),rgba(7,11,18,.34));
+  border:1px solid rgba(255,255,255,.20);
+  border-left:3px solid var(--red);
+  border-radius:6px;
+  box-shadow:0 6px 22px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.16);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  padding:clamp(4px,.55vw,8px) clamp(7px,.85vw,12px);
+  text-shadow:0 1px 3px rgba(0,0,0,.85);
+  transform:none;
+}
+#posbox,#tower,#minimap,#speedbox{
+  backdrop-filter:blur(9px) saturate(1.3);
+  -webkit-backdrop-filter:blur(9px) saturate(1.3);
+}
+body.lowq #hud .hudbox{                    /* gyenge GPU: nincs blur, sötétebb panel */
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  background:linear-gradient(160deg,rgba(10,16,24,.80),rgba(7,11,18,.70));
+}
+
+/* --- bal fent: pozíció/kör (fix magasság, a torony alá igazodik) --- */
+#posbox{
+  top:calc(var(--g) + env(safe-area-inset-top,0px));
+  left:calc(var(--g) + env(safe-area-inset-left,0px));
+  width:var(--pos-w);height:var(--pos-h);
+  padding-top:clamp(3px,.4vw,6px);padding-bottom:clamp(3px,.4vw,6px);
+  overflow:hidden;
+}
+#posbox .apex{font-size:clamp(11px,1.05vw,15px);line-height:1.1}
+#h-track{font-size:var(--fs-s);max-width:62%}
+#posbox .big{font-size:clamp(17px,1.75vw,25px);line-height:1.05}
+#posbox .big small{font-size:clamp(10px,.95vw,14px)}
+#h-posdelta{font-size:clamp(11px,1.1vw,16px)}
+#h-gap{font-size:var(--fs);margin-top:1px}
+#h-laptime{font-size:var(--fs) !important}   /* inline 12.5px felülírása */
+#lapbar{height:3px;margin-top:3px}
+
+/* --- bal: kompakt torony, max 7 vizuális sor (JS: towerRows) --- */
+#tower{
+  display:block;
+  top:calc(var(--g) + env(safe-area-inset-top,0px) + var(--pos-h) + 6px);
+  left:calc(var(--g) + env(safe-area-inset-left,0px));
+  width:var(--tower-w);
+  font-size:var(--fs);line-height:1.18;
+  padding:0 0 3px;border-left:none;overflow:hidden;
+}
+#tower .thead{
+  font-size:var(--fs);padding:clamp(2px,.3vw,4px) 9px;margin-bottom:2px;
+  background:linear-gradient(90deg,rgba(255,59,31,.88),rgba(143,22,8,.78));
+}
+#tower .trow{
+  grid-template-columns:clamp(17px,1.7vw,24px) 4px 1fr auto auto;
+  gap:clamp(3px,.5vw,7px);
+  padding:clamp(.3px,.08vw,1px) 9px;
+}
+#tower .trow .tbar2{height:clamp(10px,1.05vw,14px)}
+#tower .chip{
+  width:clamp(11px,1vw,13px);height:clamp(11px,1vw,13px);
+  line-height:clamp(10px,.95vw,12px);font-size:clamp(7.5px,.7vw,9.5px);
+}
+/* kihagyott helyezések jelzése külön "···" sor NÉLKÜL (nem eszik sort) */
+#tower .trow.gaprow{border-top:1px dashed rgba(255,255,255,.35)}
+
+/* --- jobb fent: minimap (rádió csak üzenetkor, felette) --- */
+#minimap{
+  right:calc(var(--g) + env(safe-area-inset-right,0px));
+  top:calc(var(--g) + env(safe-area-inset-top,0px));
+  width:var(--map-w);
+  padding:clamp(3px,.4vw,5px) clamp(3px,.4vw,5px) 2px;
+  border-left:none;border-right:3px solid var(--red);
+}
+#map{width:100%;height:clamp(50px,7.7vw,106px);display:block}
+#maplabel{font-size:var(--fs-s);padding-top:2px}
+#radio{
+  right:calc(var(--g) + env(safe-area-inset-right,0px));
+  top:calc(var(--g) + env(safe-area-inset-top,0px));
+  width:var(--map-w);font-size:var(--fs);line-height:1.3;
+  border-left:none;border-right:3px solid var(--amber);
+  opacity:0;transform:translateX(10px);pointer-events:none;
+  transition:opacity .25s,transform .25s;
+}
+#radio.show{opacity:1;transform:none}
+/* rádió üzenetkor a minimap alá csúszik (átmeneti, nem állandó takarás) */
+#radio.show ~ #minimap{top:calc(var(--g) + env(safe-area-inset-top,0px) + clamp(46px,5.6vw,74px))}
+
+/* --- jobb lent: sebesség + fokozat + delta egy panelben --- */
+#speedbox{
+  right:calc(var(--g) + env(safe-area-inset-right,0px));
+  bottom:calc(var(--g) + env(safe-area-inset-bottom,0px));
+  width:var(--speed-w);min-width:0;box-sizing:border-box;
+  text-align:right;border-left:none;border-right:3px solid var(--red);
+}
+#rpmbar{height:clamp(5px,.65vw,9px);margin-bottom:clamp(3px,.45vw,6px)}
+#speed{font-size:clamp(27px,3.1vw,44px);line-height:.95}
+#speed small{font-size:clamp(10px,1vw,15px)}
+#gear{font-size:clamp(19px,2.2vw,31px);padding:0 clamp(5px,.65vw,9px);vertical-align:clamp(3px,.4vw,6px)}
+#ersbar{height:clamp(4px,.5vw,6px);margin-top:clamp(3px,.45vw,6px)}
+#delta{
+  position:static;transform:none;min-width:0;border:none;background:none;
+  box-shadow:none;backdrop-filter:none;text-align:right;white-space:nowrap;
+  padding:clamp(3px,.4vw,5px) 0 0;margin-top:clamp(3px,.45vw,6px);
+  border-top:1px solid rgba(255,255,255,.16);
+  font-size:clamp(13px,1.35vw,19px);line-height:1.15;
+}
+/* hosszú címke helyett rövid: nem csordul túl a panelen */
+#delta small{display:none}
+#delta::before{content:"KÜLÖNBSÉG ";color:var(--mut);font-size:var(--fs-s);letter-spacing:.12em}
+#delta-bar{height:4px;margin-top:3px}
+.flags{gap:clamp(4px,.55vw,8px);margin-top:clamp(4px,.55vw,7px);font-size:clamp(8.5px,.85vw,12px);flex-wrap:nowrap}
+.flag{padding:clamp(1px,.2vw,3px) clamp(4px,.6vw,9px);white-space:nowrap}
+
+/* --- bal lent: gumi/üzemanyag összefoglaló (részlet csak telemetriában) --- */
+#tyrebox{
+  left:calc(var(--g) + env(safe-area-inset-left,0px));
+  bottom:calc(var(--g) + env(safe-area-inset-bottom,0px));
+  width:clamp(160px,15.8vw,214px);
+  font-size:clamp(8.5px,.78vw,10.5px);line-height:1.35;
+}
+#tyrebox .tgrid{display:none}
+#hud.tele-on #tyrebox .tgrid{display:grid}
+
+/* --- telemetria: alapból rejtve, [T]-re .on osztállyal nyílik --- */
+#telebox{
+  display:none;
+  right:calc(var(--g) + env(safe-area-inset-right,0px));
+  bottom:calc(var(--g) + env(safe-area-inset-bottom,0px) + clamp(92px,10.4vw,146px));
+  min-width:clamp(150px,14vw,196px);
+  font-size:var(--fs);line-height:1.45;
+  max-height:52vh;overflow:auto;
+}
+#telebox.on{display:block}
+
+/* --- banner: átmeneti, középen fent, keskenyebb --- */
+#banner{
+  top:calc(var(--g) + env(safe-area-inset-top,0px));
+  width:min(420px,38vw);font-size:clamp(10px,1vw,13px);
+}
+
+/* --- sűrűség-módok (JS állítja data-density-t kamera szerint) ---
+   A korábbi cockpit-szabályok fix px-értékei (188/172/124px) nagyobb
+   specifikussággal bírnának, ezért itt azonos specifikussággal
+   visszaállítjuk a viewport-arányos méreteket. */
+#hud[data-density="cockpit"] #posbox{width:var(--pos-w)}
+#hud[data-density="cockpit"] #tower{
+  top:calc(var(--g) + env(safe-area-inset-top,0px) + var(--pos-h) + 6px);
+  width:var(--tower-w)}
+#hud[data-density="cockpit"] #minimap{width:var(--map-w)}
+#hud[data-density="cockpit"] #map{width:100%;height:clamp(50px,7.7vw,106px)}
+#hud[data-density="cockpit"] #speedbox{min-width:0;width:var(--speed-w)}
+#hud[data-density="cockpit"] #speed{font-size:clamp(27px,3.1vw,44px)}
+#hud[data-density="cockpit"] #tyrebox{display:none}
+#hud[data-density="cockpit"] #h-gap,
+#hud[data-density="cockpit"] #h-laptime{display:none}
+#hud[data-density="cockpit"]{--pos-h:clamp(34px,3.4vw,46px)}
+
+/* --- kis viewport: a lényeg marad, a részlet megy ---
+   640x360-on a gumi-panel csak figyelmeztetéskor látszik
+   (JS: .warn osztály kopás/üzemanyag/sérülés küszöbnél),
+   köridő-sor és delta-címke elmarad. */
+@media(max-width:1500px){#h-laptime{display:none}}
+@media(max-width:820px),(max-height:480px){
+  #posbox .apex{display:none}   /* márkajelzés helyett pozíció+gap férjen el */
+  #h-laptime{display:none}
+  #tyrebox{display:none}
+  #tyrebox.warn{display:block}
+  #delta::before{content:"DELTA ";font-size:8px}
+  #delta-bar{display:none}
+  #banner{width:min(300px,40vw)}
+}
+@media(pointer:coarse){
+  /* érintőgombok felett maradjon a sebesség/delta (meglévő szabály megtartva) */
+  #speedbox{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+  #telebox{bottom:calc(196px + env(safe-area-inset-bottom,0px))}
+  #banner{top:calc(62px + env(safe-area-inset-top,0px))}
+}
+@media(prefers-reduced-motion:reduce){#radio{transition:none}}
+
 </style>
 </head>
 <body>
@@ -942,7 +1150,7 @@ const RIVALS=[["K. Piastri",0x2a6df4,0xffd400,"NORDWALD"],["L. Moretti",0xd40000
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate=false; // sprint40/29: perf29FrameTick utemezi
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 /* APEX-GEOM-FIX-01-PIXELRATIO (2026-12-19): a kockásodás fő oka a
    pixelRatio-plafon volt (auto max 1,6, FPS-őr 1,0-ra ejtett).
@@ -1044,7 +1252,7 @@ function setupComposer(){
   composer=new EffectComposer(renderer,rt);
   composer.addPass(new RenderPass(scene,camera));
   bloomPass=new UnrealBloomPass(new THREE.Vector2(Math.min(innerWidth,1920),Math.min(innerHeight,1080)),.38,.45,.92);
-  if(bloomPass.luminosityHighPassMaterial)bloomPass.luminosityHighPassMaterial.uniforms.smoothWidth.value=.65; // sprint40/01: nincs szikrazo vagas
+  if(bloomPass.luminosityHighPassMaterial)bloomPass.luminosityHighPassMaterial.uniforms.smoothWidth.value=.35; // sprint40/01: nincs szikrazo vagas
   composer.addPass(bloomPass);
   speedPass=new ShaderPass(APEXSpeedShader);   // bloom UTÁN: a fények is csíkozódnak
   speedPass.enabled=false;                     // csak 115+ km/h-nál kapcsol be (P9)
@@ -6818,13 +7026,13 @@ const reflMat=new THREE.ShaderMaterial({
       float fade=clamp(1.0-dist/680.0,0.0,1.0);
       float lum=dot(col,vec3(.299,.587,.114));
       // tócsa-maszk: két oktáv, csak a sima foltok tükröznek erősen
-      float puddle=smoothstep(.38,.72,
+      float puddle=smoothstep(.55,.75,
         vnoise(vWorld.xz*.055)*.65+vnoise(vWorld.xz*.31)*.35);
       // fresnel: súroló szögből erősebb tükrözés
       vec3 vd=normalize(cameraPosition-vWorld);
-      float fres=.45+.55*pow(1.0-max(vd.y,0.0),2.0);
+      float fres=.08+.92*pow(1.0-max(vd.y,0.0),3.0);
       gl_FragColor=vec4(col*1.35,
-        uStrength*fade*fres*(.55+.45*puddle)*(.5+.5*clamp(lum*2.2,0.0,1.0)));
+        uStrength*fade*fres*(.16+.84*puddle)*(.5+.5*clamp(lum*2.2,0.0,1.0)));
     }`});
 function updateReflection(){
   const on=(cfg.weather==="rain"||cfg.weather==="night")&&cfg.quality!=="low"&&!reflDisabled;
@@ -10124,7 +10332,7 @@ const CAR_TRI4X=(()=>{
   return {
     enabled:!/tri4x=0/.test(q),
     applyLod:!/tri4x=high/.test(q),
-    pn:/tri4x=pn/.test(q),
+    pn:!/tri4x=nopn/.test(q), /* 2026-12-19 PN A/B: repedes nelkul 3 palyan, alapbol BE; ?tri4x=nopn ki */
     pnMinCos:0.5,    /* él két végpont normáljának cos-a ez alatt: nincs PN-eltolás (kemény él) */
     pnMaxDisp:0.12   /* PN-eltolás plafonja az élhossz arányában */
   };
@@ -11518,9 +11726,9 @@ function applyWeather(){
     skyUni.uFogCol.value.set(0xd9b183);
     sun.color.set(0xffb066);sun.intensity=3.35;hemi.color.set(0xbfd4e6);hemi.groundColor.set(0x4a5138);hemi.intensity=.34;
     scene.fog.color.set(0xd9b183);scene.fog.density=0.00080;
-    baseExposure=1.12;roadMat.roughness=1.0;roadMat.metalness=0;roadMat.envMapIntensity=.32;roadMat.color.set(0xffffff);kerbMat.roughness=.65;fill.intensity=.14;fill.color.set(0xffd9b0);
+    baseExposure=1.24;roadMat.roughness=1.0;roadMat.metalness=0;roadMat.envMapIntensity=.32;roadMat.color.set(0xffffff);kerbMat.roughness=.65;fill.intensity=.14;fill.color.set(0xffd9b0);
     rain.visible=false;stars.material.opacity=0;
-    if(bloomPass){bloomPass.strength=.34;bloomPass.radius=.38;bloomPass.threshold=1.18;}
+    if(bloomPass){bloomPass.strength=.30;bloomPass.radius=.38;bloomPass.threshold=1.25;}
     if(fxaaPass){fxaaPass.uniforms.uSat.value=1.07;fxaaPass.uniforms.uContrast.value=1.04;}
     envTex=makeEnvTexture("#2a568c","#e89a5c","#4a4034","rgba(255,205,140,.9)",skyUni.sunDir.value);
     $("banner").style.display="none";
@@ -11531,9 +11739,9 @@ function applyWeather(){
     skyUni.uFogCol.value.set(0xa9b8c0);
     sun.color.set(0xd8e4ec);sun.intensity=1.05;hemi.color.set(0xaebfcc);hemi.groundColor.set(0x39423c);hemi.intensity=.95;
     scene.fog.color.set(0xa9b8c0);scene.fog.density=0.00135;
-    baseExposure=1.14;roadMat.roughness=.22;roadMat.metalness=.30;roadMat.envMapIntensity=1.55;roadMat.color.set(0x9fb2bd);kerbMat.roughness=.26;fill.intensity=.22;fill.color.set(0xaebfcc);
+    baseExposure=1.14;roadMat.roughness=.18;roadMat.metalness=0;roadMat.envMapIntensity=1.35;roadMat.color.set(0x6b7a84);kerbMat.roughness=.26;fill.intensity=.22;fill.color.set(0xaebfcc);
     rain.visible=true;stars.material.opacity=0;
-    if(bloomPass){bloomPass.strength=.34;bloomPass.radius=.52;bloomPass.threshold=1.00;}
+    if(bloomPass){bloomPass.strength=.42;bloomPass.radius=.52;bloomPass.threshold=1.05;}
     if(fxaaPass){fxaaPass.uniforms.uSat.value=0.94;fxaaPass.uniforms.uContrast.value=1.02;}
     envTex=makeEnvTexture("#46586a","#93a7b4","#333a38","rgba(220,235,245,.45)",skyUni.sunDir.value);
     const b=$("banner");b.style.display="block";
@@ -11545,9 +11753,9 @@ function applyWeather(){
     skyUni.uFogCol.value.set(0x0d1624);
     sun.color.set(0x9fb8e8);sun.intensity=.32;hemi.color.set(0x3d5c8a);hemi.groundColor.set(0x141a24);hemi.intensity=.30;
     scene.fog.color.set(0x0d1624);scene.fog.density=0.00105;
-    baseExposure=1.28;roadMat.roughness=.52;roadMat.metalness=.08;roadMat.envMapIntensity=.85;roadMat.color.set(0xb9c4cf);kerbMat.roughness=.45;fill.intensity=.10;fill.color.set(0x7a96c8);
+    baseExposure=1.42;roadMat.roughness=.38;roadMat.metalness=0;roadMat.envMapIntensity=.85;roadMat.color.set(0xb9c4cf);kerbMat.roughness=.45;fill.intensity=.10;fill.color.set(0x7a96c8);
     rain.visible=false;stars.material.opacity=.75;
-    if(bloomPass){bloomPass.strength=.58;bloomPass.radius=.62;bloomPass.threshold=.95;}
+    if(bloomPass){bloomPass.strength=.50;bloomPass.radius=.55;bloomPass.threshold=1.10;}
     if(fxaaPass){fxaaPass.uniforms.uSat.value=1.10;fxaaPass.uniforms.uContrast.value=1.06;}
     envTex=makeEnvTexture("#0a1626","#1c3050","#0a0e14","rgba(190,215,255,.8)",skyUni.sunDir.value);
     const b=$("banner");b.style.display="block";
