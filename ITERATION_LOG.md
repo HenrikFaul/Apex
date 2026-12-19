@@ -1205,3 +1205,43 @@ regresszió orientáció/GLB/pixel kapukkal, deploy+push (fő agent, cron-iterá
 - Őszinte pontozás integrálás előtt: átlag 3,3/10 (növényzet 3, fény 3, anyag 3, mezőny/kamera 5, HUD 4, geometria 2), versenytárs ~4,8, referencia 9-10. Nem cinematic kész.
 - Geometria külön: forrás játékosautó 233 759 tri (≥2M cél 11,7%); jelenet Hungaroring 2 386 572 forrás / 2 550 358 renderelt, Monaco 874 454/837 054, Singapore 1 207 144/960 130.
 - Teszt: node --check OK. Screenshot headless frame detached load miatt nem készült, QA pótlandó.
+
+## Iteráció 2026-12-19 13:22 CET — Terep/aszfalt-ribbon 4× (tri4x/03 integráció, kapu 3. és 6. pont)
+
+- Hiány: pályaszalagok 2 oszlopos, 1× mintavételű ribbonok (facet-sávozás
+  kanyarban), természeti terep 150 seg (14 m cella, 45 000 tri), városi
+  talaj 1×1 = 2 tri sík, gerinc 220 seg függőleges fal. A tri4x/03 patch
+  kész volt, de nem integrált; horgonyai a competitor2 után elcsúsztak
+  (nedves tükörréteg ROAD_W+3,2; terep-horgony kétszer fordult elő).
+- Javítás (közös rendszer, minden pálya): ribbon hosszirány ×2
+  (Hermite-középpont érintőkkel) + keresztirány 3 oszlop profillal
+  (útkorona +3,5 cm, kerb +3 cm, runoff-tál), normál-simítás és
+  rajtvonal-varrat eltüntetése; természeti terep 150→300 seg
+  mikrodomborzattal + 2 menetes Laplacian normál-simítás; városi/
+  sivatagi talaj 128×128 seg domborzattal és vertex-színnel; gerinc
+  220→440 seg középső sorral. Patch:
+  hidden_files/iter-terrain4x-apply.py (8 assertált csere).
+- Teszt: node --check OK; headless screenshot ugyanarról a
+  rajtrács-nézőpontról Hungaroring (zöld) / Monaco (városi) /
+  Singapore (éjszakai), 640×360, quality=low, pixelRatio=1,
+  iter-terrain4x-before/after-*.png, konzolhiba 0, requestFailed 0,
+  vizuális regresszió nincs (rózsaszín táblahátoldal Singapore-on
+  továbbra is látszik — külön hiány).
+- Geometria (külön jelentve): forrás-asset — autók high medián
+  ~240 000 tri (cél ≥2M/autó, a cél 12%-a, ~8× hiány, ebben a
+  körben változatlan); jelenet-census (instanced kibontva, builtin
+  mezőnnyel) Hungaroring 2 401 764→2 596 764 tri (+195 000:
+  terep 45 000→180 000, ribbon összesen 80 000), Monaco
+  902 454→983 220 (ribbon 64 000, városi talaj 32 768), Singapore
+  1 244 184→1 336 950 (ribbon 80 000, talaj 32 768). Cél:
+  milliárdos forrás-assetkönyvtár — nagyságrendekkel alatta, hiány.
+  Renderelt tri/frame (low, 640×360, pixelRatio=1, rajtrács):
+  Hungaroring 1 405 058→1 594 058, Monaco 558 048→638 814,
+  Singapore 697 156→789 922; draw call változatlan 1 320/1 392/1 436.
+- Őszinte pontozás (10-es skála): növényzet 6, fény/árnyék 5,
+  anyagok 6, mezőny/kamera 5, HUD 6, geometria-sűrűség 2.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: tri4x/02-env és tri4x/01-cars
+  integráció (környezet/autó 4×, horgony-drift javítással), draw
+  call 1 320–1 436, táblahátoldalak, UE5/Nanite előkészítés.
+- Godot ág nem változott (böngészős iteráció), újraexport nem kellett.

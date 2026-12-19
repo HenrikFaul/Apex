@@ -1,5 +1,16 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-19 — Terep/aszfalt-ribbon 4× (tri4x/03)
+
+- Ribbon-sűrítés ×4 tri (Hermite hosszirány ×2, 3 oszlopos
+  keresztprofil útkoronával/kerb-lekerekítéssel, normál-simítás),
+  természeti terep 150→300 seg mikrodomborzattal, városi talaj
+  2 tri → 128×128 seg, gerinc 220→440 seg középső sorral.
+- Teszt: node --check OK, screenshot Hungaroring/Monaco/Singapore
+  előtte/utána, konzolhiba 0. Forrás-census Hungaroring
+  2 401 764→2 596 764 tri; renderelt 1 405 058→1 594 058 tri/frame
+  (low, 640×360), draw call változatlan.
+
 ## 2026-12-19 — Competitor-fix (textúra, autóanyag, fény/kamera, város, HUD)
 
 - 03 homlokzat emissive/rough szétválasztás + lépték-bucketok,
