@@ -1041,3 +1041,72 @@ regresszió orientáció/GLB/pixel kapukkal, deploy+push (fő agent, cron-iterá
   (2 300–2 400 call/frame) + növényzet/épület sűrűség (kapu 1. és 6. pont),
   utána UE5/Nanite előkészítés.
 - Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
+
+## Iteráció 2026-12-19 10:26 — Környezet-chunk finomítás + pollInput javítás
+
+- Hiány: környezet draw call 2 300–2 400/frame (960×540 mérés), a
+  chunkolt instancing ritka (<10 példányos) chunkjai külön hívást
+  adtak, bounding sphere lazább volt a kelleténél, azonos anyagokból
+  álló anyag-tömb csoportonként rajzolt; pollInput al-lépésenként
+  futott, többször simítva a gázt/féket.
+- Javítás (közös rendszer, minden pálya): ritka chunkok a
+  legközelebbi szomszédba olvasztva (csak CELL-en belüli
+  centroid-távolságnál), bounding sphere centroid/AABB-középpont
+  közül a szorosabb, azonos anyagú tömb egy anyagra omlasztva,
+  instanceMatrix StaticDrawUsage + matrixAutoUpdate=false,
+  pollInput frame-enként egyszer az animate()-ben.
+- Teszt: node --check OK; headless screenshot Hungaroring (zöld) /
+  Monaco (városi) / Singapore (éjszakai), 640×360, quality=low,
+  pixelRatio=1, iter-physchunk-before/after-*.png, konzolhiba 0,
+  requestFailed 0, vizuális regresszió nincs. Chunk-mesh:
+  Hungaroring 242→166 (-31%, 76 ritka chunk beolvasztva),
+  Monaco 115→84 (31), Singapore 117→96 (21); instanced mesh összesen
+  265→189 / 151→120 / 153→132. Draw call (pozíciófüggő, nem
+  közvetlenül összevethető): 1 030→1 159 / 936→588 / 746→714.
+  Fizika-végsebesség változatlan: GT3 287,1 / Formula 331,4 /
+  Hyper 340,3 km/h; AI skill 0,947–0,965 mindhárom pályán.
+- Geometria (külön jelentve): forrás-asset — autók high medián
+  ~240 000 tri (cél ≥2M/autó, a cél 12%-a, ~8x hiány),
+  pályakörnyezet-census korábbi Hungaroring 1 931 870 / Monaco
+  630 986 tri (cél: milliárdos forrás-assetkönyvtár —
+  nagyságrendekkel alatta, hiány). Renderelt tri/frame (low,
+  640×360, builtin mezőny): Hungaroring 1 645 514, Monaco 196 206,
+  Singapore 169 678. Ebben a körben forrás-geometria nem változott.
+- Őszinte pontozás (10-es skála): növényzet 5, fény/árnyék 5,
+  anyagok 6, mezőny/kamera 5, HUD 6, geometria-sűrűség 2.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: statikus (nem instanced) környezet
+  ~1 750–1 830 mesh/frame anyag+szektor szerinti összeolvasztása
+  (animált elemek kizárásával), növényzet/épület sűrűség
+  (kapu 1. és 6. pont), utána UE5/Nanite előkészítés.
+- Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
+
+## Iteráció 2026-12-19 — Competitor-fix integráció (03,02,04,01,05)
+- Sorrendben alkalmazva: 03 textúrák/homlokzat (55 hunk, emissive/rough
+  szétválasztás, 9 homlokzat-bucket, kerb/gravel/lomb/kerítés 512/256,
+  boxépület lap-specifikus, banner/bigScreen/paintedAsphalt emelés,
+  surfaceMaps beton/fém/gumi), 02 autóanyagok (30 csere, clearcoat
+  narancshéj, kerék/felni/féktárcsa, lámpa-intenzitások, GLB
+  osztályozás, livery 1024; G env-hunk kimaradt, 04 fedi), 04
+  fény/kamera (18 hunk, FogExp2, FXAA-grade, speed-blur pass, égbolt
+  v2 fbm-felhő, equirect env napfolttal, chase-kamera csere, FPS-őr),
+  01 városi sűrűség (6 hunk, buildCityDensityPatch, nedves aszfalt
+  shader/RT, éjszakai aszfalt roughness .38; horgony igazítva a 04
+  expozíciójához 1.18), 05 HUD/érintés (31 hunk, 11 gomb + analóg
+  csúszka, syncTouch, közelség/rossz-irány, tizedesvessző).
+  Apply-scriptek: apex-assets/competitor-fix/apply/apply0{1..5}.py,
+  assert horgonyokkal. index.html 9297 -> 10127 sor.
+- Teszt: node --check minden lépés után OK. Headless screenshot
+  3 pályán (Hungaroring/Singapore/Monaco) többszöri próbára sem
+  készült: SwiftShader renderer-crash (frame detached) __apex előtt,
+  konzolhiba 0, load 14-27, VM-újraindítás is volt; GLB-mezőnyös
+  regresszió goto 123 s, consoleErrors 0, fatal frame detached.
+  Screenshot pótlandó nyugodt gépen.
+- Geometria külön: forrás autók medián ~240k tri (cél >=2M, ~8x
+  hiány), pályakörnyezet korábbi census Hungaroring 1 931 870 /
+  Monaco 630 986 (cél milliárdos könyvtár, hiány). Renderelt
+  tri/frame ebben a körben nem mérhető (crash).
+- Őszinte pontozás: növényzet 5, fény/árnyék 6, anyagok 7,
+  mezőny/kamera 6, HUD 7, geometria 2. Nem cinematic kész.
+- Következő hiány: screenshot/QA nyugodt gépen, statikus környezet
+  merge, geometria-sűrűség, UE5/Nanite.

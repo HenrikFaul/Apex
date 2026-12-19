@@ -1,5 +1,16 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-19 — Competitor-fix (textúra, autóanyag, fény/kamera, város, HUD)
+
+- 03 homlokzat emissive/rough szétválasztás + lépték-bucketok,
+  környezeti textúrák emelése, surfaceMaps; 02 clearcoat fényezés,
+  kerék/lámpa részletek, GLB anyag-osztályozás; 04 FogExp2,
+  FXAA-grade, speed-blur, égbolt v2, kamera-csere; 01 városi
+  sűrűség + nedves aszfalt; 05 HUD 11 érintőgomb analóg csúszkával,
+  közelség/rossz-irány jelzés, tizedesvessző.
+- Teszt: node --check minden lépés után OK; headless screenshot
+  renderer-crash miatt elmaradt (konzolhiba 0, load 14-27).
+
 ## 2026-12-19 — Autó-orientáció MODEL_FIX
 
 - MODEL_FIX 9→51 bejegyzés: 7 bizonyítottan hátrafelé + 42 ismeretlen
@@ -350,3 +361,11 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - Sérülés komponensenként (aero/futómű/fék), boxban javítható;
   oldalsó érintés nem sérít, ráfutás arányosan igen. Konzolhiba 0,
   3 pályán screenshot-tesztelve.
+
+## 2026-12-19 — Környezet-chunk finomítás + input-javítás
+
+- Ritka instancing-chunkok beolvasztva, szorosabb bounding sphere,
+  azonos anyagú tömb egy draw call: chunk-mesh Hungaroring
+  242→166, Monaco 115→84, Singapore 117→96, konzolhiba 0.
+- pollInput frame-enként egyszer fut (nem fizika-al-lépésenként):
+  gáz/fék simítás és shockwave-duplatap frame-pontos.
