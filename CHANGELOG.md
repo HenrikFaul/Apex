@@ -494,3 +494,7 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   renderelt tri, Singapore éjjel 781 call / 650 170 tri, konzolhiba 0
   (diag). Miami/Suzuka kapu SwiftShader-timeout párhuzamos tri4x
   terhelés alatt, vizuálisan még nem igazolt.
+
+## V3 (2026-12-19)
+- HUD üvegpanel viewport-arányos, bloom/puddle/nedves aszfalt/expozíció
+  hangolás referencia pixel-metrika alapján (lum 58,4 vs ref 90,0).

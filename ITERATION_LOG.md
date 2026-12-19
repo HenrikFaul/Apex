@@ -1495,3 +1495,10 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   sprint40/17 SSAO-lite + kontakt-blob v2 még nincs bekötve),
   UE5/Nanite előkészítés.
 - Godot ág nem változott, újraexport nem kellett.
+
+## 2026-12-19 V3 szintézis integráció (20 sáv)
+- HUD v3 CSS: takarás 720p 14,85%→10,99%, 640×360 23,04%→17,73%.
+- Bloom éjjel thr .95→1.10, smoothWidth .65→.35; puddle 37,6%→17,9%;
+  nedves aszfalt metalness .30→0; expozíció golden 1,24 / night 1,42.
+- 19/20 sáv kész, patch-ek: workspace/apex-assets/v3/, SZINTEZIS_V3.md.
+- Pontozás: 6/5,5/6/6/6/4. Nem cinematic kész.
