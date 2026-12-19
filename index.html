@@ -511,6 +511,7 @@ import {OutputPass} from "three/addons/postprocessing/OutputPass.js";
 import {ShaderPass} from "three/addons/postprocessing/ShaderPass.js";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 import {MeshoptDecoder} from "three/addons/libs/meshopt_decoder.module.js";
+import {mergeGeometries} from "three/addons/utils/BufferGeometryUtils.js";
 "use strict";
 /* APEX MOTORSPORT SIMULATION — böngészős cinematikus prototípus.
    Őszinte határok: Three.js WebGL, beépített formázott autók; valódi
@@ -595,7 +596,7 @@ const FXAAShader={
   ].join("\n")
 };
 function setupComposer(){
-  const rt=new THREE.WebGLRenderTarget(innerWidth,innerHeight,{type:THREE.UnsignedByteType,samples:MSAA_SAMPLES});
+  const rt=new THREE.WebGLRenderTarget(innerWidth,innerHeight,{type:THREE.HalfFloatType,samples:MSAA_SAMPLES});
   composer=new EffectComposer(renderer,rt);
   composer.addPass(new RenderPass(scene,camera));
   bloomPass=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.5,.65,.88);
@@ -607,7 +608,7 @@ function setupComposer(){
 function applyQuality(){
   const q=cfg.quality,dpr=window.devicePixelRatio||1;
   const cap=PIXEL_RATIO_CAPS[q]??PIXEL_RATIO_CAPS.auto;
-  let pr=Math.min(dpr,cap);
+  const ssFloor=q==="high"?1.5:q==="low"?1:1.25;let pr=Math.min(cap,Math.max(dpr,ssFloor)); // sprint19: supersampling DPR=1-en is
   // FPS-őr lépcsője átméretezéskor is megmarad (nem ugrik vissza a plafonra)
   if(q==="auto"&&fpsStep>0)
     pr=Math.max(Math.min(PIXEL_RATIO_FLOOR,pr),pr*Math.pow(FPS_GUARD_STEP,fpsStep));
@@ -1180,6 +1181,63 @@ function placeOnTrack(obj,f,offset,yawExtra){
 const _kitGeo={};
 function kitBox(w,h,d){const k="b"+w+"_"+h+"_"+d;
   return _kitGeo[k]||(_kitGeo[k]=new THREE.BoxGeometry(w,h,d));}
+/* Tömeg-ember geometria (2026-12-19 chunk2-kör): a lelátó eddig
+   12 tri-s doboz vagy textúra-sík volt. Most összevont test (2 láb +
+   törzs + 2 kar = 60 tri) + fej (gömb 9x7) külön instanced meshben,
+   test instance-színnel, fej bőrtónussal. Ülő méretre skálázva. */
+function mergeParts(parts){
+  const pos=[],nor=[],uv=[];
+  for(const [geo,x,y,z,rz] of parts){
+    const g=geo.index?geo.toNonIndexed():geo;
+    const m=new THREE.Matrix4().makeRotationZ(rz||0).setPosition(x,y,z);
+    const nm=new THREE.Matrix3().getNormalMatrix(m);
+    const pa=g.attributes.position,na=g.attributes.normal,ua=g.attributes.uv;
+    const v=new THREE.Vector3(),nv=new THREE.Vector3();
+    for(let i=0;i<pa.count;i++){
+      v.fromBufferAttribute(pa,i).applyMatrix4(m);pos.push(v.x,v.y,v.z);
+      nv.fromBufferAttribute(na,i).applyMatrix3(nm).normalize();nor.push(nv.x,nv.y,nv.z);
+      uv.push(ua?ua.getX(i):0,ua?ua.getY(i):0);}
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));
+  g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+  return g;
+}
+let _personBody=null,_personHead=null;
+function personGeos(){
+  if(!_personBody){
+    _personBody=mergeParts([
+      [new THREE.BoxGeometry(.15,.75,.18),-.11,.375,0,0],
+      [new THREE.BoxGeometry(.15,.75,.18), .11,.375,0,0],
+      [new THREE.BoxGeometry(.44,.62,.26),0,1.06,0,0],
+      [new THREE.BoxGeometry(.11,.58,.14),-.30,1.02,0,.14],
+      [new THREE.BoxGeometry(.11,.58,.14), .30,1.02,0,-.14]]);
+    _personHead=mergeParts([[new THREE.SphereGeometry(.135,9,7),0,1.58,0,0]]);
+  }
+  return [_personBody,_personHead];
+}
+/* list: {x,y,z,yaw,s,c(hex),skin(hex)} — parent lokális vagy világ koord. */
+function addCrowdPersons(parent,list){
+  if(!list.length)return 0;
+  const [bodyGeo,headGeo]=personGeos(),col=new THREE.Color();
+  const body=new THREE.InstancedMesh(bodyGeo,
+    new THREE.MeshStandardMaterial({color:0xffffff,roughness:.92}),list.length);
+  const head=new THREE.InstancedMesh(headGeo,
+    new THREE.MeshStandardMaterial({color:0xffffff,roughness:.75}),list.length);
+  list.forEach((t,i)=>{
+    dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.yaw||0,0);
+    dummy.scale.setScalar(t.s||.72);dummy.updateMatrix();
+    body.setMatrixAt(i,dummy.matrix);head.setMatrixAt(i,dummy.matrix);
+    body.setColorAt(i,col.setHex(t.c));head.setColorAt(i,col.setHex(t.skin));});
+  body.name=head.name="crowdPersons";
+  body.receiveShadow=true;
+  parent.add(body);parent.add(head);
+  dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);
+  envStats.crowdPersons=(envStats.crowdPersons||0)+list.length;
+  return list.length;
+}
+const CROWD_SKINS=[0xf2c9a0,0xe0ac82,0xc98a5e,0xa66a42,0x7c4a2c,0xffd9b8];
 /* ===== Épület-geometria javítás (geometry-fix/02-buildings) =====
    Ok: egység-BoxGeometry instancing élletörés nélkül + 256x512-es
    homlokzat = kockás, lapos épületek. Javítás: chamferelt prizma az
@@ -1367,13 +1425,19 @@ function addBuildingTrim(list,opts,parent){
   let tris=0;
   const emit=(name,geo,mat,arr,triEach)=>{
     if(!arr.length)return;
-    const m=new THREE.InstancedMesh(geo,mat,arr.length);
-    m.name="bldgTrim:"+name;m.frustumCulled=false;
-    m.castShadow=false;m.receiveShadow=true;
-    arr.forEach((s,i)=>{dummy.position.set(s.x,s.y,s.z);
+    const fill=(s,i,m)=>{dummy.position.set(s.x,s.y,s.z);
       dummy.rotation.set(0,s.rot,0);dummy.scale.set(s.sx,s.sy,s.sz);
-      dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);});
-    parent.add(m);tris+=arr.length*triEach;};
+      dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);};
+    if(parent===envGroup){
+      chunkedInst(geo,mat,arr,fill,{shadow:false,pad:64,cell:620,name:"bldgTrim:"+name});
+    }else{ // lokális csoport-koordináták: marad egy mesh
+      const m=new THREE.InstancedMesh(geo,mat,arr.length);
+      m.name="bldgTrim:"+name;m.frustumCulled=false;
+      m.castShadow=false;m.receiveShadow=true;
+      arr.forEach((s,i)=>fill(s,i,m));
+      parent.add(m);
+    }
+    tris+=arr.length*triEach;};
   const prism=chamferedPrismGeo(.045,true),unit=kitBox(1,1,1);
   emit("cornice",prism,[opts.trimMat||_trimMat,opts.trimMat||_trimMat],cornice,32);
   emit("bands",prism,[opts.trimMat||_trimMat,opts.trimMat||_trimMat],bands,32);
@@ -1557,6 +1621,14 @@ function grandstandCine(o){
       emissive:0xffffff,emissiveMap:crowdSkin(o.seed||5),emissiveIntensity:.55}));
   crowd.position.set(0,1.9+rows*.56,-rows*1.17+5.4);
   crowd.rotation.x=-Math.atan2(rows*1.12,rows*2.35)+.06;g.add(crowd);
+  {const cr=rng((o.seed||5)*7919+13),persons=[];
+   for(let rI=0;rI<rows;rI++)for(let px=-o.w/2+1.2;px<o.w/2-1;px+=.98){
+     if(cr()<.34)continue;
+     persons.push({x:px+(cr()-.5)*.3,y:1.28+rI*1.12,z:-rI*2.35+.55,
+       yaw:(cr()-.5)*.35,s:.66+cr()*.13,
+       c:new THREE.Color().setHSL(cr(),.55+cr()*.35,.32+cr()*.3).getHex(),
+       skin:CROWD_SKINS[Math.floor(cr()*CROWD_SKINS.length)]});}
+   addCrowdPersons(g,persons);}
   const roof=new THREE.Mesh(kitBox(o.w+5,.4,rows*2.5),
     new THREE.MeshStandardMaterial({color:0x66727e,roughness:.55,metalness:.35,emissive:0x2a333c,emissiveIntensity:.75}));
   roof.position.set(0,3.4+rows*1.12,-rows*1.12);roof.rotation.x=.09;g.add(roof);
@@ -4037,11 +4109,11 @@ function buildCityEnv(def,kind){
   const winTex=[buildingTexture(11,true,night),buildingTexture(23,false,night),buildingTexture(37,true,night)];
   const placements=[[],[],[]];
   const neonSpots=[];
-  const dens={"singapore":{skip:.74,off:26,offR:52,hBase:30,hVar:92,neon:.3},
+  const dens={"singapore":{skip:.58,off:26,offR:52,hBase:30,hVar:92,neon:.3},
     "las-vegas":{skip:.55,off:46,offR:58,hBase:24,hVar:78,neon:.45},
     "baku":{skip:.76,off:24,offR:52,hBase:20,hVar:54,neon:.08},
     "daytona":{skip:.99,off:90,offR:60,hBase:8,hVar:16,neon:.05},
-    "monaco":{skip:.58,off:20,offR:40,hBase:17,hVar:52,neon:.08},
+    "monaco":{skip:.46,off:20,offR:40,hBase:17,hVar:52,neon:.08},
     "abu-dhabi":{skip:.62,off:24,offR:52,hBase:24,hVar:88,neon:.3},
     "qiddiya":{skip:.87,off:38,offR:56,hBase:12,hVar:30,neon:.30},
     "miami":{skip:.74,off:34,offR:54,hBase:16,hVar:55,neon:.10},
@@ -4078,7 +4150,7 @@ function buildCityEnv(def,kind){
      [.70,-96,72],[.775,-56,60],[.845,-52,60],[.905,-44,64],[.955,54,56]]
     .map(([f,off,rad])=>{const sm=sampleAt(trackLen*f);
       const pt=sm.pos.clone().addScaledVector(sm.side,off);pt.userDataRad=rad;return pt;}):[];
-  for(let i=0;i<N;i+=7){
+  for(let i=0;i<N;i+=5){
     for(const sgn of[-1,1]){
       if(r()<dens.skip)continue;
       const off=ROAD_W/2+dens.off+r()*dens.offR;
@@ -4097,6 +4169,31 @@ function buildCityEnv(def,kind){
       if(r()<dens.neon)neonSpots.push({p,hgt,sgn,i});
     }
   }
+  // Második, távolabbi skyline-sor (városi pályákon): magasabb sziluett
+  // a közeli sor mögött, landmark-zónák és pálya-távolság továbbra is védve.
+  let skylineCount=0;
+  if(kind==="city"){
+    for(let i=3;i<N;i+=9){
+      for(const sgn of[-1,1]){
+        if(r()<.42)continue;
+        const off=ROAD_W/2+dens.off+95+r()*115;
+        const p=samples[i].clone().addScaledVector(sides[i],sgn*off);
+        let clear=true;
+        for(let k=0;k<N;k+=5){const dx=samples[k].x-p.x,dz=samples[k].z-p.z;
+          if(dx*dx+dz*dz<30*30){clear=false;break;}}
+        if(clear)for(const a of landmarkAnchors){
+          const dx=a.x-p.x,dz=a.z-p.z;
+          const rr=(a.userDataRad||54)*.8;if(dx*dx+dz*dz<rr*rr){clear=false;break;}}
+        if(!clear)continue;
+        placements[Math.floor(r()*3)].push({p,
+          hgt:dens.hBase*1.35+r()*r()*dens.hVar*1.3,wid:18+r()*22,
+          rot:Math.atan2(tangents[i].x,tangents[i].z),shade:.6+r()*.4,skyline:true});
+        skylineCount++;
+      }
+    }
+  }
+  envStats.cityBuildings=placements.reduce((a,l)=>a+l.length,0);
+  envStats.citySkylineRow=skylineCount;
   const boxGeo=chamferedPrismGeo(.045,true);
   const col=new THREE.Color();
   placements.forEach((list,vi)=>{
@@ -4105,14 +4202,13 @@ function buildCityEnv(def,kind){
       emissiveMap:winTex[vi],bumpMap:winTex[vi].userData.bump||null,bumpScale:.5,
       emissiveIntensity:night?.9:.05,roughness:.72,metalness:.18});
     cityWinMats.push(mat);
-    const inst=new THREE.InstancedMesh(boxGeo,[mat,_roofMat],list.length);
-    list.forEach((b,j)=>{
-      b.dep=b.wid*(.8+r()*.5);
+    list.forEach(b=>{b.dep=b.wid*(.8+r()*.5);});
+    chunkedInst(boxGeo,[mat,_roofMat],list,(b,j,m)=>{
       dummy.position.set(b.p.x,b.p.y-.6,b.p.z);
       dummy.rotation.set(0,b.rot,0);dummy.scale.set(b.wid,b.hgt,b.dep);
-      dummy.updateMatrix();inst.setMatrixAt(j,dummy.matrix);
-      inst.setColorAt(j,col.setScalar(b.shade));});
-    inst.castShadow=false;inst.receiveShadow=true;envGroup.add(inst);
+      dummy.updateMatrix();m.setMatrixAt(j,dummy.matrix);
+      m.setColorAt(j,col.setScalar(b.shade));},
+      {shadow:false,pad:85,cell:640,name:"cityBuildings"});
   });
   dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
   addBuildingTrim(placements.flat().map(b=>({x:b.p.x,y:b.p.y-.6,z:b.p.z,
@@ -4131,21 +4227,23 @@ function buildCityEnv(def,kind){
     envGroup.add(sign);
   });
   // utcai lámpák
-  const lampCount=Math.floor(N/9)*2;
-  const poles=new THREE.InstancedMesh(new THREE.CylinderGeometry(.07,.1,7.6,12),
-    new THREE.MeshStandardMaterial({color:0x39424c,roughness:.5,metalness:.7}),lampCount);
-  const heads=new THREE.InstancedMesh(new THREE.SphereGeometry(.24,18,12),
-    new THREE.MeshStandardMaterial({color:0x111111,emissive:0xffd9a0,emissiveIntensity:night?3.2:.4}),
-    lampCount);
-  floodHeads.push(heads.material);
-  let ln=0;
-  for(let i=0;i<N&&ln<lampCount-1;i+=9)for(const sgn of[-1,1]){
-    dummy.position.copy(samples[i]).addScaledVector(sides[i],sgn*(ROAD_W/2+2.6));
-    dummy.position.y=samples[i].y+3.8;dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
-    dummy.updateMatrix();poles.setMatrixAt(ln,dummy.matrix);
-    dummy.position.y=samples[i].y+7.7;dummy.updateMatrix();heads.setMatrixAt(ln,dummy.matrix);
-    ln++;}
-  poles.count=heads.count=ln;envGroup.add(poles);envGroup.add(heads);
+  const lampList=[];
+  for(let i=0;i<N;i+=9)for(const sgn of[-1,1]){
+    lampList.push({x:samples[i].x+sides[i].x*sgn*(ROAD_W/2+2.6),y:samples[i].y,
+      z:samples[i].z+sides[i].z*sgn*(ROAD_W/2+2.6)});}
+  chunkedInst(new THREE.CylinderGeometry(.07,.1,7.6,12),
+    new THREE.MeshStandardMaterial({color:0x39424c,roughness:.5,metalness:.7}),lampList,
+    (t,i,m)=>{dummy.position.set(t.x,t.y+3.8,t.z);dummy.rotation.set(0,0,0);
+      dummy.scale.set(1,1,1);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);},
+    {shadow:false,pad:10,cell:430,name:"lampPoles"});
+  const lampHeadMat=new THREE.MeshStandardMaterial({color:0x111111,emissive:0xffd9a0,
+    emissiveIntensity:night?3.2:.4});
+  floodHeads.push(lampHeadMat);
+  chunkedInst(new THREE.SphereGeometry(.24,18,12),lampHeadMat,lampList,
+    (t,i,m)=>{dummy.position.set(t.x,t.y+7.7,t.z);dummy.rotation.set(0,0,0);
+      dummy.scale.set(1,1,1);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);},
+    {shadow:false,pad:10,cell:430,name:"lampHeads"});
+  envStats.lamps=lampList.length;
   // pálmafák
   if(desert||harbor||kind==="city"){
     const palmSpots=[];
@@ -4153,8 +4251,8 @@ function buildCityEnv(def,kind){
       if(r()<.45)continue;
       const p=samples[i].clone().addScaledVector(sides[i],sgn*(ROAD_W/2+6.5+r()*7));
       palmSpots.push({p,y:samples[i].y,s:.8+r()*.55,rot:r()*6.28});}
-    const trunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.14,.24,6.4,12),
-      new THREE.MeshStandardMaterial({color:0x7a5c3e,roughness:.95}),palmSpots.length);
+    const palmTrunkGeo=new THREE.CylinderGeometry(.14,.24,6.4,12);
+    const palmTrunkMat=new THREE.MeshStandardMaterial({color:0x7a5c3e,roughness:.95});
     const frondTex=canvasTex(256,128,(x,w,h)=>{
       x.clearRect(0,0,w,h);x.lineCap="round";
       for(const [col,lw,dy] of [["#256b3e",6,0],["#2e9d5b",4,-6],["#57c47e",2.2,-13]]){
@@ -4166,22 +4264,22 @@ function buildCityEnv(def,kind){
     frondTex.generateMipmaps=false;frondTex.minFilter=THREE.LinearFilter;
     const frondGeo=new THREE.PlaneGeometry(5.8,2.7);
     frondGeo.translate(2.5,.95,0);frondGeo.rotateX(-1.1);
-    const fronds=new THREE.InstancedMesh(frondGeo,
-      new THREE.MeshStandardMaterial({map:frondTex,transparent:true,alphaTest:.45,
-        side:THREE.DoubleSide,roughness:.9,emissive:0x1e5c38,emissiveIntensity:.3}),
-      palmSpots.length*12);
-    let fn2=0;
-    palmSpots.forEach((s,j)=>{
-      dummy.position.set(s.p.x,s.y+3.2*s.s,s.p.z);dummy.rotation.set(.06,s.rot,.05);
-      dummy.scale.set(s.s,s.s,s.s);dummy.updateMatrix();trunks.setMatrixAt(j,dummy.matrix);
-      for(let k=0;k<12;k++){
-        dummy.position.set(s.p.x,s.y+6.5*s.s,s.p.z);
-        dummy.rotation.set((k%2)*.14,s.rot+k*Math.PI*2/12,(k%3)*.07);
-        dummy.scale.setScalar(s.s);dummy.updateMatrix();
-        fronds.setMatrixAt(fn2++,dummy.matrix);}});
-    fronds.count=fn2;fronds.name="palmFronds";trunks.name="palmTrunks";
-    trunks.castShadow=true;
-    envGroup.add(trunks);envGroup.add(fronds);
+    const frondMat=new THREE.MeshStandardMaterial({map:frondTex,transparent:true,alphaTest:.45,
+        side:THREE.DoubleSide,roughness:.9,emissive:0x1e5c38,emissiveIntensity:.3});
+    const palmList=palmSpots.map(s2=>({x:s2.p.x,y:s2.y,z:s2.p.z,s:s2.s,rot:s2.rot}));
+    chunkedInst(palmTrunkGeo,palmTrunkMat,palmList,(t,i,m)=>{
+      dummy.position.set(t.x,t.y+3.2*t.s,t.z);dummy.rotation.set(.06,t.rot,.05);
+      dummy.scale.set(t.s,t.s,t.s);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);},
+      {pad:12,cell:430,name:"palmTrunks"});
+    const frondList=[];
+    palmList.forEach(t=>{for(let k=0;k<12;k++)
+      frondList.push({x:t.x,y:t.y+6.5*t.s,z:t.z,s:t.s,rot:t.rot,k:k});});
+    chunkedInst(frondGeo,frondMat,frondList,(t,i,m)=>{
+      dummy.position.set(t.x,t.y,t.z);
+      dummy.rotation.set((t.k%2)*.14,t.rot+t.k*Math.PI*2/12,(t.k%3)*.07);
+      dummy.scale.setScalar(t.s);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);},
+      {shadow:false,pad:14,cell:430,name:"palmFronds"});
+    envStats.palms=palmList.length;
     dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
   }
   // ===== Landmarkok =====
@@ -4367,6 +4465,56 @@ function collectCamColliders(){
     if(!/Box|Cylinder|Cone|Sphere|Torus/.test(gt))return;
     camColliders.push(o);
   });
+}
+
+/* Szektor-chunkolt instancing (2026-12-19 sűrűség-kör): a nagy instanced
+   rendszerek eddig EGY draw callban rajzolódtak az egész pályára, frustum-
+   culling nélkül — sűrítés így ugyanannyival növelte a renderelt tris-t,
+   mint a forrást. Most térbeli rács-chunkok (~520 m cella), chunkonként
+   saját bounding sphere-rel (klónozott geometrián), így a kamera
+   mögötti/oldalsó chunkok kiesnek. list elemei {x,y,z} vagy {p}. */
+function chunkedInst(geo,mat,list,fill,opts){
+  opts=opts||{};
+  if(!list||!list.length)return [];
+  // Térbeli rács-chunkok (nem szög-szektor: annak bounding sphere-je
+  // az egész pályát lefedte, a mérés szerint nem cullolt). Cella ~520 m:
+  // kompakt pályán a 260 m-es cella alig cullolt, de hívást triplázott.
+  const CELL=opts.cell||520,bucketMap=new Map();
+  const px=it=>it.x!==undefined?it.x:(it.p?it.p.x:0);
+  const py=it=>it.y!==undefined?it.y:(it.p?it.p.y:0);
+  const pz=it=>it.z!==undefined?it.z:(it.p?it.p.z:0);
+  for(const it of list){
+    const k=Math.floor(px(it)/CELL)+":"+Math.floor(pz(it)/CELL);
+    let b=bucketMap.get(k);if(!b){b=[];bucketMap.set(k,b);}
+    b.push(it);
+  }
+  const buckets=[...bucketMap.values()];
+  const out=[];
+  for(const bucket of buckets){
+    if(!bucket.length)continue;
+    let cx=0,cy=0,cz=0;
+    for(const it of bucket){cx+=px(it);cy+=py(it);cz+=pz(it);}
+    cx/=bucket.length;cy/=bucket.length;cz/=bucket.length;
+    let r=0;
+    for(const it of bucket){
+      const d=Math.hypot(px(it)-cx,py(it)-cy,pz(it)-cz);
+      if(d>r)r=d;
+    }
+    const g=geo.clone();
+    g.boundingSphere=new THREE.Sphere(new THREE.Vector3(cx,cy,cz),r+(opts.pad||14));
+    const m=new THREE.InstancedMesh(g,mat,bucket.length);
+    bucket.forEach((it,i)=>fill(it,i,m));
+    m.count=bucket.length;
+    m.castShadow=opts.shadow!==false;
+    m.receiveShadow=opts.receive!==false;
+    if(opts.name)m.name=opts.name;
+    if(opts.renderOrder!==undefined)m.renderOrder=opts.renderOrder;
+    (opts.parent||envGroup).add(m);out.push(m);
+  }
+  envStats.chunkedSystems=(envStats.chunkedSystems||0)+1;
+  envStats.chunkedMeshes=(envStats.chunkedMeshes||0)+out.length;
+  envStats.chunkedInstances=(envStats.chunkedInstances||0)+list.length;
+  return out;
 }
 function buildEnvironment(){
   cinematicAnims.length=0;
@@ -4615,39 +4763,37 @@ function ridgeRing(radius,baseH,varH,color,seed){
 /* Korlátok + gumifal (instanced) */
 {
   const railMat=new THREE.MeshStandardMaterial({color:0xd7dee6,roughness:.48,metalness:.28,envMapIntensity:.7,emissive:0x59636c,emissiveIntensity:.85});
-  const count=Math.ceil(N/6)*2+4; // túlcsordult instance-mátrix = óriás síkok!
   const col=new THREE.Color();
-  for(const [ry,rh] of [[.58,.3]]){
-    const rails=new THREE.InstancedMesh(new THREE.BoxGeometry(.16,rh,7.6),railMat,count);
-    let n=0;
-    for(let i=0;i<N;i+=6){for(const sgn of[-1,1]){
-      const c=samples[i],sd=sides[i],t=tangents[i];
-      dummy.position.copy(c).addScaledVector(sd,sgn*(ROAD_W/2+5.6));dummy.position.y=c.y+ry+bankY(i,sgn*(ROAD_W/2+5.6));
-      dummy.rotation.set(0,Math.atan2(t.x,t.z),0);dummy.scale.set(1,1,1);dummy.updateMatrix();
-      rails.setMatrixAt(n,dummy.matrix);
-      rails.setColorAt(n,col.setHex((i/6)%16===0?0xc8102e:0xd7dde2));n++;
-    }}
-    rails.count=n;rails.receiveShadow=true;rails.name="rails";envGroup.add(rails);
-  }
-  const posts=new THREE.InstancedMesh(new THREE.BoxGeometry(.14,.95,.14),
-    new THREE.MeshStandardMaterial({color:0x6a727a,roughness:.6,metalness:.6}),count);
-  {let n=0;for(let i=0;i<N;i+=6){for(const sgn of[-1,1]){
-    dummy.position.copy(samples[i]).addScaledVector(sides[i],sgn*(ROAD_W/2+5.78));
-    dummy.position.y=samples[i].y+.45+bankY(i,sgn*(ROAD_W/2+5.78));
-    dummy.rotation.set(0,Math.atan2(tangents[i].x,tangents[i].z),0);dummy.scale.set(1,1,1);
-    dummy.updateMatrix();posts.setMatrixAt(n++,dummy.matrix);}}
-   posts.count=n;envGroup.add(posts);}
-  const tireGeo=new THREE.CylinderGeometry(.38,.38,.34,24);
-  const tireMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.92});
-  const stacks=new THREE.InstancedMesh(tireGeo,tireMat,1400);let tn=0;
-  for(let i=0;i<N&&tn<1360;i+=8){if(curv[i]<.0035)continue;
+  const railList=[],postList2=[],tireList=[];
+  for(let i=0;i<N;i+=6){for(const sgn of[-1,1]){
+    const c=samples[i],sd=sides[i],yaw=Math.atan2(tangents[i].x,tangents[i].z);
+    railList.push({x:c.x+sd.x*sgn*(ROAD_W/2+5.6),y:c.y+.58+bankY(i,sgn*(ROAD_W/2+5.6)),
+      z:c.z+sd.z*sgn*(ROAD_W/2+5.6),yaw:yaw,c:(i/6)%16===0?0xc8102e:0xd7dde2});
+    postList2.push({x:c.x+sd.x*sgn*(ROAD_W/2+5.78),y:c.y+.45+bankY(i,sgn*(ROAD_W/2+5.78)),
+      z:c.z+sd.z*sgn*(ROAD_W/2+5.78),yaw:yaw});
+  }}
+  chunkedInst(new THREE.BoxGeometry(.16,.3,7.6),railMat,railList,(t,i,m)=>{
+    dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.yaw,0);dummy.scale.set(1,1,1);
+    dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);m.setColorAt(i,col.setHex(t.c));},
+    {shadow:false,pad:10,cell:430,name:"rails"});
+  chunkedInst(new THREE.BoxGeometry(.14,.95,.14),
+    new THREE.MeshStandardMaterial({color:0x6a727a,roughness:.6,metalness:.6}),postList2,
+    (t,i,m)=>{dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.yaw,0);
+      dummy.scale.set(1,1,1);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);},
+    {shadow:false,pad:10,cell:430,name:"railPosts"});
+  for(let i=0;i<N&&tireList.length<1360;i+=8){if(curv[i]<.0035)continue;
     const sgn=(tangents[i].x*tangents[(i+8)%N].z-tangents[i].z*tangents[(i+8)%N].x>0?1:-1);
-    for(let row=0;row<2;row++)for(let hgt=0;hgt<3&&tn<1400;hgt++){
-      dummy.position.copy(samples[i]).addScaledVector(sides[i],sgn*(ROAD_W/2+4.35+row*.82));
-      dummy.position.y=samples[i].y+.19+hgt*.37+bankY(i,sgn*(ROAD_W/2+4.35+row*.82));dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
-      dummy.updateMatrix();stacks.setMatrixAt(tn,dummy.matrix);
-      stacks.setColorAt(tn,col.setHex((i/8+hgt+row)%2?0xe8ecee:0xc8102e));tn++;}}
-  stacks.count=tn;stacks.castShadow=true;stacks.receiveShadow=true;envGroup.add(stacks);
+    for(let row=0;row<2;row++)for(let hgt=0;hgt<3&&tireList.length<1400;hgt++){
+      const off=sgn*(ROAD_W/2+4.35+row*.82);
+      tireList.push({x:samples[i].x+sides[i].x*off,
+        y:samples[i].y+.19+hgt*.37+bankY(i,off),z:samples[i].z+sides[i].z*off,
+        c:(i/8+hgt+row)%2?0xe8ecee:0xc8102e});}}
+  chunkedInst(new THREE.CylinderGeometry(.38,.38,.34,24),
+    new THREE.MeshStandardMaterial({color:0xffffff,roughness:.92}),tireList,(t,i,m)=>{
+      dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
+      dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);m.setColorAt(i,col.setHex(t.c));},
+    {pad:8,cell:430,name:"tireStacks"});
+  envStats.rails=railList.length;envStats.tireStacks=tireList.length;
 }
 
   if(nature){
@@ -4686,29 +4832,29 @@ function ridgeRing(radius,baseH,varH,color,seed){
     return true;};
   // Erdősávok a pálya mentén, szektoronként változó sűrűséggel
   const ph1=tr()*6.28,ph2=tr()*6.28;
-  for(let sPos=0;sPos<trackLen;sPos+=5){
+  for(let sPos=0;sPos<trackLen;sPos+=3.6){
     const dens=.5+.5*Math.sin(sPos/trackLen*Math.PI*4+ph1)*Math.sin(sPos/trackLen*Math.PI*2+ph2);
     for(const sgn of[-1,1]){
       if(tr()>0.36+dens*.58)continue;
       const off=34+Math.pow(tr(),1.55)*135;
       const sm=sampleAt(sPos+(tr()-.5)*14);
       addSpot(sm.pos.x+sm.side.x*sgn*off,sm.pos.z+sm.side.z*sgn*off,off<88?0:1);
-      if(tr()<.32+dens*.42){ // második sor a sáv mögött
+      if(tr()<.46+dens*.44){ // második sor a sáv mögött
         const off2=off+16+tr()*46;
         addSpot(sm.pos.x+sm.side.x*sgn*off2,sm.pos.z+sm.side.z*sgn*off2,1);}
     }
   }
   // Belső/külső mezők feltöltése
   let guard=0;
-  while(spots.length<1000&&guard++<14000){
-    const x=envCenter.x+(tr()-.5)*1500,z=envCenter.z+(tr()-.5)*1500;
+  while(spots.length<1750&&guard++<26000){
+    const x=envCenter.x+(tr()-.5)*1600,z=envCenter.z+(tr()-.5)*1600;
     const [d]=distTrack(x,z);
     if(d<36)continue;
     addSpot(x,z,d<230?1:2);
   }
   // Távoli sziluett-gyűrű
   guard=0;let farAdded=0;
-  while(farAdded<360&&guard++<9000){
+  while(farAdded<650&&guard++<16000){
     const a=tr()*Math.PI*2,r=640+tr()*460;
     const x=envCenter.x+Math.cos(a)*r,z=envCenter.z+Math.sin(a)*r;
     const [d]=distTrack(x,z);
@@ -4754,10 +4900,8 @@ function ridgeRing(radius,baseH,varH,color,seed){
       }
     }
   }
-  const inst=(geo,mat,list,fill,shadow)=>{
-    const m=new THREE.InstancedMesh(geo,mat,Math.max(list.length,1));
-    list.forEach((it,i)=>fill(it,i,m));m.count=list.length;
-    m.castShadow=shadow!==false;m.receiveShadow=true;envGroup.add(m);return m;};
+  const inst=(geo,mat,list,fill,shadow)=>
+    chunkedInst(geo,mat,list,fill,{shadow:shadow,pad:17,name:"trees"});
   inst(new THREE.CylinderGeometry(.13,.30,3.4,12,1,true),
     new THREE.MeshStandardMaterial({color:0x4a3826,roughness:1}),trunks,
     (t,i,m)=>{dummy.position.set(t.x,t.y+1.7*t.s,t.z);
@@ -4778,7 +4922,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
   // Bokrok/sövénycsomók a pálya közelében
   const bushes=[];
   guard=0;
-  while(bushes.length<430&&guard++<6000){
+  while(bushes.length<950&&guard++<12000){
     const idx=Math.floor(tr()*N),sgn=tr()<.5?-1:1;
     const off=ROAD_W/2+8+tr()*19;
     const px=samples[idx].x+sides[idx].x*sgn*off,pz=samples[idx].z+sides[idx].z*sgn*off;
@@ -4798,15 +4942,14 @@ function ridgeRing(radius,baseH,varH,color,seed){
         y:b.y+Math.cos(ph)*b.sy*rr,z:b.z+Math.sin(ph)*Math.sin(a)*b.sx*rr,
         s:b.sx*scale*(.75+tr()*.5),rot:tr()*6.28,tilt:(tr()-.5)*1.1,
         h:b.h,sat:b.sat,li:Math.min(.34,b.li+.05)});}};
-    addCards(blobsNear,10,.95);addCards(blobsFar,3,.9);
-    addCards(poplars,8,.85);addCards(bushes,6,.9);
-    const cards=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),
-      foliageMat(leafTex,.97),Math.max(cardSpots.length,1));
-    cardSpots.forEach((c,i)=>{dummy.position.set(c.x,c.y,c.z);
-      dummy.rotation.set(c.tilt,c.rot,c.tilt*.6);dummy.scale.set(c.s,c.s*.82,1);
-      dummy.updateMatrix();cards.setMatrixAt(i,dummy.matrix);
-      cards.setColorAt(i,col.setHSL(c.h,c.sat,c.li));});
-    cards.count=cardSpots.length;cards.name="canopyCards";envGroup.add(cards);
+    addCards(blobsNear,12,.95);addCards(blobsFar,4,.9);
+    addCards(poplars,8,.85);addCards(bushes,7,.9);
+    chunkedInst(new THREE.PlaneGeometry(1,1),foliageMat(leafTex,.97),cardSpots,
+      (c,i,m)=>{dummy.position.set(c.x,c.y,c.z);
+        dummy.rotation.set(c.tilt,c.rot,c.tilt*.6);dummy.scale.set(c.s,c.s*.82,1);
+        dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
+        m.setColorAt(i,col.setHSL(c.h,c.sat,c.li));},
+      {shadow:false,pad:9,cell:430,name:"canopyCards"});
     // Aljnövényzet: 3 keresztkártyás fű/bozótcsomó, csak pályaközelben (LOD)
     const tuftPos=[],tuftUv=[],tuftIdx=[];
     for(let q=0;q<3;q++){const a=q*Math.PI/3,dx=Math.cos(a)*.5,dz=Math.sin(a)*.5,base=q*4;
@@ -4818,7 +4961,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
     tuftGeo.setAttribute("uv",new THREE.Float32BufferAttribute(tuftUv,2));
     tuftGeo.setIndex(tuftIdx);tuftGeo.computeVertexNormals();
     const tufts=[];let tGuard=0;
-    while(tufts.length<5200&&tGuard++<22000){
+    while(tufts.length<8200&&tGuard++<34000){
       const idx=Math.floor(tr()*N),sgn=tr()<.5?-1:1;
       const off=ROAD_W/2+7.5+Math.pow(tr(),1.4)*22;
       const px=samples[idx].x+sides[idx].x*sgn*off,pz=samples[idx].z+sides[idx].z*sgn*off;
@@ -4830,33 +4973,29 @@ function ridgeRing(radius,baseH,varH,color,seed){
       tufts.push({x:px,y:samples[idx].y+bankY(idx,sgn*off)-.06,z:pz,
         w:.75+tr()*.85,h:.5+tr()*.65,rot:tr()*6.28,
         hue:.25+tr()*.07,sat:.42+tr()*.22,li:.12+tr()*.11});}
-    const tuftMesh=new THREE.InstancedMesh(tuftGeo,foliageMat(leafTex,.98),
-      Math.max(tufts.length,1));
-    tufts.forEach((c,i)=>{dummy.position.set(c.x,c.y,c.z);dummy.rotation.set(0,c.rot,0);
-      dummy.scale.set(c.w,c.h,c.w);dummy.updateMatrix();tuftMesh.setMatrixAt(i,dummy.matrix);
-      tuftMesh.setColorAt(i,col.setHSL(c.hue,c.sat,c.li));});
-    tuftMesh.count=tufts.length;tuftMesh.receiveShadow=true;
-    tuftMesh.name="undergrowthTufts";envGroup.add(tuftMesh);
+    chunkedInst(tuftGeo,foliageMat(leafTex,.98),tufts,
+      (c,i,m)=>{dummy.position.set(c.x,c.y,c.z);dummy.rotation.set(0,c.rot,0);
+        dummy.scale.set(c.w,c.h,c.w);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
+        m.setColorAt(i,col.setHSL(c.hue,c.sat,c.li));},
+      {shadow:false,pad:4,cell:390,name:"undergrowthTufts"});
     envStats.canopyCards=cardSpots.length;envStats.undergrowthTufts=tufts.length;
     dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);
   }
   // Kontaktárnyék-korongok a közeli/közepes fák és bokrok alatt:
   // földhöz köti a növényzetet akkor is, ha a shadow-map nem fedi.
   const shadowSpots=spots.filter(sp=>sp.tier<2);
-  const tsh=new THREE.InstancedMesh(new THREE.CircleGeometry(1,20),
+  const tshList=[];
+  for(const sp of shadowSpots){const R=(sp.type==="pine"?2.5:3.1)*sp.s;
+    tshList.push({x:sp.x+1.1*sp.s,y:sp.y+.32,z:sp.z+.7*sp.s,rot:sp.rot,sx:R,sy:R*.82});}
+  for(const b of bushes)
+    tshList.push({x:b.x+.5,y:b.y-.30,z:b.z+.3,rot:b.rot,sx:b.sx*1.5,sy:b.sx*1.25});
+  chunkedInst(new THREE.CircleGeometry(1,20),
     new THREE.MeshBasicMaterial({map:treeShadowTex,transparent:true,depthWrite:false}),
-    Math.max(shadowSpots.length+bushes.length,1));
-  {let sn=0;
-   for(const sp of shadowSpots){const R=(sp.type==="pine"?2.5:3.1)*sp.s;
-     dummy.position.set(sp.x+1.1*sp.s,sp.y+.32,sp.z+.7*sp.s);
-     dummy.rotation.set(-Math.PI/2,0,sp.rot);dummy.scale.set(R,R*.82,1);
-     dummy.updateMatrix();tsh.setMatrixAt(sn++,dummy.matrix);}
-   for(const b of bushes){
-     dummy.position.set(b.x+.5,b.y-.30,b.z+.3);
-     dummy.rotation.set(-Math.PI/2,0,b.rot);dummy.scale.set(b.sx*1.5,b.sx*1.25,1);
-     dummy.updateMatrix();tsh.setMatrixAt(sn++,dummy.matrix);}
-   tsh.count=sn;tsh.renderOrder=1;tsh.name="treeContactShadows";envGroup.add(tsh);
-   envStats.treeContactShadows=sn;}
+    tshList,(c,i,m)=>{dummy.position.set(c.x,c.y,c.z);
+      dummy.rotation.set(-Math.PI/2,0,c.rot);dummy.scale.set(c.sx,c.sy,1);
+      dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);},
+    {shadow:false,receive:false,pad:8,cell:460,name:"treeContactShadows",renderOrder:1});
+  envStats.treeContactShadows=tshList.length;
   dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);
   envStats.trees={total:spots.length,near:spots.filter(s2=>s2.tier===0).length,
     mid:spots.filter(s2=>s2.tier===1).length,far:spots.filter(s2=>s2.tier===2).length,
@@ -4922,16 +5061,16 @@ function ridgeRing(radius,baseH,varH,color,seed){
     g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);
     const fm=new THREE.Mesh(g,fenceMat);fm.name="fence";envGroup.add(fm);
   }
-  const fencePosts=new THREE.InstancedMesh(new THREE.CylinderGeometry(.055,.075,1,10),
+  chunkedInst(new THREE.CylinderGeometry(.055,.075,1,10),
     new THREE.MeshStandardMaterial({color:0x59636c,roughness:.5,metalness:.55}),
-    Math.max(postList.length,1));
-  postList.forEach((p,i)=>{
-    dummy.position.copy(samples[p.i]).addScaledVector(sides[p.i],p.sgn*(ROAD_W/2+6.4));
-    dummy.position.y=samples[p.i].y+(topY+.3)/2+bankY(p.i,p.sgn*(ROAD_W/2+6.4));
-    dummy.rotation.set(p.sgn*.09,Math.atan2(tangents[p.i].x,tangents[p.i].z),0);
-    dummy.scale.set(1,topY+.3,1);dummy.updateMatrix();
-    fencePosts.setMatrixAt(i,dummy.matrix);});
-  fencePosts.count=postList.length;envGroup.add(fencePosts);
+    postList.map(p=>({x:samples[p.i].x+sides[p.i].x*p.sgn*(ROAD_W/2+6.4),
+      y:samples[p.i].y+(topY+.3)/2+bankY(p.i,p.sgn*(ROAD_W/2+6.4)),
+      z:samples[p.i].z+sides[p.i].z*p.sgn*(ROAD_W/2+6.4),sgn:p.sgn,
+      yaw:Math.atan2(tangents[p.i].x,tangents[p.i].z)})),
+    (t,i,m)=>{dummy.position.set(t.x,t.y,t.z);
+      dummy.rotation.set(t.sgn*.09,t.yaw,0);dummy.scale.set(1,topY+.3,1);
+      dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);},
+    {shadow:false,pad:10,cell:430,name:"fencePosts"});
   // Kerítés nélküli szakaszok: sövény vagy alacsony fal
   const col=new THREE.Color();
   if(nature){
@@ -4943,14 +5082,12 @@ function ridgeRing(radius,baseH,varH,color,seed){
         z:samples[i].z+sides[i].z*sgn*off,yaw:Math.atan2(tangents[i].x,tangents[i].z),
         len:segLen*9*.94,h:.28+fr()*.06,sat:.4+fr()*.2,li:.10+fr()*.07});
     }
-    const hm=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,2),
-      foliageMat(leafTex,.97),
-      Math.max(hedges.length,1));
-    hedges.forEach((t,i)=>{dummy.position.set(t.x,t.y,t.z);
-      dummy.rotation.set(0,t.yaw,0);dummy.scale.set(1.2,.78,t.len/2);
-      dummy.updateMatrix();hm.setMatrixAt(i,dummy.matrix);
-      hm.setColorAt(i,col.setHSL(t.h,t.sat,t.li));});
-    hm.count=hedges.length;hm.castShadow=true;hm.receiveShadow=true;envGroup.add(hm);
+    chunkedInst(new THREE.IcosahedronGeometry(1,2),foliageMat(leafTex,.97),hedges,
+      (t,i,m)=>{dummy.position.set(t.x,t.y,t.z);
+        dummy.rotation.set(0,t.yaw,0);dummy.scale.set(1.2,.78,t.len/2);
+        dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
+        m.setColorAt(i,col.setHSL(t.h,t.sat,t.li));},
+      {pad:16,cell:430,name:"hedges"});
     envStats.hedgeSegments=hedges.length;
   }else{
     const walls=[];
@@ -4958,17 +5095,17 @@ function ridgeRing(radius,baseH,varH,color,seed){
       if(fenceOn[sgn<0?0:1][i])continue;
       walls.push({i:i,sgn:sgn,red:Math.floor(i/6)%10===0});
     }
-    const wm=new THREE.InstancedMesh(new THREE.BoxGeometry(.36,.88,1),
+    chunkedInst(new THREE.BoxGeometry(.36,.88,1),
       new THREE.MeshStandardMaterial({color:0xffffff,roughness:.85}),
-      Math.max(walls.length,1));
-    walls.forEach((t,i)=>{
-      dummy.position.copy(samples[t.i]).addScaledVector(sides[t.i],t.sgn*(ROAD_W/2+6.15));
-      dummy.position.y=samples[t.i].y+.44+bankY(t.i,t.sgn*(ROAD_W/2+6.15));
-      dummy.rotation.set(0,Math.atan2(tangents[t.i].x,tangents[t.i].z),0);
-      dummy.scale.set(1,1,segLen*6*1.02);dummy.updateMatrix();
-      wm.setMatrixAt(i,dummy.matrix);
-      wm.setColorAt(i,col.setHex(t.red?0xc8102e:0xd4d9de));});
-    wm.count=walls.length;wm.castShadow=true;wm.receiveShadow=true;envGroup.add(wm);
+      walls.map(t=>({x:samples[t.i].x+sides[t.i].x*t.sgn*(ROAD_W/2+6.15),
+        y:samples[t.i].y+.44+bankY(t.i,t.sgn*(ROAD_W/2+6.15)),
+        z:samples[t.i].z+sides[t.i].z*t.sgn*(ROAD_W/2+6.15),
+        yaw:Math.atan2(tangents[t.i].x,tangents[t.i].z),red:t.red})),
+      (t,i,m)=>{dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.yaw,0);
+        dummy.scale.set(1,1,segLen*6*1.02);dummy.updateMatrix();
+        m.setMatrixAt(i,dummy.matrix);
+        m.setColorAt(i,col.setHex(t.red?0xc8102e:0xd4d9de));},
+      {pad:14,cell:430,name:"lowWalls"});
     envStats.lowWallSegments=walls.length;
   }
   dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);
@@ -5041,31 +5178,30 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
       const list=placements.filter(p=>p.brand===bi&&p.big===bigPass);
       if(!list.length)continue;
       const tex=bigPass?bannerTex(b[0],b[1],b[2]):bannerTexLow(b[0],b[1],b[2]);
-      const m=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),
+      chunkedInst(new THREE.PlaneGeometry(1,1),
         new THREE.MeshStandardMaterial({map:tex,roughness:.6,
           emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.16}),
-        list.length);
-      list.forEach((p,i)=>{dummy.position.set(p.x,p.y,p.z);
-        dummy.rotation.set(0,p.yaw,0);dummy.scale.set(p.w,p.h,1);
-        dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);});
-      m.receiveShadow=true;envGroup.add(m);
+        list,(p,i,m)=>{dummy.position.set(p.x,p.y,p.z);
+          dummy.rotation.set(0,p.yaw,0);dummy.scale.set(p.w,p.h,1);
+          dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);},
+        {shadow:false,pad:18,cell:520,name:"boards"});
      }
     });
     const big=placements.filter(p=>p.big);
-    const frames=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,.16),
-      new THREE.MeshStandardMaterial({color:0x22282f,roughness:.5,metalness:.55}),big.length);
-    big.forEach((p,i)=>{
-      dummy.position.set(p.x-Math.sin(p.yaw)*.13,p.y-.04,p.z-Math.cos(p.yaw)*.13);
-      dummy.rotation.set(0,p.yaw,0);dummy.scale.set(p.w+.4,p.h+.4,1);
-      dummy.updateMatrix();frames.setMatrixAt(i,dummy.matrix);});
-    frames.castShadow=true;envGroup.add(frames);
-    const posts=new THREE.InstancedMesh(new THREE.CylinderGeometry(.09,.09,1.7,10),
-      new THREE.MeshStandardMaterial({color:0x3a424b,roughness:.6,metalness:.55}),big.length*2);
-    big.forEach((p,i)=>{[-p.w*.36,p.w*.36].forEach((dx,k)=>{
-      dummy.position.set(p.x+Math.cos(p.yaw)*dx,p.gy+.85,p.z-Math.sin(p.yaw)*dx);
-      dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
-      dummy.updateMatrix();posts.setMatrixAt(i*2+k,dummy.matrix);});});
-    envGroup.add(posts);
+    chunkedInst(new THREE.BoxGeometry(1,1,.16),
+      new THREE.MeshStandardMaterial({color:0x22282f,roughness:.5,metalness:.55}),big,
+      (p,i,m)=>{dummy.position.set(p.x-Math.sin(p.yaw)*.13,p.y-.04,p.z-Math.cos(p.yaw)*.13);
+        dummy.rotation.set(0,p.yaw,0);dummy.scale.set(p.w+.4,p.h+.4,1);
+        dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);},
+      {pad:18,cell:520,name:"boardFrames"});
+    const boardPosts=[];
+    big.forEach(p=>{[-p.w*.36,p.w*.36].forEach(dx=>
+      boardPosts.push({x:p.x+Math.cos(p.yaw)*dx,y:p.gy+.85,z:p.z-Math.sin(p.yaw)*dx}));});
+    chunkedInst(new THREE.CylinderGeometry(.09,.09,1.7,10),
+      new THREE.MeshStandardMaterial({color:0x3a424b,roughness:.6,metalness:.55}),boardPosts,
+      (p,i,m)=>{dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(0,0,0);
+        dummy.scale.set(1,1,1);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);},
+      {shadow:false,pad:14,cell:520,name:"boardPosts"});
     dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);
     envStats.boards={big:big.length,lowPanels:placements.length-big.length,brands:brands.length};
   }
@@ -5119,14 +5255,14 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
   roof.position.set(0,11.5,-8);roof.rotation.x=.1;roof.castShadow=true;stand.add(roof);
   for(const px of[-34,34]){const post=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,11.5,14),conc);
     post.position.set(px,5.7,-15);stand.add(post);}
-  const crowd=new THREE.InstancedMesh(new THREE.BoxGeometry(.42,.72,.34),
-    new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9}),900);
-  const col=new THREE.Color();let cn=0;
-  for(let r=0;r<7&&cn<900;r++)for(let k=0;k<128&&cn<900;k++){
-    dummy.position.set(-35+k*.56+Math.random()*.2,1.9+r*1.05,-r*2.7);dummy.rotation.set(0,0,0);
-    dummy.scale.setScalar(.9+Math.random()*.25);dummy.updateMatrix();
-    crowd.setMatrixAt(cn,dummy.matrix);crowd.setColorAt(cn,col.setHSL(Math.random(),.65,.45+Math.random()*.25));cn++;}
-  crowd.count=cn;stand.add(crowd);dummy.scale.set(1,1,1);
+  {const cr=rng(trackSeed(def.id)^0xc207),persons=[];
+   for(let r=0;r<7;r++)for(let k=0;k<92;k++){
+     if(cr()<.16)continue;
+     persons.push({x:-34+k*.75+(cr()-.5)*.3,y:1.42+r*1.05,z:-r*2.7+.5,
+       yaw:(cr()-.5)*.4,s:.68+cr()*.14,
+       c:new THREE.Color().setHSL(cr(),.55+cr()*.35,.34+cr()*.3).getHex(),
+       skin:CROWD_SKINS[Math.floor(cr()*CROWD_SKINS.length)]});}
+   addCrowdPersons(stand,persons);}
   const stBanner=new THREE.Mesh(new THREE.PlaneGeometry(70,2.6),
     new THREE.MeshStandardMaterial({map:bannerTex("VELTRA  ·  APEX MOTORSPORT","#c8102e","#ffffff"),
       emissive:0xffffff,emissiveMap:bannerTex("VELTRA  ·  APEX MOTORSPORT","#c8102e","#ffffff"),
@@ -5189,11 +5325,35 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
       dummy.rotation.set(it.tilt||0,it.st.yaw,0);
     };
     const instL=(geo,mat,list,fill)=>{
-      const m=new THREE.InstancedMesh(geo,mat,Math.max(list.length,1));
-      list.forEach((it,i)=>{place(it);fill(it);dummy.updateMatrix();
-        m.setMatrixAt(i,dummy.matrix);
-        if(it.c!==undefined)m.setColorAt(i,col.setHex(it.c));});
-      m.count=list.length;m.castShadow=true;m.receiveShadow=true;envGroup.add(m);return m;};
+      const world=list.map(it=>{const cy=Math.cos(it.st.yaw),sy=Math.sin(it.st.yaw);
+        return Object.assign({},it,{x:it.st.x+it.lx*cy+it.lz*sy,
+          y:it.st.y+it.ly,z:it.st.z-it.lx*sy+it.lz*cy});});
+      return chunkedInst(geo,mat,world,(it,i,m)=>{place(it);fill(it);
+        dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
+        if(it.c!==undefined)m.setColorAt(i,col.setHex(it.c));},
+        {pad:42,cell:520,name:"extraStands"});};
+    {const cr=rng(trackSeed(def.id)^0x57a2d),persons=[];
+     for(const st of stands)for(let r=0;r<5;r++)
+       for(let lx=-st.w/2+1.4;lx<st.w/2-1;lx+=.95){
+         if(cr()<.3)continue;
+         const lz=-r*2.6+.55,cy=Math.cos(st.yaw),sy=Math.sin(st.yaw);
+         persons.push({x:st.x+lx*cy+lz*sy,y:st.y+1.32+r*1.02,
+           z:st.z-lx*sy+lz*cy,yaw:st.yaw+(cr()-.5)*.4,s:.66+cr()*.13,
+           c:new THREE.Color().setHSL(cr(),.55+cr()*.35,.34+cr()*.3).getHex(),
+           skin:CROWD_SKINS[Math.floor(cr()*CROWD_SKINS.length)]});}
+     if(persons.length){
+       const [bodyGeo,headGeo]=personGeos();
+       const fillP=(t,i,m)=>{dummy.position.set(t.x,t.y,t.z);
+         dummy.rotation.set(0,t.yaw,0);dummy.scale.setScalar(t.s);
+         dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);};
+       chunkedInst(bodyGeo,new THREE.MeshStandardMaterial({color:0xffffff,roughness:.92}),
+         persons,(t,i,m)=>{fillP(t,i,m);m.setColorAt(i,col.setHex(t.c));},
+         {shadow:false,pad:16,cell:520,name:"crowdPersons"});
+       chunkedInst(headGeo,new THREE.MeshStandardMaterial({color:0xffffff,roughness:.75}),
+         persons,(t,i,m)=>{fillP(t,i,m);m.setColorAt(i,col.setHex(t.skin));},
+         {shadow:false,pad:16,cell:520,name:"crowdPersons"});
+       envStats.crowdPersons=(envStats.crowdPersons||0)+persons.length;
+       dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);}}
     instL(new THREE.BoxGeometry(1,1,1),
       new THREE.MeshStandardMaterial({color:0x9aa3ab,roughness:.9}),tiers,
       it=>dummy.scale.set(it.sx,it.sy,it.sz));
@@ -5896,16 +6056,64 @@ function splitBakedWheels(root,wrap){
 }
 /* Explicit modell-korrekciók a 156 fájlos audit alapján (MODEL_AUDIT.md).
    Nem heurisztika verseny közben: modellenként rögzített forgatás/szín. */
+// A meglévő 9 bejegyzés összefésülve a 7 hátrafelé + 42 ismeretlen modellel.
+// flip:true  = nyers orr +Z a bindGLB flip-előtti terében, fordítás kell
+// flip:false = nyers orr -Z, explicit rögzítve (autoFlip guard kell hozzá,
+//              lásd 01-model-fix.patch.md 2. pont)
+// rotZ:180   = rotX:-90 mellé az Euler-csapda miatt flip helyett (bmw-m4, nascar-camry)
+// Pontszámok/bizonyíték: 01-model-fix.patch.md 4. pont, 01d-decisions.json
 const MODEL_FIX={
-  "bmw-m4-gt3-evo":{rotX:-90},              // hossz Y-on, duplikált készlet pruninggal
-  "nascar-camry":{rotX:-90,tint:0xc8102e},  // hossz Y-on, textúra nélkül
-  "mclaren-720s-gt3":{tint:0xff8000},       // 0 textúra, fehér anyagok
-  "huracan-gt3-evo":{tint:0x2e7d32},
-  "huracan-sto":{tint:0xff6d00},
-  "williams-2024":{tint:0x005aff},
-  "pagani-huayra":{tint:0x8a1538},
-  "nascar-camry-18":{tint:0x1b2a6b},
-  "nascar-mustang-2025":{tint:0x2244aa},
+  "bentley-gt3-pikes-peak":{flip:true},                   // hátrafelé bizonyított, pont +11.0
+  "porsche-963":{flip:true},                              // hátrafelé (keréknév-bizonyíték; geometria duplikált készlet miatt nem mérhető)
+  "toyota-gr010":{flip:true,rotY:23},                     // hátrafelé bizonyított, pont +11.7
+  "ferrari-f1-2019":{flip:true},                          // hátrafelé bizonyított, pont +11.3
+  "mclaren-p1-gtr":{flip:true},                           // hátrafelé bizonyított, pont +10.9
+  "toyota-gr-yaris":{flip:true},                          // hátrafelé bizonyított, pont +10.6
+  "koenigsegg-jesko":{flip:true},                         // hátrafelé bizonyított, pont +7.2
+  "2018-ferrari-sf71h":{flip:true},                       // f1, pont +16.9
+  "2018-renault-rs18":{flip:true},                        // f1, pont +9.3
+  "2026-audi-r26":{flip:true},                            // f1, pont +9.0
+  "2026-cadillac-mac-26":{flip:true},                     // f1, pont +9.0
+  "2026-ferrari-sf-26":{flip:true},                       // f1, pont +9.0
+  "2026-redbull-rb22":{flip:true},                        // f1, pont +9.2
+  "ferrari-sf23":{flip:true},                             // formula, pont +5.3
+  "redbull-rb19":{flip:true},                             // formula, pont +5.4
+  "williams-2024":{tint:0x005aff,flip:true},              // formula, pont +5.3
+  "acura-nsx-gt3":{flip:true},                            // gt3, pont +6.2
+  "audi-r8-lms-gt3":{flip:true},                          // gt3, pont +5.4
+  "bmw-m4-gt3-evo":{rotX:-90,rotZ:180,flip:false},                   // gt3, pont +4.9, prune
+  "corvette-z06-gt3r":{flip:true},                        // gt3, pont +5.5
+  "ferrari-488-gt3":{flip:true},                          // gt3, pont +5.1, prune
+  "huracan-gt3-evo":{tint:0x2e7d32,flip:true},            // gt3, pont +7.4, prune
+  "huracan-gt3-evo2":{flip:true},                         // gt3, pont +5.9, prune
+  "mercedes-amg-gt3-evo":{flip:false},                    // gt3, pont -4.8
+  "mercedes-amg-gt3-redbull":{flip:false},                // gt3, pont -4.8
+  "alpine-a424":{flip:true},                              // hyper, pont +6.2, prune
+  "alpine-a480":{flip:true},                              // hyper, pont +4.4
+  "isotta-tipo6":{flip:true},                             // hyper, pont +4.7, prune
+  "lamborghini-sc63":{flip:true},                         // hyper, pont +6.2, prune
+  "nascar-camaro-earnhardt":{flip:false},                 // nascar, pont -6.8
+  "nascar-camry":{rotX:-90,tint:0xc8102e,rotZ:180,flip:false},       // nascar, pont +4.4, prune
+  "nascar-camry-18":{tint:0x1b2a6b,flip:false},           // nascar, pont -4.3
+  "nascar-stock-car-12":{flip:true},                      // nascar, pont +4.9
+  "aston-valkyrie-amr":{flip:false},                      // street, pont -6.0
+  "audi-r8-v10":{flip:false},                             // street, pont -4.8
+  "bugatti-chiron-pursport":{flip:false},                 // street, pont -17.8, prune
+  "ferrari-laferrari":{flip:false},                       // street, pont -11.8
+  "ferrari-sf90-xx":{flip:true},                          // street, pont +6.3
+  "ford-gt-lm":{flip:false},                              // street, pont -16.7, prune
+  "huracan-sto":{tint:0xff6d00,flip:true},                // street, pont +5.4
+  "hyundai-i20-wrc":{flip:true},                          // street, pont +4.1, prune
+  "mclaren-p1":{flip:true},                               // street, pont +14.3, prune
+  "mclaren-senna":{flip:false},                           // street, pont -5.9
+  "nissan-gtr-nismo":{flip:true},                         // street, pont +5.4
+  "pagani-huayra":{tint:0x8a1538,flip:true},              // street, pont +8.9
+  "porsche-911-gt3rs":{flip:false},                       // street, pont -14.1
+  "skyline-gtr-gt500":{flip:true},                        // street, pont +6.8
+  "toyota-gr-yaris-wrc":{flip:true},                      // street, pont +3.9, prune
+  "toyota-supra-gt":{flip:true},                          // street, pont +12.8
+  "mclaren-720s-gt3":{tint:0xff8000},                     // meglévő, változatlan (nyers orr -Z, jó)
+  "nascar-mustang-2025":{tint:0x2244aa},                  // meglévő, változatlan (autoFlip korrigálja)
 };
 function pruneOutlierMeshes(root){
   // Kilógó/duplikált/tükrözött mesh-ek eltávolítása: amíg a magasság vagy
@@ -5954,6 +6162,333 @@ function visibleBox3(obj){
     bb.union(new THREE.Box3().setFromObject(o));any=true;
   });
   return any?bb:new THREE.Box3().setFromObject(obj);
+}
+/* ================= Autó mesh-merge (draw call csökkentés) =================
+   Azonos anyagú statikus mesh-ek összevonása autónként, anyag szerint.
+   Mozgó részek NEM vesznek el: minden mozgó gyökér (kerék-pivotok,
+   SteeringWheel, DRS_Flap, Wiper_Blade) külön "bucket" — a benne lévő
+   mesh-ek csak egymás között merge-elődnek, a bucket gyökeréhez képest
+   bake-elve, így a pivot forgása/kormányzása változatlanul működik.
+   A statikus bucket gyökere a GLB `root` (nem a wrap): a manuális
+   menetirány-flip (root.rotation.y) így a merged karosszériát is fordítja.
+   SkinnedMesh: a játék GLTF-animációt sosem játszik, ezért a skin CPU-n
+   bake-elődik sima Mesh-é (ez a clone(true)-t is javítja: SkinnedMesh
+   klón skeleton nélkül hibásan viselkedne). Morph csak 0 influence-szal.
+   Átlátszó üveg/decal külön marad a rendezési sorrend miatt. A BLEND
+   alphaMode-ú, de opacity=1-es karosszéria-anyagok (exporter-junk,
+   pl. redbull-rb16b 299/302 primitív) merge-elődnek, és sikeres merge
+   után depthWrite=true-t kapnak: enélkül a merged csoporton belül a
+   takarás sorrendfüggő lenne (GLTFLoader BLEND-re depthWrite=false-t
+   állít). transparent marad, így a textúra-alfa továbbra is érvényes.
+   Kikapcsolás A/B teszthez: ?nomerge=1 */
+const CAR_MERGE_ENABLED=!(typeof location!=="undefined"&&/[?&]nomerge=1/.test(location.search));
+const _MERGE_MAP_KEYS=["map","normalMap","roughnessMap","metalnessMap","aoMap",
+  "emissiveMap","alphaMap","bumpMap","displacementMap","lightMap","clearcoatMap",
+  "clearcoatNormalMap","clearcoatRoughnessMap","transmissionMap","thicknessMap",
+  "specularIntensityMap","specularColorMap","iridescenceMap","sheenColorMap",
+  "sheenRoughnessMap"];
+function _mergeKeepAttrs(src,mat){
+  /* Csak az anyag által ténylegesen használt attribútumok maradnak:
+     ez egységesíti a szignatúrákat (pl. uv nélküli anyag uv-s és uv
+     nélküli mesh-ei is merge-elhetők) és memóriát is spórol. */
+  const keep=new Set(["position"]);
+  if(src.attributes.normal)keep.add("normal");
+  if(src.attributes.tangent&&mat.normalMap)keep.add("tangent");
+  for(const k of _MERGE_MAP_KEYS){
+    const t=mat[k];if(!t)continue;
+    const ch=t.channel||0;keep.add(ch===0?"uv":"uv"+ch);
+  }
+  if(mat.vertexColors&&src.attributes.color)keep.add("color");
+  return keep;
+}
+function _mergeSignature(src,keep){
+  /* prep minden attribútumot Float32-re dequantizál, ezért a szignatúra
+     csak név+itemSize (KHR_mesh_quantization int16/int8 attr-ok is
+     egységesen merge-elhetők float attr-okkal) */
+  const parts=[];
+  for(const name of [...keep].sort()){
+    const a=src.attributes[name];
+    if(a)parts.push(name+":"+a.itemSize);
+  }
+  return (src.index?"i":"n")+"|"+parts.join("|");
+}
+function _floatAttr(a){
+  /* Deinterleave + dequantizálás Float32-re. KRITIKUS: a modellek
+     KHR_mesh_quantization-nel érkeznek (position Int16, normal Int8,
+     normalized=true); applyMatrix4 nyers int attr-on a transzformált
+     float értékeket int-be csonkolná és tönkretenné a geometriát. */
+  const sz=a.itemSize,n=a.count,out=new Float32Array(n*sz);
+  const src=a.isInterleavedBufferAttribute?a.data.array:a.array;
+  const stride=a.isInterleavedBufferAttribute?a.data.stride:sz;
+  const offset=a.isInterleavedBufferAttribute?a.offset:0;
+  let scale=1,signed=false;
+  if(a.normalized){
+    if(src instanceof Int8Array){scale=1/127;signed=true;}
+    else if(src instanceof Uint8Array)scale=1/255;
+    else if(src instanceof Int16Array){scale=1/32767;signed=true;}
+    else if(src instanceof Uint16Array)scale=1/65535;
+    else if(src instanceof Int32Array){scale=1/2147483647;signed=true;}
+    else if(src instanceof Uint32Array)scale=1/4294967295;
+  }
+  if(stride===sz&&offset===0&&scale===1&&src instanceof Float32Array){
+    out.set(src.subarray(0,n*sz));
+  }else{
+    for(let i=0;i<n;i++){
+      const s=offset+i*stride,d=i*sz;
+      for(let c=0;c<sz;c++){
+        let v=src[s+c]*scale;
+        if(signed&&v<-1)v=-1;
+        out[d+c]=v;
+      }
+    }
+  }
+  return new THREE.BufferAttribute(out,sz,false);
+}
+function _transformGeo(geo,m){
+  /* applyMatrix4 helyett kézi Float32 loop (parse-sebesség: 200k+ vertex) */
+  const e=m.elements;
+  const pos=geo.attributes.position.array;
+  for(let i=0;i<pos.length;i+=3){
+    const x=pos[i],y=pos[i+1],z=pos[i+2];
+    pos[i]  =e[0]*x+e[4]*y+e[8]*z+e[12];
+    pos[i+1]=e[1]*x+e[5]*y+e[9]*z+e[13];
+    pos[i+2]=e[2]*x+e[6]*y+e[10]*z+e[14];
+  }
+  if(geo.attributes.normal){
+    const nm=new THREE.Matrix3().getNormalMatrix(m).elements;
+    const nor=geo.attributes.normal.array;
+    for(let i=0;i<nor.length;i+=3){
+      const x=nor[i],y=nor[i+1],z=nor[i+2];
+      let nx=nm[0]*x+nm[3]*y+nm[6]*z,
+          ny=nm[1]*x+nm[4]*y+nm[7]*z,
+          nz=nm[2]*x+nm[5]*y+nm[8]*z;
+      const l=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;
+      nor[i]=nx/l;nor[i+1]=ny/l;nor[i+2]=nz/l;
+    }
+  }
+  if(geo.attributes.tangent){
+    const tan=geo.attributes.tangent.array;
+    for(let i=0;i<tan.length;i+=4){
+      const x=tan[i],y=tan[i+1],z=tan[i+2];
+      let tx=e[0]*x+e[4]*y+e[8]*z,
+          ty=e[1]*x+e[5]*y+e[9]*z,
+          tz=e[2]*x+e[6]*y+e[10]*z;
+      const l=Math.sqrt(tx*tx+ty*ty+tz*tz)||1;
+      tan[i]=tx/l;tan[i+1]=ty/l;tan[i+2]=tz/l; /* w változatlan */
+    }
+  }
+  if(m.determinant()<0){
+    _flipWinding(geo);
+    if(geo.attributes.tangent){ /* handedness előjelet vált tükrözésnél */
+      const tan=geo.attributes.tangent.array;
+      for(let i=3;i<tan.length;i+=4)tan[i]=-tan[i];
+    }
+  }
+}
+function _flipWinding(geo){
+  /* Tükrözött (negatív determinánsú) bake: a renderer frontFace-
+     kompenzációja az eredeti node mátrixához kötött, bake után
+     elveszne — a windingot kézzel kell fordítani. */
+  if(geo.index){
+    const a=geo.index.array;
+    for(let i=0;i<a.length;i+=3){const t=a[i+1];a[i+1]=a[i+2];a[i+2]=t;}
+  }else{
+    for(const name in geo.attributes){
+      const a=geo.attributes[name],sz=a.itemSize,tmp=new Array(sz);
+      for(let i=0;i<a.count;i+=3)
+        for(let c=0;c<sz;c++){
+          tmp[c]=a.array[(i+1)*sz+c];
+          a.array[(i+1)*sz+c]=a.array[(i+2)*sz+c];
+          a.array[(i+2)*sz+c]=tmp[c];
+        }
+    }
+  }
+}
+function _bakeSkin(mesh,geo,bucketRoot){
+  /* Világ-pozíció a shader képletével:
+     meshMW * bindMatrixInverse * (Σ w·boneMatrix) * bindMatrix * pos,
+     majd bucket-lokális térbe. Egycsontos vertexekre cache-elt mátrix
+     + normálmátrix (exporter-junk skineknél ez a jellemző eset). */
+  const src=mesh.geometry;
+  const si=src.attributes.skinIndex,sw=src.attributes.skinWeight;
+  if(!si||!sw||!mesh.skeleton)return false;
+  mesh.skeleton.update();
+  const boneMatrices=mesh.skeleton.boneMatrices;
+  const base=new THREE.Matrix4().copy(bucketRoot.matrixWorld).invert()
+    .multiply(mesh.matrixWorld).multiply(mesh.bindMatrixInverse);
+  const posA=geo.attributes.position.array;
+  const norA=geo.attributes.normal?geo.attributes.normal.array:null;
+  const tanA=geo.attributes.tangent?geo.attributes.tangent.array:null;
+  /* skinIndex nyers int, skinWeight dequantizált float tömbként */
+  const siArr=si.isInterleavedBufferAttribute?null:si.array;
+  const swArr=_floatAttr(sw).array;
+  const cache=new Map();
+  const B=new THREE.Matrix4(),T=new THREE.Matrix4();
+  let flipWinding=false;
+  const n=geo.attributes.position.count;
+  for(let i=0;i<n;i++){
+    const idx=siArr?[siArr[i*4],siArr[i*4+1],siArr[i*4+2],siArr[i*4+3]]
+      :[si.getX(i),si.getY(i),si.getZ(i),si.getW(i)];
+    const w=[swArr[i*4],swArr[i*4+1],swArr[i*4+2],swArr[i*4+3]];
+    let entry=null;
+    const dom=w.findIndex(x=>x>0.999);
+    if(dom>=0)entry=cache.get(idx[dom]);
+    if(!entry){
+      const e=B.elements;e.fill(0);
+      for(let k=0;k<4;k++){
+        if(!w[k])continue;
+        const o=idx[k]*16;
+        for(let j=0;j<16;j++)e[j]+=w[k]*boneMatrices[o+j];
+      }
+      T.multiplyMatrices(base,B).multiply(mesh.bindMatrix);
+      entry={e:[...T.elements],
+             nm:[...new THREE.Matrix3().getNormalMatrix(T).elements],
+             det:T.determinant()};
+      if(dom>=0)cache.set(idx[dom],entry);
+    }
+    if(i===0)flipWinding=entry.det<0;
+    const e=entry.e,p=i*3;
+    const x=posA[p],y=posA[p+1],z=posA[p+2];
+    posA[p]  =e[0]*x+e[4]*y+e[8]*z+e[12];
+    posA[p+1]=e[1]*x+e[5]*y+e[9]*z+e[13];
+    posA[p+2]=e[2]*x+e[6]*y+e[10]*z+e[14];
+    if(norA){
+      const nm=entry.nm,nx0=norA[p],ny0=norA[p+1],nz0=norA[p+2];
+      let nx=nm[0]*nx0+nm[3]*ny0+nm[6]*nz0,
+          ny=nm[1]*nx0+nm[4]*ny0+nm[7]*nz0,
+          nz=nm[2]*nx0+nm[5]*ny0+nm[8]*nz0;
+      const l=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;
+      norA[p]=nx/l;norA[p+1]=ny/l;norA[p+2]=nz/l;
+    }
+    if(tanA){
+      const t=i*4,tx0=tanA[t],ty0=tanA[t+1],tz0=tanA[t+2];
+      let tx=e[0]*tx0+e[4]*ty0+e[8]*tz0,
+          ty=e[1]*tx0+e[5]*ty0+e[9]*tz0,
+          tz=e[2]*tx0+e[6]*ty0+e[10]*tz0;
+      const l=Math.sqrt(tx*tx+ty*ty+tz*tz)||1;
+      tanA[t]=tx/l;tanA[t+1]=ty/l;tanA[t+2]=tz/l; /* w változatlan */
+    }
+  }
+  if(flipWinding){
+    _flipWinding(geo);
+    if(tanA)for(let i=3;i<tanA.length;i+=4)tanA[i]=-tanA[i];
+  }
+  return true;
+}
+function _mergePrepGeometry(mesh,bucketRoot,keep){
+  const src=mesh.geometry;
+  const geo=new THREE.BufferGeometry();
+  /* index klón, attribútumok friss Float32 másolat: az eredeti
+     geometria osztott lehet (loader-cache / klónok), nem mutáljuk. */
+  if(src.index)geo.setIndex(src.index.clone());
+  for(const name of keep){
+    const a=src.attributes[name];
+    if(a)geo.setAttribute(name,_floatAttr(a));
+  }
+  if(mesh.isSkinnedMesh){
+    if(!_bakeSkin(mesh,geo,bucketRoot))return null;
+  }else{
+    const rel=new THREE.Matrix4().copy(bucketRoot.matrixWorld).invert()
+      .multiply(mesh.matrixWorld);
+    _transformGeo(geo,rel);
+  }
+  return geo;
+}
+function mergeCarMeshes(wrap,root,found,pivots,label){
+  wrap.updateMatrixWorld(true);
+  /* bucket-gyökerek: statikus=root, mozgók=pivotok + rig-node-ok */
+  const bucketRoots=[root];
+  for(const k in (pivots||{}))if(pivots[k])bucketRoots.push(pivots[k]);
+  for(const k of ["SteeringWheel","DRS_Flap","Wiper_Blade"])
+    if(found&&found[k])bucketRoots.push(found[k]);
+  const bucketOf=(o)=>{
+    let p=o;
+    while(p&&p!==wrap){
+      if(bucketRoots.includes(p))return p;
+      p=p.parent;
+    }
+    return wrap; /* wrap alá közvetlenül került mesh (nem jellemző) */
+  };
+  const isVisibleChain=(o)=>{
+    let p=o;
+    while(p&&p!==wrap){if(!p.visible)return false;p=p.parent;}
+    return true;
+  };
+  let before=0,skipped=0;
+  const groups=new Map();
+  const candidates=[];
+  wrap.traverse(o=>{if(o.isMesh&&isVisibleChain(o))candidates.push(o);});
+  before=candidates.length;
+  for(const o of candidates){
+    const bucket=bucketOf(o);
+    const mat=o.material,src=o.geometry;
+    const morphActive=o.morphTargetInfluences&&
+      o.morphTargetInfluences.some(x=>Math.abs(x)>1e-6);
+    const matName=(mat&&mat.name)||"";
+    const isGlass=/glass|window|windscreen|canopy/i.test(matName);
+    const isDecal=/decal|banner|sticker/i.test(matName);
+    const blendJunk=mat&&mat.transparent&&(mat.opacity??1)>=0.98&&
+      !mat.alphaMap&&!isGlass&&!isDecal;
+    if(o===bucket||o.isInstancedMesh||Array.isArray(mat)||!mat||!src||
+       !src.attributes.position||morphActive||
+       (src.drawRange&&(src.drawRange.start>0||
+         src.drawRange.count!==Infinity))||
+       /* geometry.groups csak anyag-tömbnél számít (azt fent kizártuk);
+          egy anyaggal a renderer a teljes geometriát rajzolja */
+       (mat.transparent&&!blendJunk&&!isDecal)||
+       (mat.blending!==undefined&&mat.blending!==THREE.NormalBlending)){
+      skipped++;continue;
+    }
+    const keep=_mergeKeepAttrs(src,mat);
+    const key=bucketRoots.indexOf(bucket)+"#"+mat.uuid+"#"+
+      _mergeSignature(src,keep)+"#"+o.renderOrder+"#"+o.layers.mask+"#"+
+      (o.castShadow?1:0)+(o.receiveShadow?1:0)+(o.frustumCulled?1:0);
+    if(!groups.has(key))groups.set(key,{bucket:bucket,mat:mat,
+      normalize:blendJunk,list:[]});
+    groups.get(key).list.push({mesh:o,keep:keep});
+  }
+  let mergedGroups=0,mergedMeshes=0,skinnedBaked=0;
+  for(const g of groups.values()){
+    if(g.list.length<2)continue; /* singleton: eredeti marad érintetlen */
+    const geos=[];
+    let ok=true;
+    for(const it of g.list){
+      const geo=_mergePrepGeometry(it.mesh,g.bucket,it.keep);
+      if(!geo){ok=false;break;}
+      geos.push(geo);
+    }
+    const mergedGeo=ok?mergeGeometries(geos,false):null;
+    if(!mergedGeo){
+      console.warn("Mesh merge csoport kihagyva ("+label+", anyag: "+
+        (g.mat.name||g.mat.uuid)+", "+g.list.length+" mesh) — eredetiek maradnak.");
+      continue;
+    }
+    if(g.normalize)g.mat.depthWrite=true; /* blendJunk normalizálás */
+    const first=g.list[0].mesh;
+    const mm=new THREE.Mesh(mergedGeo,g.mat);
+    /* név szándékosan nem tartalmaz rig-mintát (wheel/steering/drs) */
+    mm.name="merged_"+bucketRoots.indexOf(g.bucket)+"_"+mergedGroups;
+    mm.castShadow=first.castShadow;mm.receiveShadow=first.receiveShadow;
+    /* normalizált (korábban BLEND) karosszéria a többi átlátszó
+       (üveg/decal) ELŐTT rajzolódjon, különben eltakarná őket */
+    mm.renderOrder=first.renderOrder-(g.normalize?1:0);
+    mm.layers.mask=first.layers.mask;
+    mm.frustumCulled=first.frustumCulled;
+    mm.userData.mergedFrom=g.list.length;
+    g.bucket.add(mm);
+    for(const it of g.list){
+      if(it.mesh.isSkinnedMesh)skinnedBaked++;
+      it.mesh.removeFromParent();
+    }
+    mergedGroups++;mergedMeshes+=g.list.length;
+  }
+  let after=0;
+  wrap.traverse(o=>{if(o.isMesh&&isVisibleChain(o))after++;});
+  const stats={before:before,after:after,groups:mergedGroups,
+    mergedMeshes:mergedMeshes,skipped:skipped,skinnedBaked:skinnedBaked};
+  console.debug("[merge] "+label+": "+before+" -> "+after+" mesh ("+
+    mergedGroups+" csoport, "+skinnedBaked+" skinned bake)");
+  return stats;
 }
 function bindGLB(root,label,meta){
   meta=meta||{};
@@ -6043,13 +6578,14 @@ function bindGLB(root,label,meta){
     let fz=null,rz=null;
     if(splitInfo){fz=(splitInfo.centers.FL.z+splitInfo.centers.FR.z)/2;
       rz=(splitInfo.centers.RL.z+splitInfo.centers.RR.z)/2;}
-    else if(found.Wheel_FL&&found.Wheel_RL){
+    else if(found.Wheel_FL&&found.Wheel_FR&&found.Wheel_RL&&found.Wheel_RR){
       const cz=n=>{const b=new THREE.Box3().setFromObject(n);
         return wrap.worldToLocal(b.getCenter(new THREE.Vector3())).z;};
       fz=(cz(found.Wheel_FL)+cz(found.Wheel_FR))/2;
       rz=(cz(found.Wheel_RL)+cz(found.Wheel_RR))/2;
     }
-    if(fz!==null&&fz>rz+.3){
+    const fixHasFlip=Object.prototype.hasOwnProperty.call(fix,"flip");
+    if(!fixHasFlip&&fz!==null&&fz>rz+.3){
       autoFlip=true;root.rotation.y+=Math.PI;wrap.updateMatrixWorld(true);
       bb=visibleBox3(root);
       const c2=bb.getCenter(new THREE.Vector3());
@@ -6091,9 +6627,16 @@ function bindGLB(root,label,meta){
       wrap.updateMatrixWorld(true);
     }
   }
+  let mergeStats=null;
+  if(CAR_MERGE_ENABLED){
+    try{mergeStats=mergeCarMeshes(wrap,root,found,pivots,label);}
+    catch(e){console.warn("Mesh merge sikertelen ("+label+"):",e);}
+  }
   const stats={triangles:Math.round(tris),meshes:meshes,materials:mats.size,textures:texs.size,
     lengthM:+(size.z*scale).toFixed(2)};
   stats.prunedMeshes=pruned;stats.finalSize=null;stats.baked=wheelKeys.some(k=>!found[k]);stats.missing=missing;stats.autoFlip=autoFlip;
+  if(mergeStats){stats.meshesBeforeMerge=mergeStats.before;stats.meshes=mergeStats.after;
+    stats.mergeGroups=mergeStats.groups;stats.skinnedBaked=mergeStats.skinnedBaked;}
   stats.wheelSplit=splitInfo?{movedTris:splitInfo.movedTris,
     centers:Object.fromEntries(Object.entries(splitInfo.centers).map(([k,c])=>[k,[+c.x.toFixed(2),+c.y.toFixed(2),+c.z.toFixed(2)]]))}:null;
   return {group:wrap,root:root,nodes:found,pivots:pivots,label:label,stats:stats,
@@ -6992,7 +7535,7 @@ async function ensureAIField(minModels,onProgress){
 function raceGateUI(pct,label,showInstant){
   glbProgress(pct,label);
   const b=$("btn-instant-builtin");
-  if(b)b.style.display=showInstant?"":"none";
+  if(b)b.style.display="none"; // sprint19: playmobil fallback versenyben tilos
 }
 function applyGLB(bound){
   cfg.glb=bound;cfg.builtinExplicit=false;
@@ -7122,7 +7665,7 @@ function toast(msg,ms){const t=$("toast");t.textContent=msg;t.style.display="blo
 
 function clearRace(){if(raceGroup){scene.remove(raceGroup);}raceGroup=new THREE.Group();scene.add(raceGroup);ais=[];entries=[];}
 function gridPose(slot){ // slot 0 = pole, eltolt rajtrács, nincs átfedés
-  const row=Math.floor(slot/2),lat=(slot%2?3.4:-3.4),s=-24-row*12-(slot%2?5:0);
+  const row=Math.floor(slot/2),lat=(slot%2?3.2:-3.2),s=-20-row*8.6-(slot%2?3.6:0);
   const sm=sampleAt(s);
   const pos=sm.pos.clone().addScaledVector(sm.side,lat);
   pos.y=sm.pos.y+bankY(sm.idx,lat);
@@ -7451,13 +7994,13 @@ function stepPlayer(dt){
   v.group.rotation.y=p.heading;
   v.group.rotation.z=(p.bank||0)+THREE.MathUtils.clamp(-yawRate*speed*.0016*(190/Math.max(cfg.spring,90)),-.06,.06);
   v.group.rotation.x=THREE.MathUtils.clamp(-acc*.0016,-.03,.03);
-  p.spin+=vf/.37*dt;
+  p.spin-=vf/.37*dt;
   if(v.wheels)for(const k in v.wheels){const w=v.wheels[k];
     w.spin.rotation.x=p.spin;
     if(w.front)w.steerG.rotation.y=p.steer*.46;}
   if(v.pivots){for(const k of["Wheel_FL","Wheel_FR","Wheel_RL","Wheel_RR"]){
       const pv=v.pivots[k];if(!pv)continue;
-      pv.rotation.x+=vf/.37*dt;
+      pv.rotation.x-=vf/.37*dt;
       if(k[6]==="F")pv.rotation.y=p.steer*.46;}}
   if(v.nodes&&v.nodes.SteeringWheel)v.nodes.SteeringWheel.rotation.z=-p.steer*2.4;
   if(v.steerWheel)v.steerWheel.rotation.z=-p.steer*1.55;
@@ -7560,12 +8103,12 @@ function stepAI(ai,dt){
   ai.heading=Math.atan2(-sm.tan.x,-sm.tan.z)+yawOff;
   const v=ai.visual;
   v.group.position.copy(ai.pos);v.group.rotation.y=ai.heading;v.group.rotation.z=ai.bank||0;
-  ai.spin+=ai.speed/.37*dt;
+  ai.spin-=ai.speed/.37*dt;
   if(v.wheels)for(const k in v.wheels){const w=v.wheels[k];w.spin.rotation.x=ai.spin;
     if(w.front)w.steerG.rotation.y=THREE.MathUtils.clamp(signedCurv[sm.idx]*900,-.42,.42);}
   if(v.pivots){for(const k of["Wheel_FL","Wheel_FR","Wheel_RL","Wheel_RR"]){
       const pv=v.pivots[k];if(!pv)continue;
-      pv.rotation.x+=ai.speed/.37*dt;
+      pv.rotation.x-=ai.speed/.37*dt;
       if(k[6]==="F")pv.rotation.y=THREE.MathUtils.clamp(signedCurv[sm.idx]*900,-.42,.42);}}
   if(v.glow)v.glow.material.opacity=cfg.weather==="night"?.85:cfg.weather==="rain"?.5:.12;
   if(v.beam)v.beam.material.opacity=cfg.weather==="night"?.035:cfg.weather==="rain"?.02:0;
@@ -7613,9 +8156,9 @@ function updateCamera(dt){
     while(dh>Math.PI)dh-=Math.PI*2;while(dh<-Math.PI)dh+=Math.PI*2;
     camYaw+=dh*Math.min(1,dt*(2.1+Math.min(p.kmh/90,2.4)));
     const back=keys.KeyL?-1:1;
-    const dist=6.1+Math.min(p.kmh/80,2.2);
+    const dist=5.3+Math.min(p.kmh/95,2.0);
     const desired=p.pos.clone().add(new THREE.Vector3(
-      Math.sin(camYaw)*dist*back,2.55+Math.min(p.kmh/240,.7),Math.cos(camYaw)*dist*back));
+      Math.sin(camYaw)*dist*back,2.2+Math.min(p.kmh/260,.65),Math.cos(camYaw)*dist*back));
     if(camPos.distanceTo(desired)>34)camPos.copy(desired);
     camPos.lerp(desired,Math.min(1,dt*5.2));
     // kamera-ütközés: épület/fal/lelátó ne takarja ki a képet
@@ -7638,7 +8181,7 @@ function updateCamera(dt){
     camera.position.y+=Math.sin(raceT*39)*shake;
     camera.position.x+=Math.sin(raceT*31+1.7)*shake*.6;
     camera.position.y=Math.max(camera.position.y,p.pos.y+2.1,sampleAt(p.progress-8).pos.y+2.0);
-    camera.lookAt(p.pos.x+fwd.x*9*back,p.pos.y+1.15,p.pos.z+fwd.z*9*back);
+    camera.lookAt(p.pos.x+fwd.x*7.5*back,p.pos.y+1.05,p.pos.z+fwd.z*7.5*back);
   }else{
     const local=camMode===1?(cfg.glb&&cfg.glb.cockpit?new THREE.Vector3(...cfg.glb.cockpit):cfg.car==="formula"?new THREE.Vector3(0,1.04,.3):new THREE.Vector3(0,1.18,.5)):
                 camMode===2?new THREE.Vector3(0,.92,-1.5):new THREE.Vector3(0,1.52,.95);
@@ -8146,11 +8689,11 @@ function animate(){
       if(d<3.6&&d>.01){
         const push=player.pos.clone().sub(ai.pos).normalize();
         player.pos.addScaledVector(push,(3.6-d)*.6);
-        const rel=player.vel.length();
-        player.vel.multiplyScalar(.82);
+        const rel=Math.abs(player.vel.length()-Math.abs(ai.speed||0));
+        player.vel.multiplyScalar(Math.pow(.82,dt*60));
         if(rel>9&&player.hitCool<=0){player.shake=Math.min(.5,rel*.014);player.hitCool=1.2;
           AudioSys.thud(Math.min(1,rel/34));}
-        if(rel>14){player.damage=Math.min(1,player.damage+.02);
+        if(rel>14&&player.hitCool<=0){player.damage=Math.min(1,player.damage+.02);player.hitCool=1.2;
           for(let i=0;i<16;i++)sparks.emit(player.pos.x,player.pos.y+.4,player.pos.z,
             (Math.random()-.5)*8,Math.random()*4,(Math.random()-.5)*8,.5);
           radio("Érintkezés "+ai.name+" autójával! Sérülés "+Math.round(player.damage*100)+"%.");}
@@ -8158,7 +8701,7 @@ function animate(){
           ai.speed*=.32;player.style=(player.style||0)+750;player.ers=Math.min(1,player.ers+.25);
           player.shake=Math.min(.6,(player.shake||0)+.25);
           toast("💥 TAKEDOWN "+ai.name+" +750",2000);radio("Takedown! "+ai.name+" kipördült!");}
-        else ai.speed*=.94;
+        else ai.speed*=Math.pow(.94,dt*60);
       }
     }
     if(player.hitCool>0)player.hitCool-=dt;
@@ -8197,7 +8740,7 @@ applyQuality();buildCarCards();buildF1Cards();buildGT3Cards();buildExtraCards();
 animate();
 setTimeout(startPreload,300);
 {const q=new URLSearchParams(location.search);
- if(q.get("builtin")){cfg.builtinExplicit=true;}
+ if(q.get("builtin")==="1"){cfg.builtinExplicit=true;}
  else if(!q.get("f1")&&!q.get("gt3")&&!q.get("model")){
    ensurePlayerGLB((p,l)=>raceGateUI(p,l,false)).then(ok=>{
      raceGateUI(null);

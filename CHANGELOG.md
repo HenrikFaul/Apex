@@ -1,5 +1,16 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-19 — Autó-orientáció MODEL_FIX
+
+- MODEL_FIX 9→51 bejegyzés: 7 bizonyítottan hátrafelé + 42 ismeretlen
+  modell orr-irány audit alapján rögzítve (36 flip:true, 13 flip:false),
+  autoFlip-guard dupla fordítás ellen, kerék-spin előjel javítva
+  (minden kerék hátrafelé gördült).
+- Teszt: node --check OK, screenshot Hungaroring/Monaco, konzolhiba 0.
+  Forrás-tri (Hungaroring környezet 1 931 870, Monaco 630 986; autó
+  medián ~240k, cél ≥2M) és renderelt tri/frame (Hungaroring
+  2 420 726, Monaco 509 338) külön mérve.
+
 ## 2026-12-19 — Geometria-sűrűség kör
 
 - Kockásodás ellen: pixelRatio-plafon high 2,5 / medium+auto 2,0 /
@@ -322,3 +333,10 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   fénycsíkok, festett aszfaltfeliratok.
 - Neonfelirat betűméret-illesztés (hosszú felirat nem vágódik le).
 - Mérés: 1616 mesh, 373 802 háromszög, regresszió 8/8 PASS, hiba 0.
+
+## 2026-12-19 — Mesh-merge + sűrűbb mezőny, közelebbi chase
+
+- Autó mesh-merge minden GLB modellen (anyag szerint, kerék-pivotok
+  megmaradnak): Porsche 992 GT3 R 126→64, McLaren 720S LOD 182→13 mesh.
+- Rajtrács sűrítve (8,6 m sor), chase-kamera közelebb (5,3–7,3 m):
+  a mezőny sűrűn látszik a képen. Konzolhiba 0, 3 pályán tesztelve.

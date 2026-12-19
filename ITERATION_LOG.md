@@ -918,3 +918,85 @@ a chunk-csomag 356 MB / 4621 fájl, deploy előtt érdemes mérlegelni.
   sűrűség (geometry-fix/06 javaslat: fa 1 360→~2 600, bokor 430→1 200,
   épület-sűrűség és második skyline-sor), utána mezőny/kamera.
 - Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
+
+## 2026-12-19 — Sprint19 audit + P0 hotfixek (László: hátrafelé autók, szaggatás, ultrapixeles, playmobil)
+6 párhuzamos audit: workspace/apex-assets/sprint19/01-06 (2030 sor).
+Mért: orientáció bizonyítottan jó 29/78, hátrafelé 6+1, ismeretlen 42 (54%); GLB fallback 5 kerülőút;
+draw call autók ~1370/2125 (mesh merge nincs); pixelesség fő oka DPR=1-en pr=1.0 (nincs supersampling);
+fizika végsebesség 186/226/226 vs spec 298/342/352, oldal-G 15,4, fizika+AI patch NINCS bekötve (teszt 31/31 PASS).
+Bekötött hotfixek: supersampling padló high 1.5/medium-auto 1.25, composer HalfFloat RT,
+azonnali builtin gomb letiltva, ?builtin csak =1, ütközés relatív sebesség + dt-skálázott csillapítás + sérülés-cooldown.
+node --check OK. Hátravan: orientáció MODEL_FIX 42 ismeretlen modellre, mesh merge, fizika/AI patch bekötés,
+regresszió orientáció/GLB/pixel kapukkal, deploy+push (fő agent, cron-iterációval ütközés elkerülésére).
+
+## Iteráció 2026-12-19 04:29 — Autó-orientáció MODEL_FIX (sprint19/01 bekötés)
+
+- Hiány: orientáció bizonyítottan jó csak 29/78 modellnél, 7 hátrafelé,
+  42 ismeretlen (54%); minden kerék vizuálisan hátrafelé gördült.
+- Javítás (közös rendszer, minden pálya/modell): MODEL_FIX 9→51 bejegyzés
+  (36 flip:true, 13 flip:false, 2 tint-only; bmw-m4/nascar-camry
+  rotX:-90+rotZ:180 Euler-csapda miatt, toyota-gr010 rotY:23),
+  autoFlip-guard explicit flip esetén (nincs dupla fordítás),
+  crash-guard hiányzó FR/RR keréknél, kerék-spin előjel javítva 4 helyen
+  (játékos+AI, procedurális+GLB pivot). Audit: geometriai orr-pontozó
+  35/36 validálva ismert modellen, 42 ismeretlenből 31 orr +Z, 11 orr -Z,
+  játékos/LOD előjel-eltérés 0/42.
+- Teszt: node --check OK; screenshot Hungaroring (zöld) + Monaco (városi)
+  start nézőpont, 800x450, quality=low, pixelRatio=1,
+  iter-orient-*-start.png, konzolhiba 0. Singapore (éjszakai) iter-shot
+  VM-újraindulás miatt elmaradt, párhuzamos sprint19-regresszió futott;
+  baseline-density-singapore-start.png az előtte-kép.
+  A sűrűség-kör (chunkolt instancing) ezzel mérve: Hungaroring
+  63 259 instance / 265 instanced mesh, Monaco 8 678 / 151.
+- Geometria (külön jelentve): forrás-asset — autók high medián ~240 000 tri
+  (cél ≥2M/autó, a cél 12%-a); pályakörnyezet census (instanced kibontva)
+  Hungaroring 1 931 870, Monaco 630 986 tri (cél: milliárdos
+  forrás-assetkönyvtár — továbbra is nagyságrendekkel alatta, hiány).
+  Renderelt tri/frame (árnyékpasszal, low, 800x450): Hungaroring chase
+  2 420 726 / 1 134 draw call, verseny 2 447 862 / 1 841; Monaco chase
+  509 338 / 1 419, verseny 512 192 / 1 495. Draw call továbbra is sok:
+  mesh-merge (sprint19/02) a következő teljesítmény-lépés.
+- Őszinte pontozás (10-es skála): növényzet 5, fény/árnyék 5, anyagok 6,
+  mezőny/kamera 3 (üres pálya a screenshoton, builtin autó playmobil),
+  HUD 6, geometria-sűrűség 2. Nem "cinematic kész".
+- Következő legnagyobb hiány: mezőny/kamera + GLB-mezőny láthatósága
+  (kapu 4. pont), mesh-merge draw call ellen, fizika/AI patch (sprint19/03).
+- Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
+
+## Iteráció 2026-12-19 09:26 — Mesh-merge + mezőny/kamera (kapu 4. pont)
+
+- Hiány: mezőny/kamera 3/10 (üres pálya, kicsi autó a screenshoton),
+  draw call 1 134–1 841/frame fojtotta a sűrű mezőnyt; rajtrács
+  12 m-es sorokkal 60 m-re szórta a 12 autót, chase 6,1–8,3 m-ről.
+- Javítás (közös rendszer, minden pálya/modell): sprint19/02
+  mesh-merge bekötve (bindGLB végén, ?nomerge=1 kill switch,
+  skinned-bake, BLEND-normalizálás, dequantizálás); rajtrács
+  sor 12→8,6 m, stagger 5→3,6 m, oldal ±3,4→±3,2 m; chase
+  távolság 6,1+kmh/80 → 5,3+kmh/95 (max 7,3 m), magasság
+  2,55→2,2 m, lookAt 9→7,5 m előre.
+- Teszt: headless screenshot Hungaroring (zöld) / Monaco (városi) /
+  Singapore (éjszakai) rajt, 960×540, quality=low, pixelRatio=1,
+  iter-merge-*-start.png, konzolhiba 0, node --check OK.
+  Mezőny-gap a játékostól: -9…+37 m (korábban -14…+53 m körül),
+  kamera-távolság 5,74 m; a képen 8+ autó látszik sűrűn.
+  GLB merge mért: Porsche 992 GT3 R 126→64 mesh (23 csoport),
+  Toyota GR GT3 LOD 115→29, BMW M4 GT3 EVO LOD 67→6,
+  McLaren 720S GT3 LOD 182→13 (168 skinned bake).
+- Geometria (külön jelentve): forrás-asset — autók high medián
+  ~240 000 tri (cél ≥2M/autó, a cél 12%-a, ~8x hiány; Porsche
+  992 GT3 R mért 233 759 tri), pályakörnyezet-census korábbi
+  Hungaroring 1 931 870 / Monaco 630 986 tri (cél: milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta, hiány).
+  Renderelt tri/frame (árnyékkal, low, 960×540, builtin mezőny):
+  Hungaroring 1 845 460 tri / 2 437 call, Monaco 1 801 233 /
+  1 332, Singapore 1 466 106 / 1 005. A call-szám builtin
+  autókkal még magas (környezet), GLB-mezőnnyel a merge
+  autónként 50–90%-ot vág; környezet-chunkolás a következő.
+- Őszinte pontozás (10-es skála): növényzet 5, fény/árnyék 5,
+  anyagok 6, mezőny/kamera 3→5, HUD 6, geometria-sűrűség 2.
+  Nem "cinematic kész": builtin autó továbbra is playmobil,
+  forrás-geometria nagyságrendekkel a cél alatt.
+- Következő legnagyobb hiány: fizika/AI patch bekötése
+  (sprint19/03, végsebesség 186→287+ km/h) + környezet
+  draw call (chunkolás), utána UE5/Nanite előkészítés.
+- Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
