@@ -1195,3 +1195,13 @@ regresszió orientáció/GLB/pixel kapukkal, deploy+push (fő agent, cron-iterá
   árnyékpass + apró mesh-ek) és fény/kontaktárnyék (kapu 2. pont),
   utána UE5/Nanite előkészítés.
 - Godot ág nem változott (böngészős iteráció), újraexport nem kellett.
+
+## 2026-12-19 — Competitor2 (versenytárs-szint kör, 6 sáv)
+- Városi nedves éjszaka: blade neon ~182, street-wall +136, pálma-boulevard ~187, nedves csík ~542, tükröződés effektív alfa 0,086→~0,21, Qiddiya/Abu Dhabi bevonva, Miami neon 10→65.
+- Természet: havas gerinc ridgeRing2, sivatagi sziklák 430/95 mesa, sakura ~248 fa, parti falu világító ablakkal, víz normal+csík.
+- Autó: kék nitro shader-láng valódi kipufogóvégeken, simított fékfény 1,8→5,4, GLB lámpaanyag-gyűjtés, kerék-blur.
+- HUD: üvegpanelek, ablakozott torony 12→7 sor, rádió auto-hide, magyar címkék. Takarás cél 20,5%→10,7% (720p).
+- Fény/motion: naplemente eleváció 15,8°, bloom küszöb 1,18, speed-blur 100 km/h-tól, FOV kick, roll 3°.
+- Őszinte pontozás integrálás előtt: átlag 3,3/10 (növényzet 3, fény 3, anyag 3, mezőny/kamera 5, HUD 4, geometria 2), versenytárs ~4,8, referencia 9-10. Nem cinematic kész.
+- Geometria külön: forrás játékosautó 233 759 tri (≥2M cél 11,7%); jelenet Hungaroring 2 386 572 forrás / 2 550 358 renderelt, Monaco 874 454/837 054, Singapore 1 207 144/960 130.
+- Teszt: node --check OK. Screenshot headless frame detached load miatt nem készült, QA pótlandó.

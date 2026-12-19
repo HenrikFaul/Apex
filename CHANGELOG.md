@@ -385,3 +385,6 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   chunk-culling. Városi pálmasor sűrűbb, 14 levél/pálma.
 - Konzolhiba 0, 3 pályán (zöld/városi/éjszakai) előtte/utána
   screenshot ugyanarról a nézőpontról.
+
+## 2026-12-19 — Competitor2
+- Nedves városi éjszaka, természeti tájak, nitro láng, HUD üveg/torony, fény/motion hangolás integrálva (10 210→11 389 sor).
