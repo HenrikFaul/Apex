@@ -24134,31 +24134,56 @@ function buildSnowPolished(kind) {
     capList.push({ x: p.x, y: p.y + 8.05 * p.s, z: p.z,
       sx: 0.85 * p.s, sy: 1.15 * p.s, rot: p.rot });
   }
-  const coneGeo = new THREE.ConeGeometry(1, 1, 8, 1, true);
-  chunkedInst(new THREE.CylinderGeometry(0.14, 0.30, 3.2, 6, 1, true),
+  const coneGeo = jitterGeo(new THREE.ConeGeometry(1, 1, 26, 4), .2, 707); /* APEX-ITER-SNOWPINE 8->208 tri */
+  const capGeo = jitterGeo(new THREE.ConeGeometry(1, 1, 20, 3), .16, 808);
+  chunkedInst(new THREE.CylinderGeometry(0.14, 0.30, 3.2, 12, 2, true), /* APEX-ITER-SNOWPINE */
     new THREE.MeshStandardMaterial({ color: 0x3d2c1e, roughness: 1 }),
     pines, (t, i, m) => {
       dummy.position.set(t.x, t.y + 1.6 * t.s, t.z);
       dummy.rotation.set(0, t.rot, 0); dummy.scale.set(t.s, t.s, t.s);
       dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix);
     }, { shadow: false, pad: 12, cell: 340, name: "snowPineTrunks" });
-  chunkedInst(coneGeo,
-    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95,
-      flatShading: true }),
+  chunkedInst(coneGeo, foliageMat(needleTex, .97, 0, "needle"), /* APEX-ITER-SNOWPINE */
     layerList, (t, i, m) => {
       dummy.position.set(t.x, t.y, t.z);
       dummy.rotation.set(0, t.rot, 0); dummy.scale.set(t.sx, t.sy, t.sx);
       dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix);
       m.setColorAt(i, col.setHSL(t.h, t.sat, t.li));
     }, { shadow: false, pad: 14, cell: 340, name: "snowPines" });
-  chunkedInst(coneGeo,
-    new THREE.MeshStandardMaterial({ color: 0xf4f9fc, roughness: 0.92,
-      flatShading: true }),
+  chunkedInst(capGeo,
+    new THREE.MeshStandardMaterial({ color: 0xf4f9fc, roughness: 0.92 }),
     capList, (t, i, m) => {
       dummy.position.set(t.x, t.y, t.z);
       dummy.rotation.set(0, t.rot, 0); dummy.scale.set(t.sx, t.sy, t.sx);
       dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix);
     }, { shadow: false, pad: 14, cell: 340, name: "snowPineCaps" });
+  { /* APEX-ITER-SNOWPINE kártyaréteg */
+    const cardSpots = [];
+    for (const b of layerList) {
+      const per = low ? 6 : 12;
+      for (let k = 0; k < per; k++) {
+        const a = r() * 6.28, fy = .22 + r() * .26;
+        const rr = b.sx * (.5 + fy) * (.78 + r() * .18);
+        cardSpots.push({ x: b.x + Math.cos(a) * rr, y: b.y - b.sy * fy,
+          z: b.z + Math.sin(a) * rr, s: b.sx * (.42 + r() * .24),
+          rot: Math.PI / 2 - a, tilt: .38 + r() * .30,
+          h: b.h, sat: b.sat * .8, li: Math.min(.42, b.li + .10) });
+      }
+    }
+    const cardGeo = new THREE.PlaneGeometry(1, 1, 3, 1);
+    { const np = cardGeo.attributes.position;
+      for (let i = 0; i < np.count; i++) { const px = np.getX(i);
+        np.setZ(i, Math.pow(px + .5, 2) * .26); }
+      cardGeo.computeVertexNormals(); }
+    chunkedInst(cardGeo, foliageMat(needleCardTex, .97, 0, "card"), cardSpots,
+      (c, i, m) => { dummy.position.set(c.x, c.y, c.z);
+        dummy.rotation.order = "YXZ"; dummy.rotation.set(c.tilt, c.rot, 0);
+        dummy.scale.set(c.s, c.s * .62, 1);
+        dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix);
+        m.setColorAt(i, col.setHSL(c.h, c.sat, c.li)); },
+      { shadow: false, pad: 9, cell: 340, name: "snowPineCards" });
+    dummy.rotation.order = "XYZ"; stats.pineCards = cardSpots.length;
+  }
   stats.pines = pines.length;
 
   /* --- lámpaoszlopok (autópálya, váltott oldal) --- */
@@ -26452,6 +26477,7 @@ if(typeof apexSectorMega==="function")try{apexSectorMega();}catch(e){console.war
 if(typeof apexInstTrans==="function")try{apexInstTrans();}catch(e){console.warn("instTrans",e);} /* APEX-INST-TRANS */
 if(typeof apexEnvDraw2==="function")try{apexEnvDraw2();}catch(e){console.warn("envDraw2",e);} /* APEX-ENV-DRAW2 */
 if(typeof apexEnvDraw3==="function")try{apexEnvDraw3();}catch(e){console.warn("envDraw3",e);} /* APEX-ENV-DRAW3 */
+if(typeof apexEnvDraw4Inst==="function")try{apexEnvDraw4Inst();}catch(e){console.warn("envDraw4",e);} /* APEX-ENV-DRAW4 */
 
 }
 /* ===== Statikus környezet-merge (2026-12-19, kapu: draw call) =====
@@ -27706,6 +27732,55 @@ function _apexEnvDraw3Mob(){
     (typeof cfg!=="undefined"&&cfg.quality==="low");}
 function _apexEnvDraw3Part(p){
   return !_apexEnvDraw3Off().has(p)&&_apexEnvDraw3Mob();}
+/* APEX-ENV-DRAW4 kill switch: ?noenvdraw4=1|pair,inst */
+function _apexEnvDraw4Part(part){
+  try{const q=new URLSearchParams(location.search).get("noenvdraw4");
+    if(q==="1"||q==="all")return false;
+    if(q&&q.split(",").map(x=>x.trim().toLowerCase()).includes(part))return false;
+  }catch(e){}
+  return typeof _apexEnvDraw3Part==="function"&&_apexEnvDraw3Part("pair");}
+function apexEnvDraw4Inst(){
+  const st={active:false,flattened:0,drawsBefore:0,drawsAfter:0,skipped:{}};
+  const skip=w=>{st.skipped[w]=(st.skipped[w]||0)+1;};
+  const publish=()=>{if(typeof window!=="undefined")window.__apexEnvDraw4={stats:()=>JSON.parse(JSON.stringify(st))};return st;};
+  if(!_apexEnvDraw4Part("inst")){skip("off");return publish();}
+  if(typeof envGroup==="undefined"||!envGroup||typeof THREE==="undefined"||typeof apexBakeKey!=="function"||typeof apexBakeMat!=="function"){skip("deps");return publish();}
+  st.active=true;const targets=[];
+  envGroup.traverse(o=>{if(o.isInstancedMesh&&Array.isArray(o.material)&&o.geometry&&o.geometry.groups&&o.geometry.groups.length>1)targets.push(o);});
+  for(const o of targets){
+    const g=o.geometry,mats=o.material;
+    const live=g.groups.filter(gr=>gr.count>0&&gr.materialIndex<mats.length);
+    if(live.length<2){skip("live");continue;}
+    const keys=live.map(gr=>apexBakeKey(mats[gr.materialIndex]));
+    if(keys.some(k=>!k)||new Set(keys).size!==1){skip("keys");continue;}
+    if(!g.attributes.position||!g.attributes.normal){skip("geo");continue;}
+    let geo=g.clone(); if(geo.index)geo=geo.toNonIndexed();
+    // toNonIndexed preserves groups with expanded start/count
+    const cnt=geo.attributes.position.count;
+    const vc=geo.attributes.color||null;
+    const col=new Float32Array(cnt*3);
+    for(const gr of geo.groups){
+      const m=mats[gr.materialIndex]; if(!m)continue;
+      const rgb=(typeof apexEnvBakeRGB==="function")?apexEnvBakeRGB(m):[m.color.r,m.color.g,m.color.b];
+      const end=Math.min(cnt,gr.start+gr.count);
+      for(let v=gr.start;v<end;v++){col[v*3]=rgb[0]*(vc?vc.getX(v):1);col[v*3+1]=rgb[1]*(vc?vc.getY(v):1);col[v*3+2]=rgb[2]*(vc?vc.getZ(v):1);}
+    }
+    for(const a of Object.keys(geo.attributes))if(a!=="position"&&a!=="normal")geo.deleteAttribute(a);
+    geo.setAttribute("color",new THREE.BufferAttribute(col,3));
+    geo.groups=[]; geo.computeBoundingSphere();
+    const ni=new THREE.InstancedMesh(geo,apexBakeMat(keys[0]),o.count);
+    ni.instanceMatrix.copy(o.instanceMatrix);
+    if(o.instanceColor)ni.instanceColor=o.instanceColor;
+    ni.name=o.name; ni.renderOrder=o.renderOrder;
+    ni.castShadow=o.castShadow; ni.receiveShadow=o.receiveShadow;
+    ni.frustumCulled=o.frustumCulled; ni.visible=o.visible;
+    ni.position.copy(o.position); ni.quaternion.copy(o.quaternion); ni.scale.copy(o.scale);
+    ni.userData=Object.assign({},o.userData);
+    if(o.parent)o.parent.add(ni);
+    o.removeFromParent();
+    st.flattened++; st.drawsBefore+=live.length; st.drawsAfter+=1;
+  }
+  return publish();}
 function apexEnvDraw3(){
   const st={active:false,off:[..._apexEnvDraw3Off()],cullFactor:
     _apexEnvDraw3Part("cull")?0.80:1,
@@ -27814,9 +27889,9 @@ function apexEnvDraw3(){
     if(m.depthTest===false){skip("pairDepthTest");continue;}
     const tri=triOf(o);
     const prior=/^envMerged/.test(o.name||"");
-    if(tri<=0||tri>(prior?2500:700)){skip("pairTri");continue;}
+    if(tri<=0||tri>(prior?(_apexEnvDraw4Part("pair")?6000:2500):(_apexEnvDraw4Part("pair")?3000:700))){skip("pairTri");continue;}
     const ws=worldSphere(o);
-    if(!ws||ws.radius>(prior?160:90)){skip("pairRadius");continue;}
+    if(!ws||ws.radius>(prior?(_apexEnvDraw4Part("pair")?260:160):(_apexEnvDraw4Part("pair")?160:90))){skip("pairRadius");continue;}
     const transp=!!m.transparent;
     const op=(m.opacity===undefined)?1:m.opacity;
     const additive=(m.blending===THREE.AdditiveBlending);
@@ -27842,25 +27917,25 @@ function apexEnvDraw3(){
   for(const b of buckets.values()){
     if(b.items.length<2)continue;
     st.pair.buckets++;
-    const items=[...b.items].sort((x,y)=>x.tri-y.tri).slice(0,28);
+    const items=[...b.items].sort((x,y)=>x.tri-y.tri).slice(0,_apexEnvDraw4Part("pair")?64:28);
     for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){
       const a=items[i],c=items[j];
       const pairTri=a.tri+c.tri;
-      const cap=b.transp?1600:((a.prior||c.prior)?4000:1400);
+      const cap=b.transp?(_apexEnvDraw4Part("pair")?4000:1600):((a.prior||c.prior)?(_apexEnvDraw4Part("pair")?12000:4000):(_apexEnvDraw4Part("pair")?6000:1400));
       if(pairTri>cap)continue;
       const dist=a.center.distanceTo(c.center);
       const unionR=dist/2+Math.max(a.radius,c.radius);
-      if(unionR>230){skip("pairUnion");continue;}
+      if(unionR>(_apexEnvDraw4Part("pair")?460:230)){skip("pairUnion");continue;}
       plan.push({b,a,c,pairTri,unionR,
         score:pairTri+unionR*4});}}
   st.pair.candidatePairs=plan.length;
   plan.sort((x,y)=>x.score-y.score);
   const used=new Set();
-  let budget=45000;
+  let budget=_apexEnvDraw4Part("pair")?300000:45000; /* APEX-ENV-DRAW4 */
   for(const e of plan){
-    if(st.pair.pairs>=48)break;
+    if(st.pair.pairs>=(_apexEnvDraw4Part("pair")?180:48))break;
     if(used.has(e.a.o)||used.has(e.c.o))continue;
-    if(e.b.pairs>=3){skip("pairBucketCap");continue;}
+    if(e.b.pairs>=(_apexEnvDraw4Part("pair")?12:3)){skip("pairBucketCap");continue;}
     if(e.pairTri>budget){skip("pairBudget");continue;}
     const sel=[e.a,e.c],geos=[];
     for(const i of sel){

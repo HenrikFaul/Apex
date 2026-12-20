@@ -1,5 +1,16 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — Havas fenyő geometria + tűlevél-kártyaréteg
+
+- A havas fenyő nem 8 szegmenses flat tömör kúp többé: jitterelt
+  26×4 needleTex-kúp (8→208 tri), simított hósapka, 12 szegmenses
+  törzs és tűlevél-kártyaréteg (snowPineCards) minden havas pályán.
+- Teszt: screenshot Alpenring/Hungaroring/Singapore/Monaco + crop,
+  konzolhiba 0. Forrás-census külön: Alpenring 3 087 707→3 265 111,
+  Hungaroring 2 917 433, Monaco 1 947 500, Singapore 2 145 740 tri;
+  renderelt/frame 2 308 668 / 2 053 324 / 1 952 790 / 2 067 420 tri
+  (low, 640×360).
+
 ## 2026-12-20 — Fenyő tűlevél-kártyaréteg
 
 - A fenyő nem sima kúp többé: minden kúp-réteg peremére hajlított,

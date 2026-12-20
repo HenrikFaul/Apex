@@ -2041,3 +2041,41 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Következő legnagyobb hiány: geometria-sűrűség (4/10), boot-blokk
   szétterítés, havas fenyők (snowPines) kártyarétege hiányzik.
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 11:55 CET — havas fenyő geometria+kártyaréteg (kapu 1+6. pont)
+- Hiány: a havas fenyő (buildSnowPolished, Alpenring) az utolsó tömör
+  növényzet volt: ConeGeometry(1,1,8) flatShading, textúra nélkül —
+  világoszöld lapos "karácsonyfa" a crop-on, miközben a normál fenyő
+  már needleTex + tűlevél-kártyát kapott. Hósapka szintén 8 szegmenses
+  flat kúp, törzs 6 szegmens.
+- Javítás (közös rendszer, minden havas pálya): APEX-ITER-SNOWPINE —
+  kúp jitterGeo(Cone(1,1,26,4)) needleTex foliageMat-tal (8→208 tri,
+  26×), hósapka jitterelt Cone(1,1,20,3) simított árnyalással, törzs
+  6→12 szegmens, plusz tűlevél-kártyaréteg (snowPineCards, low 6 /
+  egyébként 12 kártya/réteg, hajlított ágkártya, droop-elhelyezés,
+  havas világosabb tint; a meglévő snowPine LOD/cull/density szabályok
+  érvényesek rá). Patch: hidden_files/iter-snowpine-apply.py.
+- Teszt: screenshot-kapu 640×360 low ugyanarról a start-nézőpontról
+  Alpenring (havas) / Hungaroring (zöld) / Singapore (éjszakai) +
+  Monaco ellenőrzés: iter-snowpine-{before,after,after2}-*.png +
+  iter-snowpine-crop-compare.png. Konzolhiba/pageerror/failedReq
+  0/0/0 minden körben. Crop: lapos világoszöld kúp helyett sötét
+  tűlevél-textúrás, rétegzett, kártyás fenyő. Megjegyzés: az
+  Alpenring→Hungaroring sorrendben futott census hó-maradványt mért,
+  ezért Hungaroring/Monaco frissen, egyedül újramérve (változatlan).
+  A hósapka a start-nézőpontból továbbra sem látszik (előtte sem) —
+  külön vizsgálandó.
+- Geometria (külön jelentve): forrás-asset — játékosautó 233 759 →
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census (low, start)
+  Alpenring 3 087 707→3 265 111 (+177 404), Hungaroring 2 917 433
+  (változatlan), Monaco 1 947 500, Singapore 2 145 740 tri (cél
+  milliárdos forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame (low, 640×360, pixelRatio 1): Alpenring
+  2 142 044→2 308 668/557 draw, Hungaroring 2 053 324/411,
+  Monaco 1 952 790/534, Singapore 2 067 420/588.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 6,5, anyagok 6,
+  mezőny/kamera 6, HUD 6, geometria-sűrűség 4. Nem "cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10), boot-blokk
+  szétterítés, hósapka láthatósága, aszfalt túl sötét/fehér zajos
+  (anyagok 6/10).
+- Godot ág nem változott, újraexport nem kellett.
