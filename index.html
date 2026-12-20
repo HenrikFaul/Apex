@@ -1034,6 +1034,70 @@ style,script{display:none!important}
  .menu{display:grid;grid-template-columns:1fr 1fr;max-width:820px;gap:7px}
  .btn{min-height:44px;padding:6px 12px;font-size:13px}.btn small{display:none}
 }
+
+/* ============================================================
+   APEX-POLISHED80-HUD-MOBILE v1 — mobil HUD átfedés-javítás
+   (polished80/05-hud audit maradéka; patch-hud.py illeszti be
+   a style-blokk VÉGÉRE, minden korábbi HUD-szabály UTÁN.)
+   Sávrend kis képernyőn: bcstrip / battle / banner / stylebox,
+   rádió+flag a jobb oszlopban egymás alatt, telebox középen.
+   ============================================================ */
+@media(max-width:820px),(max-height:480px){
+  /* banner a battle-doboz ALÁ (eddig azonos top: egymást fedték) */
+  #banner{top:calc(var(--g) + env(safe-area-inset-top,0px) +
+            var(--bc-h,17px) + 34px);
+    width:min(300px,calc(100vw - 2*(var(--pos-w) + var(--g) + 8px)));
+    max-height:40px;overflow:hidden}
+  #bc-battle .bc2-brow{overflow:hidden;text-overflow:ellipsis}
+  /* rádió: a régi <=760px display:none feloldása, valós magasság-korlát */
+  #radio{display:block;width:140px;max-height:52px}
+  #radio.show ~ #minimap{top:calc(var(--g) +
+    env(safe-area-inset-top,0px) + 56px)}
+  /* flag rádió esetén a (letolt) minimap alá, nem rá */
+  #radio.show ~ #bc-flag{top:calc(var(--g) +
+    env(safe-area-inset-top,0px) + 124px)}
+  /* speedbox keskenyebb */
+  #speedbox{width:132px;padding:5px 7px}
+  /* telebox: középső sheet a torony és a speedbox között,
+     görgethető, nem lóg ki felül (eddig bottom:196px+52vh
+     640x360-on a viewport fölé nyúlt volna) */
+  #telebox{left:calc(var(--g) + var(--pos-w) + 12px);right:auto;
+    width:min(340px,calc(100vw - var(--pos-w) - 148px - 36px));
+    bottom:calc(var(--g) + env(safe-area-inset-bottom,0px));
+    max-height:calc(100dvh - 196px)}
+  #stylebox{top:calc(var(--g) + env(safe-area-inset-top,0px) +
+    98px)!important}
+}
+@media(max-width:820px) and (pointer:coarse),
+       (max-height:480px) and (pointer:coarse){
+  /* felső érintőgomb-sor (10..58px) takarta a bcstrip+battle sávot:
+     bcstrip elrejtve (duplikált infó), battle/banner alá csúszik */
+  #bcstrip{display:none}
+  #bc-battle{top:calc(62px + env(safe-area-inset-top,0px))}
+  #banner{top:calc(90px + env(safe-area-inset-top,0px))}
+  #stylebox{top:calc(134px + env(safe-area-inset-top,0px))!important}
+  /* speedbox: ERS/DRS/BOX flags-sor az érintőgombokat duplikálja */
+  #speedbox{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+  #speedbox .flags{display:none}
+  /* telebox a banner-sáv alatt marad, érintőgombok felett */
+  #telebox{bottom:calc(104px + env(safe-area-inset-bottom,0px));
+    max-height:calc(100dvh - 236px)}
+}
+@media(max-width:480px){
+  /* álló keskeny nézet: battle+banner jobb oszlop, torony szabad */
+  #bc-battle{left:auto;transform:none;
+    right:calc(var(--g) + env(safe-area-inset-right,0px));
+    max-width:calc(100vw - var(--pos-w) - 24px)}
+  #banner{left:auto;transform:none;
+    right:calc(var(--g) + env(safe-area-inset-right,0px));
+    width:calc(100vw - var(--pos-w) - 24px)}
+  #radio{width:132px}
+  #radio.show ~ #bc-battle{top:calc(var(--g) +
+    env(safe-area-inset-top,0px) + 56px)}
+  #radio.show ~ #banner{top:calc(var(--g) +
+    env(safe-area-inset-top,0px) + 88px)}
+  #telebox{left:12px;width:calc(100vw - 24px);max-height:52dvh}
+}
 </style>
 </head>
 <body>
@@ -8207,7 +8271,7 @@ function ferrisWheel(radius){
     dummy.rotation.set(0,0,0);dummy.scale.set(1,.82,1);dummy.updateMatrix();
     cabins.setMatrixAt(i,dummy.matrix);
     cabins.setColorAt(i,col.setHSL(i/28,.75,.72));}
-  dummy.scale.set(1,1,1);wheel.add(cabins);
+  dummy.scale.set(1,1,1);cabins.frustumCulled=false;wheel.add(cabins);
   wheel.position.y=radius+7;g.add(wheel);
   const legMat=new THREE.MeshStandardMaterial({color:0x39434e,roughness:.45,metalness:.7});
   for(const sx of[-1,1]){
@@ -8390,7 +8454,7 @@ function distantSkyline(){
       apex:{lit:.62,warm:.72,variant:1}},i,inst);
     inst.setColorAt(i,col.setScalar(.55+r()*.5));}
   dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
-  envGroup.add(inst);
+  inst.frustumCulled=false;envGroup.add(inst);
   // sivatagi hegygerinc sziluett
   const peaks=new THREE.InstancedMesh(new THREE.ConeGeometry(1,1,12),
     new THREE.MeshBasicMaterial({color:0x1a2438,fog:true}),44);
@@ -9307,16 +9371,16 @@ function buildAbuDhabiCinematic(){
    kupolapár, szuperfa-liget, lótusz-múzeum. Saját feliratok. */
 function bayShipTowers(){
   const g=new THREE.Group();g.name="bayShipTowers";
-  const skin={top:"#16283c",bottom:"#0a1420",warm:"#ffe2b0",lit:.68,
-    cols:14,rows:46,vertical:"rgba(120,200,240,.85)"};
+  const skin={top:"#1a3049",bottom:"#0d1a29",warm:"#ffe2b0",lit:.78,
+    cols:18,rows:46,vertical:"rgba(120,200,240,.85)"};
   [-36,0,36].forEach((tx,i)=>{
     const tex=facadeSkin(501+i*17,skin);
     const tower=new THREE.Mesh(kitBox(24,118,26),skinMat(tex,1.0,.42));
-    tower.position.set(tx,59,0);tower.rotation.z=(i-1)*.022;
+    tower.position.set(tx,59,0);tower.rotation.z=(i-1)*.045;
     tower.receiveShadow=true;g.add(tower);
     const edge=new THREE.Mesh(kitBox(.55,118,.55),
-      new THREE.MeshBasicMaterial({color:0x37c8e0}));
-    edge.material.color.multiplyScalar(1.8);
+      new THREE.MeshBasicMaterial({color:0xfff0d8}));
+    edge.material.color.multiplyScalar(1.35);
     edge.position.set(tx-12,59,13.2);g.add(edge);
     const edge2=edge.clone();edge2.position.x=tx+12;g.add(edge2);});
   const pod=new THREE.Mesh(kitBox(112,8,40),
@@ -9324,7 +9388,7 @@ function bayShipTowers(){
   pod.position.y=4;g.add(pod);
   // hajótest a tornyok tetején: törzs + ferde orr + fedélzet
   const hullMat=new THREE.MeshStandardMaterial({color:0x2c3a48,roughness:.38,
-    metalness:.45,emissive:0x14344a,emissiveIntensity:.55});
+    metalness:.45,emissive:0x1a4258,emissiveIntensity:.75});
   const hull=new THREE.Mesh(kitBox(124,7.5,31),hullMat);
   hull.position.y=121.5;hull.castShadow=true;g.add(hull);
   const bow=new THREE.Mesh(new THREE.CylinderGeometry(.4,15.5,30,4),
@@ -9342,7 +9406,7 @@ function bayShipTowers(){
   pool.position.set(-6,126.6,9.5);g.add(pool);
   const rim=new THREE.Mesh(kitBox(130,.45,.45),
     new THREE.MeshBasicMaterial({color:0xffd23c}));
-  rim.material.color.multiplyScalar(1.8);
+  rim.material.color.multiplyScalar(2.0);
   rim.position.set(0,125.4,16.2);g.add(rim);
   const treeMat=new THREE.MeshStandardMaterial({color:0x1e6b3e,roughness:.9,
     emissive:0x1e7d4f,emissiveIntensity:.4});
@@ -9394,10 +9458,10 @@ function esplanadeDomes(){
 function supertreeGrove(){
   const g=new THREE.Group();g.name="supertreeGrove";
   const trunkMat=new THREE.MeshStandardMaterial({color:0x4a3a30,roughness:.9,
-    emissive:0x7a2e6e,emissiveIntensity:.28});
-  const canopyMats=[0xff4fa3,0x9a6bff,0xff7a1a].map(c=>
+    emissive:0x7a2e6e,emissiveIntensity:.38});
+  const canopyMats=[0xff4fa3,0x9a6bff,0x4f7aff].map(c=>
     new THREE.MeshStandardMaterial({color:0x2a1a30,roughness:.6,
-      emissive:c,emissiveIntensity:.95,flatShading:true}));
+      emissive:c,emissiveIntensity:1.15,flatShading:true}));
   const trees=[[-46,4,34,15],[-28,-14,44,19],[-8,10,30,13],[10,-8,50,21],
     [28,12,36,16],[46,-4,42,18],[0,26,26,12]];
   const lightSpots=[];
@@ -9416,21 +9480,21 @@ function supertreeGrove(){
     canopy.rotation.x=Math.PI;canopy.position.set(tx,h+cr*.3,tz);
     g.add(canopy);
     const rim=new THREE.Mesh(new THREE.TorusGeometry(cr,.34,8,36),
-      new THREE.MeshBasicMaterial({color:[0xff4fa3,0xb79aff,0xff9a2e][i%3]}));
-    rim.material.color.multiplyScalar(1.8);
+      new THREE.MeshBasicMaterial({color:[0xff4fa3,0xb79aff,0x7aa2ff][i%3]}));
+    rim.material.color.multiplyScalar(2.0);
     rim.rotation.x=Math.PI/2;rim.position.set(tx,h+cr*.5,tz);g.add(rim);
     for(let k=0;k<16;k++){const a=k/16*Math.PI*2;
       lightSpots.push([tx+Math.cos(a)*cr*.92,h+cr*.44,tz+Math.sin(a)*cr*.92]);}
     lightSpots.push([tx,h+cr*.62,tz]);});
   const lights=new THREE.InstancedMesh(new THREE.SphereGeometry(.42,16,12),
     new THREE.MeshBasicMaterial({color:0xffe9bd}),lightSpots.length);
-  lights.material.color.multiplyScalar(2.0);
+  lights.material.color.multiplyScalar(2.2);lights.frustumCulled=false;
   lightSpots.forEach((p,i)=>{dummy.position.set(p[0],p[1],p[2]);
     dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);dummy.updateMatrix();
     lights.setMatrixAt(i,dummy.matrix);});
   g.add(lights);
   cinematicAnims.push((t)=>{
-    const s=cinematicLow?.8:.95+Math.sin(t*1.1)*.3;
+    const s=cinematicLow?.95:1.15+Math.sin(t*1.1)*.3;
     canopyMats.forEach((m,i)=>m.emissiveIntensity=s*(.85+i*.12));});
   return g;
 }
@@ -9439,11 +9503,11 @@ function lotusMuseum(){
   const base=new THREE.Mesh(new THREE.CylinderGeometry(17,20,5,40),
     skinMat(facadeSkin(811,{lit:.8,rows:2,cols:20,warm:"#ffe2b0"}),1.0));
   base.position.y=2.5;g.add(base);
-  const petalMat=new THREE.MeshStandardMaterial({color:0xe8ecf2,roughness:.45,
-    metalness:.15,emissive:0xbfd8f2,emissiveIntensity:.42,flatShading:true});
+  const petalMat=new THREE.MeshStandardMaterial({color:0xf2ece2,roughness:.45,
+    metalness:.15,emissive:0xffe8c8,emissiveIntensity:.58,flatShading:true});
   for(let i=0;i<9;i++){const a=i/9*Math.PI*2;
     const petal=new THREE.Mesh(new THREE.ConeGeometry(4.6,27,6),petalMat);
-    petal.scale.z=.42;
+    petal.scale.z=.55;
     petal.position.set(Math.cos(a)*7.5,15,Math.sin(a)*7.5);
     petal.rotation.z=-Math.cos(a)*.62;petal.rotation.x=Math.sin(a)*.62;
     petal.rotation.y=-a;petal.castShadow=true;g.add(petal);}
@@ -10337,7 +10401,7 @@ const SG = {
      fekete-küszöb alatt; a "fekete" csak HUD-panel és árnyék lehet,
      ahogy a referencián is (fekete-arány 0,148, közép 0,042). */
   skyTop: 0x0a1830, skyMid: 0x16305a, skyBot: 0x2e4d78,
-  fog: 0x16283f, fogDensity: 0.00082,          // volt 0x0d1624 / 0,00105
+  fog: 0x16283f, fogDensity: 0.00072,          // volt 0x0d1624 / 0,00105; APEX-POLISHED80-VISTA: preset-tel egyező, eső-override ne sűrítse vissza
   cloudLit: 0x46586e, cloudShadow: 0x1a2638,
   sunColor: 0xaec6f2, sunIntensity: 0.42,      // volt 0,32 (hold/reflektor-szórt)
   hemiSky: 0x4a6ea6, hemiGround: 0x1c2634, hemiIntensity: 0.52, // volt 0,30
@@ -10851,10 +10915,20 @@ function buildSingaporeCinematic(){
     const strip=ribbon(sgn*(ROAD_W/2+1.85),.2,.03,stripMat,10);
     strip.receiveShadow=false;}
   // hero landmarkok
-  placeOnTrack(bayShipTowers(),.22,-130);
+  const _mbs80=bayShipTowers();_mbs80.scale.setScalar(1.08);placeOnTrack(_mbs80,.22,-130); /* APEX-POLISHED80-VISTA: MBS +8% sziluett, anchor/probe változatlan (08 P0) */
   placeOnTrack(esplanadeDomes(),.10,60);
-  placeOnTrack(supertreeGrove(),.38,62);
-  placeOnTrack(ferrisWheel(56),.55,82);
+  const _sgTree80=supertreeGrove();_sgTree80.scale.setScalar(1.12);placeOnTrack(_sgTree80,.38,62); /* APEX-POLISHED80-VISTA: supertree +12%, anchor .38/62 marad */
+  const _sgFlyer80=ferrisWheel(62);/* APEX-POLISHED80-VISTA: Flyer 56 -> 62 m, fehér-kék gyűrű, egységes kapszula (08 P1-4); generikus ferrisWheel más pályán változatlan */
+  _sgFlyer80.traverse(o=>{
+    if(o.isInstancedMesh&&o.count===28){const _c80=new THREE.Color(0xeaf2ff);
+      for(let i=0;i<28;i++)o.setColorAt(i,_c80);
+      if(o.instanceColor)o.instanceColor.needsUpdate=true;}
+    const m=o.material;if(!m||!m.color)return;
+    if(m.emissive&&m.emissive.getHex()===0x37c8e0){m.emissive.setHex(0xdfefff);m.emissiveIntensity=1.7;}
+    else if(m.isLineBasicMaterial){m.opacity=.55;}
+    else if(m.isMeshBasicMaterial&&m.color.r>1&&m.color.g<1){m.color.setHex(0xb79aff).multiplyScalar(1.5);}
+    else if(m.isMeshBasicMaterial&&m.color.r>1&&m.color.g>1){m.color.setHex(0xfff0d8).multiplyScalar(1.7);}});
+  placeOnTrack(_sgFlyer80,.55,82);
   placeOnTrack(lotusMuseum(),.74,-46);
   placeOnTrack(fountainLake({w:120,d:46}),.60,82);
   // felhőkarcoló-sor saját feliratokkal
@@ -12426,7 +12500,7 @@ function miamiYacht(seed,sail){
   cabin.position.set(0,2.9,1.2);g.add(cabin);
   const glass=new THREE.Mesh(kitBox(3.7,1,6.4),
     new THREE.MeshStandardMaterial({color:0x10242e,roughness:.15,metalness:.5,
-      emissive:0x2a6a7a,emissiveIntensity:.5}));
+      emissive:0x2a6a7a,emissiveIntensity:.75}));
   glass.position.set(0,3.25,.9);g.add(glass);
   const fly=new THREE.Mesh(kitBox(3,1,4.2),hullMat);
   fly.position.set(0,4.3,2.2);g.add(fly);
@@ -12447,7 +12521,7 @@ function miamiYacht(seed,sail){
     const arch=new THREE.Mesh(kitBox(.35,2.6,.35),accent);
     arch.position.set(0,5.6,3.6);arch.rotation.x=.5;g.add(arch);
   }
-  g.scale.setScalar(1.15+r()*.5);
+  g.scale.setScalar(1.3+r()*.55);
   return g;
 }
 function miamiMarina(){
@@ -12655,7 +12729,7 @@ function miamiMarinaV2(){
   },9,4);
   const glint=new THREE.Mesh(new THREE.PlaneGeometry(184,76),
     new THREE.MeshBasicMaterial({map:glintTex,transparent:true,
-      opacity:.5,depthWrite:false}));
+      opacity:.62,depthWrite:false}));
   glint.rotation.x=-Math.PI/2;glint.position.y=.70;g.add(glint);
   cinematicAnims.push((t,dt)=>{
     if(cinematicLow)return;
@@ -12718,7 +12792,7 @@ function miamiMarinaV2(){
   bollards.forEach(([px,pz],i)=>{dummy.position.set(px,1.65,pz);
     dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
     dummy.updateMatrix();bol.setMatrixAt(i,dummy.matrix);});
-  g.add(bol);
+  bol.frustumCulled=false;g.add(bol);
   const fen=new THREE.InstancedMesh(
     new THREE.CapsuleGeometry(.34,1.0,4,10),
     new THREE.MeshStandardMaterial({color:0x1d3a8f,roughness:.8}),
@@ -12726,7 +12800,7 @@ function miamiMarinaV2(){
   fenders.forEach(([px,pz],i)=>{dummy.position.set(px,1.05,pz);
     dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
     dummy.updateMatrix();fen.setMatrixAt(i,dummy.matrix);});
-  g.add(fen);
+  fen.frustumCulled=false;g.add(fen);
   const ropeGeo=new THREE.BufferGeometry();
   ropeGeo.setAttribute("position",
     new THREE.Float32BufferAttribute(ropePts,3));
@@ -12884,9 +12958,9 @@ const MIAMI_POLISHED_TUNE={
   heroPalms:[{f0:.28,f1:.48,off:-13.4,step:.038},
              {f0:.50,f1:.60,off:-13.4,step:.038},
              {f0:.62,f1:.78,off: 13.4,step:.038}],
-  skylineCount:18,skylineOff:[245,335],
+  skylineCount:18,skylineOff:[205,285],
   glitterCount:140,yachtStreaks:10,asphaltStreakStep:9,
-  water:{metalness:0,roughness:.12,envMapIntensity:1.6,emissiveIntensity:.22}
+  water:{metalness:0,roughness:.10,envMapIntensity:1.85,emissiveIntensity:.34}
 };
 const MIAMI_DECO_VARIANTS=[
   {top:"#bfe3d8",bottom:"#7fb8a8",trim:"#eafff6",neon:"#4fe8dc"}, // menta
@@ -12963,7 +13037,7 @@ function miamiDecoTexture(variant,seed){
 function miamiDecoHotel(o,tex,shared){
   const g=new THREE.Group();g.name="miamiDeco:"+o.name;
   const d=MIAMI_POLISHED_TUNE.decoDepth;
-  const body=new THREE.Mesh(kitBeveledBox(o.w,o.h,d,.4),skinMat(tex,.5));
+  const body=new THREE.Mesh(kitBeveledBox(o.w,o.h,d,.4),skinMat(tex,.62));
   body.position.y=o.h/2;body.castShadow=true;body.receiveShadow=true;g.add(body);
   const trimMat=shared.trim,neonMat=shared.neon(MIAMI_DECO_VARIANTS[o.variant%4].neon);
   [.44,.32,.20].forEach((fw,k)=>{                        // lépcsős parapet
@@ -12996,7 +13070,7 @@ function buildMiamiPolished(){
       {color:0xf4efe6,roughness:.62,metalness:.05}),
     _neon:{},neon(hex){if(!this._neon[hex]){
       const m=new THREE.MeshBasicMaterial({color:new THREE.Color(hex)});
-      m.color.multiplyScalar(1.9);this._neon[hex]=m;}return this._neon[hex];}};
+      m.color.multiplyScalar(2.15);this._neon[hex]=m;}return this._neon[hex];}};
   /* 1) Art-deco sor (4 textúra-variáns megosztva 8 épületre) */
   const decoTex=MIAMI_DECO_VARIANTS.map((v,i)=>miamiDecoTexture(i,7300+i*97));
   for(const o of T.deco){
@@ -13059,16 +13133,16 @@ function buildMiamiPolished(){
     fronds:prevPalms.fronds+stats.heroPalms*11,
     coconuts:prevPalms.coconuts+stats.heroPalms*3};
   /* 4) Távoli skyline-sziluett a marina mögött (naplemente-háttér) */
-  const skyTex=facadeSkin(7411,{w:512,h:1024,rows:26,cols:9,lit:.34,
+  const skyTex=facadeSkin(7411,{w:512,h:1024,rows:26,cols:9,lit:.46,
     top:"#3a4460",bottom:"#232c44",warm:"#ffd9a0",darkWin:"#141c2c"});
-  const sky=new THREE.InstancedMesh(kitBox(1,1,1),skinMat(skyTex,.4),
+  const sky=new THREE.InstancedMesh(kitBox(1,1,1),skinMat(skyTex,.55),
     T.skylineCount);
   for(let i=0;i<T.skylineCount;i++){
     const f=.56+(i/(T.skylineCount-1))*.20+(r()-.5)*.008;
     const sm=sampleAt(trackLen*f);
     const off=T.skylineOff[0]+r()*(T.skylineOff[1]-T.skylineOff[0]);
     const p=sm.pos.clone().addScaledVector(sm.side,off);
-    const h=45+r()*r()*75,w=18+r()*16;
+    const h=55+r()*r()*85,w=18+r()*16;
     dummy.position.set(p.x,sm.pos.y+h/2-2,p.z);
     dummy.rotation.set(0,Math.atan2(sm.tan.x,sm.tan.z),0);
     dummy.scale.set(w,h,w*.85);dummy.updateMatrix();
@@ -13087,7 +13161,7 @@ function buildMiamiPolished(){
    const signTex=cineBannerTex("MIAMI · APEX GT3","#0b1020","#ff7ab0");
    const signMat=new THREE.MeshBasicMaterial(
      {map:signTex,side:THREE.DoubleSide});
-   signMat.color.setScalar(1.5);
+   signMat.color.setScalar(1.65);
    for(const sz of[-1,1]){
      const sign=new THREE.Mesh(new THREE.PlaneGeometry(24,3.1),signMat);
      sign.position.set(0,7.4,sz*.55);if(sz<0)sign.rotation.y=Math.PI;g.add(sign);}
@@ -13096,7 +13170,7 @@ function buildMiamiPolished(){
    const trimB=new THREE.Mesh(kitBox(28.5,.3,.3),shared.neon("#37c8e0"));
    trimB.position.y=5.75;g.add(trimB);
    const lampMat=new THREE.MeshStandardMaterial({color:0x222222,
-     emissive:0xfff3d0,emissiveIntensity:2.2});
+     emissive:0xfff3d0,emissiveIntensity:2.5});
    for(let i=0;i<4;i++){
      const lamp=new THREE.Mesh(kitBox(2.2,.55,.5),lampMat);
      lamp.position.set(-9+i*6,8.45,0);g.add(lamp);}
@@ -13134,7 +13208,7 @@ function buildMiamiPolished(){
     glit.name="miamiWaterGlitter";glit.frustumCulled=false;glit.renderOrder=3;
     envGroup.add(glit);stats.glitter=gi;
     cinematicAnims.push((t)=>{glitMat.opacity=
-      cinematicLow?.5:.45+Math.sin(t*2.1)*.16;});}
+      cinematicLow?.58:.55+Math.sin(t*2.1)*.16;});}
   /* 7) Neon-fénycsík az aszfalt szélén az art-deco zónákban
         (golden módban nincs planar reflection, ez a naplemente-sheen) */
   {const streakGeo=new THREE.PlaneGeometry(1,1);streakGeo.rotateX(-Math.PI/2);
@@ -13581,7 +13655,7 @@ function buildMiamiCinematic(){
     strip.receiveShadow=false;}
   placeOnTrack(miamiStadium(),.10,-128);
   const marina=miamiMarinaV2();
-  marina.userData.yOff=1.1;placeOnTrack(marina,.55,88);
+  marina.userData.yOff=1.1;placeOnTrack(marina,.55,76); /* APEX-POLISHED80-VISTA: marina 88 -> 76 m, vízél ~38 m, jacht ~58 m (07: háttérelem volt) */
   // pasztell art-deco hotelsor
   const deco=[[.30,-60,"LAGUNA","#4fe8dc","#eebd93","#d99e6b"],
     [.36,62,"CORAL BAY","#ff9d7a","#f0b3b8","#d98a94"],
@@ -20148,6 +20222,72 @@ function segBoxT(ax,ay,az,dx,dy,dz,b){
    A többi bekötési pontot a README.md diffjei adják (5 apró módosítás).
    Kill switch: ?noperf29=1 — minden viselkedés a régire áll vissza.
    ===================================================================== */
+/* APEX-POLISHED80-ATLAS-MERGE — mobil draw/tri: anyag-bake/pool +
+   instanced sűrűségvágás. Minden új út _apexMob() (mobil vagy low)
+   mögött van, desktop változatlan. Kill switch: ?noatlasmerge=1.
+   Audit: polished80/11-perf-merge, 03-materials, micro/26. */
+const ATLAS_MERGE_ON=!(typeof location!=="undefined"&&/[?&]noatlasmerge=1/.test(location.search));
+const _apexMob=()=>ATLAS_MERGE_ON&&((typeof IS_MOBILE!=="undefined"&&IS_MOBILE)||
+  (typeof cfg!=="undefined"&&cfg.quality==="low"));
+const APEX_SCATTER_RE=/tree|canopy|undergrowth|tuft|bush|hedge|foliage|leaf|frond|palm|sakura|blossom|grass|reed|flower|petal|rock|stone|boulder|crowd|person|umbrella/i;
+function apexDensityFactor(nearest){ /* scatter sűrűség legközelebbi pontra */
+  return nearest<40?.75:nearest<80?.5:nearest<130?.32:nearest<190?.18:.1;}
+function apexHash01(x,z){const s=Math.sin(x*12.9898+z*78.233)*43758.5453;
+  return s-Math.floor(s);}
+const _apexQ=(v,step)=>Math.round((v||0)/step);
+/* Custom shader / userData-s anyag sosem poolozódik: a képviselő-példány
+   uniformjai/animációja nem egyezne a többivel. */
+function apexMatCustom(m){
+  if(!m)return true;
+  if(m.onBeforeCompile&&m.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile)return true;
+  if(Object.prototype.hasOwnProperty.call(m,"customProgramCacheKey"))return true;
+  if(m.userData&&Object.keys(m.userData).length>0)return true;
+  return false;}
+/* Vertex-color bake kulcs: csak textúra nélküli, átlátszatlan, emissive
+   nélküli MeshStandard. A szín vertex-colorba sül (pontos), az anyag
+   BRDF-osztályra normalizálódik; metalness-snap a 03-audit szerint
+   (fél-fém sáv tiltott: <0,45 -> 0,05, különben 0,9). */
+function apexBakeKey(m){
+  if(!m||m.type!=="MeshStandardMaterial"||apexMatCustom(m))return null;
+  if(m.map||m.emissiveMap||m.normalMap||m.roughnessMap||m.metalnessMap||
+     m.aoMap||m.alphaMap||m.bumpMap||m.displacementMap||m.lightMap||m.envMap)return null;
+  if(m.transparent||(m.opacity!==undefined&&m.opacity<.999)||m.alphaTest>0||
+     m.vertexColors||m.wireframe||m.polygonOffset)return null;
+  if(m.emissive&&m.emissiveIntensity>.01&&
+     (m.emissive.r+m.emissive.g+m.emissive.b)>.01)return null;
+  const rough=m.roughness<.5?.35:m.roughness<.8?.65:.95;
+  const metal=m.metalness<.45?.05:.9;
+  const env=(m.envMapIntensity===undefined?1:m.envMapIntensity)<.75?.5:1.25;
+  return "bake#"+rough+"#"+metal+"#"+env+"#"+(m.flatShading?1:0)+"#"+m.side;}
+const _apexBakeMats=new Map();
+function apexBakeMat(key){
+  let m=_apexBakeMats.get(key);
+  if(!m){const p=key.split("#");
+    m=new THREE.MeshStandardMaterial({vertexColors:true,
+      roughness:+p[1],metalness:+p[2],envMapIntensity:+p[3],
+      flatShading:p[4]==="1",side:+p[5]});
+    _apexBakeMats.set(key,m);}
+  return m;}
+/* Textúrás pool-kulcs material.uuid helyett: azonos textúra+transzform+
+   kvantált paraméter = egy bucket, kereszt-épület is. Szín 5 bit/csatorna
+   (a képviselő színe pontos, a többié legfeljebb 1/31-et mozdul). */
+function apexPoolKey(m){
+  if(!m||apexMatCustom(m))return null;
+  if(m.type!=="MeshStandardMaterial"&&m.type!=="MeshBasicMaterial"&&
+     m.type!=="MeshPhysicalMaterial")return null;
+  if(m.transmission>0)return null;
+  const tex=t=>t?t.uuid+"@"+t.offset.x+","+t.offset.y+","+t.repeat.x+","+
+    t.repeat.y+","+t.wrapS+","+t.wrapT:"-";
+  const col=c=>c?[_apexQ(c.r,1/31),_apexQ(c.g,1/31),_apexQ(c.b,1/31)].join(","):"-";
+  return ["pool",m.type,tex(m.map),tex(m.emissiveMap),tex(m.normalMap),
+    tex(m.roughnessMap),tex(m.metalnessMap),tex(m.alphaMap),tex(m.aoMap),
+    col(m.color),col(m.emissive),_apexQ(m.roughness,.1),_apexQ(m.metalness,.1),
+    _apexQ(m.emissiveIntensity,.25),_apexQ(m.envMapIntensity,.25),
+    _apexQ(m.opacity,.05),_apexQ(m.alphaTest,.05),_apexQ(m.clearcoat,.25),
+    m.transparent?1:0,m.depthWrite?1:0,m.blending,m.side,
+    m.flatShading?1:0,m.vertexColors?1:0,m.fog===false?0:1,
+    m.toneMapped===false?0:1,m.polygonOffset?1:0,
+    _apexQ(m.polygonOffsetFactor,1),_apexQ(m.polygonOffsetUnits,1)].join("#");}
 const PERF29 = {
   enabled: !(typeof location !== "undefined" &&
              new URLSearchParams(location.search).get("noperf29")),
@@ -20203,11 +20343,16 @@ function perf29RegisterChunk(mesh) {
 }
 /* Tiszta döntés (Node-ban tesztelve): látható-e a chunk adott kamera-
    pozícióból, a jelenlegi állapot hiszterézisét figyelembe véve. */
-function perf29ChunkVisible(center, radius, maxDist, camPos, wasVisible) {
+function perf29ChunkVisible(center, radius, maxDist, camPos, wasVisible, sysKey) {
   if (!maxDist || maxDist <= 0) return true;
   const dx = center.x - camPos.x, dy = center.y - camPos.y, dz = center.z - camPos.z;
   const nearest = Math.sqrt(dx * dx + dy * dy + dz * dz) - radius;
-  const mobileScale=(typeof IS_MOBILE!=="undefined"&&IS_MOBILE)||(typeof cfg!=="undefined"&&cfg.quality==="low")?0.42:1; /* P0 mobil draw/tri: chunk-táv szűkítve */
+  const _mob=(typeof IS_MOBILE!=="undefined"&&IS_MOBILE)||
+    (typeof APEX_LOD2!=="undefined"&&APEX_LOD2.force);
+  /* LOD2: névből következtetett (nem PERF29) rendszer asztalin nem cullol */
+  if (!_mob && sysKey && !PERF29.systems[sysKey]) return true;
+  const mobileScale=_mob?(typeof apexLod2ChunkScale==="function"?apexLod2ChunkScale(sysKey):0.42)
+    :(typeof cfg!=="undefined"&&cfg.quality==="low")?0.42:1; /* mobil: rendszerenkénti skála */
   const limit = (wasVisible ? maxDist * PERF29.cullHysteresis : maxDist) * mobileScale;
   return nearest <= limit;
 }
@@ -20222,8 +20367,18 @@ function updateChunkCulling(dt) {
   if (!cam) return;
   for (const m of _perf29Chunks) {
     const v = perf29ChunkVisible(m.userData.chunkCenter, m.userData.chunkRadius,
-                                 m.userData.maxDist, cam, m.visible);
+                                 m.userData.maxDist, cam, m.visible, m.userData.sysKey);
     if (v !== m.visible) m.visible = v;
+    /* ATLAS-MERGE: scatter sűrűség távolság szerint (mobil/low).
+       A bucket hash-kevert, így a count-csonkítás egyenletes ritkítás. */
+    if (v && m.userData.fullCount && m.userData.densityScatter && _apexMob()) {
+      const c = m.userData.chunkCenter;
+      const nearest = Math.hypot(c.x - cam.x, c.y - cam.y, c.z - cam.z) -
+        m.userData.chunkRadius;
+      const f = apexDensityFactor(nearest);
+      if (f !== m.userData._densityF) { m.userData._densityF = f;
+        m.count = Math.max(1, Math.round(m.userData.fullCount * f)); }
+    }
   }
 }
 
@@ -20277,6 +20432,258 @@ function perf29NoteFrame() {
   for (const m of _perf29Chunks) if (m.visible) vis++;
   __apexPerf29.chunksVisible = vis;
 }
+/* =====================================================================
+   APEX-LOD2-IMPOSTOR (polished80 mobil sáv: 04-vegetation/15-cars/
+   11-perf-merge) — mobil LOD2/impostor réteg a PERF29 fölé.
+   KPI mobil: draw<300, tri<1,5M. Asztali viselkedés változatlan:
+   minden küszöb csak IS_MOBILE (vagy ?lod2=force QA) esetén él.
+   Kill switch: ?nolod2=1 (chunk-skála visszaáll 0,42-re, impostor/
+   env-culling/count-vágás ki). Állapot: window.__apexLod2.stats().
+   ===================================================================== */
+const APEX_LOD2 = {
+  enabled: !(typeof location !== "undefined" &&
+             new URLSearchParams(location.search).get("nolod2")),
+  force: typeof location !== "undefined" &&
+         new URLSearchParams(location.search).get("lod2") === "force",
+  /* Rendszerenkénti mobil chunk-skála (PERF29 maxDist szorzója).
+     canopy 280*.35=98m, undergrowth 220*.36=79m, trees 650*.55=358m,
+     bldgTrim 700*.60=420m, crowd 320*.50=160m, boards 420*.55=231m. */
+  chunkScale: {canopyCards:.35, undergrowthTufts:.36, treeContactShadows:.40,
+    crowdPersons:.50, fencePosts:.55, boards:.55, boardPosts:.55,
+    boardFrames:.55, tireStacks:.55, hedges:.55, lowWalls:.55,
+    extraStands:.55, trees:.55, bldgTrim:.60},
+  /* Regisztrálatlan chunk-rendszerek osztályozása név alapján:
+     [regex, asztali-maxDist, mobil-skála]. Csak mobilon cullol
+     (perf29ChunkVisible: PERF29.systems-ben nem szereplő kulcs
+     asztalin mindig látható). */
+  inferred: [
+    [/frond|canopy|leaf|tuft|shrub|bush|planter/i, 300, .40],   /* ->120m */
+    [/palmtrunk|tree|pine|cactus|mesa|boulder|scree/i, 650, .55],/* ->358m */
+    [/building|bldg|skyline|shop|facade|tower|stand|gapwall/i, 800, .60], /* ->480m */
+    [/streak|sheen|halo|glow|uplight|neon|bulb/i, 380, .50],    /* ->190m */
+    [/lamp|pole|sign|board|fence|bollard|lantern|chevron|arm|head/i, 450, .55], /* ->248m */
+    [/crowd|person|umbrella|nut/i, 320, .50],                   /* ->160m */
+  ],
+  inferredDefault: [700, .60], /* névtelen chunk -> 420m mobilon */
+  shadowCasterMax: 75,   /* m; low shadow-ext=40m, ezen túl felesleges caster */
+  aiImpostorEnter: 185, aiImpostorExit: 165, aiHide: 550, /* m, hiszterézissel */
+  envGroupTop3: 200, envGroupImpostor: 300, envGroupHide: 480, /* m */
+  stats: {aiImpostor:0, envHidden:0, envImpostor:0, chunkThinned:0,
+          shadowOff:0, scans:0},
+};
+function apexLod2Active() {
+  return APEX_LOD2.enabled &&
+    (APEX_LOD2.force || (typeof IS_MOBILE !== "undefined" && IS_MOBILE));
+}
+function apexLod2ChunkScale(sysKey) {
+  if (!APEX_LOD2.enabled) return .42; /* kill switch: régi egységes skála */
+  if (sysKey && APEX_LOD2.chunkScale[sysKey] != null)
+    return APEX_LOD2.chunkScale[sysKey];
+  if (sysKey) for (const [re, , s] of APEX_LOD2.inferred)
+    if (re.test(sysKey)) return s;
+  return APEX_LOD2.inferredDefault[1];
+}
+/* chunkedInst hívja: PERF29-rendszer maxDist-je, vagy névből következtetett
+   (csak mobilon érvényesülő) határ. 0 = nincs távolság-culling. */
+function apexLod2ChunkMaxDist(sysKey, name, sys) {
+  if (sys) return sys.maxDist || 0;
+  if (!APEX_LOD2.enabled) return 0;
+  const key = sysKey || name || "";
+  for (const [re, d] of APEX_LOD2.inferred) if (re.test(key)) return d;
+  return APEX_LOD2.inferredDefault[0];
+}
+function apexLod2TriCount(o) {
+  const g = o && o.geometry; if (!g) return 0;
+  return g.index ? g.index.count / 3 :
+    (g.attributes.position ? g.attributes.position.count / 3 : 0);
+}
+/* --- AI impostor: 4 draw (body/cabin/wing/contact), ~24 tri --- */
+let _lod2ContactMat = null;
+function apexLod2MakeAIImpostor(v) {
+  let col = 0x9aa2ac, best = -1;
+  v._lod.lodGroup.traverse(o => {
+    if (!o.isMesh || /wheel|tire|tyre/i.test(o.name || "")) return;
+    const ms = Array.isArray(o.material) ? o.material : [o.material];
+    const t = apexLod2TriCount(o);
+    for (const m of ms) if (m && m.color && t > best) { best = t; col = m.color.getHex(); }
+  });
+  const g = new THREE.Group(); g.name = "ai-lod2-impostor"; g.visible = false;
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.9, .55, 4.6),
+    new THREE.MeshStandardMaterial({color: col, roughness: .55, metalness: .25}));
+  body.position.y = .45; g.add(body);
+  const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.1, .45, 2.0),
+    new THREE.MeshStandardMaterial({color: 0x10151c, roughness: .3, metalness: .4}));
+  cabin.position.set(0, .92, .2); g.add(cabin);
+  const wing = new THREE.Mesh(new THREE.BoxGeometry(1.8, .08, .5),
+    new THREE.MeshStandardMaterial({color: 0x14181f, roughness: .6}));
+  wing.position.set(0, .95, 2.2); g.add(wing);
+  if (!_lod2ContactMat) _lod2ContactMat = new THREE.MeshBasicMaterial(
+    {color: 0x000000, transparent: true, opacity: .38, depthWrite: false});
+  const contact = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 5.4), _lod2ContactMat);
+  contact.rotation.x = -Math.PI / 2; contact.position.y = .02;
+  contact.renderOrder = 1; g.add(contact); /* 15-cars P0-1: AI contact-árnyék */
+  g.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
+  v.group.add(g);
+  return g;
+}
+function apexLod2UpdateAI() {
+  let active = 0;
+  if (typeof ais === "undefined" || !ais.length) return;
+  for (const a of ais) {
+    const v = a.visual, L = v && v._lod; if (!L) continue;
+    const dist = (typeof camera !== "undefined" && a.pos)
+      ? camera.position.distanceTo(a.pos) : L.dist;
+    const was = !!L._lod2On;
+    const on = was ? dist > APEX_LOD2.aiImpostorExit
+                   : dist > APEX_LOD2.aiImpostorEnter;
+    if (on && !L._lod2Group) L._lod2Group = apexLod2MakeAIImpostor(v);
+    if (on !== was) {
+      L._lod2On = on;
+      if (L._lod2Group) L._lod2Group.visible = on;
+      L.lodGroup.visible = on ? false : !L.isHigh;
+      if (L.highGroup && on) L.highGroup.visible = false;
+      else if (L.highGroup) L.highGroup.visible = !!L.isHigh;
+    }
+    if (on) active++;
+  }
+  APEX_LOD2.stats.aiImpostor = active;
+}
+/* --- Env kis-mesh culling + épületcsoport-LOD2/impostor --- */
+const _LOD2_PROTECT = /road|track|asphalt|kerb|curb|rail|centerline|lane|sky|cloud|water|terrain|ground|ridge|mountain|sea|river|lake/i;
+let _lod2EnvRef = null, _lod2EnvCount = -1, _lod2EnvEntries = [], _lod2ScanT = 0;
+function apexLod2ScanEnv() {
+  _lod2EnvEntries = []; _lod2EnvRef = envGroup;
+  APEX_LOD2.stats.scans++;
+  let counted = 0;
+  for (const child of envGroup.children) {
+    if (child.userData && child.userData.lod2Impostor) continue;
+    counted++;
+    if (child.isInstancedMesh) continue; /* chunk: PERF29 + count-vágás kezeli */
+    const meshes = []; let hasInstanced = false;
+    child.traverse(o => {
+      if (o.isInstancedMesh) hasInstanced = true;
+      else if (o.isMesh) meshes.push(o);
+    });
+    /* vegyes csoportot nem rejtünk egészben: a chunkot a PERF29 kezeli */
+    if (!meshes.length || hasInstanced) continue;
+    let box;
+    try { box = new THREE.Box3().setFromObject(child); } catch (e) { continue; }
+    if (!isFinite(box.min.x) || box.isEmpty()) continue;
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+    const radius = Math.max(size.x, size.y, size.z) / 2;
+    if (_LOD2_PROTECT.test(child.name || "") || radius > 260) continue;
+    meshes.sort((x, y) => apexLod2TriCount(y) - apexLod2TriCount(x));
+    _lod2EnvEntries.push({obj: child, meshes, center, radius, size,
+      origVisible: child.visible, state: 0, impostor: null,
+      meshOrig: meshes.map(m => m.visible),
+      castOrig: meshes.map(m => m.castShadow)});
+  }
+  _lod2EnvCount = counted;
+}
+function apexLod2MakeEnvImpostor(e) {
+  let col = 0x8a8f96;
+  const m0 = e.meshes[0];
+  const ms = m0 ? (Array.isArray(m0.material) ? m0.material : [m0.material]) : [];
+  for (const m of ms) if (m && m.color) { col = m.color.getHex(); break; }
+  const imp = new THREE.Mesh(
+    new THREE.BoxGeometry(Math.max(e.size.x, .5), Math.max(e.size.y, .5),
+                          Math.max(e.size.z, .5)),
+    new THREE.MeshLambertMaterial({color: col}));
+  imp.position.copy(e.center); imp.visible = false;
+  imp.castShadow = false; imp.receiveShadow = false;
+  imp.userData.lod2Impostor = true; imp.name = "lod2-env-impostor";
+  envGroup.add(imp);
+  return imp;
+}
+function apexLod2UpdateEnv(dt) {
+  if (typeof envGroup === "undefined" || !envGroup) return;
+  _lod2ScanT -= dt;
+  const counted = envGroup.children.reduce(
+    (n, c) => n + ((c.userData && c.userData.lod2Impostor) ? 0 : 1), 0);
+  if (envGroup !== _lod2EnvRef || counted !== _lod2EnvCount) {
+    /* új pálya / env-újraépítés: régi bejegyzések és impostorok eldobva.
+       Időzített újrascan NINCS: az a már alkalmazott LOD-állapotot
+       rögzítené "eredetiként" és elrontaná a visszaállítást. */
+    for (const e of _lod2EnvEntries)
+      if (e.impostor && e.impostor.parent) e.impostor.parent.remove(e.impostor);
+    apexLod2ScanEnv();
+  }
+  const cam = camera.position;
+  let hidden = 0, impostors = 0, shadowOff = 0;
+  for (const e of _lod2EnvEntries) {
+    if (!e.origVisible) continue; /* más rendszer rejtette: nem nyúlunk hozzá */
+    const d = cam.distanceTo(e.center) - e.radius;
+    let state = 0; /* 0 teljes, 1 top3, 2 impostor, 3 rejtve */
+    if (e.meshes.length >= 4) {
+      if (d > APEX_LOD2.envGroupHide) state = 3;
+      else if (d > APEX_LOD2.envGroupImpostor) state = 2;
+      else if (d > APEX_LOD2.envGroupTop3) state = 1;
+    } else {
+      const lim = e.radius < 1.5 ? 170 : e.radius < 4 ? 260 :
+                  e.radius >= 8 ? 650 : 420;
+      if (d > lim) state = 3;
+    }
+    if (state !== e.state) {
+      e.state = state;
+      if (state === 2 && !e.impostor) e.impostor = apexLod2MakeEnvImpostor(e);
+      if (e.impostor) e.impostor.visible = state === 2;
+      e.obj.visible = state < 2;
+      if (state === 1) e.meshes.forEach((m, i) => { m.visible = i < 3 && e.meshOrig[i]; });
+      else if (state === 0) e.meshes.forEach((m, i) => { m.visible = e.meshOrig[i]; });
+    }
+    if (state === 3) hidden++;
+    if (state === 2) impostors++;
+    const cast = d <= APEX_LOD2.shadowCasterMax;
+    e.meshes.forEach((m, i) => {
+      const want = cast && e.castOrig[i];
+      if (m.castShadow !== want) m.castShadow = want;
+      if (e.castOrig[i] && !want) shadowOff++;
+    });
+  }
+  APEX_LOD2.stats.envHidden = hidden;
+  APEX_LOD2.stats.envImpostor = impostors;
+  APEX_LOD2.stats.shadowOff = shadowOff;
+}
+/* --- Chunk count-vágás (canopy/undergrowth/frond ritkítás) + caster --- */
+function apexLod2UpdateChunks() {
+  const cam = camera.position;
+  let thinned = 0;
+  for (const m of _perf29Chunks) {
+    const u = m.userData;
+    if (u.lod2FullCount == null) { u.lod2FullCount = m.count; u.lod2Cast = m.castShadow; }
+    const c = u.chunkCenter;
+    const d = Math.hypot(c.x - cam.x, c.y - cam.y, c.z - cam.z) - u.chunkRadius;
+    const key = u.sysKey || m.name || "";
+    let frac = 1;
+    if (/canopyCards/.test(key)) frac = d > 60 ? .50 : 1;
+    else if (/undergrowthTufts/.test(key)) frac = d > 45 ? .40 : 1;
+    else if (/frond|trees|shrub|bush/i.test(key)) frac = d > 170 ? .60 : 1;
+    const want = Math.max(1, Math.round(u.lod2FullCount * frac));
+    if (m.count !== want) m.count = want;
+    if (frac < 1) thinned++;
+    const cast = d <= APEX_LOD2.shadowCasterMax && u.lod2Cast;
+    if (m.castShadow !== cast) m.castShadow = cast;
+  }
+  APEX_LOD2.stats.chunkThinned = thinned;
+}
+/* animate()-ből updateChunkCulling után, 0,25 s-os ütemben. */
+let _lod2T = 0;
+function apexLod2Update(dt) {
+  if (!apexLod2Active()) return;
+  _lod2T -= dt; if (_lod2T > 0) return;
+  _lod2T = .25;
+  if (typeof camera === "undefined" || !camera) return;
+  apexLod2UpdateChunks();
+  apexLod2UpdateEnv(.25);
+  apexLod2UpdateAI();
+}
+if (typeof window !== "undefined") window.__apexLod2 = {
+  config: APEX_LOD2,
+  stats: () => Object.assign({}, APEX_LOD2.stats,
+    {active: apexLod2Active(), chunks: _perf29Chunks.length,
+     envEntries: _lod2EnvEntries.length}),
+};
 function chunkedInst(geo,mat,list,fill,opts){
   opts=opts||{};
   if(!list||!list.length)return [];
@@ -20288,7 +20695,28 @@ function chunkedInst(geo,mat,list,fill,opts){
   // kompakt pályán a 260 m-es cella alig cullolt, de hívást triplázott.
   const _sysKey=opts.name?opts.name.split(':')[0]:null;
   const _sys=(PERF29.enabled&&_sysKey)?PERF29.systems[_sysKey]:null;
-  const CELL=(_sys&&_sys.cell)||opts.cell||520,bucketMap=new Map();
+  const _mobAM=_apexMob();
+  const _scatterAM=_mobAM&&APEX_SCATTER_RE.test(opts.name||"");
+  let CELL=(_sys&&_sys.cell)||opts.cell||520;
+  if(_scatterAM)CELL=Math.min(Math.max(CELL,240),320); /* ATLAS-MERGE scatter cella */
+  if(_scatterAM&&geo&&geo.parameters){ /* ATLAS-MERGE geometria-LOD mobilon:
+      180 tri-s lomb-blob a census-tri zöme (11-audit), detail1 = 80 tri */
+    const _tpi=(geo.index?geo.index.count:geo.attributes.position.count)/3;
+    let _lod=null;
+    if(_tpi>=120&&geo.type==="IcosahedronGeometry")
+      _lod=new THREE.IcosahedronGeometry(geo.parameters.radius||1,1);
+    else if(_tpi>=160&&geo.type==="ConeGeometry")
+      _lod=new THREE.ConeGeometry(geo.parameters.radius||1,
+        geo.parameters.height||1,12,2,geo.parameters.openEnded);
+    else if(_tpi>=200&&geo.type==="SphereGeometry")
+      _lod=new THREE.SphereGeometry(geo.parameters.radius||1,10,7);
+    else if(_tpi>=96&&geo.type==="CylinderGeometry")
+      _lod=new THREE.CylinderGeometry(geo.parameters.radiusTop,
+        geo.parameters.radiusBottom,geo.parameters.height,10,1,
+        geo.parameters.openEnded);
+    if(_lod){geo=_lod;
+      envStats.atlasGeoSwaps=(envStats.atlasGeoSwaps||0)+1;}}
+  const bucketMap=new Map();
   const px=it=>it.x!==undefined?it.x:(it.p?it.p.x:0);
   const py=it=>it.y!==undefined?it.y:(it.p?it.p.y:0);
   const pz=it=>it.z!==undefined?it.z:(it.p?it.p.z:0);
@@ -20305,14 +20733,15 @@ function chunkedInst(geo,mat,list,fill,opts){
     return[x/b.length,z/b.length];};
   let merged=0;
   if(buckets.length>1){
-    const kept=buckets.filter(b=>b.length>=10);
-    const sparse=buckets.filter(b=>b.length<10);
+    const _sparseN=_mobAM?28:10; /* ATLAS-MERGE: mobil chunk-draw vágás */
+    const kept=buckets.filter(b=>b.length>=_sparseN);
+    const sparse=buckets.filter(b=>b.length<_sparseN);
     for(const b of sparse){
       if(kept.length){
         const[cx,cz]=centroid(b);let best=null,bd=1e18;
         for(const k of kept){const[kx,kz]=centroid(k);
           const d=(kx-cx)*(kx-cx)+(kz-cz)*(kz-cz);if(d<bd){bd=d;best=k;}}
-        if(best&&bd<CELL*CELL){best.push(...b);merged++;continue;}
+        if(best&&bd<CELL*CELL*(_mobAM?2.56:1)){best.push(...b);merged++;continue;}
       }
       kept.push(b);
     }
@@ -20339,17 +20768,20 @@ function chunkedInst(geo,mat,list,fill,opts){
       if(da>ra)ra=da;
     }
     if(ra<r){cx=ax;cy=ay;cz=az;r=ra;}
+    if(_scatterAM)bucket.sort((a,b)=>apexHash01(px(a),pz(a))-apexHash01(px(b),pz(b)));
     const g=geo.clone();
     g.boundingSphere=new THREE.Sphere(new THREE.Vector3(cx,cy,cz),r+(opts.pad||14));
     const m=new THREE.InstancedMesh(g,mat,bucket.length);
     bucket.forEach((it,i)=>fill(it,i,m));
-    m.count=bucket.length;
+    m.userData.fullCount=bucket.length;
+    m.userData.densityScatter=!!_scatterAM;
+    m.count=_scatterAM?Math.max(1,Math.round(bucket.length*.55)):bucket.length;
     m.matrixAutoUpdate=false;m.updateMatrix();
     m.instanceMatrix.setUsage(THREE.StaticDrawUsage);
     m.castShadow=opts.shadow!==undefined?opts.shadow:(_sys&&_sys.shadow!==undefined?_sys.shadow:true);
     m.userData.chunkCenter={x:cx,y:cy,z:cz};
     m.userData.chunkRadius=r+(opts.pad||14);
-    m.userData.maxDist=_sys?_sys.maxDist||0:0;
+    m.userData.maxDist=_sys?_sys.maxDist||0:(_mobAM?(_scatterAM?700:1400):0); /* ATLAS-MERGE alap maxDist mobilon (effektív x0,42) */
     perf29RegisterChunk(m);
     m.receiveShadow=opts.receive!==false;
     if(opts.name)m.name=opts.name;
@@ -24254,6 +24686,26 @@ function mergeStaticEnv(){
   for(const f of trackFlags)if(f&&f.isMesh)live.add(f);
   if(typeof reflMesh!=="undefined"&&reflMesh)live.add(reflMesh);
   const groups=new Map();let scanned=0,skipped=0;
+  const _mobAM2=_apexMob();
+  /* ATLAS-MERGE: élő/animált/megosztott anyag sosem bake/pool — a
+     képviselő-példány nem követné az animációt (emissive/opacity/tint). */
+  const _protectedMats=new Set();
+  if(_mobAM2){
+    envGroup.traverse(o=>{
+      let n=o,blocked=false;
+      while(n&&n!==envGroup){if(n.userData&&n.userData.noMerge){blocked=true;break;}n=n.parent;}
+      if((blocked||live.has(o)||!o.visible||o.isInstancedMesh)&&
+         o.material&&!Array.isArray(o.material))_protectedMats.add(o.material);});
+    for(const a of[(typeof ridgeMats!=="undefined"?ridgeMats:null),
+                   (typeof cityWinMats!=="undefined"?cityWinMats:null)])
+      if(a)for(const m of a)_protectedMats.add(m);
+    if(typeof cityWetMats!=="undefined")
+      for(const e of cityWetMats)if(e&&e.mat)_protectedMats.add(e.mat);
+    for(const m of[(typeof roadMat!=="undefined"?roadMat:null),
+                   (typeof kerbMat!=="undefined"?kerbMat:null),
+                   (typeof runoffMat!=="undefined"?runoffMat:null),
+                   (typeof apronMat!=="undefined"?apronMat:null)])
+      if(m)_protectedMats.add(m);}
   const wp=new THREE.Vector3();
   envGroup.traverse(o=>{
     if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh)return;
@@ -24261,24 +24713,28 @@ function mergeStaticEnv(){
     let n=o,blocked=false;
     while(n&&n!==envGroup){if(n.userData&&n.userData.noMerge){blocked=true;break;}n=n.parent;}
     if(blocked||live.has(o)||!o.visible||Array.isArray(o.material)||
-       !o.material||(o.material.transparent&&o.material.depthWrite)||o.material.vertexColors||
+       !o.material||(o.material.transparent&&o.material.depthWrite)||(!_mobAM2&&o.material.vertexColors)||
        !o.geometry||!o.geometry.attributes.position||!o.geometry.attributes.normal||
        (o.geometry.morphAttributes&&Object.keys(o.geometry.morphAttributes).length)||
        o.matrixWorld.determinant()<0){skipped++;return;}
     const sig=Object.keys(o.geometry.attributes).sort().join(",");
     o.getWorldPosition(wp);
     const _mob=(typeof IS_MOBILE!=="undefined"&&IS_MOBILE)||cfg.quality==="low";
-    const _cell=_mob?300:520,_vcap=_mob?120000:1500000; /* P0: 1500m cella=cullolhatatlan tri-robbanás volt */
-    const baseKey=o.material.uuid+"#"+sig+"#"+o.renderOrder+"#"+
+    const _cell=_mobAM2?260:(_mob?300:520),_vcap=_mobAM2?90000:(_mob?120000:1500000); /* ATLAS-MERGE mobil cella 260 m, cap 90k vert */
+    const _bk=_mobAM2&&!_protectedMats.has(o.material)?apexBakeKey(o.material):null;
+    const _pk=_mobAM2&&!_bk&&!_protectedMats.has(o.material)?apexPoolKey(o.material):null;
+    const _matKey=_bk||_pk||o.material.uuid;
+    const _sig=_bk?"pos,nor,col":sig; /* bake: attribútum-normalizálás */
+    const baseKey=_matKey+"#"+_sig+"#"+o.renderOrder+"#"+
       (o.castShadow?1:0)+(o.receiveShadow?1:0)+(o.frustumCulled?1:0)+"#"+
       Math.floor(wp.x/_cell)+":"+Math.floor(wp.z/_cell);
     let g=groups.get(baseKey),_bi=0;
     const _nv=o.geometry.attributes.position.count;
     while(g&&g.verts+_nv>_vcap&&g.items.length){_bi++;g=groups.get(baseKey+"#b"+_bi);}
-    if(!g){g={mat:o.material,items:[],verts:0};groups.set(_bi?baseKey+"#b"+_bi:baseKey,g);}
+    if(!g){g={mat:_bk?apexBakeMat(_bk):o.material,bake:!!_bk,pool:!!_pk,items:[],verts:0};groups.set(_bi?baseKey+"#b"+_bi:baseKey,g);}
     g.items.push(o);g.verts+=_nv;
   });
-  let mergedMeshes=0,intoMeshes=0,mergedTris=0,failed=0;
+  let mergedMeshes=0,intoMeshes=0,mergedTris=0,failed=0,bakeGroups=0,poolGroups=0;
   for(const g of groups.values()){
     if(g.items.length<2)continue; /* vert-cap már bucketeléskor érvényesül */
     const geos=[];
@@ -24286,6 +24742,15 @@ function mergeStaticEnv(){
       let geo=o.geometry.clone();
       if(geo.index)geo=geo.toNonIndexed();
       geo.applyMatrix4(o.matrixWorld);
+      if(g.bake){ /* ATLAS-MERGE: szín vertex-colorba, uv/extra attr eldobva */
+        geo.groups=[];
+        for(const a of Object.keys(geo.attributes))
+          if(a!=="position"&&a!=="normal")geo.deleteAttribute(a);
+        const n=geo.attributes.position.count;
+        const col=new Float32Array(n*3),c=o.material.color;
+        for(let i=0;i<n;i++){col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;}
+        geo.setAttribute("color",new THREE.BufferAttribute(col,3));
+      }
       geos.push(geo);
     }
     let merged=null;
@@ -24297,13 +24762,20 @@ function mergeStaticEnv(){
     m.castShadow=first.castShadow;m.receiveShadow=first.receiveShadow;
     m.frustumCulled=first.frustumCulled;
     m.matrixAutoUpdate=false;
+    if(_mobAM2){merged.computeBoundingSphere();const bs=merged.boundingSphere;
+      if(bs&&bs.radius<420){ /* ATLAS-MERGE: merged env is távolság-cullolt */
+        m.userData.chunkCenter={x:bs.center.x,y:bs.center.y,z:bs.center.z};
+        m.userData.chunkRadius=bs.radius;m.userData.maxDist=1400;
+        perf29RegisterChunk(m);}}
     envGroup.add(m);
     for(const o of g.items)o.removeFromParent();
     mergedMeshes+=g.items.length;intoMeshes++;
+    if(g.bake)bakeGroups++;if(g.pool)poolGroups++;
     mergedTris+=merged.attributes.position.count/3;
   }
   envStats.staticMerged={enabled:true,scanned:scanned,skipped:skipped,
     mergedMeshes:mergedMeshes,intoMeshes:intoMeshes,
+    bakeGroups:bakeGroups,poolGroups:poolGroups,
     mergedTris:Math.round(mergedTris),failedGroups:failed,
     camColliders:camColliders.length};
 }
@@ -27403,13 +27875,13 @@ function updateCarLOD(dt){
       requestAIHigh(v); /* előmelegítés: váltáskor már kész legyen */
     setAIHigh(v,want);
     /* P0 mobil: árnyék-caster csak 3 legközelebbi AI, távoli AI részletei rejtve */
-    const shadowOn=r.dist<=(IS_MOBILE?90:CAR_LOD.shadowOffDist)&&(!IS_MOBILE||rank<3);
+    const shadowOn=r.dist<=(IS_MOBILE?75:CAR_LOD.shadowOffDist)&&(!IS_MOBILE||rank<3); /* LOD2: caster-vágás */
     if(L.shadowOn!==shadowOn){
       L.shadowOn=shadowOn;
       const active=L.isHigh?L.highGroup:L.lodGroup;
       if(active)active.traverse(o=>{if(o.isMesh)o.castShadow=shadowOn;});
     }
-    v.group.visible=r.dist<=(IS_MOBILE?700:CAR_LOD.hideDist);
+    v.group.visible=r.dist<=(IS_MOBILE?550:CAR_LOD.hideDist); /* LOD2: impostor 185-550 m */
     if(IS_MOBILE){
       const far=r.dist>140;
       if(L._farState!==far){L._farState=far;
@@ -27437,6 +27909,7 @@ window.__apexCarLOD={
       else{lodAI++;carTris+=L.lodTris;}
     }
     return {highAI:highAI,lodAI:lodAI,
+      lod2AI:(typeof window!=="undefined"&&window.__apexLod2)?window.__apexLod2.stats().aiImpostor:0,
       playerTris:(cfg.glb&&cfg.glb.stats)?cfg.glb.stats.triangles:null,
       aiCarTrisVisible:carTris,
       frameTris:renderer.info.render.triangles,
@@ -28302,10 +28775,10 @@ const APEX_LIGHT_PRESETS = {
      nap ~10°-on a skyline felett, magenta/cián neon az autót
      oldalról festi, türkiz víz-bounce jobbról, rózsaszín felhő. */
   "miami-golden": _preset({
-    skyTop: _C(0x2b3a6e), skyMid: _C(0xff7a4d), skyBot: _C(0xffc98a),
+    skyTop: _C(0x2b3a6e), skyMid: _C(0xff7a4d), skyBot: _C(0xffd9a8),
     sunDir: [0.866, 0.178, -0.467], sunCol: _C(0xff9a3c),
-    cloudLit: _C(0xffc4d6), cloudShadow: _C(0x7a5a72), cloudBase: 0.48,
-    fogCol: _C(0xe8a878), fogDensity: 0.00062,
+    cloudLit: _C(0xffc4d6), cloudShadow: _C(0x7a5a72), cloudBase: 0.42,
+    fogCol: _C(0xe8a878), fogDensity: 0.00054, /* APEX-POLISHED80-VISTA: Miami köd ritkább, skyline/marina olvashatóbb */
     sunColor: _C(0xff8f4d), sunI: 3.60, shadowBias: 0.06,
     hemiSky: _C(0x8fb4d8), hemiGround: _C(0x5a4638), hemiI: 0.34,
     fillColor: _C(0xff9ec4), fillI: 0.16,
@@ -28332,15 +28805,15 @@ const APEX_LIGHT_PRESETS = {
   "singapore-night": _preset({
     skyTop: _C(0x0a1830), skyMid: _C(0x16305a), skyBot: _C(0x2e4d78),
     sunDir: [-0.439, 0.827, -0.351], sunCol: _C(0xcfe4ff),
-    cloudLit: _C(0x2a4060), cloudShadow: _C(0x0c1626), cloudBase: 0.18,
-    fogCol: _C(0x16283f), fogDensity: 0.00082,
+    cloudLit: _C(0x2a4060), cloudShadow: _C(0x0c1626), cloudBase: 0.14,
+    fogCol: _C(0x16283f), fogDensity: 0.00072, /* APEX-POLISHED80-VISTA: SG köd ritkább, vista 500 m-en 84% -> 88% */
     sunColor: _C(0xaecdf2), sunI: 0.42, shadowBias: 0.04,
     hemiSky: _C(0x4a6ea6), hemiGround: _C(0x1c2634), hemiI: 0.42,
     fillColor: _C(0xffc46b), fillI: 0.14,
     exposure: 1.46, bloomS: 0.50, bloomR: 0.52, bloomT: 1.08,
     sat: 1.10, contrast: 1.00, lift: 0.008, vig: 0.12,
     roadRough: 0.20, roadEnv: 1.40, roadColor: _C(0x8d9aa8), kerbRough: 0.30,
-    starOpacity: 0.35,
+    starOpacity: 0.45,
     bounceColor: _C(0x8a6a42), bounceI: 0.34,          // meleg városfény a talajról
     rimColor: _C(0xcfe8ff), rimI: 0.38,
     neonAColor: _C(0xffc46b), neonAI: 0.36,
@@ -29368,7 +29841,7 @@ addEventListener("keydown",e=>{
     if(e.code==="KeyE")toggleDRS();
     if(e.code==="KeyB")tryPit();
     if(e.code==="KeyR")resetToTrack();
-    if(e.code==="KeyT"){const tb=$("telebox"),tw=$("tower");const cur=tb.style.display!=="none";tb.style.display=cur?"none":"";tw.style.display=cur?"none":"";toast(cur?"TELEMETRIA KI":"TELEMETRIA BE",1200);}
+    if(e.code==="KeyT"){const tb=$("telebox"),tw=$("tower");const cur=tb.style.display!=="none"&&getComputedStyle(tb).display!=="none";tb.style.display=cur?"none":"block";tb.classList.toggle("on",!cur);tw.style.display=cur?"none":"";toast(cur?"TELEMETRIA KI":"TELEMETRIA BE",1200);}
     if(e.code==="KeyM"){AudioSys.muted=!AudioSys.muted;toast(AudioSys.muted?"NÉMÍTVA":"HANG BE",1000);}
     if(e.code==="KeyP"||e.code==="Escape")pauseRace(true);
   }else if(mode==="pause"&&(e.code==="KeyP"||e.code==="Escape"))pauseRace(false);
@@ -32635,6 +33108,7 @@ function animate(){
   try{windLines.update(dt,{cameraPos:camera.position,vel:player?player.vel:null,heading:player?player.heading:0,kmh:player?player.kmh:0,vr:player?player.vr:0,boosting:!!(player&&player.boosting),shock:!!(player&&player.shockT>0),camMode,weather:cfg.weather,quality:cfg.quality,lowFx:cinematicLow,active:mode!=="menu"&&!!player,aspect:innerWidth/innerHeight});}catch(e){}
   updateCarLOD(dt);
   updateChunkCulling(dt); // sprint40/29
+  if(typeof apexLod2Update==="function")apexLod2Update(dt); // LOD2/impostor mobil
   renderer.info.reset();
   if(!PERF29.enabled)renderer.shadowMap.needsUpdate=true;
   if(cfg.weather!=="snow")asphaltWD.update(dt,{traffic:mode==="race"?1:.35});
