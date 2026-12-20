@@ -1228,6 +1228,17 @@ body.lowq #hud .hudbox{
 @media(max-width:820px),(max-height:480px){
   #hud #banner{transform:translateX(-50%)}
 }
+
+/* APEX-ITER-HUDRADIO — radio fixen a minimap alatt, minimap nem ugral
+   (elrejteskor a visszaugro minimap fedte a meg attuno radiot) */
+#hud #radio{top:calc(var(--g) + env(safe-area-inset-top,0px) +
+  clamp(50px,7.7vw,106px) + 26px)}
+#hud #radio.show ~ #minimap{top:calc(var(--g) +
+  env(safe-area-inset-top,0px))}
+@media(max-width:820px),(max-height:480px){
+  #hud #radio.show ~ #bc-flag{top:calc(var(--g) +
+    env(safe-area-inset-top,0px) + 138px)}
+}
 </style>
 </head>
 <body>
@@ -4380,6 +4391,7 @@ const cfg={spring:165,camber:-3.4,steerSens:1,deadzone:0,ffb:.78,car:"gt3",weath
 const RIVALS=[["K. Piastri",0x2a6df4,0xffd400,"NORDWALD"],["L. Moretti",0xd40000,0xffffff,"ROSSO CORSA"],["M. Costa",0x00a651,0x10141a,"VERDE"],["T. Keller",0xff8a00,0x14202e,"ALPENRING"],["A. Beinder",0x7a3cff,0x37c8e0,"MIRAGE"],["J. Terama",0xffd400,0xc8102e,"SOLARIS"],["R. Gork",0x00b8c8,0xffffff,"LAGUNA"],["C. Jeffen",0xe8e4da,0x2a6df4,"ARGENT"],["J. Martin",0x222831,0xffb400,"NOIR GT"],["G. Judge",0x8a5a2b,0xf2e4c8,"HERITAGE"],["S. Nionza",0xff4fa3,0x10141a,"SAKURA"]];
 
 /* ================= Renderer / jelenet ================= */
+const _next9Part=k=>{try{const q=new URLSearchParams(location.search).get("nonext9");if(!q)return true;if(q==="1"||q==="all")return false;return q.split(",").indexOf(k)<0;}catch(e){return true;}};const _next9Low=()=>_next9Part("tri")&&(IS_MOBILE||(typeof cfg!=="undefined"&&cfg.quality==="low")); /* APEX-NEXT9 */
 const IS_MOBILE=(()=>{try{return matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints>0&&(Math.min(screen.width,screen.height)<1100||/Android|iPhone|iPad/i.test(navigator.userAgent));}catch(e){return false;}})();
 window.__apexMobile=IS_MOBILE;
 /* APEX-P0PERF: kill switch ?nop0perf=1. Mobilon a quality AZONNAL
@@ -5973,7 +5985,7 @@ function buildDesertHighway(def){
   /* sziklatömbök + törmelék a falak tövében / padka mögött */
   const boulders=scatter(Math.round(360*QS),17,130,15.5);
   boulders.forEach(t=>{t.base=1.1+r()*4.6;});
-  chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,2),.42,721), /* APEX-ITER-BLOB boulder */
+  chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,_next9Low()?1:2) /* APEX-NEXT9 blob */,.42,721), /* APEX-ITER-BLOB boulder */
     rockMat,boulders,(t,i,m)=>{
       dummy.position.set(t.x,t.y+t.base*.34,t.z);
       dummy.rotation.set((r()-.5)*.3,t.rot,(r()-.5)*.3);
@@ -8558,7 +8570,7 @@ function palmFrondTex(seed){
   },1,1);
 }
 function palmFrondGeo(wd,ht){
-  const g=new THREE.PlaneGeometry(wd,ht,14,5);
+  const g=new THREE.PlaneGeometry(wd,ht,_next9Low()?9:14,_next9Low()?3:5); /* APEX-NEXT9 frond */
   const fp=g.attributes.position;
   for(let vi=0;vi<fp.count;vi++){
     const fx=fp.getX(vi), fy=fp.getY(vi), t=fx/wd+.5;
@@ -12818,7 +12830,7 @@ function miamiPalmRowsV2(rows){
   const curve=new THREE.QuadraticBezierCurve3(
     new THREE.Vector3(0,0,0),new THREE.Vector3(.18,3.9,0),
     new THREE.Vector3(crownX,crownY,0));
-  const trunkGeo=new THREE.TubeGeometry(curve,10,.21,9,false);
+  const trunkGeo=new THREE.TubeGeometry(curve,_next9Low()?7:10,.21,_next9Low()?7:9,false); /* APEX-NEXT9 trunk */
   const barkTex=canvasTex(128,256,(x,w,h)=>{
     x.fillStyle="#8a6b48";x.fillRect(0,0,w,h);
     const r=rng(2301);
@@ -12857,7 +12869,7 @@ function miamiPalmRowsV2(rows){
 
   /* kókuszfürt + száraz szoknya a korona tövében */
   const nuts=new THREE.InstancedMesh(
-    new THREE.SphereGeometry(.30,20,16),
+    new THREE.SphereGeometry(.30,_next9Low()?10:20,_next9Low()?8:16), /* APEX-NEXT9 kokusz */
     new THREE.MeshStandardMaterial({color:0x6d8f3a,roughness:.85}),N*3);
   const skirt=new THREE.InstancedMesh(
     new THREE.ConeGeometry(1.15,1.5,10,1,true),
@@ -13068,7 +13080,7 @@ function miamiMarinaV2(){
   const bulbMat=new THREE.MeshBasicMaterial({color:0xffd9a0});
   bulbMat.color.multiplyScalar(1.8);
   const bulbs=new THREE.InstancedMesh(
-    new THREE.SphereGeometry(.30,20,16),bulbMat,bulbPts.length);
+    new THREE.SphereGeometry(.30,_next9Low()?10:20,_next9Low()?8:16),bulbMat,bulbPts.length) /* APEX-NEXT9 bulb */;
   bulbPts.forEach(([px,py,pz],i)=>{dummy.position.set(px,py,pz);
     dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
     dummy.updateMatrix();bulbs.setMatrixAt(i,dummy.matrix);});
@@ -15364,7 +15376,7 @@ function createSuzukaFestivalRow60(THREE,deps,opts){
   const bulbMat=new THREE.MeshBasicMaterial({color:0xffd9a0});
   bulbMat.color.multiplyScalar(1.65);
   const bulbs=new THREE.InstancedMesh(
-    new THREE.SphereGeometry(.21,20,16),bulbMat,bulbPts.length);
+    new THREE.SphereGeometry(.21,_next9Low()?10:20,_next9Low()?8:16),bulbMat,bulbPts.length) /* APEX-NEXT9 */;
   const bulbCols=[0xffd9a0,0xffb4cc,0x9fe8ff,0xb4ffc8];
   bulbPts.forEach((p,i)=>{dummy.position.set(p.x,p.y-.28,p.z);
     dummy.quaternion.identity();dummy.scale.set(1,1.25,1);
@@ -16836,7 +16848,7 @@ function buildCityDensityPatch(def,kind,dens,night,landmarkAnchors){
         (t,j,m)=>{dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.yaw,0);
           dummy.scale.set(1,1,1);dummy.updateMatrix();m.setMatrixAt(j,dummy.matrix);},
         {shadow:false,pad:10,cell:430,name:"planters"});
-      chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,2),.38,0x91a7),
+      chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,_next9Low()?1:2) /* APEX-NEXT9 blob */,.38,0x91a7),
         foliageMat(leafTex,.95,0,"blob"), /* APEX-ITER-BLOB planterShrubs */
         shrubs,(t,j,m)=>{dummy.position.set(t.x,t.y,t.z);
           dummy.rotation.set(0,t.rot,0);dummy.scale.set(t.sx,t.sy,t.sx);
@@ -17878,7 +17890,7 @@ function buildNeonCityPolished(def,night){
     spikes.name="neonDragonSpikes";spikes.instanceMatrix.setUsage(
       THREE.DynamicDrawUsage);dragon.add(spikes);
     const nodes=new THREE.InstancedMesh(
-      new THREE.SphereGeometry(.21,20,16),glowCyan,SEG*2);
+      new THREE.SphereGeometry(.21,_next9Low()?10:20,_next9Low()?8:16),glowCyan,SEG*2) /* APEX-NEXT9 */;
     nodes.name="neonDragonNodes";nodes.instanceMatrix.setUsage(
       THREE.DynamicDrawUsage);dragon.add(nodes);
     // szárnyak: recés membrán-textúrával, tőnél csuklózva
@@ -22311,7 +22323,7 @@ function _apexAiDetailTier(v,L,dist,rank,mobCar){
     }
   }
   const far=!!(mobCar&&dist>
-    ((typeof _envDrawMob==="function"&&_envDrawMob())?90:140));
+    ((typeof _envDrawMob==="function"&&_envDrawMob())?(_next9Part("car")&&rank>=2?62:90):140)); /* APEX-NEXT9 AI far */
   const key=tier+"/"+(far?1:0);
   if(L._detailV2Root===root&&L._detailV2Key===key)return;
   const c=_apexAiDetailClassify(v,root,root===L.lodGroup);
@@ -23392,7 +23404,7 @@ function buildDesertRocks(def){
   near.forEach(t=>{t.base=3.2+r()*5.5;t.lean=(r()-.5)*.22;});
   for(let v=0;v<3;v++){
     const sub=near.filter((t,i)=>i%3===v);
-    chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,2),.42,700+v), /* APEX-ITER-BLOB boulder2 */
+    chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,_next9Low()?1:2) /* APEX-NEXT9 blob */,.42,700+v), /* APEX-ITER-BLOB boulder2 */
       rockMat,sub,fill,{pad:26,cell:520,name:"desertRocks"});
   }
   /* mesák: távolabbi, lapos tetejű tömbök */
@@ -23515,7 +23527,7 @@ function buildSakuraDense(){
   const blobMat=new THREE.MeshStandardMaterial({color:0xffffff,map:blossomTex,
     alphaTest:.30,alphaToCoverage:MSAA_SAMPLES>0,side:THREE.DoubleSide,
     roughness:.92,flatShading:false,emissive:0x8a3a5c,emissiveIntensity:.22}); /* APEX-POLISHED80-BIOMES2: sakura-lomb alkonyban sem szürkül el */
-  chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,2),.30,0x5a41), /* APEX-ITER-BLOB sakura */
+  chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,_next9Low()?1:2) /* APEX-NEXT9 blob */,.30,0x5a41), /* APEX-ITER-BLOB sakura */
     blobMat,blobs,
     (t,i,m)=>{dummy.position.set(t.x,t.y,t.z);
       dummy.rotation.set(0,t.rot,0);
@@ -26357,7 +26369,15 @@ function apexNext8Gate(){
   return st;
 }
 
-function buildEnvironment(){
+let _envBuildGen=0; /* APEX-NEXT9 async env */
+async function _envYield(gen,label){
+  if(!_next9Part("async"))return;
+  if(typeof envStats!=="undefined"&&envStats)envStats.buildStage=label;
+  await apexYield();
+  if(gen!==_envBuildGen)throw Object.assign(new Error("env stale"),{_apexEnvStale:true});
+}
+async function buildEnvironment(){ /* APEX-NEXT9 async */
+  const _gen=++_envBuildGen;
   perf29ResetChunks();perf29ForceShadow(); // sprint40/29
   asphaltWD.setRoadWidth(ROAD_W);
   cinematicAnims.length=0;
@@ -26652,6 +26672,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
   }else{
     buildCityEnv(def,kind);
   }
+  await _envYield(_gen,"city/nature"); /* APEX-NEXT9 */
   if(def.id==="le-mans")buildLeMansCinematic(clearZones);
   if(def.id==="suzuka")buildSuzukaCinematic(clearZones);
   if(def.id==="hungaroring")buildHungaroringCinematic(clearZones);
@@ -26686,7 +26707,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
       tireList.push({x:samples[i].x+sides[i].x*off,
         y:samples[i].y+.19+hgt*.37+bankY(i,off),z:samples[i].z+sides[i].z*off,
         c:(i/8+hgt+row)%2?0xe8ecee:0xc8102e});}}
-  chunkedInst(new THREE.CylinderGeometry(.38,.38,.34,32),
+  chunkedInst(new THREE.CylinderGeometry(.38,.38,.34,_next9Low()?14:32), /* APEX-NEXT9 tireStack */
     new THREE.MeshStandardMaterial({map:tireWallTex,roughness:.92}),tireList,(t,i,m)=>{
       dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
       dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);m.setColorAt(i,col.setHex(t.c));},
@@ -26816,15 +26837,15 @@ function ridgeRing(radius,baseH,varH,color,seed){
     dummy.rotation.set(0,t.rot,0);dummy.scale.set(t.sx,t.sy,t.sx);
     dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
     m.setColorAt(i,col.setHSL(t.h,t.sat,t.li*.8));}; /* APEX-ITER-CANOPY mag */
-  inst(jitter(new THREE.IcosahedronGeometry(1,2),.34,101),
+  inst(jitter(new THREE.IcosahedronGeometry(1,_next9Low()?1:2) /* APEX-NEXT9 blob */,.34,101),
     foliageMat(leafTex,.95,0,"blob"),blobsNear,blobFill);
-  inst(jitter(new THREE.IcosahedronGeometry(1,2),.4,202),
+  inst(jitter(new THREE.IcosahedronGeometry(1,_next9Low()?1:2) /* APEX-NEXT9 blob */,.4,202),
     foliageMat(leafTex,.97,0,"blob"),blobsMid,blobFill,false);
-  inst(jitter(new THREE.IcosahedronGeometry(1,2),.46,606), /* APEX-ITER-BLOB */
+  inst(jitter(new THREE.IcosahedronGeometry(1,_next9Low()?1:2) /* APEX-NEXT9 blob */,.46,606), /* APEX-ITER-BLOB */
     foliageMat(leafTex,.97,0,"blob"),blobsFar,blobFill,false);
   inst(jitter(new THREE.ConeGeometry(1,1,26,4),.2,303),
     foliageMat(needleTex,.97,0,"needle"),pineLayers,blobFill,false);
-  inst(jitter(new THREE.IcosahedronGeometry(1,2),.36,404),
+  inst(jitter(new THREE.IcosahedronGeometry(1,_next9Low()?1:2) /* APEX-NEXT9 blob */,.36,404),
     foliageMat(leafTex,.95,0,"blob"),poplars,blobFill);
   // Bokrok/sövénycsomók a pálya közelében
   const bushes=[];
@@ -26837,7 +26858,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
     bushes.push({x:px,y:samples[idx].y+.42,z:pz,sx:.9+tr()*1.5,sy:.55+tr()*.65,
       rot:tr()*6.28,h:.27+tr()*.07,sat:.42+tr()*.2,li:.11+tr()*.09});
   }
-  inst(jitter(new THREE.IcosahedronGeometry(1,2),.42,505),
+  inst(jitter(new THREE.IcosahedronGeometry(1,_next9Low()?1:2) /* APEX-NEXT9 blob */,.42,505),
     foliageMat(leafTex,.97,0,"blob"),bushes,blobFill);
   // 03-segments: lombkorona-kártyák + aljnövényzet (közeli sűrítés, LOD-súlyozva:
   // tier0 blobonként 10, távoli blobonként 3, nyárfa 8, bokor 6 kártya)
@@ -27016,7 +27037,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
         z:samples[i].z+sides[i].z*sgn*off,yaw:Math.atan2(tangents[i].x,tangents[i].z),
         len:segLen*5*1.06,h:.28+fr()*.06,sat:.4+fr()*.2,li:.10+fr()*.07});
     }
-    chunkedInst(new THREE.IcosahedronGeometry(1,2),foliageMat(hedgeTex,.97,0,"hedge"),hedges,
+    chunkedInst(new THREE.IcosahedronGeometry(1,_next9Low()?1:2),foliageMat(hedgeTex /* APEX-NEXT9 hedge */,.97,0,"hedge"),hedges,
       (t,i,m)=>{dummy.position.set(t.x,t.y,t.z);
         dummy.rotation.set(0,t.yaw,0);dummy.scale.set(1.2,.78,t.len/2);
         dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
@@ -27338,7 +27359,9 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
     });
     envStats.lowSimplify={scanned:scanned2,hidden};
   }
+await _envYield(_gen,"pre-merge"); /* APEX-NEXT9 */
 mergeStaticEnv();
+await _envYield(_gen,"post-merge"); /* APEX-NEXT9 */
 if(typeof apexMiamiDrawEnv==="function")try{apexMiamiDrawEnv();}catch(e){console.warn("miamiDraw env",e);}
 if(typeof apexSectorMega==="function")try{apexSectorMega();}catch(e){console.warn("sectorMega",e);} /* APEX-SECTOR-MEGA */
 if(typeof apexInstTrans==="function")try{apexInstTrans();}catch(e){console.warn("instTrans",e);} /* APEX-INST-TRANS */
@@ -27347,6 +27370,7 @@ if(typeof apexEnvDraw3==="function")try{apexEnvDraw3();}catch(e){console.warn("e
 if(typeof apexEnvDraw4Inst==="function")try{apexEnvDraw4Inst();}catch(e){console.warn("envDraw4",e);} /* APEX-ENV-DRAW4 */
 if(typeof apexCarEnvMerge6Env==="function")try{apexCarEnvMerge6Env();}catch(e){console.warn("carEnvMerge6",e);} /* APEX-CAR-ENV-MERGE6 */
 if(typeof apexNext8Gate==="function")try{apexNext8Gate();}catch(e){console.warn("next8Gate",e);} /* APEX-NEXT8 */
+await _envYield(_gen,"gates-done"); /* APEX-NEXT9 */
 
 }
 /* ===== Statikus környezet-merge (2026-12-19, kapu: draw call) =====
@@ -29024,15 +29048,15 @@ function mergeStaticEnv(){
 }
 
 window.__apexEnvBuilt=false;
-if(!new URLSearchParams(location.search).get("track")&&!IS_MOBILE&&cfg.quality!=="low"){buildEnvironment();collectCamColliders();window.__apexEnvBuilt=true;} /* P0 menu elobb, env kesobb low/mobilon */
-function selectTrack(id,keepWeather){
+if(!new URLSearchParams(location.search).get("track")&&!IS_MOBILE&&cfg.quality!=="low"){buildEnvironment().then(()=>{collectCamColliders();window.__apexEnvBuilt=true;}).catch(e=>{if(!e._apexEnvStale)console.warn("env boot",e);});} /* APEX-NEXT9 async boot */
+async function selectTrack(id,keepWeather){ /* APEX-NEXT9 */
   const def=ALL_TRACKS.find(t=>t.id===id)||APEX_ALPEN;
   buildTrackGeometry(def);
   if(!keepWeather){
     cfg.weather=trackWeather(def);
     const sel=$("sel-weather");if(sel)sel.value=cfg.weather;
   }
-  buildEnvironment();window.__apexEnvBuilt=true;
+  await buildEnvironment();window.__apexEnvBuilt=true; /* APEX-NEXT9 */
   collectCamColliders();
   applyWeather(cfg.weather);
   mapBounds=null;
@@ -31518,7 +31542,7 @@ function apexFetchAbortAll(){
   return n;
 }
 function apexYield(){ /* APEX-NEXT8B env/fetch yield: UI nem fagy betolteskor */
-  if(_next8FetchOff())return Promise.resolve();
+  try{if(_next8FetchOff())return Promise.resolve();}catch(e){} /* APEX-NEXT9 TDZ-safe */
   if(typeof scheduler!=="undefined"&&scheduler.yield)return scheduler.yield();
   return new Promise(r=>setTimeout(r,0));
 }
@@ -33455,7 +33479,7 @@ function createApexLightGI(ctx) {
     setCol(u.uFogCol.value, P.fogCol);
     u.sunDir.value.set(P.sunDir[0], P.sunDir[1], P.sunDir[2]).normalize();
     u.uCloudBase = P.cloudBase;
-    u.uCloudCover.value = (ctx.getQuality && ctx.getQuality() === "low") ? 0 : P.cloudBase;
+    u.uCloudCover.value = (ctx.getQuality && ctx.getQuality() === "low") ? P.cloudBase*.7 : P.cloudBase; /* APEX-ITER-SKY3: low-on sem 0 a felho */
     setCol(ctx.sun.color, P.sunColor); ctx.sun.intensity = P.sunI;
     ctx.sun.shadow.normalBias = P.shadowBias;
     setCol(ctx.hemi.color, P.hemiSky); setCol(ctx.hemi.groundColor, P.hemiGround);
@@ -36602,7 +36626,7 @@ function buildTrackCards(){
       "<b>"+t.name+"</b><small>"+t.city+", "+t.country+" · "+t.series+
       "<br>"+t.length_km.toFixed(3).replace(".",",")+" km · "+t.corners+" kanyar · "+t.type+
       " · "+t.time_of_day+"<br>"+t.environment+"</small>";
-    b.onclick=()=>{selectTrack(t.id);buildTrackCards();
+    b.onclick=()=>{selectTrack(t.id).catch(e=>{if(!e._apexEnvStale)console.warn("selectTrack",e);});buildTrackCards(); /* APEX-NEXT9 */
       if(mode==="menu")buildShowcase();};
     grid.appendChild(b);
   }
@@ -36645,7 +36669,7 @@ function syncCfg(){
       /* p0-texture: env-textúrák új plafonnal; verseny közben nem építünk
          újra (a következő pályaválasztásnál lép életbe). A globális PBR és
          a livery mérete újraindításkor vált. */
-      if(mode==="menu"){buildEnvironment();collectCamColliders();}}}));
+      if(mode==="menu"){buildEnvironment().then(()=>collectCamColliders()).catch(e=>{if(!e._apexEnvStale)console.warn("env quality",e);});}}})); /* APEX-NEXT9 */
 function showAssetError(msg){
   console.error(msg);
   for(const id of["asset-error","garage-error"]){const e=$(id);e.textContent=msg;e.classList.add("on");}
@@ -36814,7 +36838,7 @@ async function startRace(opts){
   await Promise.race([new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))),new Promise(r=>setTimeout(r,120))]); /* APEX-ITER-SKY boot: RAF-allaskor sem ragad be a rajt */
   raceGateUI(null);
   try{ /* APEX-P0-LOAD2-FAILSAFE build hiba != halott kepernyo */
-    if(!window.__apexEnvBuilt){selectTrack(currentTrack.id,true);window.__apexEnvBuilt=true;}
+    if(!window.__apexEnvBuilt){await selectTrack(currentTrack.id,true);} /* APEX-NEXT9 */
     buildRace();
   }catch(_buildErr){
     console.error("APEX-P0-LOAD2 build hiba, builtin ujraproba:",_buildErr);
@@ -36822,7 +36846,7 @@ async function startRace(opts){
       cfg.builtinExplicit=true;_raceGateToken++;
       try{_heapDropPlayer();}catch(e){}
       cfg.aiPool=null;window.__apexEnvBuilt=false;
-      try{selectTrack(currentTrack.id,true);window.__apexEnvBuilt=true;buildRace();}
+      try{await selectTrack(currentTrack.id,true);buildRace();} /* APEX-NEXT9 */
       catch(_e2){console.error("APEX-P0-LOAD2 builtin build is hiba:",_e2);
         $("hud").classList.remove("on");mode="menu";show("scr-menu");
         if(typeof showAssetError==="function")showAssetError("Pálya betöltési hiba: "+(_e2&&_e2.message||_e2)+" — próbáld újra, vagy válassz másik pályát.");
@@ -37842,7 +37866,7 @@ if(IS_MOBILE){cfg.quality="low";const _sq=$("sel-quality");if(_sq)_sq.value="low
 setupComposer();
 {const q=new URLSearchParams(location.search);
  if(q.get("quality")&&!IS_MOBILE){cfg.quality=q.get("quality");$("sel-quality").value=cfg.quality;}
- if(q.get("track"))selectTrack(q.get("track"),!!q.get("weather"));
+ if(q.get("track"))selectTrack(q.get("track"),!!q.get("weather")).catch(e=>{if(!e._apexEnvStale)console.warn("selectTrack boot",e);}); /* APEX-NEXT9 stale-catch */
  if(q.get("weather")){cfg.weather=q.get("weather");$("sel-weather").value=cfg.weather;}
  if(q.get("car")&&CARS[q.get("car")])cfg.car=q.get("car");
  if(q.get("f1"))loadF1Model(q.get("f1"));

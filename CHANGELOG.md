@@ -1,5 +1,28 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — HUD: csapatrádió a minimap alatt, átfedés nélkül
+
+- A csapatrádió nem a minimap helyén áll többé: fixen a minimap
+  alatt jelenik meg, a minimap nem ugrál, elrejtésekor az áttűnő
+  rádió és a minimap nem fedik egymást — minden pályán.
+- Teszt: screenshot Hungaroring/Monaco/Singapore előtte/utána +
+  crop, konzolhiba 0. Rádió y 6→82 px, minimap y 6 (rés 7 px),
+  átfedés 0 px². Forrás-census külön: 3 785 629 / 2 261 004 /
+  3 212 511 tri; renderelt/frame 2 169 848 / 2 053 190 /
+  2 346 676 tri (low, 640×360).
+
+## 2026-12-20 — Égbolt: felhők low minőségben is + rajt-RAF fallback
+
+- Az ég nem lapos gradiens többé: low minőségben a felhőfedettség
+  nem 0, alacsonyabb felhő-küszöb, korábbi horizont-fade, cirrus
+  low-on is, gyengébb ködmosás a felhőkön — minden pályán.
+- A rajt nem ragad be, ha a requestAnimationFrame áll (120 ms
+  timeout-fallback a dupla-RAF várakozásra).
+- Teszt: screenshot Hungaroring/Monaco/Singapore előtte/utána +
+  crop, konzolhiba 0. Ég-crop átlagfény Hungaroring 80,0→93,0.
+  Forrás-census külön: 3 785 629 / 2 261 004 / 2 794 313 tri;
+  renderelt/frame 2 169 848 / 2 053 190 / 1 950 692 tri (low, 640×360).
+
 ## 2026-12-20 — Kontaktárnyék: nem fekete trapéz többé
 
 - Az autók alatti éles, tiszta fekete trapéz megszűnt: a kontakt-

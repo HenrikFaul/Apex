@@ -2195,3 +2195,69 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Meres Miami low builtin qa-light: baseline 316 draw (QA sav) / census 320; gate v1 census 315 frame median 321; cull-kapuval censusFrustum 295 draw (env 192, auto 103), frame min/median/p95 298/301/335 (arnyek-frame), tri median 1,703M, heap 33,5-45,2 MB, konzolhiba 0. Census-cel <300 elerve, frame-median 301 hatareset, tri-cel <1,5M NINCS elerve (geoseg tri-noves).
 - Drive qa-drive smoke Hungaroring: falutkozes 0 mindharom fazisban, egyenes drift 0,004 m, steer bal 0,143 jobb 0,186, konzolhiba 0; SwiftShader frame-cel miatt inconclusive (gas-kapu fail a keves frame miatt).
 - Screenshot: screenshots/next8-miami.png (qa-out2; qa-out3 screenshot timeout).
+
+## Iteráció 2026-12-20 14:35 CET — égbolt/felhő láthatóság + rajt-RAF fallback (kapu 2. pont)
+- Hiány: lapos, felhőtlen ég minden pályán. Gyökérokok: (1) a lightGI
+  applyState low minőségben 0-ra állította az uCloudCover-t; (2) a
+  felhő-küszöb ct=0,72−0,42·cover túl magas volt; (3) a dens
+  horizont-fade (0,02–0,22) a chase-kamera ég-sávjában elnyomta a
+  felhőt; (4) cirrus low-on ki volt kapcsolva; (5) a fogAmt a felhők
+  után mosott. Plusz boot-hiba: startRace dupla-RAF-ra várt fallback
+  nélkül — RAF-álláskor (háttérfül/teszt) a rajt örökre beragadt.
+- Javítás (közös rendszer): APEX-ITER-SKY/SKY2/SKY3 — low cover
+  0→cloudBase·0,7, ct 0,56−0,38·cover, horizont-fade 0,008–0,10,
+  cirrus low-on is, fogAmt 0,55/0,34→0,42/0,26, dens-keverés 0,92,
+  uCloudBase 0,34→0,52; startRace RAF-várakozás 120 ms timeouttal.
+  Patch: hidden_files/iter-sky-apply.py (+SKY2/SKY3 inline).
+- Teszt: screenshot-kapu 640×360 low Hungaroring (zöld) / Monaco
+  (városi) / Singapore (éjszakai) előtte/utána: iter-sky-{before,
+  after3}-*.png + iter-sky-crop-compare.png. Konzolhiba/pageerror/
+  failedReq 0/0/0 minden körben. Ég-crop (180,0–460,90) átlagfény:
+  Hungaroring 80,0→93,0 (szórás 45,7→46,9), Monaco 105,1→105,2,
+  Singapore 66,3→66,3. Crop: üres gradiens helyett lágy felhősávok.
+- Geometria (külön jelentve, shader-kör, geometria változatlan):
+  forrás-asset — játékosautó 233 759 → 935 036 tri (cél ≥2M/autó,
+  ~2,1× hiány); jelenet-census (low, start) Hungaroring 3 785 629,
+  Monaco 2 261 004, Singapore 2 794 313 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta). Renderelt
+  tri/frame (low, 640×360, pixelRatio 1): 2 169 848/422 draw,
+  2 053 190/481, 1 950 692/470.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 6,5→7,
+  anyagok 6,5, mezőny/kamera 6, HUD 6, geometria-sűrűség 4.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10), hósapka
+  láthatósága, Singapore túlvilágított mezőny (fehér kiégés).
+- Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 14:31 CET — csapatrádió/minimap átfedés (kapu 5. pont)
+- Hiány: a csapatrádió a minimap helyén állt; megjelenéskor a minimap
+  leugrott, elrejtésekor azonnal visszaugrott, miközben a rádió 0,25 s
+  alatt tűnt el — a két doboz egymást fedte (Singapore kapu-kép:
+  „CSAPAT…" a minimap alatt). Determinisztikusan reprodukálva:
+  rádió kényszerített show majd hide, screenshot az áttűnés alatt.
+- Javítás (közös rendszer, minden pálya): APEX-ITER-HUDRADIO — rádió
+  fixen a minimap alatt (top = --g + clamp(50px,7.7vw,106px) + 26px),
+  a minimap soha nem mozdul, bc-flag kis képernyőn rádió esetén a
+  rádió alá kerül (top --g+138px). Patch:
+  hidden_files/iter-hudradio-apply.py.
+- Teszt: screenshot-kapu 640×360 low Hungaroring (zöld) / Monaco
+  (városi) / Singapore (éjszakai) előtte/utána:
+  iter-hudradio-{before,after}-*.png + iter-hudradio-crop-compare.png.
+  Konzolhiba/pageerror/failedReq 0/0/0 mindkét körben. Rádió-rect
+  y 6→82 (minimap y 6, h 69, rés 7 px), átfedés show-állapotban
+  0 px² mindhárom pályán; áttűnés-crop: előtte fedés, utána tiszta.
+- Geometria (külön jelentve, CSS-kör, geometria változatlan):
+  forrás-asset — játékosautó 233 759 → 935 036 tri (cél ≥2M/autó,
+  ~2,1× hiány); jelenet-census (low, start, before-kör)
+  Hungaroring 3 785 629 / Monaco 2 261 004 / Singapore 3 212 511 tri
+  (cél milliárdos forrás-assetkönyvtár — nagyságrendekkel alatta;
+  after-kör Monaco/Singapore censusában pályaváltási maradvány).
+  Renderelt tri/frame (low, 640×360, pixelRatio 1): 2 169 848/422
+  draw, 2 053 190/481, 2 346 676/454.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7, anyagok 6,5,
+  mezőny/kamera 6, HUD 6→6,5, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10), hósapka
+  láthatósága, Singapore túlvilágított mezőny (fehér kiégés),
+  minimap-címke csonkolása („MARINA BAY S…", „CIRCUIT DE M…").
+- Godot ág nem változott, újraexport nem kellett.
