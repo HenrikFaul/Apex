@@ -2571,3 +2571,36 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Wall/Suzuka (APEX-NEXT11WALL, kill ?nonext11wall=1): __apexWall stats hook stepPlayer-ből, Suzuka tükörlap bake-kizárás + élő render-target hátrakamera cockpitban, HUD takarásmérés __apexHud11 + kis viewport CSS, vista anchor ferris/torii .14→.10 sakura .03→.012. Node teszt ALL PASS; böngészős wall/Suzuka probe ebben a körben nem futott (terhelés), nem bizonyított.
 - Integrációs ütközés javítva: _n11Part névütközés sgdraw/wall között (wall → _n11wPart), node --check OK.
 - Forrás-asset játékosautó 935036 tri cél>=2M; renderelt tri fent külön. Nem cinematic kész, telefonon hosszú játékra nem biztonságos.
+
+## Iteráció 2026-12-20 19:xx CET — reklámtábla-atlasz (kapu 6. pont / draw)
+- Hiány: boards+boardBacks 10 márka × 2 típus külön anyaga chunkolva
+  26/28/18 látható draw volt (Hungaroring/Miami/Singapore, low),
+  összes draw 307/406/330 — mind a <300 mobilkapu felett.
+- Javítás (közös rendszer, minden pálya): APEX-ITER-BOARDATLAS —
+  big/low atlasz (ugyanaz a canvas-pixelmennyiség, márkánként egy sor)
+  + merged quad-mesh elöl/hátul = 4 draw; hátoldal továbbra is
+  olvasható (nem tükrözött), kamera-proxy AABB-k megőrizve
+  (userData.camProxyList), kill: ?noboardatlas=1.
+  Patch: hidden_files/iter-boardatlas-apply.py, node --check OK.
+- Teszt: screenshot-kapu 640×360 low Hungaroring (zöld) / Miami
+  (városi) / Singapore (éjszakai) előtte/utána:
+  iter-boardatlas-{before,after}-*.png + iter-boardatlas-compare.png.
+  Konzolhiba/pageerror/failedReq 0/0/0 mindkét körben. Táblák
+  vizuálisan azonosak (Miami changedPx 0,16%; Hungaroring/Singapore
+  diff HUD/AI-időzítés). Draw 307→271 / 406→374 / 330→297:
+  Hungaroring és Singapore e harnessben <300, Miami még 374.
+- Geometria (külön jelentve, draw-kör, forrásgeometria változatlan):
+  forrás-asset — játékosautó 935 036 tri (cél ≥2M/autó, ~2,1× hiány);
+  jelenet-census (low) Hungaroring 2 511 434 / Miami 2 075 622 /
+  Singapore 2 580 676 tri (cél milliárdos forrás-assetkönyvtár —
+  nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (low, 640×360, pixelRatio 1):
+  1 080 520/271, 1 771 642/374, 1 111 382/297 (tri gyakorlatilag
+  változatlan, +0/+4/+34: az egész pálya táblái rajzolódnak).
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5,
+  anyagok 7,2, mezőny/kamera 6,5, HUD 7, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10); Miami
+  rajtrács draw 374 (Object_# 54 + merged_0 43 + unnamed 29),
+  Suzuka cockpit kitakarás.
+- Godot ág nem változott, újraexport nem kellett.

@@ -777,3 +777,10 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - Singapore GLB mobil draw 375→335, tri 1,444M→1,187M (qa-fast, konzolhiba 0); draw<300 még nincs.
 - Miami aszfalt teal/víz-hatás anyagjavítás, Miami builtin 283 draw/1,109M tri.
 - Wall stats hook, Suzuka élő tükör/HUD-mérés/vista anchor (böngészős bizonyíték hátravan).
+
+## 2026-12-20 APEX-ITER-BOARDATLAS
+- Reklámtáblák: 10 márka × 2 típus külön anyaga helyett big/low
+  atlasz + merged quad-mesh elöl/hátul (4 draw), kamera-proxy
+  megőrizve, kill ?noboardatlas=1.
+- Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána,
+  konzolhiba 0; draw 307→271 / 406→374 / 330→297 (low 640×360).

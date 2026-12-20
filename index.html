@@ -20763,6 +20763,8 @@ function collectCamColliders(){
       }
       return;
     }
+    if(o.isMesh&&o.userData&&o.userData.camProxyList){ /* APEX-ITER-BOARDATLAS */
+      for(const b of o.userData.camProxyList)camProxyBoxes.push(b);return;}
     if(!o.isMesh||o.isInstancedMesh||o.isPoints||o.isLineSegments)return;
     if(["terrain","ridge","fence","rails","palmFronds","palmTrunks"].includes(o.name))return;
     const mat=Array.isArray(o.material)?o.material[0]:o.material;
@@ -28067,6 +28069,13 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
   }
   {
     const col=new THREE.Color();
+    /* APEX-ITER-BOARDATLAS: 10 marka x 2 tipus kulon anyaga chunkolva
+       26+ lathato draw volt palyankent (boards 13-14 + boardBacks 13-14).
+       Most: big/low atlasz (ugyanaz a canvas-pixelmennyiseg, soronkent
+       egy marka) + merged quad-mesh elol es hatul = 4 draw osszesen.
+       Kill: ?noboardatlas=1 (regi chunked ut). */
+    const _baOff=/[?&]noboardatlas=1/.test(location.search);
+    if(_baOff){
     brands.forEach((b,bi)=>{
      for(const bigPass of[true,false]){
       const list=placements.filter(p=>p.brand===bi&&p.big===bigPass);
@@ -28079,8 +28088,6 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
           dummy.rotation.set(0,p.yaw,0);dummy.scale.set(p.w,p.h,1);
           dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);},
         {shadow:false,pad:18,cell:520,name:"boards"});
-      // Hátoldal: ugyanaz a felirat olvashatóan (nem tükrözve), a tábla
-      // síkja mögött; low panelnél ez adja a hiányzó hátlapot is.
       chunkedInst(new THREE.PlaneGeometry(1,1),boardMat,
         list,(p,i,m)=>{const back=bigPass?.30:.07;
           dummy.position.set(p.x-Math.sin(p.yaw)*back,p.y,
@@ -28090,6 +28097,65 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
         {shadow:false,pad:18,cell:520,name:"boardBacks"});
      }
     });
+    }else{
+     for(const bigPass of[true,false]){
+      const list=placements.filter(p=>p.big===bigPass);
+      if(!list.length)continue;
+      const srcs=brands.map(b=>bigPass?bannerTex(b[0],b[1],b[2])
+                                      :bannerTexLow(b[0],b[1],b[2]));
+      const rowW=srcs[0].image.width,rowH=srcs[0].image.height;
+      const atlas=document.createElement("canvas");
+      atlas.width=rowW;atlas.height=rowH*brands.length;
+      const ax=atlas.getContext("2d");
+      srcs.forEach((t,bi)=>ax.drawImage(t.image,0,bi*rowH,rowW,rowH));
+      const tex=new THREE.CanvasTexture(atlas);
+      tex.wrapS=tex.wrapT=THREE.ClampToEdgeWrapping;
+      tex.anisotropy=srcs[0].anisotropy;tex.colorSpace=THREE.SRGBColorSpace;
+      const boardMat=new THREE.MeshStandardMaterial({map:tex,roughness:.6,
+        emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.16});
+      const mkQuad=(backSide)=>{
+        const pos=[],nor=[],uv=[],idx=[],proxies=[];
+        list.forEach((p,qi)=>{
+          const back=bigPass?.30:.07;
+          const nx=Math.sin(p.yaw),nz=Math.cos(p.yaw); /* palya fele */
+          const cx=backSide?p.x-nx*back:p.x, cz=backSide?p.z-nz*back:p.z;
+          const rx=(backSide?-1:1)*Math.cos(p.yaw),
+                rz=(backSide?1:-1)*Math.sin(p.yaw); /* helyi +X vilagban */
+          const hw=p.w/2,hh=p.h/2,base=pos.length/3;
+          /* sorrend: bal-also, jobb-also, jobb-felso, bal-felso */
+          for(const[dx,dy]of[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]]){
+            pos.push(cx+rx*dx,p.y+dy,cz+rz*dx);
+            nor.push(backSide?-nx:nx,0,backSide?-nz:nz);}
+          /* flipY: marka-sor bi felulrol; v alulrol merve, kis inset
+             a sorok kozti bleeding ellen */
+          const vTop=1-p.brand/brands.length,
+                vBot=1-(p.brand+1)/brands.length,
+                inset=.5/atlas.height;
+          uv.push(0,vBot+inset, 1,vBot+inset, 1,vTop-inset, 0,vTop-inset);
+          idx.push(base,base+1,base+2, base,base+2,base+3);
+          if(!backSide&&p.h>=2&&p.w>=2.5){ /* kamera-proxy, mint elotte */
+            const xs=[cx-Math.abs(rx)*hw,cx+Math.abs(rx)*hw],
+                  zs=[cz-Math.abs(rz)*hw,cz+Math.abs(rz)*hw];
+            proxies.push({mnx:xs[0],mny:p.y-hh,mnz:zs[0],
+              mxx:xs[1],mxy:p.y+hh,mxz:zs[1],
+              cx:cx,cy:p.y,cz:cz,
+              r:Math.hypot(p.w,p.h)/2});}
+        });
+        const g=new THREE.BufferGeometry();
+        g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+        g.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));
+        g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+        g.setIndex(idx);g.computeBoundingSphere();
+        const m=new THREE.Mesh(g,boardMat);
+        m.name=backSide?"boardBacks":"boards";
+        m.castShadow=false;m.receiveShadow=true;
+        m.userData.noMerge=true;
+        if(proxies.length)m.userData.camProxyList=proxies;
+        envGroup.add(m);return m;};
+      mkQuad(false);mkQuad(true);
+     }
+     envStats.boardAtlas={placements:placements.length,draws:4};
+    }
     const big=placements.filter(p=>p.big);
     chunkedInst(new THREE.BoxGeometry(1,1,.16),
       darkMetalMat,big,
