@@ -2836,3 +2836,24 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   Tire Object_ 4×11 + Wiper 11, Toyota GR GT3 singletonok) és
   merged_0_# 41 a következő célpont.
 - Godot ág nem változott, újraexport nem kellett.
+
+## 2026-12-20 APEX-HENRIS-QA HenrisTower QA bizonyíték
+- Gyökérok javítva (APEX-HENRIS-QA-FIX): meshopt+quantized GLB
+  interleaved attribútumai miatt merge elbukott, torony 17 draw-val
+  láthatatlan/hibás bboxszal jelent meg. _henrisNormalizeGeo most
+  kézzel deinterleave+dequantize, bounding box/sphere, visible+
+  frustumCulled=false, live/noMerge jelölés.
+- Miami A/B (480×270 low builtin, file://): ON __apexHenrisTower
+  mobile 22 657 tri, prim 17, draw 1, height 172,7 m, x -420,3
+  z -59,4, minTrackDist 175 m, s 0; mode race, AI 11, konzolhiba 0.
+  Chase+cockpit tower visible, frustum true, cornersInView 2,
+  size 66,3×172,7×51,6 m. KPI ON draw medián 280 / tri 1 116 678 /
+  heap 48,1 MB; OFF 279 / 1 094 021 / 48,1 MB. Delta +1 draw,
+  +22 657 tri, heap +0,0 MB. Screenshot: henris-miami-{on,off}-
+  {chase,cockpit}.jpg (apex-assets/henris-tower/qa-out/).
+- Őszintén: Hungaroring/Singapore/Las Vegas A/B terhelés (load
+  10-24, SwiftShader) és navigation/wait timeout miatt inconclusive;
+  Las Vegas state race/AI11/player, env gates-done, henris null
+  420 s után — többpályás screenshot-bizonyíték pótlás kell.
+  Miami elhelyezés nem takarásban: torony középen chase+cockpit
+  nézetben látszik, homlokzat pálya felé.

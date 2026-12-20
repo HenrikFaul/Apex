@@ -859,3 +859,10 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - HUD: las-vegas neon scene-akcentus. Kill: ?nogt30=1.
 - QA: load>13 mellett SwiftShader inconclusive, screenshot/KPI pótlás kell;
   nem cinematic kész.
+
+## 2026-12-20 APEX-HENRIS-QA
+- HenrisTower meshopt/quantized GLB merge-javítás: mobil 17→1 draw,
+  torony látható 172,7 m landmark minden pályán (kill ?nohenris=1).
+- Miami A/B bizonyíték: delta +1 draw / +22 657 tri / heap +0 MB,
+  konzolhiba 0, chase+cockpit screenshot. Több pálya QA terhelés
+  miatt inconclusive, pótlás kell.
