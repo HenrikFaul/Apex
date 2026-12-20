@@ -28837,6 +28837,7 @@ if(typeof apexCarEnvMerge6Env==="function")try{apexCarEnvMerge6Env();}catch(e){c
 if(typeof apexNext8Gate==="function")try{apexNext8Gate();}catch(e){console.warn("next8Gate",e);} /* APEX-NEXT8 */
 if(typeof apexEnvSgPost==="function")try{apexEnvSgPost();}catch(e){console.warn("envSgPost",e);} /* APEX-P0NEXT2-ENVSG */
 if(typeof apexNext11Env==="function")try{apexNext11Env();}catch(e){console.warn("next11Env",e);} /* APEX-NEXT11-SGDRAW */
+if(typeof apexEnvAtlas==="function")try{apexEnvAtlas();}catch(e){console.warn("envAtlas",e);} /* APEX-ITER-ENVATLAS */
 await _envYield(_gen,"gates-done"); /* APEX-NEXT9 */
 
 }
@@ -30359,6 +30360,202 @@ function apexEnvDraw3(){
     st.pair.drawsBefore+=sel.reduce((a,i)=>a+drawsOf(i.o),0);
     st.pair.drawsAfter+=1;st.pair.mergedTri+=e.pairTri;}
   return publish();}
+
+/* APEX-ITER-ENVATLAS — egyedi canvas-texturas kis statikus env-meshek
+   atlasz-merge-e low/mobilon. Diagnózis (2026-12-20): a (unnamed) env
+   maradek fo oka, hogy az apexBakeKey texturas anyagot nem fogad, az
+   apexPoolKey pedig map-uuid szerint bont: minden palyan 21 fektavtabla
+   (3 tartalom x 7 zona, kulon canvas), 12 signGantry-panel, 4 signsPost,
+   bigScreen/pedBridge/frHouse panelek egyenkent rajzolodtak (2-12 tri).
+   Most anyag-osztalyonkent (tipus/side/rough/metal/emissive/szin/flag)
+   egy atlasz-canvasba sulnek UV-remappal, geometria vilag-koordinataba
+   sutve; csak bizonyitottan statikus, atlatszatlan, <=64 tri, <=40 m
+   sugaru, UV 0..1, map==emissiveMap vagy nincs mas map, custom-shader
+   nelkuli mesh. Animus/live/noMerge/backdrop nev kizarva. A bucket-tri
+   kicsi (<~600), igy a nagyobb bounding sphere tri-koltsege elhanyagol-
+   hato; maxDist-culling 700 m, 240 m-es terbeli klaszterekkel. Desktop nem-low erintetlen.
+   Kill: ?noenvatlas=1 */
+function apexEnvAtlas(){
+  const st={active:false,buckets:0,items:0,drawsBefore:0,drawsAfter:0,
+    mergedTri:0,atlasPx:0,skipped:{}};
+  const skip=w=>{st.skipped[w]=(st.skipped[w]||0)+1;};
+  const publish=()=>{if(typeof window!=="undefined")
+      window.__apexEnvAtlas={stats:()=>JSON.parse(JSON.stringify(st))};
+    if(typeof envStats!=="undefined")envStats.envAtlas=st;return st;};
+  if(typeof location!=="undefined"&&/[?&]noenvatlas=1/.test(location.search)){
+    skip("killSwitch");return publish();}
+  if(typeof _envDrawMob!=="function"||!_envDrawMob()){
+    skip("notMobileLow");return publish();}
+  if(typeof envGroup==="undefined"||!envGroup||
+     typeof mergeGeometries!=="function"){skip("deps");return publish();}
+  st.active=true;
+  envGroup.updateMatrixWorld(true);
+  const live=new Set();
+  for(const arr of[(typeof floodHeads!=="undefined"?floodHeads:[]),
+                   (typeof floodCones!=="undefined"?floodCones:[]),
+                   (typeof trackFlags!=="undefined"?trackFlags:[])])
+    for(const h of arr)if(h&&h.isMesh)live.add(h);
+  if(typeof reflMesh!=="undefined"&&reflMesh)live.add(reflMesh);
+  const guardRe=/umbrella|flag|flood|cone|rain|snow|searchlight|ticker|ferris|carousel|coaster|dragon|drone|train|traffic|cabin|wheel|tram|boat|ship|helicopter|glass|water|sea|sky|cloud|backdrop|ridge|mountain|terrain|ground|dome|phone|firework|laser/i;
+  const triOf=o=>{const g=o.geometry;
+    return ((g.index?g.index.count:g.attributes.position.count)/3)|0;};
+  const buckets=new Map();
+  envGroup.traverse(o=>{
+    if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh)return;
+    let n=o,blocked=false;
+    while(n&&n!==envGroup){
+      if((n.userData&&n.userData.noMerge)||!n.visible)blocked=true;
+      if(guardRe.test(n.name||""))blocked=true;
+      n=n.parent;}
+    if(blocked||live.has(o)||!o.visible){skip("chain");return;}
+    if(o.frustumCulled===false){skip("alwaysDrawn");return;}
+    if(/^envMerged|^envSectorMega|^envAtlas/.test(o.name||"")){
+      skip("priorMerged");return;}
+    const m=o.material;
+    if(!m||Array.isArray(m)||m.visible===false){skip("material");return;}
+    if(m.type!=="MeshStandardMaterial"&&m.type!=="MeshBasicMaterial"){
+      skip("matType");return;}
+    if(typeof apexMatCustom==="function"&&apexMatCustom(m)){
+      skip("customMat");return;}
+    if(m.transparent||(m.opacity!==undefined&&m.opacity<.999)||
+       m.alphaTest>0||m.polygonOffset||m.depthWrite===false||
+       m.depthTest===false||m.vertexColors||m.flatShading||
+       m.blending!==THREE.NormalBlending){skip("matFlags");return;}
+    const map=m.map;
+    if(!map||!map.image||!map.image.width||!map.image.height||
+       map.image.width>1024||map.image.height>1024){skip("noCanvasMap");return;}
+    for(const k of["normalMap","roughnessMap","metalnessMap","aoMap",
+        "alphaMap","bumpMap","displacementMap","lightMap","envMap"])
+      if(m[k]){skip("otherMap");return;}
+    if(m.emissiveMap&&m.emissiveMap!==map){skip("emissiveMapDiff");return;}
+    if(map.repeat.x!==1||map.repeat.y!==1||map.offset.x!==0||
+       map.offset.y!==0||map.rotation!==0){skip("mapTransform");return;}
+    const g=o.geometry;
+    if(!g||!g.attributes.position||!g.attributes.normal||
+       !g.attributes.uv||(g.morphAttributes&&
+       Object.keys(g.morphAttributes).length)||
+       o.matrixWorld.determinant()<0){skip("geometry");return;}
+    const tri=triOf(o);
+    if(tri<=0||tri>64){skip("tri");return;}
+    const uv=g.attributes.uv;
+    for(let i=0;i<uv.count;i++){
+      const u=uv.getX(i),v=uv.getY(i);
+      if(u<-0.001||u>1.001||v<-0.001||v>1.001){skip("uvRange");return;}}
+    if(!g.boundingSphere)g.computeBoundingSphere();
+    const bs=g.boundingSphere;
+    if(!bs||!isFinite(bs.radius)){skip("geometry");return;}
+    const e=o.matrixWorld.elements;
+    const sc=Math.max(Math.hypot(e[0],e[1],e[2]),
+      Math.hypot(e[4],e[5],e[6]),Math.hypot(e[8],e[9],e[10]));
+    if(bs.radius*sc>40){skip("radius");return;}
+    const key=[m.type,m.side,
+      m.roughness===undefined?"-":m.roughness.toFixed(3),
+      m.metalness===undefined?"-":m.metalness.toFixed(3),
+      m.envMapIntensity===undefined?"-":m.envMapIntensity.toFixed(3),
+      m.color?m.color.getHexString():"-",
+      m.emissive?m.emissive.getHexString():"-",
+      m.emissiveIntensity===undefined?"-":m.emissiveIntensity.toFixed(3),
+      m.emissiveMap?1:0,map.flipY?1:0,map.colorSpace||"-",
+      m.fog===false?0:1,m.toneMapped===false?0:1,
+      o.renderOrder,o.castShadow?1:0,o.receiveShadow?1:0].join("#");
+    let b=buckets.get(key);
+    if(!b){b={key,mat:m,items:[],renderOrder:o.renderOrder,
+      castShadow:!!o.castShadow,receiveShadow:!!o.receiveShadow};
+      buckets.set(key,b);}
+    const c=bs.center.clone().applyMatrix4(o.matrixWorld);
+    b.items.push({o,tri,map,cx:c.x,cz:c.z});
+  });
+  const PAD=8,MAXA=2048;
+  /* Terbeli klaszterek (240 m a seed-tol): globalis bucket mindig
+     rajzolodna (merve +2/+1/+2 draw a rajtrácson), klaszterenkent
+     frustum+maxDist culling mukodik, mint az eredeti elemeknel. */
+  const clusters=[];
+  for(const b of buckets.values()){
+    const rest=[...b.items];
+    while(rest.length){
+      const seed=rest.shift();
+      const grp=[seed];
+      for(let i=rest.length-1;i>=0;i--){
+        const dx=rest[i].cx-seed.cx,dz=rest[i].cz-seed.cz;
+        if(dx*dx+dz*dz<240*240)grp.push(rest.splice(i,1)[0]);}
+      if(grp.length<2){skip("cluster<2");continue;}
+      clusters.push({...b,items:grp});}}
+  for(const b of clusters){
+    /* egyedi texturak shelf-packolasa (azonos map csak egyszer) */
+    const uniq=[...new Map(b.items.map(i=>[i.map.uuid,i.map])).values()]
+      .sort((a,c)=>c.image.height-a.image.height);
+    const rects=new Map();
+    let cx=0,cy=0,rowH=0,aw=0;
+    for(const t of uniq){
+      const w=t.image.width+PAD*2,h=t.image.height+PAD*2;
+      if(cx+w>MAXA){cx=0;cy+=rowH;rowH=0;}
+      if(cy+h>MAXA){rects.clear();break;}
+      rects.set(t.uuid,{x:cx+PAD,y:cy+PAD,w:t.image.width,h:t.image.height});
+      cx+=w;rowH=Math.max(rowH,h);aw=Math.max(aw,cx);}
+    if(!rects.size){skip("atlasOverflow");continue;}
+    const ah=cy+rowH;
+    const canvas=document.createElement("canvas");
+    canvas.width=aw;canvas.height=ah;
+    const ctx=canvas.getContext("2d");
+    for(const t of uniq){
+      const r=rects.get(t.uuid);
+      /* pad: nyujtott kep a mipmap-bleeding ellen, UV a belso rectre */
+      ctx.drawImage(t.image,r.x-PAD,r.y-PAD,r.w+PAD*2,r.h+PAD*2);}
+    const tex=new THREE.CanvasTexture(canvas);
+    tex.wrapS=tex.wrapT=THREE.ClampToEdgeWrapping;
+    tex.flipY=b.mat.map.flipY;
+    tex.colorSpace=b.mat.map.colorSpace;
+    tex.anisotropy=b.mat.map.anisotropy;
+    tex.generateMipmaps=true;
+    tex.minFilter=THREE.LinearMipmapLinearFilter;
+    tex.magFilter=THREE.LinearFilter;
+    const mat=b.mat.clone();
+    mat.map=tex;
+    if(mat.emissiveMap)mat.emissiveMap=tex;
+    mat.needsUpdate=true;
+    const geos=[];
+    for(const i of b.items){
+      const o=i.o,r=rects.get(i.map.uuid);
+      let geo=o.geometry.clone();
+      if(geo.index)geo=geo.toNonIndexed();
+      geo.applyMatrix4(o.matrixWorld);
+      geo.groups=[];
+      for(const a of Object.keys(geo.attributes))
+        if(a!=="position"&&a!=="normal"&&a!=="uv")geo.deleteAttribute(a);
+      const uva=geo.attributes.uv;
+      for(let v=0;v<uva.count;v++){
+        const u=uva.getX(v),vv=uva.getY(v);
+        uva.setXY(v,(r.x+u*r.w)/aw,
+          tex.flipY?1-(r.y+(1-vv)*r.h)/ah:(r.y+vv*r.h)/ah);}
+      geos.push(geo);}
+    let merged=null;
+    try{merged=mergeGeometries(geos,false);}catch(err){merged=null;}
+    if(!merged){skip("mergeFailed");continue;}
+    merged.computeBoundingSphere();
+    const mesh=new THREE.Mesh(merged,mat);
+    mesh.name="envAtlas_"+st.buckets;
+    mesh.renderOrder=b.renderOrder;
+    mesh.castShadow=b.castShadow;
+    mesh.receiveShadow=b.receiveShadow;
+    mesh.frustumCulled=true;
+    mesh.matrixAutoUpdate=false;
+    mesh.userData.noMerge=true;
+    const mbs=merged.boundingSphere;
+    if(mbs&&typeof perf29RegisterChunk==="function"){
+      mesh.userData.chunkCenter={x:mbs.center.x,y:mbs.center.y,
+        z:mbs.center.z};
+      mesh.userData.chunkRadius=mbs.radius;
+      mesh.userData.maxDist=700;
+      perf29RegisterChunk(mesh);}
+    envGroup.add(mesh);
+    for(const i of b.items)i.o.removeFromParent();
+    st.buckets++;st.items+=b.items.length;
+    st.drawsBefore+=b.items.length;st.drawsAfter+=1;
+    st.mergedTri+=b.items.reduce((a,i)=>a+i.tri,0);
+    st.atlasPx+=aw*ah;
+  }
+  return publish();
+}
 
 function mergeStaticEnv(){
   collectCamColliders();

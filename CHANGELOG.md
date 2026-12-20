@@ -1,5 +1,19 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — Egyedi textúrás kis env-táblák atlasz-merge-e low/mobilon
+
+- A féktávtáblák/signGantry/signsPost/bigScreen/pedBridge/frHouse
+  panelek (egyedi canvas-textúra miatt singletonok) anyag-osztályonként
+  atlaszba sülnek 240 m-es térbeli klaszterekben; statikus, átlátszatlan,
+  ≤64 tri meshek, desktop érintetlen. Kill: ?noenvatlas=1.
+- Teszt: screenshot Hungaroring/Miami/Singapore előtte/utána, azonos
+  census, konzolhiba 0, vizuálisan azonos. Atlasz: 48→10 / 34→8 /
+  37→9 mesh; rajtrács-draw változatlan 259/292/279, több-nézőpontos
+  env-only átlagdraw Miami 266,5→257,0, Singapore 266,9→260,8.
+  Forrás-census külön: 2 547 251 / 2 788 922 / 2 606 480 tri;
+  renderelt/frame 1 106 273/259, 1 685 153/292, 1 102 409/279
+  tri/draw (low, 640×360).
+
 ## 2026-12-20 — Textúra nélküli Physical karosszéria-vödrök bake low/mobilon
 
 - A clearcoat miatt Physical-lá vált, textúra nélküli autóanyagok

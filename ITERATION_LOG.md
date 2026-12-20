@@ -2944,3 +2944,48 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   Object_# 21–27 a következő draw-célpont; Miami draw pool-
   függően újra 300 fölé mehet (rosszabb poolnál 337 volt).
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 23:xx CET — egyedi textúrás kis env-meshek atlasz-merge-e (kapu 6. pont / draw)
+- Diagnózis (iter-envdraw-diag, 640×360 low): a (unnamed) env-maradék
+  nem egy rendszer: pályaszalagok (6×4000+8000 tri, védett), mozgó
+  autóalkatrészek (Hungaroring 121 mesh mozdult 90 step alatt) és kis
+  statikus textúrás táblák/panelek. Utóbbiak oka: apexBakeKey textúrás
+  anyagot nem fogad, apexPoolKey map-uuid szerint bont — 21 féktávtábla
+  (3 tartalom × 7 zóna, külön canvas), 12 signGantry, 4 signsPost,
+  bigScreen/pedBridge/frHouse panelek egyenként rajzolódtak.
+- Javítás (közös rendszer, minden pálya, low/mobil): APEX-ITER-ENVATLAS
+  — bizonyítottan statikus, átlátszatlan, ≤64 tri, ≤40 m sugarú,
+  UV 0..1, map==emissiveMap vagy nincs más map, custom-shader nélküli
+  meshek anyag-osztályonként atlasz-canvasba sülnek UV-remappal,
+  240 m-es térbeli klaszterekben (globális bucket mérve +2/+1/+2 draw
+  volt a rajtrácson, ezért klaszter + maxDist 700 culling).
+  Desktop nem-low érintetlen. Kill: ?noenvatlas=1.
+  Patch: hidden_files/iter-envatlas-apply.py, node --check OK.
+  Atlaszba sütve: Hungaroring 48→10, Miami 34→8, Singapore 37→9 mesh.
+- Teszt: screenshot-kapu 640×360 low Hungaroring (zöld) / Miami
+  (városi) / Singapore (éjszakai) előtte/utána, azonos src-census:
+  iter-envatlas-{before,after,compare}-*.png. Konzolhiba/pageerror/
+  failedReq 0/0/0. Vizuálisan azonos (changedPx 2,52/2,54/7,23%
+  rádió-HUD fade + mozgó mezőny). Rajtrács-headline draw változatlan
+  259/292/279, renderelt tri változatlan — ott kevés atlasz-elem volt
+  látható. Több-nézőpontos env-only A/B (8 pozíció, kill-switch):
+  Miami átlagdraw 266,5→257,0, Singapore 266,9→260,8, tri-átlag
+  gyakorlatilag változatlan (+11/+8); Hungaroring első 6 nézőpont
+  189,7→178,3, utolsó 2 nézőpont chunk-culling időzítés miatt
+  szennyezett, nem számolva.
+- Geometria (külön jelentve, draw-kör, forrásgeometria változatlan):
+  forrás-asset — játékosautó 935 036 tri (cél ≥2M/autó, ~2,1×
+  hiány); jelenet-census (low) Hungaroring 2 547 251 / Miami
+  2 788 922 / Singapore 2 606 480 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (low, 640×360, pixelRatio 1, after):
+  1 106 273/259, 1 685 153/292, 1 102 409/279.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5,
+  anyagok 7,2, mezőny/kamera 6,5, HUD 7,5, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10);
+  (unnamed) maradék: pályaszalagok (védett, ~42 mesh/32k tri),
+  átlátszó kis meshek (10×2 tri + pedBridge-üveg 4), Object_# 21–27
+  (játékosautó GLB-részek); Miami draw rosszabb AI-poolnál újra
+  300 fölé mehet.
+- Godot ág nem változott, újraexport nem kellett.
