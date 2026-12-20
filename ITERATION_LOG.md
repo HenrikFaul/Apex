@@ -2188,3 +2188,10 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   jobb-felső átfedés (CSAPAT/minimap), blob-textúra alfa-hatástalanság
   oka, boot-blokk szétterítés, hósapka láthatósága.
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 next8 — Miami draw-kapu + HUD/fetch (P0)
+- APEX-NEXT8: env tavolsag-kapu (merge utan maradt kis/kozepes mesh bounding-sphere regisztracio), palm chunk maxDist sapka 340, neon 400, mobil/low env cull-skala x0.72, AI caster-kapu rank<1/38m, shadowEvery low+mobil 3->4. Kill: ?nonext8=1|shadow,palm,neon,gate,cull
+- APEX-NEXT8B: HUD lassu-ag DOM-cache (_hudSet), t-drs/t-pit per-frame cache, fetch-abort registry (gate cancel/timeout abortalja a futo chunk-fetch-eket, slot-varok elutasitva, retry nelkul), chunk-worker yield, preload abort ujra-sorba. Kill: ?nonext8hud=1 / ?nonext8fetch=1
+- Meres Miami low builtin qa-light: baseline 316 draw (QA sav) / census 320; gate v1 census 315 frame median 321; cull-kapuval censusFrustum 295 draw (env 192, auto 103), frame min/median/p95 298/301/335 (arnyek-frame), tri median 1,703M, heap 33,5-45,2 MB, konzolhiba 0. Census-cel <300 elerve, frame-median 301 hatareset, tri-cel <1,5M NINCS elerve (geoseg tri-noves).
+- Drive qa-drive smoke Hungaroring: falutkozes 0 mindharom fazisban, egyenes drift 0,004 m, steer bal 0,143 jobb 0,186, konzolhiba 0; SwiftShader frame-cel miatt inconclusive (gas-kapu fail a keves frame miatt).
+- Screenshot: screenshots/next8-miami.png (qa-out2; qa-out3 screenshot timeout).

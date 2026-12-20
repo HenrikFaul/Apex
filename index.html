@@ -5423,7 +5423,7 @@ const fill=new THREE.DirectionalLight(0xffd9b0,.12);fill.position.set(-160,120,1
 const skyUni={top:{value:new THREE.Color(0x2e5c92)},mid:{value:new THREE.Color(0xf09a5c)},
   bot:{value:new THREE.Color(0xffd9a3)},sunDir:{value:new THREE.Vector3(.72,.24,-.45).normalize()},
   sunCol:{value:new THREE.Color(0xffc27d)},uTime:{value:0},
-  uCloudCover:{value:.34},uCloudBase:.34,
+  uCloudCover:{value:.52},uCloudBase:.52, /* APEX-ITER-SKY2 */
   uCloudLit:{value:new THREE.Color(0xffe8cc)},uCloudShadow:{value:new THREE.Color(0x8a7a72)},
   uFogCol:{value:new THREE.Color(0xe3c096)},uSunset:{value:1},uCirrus:{value:0.38},uCirrusCol:{value:new THREE.Color(0xffd9c4)},uCloudDark:{value:0.5},uCloudQuality:{value:1},uWind:{value:new THREE.Vector2(0.006,0.0022)}};
 const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMaterial({
@@ -5459,7 +5459,7 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMa
    " c+=sunCol*pow(s,22.0)*0.16*sunset*exp(-max(h,0.0)*3.0);",
    " float haze=pow(max(azDot,0.0),3.0)*exp(-max(h,0.0)*7.0);",
    " c+=sunCol*haze*0.30;",
-   " if(uCirrus>0.001&&uCloudQuality>0.5&&h>0.03){",
+   " if(uCirrus>0.001&&h>0.03){ /* APEX-ITER-SKY */",
    "   vec2 kp=vec2(vW.x/(h+0.35),vW.z/(h+0.35));",
    "   kp=mat2(0.82,-0.57,0.57,0.82)*kp;kp*=vec2(1.6,3.2);",
    "   float kn=fbm(kp+uWind*uTime*2.6,2.0);",
@@ -5478,9 +5478,9 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMa
    "   float erode=fbm(cp*2.6-uWind*uTime*0.7,2.0);",
    "   n=n*0.82+erode*0.18;",
    "   float nn=n/(1.0-pow(0.5,oct));",
-   "   float ct=0.72-0.42*uCloudCover;",
-   "   float dens=smoothstep(ct,ct+0.18,nn)",
-   "             *smoothstep(0.02,0.22,h)*(1.0-smoothstep(0.55,0.95,h)*0.35);",
+   "   float ct=0.56-0.38*uCloudCover; /* APEX-ITER-SKY2 */",
+   "   float dens=smoothstep(ct,ct+0.22,nn)",
+   "             *smoothstep(0.008,0.10,h)*(1.0-smoothstep(0.55,0.95,h)*0.35); /* APEX-ITER-SKY */",
    "   float shade=0.55;",
    "   if(uCloudQuality>0.5){",
    "     float nSun=fbm(qp+saz*0.42,3.0);",
@@ -5490,8 +5490,8 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMa
    "   float edge=dens*(1.0-dens)*4.0;",
    "   cloudCol+=sunCol*pow(s,14.0)*0.38*edge*clamp(sunset,0.0,1.0);",
    "   cloudCol+=sunCol*pow(s,30.0)*dens*(1.0-dens)*1.1;",
-   "   c=mix(c,cloudCol,dens*0.88);}",
-   " float fogAmt=exp(-max(h,0.0)*11.0)*mix(0.55,0.34,clamp(sunset,0.0,1.0)*pow(sunSide,2.0));",
+   "   c=mix(c,cloudCol,dens*0.92);}",
+   " float fogAmt=exp(-max(h,0.0)*11.0)*mix(0.42,0.26,clamp(sunset,0.0,1.0)*pow(sunSide,2.0)); /* APEX-ITER-SKY */",
    " c=mix(c,uFogCol,fogAmt);",
    " if(h<0.0)c=mix(c,uFogCol*0.82,clamp(-h*6.0,0.0,1.0));",
    " float dn=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);",
@@ -22057,6 +22057,7 @@ function perf29ChunkVisible(center, radius, maxDist, camPos, wasVisible, sysKey)
     :(typeof cfg!=="undefined"&&cfg.quality==="low")?0.42:1; /* mobil: rendszerenkénti skála */
   if(typeof _envDrawMob==="function"&&_envDrawMob())mobileScale*=.78; /* APEX-ENV-DRAW */
   if(typeof _apexEnvDraw3Part==="function"&&_apexEnvDraw3Part("cull"))mobileScale*=.80; /* APEX-ENV-DRAW3 */
+  if(_mob&&typeof _next8Part==="function"&&_next8Part("cull"))mobileScale*=.72; /* APEX-NEXT8 env cull-kapu */
   if(typeof _snowTri2CullScale==="function")
     mobileScale*=_snowTri2CullScale(sysKey); /* APEX-SNOW-TRI2 */
   const limit = (wasVisible ? maxDist * PERF29.cullHysteresis : maxDist) * mobileScale;
@@ -22104,7 +22105,9 @@ function updateChunkCulling(dt) {
 let _perf29Frame = 0, _perf29ForceShadow = true;
 function perf29ForceShadow() { _perf29ForceShadow = true; }
 function perf29ShadowDue(frame, quality) {
-  const every = PERF29.shadowEvery[quality] || 2;
+  let every = PERF29.shadowEvery[quality] || 2;
+  if(quality==="low"&&typeof IS_MOBILE!=="undefined"&&IS_MOBILE&&
+     typeof _next8Part==="function"&&_next8Part("shadow"))every=4; /* APEX-NEXT8 caster-kapu utem */
   return every <= 1 || (frame % every) === 0;
 }
 function perf29ReflDue(frame, weather, quality) {
@@ -26295,6 +26298,65 @@ function disposeEnvGroupP0(oldGroup){ /* P0: referencia-szamolt dispose palyaval
     window.__apexTexDispose={textures:dt2,geometries:dg,materials:dm};
   }catch(e){window.__apexEnvDispose={error:String(e&&e.message||e)};}
 }
+/* APEX-NEXT8: shadow-caster + palm/neon + env tavolsag-kapu (mobil/low).
+   Miami 316 draw -> cel <300: a merge utan maradt, chunk-cullingba nem
+   kerult kis/kozepes env mesh-ek bounding-sphere tavolsag-kaput kapnak,
+   a palm/neon chunkok maxDist sapkat, az AI caster-kapu szigorodik.
+   Kill switch: ?nonext8=1|shadow,palm,neon,gate */
+function _next8Part(k){
+  try{const q=new URLSearchParams(location.search).get("nonext8");
+    if(!q)return true; if(q==="1"||q==="all")return false;
+    return q.split(",").indexOf(k)<0;}catch(e){return true;}
+}
+function apexNext8Gate(){
+  const mob=(typeof IS_MOBILE!=="undefined"&&IS_MOBILE)||
+    (typeof _envDrawMob==="function"&&_envDrawMob());
+  const st={registered:0,capped:0,castersOff:0,skipped:0};
+  window.__apexNext8=st;
+  if(!mob||typeof envGroup==="undefined"||!envGroup)return st;
+  const reg=new Set(typeof _perf29Chunks!=="undefined"?_perf29Chunks:[]);
+  const box=new THREE.Box3(), sph=new THREE.Sphere();
+  envGroup.updateMatrixWorld(true);
+  envGroup.traverse(o=>{
+    if(!o.isMesh)return;
+    if(o.castShadow){o.castShadow=false;st.castersOff++;} /* env caster ki */
+    const nm=(o.name||"")+" "+(o.userData&&o.userData.sysKey||"");
+    const isPalm=/palm|frond/i.test(nm), isNeon=/neon|sign|led|halo/i.test(nm);
+    if(o.userData&&o.userData.chunkCenter){
+      /* palm/neon chunk maxDist sapka (meglevo regisztracio) */
+      if((isPalm&&_next8Part("palm"))||(isNeon&&_next8Part("neon"))){
+        const cap=isPalm?340:400;
+        if(!o.userData.maxDist||o.userData.maxDist>cap){
+          o.userData.maxDist=cap;st.capped++;
+          if(!reg.has(o)&&typeof perf29RegisterChunk==="function"){
+            perf29RegisterChunk(o);reg.add(o);st.registered++;}
+        }
+      }
+      return;
+    }
+    if(!_next8Part("gate"))return;
+    if(reg.has(o)||o.isInstancedMesh&&o.count>400){st.skipped++;return;}
+    /* animalt / elo / hatter mesh nem kap kaput */
+    let p=o,blocked=false;
+    while(p&&p!==envGroup){if(p.userData&&(p.userData.noMerge||p.userData.live)){blocked=true;break;}p=p.parent;}
+    if(blocked||/backdrop|sky|terrain|ground|road|track|water|sea|ocean|mountain|ridge|refl/i.test(nm)){st.skipped++;return;}
+    if(!o.geometry)return;
+    try{box.setFromObject(o);box.getBoundingSphere(sph);}catch(e){st.skipped++;return;}
+    if(!isFinite(sph.radius)||sph.radius>70||sph.radius<=0){st.skipped++;return;}
+    /* meret szerinti tavolsag: apro dekor kozel, nagyobb messzebb latszik.
+       A perf29 mobil-skala (~0.26) erre meg raszoroz, igy a tenyleges
+       eltunes ~70-140 m nearest tavolsagnal jon (pop-vedett hiszterezis). */
+    const maxDist=sph.radius<6?180:(sph.radius<18?280:420);
+    o.userData.chunkCenter={x:sph.center.x,y:sph.center.y,z:sph.center.z};
+    o.userData.chunkRadius=sph.radius;
+    o.userData.maxDist=maxDist;
+    o.userData.sysKey=isPalm?"next8palm":(isNeon?"next8neon":"next8gate");
+    if(typeof perf29RegisterChunk==="function"){perf29RegisterChunk(o);reg.add(o);st.registered++;}
+  });
+  if(typeof envStats!=="undefined"&&envStats)envStats.next8=st;
+  return st;
+}
+
 function buildEnvironment(){
   perf29ResetChunks();perf29ForceShadow(); // sprint40/29
   asphaltWD.setRoadWidth(ROAD_W);
@@ -27284,6 +27346,7 @@ if(typeof apexEnvDraw2==="function")try{apexEnvDraw2();}catch(e){console.warn("e
 if(typeof apexEnvDraw3==="function")try{apexEnvDraw3();}catch(e){console.warn("envDraw3",e);} /* APEX-ENV-DRAW3 */
 if(typeof apexEnvDraw4Inst==="function")try{apexEnvDraw4Inst();}catch(e){console.warn("envDraw4",e);} /* APEX-ENV-DRAW4 */
 if(typeof apexCarEnvMerge6Env==="function")try{apexCarEnvMerge6Env();}catch(e){console.warn("carEnvMerge6",e);} /* APEX-CAR-ENV-MERGE6 */
+if(typeof apexNext8Gate==="function")try{apexNext8Gate();}catch(e){console.warn("next8Gate",e);} /* APEX-NEXT8 */
 
 }
 /* ===== Statikus környezet-merge (2026-12-19, kapu: draw call) =====
@@ -31441,27 +31504,47 @@ async function modelCache(){
 }
 function modelCacheKey(manifestKey){return "https://apex.local/models/"+manifestKey+".glb";}
 let _fetchSlots=8;const _fetchWaiters=[];
+/* APEX-NEXT8B fetch-abort: gate cancel/timeout utan a futo chunk-fetch-ek
+   nem ehetik tovabb a savszelesseget/slotokat a verseny elol */
+const _fetchCtls=new Set();
+const _next8FetchOff=()=>{try{return /[?&]nonext8fetch=1/.test(location.search);}catch(e){return false;}};
+function apexFetchAbortAll(){
+  if(_next8FetchOff())return 0;
+  let n=0;
+  for(const c of _fetchCtls){c._apexGenAbort=true;try{c.abort();n++;}catch(e){}}
+  _fetchCtls.clear();
+  while(_fetchWaiters.length){const w=_fetchWaiters.shift();
+    if(w&&w.rej)w.rej(Object.assign(new Error("fetch abort (gate)"),{_apexGenAbort:true}));}
+  return n;
+}
+function apexYield(){ /* APEX-NEXT8B env/fetch yield: UI nem fagy betolteskor */
+  if(_next8FetchOff())return Promise.resolve();
+  if(typeof scheduler!=="undefined"&&scheduler.yield)return scheduler.yield();
+  return new Promise(r=>setTimeout(r,0));
+}
 /* APEX-P0-LOAD: minden halozati keres timeouttal+retryval, akado keres
    nem allithatja meg orokre a rajtkaput (László: be se tolt palya) */
 async function fetchTimeout(url,ms,opts){
   const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),ms||12000);
+  _fetchCtls.add(ctl); /* APEX-NEXT8B */
   try{return await fetch(url,Object.assign({},opts||{},{signal:ctl.signal}));}
-  finally{clearTimeout(t);}
+  catch(e){if(ctl._apexGenAbort)e._apexGenAbort=true;throw e;}
+  finally{clearTimeout(t);_fetchCtls.delete(ctl);}
 }
 async function fetchRetry(url,ms,tries){
   let last=null;
   for(let i=0;i<(tries||3);i++){
     try{const r=await fetchTimeout(url,ms);if(r.ok||r.status===404)return r;last=new Error("HTTP "+r.status);}
-    catch(e){last=e;}
+    catch(e){last=e;if(e&&e._apexGenAbort)throw e; /* APEX-NEXT8B szandekos abort: nincs retry */}
     await new Promise(r=>setTimeout(r,400*(i+1)));
   }
   throw last||new Error("fetch hiba: "+url);
 }
 async function limitedFetch(url){
-  if(_fetchSlots<=0)await new Promise(r=>_fetchWaiters.push(r));
+  if(_fetchSlots<=0)await new Promise((res,rej)=>_fetchWaiters.push({res,rej})); /* APEX-NEXT8B */
   _fetchSlots--;
   try{return await fetchRetry(url,12000,3);}
-  finally{_fetchSlots++;const w=_fetchWaiters.shift();if(w)w();}
+  finally{_fetchSlots++;const w=_fetchWaiters.shift();if(w)(w.res||w)();}
 }
 async function fetchModelBuffer(relPath,manifestKey,label,silent){
   // 0) perzisztens cache (Cache Storage) — második indításkor nincs újraletöltés
@@ -31513,6 +31596,7 @@ async function fetchModelBuffer(relPath,manifestKey,label,silent){
         doneChunks++;
         if(!silent)glbProgress(Math.min(doneChunks/entry.chunks.length,1)*.5,
           label+" letöltése chunkokból… "+doneChunks+"/"+entry.chunks.length);
+        await apexYield(); /* APEX-NEXT8B */
       }
     });
     await Promise.all(workers);
@@ -32135,7 +32219,7 @@ function updateCarLOD(dt){
     setAIHigh(v,want);
     /* P0 mobil: árnyék-caster csak 3 legközelebbi AI, távoli AI részletei rejtve */
     const _mobCar=IS_MOBILE||(typeof _envDrawMob==="function"&&_envDrawMob());
-    const shadowOn=r.dist<=(_mobCar?(_apexCarDrawMob()?45:60) /* APEX-ENV-SHADOW7 */:CAR_LOD.shadowOffDist)&&(!_mobCar||rank<(_apexCarDrawMob()?2:3)); /* caster-vágás */
+    const shadowOn=r.dist<=(_mobCar?(_apexCarDrawMob()?(_next8Part("shadow")?38:45):60) /* APEX-NEXT8 caster-kapu */:CAR_LOD.shadowOffDist)&&(!_mobCar||rank<(_apexCarDrawMob()?(_next8Part("shadow")?1:2):3)); /* caster-vágás */
     if(L.shadowOn!==shadowOn){
       L.shadowOn=shadowOn;
       const active=L.isHigh?L.highGroup:L.lodGroup;
@@ -32258,6 +32342,8 @@ async function preloadWorker(){
       st.done++;
       if(lod&&task.cat.key===st.currentCat)ensureCategoryAI();
     }catch(e){
+      if(e&&e._apexGenAbort){st.queue.unshift(task);st.active--; /* APEX-NEXT8B abort != vegleges hiba, ujra sorba */
+        await new Promise(r=>setTimeout(r,800));continue;}
       st.failed++;st.done++;
       if(task.kind==="lod")st.lodDone++;else st.highDone++;
       console.warn("Előtöltés hiba:",task.cat.key,task.m.id,task.kind,e.message);
@@ -36196,6 +36282,14 @@ function towerRows(sorted,pos,trow,opts){
      mini:$("hud").dataset.density==="cockpit"});
    A fejléc marad: ÁLLÁS + pályanév (9735. sor). */
 
+/* APEX-NEXT8B HUD DOM cache: iras csak valtozasra (120 ms-es lassu ag) */
+const _next8HudOff=()=>{try{return /[?&]nonext8hud=1/.test(location.search);}catch(e){return false;}};
+function _hudSet(id,txt,html){
+  const el=$(id);if(!el)return;
+  if(!_next8HudOff()&&el._n8v===txt)return;
+  el._n8v=txt;
+  if(html)el.innerHTML=txt;else el.textContent=txt;
+}
 function updateHUD(dt){
   if(!player)return;
   {const _hd=$("hud"),_dens=camMode===1?"cockpit":camMode===0?"full":"mid",_wetA=cfg.weather==="rain"?"1":"0";if(_hd.dataset.density!==_dens)_hd.dataset.density=_dens;if(_hd.dataset.wet!==_wetA)_hd.dataset.wet=_wetA;const _sc=cfg.weather==="snow"?"snow":cfg.weather==="rain"?"wet":(typeof currentTrack!=="undefined"&&currentTrack&&["neon-city","miami","suzuka","singapore","qiddiya"].includes(currentTrack.id)?currentTrack.id.replace("neon-city","neon"):cfg.weather);if(_hd.dataset.scene!==_sc)_hd.dataset.scene=_sc;} /* APEX-POLISHED80-REFSCENES */
@@ -36234,9 +36328,10 @@ function updateHUD(dt){
     if(!P0PERF||fd._c!==_dc){fd._c=_dc;fd.className=_dc;}
   }
   const td=$("t-drs"),tp=$("t-pit");
-  if(td){td.classList.toggle("ready",!!p.drsAvail&&!p.drs);
-         td.disabled=!p.spec.drs;}
-  if(tp)tp.classList.toggle("ready",inPitZone);
+  if(td){const _r=!!p.drsAvail&&!p.drs; /* APEX-NEXT8B per-frame DOM cache */
+    if(td._n8r!==_r){td._n8r=_r;td.classList.toggle("ready",_r);}
+    if(td._n8d!==!p.spec.drs){td._n8d=!p.spec.drs;td.disabled=!p.spec.drs;}}
+  if(tp&&tp._n8r!==inPitZone){tp._n8r=inPitZone;tp.classList.toggle("ready",inPitZone);}
   hudAcc+=dt;if(hudAcc<.12)return;hudAcc=0;
   const sorted=entries.slice().sort((a,b)=>b.progress-a.progress);
   const pos=sorted.indexOf(p)+1;p.position=pos;
@@ -36270,13 +36365,13 @@ function updateHUD(dt){
   }
   {const spd=Math.max(p.kmh/3.6,16);
    const ahead=pos>1?sorted[pos-2]:null,behind=pos<sorted.length?sorted[pos]:null;
-   $("h-gap").innerHTML="Előtted: "+(ahead?"<b>"+ahead.name+"</b> +"+hu((ahead.progress-p.progress)/spd)+"s":"—")+
-     " · Mögötted: "+(behind?"<b>"+behind.name+"</b> −"+hu((p.progress-behind.progress)/spd)+"s":"—");}
+   _hudSet("h-gap","Előtted: "+(ahead?"<b>"+ahead.name+"</b> +"+hu((ahead.progress-p.progress)/spd)+"s":"—")+
+     " · Mögötted: "+(behind?"<b>"+behind.name+"</b> −"+hu((p.progress-behind.progress)/spd)+"s":"—"),true);}
   if(p.lap===cfg.laps&&!p.finalLapShown&&mode==="race"){p.finalLapShown=true;
     toast("UTOLSÓ KÖR! 🏁",2600);radio("Utolsó kör, Márk. Mindent bele!");}
-  $("h-pos").textContent="P"+pos;$("h-posof").textContent="/"+entries.length;
-  $("h-lap").textContent=Math.min(p.lap,cfg.laps);
-  $("h-laptime").textContent="Köridő "+fmtTime(raceT-p.lapStart)+" · Legjobb "+fmtTime(p.bestLap);
+  _hudSet("h-pos","P"+pos);_hudSet("h-posof","/"+entries.length);
+  _hudSet("h-lap",String(Math.min(p.lap,cfg.laps)));
+  _hudSet("h-laptime","Köridő "+fmtTime(raceT-p.lapStart)+" · Legjobb "+fmtTime(p.bestLap));
   const chipCol={S:"#ff5a3c",M:"#ffb400",H:"#e8e4da",I:"#37e08b"};
   const trow=(e,i)=>{
     const gap=i===0?"VEZET":"+"+hu((sorted[0].progress-e.progress)/Math.max(p.kmh/3.6,18));
@@ -36293,21 +36388,21 @@ function updateHUD(dt){
   let tower=_tw.html;
   
   if(tower!==p._towerShown){p._towerShown=tower;$("tower").innerHTML=tower;}
-  $("h-track").textContent=currentTrack.name+" · "+WEATHERS[cfg.weather].label.split(",")[0];
-  $("map-track").textContent=currentTrack.name.toUpperCase();$("map-track").style.overflow="hidden";$("map-track").style.textOverflow="ellipsis";
-  $("map-lap").textContent="KÖR "+Math.min(p.lap,cfg.laps)+"/"+cfg.laps;
+  _hudSet("h-track",currentTrack.name+" · "+WEATHERS[cfg.weather].label.split(",")[0]);
+  _hudSet("map-track",currentTrack.name.toUpperCase());$("map-track").style.overflow="hidden";$("map-track").style.textOverflow="ellipsis";
+  _hudSet("map-lap","KÖR "+Math.min(p.lap,cfg.laps)+"/"+cfg.laps);
   {const frac=((p.progress%trackLen)+trackLen)%trackLen/trackLen;
    $("lapfill").style.width=Math.min(100,((Math.min(p.lap,cfg.laps)-1+frac)/cfg.laps)*100)+"%";}
-  $("h-compound").textContent=COMPOUNDS[p.compound].label;
-  $("h-wear").textContent=Math.round(p.wear*100)+"%";
-  $("h-fuel").textContent=Math.round(p.fuel/72*100)+"%";
+  _hudSet("h-compound",COMPOUNDS[p.compound].label);
+  _hudSet("h-wear",Math.round(p.wear*100)+"%");
+  _hudSet("h-fuel",Math.round(p.fuel/72*100)+"%");
   $("h-brake-temp").textContent=Math.round(p.brakeTemp)+"°C";
-  $("h-damage").textContent=Math.round(p.damage*100)+"%";
+  _hudSet("h-damage",Math.round(p.damage*100)+"%");
   const names=["BAL ELÖL","JOBB ELÖL","BAL HÁTUL","JOBB HÁTUL"];
-  $("h-tyres").innerHTML=p.tyreTemp.map((t,i)=>{
+  _hudSet("h-tyres",p.tyreTemp.map((t,i)=>{
     const psi=(1.42+(t-60)*.0042).toFixed(2).replace(".",",");
     const col=t<70?"#7ab8ff":t>118?"#ff5a3c":"#37e08b";
-    return "<div>"+names[i]+" <b style='color:"+col+"'>"+Math.round(t)+"°C</b> "+psi+" bar</div>";}).join("");
+    return "<div>"+names[i]+" <b style='color:"+col+"'>"+Math.round(t)+"°C</b> "+psi+" bar</div>";}).join(""),true);
   // delta a legjobb kör nyomvonalához
   let deltaTxt="--,---";
   if(p.bestTrace&&p.progress>0){
@@ -36319,12 +36414,12 @@ function updateHUD(dt){
       df.style.background=d<=0?"#37e08b":"#ff5a3c";
       df.style.left=(d<=0?50-w:50)+"%";df.style.width=w+"%";}
   }
-  $("h-delta").textContent=deltaTxt;
+  _hudSet("h-delta",deltaTxt);
   { // telemetria-panel: G-load, fékhő, futómű, szektorok
     const gl=p.latG||0,gn=THREE.MathUtils.clamp((p._prevVf!==undefined?(p.vf-p._prevVf)/.12:0)/9.81,-2,2);
     p._prevVf=p.vf;
-    $("h-glat").textContent=gl.toFixed(1).replace(".",",")+" G";
-    $("h-glon").textContent=Math.abs(gn).toFixed(1).replace(".",",")+" G";
+    _hudSet("h-glat",gl.toFixed(1).replace(".",",")+" G");
+    _hudSet("h-glon",Math.abs(gn).toFixed(1).replace(".",",")+" G");
     const gd=$("gdot-i");
     gd.style.transform="translate(calc(-50% + "+THREE.MathUtils.clamp(gl*9,-21,21)*(p.steer>=0?1:-1)+"px),calc(-50% + "+THREE.MathUtils.clamp(-gn*9,-21,21)+"px))";
     $("h-brake2").textContent=Math.round(p.brakeTemp)+"°C";
@@ -36333,10 +36428,10 @@ function updateHUD(dt){
       const loadF=.34+gl*.16+(i<2?Math.max(0,-gn)*.2:Math.max(0,gn)*.2)+
         (p.offtrack?.25:0)+Math.sin(raceT*23+i*1.7)*Math.min(p.kmh/900,.12);
       return Math.round(THREE.MathUtils.clamp(loadF,0.08,1)*26);});
-    $("h-susp").innerHTML=susp.map(h=>"<i style='height:"+h+"px'></i>").join("");
+    _hudSet("h-susp",susp.map(h=>"<i style='height:"+h+"px'></i>").join(""),true);
     const st=p.sectorTimes||[null,null,null];
-    $("h-sectors").textContent="Szektor "+[0,1,2].map(i=>(i+1)+" "+
-      (st[i]!=null?st[i].toFixed(1).replace(".",",")+"s":(p.sector===i?(raceT-p.sectorStart).toFixed(1).replace(".",",")+"s":"—"))).join(" · ");
+    _hudSet("h-sectors","Szektor "+[0,1,2].map(i=>(i+1)+" "+
+      (st[i]!=null?st[i].toFixed(1).replace(".",",")+"s":(p.sector===i?(raceT-p.sectorStart).toFixed(1).replace(".",",")+"s":"—"))).join(" · "));
   }
   drawMapBroadcast(samples,entries,player,mapCtx,$("map"));
   {const spd=Math.max(p.kmh/3.6,16);
@@ -36596,6 +36691,7 @@ $("btn-cdn-glb").onclick=async()=>{
   }finally{setTimeout(()=>glbProgress(null),450);}
 };
 $("btn-instant-builtin").onclick=()=>{
+  if(typeof apexFetchAbortAll==="function")apexFetchAbortAll(); /* APEX-NEXT8B */
   if(_raceGateCancel)_raceGateCancel();
   else{cfg.builtinExplicit=true;_heapDropPlayer();cfg.aiPool=null;raceGateUI(null);startRace({instant:true});}};
 $("btn-race").onclick=()=>startRace();
@@ -36691,7 +36787,8 @@ async function startRace(opts){
         IS_MOBILE?12000:45000));
       const result=await Promise.race([gate,cancelled,watchdog]);
       _raceGateCancel=null;
-      if(result!=="ready")_raceGateToken++; /* APEX-P0-LOAD2-FAILSAFE hatter-GLB leall */
+      if(result!=="ready"){_raceGateToken++; /* APEX-P0-LOAD2-FAILSAFE hatter-GLB leall */
+        if(typeof apexFetchAbortAll==="function")apexFetchAbortAll();} /* APEX-NEXT8B */
       if(result==="cancel"||result==="timeout"||result!=="ready"){
         /* APEX-P0-LOAD: barmely GLB hiba/timeout = azonnali builtin rajt,
            nem hibauzenettel beragadt menu */
@@ -36714,7 +36811,7 @@ async function startRace(opts){
   preloadState.currentCat=currentCategory();prioritizePreload();
   if(!IS_MOBILE)ensureCategoryAI(); /* APEX-P0-LOAD2 mobil: nincs hatter parse verseny alatt */
   raceGateUI(.92,"Pálya építése…",false); /* APEX-P0-LOAD2B */
-  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  await Promise.race([new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))),new Promise(r=>setTimeout(r,120))]); /* APEX-ITER-SKY boot: RAF-allaskor sem ragad be a rajt */
   raceGateUI(null);
   try{ /* APEX-P0-LOAD2-FAILSAFE build hiba != halott kepernyo */
     if(!window.__apexEnvBuilt){selectTrack(currentTrack.id,true);window.__apexEnvBuilt=true;}
