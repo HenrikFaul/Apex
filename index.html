@@ -4888,7 +4888,7 @@ const APEX_SSAO_PARAMS = {
   },
   contact: {
     // A jelenlegi applyWeather() értékei (blob-opacitás SSAO nélkül):
-    baseOpacity: { golden: 0.70, rain: 0.40, night: 0.60 }, /* APEX-ITER-CONTACT */
+    baseOpacity: { golden: 0.42, rain: 0.26, night: 0.36 } /* APEX-ITER-CONTACT2e */, /* APEX-ITER-CONTACT */
     // Bekapcsolt SSAO mellett ennyivel szorzódik: az AO már földeli az
     // autót, a blob csak a kerékfoltot és az alvázmagot adja hozzá.
     ssaoFactor: { golden: 0.82, rain: 0.88, night: 0.86 } /* APEX-ITER-CONTACT */
@@ -29092,7 +29092,7 @@ const shadowTex=(()=>{const c=document.createElement("canvas");c.width=256;c.hei
 const contactMats=[];
 let contactOff=.5,contactStretch=1.22; // competitor2/05: nap-azimut szerinti eltolás/nyújtás
 function placeContact(v,heading){const c=v&&v.contact;if(!c)return;
-  c.material.opacity=(typeof apexSSAO!=="undefined"&&apexSSAO)?apexSSAO.contactOpacity(cfg.weather):(cfg.weather==="golden"?.70:cfg.weather==="rain"?.40:.60); /* APEX-ITER-CONTACT2c */
+  c.material.opacity=(typeof apexSSAO!=="undefined"&&apexSSAO)?apexSSAO.contactOpacity(cfg.weather):(cfg.weather==="golden"?.42:cfg.weather==="rain"?.26:.36); /* APEX-ITER-CONTACT2c */
   const d=skyUni.sunDir.value,il=1/Math.max(Math.hypot(d.x,d.z),.001);
   const wx=-d.x*il*contactOff,wz=-d.z*il*contactOff;
   const fx=-Math.sin(heading),fz=-Math.cos(heading),rx=Math.cos(heading),rz=-Math.sin(heading);
@@ -31435,7 +31435,7 @@ const _fetchCachedKeys=new Set();
 let _modelCache=null;
 async function modelCache(){
   if(_modelCache!==null)return _modelCache;
-  try{_modelCache=("caches" in window)?await caches.open("apex-models-v1"):false;}
+  try{_modelCache=("caches" in window)?await caches.open("apex-models-v2") /* APEX-P0-LOAD2B poisoned cache evict */:false;}
   catch(e){_modelCache=false;}
   return _modelCache;
 }
@@ -31519,7 +31519,7 @@ async function fetchModelBuffer(relPath,manifestKey,label,silent){
     buf=out.buffer;
   }
   if(cache&&buf){
-    try{await cache.put(_heapCacheKey(relPath,manifestKey),
+    try{cache.put(_heapCacheKey(relPath,manifestKey), /* APEX-P0-LOAD2B no await */
       new Response(_heapPart("cache")?buf:buf.slice(0),{headers:{"Content-Type":"model/gltf-binary",
         "x-apex-size":String(buf.byteLength)}}));
       _heapPruneModelCache(cache);} /* APEX-HEAP-DISPOSE nincs slice-masolat, max 24 bejegyzes */
@@ -31535,7 +31535,7 @@ async function loadF1Model(id){
     license:"Ismeretlen licenc — csak nem kereskedelmi célra",allowBaked:true};
   glbProgress(0,m.name+" betöltése…");
   try{
-    const buf=await fetchModelBuffer("assets/models/vehicles/f1"+(IS_MOBILE?"-lod":"")+"/"+id+".glb",id,m.name); /* P0 mobil játékos LOD ~50k, nem high 240k */
+    const buf=await fetchModelBuffer("assets/models/vehicles/f1"+(IS_MOBILE?"-lod":"")+"/"+id+".glb",id+(IS_MOBILE?"-lod":""),m.name) /* APEX-P0-LOAD2B */; /* P0 mobil játékos LOD ~50k, nem high 240k */
     const bound=await loadGLBFromBuffer(buf,m.year+" "+m.name,meta,(p,l)=>glbProgress(p,l));
     applyGLB(bound);buildF1Cards();
     $("f1-status").textContent="Aktív F1 modell: "+m.year+" "+m.name+" ("+m.team+") — "+
@@ -31600,7 +31600,7 @@ async function loadGT3Model(id){
     license:m.license+" — csak nem kereskedelmi célra",allowBaked:true};
   glbProgress(0,m.name+" betöltése…");
   try{
-    const buf=await fetchModelBuffer("assets/models/vehicles/gt3"+(IS_MOBILE?"-lod":"")+"/"+id+".glb",id,m.name); /* P0 mobil játékos LOD */
+    const buf=await fetchModelBuffer("assets/models/vehicles/gt3"+(IS_MOBILE?"-lod":"")+"/"+id+".glb",id+(IS_MOBILE?"-lod":""),m.name) /* APEX-P0-LOAD2B */; /* P0 mobil játékos LOD */
     const bound=await loadGLBFromBuffer(buf,m.name,meta,(p,l)=>glbProgress(p,l));
     applyGLB(bound);buildF1Cards();buildGT3Cards();
     $("gt3-status").textContent="Aktív GT3 modell: "+m.name+" — szerző: "+m.author+" ("+m.license+"), "+
@@ -31701,7 +31701,7 @@ async function loadExtraModel(setKey,id){
     license:m.license+" — csak nem kereskedelmi célra",allowBaked:true};
   glbProgress(0,m.name+" betöltése…");
   try{
-    const buf=await fetchModelBuffer("assets/models/vehicles/"+setKey+(IS_MOBILE?"-lod":"")+"/"+id+".glb",id,m.name); /* P0 mobil játékos LOD */
+    const buf=await fetchModelBuffer("assets/models/vehicles/"+setKey+(IS_MOBILE?"-lod":"")+"/"+id+".glb",id+(IS_MOBILE?"-lod":""),m.name) /* APEX-P0-LOAD2B */; /* P0 mobil játékos LOD */
     const bound=await loadGLBFromBuffer(buf,m.name,meta,(p,l)=>glbProgress(p,l));
     applyGLB(bound);buildF1Cards();buildGT3Cards();buildExtraCards();
     $(setKey+"-status").textContent="Aktív modell: "+m.name+" — szerző: "+m.author+" ("+m.license+"), "+
@@ -32307,7 +32307,7 @@ const DEFAULT_GLB_BY_CAT={gt3:["gt3","porsche-992-gt3r"],
   street:["street","lamborghini-revuelto"]};
 const DEFAULT_GLB_BY_CAR={gt3:DEFAULT_GLB_BY_CAT.gt3,
   formula:DEFAULT_GLB_BY_CAT.f1,hyper:DEFAULT_GLB_BY_CAT.hyper};
-let _playerGLBPromise=null,_raceGateCancel=null,_raceStarting=false;
+let _playerGLBPromise=null,_raceGateCancel=null,_raceStarting=false,_raceGateToken=0; /* APEX-P0-LOAD2-FAILSAFE */
 function loadModelByCat(catKey,id){
   if(catKey==="f1")return loadF1Model(id);
   if(catKey==="gt3")return loadGT3Model(id);
@@ -32329,7 +32329,7 @@ async function ensurePlayerGLB(onProgress){
   try{return await _playerGLBPromise;}
   finally{_playerGLBPromise=null;}
 }
-async function ensureAIField(minModels,onProgress){
+async function ensureAIField(minModels,onProgress,gateToken){ /* APEX-P0-LOAD2-FAILSAFE */
   const catKey=currentCategory();
   const cat=MODEL_CATS.find(c=>c.key===catKey);
   if(!cat)return 0;
@@ -32343,6 +32343,7 @@ async function ensureAIField(minModels,onProgress){
   const errors=[];
   async function worker(){
     while(idx<targets.length){
+      if(gateToken!==undefined&&gateToken!==_raceGateToken)return; /* APEX-P0-LOAD2-FAILSAFE */
       const m=targets[idx++];
       if(_parsedLOD.has(catKey+":"+m.id))continue;
       try{
@@ -32373,6 +32374,13 @@ function raceGateUI(pct,label,showInstant){
   if(b)b.style.display=(pct===null||pct===undefined)?"none":"";
 }
 function applyGLB(bound){
+  /* APEX-P0-LOAD2-FAILSAFE: kesoi GLB (watchdog utan) nem irhatja felul
+     a mar futó builtin versenyt / nem fagyaszthatja a rajtot */
+  if(typeof mode!=="undefined"&&(mode==="race"||mode==="countdown"||mode==="pit")&&cfg.builtinExplicit){
+    console.warn("APEX-P0-LOAD2 kesoi GLB eldobva verseny kozben:",bound&&bound.label);
+    try{if(typeof _heapDisposeBoundKeep==="function")_heapDisposeBoundKeep(bound);}catch(e){}
+    return;
+  }
   const _oldGlb=cfg.glb;cfg.glb=bound; /* APEX-HEAP-DISPOSE */
   if(_oldGlb&&_oldGlb!==bound&&_heapPart("glb")&&!_heapBoundInUse(_oldGlb))
     _heapDisposeBoundKeep(_oldGlb);cfg.builtinExplicit=false;
@@ -32587,6 +32595,7 @@ class Particles27 {
     });
     this.points = new THREE.Points(g, this.material);
     this.points.frustumCulled = false; this.points.renderOrder = 19;
+    this.points.visible = false; /* APEX-P0-LOAD2B ures FX = 0 draw */
     scene.add(this.points);
   }
   static legacy(count, colorHex, size, additive, opacity) {
@@ -32597,6 +32606,7 @@ class Particles27 {
   emit(x, y, z, vx, vy, vz, life, floorY) {
     const i = this.head; this.head = (this.head + 1) % this.count;
     if (this.life[i] <= 0) this.alive++;
+    this.points.visible = true; /* APEX-P0-LOAD2B */
     this.pos.set([x, y, z], i * 3); this.vel.set([vx, vy, vz], i * 3);
     this.life[i] = this.maxLife[i] = life;
     this.floorY[i] = floorY ?? (y - this.floorOfs);
@@ -32606,7 +32616,7 @@ class Particles27 {
     else if (typeof innerHeight !== "undefined")
       this.material.uniforms.uScale.value =
         innerHeight * 0.85 * Math.min(1.25,typeof currentPR!=="undefined"?currentPR:1); /* P0: nem nyers DPR (3x pont/fill) */
-    if (!this.alive) return;
+    if (!this.alive) { this.points.visible = false; return; } /* APEX-P0-LOAD2B */
     const [s0, s1] = this.grow, dragF = Math.max(0, 1 - this.drag * dt);
     for (let i = 0; i < this.count; i++) {
       if (this.life[i] <= 0) continue;
@@ -33508,7 +33518,7 @@ function applyWeather(){
   scene.environment=envTex;
   // régi cloudMat.opacity/color sorok törölhetők (sprite-felhő kikapcsolva)
   if(apexSSAO)apexSSAO.setWeather(w);
-  const cOp=apexSSAO?apexSSAO.contactOpacity(w):(w==="golden"?.70:w==="rain"?.40:.60); /* APEX-ITER-CONTACT */
+  const cOp=apexSSAO?apexSSAO.contactOpacity(w):(w==="golden"?.42:w==="rain"?.26:.36); /* APEX-ITER-CONTACT */
   contactOff=w==="golden"?.5:w==="rain"?.12:.2;contactStretch=w==="golden"?1.14:w==="rain"?1.04:1.06;
   contactMats.forEach(m=>m.opacity=cOp);
   floodHeads.forEach((h,i)=>{if(h.material.emissiveIntensity!==undefined&&i>=5)
@@ -33694,7 +33704,7 @@ function buildRace(){
 }
 /* Menü-showcase: három autó a célegyenesben, lassú kamera */
 function buildShowcase(){ /* APEX-SHOWCASE-GUARD: késleltetett showcase nem törölhet versenyt */
-  if(mode==="race"||mode==="countdown")return;
+  if(_raceStarting||mode!=="menu")return; /* APEX-P0-LOAD2B */
   clearRace();applyWeather();
   const kinds=["gt3","formula","hyper"];
   const glbSrc=[];
@@ -34198,7 +34208,7 @@ document.querySelectorAll(".tbtn").forEach(b=>{
   });
   pad.addEventListener("pointermove",e=>{
     if(e.pointerId!==pid)return;
-    const _rng=P0STEER?92:64;
+    const _rng=64; /* APEX-P0-LOAD2B */
     const dx=Math.max(-_rng,Math.min(_rng,e.clientX-startX));
     // előjel: a meglévő konvencióban bal = +1 (input.left-input.right)
     touch.steer=-dx/_rng;
@@ -34279,9 +34289,12 @@ function stepPlayer(dt){
   const down=APEX_PHYS.downFactor(spec,cfg.wing,speed,p.drs,p.dmgAero);
   // kormányzás: P0 sebesség/tapadásfüggő effektív lock, arányos rámpa
   let steerIn,analog=0; // 1=touch, 2=gamepad
-  if(P0STEER&&Math.abs(input.padSteer)>.02){steerIn=input.padSteer;analog=2;}
-  else if(touch.steer!==0){steerIn=touch.steer;analog=1;}
-  else steerIn=input.left-input.right;
+  { /* APEX-P0-LOAD2B max-magnitudo arbitrazs deadzone utan */
+    const _cand=[[input.padSteer,2,.12],[touch.steer,1,.05],[input.left-input.right,0,0]]
+      .filter(c=>Math.abs(c[0])>=c[2]&&c[0]!==0)
+      .sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]))[0];
+    if(_cand){steerIn=_cand[0];analog=_cand[1];}else{steerIn=0;analog=0;}
+  }
   if(!P0STEER){
     if(Math.abs(steerIn)<cfg.deadzone)steerIn=0;
     const steerRate=(steerIn!==0?7.5:9)*cfg.steerSens;
@@ -34294,16 +34307,18 @@ function stepPlayer(dt){
       Math.pow((Math.abs(steerIn)-dz)/(1-dz),1.35); // finom közép, teljes végkitérés
     const yawPerSteer=(.52/(1+speed*.052))*Math.min(speed,46)/2.9;
     const capYaw=speed>4?APEX_PHYS.latCap(mu,down)/speed:99;
-    const over=cfg.assist===0?1.6:cfg.assist===2?1.18:1.32;
-    const limit=input.hand?1
-      :THREE.MathUtils.clamp(over*capYaw/Math.max(yawPerSteer,1e-6),.15,1);
+    const over=cfg.assist===0?1.35:cfg.assist===2?1.05:1.15; /* APEX-P0-LOAD2B */
+    const _lu=Math.abs(p._acc||0)/Math.max(APEX_PHYS.latCap(mu,down),1);
+    const _circle=Math.sqrt(Math.max(.12,1-Math.min(_lu,1)**2)); /* APEX-P0-LOAD2B surlodasi kor */
+    const _baseLimit=THREE.MathUtils.clamp(over*capYaw*_circle/Math.max(yawPerSteer,1e-6),.06,1);
+    const limit=input.hand?Math.min(1,_baseLimit*2.2):_baseLimit;
     p._steerLimit=limit;
     const target=THREE.MathUtils.clamp(steerIn,-1,1)*limit;
     const reversing=target!==0&&p.steer!==0&&Math.sign(target)!==Math.sign(p.steer);
     const shrinking=Math.abs(target)<Math.abs(p.steer);
     const rate=(reversing?4.2*limit+.9
                :shrinking||target===0?4.5*limit+.8
-               :3.0*limit+.35)*cfg.steerSens;
+               :2.3*limit+.25)*cfg.steerSens; /* APEX-P0-LOAD2B */
     p.steer+=THREE.MathUtils.clamp(target-p.steer,-rate*dt,rate*dt);
   }
   // hosszirányú erők először (súrlódási körhöz)
@@ -36659,22 +36674,24 @@ async function startRace(opts){
   const instant=!!(opts&&opts.instant);
   if(!instant&&!cfg.builtinExplicit){
     _raceStarting=true;
+    const _gateToken=++_raceGateToken; /* APEX-P0-LOAD2-FAILSAFE */
     try{
       syncCfg();
       const cancelled=new Promise(res=>{_raceGateCancel=()=>res("cancel");});
-      const _needAI=IS_MOBILE?3:6; /* APEX-P0-LOAD mobil: kevesebb GLB varakozas/memoria */
+      const _needAI=IS_MOBILE?1:6; /* APEX-P0-LOAD2 mobil: 1 AI GLB eleg, pool klonoz, gyors rajt */
       const gate=(async()=>{
         const okPlayer=await ensurePlayerGLB((p,l)=>raceGateUI(p*.4,l,true));
         if(!okPlayer)return "player-failed";
-        const n=await ensureAIField(_needAI,(p,l)=>raceGateUI(.4+p*.6,l,true));
+        const n=await ensureAIField(_needAI,(p,l)=>raceGateUI(.4+p*.6,l,true),_gateToken);
         return n>=_needAI?"ready":"ai-failed:"+n;
-      })();
-      /* APEX-P0-LOAD watchdog: mobil 25s / desktop 45s utan automatikus
+      })().catch(e=>"gate-error:"+(e&&e.message||e)); /* APEX-P0-LOAD2-FAILSAFE rejection != beragadt menu */
+      /* APEX-P0-LOAD2 watchdog: mobil 12s / desktop 45s utan automatikus
          builtin fallback, soha nem ragad be a betoltes */
       const watchdog=new Promise(res=>setTimeout(()=>res("timeout"),
-        IS_MOBILE?25000:45000));
+        IS_MOBILE?12000:45000));
       const result=await Promise.race([gate,cancelled,watchdog]);
       _raceGateCancel=null;
+      if(result!=="ready")_raceGateToken++; /* APEX-P0-LOAD2-FAILSAFE hatter-GLB leall */
       if(result==="cancel"||result==="timeout"||result!=="ready"){
         /* APEX-P0-LOAD: barmely GLB hiba/timeout = azonnali builtin rajt,
            nem hibauzenettel beragadt menu */
@@ -36694,9 +36711,31 @@ async function startRace(opts){
     if(screen.orientation&&screen.orientation.lock)
       screen.orientation.lock("landscape").catch(()=>{});
   }
-  preloadState.currentCat=currentCategory();prioritizePreload();ensureCategoryAI();
-  if(!window.__apexEnvBuilt){selectTrack(currentTrack.id,true);window.__apexEnvBuilt=true;}
-  buildRace();
+  preloadState.currentCat=currentCategory();prioritizePreload();
+  if(!IS_MOBILE)ensureCategoryAI(); /* APEX-P0-LOAD2 mobil: nincs hatter parse verseny alatt */
+  raceGateUI(.92,"Pálya építése…",false); /* APEX-P0-LOAD2B */
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  raceGateUI(null);
+  try{ /* APEX-P0-LOAD2-FAILSAFE build hiba != halott kepernyo */
+    if(!window.__apexEnvBuilt){selectTrack(currentTrack.id,true);window.__apexEnvBuilt=true;}
+    buildRace();
+  }catch(_buildErr){
+    console.error("APEX-P0-LOAD2 build hiba, builtin ujraproba:",_buildErr);
+    if(!cfg.builtinExplicit){
+      cfg.builtinExplicit=true;_raceGateToken++;
+      try{_heapDropPlayer();}catch(e){}
+      cfg.aiPool=null;window.__apexEnvBuilt=false;
+      try{selectTrack(currentTrack.id,true);window.__apexEnvBuilt=true;buildRace();}
+      catch(_e2){console.error("APEX-P0-LOAD2 builtin build is hiba:",_e2);
+        $("hud").classList.remove("on");mode="menu";show("scr-menu");
+        if(typeof showAssetError==="function")showAssetError("Pálya betöltési hiba: "+(_e2&&_e2.message||_e2)+" — próbáld újra, vagy válassz másik pályát.");
+        return;}
+    }else{
+      $("hud").classList.remove("on");mode="menu";show("scr-menu");
+      if(typeof showAssetError==="function")showAssetError("Pálya betöltési hiba: "+(_buildErr&&_buildErr.message||_buildErr)+" — próbáld újra, vagy válassz másik pályát.");
+      return;
+    }
+  }
   mode="countdown";countdownT=3.6;syncTouch();
   $("count").classList.add("on");$("count").textContent="3";
   floodHeads.slice(0,5).forEach(h=>h.material.emissiveIntensity=3.4);
@@ -37717,7 +37756,7 @@ scheduleAnimate(); // boot: __apex előbb regisztrálódjon, mint az első frame
 setTimeout(startPreload,300);
 {const q=new URLSearchParams(location.search);
  if(q.get("builtin")==="1"){cfg.builtinExplicit=true;}
- else if(!q.get("f1")&&!q.get("gt3")&&!q.get("model")){
+ else if(!IS_MOBILE&&!q.get("f1")&&!q.get("gt3")&&!q.get("model")){ /* APEX-P0-LOAD2B mobil boot: nincs GLB letoltes menuhen */
    ensurePlayerGLB((p,l)=>raceGateUI(p,l,false)).then(ok=>{
      raceGateUI(null);
      if(ok){buildCarCards();buildF1Cards();buildGT3Cards();buildExtraCards();
