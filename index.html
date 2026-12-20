@@ -4869,7 +4869,8 @@ const _ckPlane=new THREE.Plane(new THREE.Vector3(0,0,-1),1e6);
 const _CK_EYE={formula:[0,1.06,.12],hyper:[0,1.12,.24],gt3:[0,1.16,.16],
   nascar:[0,1.18,.20],street:[0,1.16,.18]}; /* APEX-GT30 szerzoi pont kozelebe */
 const _GT30_OFF=/[?&]nogt30=1/.test(location.search);
-const _gt30={init:false,heading:0,y:0,lat:0,acc:0,fov:70};
+const _gt30={init:false,heading:0,y:0,lat:0,acc:0,fov:70,roll:0,pitch:0}; /* APEX-UE5NEXT horizon */
+window.__apexHorizon={roll:0,pitch:0,maxRoll:.105};
 window.__apexGt30={enabled:!_GT30_OFF,eye:_CK_EYE,clipZ:{formula:-.10,hyper:-.30,gt3:-.34,nascar:-.34,street:-.30},shakeScale:.22};
 function _ckEye(kind,wet){const e=_CK_EYE[kind]||_CK_EYE.gt3;
   return [e[0],e[1]+(wet?.01:0),e[2]+(wet?-.03:0)]; /* APEX-GT30 eso: elore */}
@@ -22333,7 +22334,7 @@ const _apexMob=()=>ATLAS_MERGE_ON&&((typeof IS_MOBILE!=="undefined"&&IS_MOBILE)|
   (typeof cfg!=="undefined"&&cfg.quality==="low"));
 const APEX_SCATTER_RE=/tree|canopy|undergrowth|tuft|bush|hedge|foliage|leaf|frond|palm|sakura|blossom|grass|reed|flower|petal|rock|stone|boulder|crowd|person|umbrella/i;
 function apexDensityFactor(nearest){ /* scatter sűrűség legközelebbi pontra */
-  return nearest<40?.75:nearest<80?.5:nearest<130?.32:nearest<190?.18:.1;}
+  return nearest<40?1:nearest<80?.65:nearest<130?.4:nearest<190?.22:.12;} /* APEX-UE5NEXT palm density */
 function apexHash01(x,z){const s=Math.sin(x*12.9898+z*78.233)*43758.5453;
   return s-Math.floor(s);}
 const _apexQ=(v,step)=>Math.round((v||0)/step);
@@ -27702,7 +27703,7 @@ function _henrisPrepare(scene,mobile){
     try{geo=b.geos.length===1?b.geos[0]:mergeGeometries(b.geos,false);}catch(e){geo=null;}
     if(!geo){for(const gg of b.geos){const mm=new THREE.Mesh(gg,b.mat);mm.name='HenrisTower_'+key;group.add(mm);}continue;}
     const mesh=new THREE.Mesh(geo,b.mat);mesh.name='HenrisTower_'+key;
-    mesh.castShadow=false;mesh.receiveShadow=true;mesh.frustumCulled=false;mesh.visible=true;mesh.userData.noMerge=true;mesh.userData.live=true;
+    mesh.castShadow=false;mesh.receiveShadow=true;mesh.frustumCulled=true;mesh.visible=true;mesh.userData.noMerge=true;mesh.userData.live=true; /* APEX-UE5NEXT henris culling */
     group.add(mesh);
   }
   return {group,tri:Math.round(tri),prim,draw:group.children.length};
@@ -27726,7 +27727,7 @@ function buildHenrisTower(gen,trackId){
     tower.scale.setScalar(scale);
     tower.position.set(place.x,place.y-2,place.z);
     tower.rotation.y=place.yaw;
-    tower.userData.noMerge=true;tower.userData.live=true;tower.visible=true;tower.traverse(o=>{o.visible=true;if(o.isMesh)o.frustumCulled=false;});
+    tower.userData.noMerge=true;tower.userData.live=true;tower.visible=true;tower.traverse(o=>{o.visible=true;if(o.isMesh){o.frustumCulled=true;if(o.geometry)o.geometry.computeBoundingSphere();}}); /* APEX-UE5NEXT */
     targetEnv.add(tower);
     const st=_henrisCache[(mobile?'henris-tower-lod':'henris-tower')+'Stats']||{};
     envStats.henrisTower={track:trackId,variant:mobile?'mobile':'high',tri:st.tri||0,
@@ -32455,10 +32456,48 @@ function mergeCarMeshes(wrap,root,found,pivots,label){
     /* APEX-ENV-DRAW autó-bake: textúra nélküli anyag vertex-colorba,
        bucketenként (kerék-pivot külön marad). Glass/decal/lámpa kizárva,
        hogy a collectLampMats és az üveg-rendezés érintetlen maradjon. */
-    const _bk=(typeof _envDrawMob==="function"&&_envDrawMob()&&
+    let _bk=(typeof _envDrawMob==="function"&&_envDrawMob()&&
       !isGlass&&!isDecal&&!blendJunk&&
       !/light|lamp|emissive|brake|tail|head/i.test(matName))
       ?apexBakeKey(mat):null;
+    /* APEX-ITER-BODYDRAW: az upgradeCarMaterial clearcoat miatt szinte
+       minden autóanyag MeshPhysicalMaterial, az apexBakeKey viszont csak
+       MeshStandardMaterialt fogad — így a textúra nélküli vödrök
+       (karbon/ülés/kipufogó/féknyereg/occlusion…) autónként külön
+       draw-ként maradtak (játékosautón ~9 merged_0 vödör). Low/mobilon
+       a textúra nélküli, átlátszatlan, emissive/transmission/sheen/
+       iridescence nélküli Physical anyag ugyanabba a vertex-color
+       bake-osztályba sül (szín pontos, rough/metal kvantált, clearcoat
+       low-on elmarad). Textúrás/lámpa/üveg/decal érintetlen.
+       Kill: ?nobodydraw=1 */
+    if(!_bk&&typeof _envDrawMob==="function"&&_envDrawMob()&&
+       !/[?&]nobodydraw=1/.test((typeof location!=="undefined"&&location.search)||"")&&
+       !isGlass&&!isDecal&&!blendJunk&&
+       !/light|lamp|emissive|brake|tail|head/i.test(matName)&&
+       mat.isMeshPhysicalMaterial&&!apexMatCustom(mat)&&
+       !mat.map&&!mat.normalMap&&!mat.roughnessMap&&!mat.metalnessMap&&
+       !mat.aoMap&&!mat.emissiveMap&&!mat.alphaMap&&!mat.bumpMap&&
+       !mat.displacementMap&&!mat.lightMap&&!mat.envMap&&
+       !mat.clearcoatMap&&!mat.clearcoatNormalMap&&
+       !mat.clearcoatRoughnessMap&&!mat.specularIntensityMap&&
+       !mat.specularColorMap&&!mat.sheenColorMap&&!mat.sheenRoughnessMap&&
+       !mat.transmissionMap&&!mat.thicknessMap&&
+       !mat.transparent&&(mat.opacity===undefined||mat.opacity>=.999)&&
+       !(mat.alphaTest>0)&&!mat.wireframe&&!mat.polygonOffset&&
+       !(mat.transmission>0)&&!(mat.sheen>0)&&!(mat.iridescence>0)&&
+       !(mat.emissive&&mat.emissiveIntensity>.01&&
+         (mat.emissive.r+mat.emissive.g+mat.emissive.b)>.01)){
+      const _r=mat.roughness<.5?.35:mat.roughness<.8?.65:.95;
+      const _m=mat.metalness<.45?.05:.9;
+      const _e=(mat.envMapIntensity===undefined?1:mat.envMapIntensity)<.75?.5:1.25;
+      _bk="bake#"+_r+"#"+_m+"#"+_e+"#"+(mat.flatShading?1:0)+"#"+mat.side+
+        "#0#1#0#0#"+(mat.toneMapped===false?0:1)+"#"+
+        (mat.fog===false?0:1)+"#"+mat.blending;
+      if(typeof window!=="undefined"){
+        const _bd=window.__apexBodyDraw||
+          (window.__apexBodyDraw={meshes:0,keys:{}});
+        _bd.meshes++;_bd.keys[_bk]=(_bd.keys[_bk]||0)+1;}
+    }
     const keep=_bk?new Set(src.attributes.normal?["position","normal"]:["position"])
       :_mergeKeepAttrs(src,mat);
     const key=_bk
@@ -32471,7 +32510,7 @@ function mergeCarMeshes(wrap,root,found,pivots,label){
         _mergeSignature(src,keep)+"#"+o.renderOrder+"#"+o.layers.mask+"#"+
         (o.castShadow?1:0)+(o.receiveShadow?1:0)+(o.frustumCulled?1:0);
     if(!groups.has(key))groups.set(key,{bucket:bucket,
-      mat:_bk?apexBakeMat(_bk):mat,bake:!!_bk,
+      mat:_bk?apexBakeMat(_bk):mat,bake:!!_bk,bakeKey:_bk||null,
       normalize:blendJunk,dl:_dlGroup,list:[]});
     groups.get(key).list.push({mesh:o,keep:keep,mat:mat});
   }
@@ -32509,7 +32548,10 @@ function mergeCarMeshes(wrap,root,found,pivots,label){
     /* név szándékosan nem tartalmaz rig-mintát (wheel/steering/drs) */
     mm.name=g.dl?"lampCluster_"+g.dl+"_"+mergedGroups
       :"merged_"+bucketRoots.indexOf(g.bucket)+"_"+mergedGroups;
-    mm.castShadow=first.castShadow;mm.receiveShadow=first.receiveShadow;
+    mm.castShadow=g.bake?g.list.some(it=>it.mesh.castShadow)
+      :first.castShadow;
+    mm.receiveShadow=g.bake?g.list.some(it=>it.mesh.receiveShadow)
+      :first.receiveShadow;
     /* normalizált (korábban BLEND) karosszéria a többi átlátszó
        (üveg/decal) ELŐTT rajzolódjon, különben eltakarná őket */
     mm.renderOrder=first.renderOrder-(g.normalize?1:0);
@@ -32557,7 +32599,8 @@ function mergeCarMeshes(wrap,root,found,pivots,label){
       if(mat.blending!==undefined&&mat.blending!==THREE.NormalBlending)continue;
       if(/decal|banner|sticker/i.test(mat.name||""))continue;
       let matKey=null;
-      if(g.bake&&typeof apexBakeKey==="function")matKey="bake#"+apexBakeKey(mat);
+      if(g.bake)matKey="bake#"+(g.bakeKey||
+        (typeof apexBakeKey==="function"?apexBakeKey(mat):null));
       else if(typeof apexPoolKey==="function"){
         const pk=apexPoolKey(mat);
         if(pk)matKey=pk+"#ccr"+_sgQ(mat.clearcoatRoughness,.05)+
@@ -36463,6 +36506,7 @@ function stepPlayer(dt){
     const lt=raceT-p.lapStart;p.lastLap=lt;
     if(!p.bestLap||lt<p.bestLap){const first=!p.bestLap;p.bestLap=lt;p.bestTrace=p.curTrace.slice();
       if(!first&&p.lap<cfg.laps)toast("LEGJOBB KÖR: "+fmtTime(lt)+" ⚡",2200);}
+    if(!p.sectorTimes)p.sectorTimes=[null,null,null];p.sectorTimes[2]=raceT-p.sectorStart;if(!p.bestSectors)p.bestSectors=[null,null,null];if(p.bestSectors[2]==null||p.sectorTimes[2]<p.bestSectors[2])p.bestSectors[2]=p.sectorTimes[2];window.__apexGate={gate:0,lap:lapNow,sectorTimes:p.sectorTimes.slice()}; /* APEX-UE5NEXT checkpoint */
     p.curTrace=[];p.lapStart=raceT;p.lap=lapNow;p.sector=0;p.sectorStart=raceT;
     if(p.lap>cfg.laps)finishRace();
     else{toast("KÖR "+p.lap+"/"+cfg.laps+" · "+fmtTime(lt),2400);
@@ -36476,7 +36520,7 @@ function stepPlayer(dt){
     if(!p.bestSectors)p.bestSectors=[null,null,null]; /* 15 */
     if(p.bestSectors[p.sector]==null||p.sectorTimes[p.sector]<p.bestSectors[p.sector])
       p.bestSectors[p.sector]=p.sectorTimes[p.sector];
-    p.sector=sec;p.sectorStart=raceT;}
+    p.sector=sec;p.sectorStart=raceT;window.__apexGate={gate:sec*4,lap:p.lap,sectorTimes:p.sectorTimes.slice()};} /* APEX-UE5NEXT */
   if(p.progress>0&&p.idx%8===0)p.curTrace[p.idx]=raceT-p.lapStart;
   // gumi / üzemanyag / fékhő (APEX_PHYS)
   const load=latG*.5+Math.abs(acc)/22+(Math.abs(vr)>3?.5:0);
@@ -37966,7 +38010,7 @@ function updateCamera(dtRaw){
     look.y=_CKP0_OFF?p.pos.y+.6+(camMode===1&&cfg.weather==="night"?.88:0)+(_wetCk?(_f1Ck?.26:.37):0)
       :world.y-1.20+THREE.MathUtils.clamp(_accCk*.0007,-.05,.03); /* APEX-GT30 -1.6deg lenezes */
     camera.lookAt(look);
-    if(camMode===1&&!_GT30_OFF){camera.rotateZ((p._visRoll||0)*.55);camera.rotateX((p._visPitch||0)*.6);} /* APEX-GT30 */
+    if(camMode===1&&!_GT30_OFF){const _hr=THREE.MathUtils.clamp((p._visRoll||0)*.35+(p.bank||0)*.20,-.105,.105),_hp=THREE.MathUtils.clamp((p._visPitch||0)*.35,-.035,.035);_gt30.roll+=(_hr-_gt30.roll)*dampF(7,dt);_gt30.pitch+=(_hp-_gt30.pitch)*dampF(7,dt);camera.rotateZ(_gt30.roll);camera.rotateX(_gt30.pitch);window.__apexHorizon.roll=_gt30.roll;window.__apexHorizon.pitch=_gt30.pitch;} /* APEX-UE5NEXT horizon */
     if(camMode===1&&!_GT30_OFF){const _sx=_cam16Shake.x,_sy=_cam16Shake.y,_sz=_cam16Shake.z,_sp=_cam16Shake.pitch,_sw=_cam16Shake.yaw,_sr=_cam16Shake.roll;
       _cam16Shake.x*=.22;_cam16Shake.y*=.22;_cam16Shake.z*=.22;_cam16Shake.pitch*=.22;_cam16Shake.yaw*=.22;_cam16Shake.roll*=.22;
       _cam16ApplyShake(_rightCk,_fwdCk);
@@ -37992,7 +38036,7 @@ function updateCamera(dtRaw){
   const rollT=(THREE.MathUtils.clamp(latGS*.016,-.052,.052)
               +THREE.MathUtils.clamp((p.vr||0)*.0018,-.02,.02))*_cbRollF; // max ~3 fok + drift
   camRoll+=(rollT-camRoll)*dampF(3.2,dt);                       // lagos karosszéria-dőlés
-  camera.rotateZ(camRoll);
+  camera.rotateZ(camMode===1&&!_GT30_OFF?0:camRoll); /* APEX-UE5NEXT */
   if(_cam16P.enabled&&camMode===0){camera.rotateX(_cam16Shake.pitch);camera.rotateY(_cam16Shake.yaw);} /* APEX-CAM16 */
   const _kick80=Math.max(p.boosting?5:0,p.shockT>0?7:0)+.4*Math.min(p.boosting?5:0,p.shockT>0?7:0);
   if(_cam16P.enabled){ /* APEX-CAM16: hFOV-tartás képaránytól függetlenül + user FOV */
@@ -40037,7 +40081,7 @@ function createSingaporeProbeController(ctx, opts) {
     const rg = get(ctx.raceGroup, null); if (rg) hide(rg);
     const eg = get(ctx.envGroup,null);
     if (eg && eg.traverse) eg.traverse((obj) => {
-      if (/^(lampHalos|wetStreaks|wetStreaks2|wetSheen|palmUplight|lightPools|cityWet)$/
+      if (/^(lampHalos|wetStreaks|wetStreaks2|wetSheen|palmUplight|lightPools|cityWet|fireworks|laser.*|sphere.*)$/i /* APEX-UE5NEXT */
           .test(obj.name || "")) hide(obj);
     });
     return () => hidden.forEach((obj) => { obj.visible = true; });
@@ -40168,7 +40212,7 @@ function createSingaporeProbeController(ctx, opts) {
       : (typeof performance !== "undefined" ? performance.now() : Date.now());
     const dt = Math.min(Math.max(dtSec || 0.016, 0), 0.1);
     try {
-      const isSg = get(ctx.trackId, "") === "singapore";
+      const isSg = ["singapore","las-vegas","qiddiya"].includes(get(ctx.trackId, "")); /* APEX-UE5NEXT sector probe */
       if (!isSg) { if (state.active) deactivate(); return; }
       if (!state.active || state.key !== envKey()) activate();
       bakeStep(now);

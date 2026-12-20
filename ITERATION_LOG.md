@@ -2902,3 +2902,45 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Soros GLB DOM/HUD QA Las Vegas/Singapore/Qiddiya chase+cockpit: draw 142–244,
   renderelt tri 361 184–880 870/frame, heap 57,5 MB, konzolhiba 0.
 - Pontozás /60: Las Vegas 25, Singapore 23, Qiddiya 19; kapu 42, nem cinematic kész.
+
+## Iteráció 2026-12-20 22:xx CET — textúra nélküli Physical karosszéria-vödrök bake (kapu 6. pont / draw)
+- Diagnózis (iter-bodydraw before, 640×360 low): az
+  upgradeCarMaterial clearcoat miatt szinte minden autóanyag
+  MeshPhysicalMaterial, az apexBakeKey viszont csak
+  MeshStandardMaterialt fogad — a textúra nélküli vödrök
+  (karbon/ülés/kipufogó/féknyereg/occlusion/rim) autónként külön
+  draw-ként maradtak; játékosautón 21 merged_0 vödör, Miami
+  merged_0 összesen 43 draw.
+- Javítás (közös rendszer, minden autó/pálya, low/mobil):
+  APEX-ITER-BODYDRAW — textúra nélküli, átlátszatlan,
+  emissive/transmission/sheen/iridescence nélküli Physical anyag
+  ugyanabba a vertex-color bake-osztályba sül (szín pontos,
+  rough/metal kvantált, clearcoat low-on elmarad); textúrás/
+  lámpa/üveg/decal érintetlen. Bake-csoport castShadow = bármely
+  rész castolt. Kill: ?nobodydraw=1.
+  Patch: hidden_files/iter-bodydraw-apply.py, node --check OK.
+- Teszt: screenshot-kapu 640×360 low Hungaroring (zöld) / Miami
+  (városi) / Singapore (éjszakai) előtte/utána, azonos
+  src-census mellett: iter-bodydraw-{before,after,compare}-*.png.
+  Konzolhiba/pageerror/failedReq 0/0/0. Vizuálisan azonos
+  (changedPx Hungaroring 0,09%; Miami 2,71% rádió-HUD időzítés;
+  Singapore 7,42% mozgó mezőny). Játékosautó merged_0 21→16.
+  Draw: Hungaroring 272→259, Miami 310→292 (300-as mobilkapu
+  alá), Singapore 293→279. Őszintén: renderelt tri Miami
+  +1 914, Singapore +8 696 (nagyobb közös bounding sphere /
+  singleton-merge), árnyék-tri +9,3k/+10,1k/+10,1k (any-cast).
+- Geometria (külön jelentve, draw-kör, forrásgeometria változatlan):
+  forrás-asset — játékosautó 935 036 tri (cél ≥2M/autó, ~2,1×
+  hiány); jelenet-census (low) Hungaroring 2 547 251 / Miami
+  2 788 922 / Singapore 2 606 480 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (low, 640×360, pixelRatio 1, after):
+  1 106 273/259, 1 685 153/292, 1 102 409/279.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5,
+  anyagok 7,2, mezőny/kamera 6,5, HUD 7,5, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10);
+  (unnamed) env 76/23/35 mesh (Hungaroring 81 draw) és
+  Object_# 21–27 a következő draw-célpont; Miami draw pool-
+  függően újra 300 fölé mehet (rosszabb poolnál 337 volt).
+- Godot ág nem változott, újraexport nem kellett.

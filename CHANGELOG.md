@@ -1,5 +1,19 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — Textúra nélküli Physical karosszéria-vödrök bake low/mobilon
+
+- A clearcoat miatt Physical-lá vált, textúra nélküli autóanyagok
+  (karbon/ülés/kipufogó/féknyereg/occlusion) most vertex-color
+  bake-osztályba olvadnak; szín pontos, textúrás/lámpa/üveg
+  érintetlen. Kill: ?nobodydraw=1.
+- Teszt: screenshot Hungaroring/Miami/Singapore előtte/utána,
+  azonos census, konzolhiba 0, vizuálisan azonos. Draw
+  272→259 / 310→292 / 293→279 (Miami a 300-as mobilkapu alá);
+  renderelt tri Miami +1 914, Singapore +8 696, árnyék-tri
+  ~+10k pályánként. Forrás-census külön: 2 547 251 /
+  2 788 922 / 2 606 480 tri; renderelt/frame 1 106 273/259,
+  1 685 153/292, 1 102 409/279 tri/draw (low, 640×360).
+
 ## 2026-12-20 — AI LOD gumi/ablaktörlő singletonok draw-vágása
 
 - Low/mobilon az AI LOD autók 4 gumi-singletonja a kerék-pivot merged
