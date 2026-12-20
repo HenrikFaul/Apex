@@ -2269,3 +2269,28 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Meres Miami low builtin qa-light: censusFrustum 295 draw (env192 auto103), frame median 301 draw / 1,406M tri (volt 1,703M), p95 arnyek-frame 335/1,649M, heap 61MB, screenshot kesz. Tri-cel <1,5M median ELERVE, draw <300 median meg nincs (301).
 - Konzolhiba: 1 env-stale pageerror a QA futasban, utana stale-catch javitva boot selectTrack-re.
 - Deploy dpl_BtgaNRwegbJQNpcJQd4XBgWbbmFf, vegpontok HTTP200, NEXT9 marker eloben igazolva.
+
+## Iteráció 2026-12-20 next10 — crowd tri + draw <300 + árnyék-tri (mobil/low)
+- APEX-NEXT10 crowd: személy-geometria 266->162 tri/fő low-on (fej
+  sphere 12x8->8x6, kar cylinder 10->6 seg), zászló plane 14x5->6x2
+  (140->24 tri), crowd LOD 150/265->110/200 m + determinisztikus
+  shuffle (tier1 ritkítás egyenletes, nem sor-üresedés), loose
+  150/460->95/320 m, tetőzászló+rúd csak tier0 (-2 draw/lelátó),
+  kézi zászló + bunting low-on ki (-2 draw/tier0 lelátó),
+  persons receiveShadow ki. Kill: ?nocrowdlow=1|geo,lod,draw
+- Árnyék gyökérok: builtin AI kimaradt a rank/távolság caster-kapuból
+  (updateCarLOD csak _lod-os GLB AI-t rangsorolt) -> mind a 11 builtin
+  AI castolt, p95 árnyék-frame +34 draw / +243k tri. Most builtin is
+  rank<1 & <=38 m, whitelist carAtlasMerged/cabinMerged6, GLB traverse
+  whitelist mobil/low-on, shadowEvery degradáció-override javítva
+  (Math.max). Kill: ?noshadowgate=1
+- Mérés Miami low builtin qa-light (480x270, konzolhiba 0): frame
+  median 301->295 draw / 1,406M->1,185M tri, p95 (árnyék-frame)
+  335->297 draw / 1,649M->1,189M tri, censusFrustum 287 draw
+  (env184 auto103) / 1,141M tri, shadowCaster census 5 draw / 29 986
+  tri (volt ~34/243k), heap 77,6 MB. Draw <300 ÉS tri <1,5M medianban
+  és p95-ben is ELÉRVE ezen a mérésen (4 frame-minta, SwiftShader).
+- Drive qa-drive Hungaroring teljes: inconclusive (straight 41/60
+  frame cap miatt), de falütközés 0 mindhárom fázisban, straight drift
+  0,032 m, steer bal/jobb 0,229/0,229, konzolhiba 0.
+- Screenshot: screenshots/next10-miami.png

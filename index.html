@@ -2057,7 +2057,7 @@ class PartBuilder {
    0 törzs(póló) 1 fej(bőr) 2 láb(nadrág) 3 sapka-kupola 4 bal kar 5 jobb kar
    6 sapka-ellenző 7 haj 8 cipő. aCap.a: 1 = sapka, 0 = haj (rgb = szín).
    Ülő: origó az ülésfelület, nézés +z. Álló: origó a talp, ~1,72 m. */
-function personGeometry(THREE) {
+function personGeometry(THREE, low = false) { /* APEX-NEXT10 */
   const pos = [], nor = [], uv = [], part = [], pivot = [];
   const push = (geo, partId, piv, matrix) => {
     const g = geo.index ? geo.toNonIndexed() : geo;
@@ -2095,14 +2095,14 @@ function personGeometry(THREE) {
     push(legs, 2, [0, 0, 0], M(0, 0, 0)); }
   // karok: váll-pivot, lógó alaphelyzet (shader forgatja)
   for (const s of [-1, 1]) {
-    const arm = new THREE.CylinderGeometry(.05, .066, .54, 10, 1, true);
+    const arm = new THREE.CylinderGeometry(.05, .066, .54, low ? 6 : 10, 1, true); /* APEX-NEXT10 */
     push(arm, s < 0 ? 4 : 5, [s * .285, .545, 0],
          M(s * .285, .545 - .27, 0, 0, 0, 1, 1, 1.18));
   }
   // cipő: a lábszár alján előrenyúló doboz
   push(new THREE.BoxGeometry(.36, .09, .24), 8, [0, 0, 0], M(0, -.40, .36));
   // fej
-  push(new THREE.SphereGeometry(.138, 12, 8) /* APEX-ITER-GEOSEG */, 1, [0, .76, 0], M(0, .76, .01));
+  push(new THREE.SphereGeometry(.138, low ? 8 : 12, low ? 6 : 8) /* APEX-NEXT10 fej */, 1, [0, .76, 0], M(0, .76, .01));
   // sapka: kúpos kupola + ellenző (shader rejti, ha nincs sapka)
   { // sapka-kupola: 7 tri-s legyező (a ConeGeometry degenerált quadokat is gyárt)
     const cp = [], cn = [], cu = [];
@@ -2145,7 +2145,7 @@ function personGeometry(THREE) {
   return g;
 }
 
-function standingPersonGeometry(THREE) {
+function standingPersonGeometry(THREE, low = false) { /* APEX-NEXT10 */
   const pos = [], nor = [], uv = [], part = [], pivot = [];
   const push = (geo, partId, piv, matrix) => {
     const g = geo.index ? geo.toNonIndexed() : geo;
@@ -2175,9 +2175,9 @@ function standingPersonGeometry(THREE) {
     torso.computeVertexNormals(); }
   push(torso, 0, [0, .86, 0], M(0, 1.17, 0, .03));
   for (const sd of [-1, 1])
-    push(new THREE.CylinderGeometry(.05, .066, .58, 10, 1, true),
+    push(new THREE.CylinderGeometry(.05, .066, .58, low ? 6 : 10, 1, true), /* APEX-NEXT10 */
          sd < 0 ? 4 : 5, [sd * .285, 1.42, 0], M(sd * .285, 1.13, 0));
-  push(new THREE.SphereGeometry(.138, 12, 8) /* APEX-ITER-GEOSEG */, 1, [0, 1.60, 0], M(0, 1.60, .01));
+  push(new THREE.SphereGeometry(.138, low ? 8 : 12, low ? 6 : 8) /* APEX-NEXT10 fej */, 1, [0, 1.60, 0], M(0, 1.60, .01));
   const dome = (r, y0, y1, zc) => {
     const cp = [], cn = [], cu = [];
     for (let i = 0; i < 6; i++) {
@@ -2372,6 +2372,19 @@ function createCrowd60(THREE, opts = {}) {
   const quality = opts.quality || "high";
   const budget = opts.personBudget ??
     (quality === "low" ? 650 : quality === "medium" ? 1500 : 2600);
+  /* APEX-NEXT10 crowd-low: mobil/low crowd vagas. Kill: ?nocrowdlow=1|geo,lod,draw */
+  const _crowdOff = (() => { try {
+    const v = new URLSearchParams(location.search).get("nocrowdlow");
+    if (!v) return new Set();
+    if (v === "1" || v === "all") return new Set(["geo", "lod", "draw"]);
+    return new Set(v.split(",").map(x => x.trim()).filter(Boolean));
+  } catch (e) { return new Set(); } })();
+  const crowdLow = quality === "low";
+  const crowdGeoLow = crowdLow && !_crowdOff.has("geo");
+  const crowdLodLow = crowdLow && !_crowdOff.has("lod");
+  const crowdDrawLow = crowdLow && !_crowdOff.has("draw");
+  if (typeof window !== "undefined") window.__apexCrowdLow =
+    { low: crowdLow, off: [..._crowdOff] }; /* APEX-NEXT10 */
   const uniforms = {
     uTime: { value: 0 },
     uExcite: { value: opts.excitement ?? 0.18 },
@@ -2392,10 +2405,10 @@ function createCrowd60(THREE, opts = {}) {
   const texCache = {};     // ülés/füzér/hátfal/banner textúrák újrahasznosítása
   const cachedTex = (key, make) => texCache[key] || (texCache[key] = make());
   const shared = {
-    personGeo: personGeometry(THREE),
-    standingGeo: standingPersonGeometry(THREE),
+    personGeo: personGeometry(THREE, crowdGeoLow), /* APEX-NEXT10 */
+    standingGeo: standingPersonGeometry(THREE, crowdGeoLow),
     personMat: personMaterial(THREE, uniforms),
-    flagGeo: flagGeometry(THREE),
+    flagGeo: flagGeometry(THREE, crowdGeoLow ? 6 : 14, crowdGeoLow ? 2 : 5),
     poleMat: new THREE.MeshStandardMaterial({ color: 0xb9c2ca, roughness: .4, metalness: .6 }),
     metalMat: new THREE.MeshStandardMaterial({ color: 0x39434e, roughness: .5, metalness: .55 }),
     roofMat: new THREE.MeshStandardMaterial({ color: 0x8b96a2, roughness: .5, metalness: .4 }),
@@ -2509,7 +2522,7 @@ function createCrowd60(THREE, opts = {}) {
     geo.setAttribute("aCap", new THREE.InstancedBufferAttribute(aCap, 4));
     geo.setAttribute("aPose", new THREE.InstancedBufferAttribute(aPose, 4));
     mesh.name = name || "crowdPersons";
-    mesh.receiveShadow = true;
+    mesh.receiveShadow = !crowdGeoLow; /* APEX-NEXT10 */
     mesh.userData.noMerge = true;
     if (mesh.computeBoundingSphere) mesh.computeBoundingSphere();
     return mesh;
@@ -2549,6 +2562,8 @@ function createCrowd60(THREE, opts = {}) {
     for (const m of mapped) { cx += m.x; cz += m.z; }
     cx /= mapped.length; cz /= mapped.length;
     for (const m of mapped) { m.x -= cx; m.z -= cz; m.waveX = crowdClamp((m.x + span / 2) / span, 0, 1); }
+    if (crowdLodLow) { const sh = mulberry(977 + mapped.length); /* APEX-NEXT10 */
+      mapped.sort(() => sh() - .5); }
     const mesh = personMeshFrom(mapped, poseKind, o.name);
     mesh.position.set(cx, 0, cz);
     if (parent) parent.add(mesh);
@@ -2813,10 +2828,10 @@ function createCrowd60(THREE, opts = {}) {
       }
     }
     // költségvetés-tartás: determinisztikus ritkítás, ha túllőtt
-    if (persons.length > standBudget) {
+    if (persons.length > standBudget || crowdLodLow) { /* APEX-NEXT10 shuffle: tier1 ritkitas egyenletes */
       const sh = mulberry(seed * 977 + 3);
       persons.sort(() => sh() - .5);
-      persons.length = standBudget;
+      persons.length = Math.min(persons.length, standBudget);
     }
     let personMesh = null, handFlags = null, phones = null,
         umbrellas = null, confetti = null;
@@ -2836,7 +2851,7 @@ function createCrowd60(THREE, opts = {}) {
         }
         if (r() < .09) umbList.push(pp); // esernyő esőre
       }
-      if (handList.length && o.handFlags !== false) {
+      if (handList.length && o.handFlags !== false && !crowdDrawLow) { /* APEX-NEXT10B */
         handFlags = flagInstances(handList, palName, "crowdHandFlags");
         g.add(handFlags);
         stats.handFlags += handList.length;
@@ -2960,6 +2975,7 @@ function createCrowd60(THREE, opts = {}) {
     g.add(lod);
 
     /* --- tető-zászlók + füzér --- */
+    let roofPoles = null, roofFlags = null; /* APEX-NEXT10 */
     if (o.flags !== false) {
       const nF = crowdClamp(Math.round(w / 13), 5, 11);
       const poleGeo = new THREE.CylinderGeometry(.06, .09, 5.6, 8);
@@ -2979,12 +2995,15 @@ function createCrowd60(THREE, opts = {}) {
       }
       poles.name = "grandstandFlagPoles";
       if (poles.computeBoundingSphere) poles.computeBoundingSphere();
+      if (crowdDrawLow) poles.userData.noMerge = true; /* APEX-NEXT10 visible-tulajdonos: applyTier */
+      roofPoles = poles;
       g.add(poles);
-      g.add(flagInstances(flagList, palName, "grandstandFlags"));
+      roofFlags = flagInstances(flagList, palName, "grandstandFlags");
+      g.add(roofFlags);
       stats.flags += nF;
     }
     let bunting = null;
-    if (o.bunting !== false && roofKind !== "none") {
+    if (o.bunting !== false && roofKind !== "none" && !crowdDrawLow) { /* APEX-NEXT10B */
       // pennant-füzér a homlokzat alatt, belógó ívekkel
       const seg = Math.max(24, Math.round(w / 2)), posA = [], uvA = [], idxA = [];
       for (let i = 0; i <= seg; i++) {
@@ -3016,6 +3035,7 @@ function createCrowd60(THREE, opts = {}) {
                          phones: phones ? phones.geometry.attributes.position.count : 0,
                          umbrellas: umbrellas ? umbrellas.count : 0 };
     stands.push({ group: g, persons: personMesh, lod, handFlags, bunting,
+                  roofPoles, roofFlags, /* APEX-NEXT10 */
                   phones, umbrellas, confetti,
                   count: persons.length, tier: 0 });
     stats.stands++;
@@ -3031,6 +3051,10 @@ function createCrowd60(THREE, opts = {}) {
       st.persons.count = tier === 1 ? Math.ceil(st.count * .55) : st.count;
     }
     if (st.handFlags) st.handFlags.visible = tier === 0;
+    if (crowdDrawLow) { /* APEX-NEXT10 tetozaszlo csak tier0: -2 draw/lelato */
+      if (st.roofFlags) st.roofFlags.visible = tier === 0;
+      if (st.roofPoles) st.roofPoles.visible = tier === 0;
+    }
     if (st.bunting) st.bunting.visible = tier === 0;
     if (st.umbrellas) st.umbrellas.visible = tier === 0 && uniforms.uRain.value > .35;
     if (st.phones) st.phones.visible = tier < 2 && uniforms.uNight.value > .03;
@@ -3066,7 +3090,7 @@ function createCrowd60(THREE, opts = {}) {
         const _ct=(typeof _snowTri2Crowd==="function"&&
             _snowTri2Crowd())?[80,140,68,122] /* APEX-SNOW-TRI2 */
           :(typeof _sgSnowCrowd==="function"&&_sgSnowCrowd())
-          ?[110,190,94,168]:[150,265,128,235];
+          ?[110,190,94,168]:(crowdLodLow?[110,200,92,172]:[150,265,128,235]); /* APEX-NEXT10 */
         if (tier === 0 && d > _ct[1]) tier = 2;
         else if (tier === 0 && d > _ct[0]) tier = 1;
         else if (tier === 1 && d > _ct[1]) tier = 2;
@@ -3082,14 +3106,14 @@ function createCrowd60(THREE, opts = {}) {
         let tier = l.tier;
         /* APEX-SNOW-TRI2: loose tömeg korábbi ritkítása hóban */
         const _lt=(typeof _snowTri2Crowd==="function"&&
-          _snowTri2Crowd())?[100,85]:[150,128];
+          _snowTri2Crowd())?[100,85]:(crowdLodLow?[95,80]:[150,128]); /* APEX-NEXT10 */
         if (tier === 0 && d > _lt[0]) tier = 1;
         else if (tier === 1 && d < _lt[1]) tier = 0;
         if (tier !== l.tier) {
           l.tier = tier;
           l.mesh.count = tier === 1 ? Math.ceil(l.count * .55) : l.count;
         }
-        l.mesh.visible = d < 460;
+        l.mesh.visible = d < (crowdLodLow ? 320 : 460); /* APEX-NEXT10 */
       }
     } else for (const st of stands) applyTier(st);
   }
@@ -5591,7 +5615,7 @@ function updateSunFX(dt){ // expozíció-adaptáció napba nézéskor + glare-po
   const dir=skyUni.sunDir.value;camera.getWorldDirection(_camFwd);
   const facing=Math.max(_camFwd.dot(dir),0);
   const adapt=cfg.weather==="golden"?.08:cfg.weather==="rain"?.04:0;
-  const _eT=baseExposure*(1-adapt*Math.pow(facing,3))*((bloomPass&&!bloomPass.enabled)?1.025:1);exposureSm+=(_eT-exposureSm)*(1-Math.exp(-(_eT<exposureSm?2.2:0.7)*dt));
+  const _eT=baseExposure*(1-adapt*Math.pow(facing,3))*((bloomPass&&!bloomPass.enabled)?1.025:1);if(Math.abs(_eT-exposureSm)>0.25)exposureSm=_eT; /* APEX-ITER-NIGHTCLIP snap valtaskor */ exposureSm+=(_eT-exposureSm)*(1-Math.exp(-(_eT<exposureSm?2.2:0.7)*dt));
   renderer.toneMappingExposure=exposureSm;
   if(fxaaPass){camera.updateMatrixWorld();
     _sunScr.copy(camera.position).addScaledVector(dir,1200).project(camera);
@@ -10622,7 +10646,7 @@ const SG = {
   sunColor: 0xaec6f2, sunIntensity: 0.42,      // volt 0,32 (hold/reflektor-szórt)
   hemiSky: 0x4a6ea6, hemiGround: 0x1c2634, hemiIntensity: 0.52, // volt 0,30
   fillIntensity: 0.18, fillColor: 0x8fb0dc,    // volt 0,10
-  exposure: 1.46,                              // volt 1,42; a lift nem
+  exposure: 1.32, /* APEX-ITER-NIGHTCLIP volt 1.46 */                              // volt 1,42; a lift nem
                                                // expozícióból jön (highlight
                                                // p99 már most 0,861 rendben)
   /* Nedves éjszakai aszfalt: Singapore night = nedves kinézet akkor is,
@@ -22119,7 +22143,7 @@ function perf29ForceShadow() { _perf29ForceShadow = true; }
 function perf29ShadowDue(frame, quality) {
   let every = PERF29.shadowEvery[quality] || 2;
   if(quality==="low"&&typeof IS_MOBILE!=="undefined"&&IS_MOBILE&&
-     typeof _next8Part==="function"&&_next8Part("shadow"))every=4; /* APEX-NEXT8 caster-kapu utem */
+     typeof _next8Part==="function"&&_next8Part("shadow"))every=Math.max(every,4); /* APEX-NEXT10 degrade nem irja felul */
   return every <= 1 || (frame % every) === 0;
 }
 function perf29ReflDue(frame, weather, quality) {
@@ -32231,11 +32255,24 @@ function updateCarLOD(dt){
   _carLodT-=dt;if(_carLodT>0)return;
   _carLodT=CAR_LOD.evalEvery;
   const cfgLod=carLodCfg();
-  const ranked=ais.filter(a=>a.visual&&a.visual._lod)
+  /* APEX-NEXT10: builtin AI is rangsorolva (eddig mind a 11 castolt) */
+  const _shadowGateOff=(()=>{try{return !!new URLSearchParams(location.search).get("noshadowgate");}catch(e){return false;}})();
+  const ranked=ais.filter(a=>a.visual&&(_shadowGateOff?a.visual._lod:true))
     .map(a=>({a:a,dist:camera.position.distanceTo(a.pos)}))
     .sort((x,y)=>x.dist-y.dist);
   ranked.forEach((r,rank)=>{
-    const v=r.a.visual,L=v._lod;L.dist=r.dist;
+    const v=r.a.visual,L=v._lod;
+    const _mobCar0=IS_MOBILE||(typeof _envDrawMob==="function"&&_envDrawMob());
+    if(!L){ /* builtin AI: csak shadow rank-kapu mobil/low-on */
+      if(_mobCar0&&!_shadowGateOff){
+        const on=r.dist<=38&&rank<1; /* APEX-NEXT10 */
+        if(v._shadowGateOn!==on){v._shadowGateOn=on;
+          if(v.group)v.group.traverse(o=>{if(!o.isMesh)return;
+            o.castShadow=on&&(o.name==="carAtlasMerged"||o.name==="cabinMerged6");});}
+      }
+      return;
+    }
+    L.dist=r.dist;
     const want=carLodWantsHigh(r.dist,L.isHigh,rank,cfgLod);
     if(want&&!L.highGroup)requestAIHigh(v);
     else if(rank<cfgLod.maxHigh&&r.dist<=cfgLod.enter*CAR_LOD.prewarmFactor)
@@ -32250,7 +32287,7 @@ function updateCarLOD(dt){
       if(active)active.traverse(o=>{if(!o.isMesh)return; /* APEX-DRAW-RANK shadow */
         const _ms=Array.isArray(o.material)?o.material:[o.material];
         const _fx=_mobCar&&(_ms.some(m=>m&&m.transparent)||/contact|streak|beam|glow|cockpit|steer|helmet|glass|lens/i.test(o.name||""));
-        o.castShadow=shadowOn&&!_fx;});
+        o.castShadow=shadowOn&&!_fx&&(!_mobCar||o.name==="carAtlasMerged"||o.name==="cabinMerged6");}); /* APEX-NEXT10 whitelist */
     }
     v.group.visible=r.dist<=(_mobCar?550:CAR_LOD.hideDist); /* impostor sáv */
     /* APEX-AI-DETAIL-V2: 25/45 m tier + legacy far-strip; desktop
@@ -33134,7 +33171,7 @@ const APEX_LIGHT_PRESETS = {
     sunColor: _C(0xbdd6f5), sunI: 0.52, shadowBias: 0.04,
     hemiSky: _C(0x4a6ea6), hemiGround: _C(0x2a2c34), hemiI: 0.40,
     fillColor: _C(0xcfe0f2), fillI: 0.10, /* APEX-ITER-FLOOD: hidegfeher, nem natrium */
-    exposure: 1.52, bloomS: 0.58, bloomR: 0.52, bloomT: 1.00, /* APEX-POLISHED80-REFSCENES neon nedves */
+    exposure: 1.30, bloomS: 0.50 /* APEX-ITER-NIGHTCLIP: ej highlight soft-clip, volt 1.52/0.58 */, bloomR: 0.52, bloomT: 1.00, /* APEX-POLISHED80-REFSCENES neon nedves */
     sat: 1.12, contrast: 1.04, lift: 0.006, vig: 0.16, /* APEX-ITER-FLOOD */
     roadRough: 0.44, roadEnv: 0.75, roadColor: _C(0x7d8fa3) /* APEX-ITER-FLOOD */, kerbRough: 0.34, /* APEX-ITER-GROUND2 */
     starOpacity: 0.85, /* APEX-POLISHED80-NEON-TRAM */
@@ -33190,7 +33227,7 @@ const APEX_LIGHT_PRESETS = {
     sunColor: _C(0xaecdf2), sunI: 0.42, shadowBias: 0.04,
     hemiSky: _C(0x4a6ea6), hemiGround: _C(0x1c2634), hemiI: 0.42,
     fillColor: _C(0xcfe0f2), fillI: 0.10, /* APEX-ITER-FLOOD hidegfeher reflektor */
-    exposure: 1.56, bloomS: 0.54 /* APEX-ITER-FLOOD3 */, bloomR: 0.52, bloomT: 1.05, /* APEX-POLISHED80-REFSCENES SG reflektor */
+    exposure: 1.34, bloomS: 0.48 /* APEX-ITER-NIGHTCLIP volt 1.56/0.54 */ /* APEX-ITER-FLOOD3 */, bloomR: 0.52, bloomT: 1.05, /* APEX-POLISHED80-REFSCENES SG reflektor */
     sat: 1.07, contrast: 1.04, lift: 0.008, vig: 0.13,
     roadRough: 0.46, roadEnv: 0.70, roadColor: _C(0x7d8fa3) /* APEX-ITER-FLOOD */, kerbRough: 0.34, /* APEX-ITER-GROUND2: szaraz ej, nem barna tukor */
     starOpacity: 0.45,
@@ -33615,7 +33652,7 @@ function applyWeather(){
     skyUni.uFogCol.value.set(0x12203a);
     sun.color.set(0x9fb8e8);sun.intensity=.58;hemi.color.set(0x4a6c9e);hemi.groundColor.set(0x243248);hemi.intensity=.66; /* Qiddiya fekete-kapu javitas */
     scene.fog.color.set(0x16263f);scene.fog.density=0.00068;
-    baseExposure=1.52;roadMat.roughness=.42;roadMat.metalness=0;roadMat.envMapIntensity=.78;roadMat.color.set(0x7d8fa3);kerbMat.roughness=.34;fill.intensity=.10;fill.color.set(0xcfe0f2); /* APEX-ITER-FLOOD2 legacy ej = preset hidegfeher */
+    baseExposure=1.30;roadMat.roughness=.42 /* APEX-ITER-NIGHTCLIP volt 1.52 */;roadMat.metalness=0;roadMat.envMapIntensity=.78;roadMat.color.set(0x7d8fa3);kerbMat.roughness=.34;fill.intensity=.10;fill.color.set(0xcfe0f2); /* APEX-ITER-FLOOD2 legacy ej = preset hidegfeher */
     rain.visible=false;stars.material.opacity=.75;stars.visible=true; /* APEX-ENV-SHADOW7 */
     if(bloomPass){bloomPass.strength=.52;bloomPass.radius=.52;bloomPass.threshold=1.06;if(bloomPass.luminosityHighPassMaterial)bloomPass.luminosityHighPassMaterial.uniforms.smoothWidth.value=.28;}
     if(fxaaPass){fxaaPass.uniforms.uSat.value=1.10;fxaaPass.uniforms.uContrast.value=1.02;fxaaPass.uniforms.uLift.value=.008;fxaaPass.uniforms.uVig.value=.14;}
@@ -33650,7 +33687,7 @@ function applyWeather(){
   apexIntUni.uNight.value=w==="night"?1:w==="rain"?.45:0;
   if(_crowd60){_crowd60.setWeather(w); // polished60/07 poncsó/esernyő/telefonfény
     if(/ÉJSZAKA/.test(screenVenue)&&w!=="rain")_crowd60.setNight(.85);}
-  apexIntUni.uEmissiveScale.value=w==="night"?1.55:w==="rain"?1.05:.30; /* APEX-POLISHED80-REFSCENES műszerfal/kormánygomb-glow cockpitban */
+  apexIntUni.uEmissiveScale.value=w==="night"?1.28 /* APEX-ITER-NIGHTCLIP volt 1.55 */:w==="rain"?1.05:.30; /* APEX-POLISHED80-REFSCENES műszerfal/kormánygomb-glow cockpitban */
   if(currentTrack.id==="desert-highway"&&w==="golden"){ // polished60/22: déli fény, golden fizika marad
     const dd=applyDesertDaylight();
     baseExposure=dd.exposure;

@@ -1,5 +1,18 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — Miami mobil KPI: draw <300, tri <1,5M (crowd + árnyék)
+
+- Crowd low-on olcsóbb: személy 266->162 tri (fej/kar szegmens),
+  zászló 140->24 tri, LOD 150/265->110/200 m egyenletes ritkítással,
+  tető/kézi zászló és bunting low-on kapuzva.
+- Árnyék: builtin AI-k eddig mind castoltak (rank-kapu csak GLB-re
+  hatott); most csak a legközelebbi AI <=38 m-en, atlasz-whitelisttel.
+- Mérés Miami low builtin: median 295 draw / 1,185M tri, p95
+  árnyék-frame 297 / 1,189M (volt 301/1,406M és 335/1,649M),
+  shadowCaster 5 draw / 30k tri, konzolhiba 0. Drive-teszt
+  Hungaroring: falütközés 0, drift 0,032 m, steer 0,229 (inconclusive
+  frame-cél miatt).
+
 ## 2026-12-20 — HUD: csapatrádió a minimap alatt, átfedés nélkül
 
 - A csapatrádió nem a minimap helyén áll többé: fixen a minimap
