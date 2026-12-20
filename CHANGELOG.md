@@ -755,3 +755,8 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - GLB singleton merge mobil/low.
 - Suzuka cockpit cabin/tető takarás javítása.
 - QA: Singapore GLB 375 draw/1,444M tri builtinExplicit=false; Miami285/1,109M; Suzuka cockpit242/0,889M; konzolhiba0.
+
+## 2026-12-20 APEX-ITER-DRAWMERGE
+- Low/mobil GLB shadow-caster trim: bucketenként csak a legnagyobb
+  merged csoport castol. Shadow casters −36…−63%, shadow tri
+  −9…−45% (Hungaroring/Miami/Singapore), konzolhiba 0.

@@ -2495,3 +2495,39 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Pontozás canvas-direct HUD nélkül: Miami16/60, Suzuka cockpit13/60 (előtte5/60), 42/60 nincs elérve.
 - Wall: pure/node teszt ALL PASS; böngészős qa-wall integráció inconclusive (launch pipe javítva, majd 300s race-wait timeout terhelés alatt, checks0), nem jelenthető bizonyítottnak.
 - Forrás-asset játékosautó 935036 tri cél>=2M; renderelt tri fent külön. Nem cinematic kész, telefonon hosszú játékra nem biztonságos.
+
+## Iteráció 2026-12-20 18:xx CET — árnyék-caster trim (kapu 6. pont / teljesítmény)
+- Hiány: low-on a GLB-autók minden merged csoportja castolt
+  (P0NEXT2 whitelist minden merged_-t megtartott): shadow casters
+  Hungaroring 55 / Miami 90 / Singapore 94, shadow tri
+  245 587 / 396 270 / 880 777 — Singapore render-tri 79%-a árnyékpass.
+- Javítás (közös rendszer, minden pálya/autó): APEX-ITER-DRAWMERGE —
+  low/mobilon bucketenként (szülőnként) csak a legnagyobb tri-számú
+  merged/carAtlasMerged csoport castol (karosszéria, kerekek),
+  dísz/üveg/lámpa csoportok nem. Kill: ?nodrawmerge=1.
+  Patch: hidden_files/iter-drawmerge-apply.py, node --check OK.
+  Census-korrekció is: egyanyagú multi-group geometry 1 draw
+  (korábbi visDraws túlbecsült: 372→252 Hungaroring).
+- Teszt: screenshot-kapu 640×360 low Hungaroring (zöld) / Miami
+  (városi) / Singapore (éjszakai) előtte/utána:
+  iter-drawmerge-{before,after}-*.png + iter-drawmerge-compare.png.
+  Konzolhiba/pageerror/failedReq 0/0/0. Pixel-diff kicsi
+  (changedPx 3,0/3,1/0,5%, animáció+árnyékrészlet), autóárnyék megvan.
+- Eredmény: shadow casters 55→35 / 90→57 / 94→35 (−36…−63%),
+  shadow tri 245 587→222 539 / 396 270→294 897 / 880 777→483 848
+  (−9/−26/−45%). Őszintén: render drawCalls nem csökkent
+  (307/372→408 Miami AI-LOD időzítési szórással, 334) — az árnyékkamera
+  a grid nagy részét eleve kizárta; a nyereség árnyékpass-tri és
+  caster-szám, nem headline draw.
+- Geometria (külön jelentve): forrás-asset — játékosautó 935 036 tri
+  (cél ≥2M/autó, ~2,1× hiány); jelenet-census (low, after)
+  Hungaroring 2 511 434 / Miami 2 075 622 / Singapore 2 580 676 tri
+  (cél milliárdos forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (low, 640×360, pixelRatio 1):
+  1 080 520/307, 1 771 612/408, 1 111 294/334.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5,
+  anyagok 7, mezőny/kamera 6,5, HUD 7, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10); Miami
+  rajtrács draw 408 és aszfalt teal/víz-hatás; Suzuka cockpit kitakarás.
+- Godot ág nem változott, újraexport nem kellett.

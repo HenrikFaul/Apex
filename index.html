@@ -32175,7 +32175,31 @@ function bindGLB(root,label,meta){
     let _castOff=0;
     wrap.traverse(o=>{if(o.isMesh&&o.castShadow&&
       !/^merged_|carAtlasMerged/.test(o.name||"")){o.castShadow=false;_castOff++;}});
-    window.__apexP0Next2={casterOff:_castOff,label:label};
+    /* APEX-ITER-DRAWMERGE: merged csoportokból bucketenként (szülőnként)
+       csak a legnagyobb tri-számú castoljon low/mobilon — a karosszéria
+       és a kerekek árnyéka megmarad, a dísz/üveg/lámpa csoportok nem
+       rajzolódnak újra az árnyék-passban. Kill: ?nodrawmerge=1 */
+    let _castTrim=0,_castKept=0;
+    if(!/[?&]nodrawmerge=1/.test((typeof location!=="undefined"&&location.search)||"")){
+      const _byParent=new Map();
+      wrap.traverse(o=>{
+        if(!o.isMesh||!o.castShadow||!/^merged_|carAtlasMerged/.test(o.name||""))return;
+        const g=o.geometry;
+        const tri=g&&g.attributes&&g.attributes.position?
+          Math.floor((g.index?g.index.count:g.attributes.position.count)/3):0;
+        const key=o.parent||wrap;
+        if(!_byParent.has(key))_byParent.set(key,[]);
+        _byParent.get(key).push({o:o,tri:tri});
+      });
+      for(const list of _byParent.values()){
+        if(list.length<2){_castKept+=list.length;continue;}
+        list.sort((a,b)=>b.tri-a.tri);
+        _castKept++;
+        for(let i=1;i<list.length;i++){list[i].o.castShadow=false;_castTrim++;}
+      }
+    }
+    window.__apexP0Next2={casterOff:_castOff,castTrim:_castTrim,
+      castKept:_castKept,label:label};
   }
   /* TRI4X: merge UTÁN felezünk (lásd CAR_TRI4X blokk bindGLB előtt).
      stats.triangles innentől a subdivided (renderelt) szám,
