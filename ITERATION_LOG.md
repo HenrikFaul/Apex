@@ -2261,3 +2261,11 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   láthatósága, Singapore túlvilágított mezőny (fehér kiégés),
   minimap-címke csonkolása („MARINA BAY S…", „CIRCUIT DE M…").
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 next9 — Miami tri <1,5M + async env yield
+- APEX-NEXT9 tri szegmens-sapka mobil/low: kokusz/bulb sphere 20x16->10x8, frond plane 14x5->9x3, palm trunk tube 10x9->7x7, tireStack cylinder 32->14, hedge/blob icosa detail2->1. Kill: ?nonext9=1|tri,car,async
+- AI far-strip rank>=2 & >62m (volt 90m).
+- Async env: buildEnvironment async, _envYield szakaszhatarokon (city/nature, pre/post-merge, gates), generacio-token stale-abort, selectTrack/startRace await, raceGate progress nem tunik el epites elott.
+- Meres Miami low builtin qa-light: censusFrustum 295 draw (env192 auto103), frame median 301 draw / 1,406M tri (volt 1,703M), p95 arnyek-frame 335/1,649M, heap 61MB, screenshot kesz. Tri-cel <1,5M median ELERVE, draw <300 median meg nincs (301).
+- Konzolhiba: 1 env-stale pageerror a QA futasban, utana stale-catch javitva boot selectTrack-re.
+- Deploy dpl_BtgaNRwegbJQNpcJQd4XBgWbbmFf, vegpontok HTTP200, NEXT9 marker eloben igazolva.
