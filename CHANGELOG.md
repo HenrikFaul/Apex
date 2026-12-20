@@ -749,3 +749,9 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - QA Miami low builtin: draw medián 295/p95 297, tri medián 1,183M, heap 82,4 MB, konzolhiba 0, 11 AI.
 - KPI másik pálya: Hungaroring 249/1,076M kapun belül; Alpen 313 draw, Singapore 372 draw kapu felett.
 - Őszinte pontozás: QA rubrika 0/7 jelenet, átlag 20,9/60 pontozható képeken. Nem cinematic kész.
+
+## 2026-12-20 P0NEXT2
+- Env tri szerkezeti vágás + Singapore transparent FX konszolidáció mobil/low.
+- GLB singleton merge mobil/low.
+- Suzuka cockpit cabin/tető takarás javítása.
+- QA: Singapore GLB 375 draw/1,444M tri builtinExplicit=false; Miami285/1,109M; Suzuka cockpit242/0,889M; konzolhiba0.

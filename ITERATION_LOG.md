@@ -2485,3 +2485,13 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   Hungaroring 307 — mind >300), Suzuka cockpit kitakarás,
   Miami aszfalt teal/víz-hatás.
 - Godot ág nem változott, újraexport nem kellett.
+
+## 2026-12-20 P0NEXT2 (env tri + Singapore transparent + GLB singleton + wall + cockpit)
+- Env szerkezeti tri-vágás mobil/low: ribbon SUB, terrain cap, merged bucket split, Singapore additív FX chunk-konszolidáció, scatter geo-swap; kill ?noenvsg=1|ribbon,terrain,split,trans,scatter.
+- GLB singleton merge 2. menet mobil/low, kill ?noglbsingleton=1; stats window.__apexGlbSingleton.
+- Suzuka cockpit fehér takarás gyökérok: cabin tető body-atlaszba olvadt, cockpit toggle nem rejthette; cabinParts keep-listára került, cabinMerged6 úton rejthető.
+- KPI qa-fast low: Singapore GLB mobil builtinExplicit=false, 11 AI, draw medián 375, tri medián 1,444M, census 351/1,343M, env199/683k, car152/660k, transparent69/109k, heap87,5MB, konzolhiba0. Előtte 376/1,489M, census352/1,388M. Draw<300 GLB-ben továbbra sincs elérve, tri<1,5M mediánban igen.
+- Miami builtin 285/1,109M, heap45,2MB; Suzuka cockpit builtin 242/0,889M, heap104MB; konzolhiba mindkettőnél 0.
+- Pontozás canvas-direct HUD nélkül: Miami16/60, Suzuka cockpit13/60 (előtte5/60), 42/60 nincs elérve.
+- Wall: pure/node teszt ALL PASS; böngészős qa-wall integráció inconclusive (launch pipe javítva, majd 300s race-wait timeout terhelés alatt, checks0), nem jelenthető bizonyítottnak.
+- Forrás-asset játékosautó 935036 tri cél>=2M; renderelt tri fent külön. Nem cinematic kész, telefonon hosszú játékra nem biztonságos.
