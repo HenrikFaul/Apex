@@ -18897,7 +18897,43 @@ function buildHighwayPanoramaPolished(def, night) {
     part(headMat, boxGeo(.42, .16, .08), .58, .62, 2.92, 0, 12);
     part(tailMat, boxGeo(.46, .15, .08), -.58, .68, -2.2, 0, 12);
     part(tailMat, boxGeo(.46, .15, .08), .58, .68, -2.2, 0, 12);
-    for (const [mat, geos] of parts) {
+    /* APEX-ITER-OVERPASSBAKE: mobil/low alatt az 5 anyag-mesh
+       vertex-color bake-kel 2 mesh/autó (standard test+üveg+gumi,
+       basic lámpák HDR színnel). Kill: ?nooverpassbake=1. */
+    const _opBake = ((typeof IS_MOBILE !== "undefined" && IS_MOBILE) ||
+      (typeof cfg !== "undefined" && cfg.quality === "low")) &&
+      !/[?&]nooverpassbake=1/.test(location.search) &&
+      typeof mergeGeometries === "function";
+    if (_opBake) {
+      const buckets = { std: [], bas: [] };
+      for (const [mat, geos] of parts) {
+        const c = mat.color;
+        for (const gg of geos) {
+          const geo = gg.index ? gg.toNonIndexed() : gg;
+          const n = geo.attributes.position.count;
+          const col = new Float32Array(n * 3);
+          for (let i = 0; i < n; i++) {
+            col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+          }
+          geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+          geo.deleteAttribute("uv");
+          buckets[mat.type === "MeshBasicMaterial" ? "bas" : "std"].push(geo);
+        }
+      }
+      const stdMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .45, metalness: .25 });
+      const basMat = new THREE.MeshBasicMaterial({ vertexColors: true });
+      for (const [list, mat] of [[buckets.std, stdMat], [buckets.bas, basMat]]) {
+        if (!list.length) continue;
+        let geo = list[0];
+        if (list.length > 1) {
+          try { geo = mergeGeometries(list, false) || list[0]; } catch (e) { geo = list[0]; }
+        }
+        const m = new THREE.Mesh(geo, mat);
+        m.name = "overpassCarBaked";
+        m.castShadow = true;
+        g.add(m); stats.meshes++;
+      }
+    } else for (const [mat, geos] of parts) {
       let geo = geos[0];
       if (geos.length > 1 && typeof mergeGeometries === "function") {
         try { geo = mergeGeometries(geos, false) || geos[0]; } catch (e) { geo = geos[0]; }
@@ -27538,6 +27574,122 @@ async function _envYield(gen,label){
   await apexYield();
   if(gen!==_envBuildGen)throw Object.assign(new Error("env stale"),{_apexEnvStale:true});
 }
+
+/* APEX-HENRIS-TOWER — HenrisLabs HQ landmark minden pályán.
+   Mobil/low: Mobile GLB (22 657 tri, 17 prim) vertex-color bake-kel
+   ~3 draw; desktop: high GLB (338 742 tri, 92 prim) anyagonként merge.
+   Streaming: csak buildEnvironment hívja, pályaváltáskor generáció-guard.
+   Kill switch: ?nohenris=1 */
+const _henrisOff=()=>{try{return /[?&]nohenris=1/.test(location.search);}catch(e){return false;}};
+let _henrisCache={};
+function _henrisPlacement(){
+  let best=null;
+  for(let si=0;si<80;si++){
+    const s=(si/80)*trackLen, sm=sampleAt(s);
+    const nearStart=Math.min(s,trackLen-s);
+    if(nearStart>650)continue;
+    for(const sideSign of [1,-1])for(const off of [150,175,205]){
+      const x=sm.pos.x+sm.side.x*sideSign*off,z=sm.pos.z+sm.side.z*sideSign*off;
+      let minD=1e12;
+      for(let k=0;k<N;k+=4){const dx=samples[k].x-x,dz=samples[k].z-z,d=dx*dx+dz*dz;if(d<minD)minD=d;}
+      minD=Math.sqrt(minD);
+      if(minD<105)continue;
+      const outward=((x-envCenter.x)*sm.side.x*sideSign+(z-envCenter.z)*sm.side.z*sideSign)>0?0:260;
+      const score=nearStart+outward+Math.abs(off-170)*1.4-Math.min(minD,220)*.35;
+      if(!best||score<best.score)best={x,z,y:sm.pos.y,s,off,sideSign,minD,score,
+        yaw:Math.atan2(-(sm.pos.x-x),-(sm.pos.z-z))};
+    }
+  }
+  if(!best){const sm=sampleAt(120);best={x:sm.pos.x+sm.side.x*175,z:sm.pos.z+sm.side.z*175,y:sm.pos.y,s:120,off:175,sideSign:1,minD:175,yaw:Math.atan2(sm.side.x,sm.side.z)};}
+  return best;
+}
+function _henrisNormalizeGeo(mesh,root,bakeColor){
+  root.updateMatrixWorld(true);mesh.updateMatrixWorld(true);
+  const rel=new THREE.Matrix4().copy(root.matrixWorld).invert().multiply(mesh.matrixWorld);
+  let g=mesh.geometry.clone();g.applyMatrix4(rel);
+  const keep={};
+  for(const k of ['position','normal','uv'])if(g.attributes[k])keep[k]=g.attributes[k];
+  if(!keep.normal){g.computeVertexNormals();keep.normal=g.attributes.normal;}
+  if(!keep.uv){const n=keep.position.count;keep.uv=new THREE.BufferAttribute(new Float32Array(n*2),2);}
+  const ng=new THREE.BufferGeometry();
+  for(const k in keep)ng.setAttribute(k,keep[k]);
+  if(g.index)ng.setIndex(g.index);
+  if(bakeColor){
+    const m=Array.isArray(mesh.material)?mesh.material[0]:mesh.material;
+    const c=new THREE.Color(0xffffff);
+    if(m&&m.color)c.copy(m.color);
+    if(m&&m.emissive&&m.emissiveIntensity>0.25)c.lerp(m.emissive,Math.min(.85,m.emissiveIntensity*.45));
+    const n=keep.position.count,col=new Float32Array(n*3);
+    for(let i=0;i<n;i++){col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;}
+    ng.setAttribute('color',new THREE.BufferAttribute(col,3));
+  }
+  return ng;
+}
+function _henrisPrepare(scene,mobile){
+  const group=new THREE.Group();group.name='HenrisTowerHQ';group.userData.noMerge=true;
+  let tri=0,prim=0;const buckets=new Map();
+  scene.traverse(o=>{
+    if(!o.isMesh)return;prim++;
+    const g=o.geometry;tri+=(g.index?g.index.count:g.attributes.position.count)/3;
+    const m=Array.isArray(o.material)?o.material[0]:o.material;
+    let key,mat;
+    if(mobile){
+      const emissive=m&&m.emissive&&m.emissiveIntensity>0.35;
+      const transparent=!!(m&&m.transparent);
+      key=transparent?'glass':(emissive?'glow':'solid');
+      if(!buckets.has(key)){
+        mat=key==='glow'?new THREE.MeshBasicMaterial({vertexColors:true,toneMapped:false}):
+          new THREE.MeshStandardMaterial({vertexColors:true,roughness:key==='glass'?.18:.48,
+            metalness:key==='glass'?.35:.22,transparent:key==='glass',opacity:key==='glass'?.82:1});
+        buckets.set(key,{geos:[],mat});
+      }
+      buckets.get(key).geos.push(_henrisNormalizeGeo(o,scene,true));
+    }else{
+      key=(m&&m.name)||('mat'+buckets.size);
+      if(!buckets.has(key))buckets.set(key,{geos:[],mat:m});
+      buckets.get(key).geos.push(_henrisNormalizeGeo(o,scene,false));
+    }
+  });
+  for(const [key,b] of buckets){
+    let geo=null;
+    try{geo=b.geos.length===1?b.geos[0]:mergeGeometries(b.geos,false);}catch(e){geo=null;}
+    if(!geo){for(const gg of b.geos){const mm=new THREE.Mesh(gg,b.mat);mm.name='HenrisTower_'+key;group.add(mm);}continue;}
+    const mesh=new THREE.Mesh(geo,b.mat);mesh.name='HenrisTower_'+key;
+    mesh.castShadow=false;mesh.receiveShadow=true;mesh.frustumCulled=true;
+    group.add(mesh);
+  }
+  return {group,tri:Math.round(tri),prim,draw:group.children.length};
+}
+async function _henrisLoad(mobile){
+  const key=mobile?'henris-tower-lod':'henris-tower';
+  if(_henrisCache[key])return _henrisCache[key].clone(true);
+  const buf=await fetchModelBuffer('assets/models/props/'+key+'.glb',key,'Henris Tower HQ',true);
+  const gltf=await new Promise((res,rej)=>{const l=new GLTFLoader();l.setMeshoptDecoder(MeshoptDecoder);l.parse(buf,'',res,rej);});
+  const prep=_henrisPrepare(gltf.scene,mobile);
+  _henrisCache[key]=prep.group;_henrisCache[key+'Stats']=prep;
+  return prep.group.clone(true);
+}
+function buildHenrisTower(gen,trackId){
+  if(_henrisOff())return;
+  const mobile=(typeof IS_MOBILE!=='undefined'&&IS_MOBILE)||cfg.quality==='low';
+  const place=_henrisPlacement(),targetEnv=envGroup;
+  _henrisLoad(mobile).then(tower=>{
+    if(gen!==_envBuildGen||targetEnv!==envGroup||!currentTrack||currentTrack.id!==trackId)return;
+    const scale=.72; /* 239,84 m -> 172,7 m landmark */
+    tower.scale.setScalar(scale);
+    tower.position.set(place.x,place.y-2,place.z);
+    tower.rotation.y=place.yaw;
+    tower.userData.noMerge=true;
+    targetEnv.add(tower);
+    const st=_henrisCache[(mobile?'henris-tower-lod':'henris-tower')+'Stats']||{};
+    envStats.henrisTower={track:trackId,variant:mobile?'mobile':'high',tri:st.tri||0,
+      prim:st.prim||0,draw:st.draw||tower.children.length,heightM:172.7,
+      x:+place.x.toFixed(1),z:+place.z.toFixed(1),minTrackDistM:+place.minD.toFixed(1),s:+place.s.toFixed(1)};
+    window.__apexHenrisTower=envStats.henrisTower;
+  }).catch(e=>{console.warn('[HenrisTower] betöltés sikertelen',e&&e.message||e);
+    envStats.henrisTower={track:trackId,error:String(e&&e.message||e)};});
+}
+
 async function buildEnvironment(){ /* APEX-NEXT9 async */
   const _gen=++_envBuildGen;
   perf29ResetChunks();perf29ForceShadow(); // sprint40/29
@@ -27552,6 +27704,7 @@ async function buildEnvironment(){ /* APEX-NEXT9 async */
   const nature=(kind==="alpen"||kind==="nature"||kind==="park");
   const clearZones=[]; // kemping/épület zónák, ahová fa nem kerül
   envStats={track:def.id,kind:kind};window.__apexEnvStats=envStats;
+  buildHenrisTower(_gen,def.id); /* APEX-HENRIS-TOWER streaming csak pályával */
 /* tri4x/03: keresztprofilok — útkorona +3,5 cm középen (a tükör-réteg
    ugyanezt kapja, különben átütne), lekerekített kerb, enyhe runoff-tál. */
 ribbon(0,ROAD_W,0,roadMat,11,{profile:[0,.035,0],keepSub:true}); /* APEX-P0NEXT2-ENVSG */

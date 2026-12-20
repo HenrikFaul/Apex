@@ -2654,3 +2654,35 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   a harness rAF nélkül nem futtatja az AI LOD/impostor frissítést,
   ezért ez a szám pesszimista), Suzuka cockpit kitakarás.
 - Godot ág nem változott, újraexport nem kellett.
+
+## 2026-12-20 APEX-HENRIS-TOWER
+- HenrisLabs HQ torony minden pályán landmarkként, rajt közelében,
+  pályától legalább 105 m-re, homlokzattal a pálya felé, 172,7 m magasan.
+- Mobil/low LOD: 1,31 MB, 22 657 tri, 17 prim -> vertex-color bake
+  solid/glow/glass bucket, cél ~3 draw. Desktop high: 18,62 MB,
+  338 742 tri, 92 prim, 4 textúra -> anyagonkénti merge, max 24 draw.
+- Streaming csak pályaépítéskor, chunk manifestből (mobil 16, high 228
+  chunk), generáció-guard pályaváltásra, kill ?nohenris=1.
+- QA: Miami A/B és qa-light terhelés miatt inconclusive, konzolhiba 0;
+  KPI/screenshot bizonyíték alacsony loadnál pótlandó.
+
+## 2026-12-20 20:xx CET — COCKPIT P0: GLB fekete lapok javítva
+- Gyökérok (László Las Vegas telefon-screenshot): GLB játékosnál
+  cockpit/steerWheel/helmet null volt, kamera nyers GLB belsejében,
+  takaró karosszéria (halo/ülés/oldalfal/tető) fekete lapként.
+- Javítás APEX-COCKPIT-P0 (kill ?nocockpitp0=1): osztályonkénti
+  szempozíció (formula y1.06/z0.12, gt3/nascar/street y1.20-1.22/z0.38,
+  hyper y1.12/z0.28), near 0.15 cockpitban, FOV 70-72+sebesség,
+  GLB-re builtin cockpit overlay (kormány/kéz/dash/tükör), GLB
+  anyag-klónokra clipping plane szem mögött 0.42m (cabin/tető/szárny/
+  ülés takarás vágva), hyper canopyFrame cabinParts-ba.
+- Teszt DOM screenshot HUD-dal 480x270 low: Las Vegas F1 GLB
+  (builtinExplicit=false, RB16B, clippedMats 28, overlay true)
+  pálya/kormány/dash/HUD látható, draw312 tri1.002M heap61MB err0:
+  screenshots/cockpit-p0-las-vegas-f1.jpg. Suzuka GT3 GLB helyben
+  fallback builtin (fetch timeout), cockpit/kormány/tükör látható.
+  Miami inconclusive (settle timeout terhelés), Singapore fut.
+- Forrás-asset külön: játékos GLB LOD 49 093 tri (cél >=2M/autó);
+  renderelt Las Vegas cockpit 1 001 522 tri/frame, draw 312
+  (mobil cél <300, kicsivel felette).
+- Nem cinematic kész, pályák referencia-szint alatt.

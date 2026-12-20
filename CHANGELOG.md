@@ -1,5 +1,13 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — Cockpit P0: GLB fekete lapok megszüntetve
+
+- GLB autónál cockpit overlay (kormány/kéz/kijelző/tükör), osztály
+  szemmagasság, near 0.15, FOV 70-72+, takaró karosszéria clipping
+  plane-nel vágva cockpitban. Kill: ?nocockpitp0=1.
+- Bizonyíték: Las Vegas F1 GLB DOM screenshot HUD-dal, pálya látható,
+  draw 312, tri 1.002M/frame, heap 61MB, konzolhiba 0.
+
 ## 2026-12-20 — Miami aszfalt: száraz, matt, nem türkiz tükör
 
 - A Miami aranyóra útja sötét, fényes, helyenként türkiz/vizes
@@ -793,3 +801,7 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána,
   konzolhiba 0; noMerge-skip −64/pálya, jelenet mesh −~62/pálya,
   rajtrács draw 271→271 / 374→373 / 297→297 (low 640×360).
+
+## 2026-12-20 HenrisTower HQ
+- HenrisLabs HQ torony landmark minden pályán, mobil LOD és desktop high
+  GLB streaminggel, KPI-őrző merge-dzsel.
