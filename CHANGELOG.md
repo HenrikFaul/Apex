@@ -687,3 +687,11 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   csúcsú fűszál-csomók, kevesebb száraz folt, erősebb normal.
 - Kavics-kifutó: barna földút-jelleg megszüntetve, hűvös szürke-bézs
   kőszín, finomabb bump. Screenshot-kapu 3 pályán, konzolhiba 0.
+
+## 2026-12-20 — Éjszakai highlight soft-clip (APEX-ITER-NIGHTCLIP)
+- Éjszakai expozíció-presetek csökkentve (night 1,52→1,30, Singapore
+  1,56→1,34, SG 1,46→1,32), emissiveScale 1,55→1,28, bloom
+  0,54–0,58→0,48–0,50, expozíció-snap váltáskor.
+- Screenshot-kapu Hungaroring/Monaco/Singapore előtte/utána,
+  konzolhiba 0; Singapore tiszta fehér pixel 0,173%→0,097% (−44%),
+  nappali pályák változatlanok.

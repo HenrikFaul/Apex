@@ -2294,3 +2294,41 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   frame cap miatt), de falütközés 0 mindhárom fázisban, straight drift
   0,032 m, steer bal/jobb 0,229/0,229, konzolhiba 0.
 - Screenshot: screenshots/next10-miami.png
+
+## Iteráció 2026-12-20 15:xx CET — éjszakai highlight soft-clip (kapu 2. pont)
+- Hiány: Singapore túlvilágított mezőny/homlokzat (fehér kiégés), az
+  előző körök által jelölt hiány. Gyökérok: az éjszakai expozíció volt
+  a legmagasabb minden napszak közül (lightGI night 1,52, Singapore-
+  városi 1,56, applyWeather night 1,52, SG-paletta 1,46; nappali
+  golden 1,30), emissiveScale éjjel 1,55, bloom 0,54–0,58.
+- Javítás (közös rendszer, minden éjszakai pálya): APEX-ITER-NIGHTCLIP
+  — night preset 1,52→1,30 (bloom 0,58→0,50), Singapore-városi
+  1,56→1,34 (bloom 0,54→0,48), applyWeather night 1,52→1,30,
+  SG 1,46→1,32, emissiveScale 1,55→1,28, expozíció-snap pálya/
+  időjárás-váltáskor (|diff|>0,25). Patch:
+  hidden_files/iter-nightclip-apply.py.
+- Teszt: screenshot-kapu 640×360 low Hungaroring (zöld) / Monaco
+  (városi) / Singapore (éjszakai) előtte/utána, expozíció-beállással:
+  iter-nightclip-{before2,after2}-*.png + iter-nightclip-compare.png.
+  Konzolhiba/pageerror/failedReq 0/0/0 mindkét körben. Singapore
+  (HUD/countdown kizárva): tiszta fehér ≥245 0,173%→0,097% (−44%),
+  átlagfény 90,2→87,8, sötét <16 1,67%→2,03%; fényes ≥230
+  0,861%→0,986% (bloom-maradvány, őszintén jelölve). Nappali pályák
+  gyakorlatilag változatlanok (Hungaroring fehér 0,001%→0,001%,
+  Monaco 0,009%→0,009%). A kapuban mért expozíció ~1,37 mindkét
+  körben (simítási átmenet), a célérték-csökkentés valós játékban
+  érvényesül.
+- Geometria (külön jelentve, fény-kör, geometria változatlan):
+  forrás-asset — játékosautó 233 759 → 935 036 tri (cél ≥2M/autó,
+  ~2,1× hiány); jelenet-census (low, after2) Hungaroring 2 644 251,
+  Monaco 2 607 975, Singapore 2 793 714 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta). Renderelt
+  tri/frame (low, 640×360, pixelRatio 1): 1 506 408/357 draw,
+  1 820 496/366, 1 919 245/533.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7→7,5,
+  anyagok 6,5, mezőny/kamera 6, HUD 6,5, geometria-sűrűség 4.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10), minimap-
+  címke csonkolása ("MARINA BAY S…", "CIRCUIT DE M…"), hósapka
+  láthatósága.
+- Godot ág nem változott, újraexport nem kellett.
