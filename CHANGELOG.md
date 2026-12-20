@@ -1,5 +1,17 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — Éjszakai talaj/út hidegebb tónus
+
+- Időjárás-tint a talajanyagokra is (kavics, fű-apron, beton, világos
+  fal): éjjel kékesszürke, esőben hidegebb, aranyórában változatlan.
+- Száraz éjszakai aszfalt: nem nedves tükör többé (Singapore rough
+  0,18→0,38, env 1,50→0,90), reflexió-overlay száraz éjjel
+  0,78→0,36, esőben marad erős.
+- Teszt: screenshot Hungaroring/Monaco/Singapore előtte/utána,
+  konzolhiba 0; Singapore barna pixelarány 29,70→26,85%.
+  Forrás-census külön: 2 916 389 / 1 947 548 / 2 308 892 tri;
+  renderelt/frame 2 059 800 / 1 941 114 / 2 258 632 tri (low, 640×360).
+
 ## 2026-12-20 — Lomb/bokor blob-geometria 4×
 
 - A low/mobil LOD eddig jitter nélküli detail1 (80 tri) gömbre cserélte

@@ -1854,3 +1854,41 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Integrálva patch-ai-detail-v2.py (4 hunk, APEX-AI-DETAIL-V2): mobil/low AI tier 25/45m rank>=2, 2 legközelebbi védett, impostor rank>=4 125->85m, kill ?nodrawrank=ai,impostor. Modell -15..-60 draw.
 - Integrálva patch-env-mega.py (25 hunk, APEX-ENV-MEGA): kis-tri merge cella 780m, singleton rescue kiterjesztés, Miami transparent leftover bake, instanced sparse, felhő sprite 28->8 (jelenleg rejtett, 0 draw), kill ?nodrawrank=env,inst,fx. Modell -25..-80 draw, tri +0..4%.
 - node --check OK. Reference7 QA újra inconclusive: load/párhuzamos iteráció, Miami apexWait 180s timeout, screenshot/evaluate timeout, konzolhiba 0, 4 KPI eset flags false, 7 jelenet chase/cockpit screenshot nincs. Draw<300 nincs bizonyítva, audit 115/420 27% 0/7 változatlan bizonyíték nélkül.
+
+## Iteráció 2026-12-20 05:58 CET — éjszakai talaj/út barna-mosás (kapu 2.+3. pont)
+- Hiány (screenshot): Singapore éjszaka az út/talaj barna-tan, nem
+  kékesszürke; barna pixelarány 29,70%, képátlag RGB (92,74,63).
+  Okok: applyWeather csak road/kerb/ridge anyagot tintelt (kavics
+  #665a48, fű-apron, beton, világos fal tint nélkül); SG/night preset
+  nedves-tükör út (rough 0,18/0,22, env 1,50/1,30) meleg env-lobe-okkal;
+  planáris reflexió-overlay száraz éjjel is 0,78/0,74 erősséggel.
+- Javítás (közös rendszer, minden pálya): APEX-ITER-GROUND talaj-tint
+  időjárásonként (éjjel runoff 0x54657a, apron 0x46586a, beton
+  0x5d6d80, világos fal 0x66758a; esőben hidegebb/sötétebb; golden
+  változatlan), GROUND2 száraz éjszakai út (SG rough 0,38/env 0,90/
+  szín 0x6e7f92, bounce 0,34→0,20, sat 1,14→1,07; night rough
+  0,36/env 0,95), GROUND3 reflexió-overlay száraz éjjel 0,78→0,36
+  (SG) / 0,74→0,40 (általános), esőben változatlan 0,85/0,80.
+  Patch: hidden_files/iter-ground-apply.py (újrafuttatható).
+- Teszt: node --check OK; screenshot-kapu 640×360 low ugyanarról a
+  start-nézőpontról Hungaroring (zöld) / Monaco (városi) / Singapore
+  (éjszakai) előtte/utána: iter-ground-{before,after,after2,after3}-*.png.
+  Konzolhiba/pageerror/failedReq 0/0/0 minden körben. Singapore barna
+  pixelarány 29,70→26,85%, átlag (92,74,63)→(88,71,62); járda/talaj
+  hidegebb, de az útfelület meleg reflektor-mosása megmaradt (crop-
+  átlag változatlan (133,95,67) — következő kör célja). Golden
+  Hungaroring/Monaco gyakorlatilag változatlan (szándékos).
+- Geometria (külön jelentve, fény-kör, változatlan): forrás-asset —
+  játékosautó 233 759 → 935 036 tri (cél ≥2M/autó, ~2,1× hiány);
+  jelenet-census (low, start, after3) Hungaroring 2 916 389 / Monaco
+  1 947 548 / Singapore 2 308 892 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta). Renderelt
+  tri/frame (low, 640×360, pixelRatio 1): 2 059 800/577 draw,
+  1 941 114/596, 2 258 632/641 (draw-csökkenés párhuzamos körből).
+- Őszinte pontozás (10-es): növényzet 6,5, fény/árnyék 5→5,5,
+  anyagok 6, mezőny/kamera 6, HUD 6, geometria-sűrűség 4.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: meleg reflektor-mosás az útfelületen
+  éjjel (floodlight spot/pool szín és erősség), boot-blokk
+  szétterítés, lombkorona alfa-rétegzés.
+- Godot ág nem változott, újraexport nem kellett.
