@@ -7172,9 +7172,9 @@ function asphaltMaps(){
     rot=r()*.6,al=.10+r()*.22; // javított foltok, wrap-elve
   wrapDraw(x,S,()=>{x.fillStyle="rgba(18,19,22,"+al+")";x.beginPath();
    x.ellipse(px,py,ex,ey,rot,0,7);x.fill();});}
- x.strokeStyle="rgba(12,13,15,.55)";x.lineWidth=1.6*k; // repedések
- for(let i=0;i<26;i++){let px=r()*S,py=r()*S;const pts=[[px,py]];
-  for(let m=0;m<6;m++){px+=(r()-.5)*46*k;py+=r()*38*k;pts.push([px,py]);}
+ x.strokeStyle="rgba(12,13,15,.30)";x.lineWidth=.9*k; // repedesek (APEX-ITER-CRACK: kevesebb, halvanyabb, vekonyabb - nem pokhalo)
+ for(let i=0;i<8;i++){let px=r()*S,py=r()*S;const pts=[[px,py]];
+  for(let m=0;m<5;m++){px+=(r()-.5)*30*k;py+=r()*26*k;pts.push([px,py]);}
   wrapDraw(x,S,()=>{x.beginPath();x.moveTo(pts[0][0],pts[0][1]);
    for(const pt of pts)x.lineTo(pt[0],pt[1]);x.stroke();});}
  const rubber=(ctx,style)=>{const g=ctx.createLinearGradient(0,0,ctx.canvas.width,0);
@@ -7189,7 +7189,7 @@ function asphaltMaps(){
  for(let i=0;i<5000;i++){const g=100+r()*60; // csillogó adalékanyag (APEX-ITER-ASPHALT: halványabb)
   x.fillStyle="rgba("+g+","+(g+4)+","+(g+10)+","+(.10+r()*.20)+")";
   x.fillRect(r()*S,r()*S,1.3*k,1.3*k);}
- x.fillStyle="rgba(10,11,13,.5)";x.fillRect(0,0,S,3*k); // kátrányvarrat csempénként
+ x.fillStyle="rgba(10,11,13,.26)";x.fillRect(0,0,S,2*k); // katranyvarrat (APEX-ITER-CRACK)
  x.fillStyle="rgba(255,255,255,.06)";x.fillRect(0,3*k,S,2*k);
  rx.fillStyle="rgba(70,70,70,.8)";rx.fillRect(0,0,D,3*k/2);
  x.fillStyle="rgba(232,238,240,.92)"; // szélvonalak: 8/512 útszélesség = ~0,20 m
