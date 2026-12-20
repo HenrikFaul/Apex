@@ -822,3 +822,15 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   konzolhiba 0, Hungaroring pixel-azonos; jelenet mesh −45/pálya,
   rajtrács draw Hungaroring 280→280, Singapore 327→309 (AI-pool
   szórással).
+
+## 2026-12-20 APEX-GT30 GT cockpit + Vegas/Marina Bay/Qiddiya
+- GT szem szerzői pont közelébe (gt3 y1,16 z0,16), eső-offset előre,
+  fix autó-lokális clipping-z (gt3 −0,34), near 0,12.
+- Kamera simítás: heading/Y/latG/accel damp, sin-bob ki, shake cockpitban
+  22%, karosszéria bob/roll/pitch 0,55–0,65× öröklés overlay-szinkronra,
+  kormány-forgatás 1,15×, dupla GLB-kormány cockpitban rejtve.
+- Las Vegas qiddiya-night neon preset, strip ×2,3; Singapore nedves
+  planar 0,36→0,62, grade; Qiddiya planar 0,46, exposure/bloom clip ellen.
+- HUD: las-vegas neon scene-akcentus. Kill: ?nogt30=1.
+- QA: load>13 mellett SwiftShader inconclusive, screenshot/KPI pótlás kell;
+  nem cinematic kész.

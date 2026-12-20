@@ -1184,6 +1184,9 @@ body.lowq #hud .hudbox{
    ============================================================ */
 #hud[data-scene="neon"] .hudbox{border-left-color:#ff2e88;box-shadow:0 6px 24px rgba(0,0,0,.5),0 0 18px rgba(255,46,136,.18)}
 #hud[data-scene="singapore"] .hudbox{border-left-color:#37c8e0}
+#hud[data-scene="neon"] #minimap,#hud[data-scene="neon"] #speedbox{border-right-color:#ff2e88}/* APEX-GT30 */
+#hud[data-scene="singapore"] #minimap,#hud[data-scene="singapore"] #speedbox{border-right-color:#37c8e0}
+#hud[data-scene="qiddiya"] #minimap,#hud[data-scene="qiddiya"] #speedbox{border-right-color:#b44fff}
 #hud[data-scene="qiddiya"] .hudbox{border-left-color:#b44fff;box-shadow:0 6px 24px rgba(0,0,0,.5),0 0 18px rgba(180,79,255,.20)}
 #hud[data-scene="miami"] .hudbox{border-left-color:#ff4fa3}
 #hud[data-scene="suzuka"] .hudbox{border-left-color:#ffb7c5}
@@ -4836,10 +4839,13 @@ camera.position.set(0,4,14);
 /* APEX-COCKPIT-P0 */ const _CKP0_OFF=/[?&]nocockpitp0=1/.test(location.search);
 renderer.localClippingEnabled=true;
 const _ckPlane=new THREE.Plane(new THREE.Vector3(0,0,-1),1e6);
-const _CK_EYE={formula:[0,1.06,.12],hyper:[0,1.12,.28],gt3:[0,1.20,.38],
-  nascar:[0,1.22,.38],street:[0,1.22,.38]};
+const _CK_EYE={formula:[0,1.06,.12],hyper:[0,1.12,.24],gt3:[0,1.16,.16],
+  nascar:[0,1.18,.20],street:[0,1.16,.18]}; /* APEX-GT30 szerzoi pont kozelebe */
+const _GT30_OFF=/[?&]nogt30=1/.test(location.search);
+const _gt30={init:false,heading:0,y:0,lat:0,acc:0,fov:70};
+window.__apexGt30={enabled:!_GT30_OFF,eye:_CK_EYE,clipZ:{formula:-.10,hyper:-.30,gt3:-.34,nascar:-.34,street:-.30},shakeScale:.22};
 function _ckEye(kind,wet){const e=_CK_EYE[kind]||_CK_EYE.gt3;
-  return [e[0],e[1]+(wet?.02:0),e[2]+(wet?.06:0)];}
+  return [e[0],e[1]+(wet?.01:0),e[2]+(wet?-.03:0)]; /* APEX-GT30 eso: elore */}
 window.__apexCockpitP0={enabled:!_CKP0_OFF,eye:_CK_EYE,clippedMats:0,overlay:false};
 let composer=null,bloomPass=null,fxaaPass=null,speedPass=null,ssaoPass=null,guardSpeedOff=false,guardSsaoOff=false;
 let baseExposure=1.38,exposureSm=1.38; // competitor2/05: szem-adaptáció + nap-glare
@@ -8976,7 +8982,7 @@ function buildLasVegasCinematic(){
   // fénycsíkok az út szélén (Strip világítás)
   for(const sgn of[-1,1]){
     const stripMat=new THREE.MeshBasicMaterial({color:sgn<0?0x37c8e0:0xff4fa3});
-    stripMat.color.multiplyScalar(1.5);
+    stripMat.color.multiplyScalar(2.3); /* APEX-GT30 Vegas/SG neon strip */
     const strip=ribbon(sgn*(ROAD_W/2+1.85),.2,.03,stripMat,10);
     strip.receiveShadow=false;}
   // --- Strip egyenes: kaszinó-sor kívül (-oldal) ---
@@ -11413,7 +11419,7 @@ function buildSingaporeCinematic(){
   for(const sgn of[-1,1]){
     const stripMat=new THREE.MeshBasicMaterial(
       {color:sgn<0?0xdfefff:0x37c8e0});
-    stripMat.color.multiplyScalar(1.5);
+    stripMat.color.multiplyScalar(2.3); /* APEX-GT30 Vegas/SG neon strip */
     const strip=ribbon(sgn*(ROAD_W/2+1.85),.2,.03,stripMat,10);
     strip.receiveShadow=false;}
   // hero landmarkok
@@ -12483,7 +12489,7 @@ function buildQiddiyaCinematic(){
   for(const sgn of[-1,1]){
     const stripMat=new THREE.MeshBasicMaterial(
       {color:sgn<0?0x37e0c8:0xff4fa3});
-    stripMat.color.multiplyScalar(1.5);
+    stripMat.color.multiplyScalar(2.3); /* APEX-GT30 Qiddiya LED strip */
     const strip=ribbon(sgn*(ROAD_W/2+1.85),.22,.03,stripMat,10);
     strip.receiveShadow=false;}
   // Tuwaiq sziklafal háttérben, több szegmensben
@@ -20487,7 +20493,7 @@ function updateReflection(rtDue){
   // érintkezési foltja ne clipelődjön ki a saját reflexiójából.
   const planeY=(player?player.pos.y:(camera.position.y-3))-.02;
   if(camera.position.y-planeY<.08){reflMesh.visible=false;return;} // kamera a síkon: oblique szinguláris
-  reflMat.uniforms.uStrength.value=Math.min(.92,((typeof currentTrack!=="undefined"&&currentTrack&&currentTrack.id==="singapore")?(cfg.weather==="rain"?.85:.36):cfg.weather==="rain"?.80:cfg.weather==="snow"?.52:cfg.weather==="night"?.40: /* APEX-ITER-GROUND3 szaraz ej */ /* APEX-POLISHED80-REFSCENES nedves fénycsík chase+cockpit */(asphaltWD?asphaltWD.reflStrength():0))*(camMode===1?1.18:1));
+  reflMat.uniforms.uStrength.value=Math.min(.92,((typeof currentTrack!=="undefined"&&currentTrack&&currentTrack.id==="singapore")?(cfg.weather==="rain"?.85:.62) /* APEX-GT30 SG nedves ej */:cfg.weather==="rain"?.80:cfg.weather==="snow"?.52:cfg.weather==="night"?(typeof currentTrack!=="undefined"&&currentTrack&&currentTrack.id==="qiddiya"?.46:.44): /* APEX-GT30 */ /* APEX-ITER-GROUND3 szaraz ej */ /* APEX-POLISHED80-REFSCENES nedves fénycsík chase+cockpit */(asphaltWD?asphaltWD.reflStrength():0))*(camMode===1?1.18:1));
   reflMat.uniforms.uTime.value=performance.now()*.001;
   camera.getWorldDirection(_reflDir);
   _reflTarget.copy(camera.position).addScaledVector(_reflDir,60);
@@ -34823,8 +34829,8 @@ const APEX_LIGHT_PRESETS = {
     sunColor: _C(0xaecdf2), sunI: 0.42, shadowBias: 0.04,
     hemiSky: _C(0x4a6ea6), hemiGround: _C(0x1c2634), hemiI: 0.42,
     fillColor: _C(0xcfe0f2), fillI: 0.10, /* APEX-ITER-FLOOD hidegfeher reflektor */
-    exposure: 1.34, bloomS: 0.48 /* APEX-ITER-NIGHTCLIP volt 1.56/0.54 */ /* APEX-ITER-FLOOD3 */, bloomR: 0.52, bloomT: 1.05, /* APEX-POLISHED80-REFSCENES SG reflektor */
-    sat: 1.07, contrast: 1.04, lift: 0.008, vig: 0.13,
+    exposure: 1.38, bloomS: 0.52 /* APEX-GT30 SG grade */ /* APEX-ITER-NIGHTCLIP volt 1.56/0.54 */ /* APEX-ITER-FLOOD3 */, bloomR: 0.52, bloomT: 1.05, /* APEX-POLISHED80-REFSCENES SG reflektor */
+    sat: 1.14, contrast: 1.07, lift: 0.008, vig: 0.13, /* APEX-GT30 */
     roadRough: 0.46, roadEnv: 0.70, roadColor: _C(0x7d8fa3) /* APEX-ITER-FLOOD */, kerbRough: 0.34, /* APEX-ITER-GROUND2: szaraz ej, nem barna tukor */
     starOpacity: 0.45,
     bounceColor: _C(0x46586a), bounceI: 0.16, /* APEX-ITER-FLOOD */          // meleg városfény a talajról
@@ -34878,8 +34884,8 @@ const APEX_LIGHT_PRESETS = {
     sunColor: _C(0xb8a8e8), sunI: 0.34, shadowBias: 0.04,
     hemiSky: _C(0x3a2e66), hemiGround: _C(0x241a30), hemiI: 0.32,
     fillColor: _C(0xb49aff), fillI: 0.14,
-    exposure: 1.44, bloomS: 0.56, bloomR: 0.55, bloomT: 1.02, /* APEX-POLISHED80-REFSCENES Qiddiya LED-gyűrű */
-    sat: 1.18, contrast: 1.03, lift: 0.006, vig: 0.16,
+    exposure: 1.38, bloomS: 0.50, bloomR: 0.55, bloomT: 1.08 /* APEX-GT30 Qiddiya clip ellen */, /* APEX-POLISHED80-REFSCENES Qiddiya LED-gyűrű */
+    sat: 1.14, contrast: 1.06, lift: 0.006, vig: 0.16, /* APEX-GT30 */
     roadRough: 0.36, roadEnv: 1.00, roadColor: _C(0xa8a4bc), kerbRough: 0.38,
     starOpacity: 0.85,
     bounceColor: _C(0xa86a4a), bounceI: 0.36,          // meleg sziklafal-bounce
@@ -34903,7 +34909,7 @@ const APEX_LIGHT_TRACK_MAP = {
   "singapore|night": "singapore-night",
   "qiddiya|night": "qiddiya-night",
   "suzuka|golden": "suzuka-day",
-  "las-vegas|night": "singapore-night",
+  "las-vegas|night": "qiddiya-night", /* APEX-GT30 Vegas neon magenta/cian */
   "abu-dhabi|night": "qiddiya-night",
   "bahrain|night": "qiddiya-night",
   "jeddah|night": "singapore-night",
@@ -36360,10 +36366,12 @@ function stepPlayer(dt){
   // vizuál
   const v=p.visual;
   v.group.position.copy(p.pos);
-  v.group.position.y+=Math.sin(raceT*31)*Math.min(speed/300,.012)+(p.offtrack?Math.sin(raceT*47)*.02:0);
+  p._visBob=Math.sin(raceT*31)*Math.min(speed/300,.012)+(p.offtrack?Math.sin(raceT*47)*.02:0); /* APEX-GT30 */
+  v.group.position.y+=p._visBob;
   v.group.rotation.y=p.heading;placeContact(v,p.heading);
-  v.group.rotation.z=(p.bank||0)+THREE.MathUtils.clamp(-yawRate*speed*.0016*(190/Math.max(cfg.spring,90)),-.06,.06);
-  v.group.rotation.x=THREE.MathUtils.clamp(-acc*.0016,-.03,.03);
+  p._visRoll=(p.bank||0)+THREE.MathUtils.clamp(-yawRate*speed*.0016*(190/Math.max(cfg.spring,90)),-.06,.06);
+  p._visPitch=THREE.MathUtils.clamp(-acc*.0016,-.03,.03); /* APEX-GT30 */
+  v.group.rotation.z=p._visRoll;v.group.rotation.x=p._visPitch;
   p.spin-=vf/.37*dt;
   if(v.wheels)for(const k in v.wheels){const w=v.wheels[k];
     w.spin.rotation.x=p.spin;
@@ -36373,7 +36381,7 @@ function stepPlayer(dt){
       pv.rotation.x-=vf/.37*dt;
       if(k[6]==="F")pv.rotation.y=p.steer*.46;}}
   if(v.nodes&&v.nodes.SteeringWheel)v.nodes.SteeringWheel.rotation.z=-p.steer*2.4;
-  if(v.steerWheel)v.steerWheel.rotation.z=-p.steer*1.55;
+  if(v.steerWheel)v.steerWheel.rotation.z=-p.steer*1.15; /* APEX-GT30 kez-kap */
   if(v.discMat){v.discMat.emissiveIntensity=THREE.MathUtils.clamp((p.brakeTemp-430)/300,0,2.4);_apexDiscLampSync(v);} /* APEX-DISC-LAMP */
   /* 03-car: simított (30 ms fel / 90 ms le) fékfény + glow + nitro.
      Eddig bináris 1,8/5,2 volt, glow sprite nélkül. */
@@ -37185,6 +37193,8 @@ function _cbStep(dt, dtRaw, p) {
   if (p.visual.cockpit) p.visual.cockpit.visible = vis.cockpit;
   if (p.visual.cockpit) { const _rp=p.visual.cockpit.getObjectByName('cockpitRoof');
     if(_rp)_rp.visible=camMode!==1; } /* APEX-P0NEXT3 */
+  if(p.visual.steerWheel)p.visual.steerWheel.visible=vis.cockpit||!(typeof cfg!=="undefined"&&cfg.glb); /* APEX-GT30 dupla kormany ki */
+  if(p.visual.nodes&&p.visual.nodes.SteeringWheel)p.visual.nodes.SteeringWheel.visible=camMode!==1; /* APEX-GT30 GLB kormany cockpitban rejtve */
   if (p.visual.helmet) p.visual.helmet.visible = vis.helmetCabin;
   if (p.visual.cabin) p.visual.cabin.forEach(c => c.visible = vis.helmetCabin);
   if (p.visual.group&&p.visual.group.userData&&p.visual.group.userData._cemCabin) p.visual.group.userData._cemCabin.visible = vis.helmetCabin; /* APEX-CAR-ENV-MERGE6 */
@@ -37781,30 +37791,51 @@ function updateCamera(dtRaw){
     const local=camMode===1?(_CKP0_OFF?(cfg.glb&&cfg.glb.cockpit?new THREE.Vector3(...cfg.glb.cockpit):_f1Ck?new THREE.Vector3(0,1.04,.3):new THREE.Vector3(0,1.18,.5))
       :new THREE.Vector3(..._ckEye(cfg.car,_wetCk))):
                 camMode===2?new THREE.Vector3(0,.92,-1.5):new THREE.Vector3(0,1.52,.95);
-    const headScale=camMode===1?1:.4;                              // fej-mozgás: laterális + bólintás + rezgés
-    local.x+=THREE.MathUtils.clamp(-latGS*.035,-.09,.09)*headScale;
-    local.y+=(Math.sin(raceT*27)*.004*speed01
-             +THREE.MathUtils.clamp(accelSm*.0006,-.04,.03))*headScale;
-    const world=local.applyAxisAngle(P0PERF?_cUp:new THREE.Vector3(0,1,0),p.heading).add(p.pos); /* APEX-P0PERF */
+    const headScale=camMode===1?1:.4;
+    /* APEX-GT30: simitott fej/heading/Y/latG, nincs sin-bob ugralas */
+    if(camMode===1&&!_GT30_OFF){
+      if(!_gt30.init||Math.abs(angDiff(p.heading,_gt30.heading))>.6||Math.abs(p.pos.y-_gt30.y)>3){
+        _gt30.init=true;_gt30.heading=p.heading;_gt30.y=p.pos.y;_gt30.lat=latGS;_gt30.acc=accelSm;}
+      _gt30.heading+=angDiff(p.heading,_gt30.heading)*dampF(14,dt);
+      _gt30.y+=(p.pos.y-_gt30.y)*dampF(10,dt);
+      _gt30.lat+=(latGS-_gt30.lat)*dampF(5,dt);
+      _gt30.acc+=(accelSm-_gt30.acc)*dampF(3,dt);
+    }else _gt30.init=false;
+    const _latCk=camMode===1&&!_GT30_OFF?_gt30.lat:latGS;
+    const _accCk=camMode===1&&!_GT30_OFF?_gt30.acc:accelSm;
+    local.x+=THREE.MathUtils.clamp(-_latCk*.018,-.045,.045)*headScale;
+    local.y+=THREE.MathUtils.clamp(_accCk*.00035,-.02,.015)*headScale;
+    const _headCk=camMode===1&&!_GT30_OFF?_gt30.heading:p.heading;
+    const world=local.applyAxisAngle(P0PERF?_cUp:new THREE.Vector3(0,1,0),_headCk).add(p.pos);
+    if(camMode===1&&!_GT30_OFF)world.y=_gt30.y+local.y;
+    if(camMode===1&&!_GT30_OFF)world.y+=(p._visBob||0)*.65; /* APEX-GT30 overlay szinkron */
     camera.position.copy(world);
-    const look=(P0PERF?_cLook.copy(world):world.clone()).addScaledVector(fwd,42).addScaledVector(right,camMode===1?THREE.MathUtils.clamp(latGS*.9,-2.6,2.6):0);
+    const _fwdCk=camMode===1&&!_GT30_OFF?new THREE.Vector3(-Math.sin(_headCk),0,-Math.cos(_headCk)):fwd;
+    const _rightCk=camMode===1&&!_GT30_OFF?new THREE.Vector3(Math.cos(_headCk),0,-Math.sin(_headCk)):right;
+    const look=(P0PERF?_cLook.copy(world):world.clone()).addScaledVector(_fwdCk,42).addScaledVector(_rightCk,camMode===1?THREE.MathUtils.clamp(_latCk*.45,-1.3,1.3):0);
     look.y=_CKP0_OFF?p.pos.y+.6+(camMode===1&&cfg.weather==="night"?.88:0)+(_wetCk?(_f1Ck?.26:.37):0)
-      :world.y-.12+THREE.MathUtils.clamp(accelSm*.0012,-.10,.06); /* APEX-COCKPIT-P0 enyhe lenézés, pálya látszik */
+      :world.y-1.20+THREE.MathUtils.clamp(_accCk*.0007,-.05,.03); /* APEX-GT30 -1.6deg lenezes */
     camera.lookAt(look);
-    _cam16ApplyShake(right,fwd); /* APEX-CAM16 */
-    targetFov=camMode===1&&!_CKP0_OFF?(_f1Ck?72:70)+speed01*8
+    if(camMode===1&&!_GT30_OFF){camera.rotateZ((p._visRoll||0)*.55);camera.rotateX((p._visPitch||0)*.6);} /* APEX-GT30 */
+    if(camMode===1&&!_GT30_OFF){const _sx=_cam16Shake.x,_sy=_cam16Shake.y,_sz=_cam16Shake.z,_sp=_cam16Shake.pitch,_sw=_cam16Shake.yaw,_sr=_cam16Shake.roll;
+      _cam16Shake.x*=.22;_cam16Shake.y*=.22;_cam16Shake.z*=.22;_cam16Shake.pitch*=.22;_cam16Shake.yaw*=.22;_cam16Shake.roll*=.22;
+      _cam16ApplyShake(_rightCk,_fwdCk);
+      _cam16Shake.x=_sx;_cam16Shake.y=_sy;_cam16Shake.z=_sz;_cam16Shake.pitch=_sp;_cam16Shake.yaw=_sw;_cam16Shake.roll=_sr;
+    }else _cam16ApplyShake(right,fwd); /* APEX-GT30 shake cockpitban 22% */
+    targetFov=camMode===1&&!_CKP0_OFF?(_f1Ck?71:68)+speed01*6 /* APEX-GT30 */
       :_wetCk?(_f1Ck?69+speed01*10:65+speed01*9):(camMode===1?67:camMode===2?64:65)+speed01*(camMode===1?10.5:12); /* APEX-COCKPIT-P0 */
     blurScale=camMode===1?.8:camMode===2?.95:.85;
   }
   /* APEX-COCKPIT-P0 near + clipping sík: cockpitban szem elé 0,42 m-ig
      vágjuk a játékos GLB-t (cabin/airbox/szárny), máshol nincs vágás. */
-  {const _near=(camMode===1&&!_CKP0_OFF)?.15:.2;
+  {const _near=(camMode===1&&!_CKP0_OFF)?.12:.2; /* APEX-GT30 */
    if(Math.abs(camera.near-_near)>.001){camera.near=_near;camera.updateProjectionMatrix();}
    if(camMode===1&&!_CKP0_OFF&&cfg.glb){
-     const _e=_ckEye(cfg.car,cfg.weather==="rain");
+     const _cz=_GT30_OFF?(_ckEye(cfg.car,false)[2]-.42)
+       :({formula:-.10,hyper:-.30,gt3:-.34,nascar:-.34,street:-.30}[cfg.car]??-.34); /* APEX-GT30 */
      _ckPlane.normal.copy(fwd);
-     const _px=p.pos.x+Math.sin(p.heading)*(_e[2]-.42),
-           _pz=p.pos.z+Math.cos(p.heading)*(_e[2]-.42);
+     const _px=p.pos.x+Math.sin(p.heading)*_cz,
+           _pz=p.pos.z+Math.cos(p.heading)*_cz;
      _ckPlane.constant=-(_ckPlane.normal.x*_px+_ckPlane.normal.z*_pz);
    }else _ckPlane.constant=1e6;}
   blurScale=_cbApplyPose(p,blurScale); // polished60/12
@@ -38607,7 +38638,7 @@ function _hudSet(id,txt,html){
 }
 function updateHUD(dt){
   if(!player)return;
-  {const _hd=$("hud"),_dens=camMode===1?"cockpit":camMode===0?"full":"mid",_wetA=cfg.weather==="rain"?"1":"0";if(_hd.dataset.density!==_dens)_hd.dataset.density=_dens;if(_hd.dataset.wet!==_wetA)_hd.dataset.wet=_wetA;const _sc=cfg.weather==="snow"?"snow":cfg.weather==="rain"?"wet":(typeof currentTrack!=="undefined"&&currentTrack&&["neon-city","miami","suzuka","singapore","qiddiya"].includes(currentTrack.id)?currentTrack.id.replace("neon-city","neon"):cfg.weather);if(_hd.dataset.scene!==_sc)_hd.dataset.scene=_sc;} /* APEX-POLISHED80-REFSCENES */
+  {const _hd=$("hud"),_dens=camMode===1?"cockpit":camMode===0?"full":"mid",_wetA=cfg.weather==="rain"?"1":"0";if(_hd.dataset.density!==_dens)_hd.dataset.density=_dens;if(_hd.dataset.wet!==_wetA)_hd.dataset.wet=_wetA;const _sc=cfg.weather==="snow"?"snow":cfg.weather==="rain"?"wet":(typeof currentTrack!=="undefined"&&currentTrack&&["neon-city","las-vegas","miami","suzuka","singapore","qiddiya"].includes(currentTrack.id)?currentTrack.id.replace("neon-city","neon").replace("las-vegas","neon") /* APEX-GT30 */:cfg.weather);if(_hd.dataset.scene!==_sc)_hd.dataset.scene=_sc;} /* APEX-POLISHED80-REFSCENES */
   const p=player;
   const kmhR=Math.round(p.kmh);
   if(kmhR!==p._kmhShown){p._kmhShown=kmhR;$("speed-num").textContent=kmhR;}
