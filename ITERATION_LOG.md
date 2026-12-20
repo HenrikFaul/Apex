@@ -2895,3 +2895,10 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   főpass-draw 337 (>300 mobilkapu) — merged_0_# 41 (AI karosszéria-
   bucketek) és (unnamed) 28 a következő célpont.
 - Godot ág nem változott, újraexport nem kellett.
+
+## GT30 QA finomhangolás — 2026-12-20
+- GT GLB overlay kormány feljebb/közelebb/nagyobb (y0,98, z-0,48, scale1,22),
+  kis magasságon touch gombok és steerpad kisebbek, cockpit takarás csökkent.
+- Soros GLB DOM/HUD QA Las Vegas/Singapore/Qiddiya chase+cockpit: draw 142–244,
+  renderelt tri 361 184–880 870/frame, heap 57,5 MB, konzolhiba 0.
+- Pontozás /60: Las Vegas 25, Singapore 23, Qiddiya 19; kapu 42, nem cinematic kész.

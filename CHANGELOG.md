@@ -878,3 +878,6 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - Miami A/B bizonyíték: delta +1 draw / +22 657 tri / heap +0 MB,
   konzolhiba 0, chase+cockpit screenshot. Több pálya QA terhelés
   miatt inconclusive, pótlás kell.
+
+- GT30 QA: GT cockpit kormány/dash láthatóság és kis kijelzős touch takarás javítva;
+  Las Vegas, Singapore, Qiddiya GLB chase/cockpit DOM screenshot és KPI rögzítve.
