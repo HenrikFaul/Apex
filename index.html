@@ -5943,7 +5943,7 @@ function buildDesertHighway(def){
   /* sziklatömbök + törmelék a falak tövében / padka mögött */
   const boulders=scatter(Math.round(360*QS),17,130,15.5);
   boulders.forEach(t=>{t.base=1.1+r()*4.6;});
-  chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,1),.42,721),
+  chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,2),.42,721), /* APEX-ITER-BLOB boulder */
     rockMat,boulders,(t,i,m)=>{
       dummy.position.set(t.x,t.y+t.base*.34,t.z);
       dummy.rotation.set((r()-.5)*.3,t.rot,(r()-.5)*.3);
@@ -5953,7 +5953,7 @@ function buildDesertHighway(def){
     {pad:16,cell:520,name:"desertBoulders"});
   const scree=scatter(Math.round(850*QS),12.5,46,11.8);
   scree.forEach(t=>{t.base=.3+r()*.9;});
-  chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,0),.36,790),
+  chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,1),.36,790) /* APEX-ITER-BLOB scree */,
     rockMat,scree,(t,i,m)=>{
       dummy.position.set(t.x,t.y+t.base*.3,t.z);
       dummy.rotation.set(0,t.rot,0);
@@ -16257,7 +16257,7 @@ function buildHungaroringPolished(THREE, deps, opts) {
       { geo: new THREE.CylinderGeometry(.07, .13, 2.2, 5), x: .8, y: 4.0, rz: -.62, color: 0x5a4632 },
       { geo: new THREE.CylinderGeometry(.07, .13, 2.2, 5), x: -.8, y: 4.0, rz: .62, color: 0x5a4632 },
       { geo: new THREE.CylinderGeometry(.06, .11, 2.0, 5), z: .7, y: 4.1, rx: .58, color: 0x5a4632 }]);
-    const canopyGeo = new THREE.IcosahedronGeometry(1, 1);
+    const canopyGeo = jitterGeo(new THREE.IcosahedronGeometry(1, 2), .34, 0xaca1); /* APEX-ITER-BLOB */
     const trunks = hungaro_instanced(THREE, trunkGeo,
       new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95 }),
       spots, (p, i, m) => {
@@ -16277,12 +16277,12 @@ function buildHungaroringPolished(THREE, deps, opts) {
                    sx: 1.9 * p.s, sy: .75 * p.s, sz: 1.7 * p.s, yaw: p.yaw + 2 });
     }
     const canopies = hungaro_instanced(THREE, canopyGeo,
-      new THREE.MeshStandardMaterial({ roughness: .95, flatShading: true }),
+      foliageMat(leafTex, .95, 0, "blob"), /* APEX-ITER-BLOB */
       blobs, (b, i, m) => {
         dummy.position.set(b.x, b.y, b.z);
         dummy.rotation.set(0, b.yaw, 0); dummy.scale.set(b.sx, b.sy, b.sz);
         dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix);
-        m.setColorAt(i, col.setHSL(.26 + rng() * .04, .42, .30 + rng() * .10));
+        m.setColorAt(i, col.setHSL(.26 + rng() * .04, .35, .68 + rng() * .18)); /* APEX-ITER-BLOB: map melle vilagos tint */
       }, "hungaroAcaciaCanopy");
     trunks.castShadow = canopies.castShadow = true;
     root.add(trunks, canopies);
@@ -16760,15 +16760,15 @@ function buildCityDensityPatch(def,kind,dens,night,landmarkAnchors){
       for(let k=-1;k<=1;k++)
         shrubs.push({x:px+tangents[i].x*k*1.7,y:samples[i].y+.95,z:pz+tangents[i].z*k*1.7,
           sx:.95+r()*.5,sy:.62+r()*.35,rot:r()*6.28,
-          h:.27+r()*.06,sat:.4+r()*.22,li:.11+r()*.09});}
+          h:.27+r()*.06,sat:.32+r()*.18,li:.58+r()*.26});} /* APEX-ITER-BLOB tint */
     if(planters.length){
       chunkedInst(new THREE.BoxGeometry(1.15,.64,5.6),
         new THREE.MeshStandardMaterial({color:0x4a5058,roughness:.85}),planters,
         (t,j,m)=>{dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.yaw,0);
           dummy.scale.set(1,1,1);dummy.updateMatrix();m.setMatrixAt(j,dummy.matrix);},
         {shadow:false,pad:10,cell:430,name:"planters"});
-      chunkedInst(new THREE.IcosahedronGeometry(1,2),
-        new THREE.MeshStandardMaterial({color:0xffffff,roughness:.95,flatShading:true}),
+      chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,2),.38,0x91a7),
+        foliageMat(leafTex,.95,0,"blob"), /* APEX-ITER-BLOB planterShrubs */
         shrubs,(t,j,m)=>{dummy.position.set(t.x,t.y,t.z);
           dummy.rotation.set(0,t.rot,0);dummy.scale.set(t.sx,t.sy,t.sx);
           dummy.updateMatrix();m.setMatrixAt(j,dummy.matrix);
@@ -18302,7 +18302,7 @@ function buildHighwayPanoramaPolished(def, night) {
         const latS = lat - sgn * (1.1 + r() * 1.5);
         shrubList.push({ x: sm.pos.x + sm.side.x * latS, y: by + .55 + r() * .5,
           z: sm.pos.z + sm.side.z * latS, s: .8 + r() * .9, rot: r() * 6.28,
-          c: [0x3f6b34, 0x55783a, 0x6b8446, 0x2e5630][Math.floor(r() * 4)] });
+          c: [0xb7d69a, 0xcfe3ae, 0xe2eec0, 0x9cc184][Math.floor(r() * 4)] }); /* APEX-ITER-BLOB tint */
       }
       if (r() < .9 * QS + .1) {
         const latT = lat - sgn * (.7 + r() * 2.2);
@@ -18638,8 +18638,8 @@ function buildHighwayPanoramaPolished(def, night) {
   dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1);
 
   /* ---------- cserjék + fűcsomók (instanced) ---------- */
-  const shrubMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .95, flatShading: true });
-  inst(new THREE.IcosahedronGeometry(1, 1), shrubMat, shrubList,
+  const shrubMat = foliageMat(leafTex, .95, 0, "blob"); /* APEX-ITER-BLOB */
+  inst(jitterGeo(new THREE.IcosahedronGeometry(1, 2), .38, 0x5b1b), shrubMat, shrubList,
     (t, i, m) => { dummy.position.set(t.x, t.y, t.z); dummy.rotation.set(0, t.rot, 0);
       dummy.scale.set(t.s * 1.25, t.s * .8, t.s * 1.25); dummy.updateMatrix();
       m.setMatrixAt(i, dummy.matrix); m.setColorAt(i, col.setHex(t.c)); },
@@ -21307,7 +21307,9 @@ function chunkedInst(geo,mat,list,fill,opts){
     const _tpi=(geo.index?geo.index.count:geo.attributes.position.count)/3;
     let _lod=null;
     if(_tpi>=120&&geo.type==="IcosahedronGeometry")
-      _lod=new THREE.IcosahedronGeometry(geo.parameters.radius||1,1);
+      /* APEX-ITER-BLOB v1: LOD-padlo detail2 (320 tri, 4x) jitterrel;
+         eddig jitter nelkuli detail1 (80 tri) faceted gomb lett belole */
+      _lod=jitterGeo(new THREE.IcosahedronGeometry(geo.parameters.radius||1,2),.34,606);
     else if(_tpi>=160&&geo.type==="ConeGeometry")
       _lod=new THREE.ConeGeometry(geo.parameters.radius||1,
         geo.parameters.height||1,12,2,geo.parameters.openEnded);
@@ -21604,7 +21606,7 @@ function buildDesertRocks(def){
   near.forEach(t=>{t.base=3.2+r()*5.5;t.lean=(r()-.5)*.22;});
   for(let v=0;v<3;v++){
     const sub=near.filter((t,i)=>i%3===v);
-    chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,1),.42,700+v),
+    chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,2),.42,700+v), /* APEX-ITER-BLOB boulder2 */
       rockMat,sub,fill,{pad:26,cell:520,name:"desertRocks"});
   }
   /* mesák: távolabbi, lapos tetejű tömbök */
@@ -21615,7 +21617,7 @@ function buildDesertRocks(def){
   /* kövek a pálya szélén */
   const stones=place(Math.round(950*QS),13,64,11.5);
   stones.forEach(t=>{t.base=.35+r()*.95;});
-  chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,0),.36,790),
+  chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,1),.36,790) /* APEX-ITER-BLOB scree */,
     rockMat,stones,fill,{shadow:false,pad:8,cell:430,name:"desertStones"});
   dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);
   envStats.desertRocks={near:near.length,mesas:mesas.length,stones:stones.length};
@@ -21727,7 +21729,7 @@ function buildSakuraDense(){
   const blobMat=new THREE.MeshStandardMaterial({color:0xffffff,map:blossomTex,
     alphaTest:.30,alphaToCoverage:MSAA_SAMPLES>0,side:THREE.DoubleSide,
     roughness:.92,flatShading:false,emissive:0x8a3a5c,emissiveIntensity:.22}); /* APEX-POLISHED80-BIOMES2: sakura-lomb alkonyban sem szürkül el */
-  chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,1),.30,0x5a41),
+  chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,2),.30,0x5a41), /* APEX-ITER-BLOB sakura */
     blobMat,blobs,
     (t,i,m)=>{dummy.position.set(t.x,t.y,t.z);
       dummy.rotation.set(0,t.rot,0);
@@ -24786,7 +24788,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
     foliageMat(leafTex,.95,0,"blob"),blobsNear,blobFill);
   inst(jitter(new THREE.IcosahedronGeometry(1,2),.4,202),
     foliageMat(leafTex,.97,0,"blob"),blobsMid,blobFill,false);
-  inst(jitter(new THREE.IcosahedronGeometry(1,1),.46,606),
+  inst(jitter(new THREE.IcosahedronGeometry(1,2),.46,606), /* APEX-ITER-BLOB */
     foliageMat(leafTex,.97,0,"blob"),blobsFar,blobFill,false);
   inst(jitter(new THREE.ConeGeometry(1,1,26,4),.2,303),
     foliageMat(needleTex,.97,0,"needle"),pineLayers,blobFill,false);
@@ -28564,7 +28566,10 @@ function updateCarLOD(dt){
     if(L.shadowOn!==shadowOn){
       L.shadowOn=shadowOn;
       const active=L.isHigh?L.highGroup:L.lodGroup;
-      if(active)active.traverse(o=>{if(o.isMesh)o.castShadow=shadowOn;});
+      if(active)active.traverse(o=>{if(!o.isMesh)return; /* APEX-DRAW-RANK shadow */
+        const _ms=Array.isArray(o.material)?o.material:[o.material];
+        const _fx=_mobCar&&(_ms.some(m=>m&&m.transparent)||/contact|streak|beam|glow|cockpit|steer|helmet|glass|lens/i.test(o.name||""));
+        o.castShadow=shadowOn&&!_fx;});
     }
     v.group.visible=r.dist<=(_mobCar?550:CAR_LOD.hideDist); /* impostor sáv */
     if(_mobCar){
@@ -30814,16 +30819,16 @@ function stepPlayer(dt){
   if(v.drlMat)v.drlMat.emissiveIntensity=cfg.weather==="night"?3.2:cfg.weather==="rain"?2.6:2.2;
   if(v.drsFlap&&!v.nodes)v.drsFlap.rotation.x=p.drs?.02:.3;
   if(v.glow)v.glow.material.opacity=(cfg.weather==="night"?.9:cfg.weather==="rain"?.55:.14)+(boosting?.3:0);
-  if(v.beam)v.beam.material.opacity=cfg.weather==="night"?.05:cfg.weather==="rain"?.025:0;
+  if(v.beam){v.beam.material.opacity=cfg.weather==="night"?.05:cfg.weather==="rain"?.025:0;v.beam.visible=v.beam.material.opacity>.01;} /* APEX-DRAW-RANK fx */
   if(v.rainMat)v.rainMat.emissiveIntensity=
     cfg.weather==="rain"?(Math.sin(raceT*9)>0?6.5:.5):1.8; /* APEX-POLISHED80-REFSCENES esőlámpa nedves cockpit/chase */
   if(v.headlight)v.headlight.intensity=cfg.weather==="night"?400:cfg.weather==="rain"?190:0;
   if(v.wiper){const _wp=(raceT*.55)%1;v.wiper.rotation.z=cfg.weather==="rain"?-.95+(_wp<.72?Math.sin(_wp/.72*Math.PI):0)*1.75:-.95;}
   if(v.droplets){v.droplets.visible=cfg.weather==="rain";v.droplets.material.opacity=.92-.35*Math.min(1,speed/55);}
-  if(v.tailStreak)v.tailStreak.material.opacity=
-    cfg.weather==="rain"?(input.brake>.1?.50:.28):cfg.weather==="night"?.22:0; /* APEX-POLISHED80-REFSCENES hátsólámpa-csík nedves aszfalton */
-  if(v.headStreak)v.headStreak.material.opacity=
-    cfg.weather==="rain"?.36:cfg.weather==="night"?.42:0; /* APEX-POLISHED80-REFSCENES */
+  if(v.tailStreak){v.tailStreak.material.opacity=
+    cfg.weather==="rain"?(input.brake>.1?.50:.28):cfg.weather==="night"?.22:0;v.tailStreak.visible=v.tailStreak.material.opacity>.01;} /* APEX-DRAW-RANK fx */
+  if(v.headStreak){v.headStreak.material.opacity=
+    cfg.weather==="rain"?.36:cfg.weather==="night"?.42:0;v.headStreak.visible=v.headStreak.material.opacity>.01;}
   if(v.steerWheel&&v.steerWheel.userData.ledBar)
     v.steerWheel.userData.ledBar.material.emissive.setHSL(.36-p.rpm*.36,1,.55);
   if(v.cockpitDetails)v.cockpitDetails.update({rpm:p.rpm,rain:cfg.weather==="rain",night:cfg.weather==="night",drs:!!p.drs,brake:input.brake},dt);
@@ -31067,17 +31072,17 @@ function stepAIInner(ai, dt) {
       pv.rotation.x += ai.speed / 0.37 * dt;
       if (k[6] === "F") pv.rotation.y = clamp(signedCurv[sm.idx] * 900, -0.42, 0.42); } }
   if (v.glow) v.glow.material.opacity = cfg.weather === "night" ? 0.85 : cfg.weather === "rain" ? 0.5 : 0.12;
-  if (v.beam) v.beam.material.opacity = cfg.weather === "night" ? 0.035 : cfg.weather === "rain" ? 0.02 : 0;
+  if (v.beam) { v.beam.material.opacity = cfg.weather === "night" ? 0.035 : cfg.weather === "rain" ? 0.02 : 0; v.beam.visible = v.beam.material.opacity > .01; } /* APEX-DRAW-RANK fx */
   if (v.rainMat) v.rainMat.emissiveIntensity =
     cfg.weather === "rain" ? (Math.sin(raceT * 9 + ai.s) > 0.1 ? 5.5 : 0.5) : 1.8;
   if (v.headMat) v.headMat.emissiveIntensity =
     cfg.weather === "night" ? 5.5 : cfg.weather === "rain" ? 3.4 : 1.3;
   if (v.drlMat) v.drlMat.emissiveIntensity =
     cfg.weather === "night" ? 3.2 : cfg.weather === "rain" ? 2.6 : 2.2;
-  if (v.tailStreak) v.tailStreak.material.opacity =
-    cfg.weather === "rain" ? (acc < -4 ? 0.5 : 0.3) : cfg.weather === "night" ? 0.22 : 0;
-  if (v.headStreak) v.headStreak.material.opacity =
-    cfg.weather === "rain" ? 0.28 : cfg.weather === "night" ? 0.32 : 0;
+  if (v.tailStreak) { v.tailStreak.material.opacity =
+    cfg.weather === "rain" ? (acc < -4 ? 0.5 : 0.3) : cfg.weather === "night" ? 0.22 : 0; v.tailStreak.visible = v.tailStreak.material.opacity > .01; } /* APEX-DRAW-RANK fx */
+  if (v.headStreak) { v.headStreak.material.opacity =
+    cfg.weather === "rain" ? 0.28 : cfg.weather === "night" ? 0.32 : 0; v.headStreak.visible = v.headStreak.material.opacity > .01; }
   /* 03-car: AI simított fékfény + glow */
   v._brakeFx=((v._brakeFx||0)+(((acc<-4)?1:0)-(v._brakeFx||0))*
     Math.min(1,dt*((acc<-4)?22:9)));
