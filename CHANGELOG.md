@@ -1,5 +1,19 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — Kontaktárnyék: nem fekete trapéz többé
+
+- Az autók alatti éles, tiszta fekete trapéz megszűnt: a kontakt-
+  anyagok opacity-je 1 maradt (az időjárás-beállítás a kocsik
+  létrehozása előtt futott), most minden képkockában az időjárás
+  szerinti érték áll be (aranyóra 0,42 / eső 0,26 / éj 0,36),
+  lágyabb blob-gradienssel és margóval.
+- Teszt: screenshot Hungaroring/Monaco/Singapore előtte/utána +
+  crop, konzolhiba 0. Autó melletti útsáv sötét pixelaránya
+  Hungaroring 79,5→2,6%, Singapore átlagfény 46,3→61,1.
+  Forrás-census külön: 3 785 629 / 2 261 004 / 2 535 028 tri;
+  renderelt/frame 2 169 848 / 2 053 190 / 2 263 348 tri
+  (low, 640×360).
+
 ## 2026-12-20 — Aszfalt-anyag: világosabb, zajmentes
 
 - Az aszfalt nem sötét, fehér pöttyös zaj többé: világosabb albedo,

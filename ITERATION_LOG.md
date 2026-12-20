@@ -2143,3 +2143,48 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Következő legnagyobb hiány: geometria-sűrűség (4/10), boot-blokk
   szétterítés, hósapka láthatósága, égbolt/felhő lapossága.
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 13:36 CET — kontaktárnyék fekete trapéz javítása (kapu 2. pont)
+- Hiány: az autók alatt éles peremű, tiszta fekete trapéz volt minden
+  pályán (screenshot-kapu). Diagnózis raycast+pixel-méréssel: a
+  kontakt-sík opacity-je 1 maradt mind a 12 anyagon, mert az
+  applyWeather a kocsik létrehozása előtt futott; pixel (320,330)
+  Hungaroring (0,0,0), kontakt nélkül (107,86,84), 0,35 opacity-vel
+  (70,56,55). A blob-textúra alfa-szerkesztése önmagában nem
+  változtatott a renderen (after3=after4 alsó fél) — nyitott kérdés,
+  miért; az opacity a bizonyított kar.
+- Javítás (közös rendszer, minden pálya/autó): APEX-ITER-CONTACT2
+  (lágyabb gradiens), CONTACT2b (blob-margó), CONTACT2c
+  (placeContact minden hívásnál beállítja az időjárás szerinti
+  opacity-t), CONTACT2d (réteg-alfák), CONTACT2e (opacity
+  aranyóra 0,70→0,42, eső 0,40→0,26, éj 0,60→0,36 minden
+  beállítási ponton: SSAO baseOpacity, applyWeather, placeContact).
+  Patchok: hidden_files/iter-contact2{,b,c,d,e}-apply.py.
+- Teszt: screenshot-kapu 640×360 low ugyanarról a start-nézőpontról
+  Hungaroring (zöld) / Monaco (városi) / Singapore (éjszakai)
+  előtte/utána5: iter-contact2-{before,after5}-*.png +
+  iter-contact2-crop-compare.png. Konzolhiba/pageerror/failedReq
+  0/0/0 minden körben. Autó melletti útsáv (175–235 + 425–485,
+  300–355) átlagfény / sötét pixel (lum<25): Hungaroring
+  13,4→47,2 / 79,5→2,6%, Monaco 67,3→67,3 / 0,0% (sáv nem a
+  kontakton), Singapore 46,3→61,1 / 46,3→41,2%. Crop: az út
+  textúrája átlátszik az árnyékon, a trapéz-perem még látszik,
+  de nem fekete folt többé.
+- Előző kör pótlása: APEX-ITER-GEOSEG (11:24, napló nélkül maradt):
+  alacsony szegmensű primitívek ~4× tri (12 típus, 20 előfordulás),
+  screenshot-kapu 0 hiba; census-ugrás pályaváltási maradvánnyal
+  kevert, nem a patch eredménye.
+- Geometria (külön jelentve, árnyék-kör, geometria változatlan):
+  forrás-asset — játékosautó 233 759 → 935 036 tri (cél ≥2M/autó,
+  ~2,1× hiány); jelenet-census (low, start) Hungaroring 3 785 629,
+  Monaco 2 261 004, Singapore 2 535 028 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta). Renderelt
+  tri/frame (low, 640×360, pixelRatio 1): 2 169 848/429 draw,
+  2 053 190/488, 2 263 348/545.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 6,5→7,
+  anyagok 6,5, mezőny/kamera 6, HUD 6, geometria-sűrűség 4.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10), HUD
+  jobb-felső átfedés (CSAPAT/minimap), blob-textúra alfa-hatástalanság
+  oka, boot-blokk szétterítés, hósapka láthatósága.
+- Godot ág nem változott, újraexport nem kellett.
