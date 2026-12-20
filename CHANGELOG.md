@@ -1,5 +1,19 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — Pályaváltás után nem falat néz a kamera
+
+- A chase-kamera rugója pályaváltáskor a régi pálya koordinátáin
+  maradt, ezért Miami rajtjánál a kamera épületen át repült
+  (27,9 m-re az autótól, fal töltötte ki a képet). Most a rugó
+  rajtnál/teleportnál resetel, és 14 m-nél nagyobb eltérésnél a
+  kamera azonnal a chase-pozícióra ugrik — minden pályán.
+- Teszt: screenshot Hungaroring/Miami/Singapore előtte/utána,
+  konzolhiba 0. Miami kamera 27,87→5,85 m, lat −20,35→+3,21.
+  Forrás-census külön: 2 511 434 / 2 075 622 / 2 580 676 tri;
+  renderelt/frame 1 080 520/307, 1 771 612/408, 1 111 294/334
+  tri/draw (low, 640×360) — Miami valós rajtrács-nézete a mobil
+  draw/tri kapu felett van, ez a következő hiány.
+
 ## 2026-12-20 — Betöltési hiba javítása + mobil draw/tri vágás
 
 - A Miami patch egy kommentbe szúródott be, ezért a játék

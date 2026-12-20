@@ -2447,3 +2447,41 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - GLB mobil KPI builtinExplicit=false: Alpen 353 draw/1,488M tri, Singapore 406/1,568M, Hungaroring 294/1,703M (előtte Alpen GLB 883/4,204M). Draw/tri kapu GLB-ben még nincs mindenhol elérve.
 - Miami builtin 285 draw/1,173M tri, Suzuka cockpit 244/1,172M, konzolhiba 0.
 - Vercel Git auto-deploy kikapcsolva (ignored build step exit 0), hosted deploy az egyetlen út.
+
+## Iteráció 2026-12-20 17:xx CET — pályaváltás utáni kamera-fal (kapu 4. pont)
+- Hiány: Miami rajtnál a kamera épületfalat mutatott (drawgate-kép),
+  kamera-autó távolság 27,87 m, kamera-lat −20,35 (épületben), miközben
+  Hungaroring/Singapore 5,9/5,88 m. Gyökérok: startRace snapelte a
+  camPos-t, de a CAM16 chase-rugó állapota (_cam16Spring) a régi pálya
+  koordinátáin maradt, és a rugó húzta vissza a kamerát; a 34 m-es
+  snap-küszöb nem fogta meg (27,9 m < 34 m).
+- Javítás (közös rendszer, minden pálya): APEX-ITER-CAMWALL — rugó-reset
+  startRace-ben és teleportban; updateCamera biztonsági háló: camPos
+  vagy rugó-pozíció >14 m eltérés a chase-céltól → azonnali snap
+  (chase-táv 5,6–7,2 m, 14 m csak teleport/váltás/reset lehet).
+  Patch: hidden_files/iter-camwall-apply.py, node --check OK.
+- Teszt: screenshot-kapu 640×360 low Hungaroring (zöld) / Miami
+  (városi) / Singapore (éjszakai) előtte/utána, azonos sorrendben:
+  iter-camwall-{before,after}-*.png + iter-camwall-compare.png.
+  Konzolhiba/pageerror/failedReq 0/0/0 mindkét körben. Miami kamera
+  27,87→5,85 m, lat −20,35→+3,21, képközép egyedi színek
+  2 066→30 173 (fal helyett rajtrács+város); Hungaroring/Singapore
+  kamera változatlan (5,90/5,88 m).
+- Geometria (külön jelentve, kamera-kör, geometria változatlan):
+  forrás-asset — játékosautó 935 036 tri (cél ≥2M/autó, ~2,1× hiány);
+  jelenet-census (low, after) Hungaroring 2 511 434 / Miami 2 075 622 /
+  Singapore 2 580 676 tri (cél milliárdos forrás-assetkönyvtár —
+  nagyságrendekkel alatta; census-szórás AI-LOD időzítésből).
+  Renderelt tri/frame + draw (low, 640×360, pixelRatio 1):
+  1 080 520/307, 1 771 612/408, 1 111 294/334. Őszintén: Miami
+  draw/tri most azért magasabb a before-nél (250/1,085M), mert a
+  kamera nem falat néz — a valós rajtrács-nézet 408 draw / 1,77M tri,
+  a <300 draw / <1,5M tri mobilkapu felett.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5, anyagok 7,
+  mezőny/kamera 6→6,5, HUD 7, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) mobil
+  draw/tri-kerettel (Miami rajtrács 408 draw, Singapore 334,
+  Hungaroring 307 — mind >300), Suzuka cockpit kitakarás,
+  Miami aszfalt teal/víz-hatás.
+- Godot ág nem változott, újraexport nem kellett.
