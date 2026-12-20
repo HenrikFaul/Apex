@@ -7182,25 +7182,26 @@ function grassMaps(){
  const S=capTexSize(1024,1024,"terrain")[0],D=S/2,k=S/512,r=rng(0x6a55);
  const albC=document.createElement("canvas");albC.width=albC.height=S;
  const x=albC.getContext("2d");
- x.fillStyle="#3e6027";x.fillRect(0,0,S,S);
+ x.fillStyle="#33591f";x.fillRect(0,0,S,S); /* APEX-ITER-GRASS */
  for(let i=0;i<180;i++){const p=r(),px=r()*S,py=r()*S,
     ex=(30+r()*110)*k,ey=(14+r()*52)*k,rot=r()*3;
-  const col=p<.45?"rgba(38,74,26,.34)":p<.8?"rgba(96,128,44,.30)":"rgba(138,128,62,.26)";
+  const col=p<.5?"rgba(26,62,20,.40)":p<.88?"rgba(88,132,40,.34)":"rgba(128,124,58,.18)";
   wrapDraw(x,S,()=>{x.fillStyle=col;x.beginPath();
    x.ellipse(px,py,ex,ey,rot,0,7);x.fill();});}
  x.save();x.translate(S/2,S/2);x.rotate(.5); // halvány kaszálási sávok
- for(let i=-8;i<8;i++){x.fillStyle=i%2?"rgba(255,255,220,.045)":"rgba(10,30,8,.05)";
+ for(let i=-8;i<8;i++){x.fillStyle=i%2?"rgba(255,255,220,.085)":"rgba(8,28,6,.09)";
   x.fillRect(i*64*k,-S,64*k,S*2);}
  x.restore();
- for(let i=0;i<90;i++){const px=r()*S,py=r()*S,ex=(8+r()*42)*k,ey=(4+r()*18)*k,
-    rot=r()*3,al=.10+r()*.22; // földfoltok
+ for(let i=0;i<55;i++){const px=r()*S,py=r()*S,ex=(8+r()*42)*k,ey=(4+r()*18)*k,
+    rot=r()*3,al=.06+r()*.14; // földfoltok
   wrapDraw(x,S,()=>{x.fillStyle="rgba(112,88,50,"+al+")";x.beginPath();
    x.ellipse(px,py,ex,ey,rot,0,7);x.fill();});}
- for(let i=0;i<150000;i++){const g=58+r()*96,px=r()*S,py=r()*S,bh=(2.6+r()*2.4)*k;
-  x.fillStyle="rgb("+(g*(.42+r()*.3)|0)+","+g+","+(g*(.3+r()*.22)|0)+")";
-  x.fillRect(px,py,1.5*k,bh); // fűszálak, él-wrap másolattal
-  if(px>S-4*k)x.fillRect(px-S,py,1.5*k,bh);
-  if(py>S-6*k)x.fillRect(px,py-S,1.5*k,bh);}
+ for(let i=0;i<110000;i++){const g=52+r()*118,px=r()*S,py=r()*S,bh=(3.4+r()*3.6)*k,bw=(1.9+r()*1.3)*k;
+  x.fillStyle="rgb("+(g*(.36+r()*.26)|0)+","+(g|0)+","+(g*(.24+r()*.18)|0)+")";
+  x.fillRect(px,py,bw,bh); // fűszál-csomó, él-wrap másolattal (APEX-ITER-GRASS)
+  x.fillStyle="rgba(196,232,140,"+(.25+r()*.4)+")";x.fillRect(px,py,bw,1.2*k); // világos csúcs
+  if(px>S-5*k)x.fillRect(px-S,py,bw,bh);
+  if(py>S-8*k)x.fillRect(px,py-S,bw,bh);}
  for(let i=0;i<1600;i++){const px=r()*S,py=r()*S,rad=(1.4+r()*2.6)*k,al=.25+r()*.4;
   wrapDraw(x,S,()=>{x.fillStyle="rgba(24,52,20,"+al+")";x.beginPath();
    x.arc(px,py,rad,0,7);x.fill();});}
@@ -7218,23 +7219,23 @@ function grassMaps(){
   rImg.data[i*4]=rImg.data[i*4+1]=rImg.data[i*4+2]=rv;rImg.data[i*4+3]=255;}
  rx.putImageData(rImg,0,0);
  return{map:texFromCanvas(albC,160,160,false,"terrain"),
-  normal:texFromCanvas(normalCanvas(height,D,1.6),160,160,true,"terrainAux"),
+  normal:texFromCanvas(normalCanvas(height,D,2.3),160,160,true,"terrainAux"),
   rough:texFromCanvas(roughC,160,160,true,"terrainAux")};}
 const grassPBR=grassMaps(),grassTex=grassPBR.map;
 const gravelMaps=(()=>{const r=rng(0x6a17e1),S=512;
   const alb=document.createElement("canvas");alb.width=alb.height=S;
   const bmp=document.createElement("canvas");bmp.width=bmp.height=S;
   const x=alb.getContext("2d"),b=bmp.getContext("2d");
-  x.fillStyle="#665a48";x.fillRect(0,0,S,S);b.fillStyle="#404040";b.fillRect(0,0,S,S);
+  x.fillStyle="#63625c";x.fillRect(0,0,S,S);b.fillStyle="#404040"; /* APEX-ITER-GRASS2 kavics: barna foldut -> huvos szurke-bezs */b.fillRect(0,0,S,S);
   for(let i=0;i<26000;i++){const px=r()*S,py=r()*S,rad=1.6+r()*4.6,g=88+r()*104;
-    const col="rgb("+(g|0)+","+((g*.9)|0)+","+((g*.74)|0)+")",bv=90+r()*150;
+    const col="rgb("+(g|0)+","+((g*.985)|0)+","+((g*.93)|0)+")",bv=90+r()*150;
     wrapDraw(x,S,()=>{x.fillStyle=col;x.beginPath();x.arc(px,py,rad,0,7);x.fill();
       x.fillStyle="rgba(255,255,255,.16)";x.beginPath();
       x.arc(px-rad*.3,py-rad*.35,rad*.45,0,7);x.fill();});
     wrapDraw(b,S,()=>{b.fillStyle="rgb("+bv+","+bv+","+bv+")";
       b.beginPath();b.arc(px,py,rad,0,7);b.fill();});}
   for(let i=0;i<60;i++){const px=r()*S,py=r()*S;
-    wrapDraw(x,S,()=>{x.fillStyle="rgba(52,44,34,"+(.10+r()*.22)+")";
+    wrapDraw(x,S,()=>{x.fillStyle="rgba(46,46,44,"+(.08+r()*.16)+")";
       x.beginPath();x.ellipse(px,py,20+r()*60,7+r()*20,r()*3,0,7);x.fill();});}
   return{map:texFromCanvas(alb,3,10,false,"surface"),bump:texFromCanvas(bmp,3,10,true,"surface")};})();
 const carbonTex=canvasTex(128,128,(x,w,h)=>{x.fillStyle="#14171b";x.fillRect(0,0,w,h);
@@ -7297,7 +7298,7 @@ const roadMat=new THREE.MeshStandardMaterial({map:asphaltPBR.map,normalMap:aspha
 const kerbMat=new THREE.MeshStandardMaterial({map:kerbMaps.map,bumpMap:kerbMaps.bump,
   bumpScale:.06,roughness:.72,metalness:0,envMapIntensity:.35});
 const runoffMat=new THREE.MeshStandardMaterial({map:gravelMaps.map,bumpMap:gravelMaps.bump,
-  bumpScale:.15,roughness:1,metalness:0});
+  bumpScale:.08,roughness:1,metalness:0});
 /* Közös beton/fém/gumi prop-textúra (competitor-fix 03/7): zaj + szennyeződés
    + panelvarrat, hogy az egyszínű propok ne hassanak műanyagnak. */
 function surfaceMaps(seed,base,roughBase){const r=rng(seed),S=512;

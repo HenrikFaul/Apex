@@ -2111,3 +2111,35 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Következő legnagyobb hiány: geometria-sűrűség (4/10), boot-blokk
   szétterítés, hósapka láthatósága, fű-anyag részletessége.
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 12:20 CET — fű+kavics-kifutó anyag (kapu 3. pont)
+- Hiány: aranyórában a fű lapos olíva volt (subpixel fűszálak, halvány
+  kaszálási sáv), a crop pedig megmutatta, hogy a domináns talaj a
+  barna kavics-kifutó — földútnak látszott minden pályán.
+- Javítás (közös rendszer): APEX-ITER-GRASS (6 hunk: mélyebb zöld alap
+  #3e6027→#33591f, erősebb kaszálási sáv, nagyobb világos csúcsú
+  fűszál-csomók 150k→110k, kevesebb száraz/földfolt, normal 1,6→2,3)
+  + APEX-ITER-GRASS2 (4 hunk: kavics-alap #665a48→#63625c, kőszín
+  melegsége g·0,74→g·0,93 kékarány, bump 0,15→0,08).
+  Patch: hidden_files/iter-grass-apply.py (+GRASS2 inline).
+- Teszt: screenshot-kapu 640×360 low ugyanarról a start-nézőpontról
+  Hungaroring (zöld) / Monaco (városi) / Singapore (éjszakai)
+  előtte/utána/utána2: iter-grass-{before,after,after2}-*.png +
+  iter-grass-crop-compare.png. Konzolhiba/pageerror/failedReq 0/0/0
+  mindhárom körben. Kifutó-crop (450,150–635,260) átlagfény:
+  Hungaroring 110,0→114,6, Monaco 126,5→130,2, Singapore 78,7→79,6;
+  meleg pixel Monaco 78,3→52,6%. Crop: barna földút helyett szürke
+  kavics, zöldebb fűsáv a kerb mellett.
+- Geometria (külön jelentve, anyag-kör, geometria változatlan):
+  forrás-asset — játékosautó 233 759 → 935 036 tri (cél ≥2M/autó,
+  ~2,1× hiány); jelenet-census (low, start) Hungaroring 2 917 433,
+  Monaco 1 947 500, Singapore 2 145 740 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta). Renderelt
+  tri/frame (low, 640×360, pixelRatio 1): 2 053 324/411 draw,
+  1 952 790/534, 2 067 420/588.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 6,5,
+  anyagok 6,5, mezőny/kamera 6, HUD 6, geometria-sűrűség 4.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10), boot-blokk
+  szétterítés, hósapka láthatósága, égbolt/felhő lapossága.
+- Godot ág nem változott, újraexport nem kellett.

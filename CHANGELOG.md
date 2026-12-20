@@ -631,3 +631,9 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - Screenshot-kapu Hungaroring/Monaco/Singapore előtte/utána, konzolhiba
   0; autó alatti sötét pixel Hungaroring 33,9→40,5%, Monaco
   14,0→18,9%, Singapore 33,5→34,0%.
+
+## 2026-12-20 — Fű + kavics-kifutó anyag (APEX-ITER-GRASS/GRASS2)
+- Fű: mélyebb zöld alap, erősebb kaszálási sáv, nagyobb világos
+  csúcsú fűszál-csomók, kevesebb száraz folt, erősebb normal.
+- Kavics-kifutó: barna földút-jelleg megszüntetve, hűvös szürke-bézs
+  kőszín, finomabb bump. Screenshot-kapu 3 pályán, konzolhiba 0.
