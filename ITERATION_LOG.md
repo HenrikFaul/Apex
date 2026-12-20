@@ -1719,3 +1719,87 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   (sprint40/15 foliage-density még nincs integrálva), boot-blokk
   szétterítés (p0-boot), HUD felső átfedés, SSAO fekete-jelenet.
 - Godot ág nem változott, újraexport nem kellett.
+
+## 2026-12-19 este screenshot-kapu + éjszaka javítás
+- Low simplify mobil/low: apró propok és halvány átlátszók rejtve,
+  env castShadow ki, merge cella 520->1500 m. Hungaroring draw
+  3263->3127, tri 8,05M->7,13M. KPI cél továbbra sincs elérve.
+- Null-guard stepPlayer/stepAI/aiCollisionStep: pageerror 10->0.
+- Qiddiya fekete-kapu FAIL volt (fekete 60,24%, luma 25,8 start;
+  65,92%/23,2 mid): éjszaka hemi 0,40->0,66, sun 0,36->0,58,
+  expozíció 1,51->1,68, köd 0,00095->0,00068. Újramérés PASS:
+  fekete 16,64%, luma 54,8, draw 3675, tri 5,39M, konzolhiba 0.
+- Suzuka PASS: draw 2153, tri 10,16M, fekete 0,10%, luma 109,7.
+- Desert/Alpen/Neon kapu PASS low: desert draw 2574 tri 0,70M fekete
+  6,74% luma 132,3; alpen (hó) draw 3049 tri 10,86M fekete 0,60%
+  luma 125,6; neon draw 3365 tri 6,21M fekete 3,71% luma 67,7.
+  Konzolhiba/pageerror 0 mind. Deploy dpl_69N25RJNyBVA97NJPv9HEquAzcgP.
+
+## Iteráció 2026-12-20 03:37 CET — UE5 rossz-irány jelzés (párhuzamos polished80 QA mellett)
+- Állapot: polished80 QA (hungaroring/monaco/singapore/miami) párhuzamosan
+  fut az indexen (02:37 UTC óta), ezért ez a kör index/deploy/push
+  érintése nélkül az UE5-ágon dolgozott. Élő oldal: index/game.js.gz/
+  style.css HTTP 200, manifest.json 404 (következő deploy-kör ellenőrizze).
+- Friss screenshot (polished80-hungaroring.png) őszinte olvasata: HUD felső
+  átfedés/csonkolás és blob-lombkorona továbbra is a legnagyobb hiány;
+  REFERENCE_GATE chase 19/60, cockpit 11/60 — nem cinematic kész.
+- Javítás (UE5 tananyag: spline tangent World): FrissitRosszIrany a
+  GameMode-ban, 0,25 mp-enként a pozíciófrissítéssel: sebességvektor ·
+  tangent, küszöb 15 km/h, dot < -0,5 gyűjt, 1,0 mp után bRosszIrany,
+  dot > -0,2 vagy megállás nulláz, köztes sáv tart (hiszterézis).
+  HUD-mezők: bRosszIrany + RosszIranyIdo. Fájlok: ApexRaceGameMode.h/.cpp,
+  ApexHUDData.h, szinkronizálva apex-motorsport-repo/ue5 alá.
+  Patch: hidden_files/iter-ue5-wrongway-apply.py.
+- Teszt: hiszterézis-logika 6/6 OK (banner 1 mp után, lassú tolatás nem
+  jelez, jó irány/megállás nulláz); validate_tracks.py 4/4 pálya zöld.
+  Böngészős screenshot ebben a körben nem készült (párhuzamos QA).
+- Geometria (külön, változatlan): forrás-asset — játékosautó 233 759 →
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census Hungaroring
+  7 076 126 / Monaco 5 945 144 / Singapore 6 638 854 tri (cél milliárdos
+  forrás-assetkönyvtár). Renderelt tri/frame (low, 640×360, legutóbbi):
+  4 667 980 / 7 072 776 / 7 406 816.
+- Őszinte pontozás (10-es): növényzet 6, fény/árnyék 5, anyagok 6,
+  mezőny/kamera 6, HUD 6, geometria-sűrűség 4. Nem "cinematic kész".
+- Következő legnagyobb hiány: polished80 QA lezárása + deploy (manifest
+  404 ellenőrzéssel), HUD felső átfedés, lombkorona alfa-rétegzés.
+- Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 04:55 CET — HUD-csonkolás kis viewporton (kapu 5. pont)
+- Állapot: polished80 QA kész (menu/hungaroring/monaco/singapore/miami,
+  konzolhiba 0 mind; renderelt tri low: Monaco 1 957 766/1 449 draw,
+  Singapore 1 768 025/1 460, Miami 2 302 944/2 414). Élő oldal index/
+  game.js.gz/game6.js.gz/style.css/assets/chunks/manifest.json HTTP 200
+  (gyökér /manifest.json 404, de nincs rá hivatkozás — a chunks-manifest
+  a valódi).
+- Hiány (640×360 kapu-képek): bcstrip 124px szűk, speedbox flags-sora
+  balra kilógott („RO 70%”), delta-címke „KÜLÖNBSÉG” (a kis-képernyős
+  „DELTA” rövidítést későbbi szabály felülírta), maplabel csonkolt,
+  rádió szövege vágódott, és a banner fél szélességgel jobbra csúszva
+  a minimap alá lógott (#hud .hudbox transform:none felülírta a
+  translateX(-50%)-t; Singapore banner x=320).
+- Javítás (közös HUD-rendszer, csak ≤820px/≤480px, CSS):
+  APEX-ITER-HUDCLIP v1–v3 — bcstrip 124→172px, speedbox 132→150px
+  flags 8px/gap3, delta „DELTA”, map-lap rejtve (duplikált), rádió
+  box-sizing+wrap, banner transform visszaállítva (x 320→170, középen).
+  Patch: hidden_files/iter-hudclip-apply.py (újrafuttatható, markerelt).
+- Teszt: screenshot-kapu ugyanarról a start-nézőpontról 640×360 low,
+  Hungaroring (zöld) / Monaco (városi) / Singapore (éjszakai),
+  előtte/utána: iter-hudclip-{before,after2}-{hungaroring,monaco,
+  singapore}.png + after3-singapore (banner). Konzolhiba 0, pageerror 0,
+  failedReq 0 mind. HUD-unió: 20,24→20,72% / 17,08→17,47% /
+  19,51→19,76% (kicsit nőtt a szélesebb bcstrip/speedbox miatt, cserébe
+  nincs levágott szöveg; #h-gap ellipsis szándékos). Flags-sor most
+  teljesen látszik: „NITRO 70% DRS BOX [B]”.
+- Geometria (külön jelentve, CSS-kör, változatlan): forrás-asset —
+  játékosautó 233 759 → 935 036 tri (cél ≥2M/autó, ~2,1× hiány);
+  jelenet-census (low, start, after2) Hungaroring 2 371 845 / Monaco
+  1 868 048 / Singapore 2 223 092 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta). Renderelt tri/frame
+  (low, 640×360, pixelRatio 1): 1 522 752/734 draw, 1 861 034/916,
+  2 190 622/941.
+- Őszinte pontozás (10-es): növényzet 6, fény/árnyék 5, anyagok 6,
+  mezőny/kamera 6, HUD 6 (csonkolás javítva, toronynevek még
+  ellipszisesek), geometria-sűrűség 4. Nem „cinematic kész”.
+- Következő legnagyobb hiány: lombkorona alfa-rétegzés / blob-bokrok
+  (Singapore jobb oldal), fény/kontaktárnyék, boot-blokk szétterítés.
+- Godot ág nem változott, újraexport nem kellett.

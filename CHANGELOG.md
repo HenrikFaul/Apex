@@ -1,5 +1,18 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — HUD-csonkolás javítása kis képernyőn
+
+- 640×360-on a felső delta-sáv 124→172px, a sebességpanel 132→150px:
+  a „NITRO 70% DRS BOX [B]” sor már nem lóg ki, a delta-címke rövid
+  („DELTA”), a minimap pályaneve kifér, a csapatrádió szövege nem
+  vágódik.
+- A banner középre igazítása helyreállt (eddig fél szélességgel
+  jobbra csúszva a minimap alá lógott).
+- Teszt: screenshot Hungaroring/Monaco/Singapore előtte/utána,
+  konzolhiba 0. Forrás-census külön: 2 371 845 / 1 868 048 /
+  2 223 092 tri; renderelt/frame 1 522 752 / 1 861 034 /
+  2 190 622 tri (low, 640×360).
+
 ## 2026-12-19 — Közös pálma-frond rendszer
 
 - Mind a 6 pálmarendszer egységesítve: kitöltött levélkés
