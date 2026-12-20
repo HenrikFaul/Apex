@@ -27603,30 +27603,39 @@ function _henrisPlacement(){
   if(!best){const sm=sampleAt(120);best={x:sm.pos.x+sm.side.x*175,z:sm.pos.z+sm.side.z*175,y:sm.pos.y,s:120,off:175,sideSign:1,minD:175,yaw:Math.atan2(sm.side.x,sm.side.z)};}
   return best;
 }
-function _henrisNormalizeGeo(mesh,root,bakeColor){
+function _henrisNormalizeGeo(mesh,root,bakeColor){ /* APEX-HENRIS-QA-FIX deinterleave+dequantize */
   root.updateMatrixWorld(true);mesh.updateMatrixWorld(true);
   const rel=new THREE.Matrix4().copy(root.matrixWorld).invert().multiply(mesh.matrixWorld);
-  let g=mesh.geometry.clone();g.applyMatrix4(rel);
-  const keep={};
-  for(const k of ['position','normal','uv'])if(g.attributes[k])keep[k]=g.attributes[k];
-  if(!keep.normal){g.computeVertexNormals();keep.normal=g.attributes.normal;}
-  if(!keep.uv){const n=keep.position.count;keep.uv=new THREE.BufferAttribute(new Float32Array(n*2),2);}
+  const src=mesh.geometry,posA=src.attributes.position,norA=src.attributes.normal,uvA=src.attributes.uv;
+  const n=posA.count,pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2);
+  const v=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(rel);
+  for(let i=0;i<n;i++){
+    v.set(posA.getX(i),posA.getY(i),posA.getZ(i)).applyMatrix4(rel);
+    pos[i*3]=v.x;pos[i*3+1]=v.y;pos[i*3+2]=v.z;
+    if(norA){v.set(norA.getX(i),norA.getY(i),norA.getZ(i)).applyMatrix3(nm).normalize();}
+    else v.set(0,1,0);
+    nor[i*3]=v.x;nor[i*3+1]=v.y;nor[i*3+2]=v.z;
+    if(uvA){uv[i*2]=uvA.getX(i);uv[i*2+1]=uvA.getY(i);}
+  }
   const ng=new THREE.BufferGeometry();
-  for(const k in keep)ng.setAttribute(k,keep[k]);
-  if(g.index)ng.setIndex(g.index);
+  ng.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  ng.setAttribute('normal',new THREE.BufferAttribute(nor,3));
+  ng.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+  if(src.index){const idx=new Uint32Array(src.index.count);for(let i=0;i<idx.length;i++)idx[i]=src.index.getX(i);ng.setIndex(new THREE.BufferAttribute(idx,1));}
   if(bakeColor){
     const m=Array.isArray(mesh.material)?mesh.material[0]:mesh.material;
     const c=new THREE.Color(0xffffff);
     if(m&&m.color)c.copy(m.color);
     if(m&&m.emissive&&m.emissiveIntensity>0.25)c.lerp(m.emissive,Math.min(.85,m.emissiveIntensity*.45));
-    const n=keep.position.count,col=new Float32Array(n*3);
+    const col=new Float32Array(n*3);
     for(let i=0;i<n;i++){col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;}
     ng.setAttribute('color',new THREE.BufferAttribute(col,3));
   }
+  ng.computeBoundingBox();ng.computeBoundingSphere();
   return ng;
 }
 function _henrisPrepare(scene,mobile){
-  const group=new THREE.Group();group.name='HenrisTowerHQ';group.userData.noMerge=true;
+  const group=new THREE.Group();group.name='HenrisTowerHQ';group.userData.noMerge=true;group.userData.live=true;group.visible=true;
   let tri=0,prim=0;const buckets=new Map();
   scene.traverse(o=>{
     if(!o.isMesh)return;prim++;
@@ -27655,7 +27664,7 @@ function _henrisPrepare(scene,mobile){
     try{geo=b.geos.length===1?b.geos[0]:mergeGeometries(b.geos,false);}catch(e){geo=null;}
     if(!geo){for(const gg of b.geos){const mm=new THREE.Mesh(gg,b.mat);mm.name='HenrisTower_'+key;group.add(mm);}continue;}
     const mesh=new THREE.Mesh(geo,b.mat);mesh.name='HenrisTower_'+key;
-    mesh.castShadow=false;mesh.receiveShadow=true;mesh.frustumCulled=true;
+    mesh.castShadow=false;mesh.receiveShadow=true;mesh.frustumCulled=false;mesh.visible=true;mesh.userData.noMerge=true;mesh.userData.live=true;
     group.add(mesh);
   }
   return {group,tri:Math.round(tri),prim,draw:group.children.length};
@@ -27679,7 +27688,7 @@ function buildHenrisTower(gen,trackId){
     tower.scale.setScalar(scale);
     tower.position.set(place.x,place.y-2,place.z);
     tower.rotation.y=place.yaw;
-    tower.userData.noMerge=true;
+    tower.userData.noMerge=true;tower.userData.live=true;tower.visible=true;tower.traverse(o=>{o.visible=true;if(o.isMesh)o.frustumCulled=false;});
     targetEnv.add(tower);
     const st=_henrisCache[(mobile?'henris-tower-lod':'henris-tower')+'Stats']||{};
     envStats.henrisTower={track:trackId,variant:mobile?'mobile':'high',tri:st.tri||0,
@@ -28700,24 +28709,62 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
     lamp.position.set(-1.6+i*.8,7.35,.45);gantry.add(lamp);floodHeads.push(lamp);}
   gantry.position.copy(g0.pos);gantry.rotation.y=Math.atan2(g0.tan.x,g0.tan.z);envGroup.add(gantry);
   // Reflektoroszlopok
+  /* APEX-ITER-FLOODINST: 16 fej + 16 feny-kup + 16 fenyfolt eddig
+     48 kulon mesh/anyag volt minden palyan (ejjel mind rajzolodott).
+     Most 3 InstancedMesh kozos anyaggal; az applyWeather a
+     userData.floodKind alapjan allitja az opacityt, a fejek
+     emissiveIntensity-je egy anyagrol megy. Kill: ?nofloodinst=1. */
+  const _floodSpots=[];
   for(let i=0;i<16;i++){const idx=Math.floor(i/16*N),sgn=i%2?1:-1;
     const pole=new THREE.Mesh(new THREE.CylinderGeometry(.14,.2,13,20,3),steel);
     pole.position.copy(samples[idx]).addScaledVector(sides[idx],sgn*(ROAD_W/2+9.5));
     pole.position.y=samples[idx].y+6.5;envGroup.add(pole);
-    const head=new THREE.Mesh(new THREE.BoxGeometry(1.7,.55,.3),
-      new THREE.MeshStandardMaterial({color:0x222222,emissive:0xeef4ff,emissiveIntensity:0}) /* APEX-ITER-FLOOD2 */);
-    head.position.copy(pole.position);head.position.y+=6.6;
-    head.lookAt(samples[idx].x,head.position.y-2,samples[idx].z);envGroup.add(head);floodHeads.push(head);
-    const cone=new THREE.Mesh(new THREE.ConeGeometry(11,17,48,3,true),
-      new THREE.MeshBasicMaterial({color:0xdceaff,transparent:true,opacity:0, /* APEX-ITER-FLOOD2 */
-        blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));
-    cone.position.copy(head.position);cone.position.y-=8.2; /* APEX-ITER-FLOOD2 cone szin lent */envGroup.add(cone);floodCones.push(cone);
-    const pool=new THREE.Mesh(new THREE.CircleGeometry(10.5,40),
-      new THREE.MeshBasicMaterial({color:0xcfe0f2,transparent:true,opacity:0, /* APEX-ITER-FLOOD2 */
-        blending:THREE.AdditiveBlending,depthWrite:false}));
-    pool.rotation.x=-Math.PI/2;
-    pool.position.copy(samples[idx]).addScaledVector(sides[idx],sgn*(ROAD_W/2+3));
-    pool.position.y=samples[idx].y+.06;envGroup.add(pool);floodCones.push(pool);}
+    const hp=pole.position.clone();hp.y+=6.6;
+    const pp=samples[idx].clone().addScaledVector(sides[idx],sgn*(ROAD_W/2+3));
+    pp.y=samples[idx].y+.06;
+    _floodSpots.push({hp,look:new THREE.Vector3(samples[idx].x,hp.y-2,samples[idx].z),pp});}
+  if(/[?&]nofloodinst=1/.test(location.search)){
+    for(const sp of _floodSpots){
+      const head=new THREE.Mesh(new THREE.BoxGeometry(1.7,.55,.3),
+        new THREE.MeshStandardMaterial({color:0x222222,emissive:0xeef4ff,emissiveIntensity:0}));
+      head.position.copy(sp.hp);head.lookAt(sp.look);envGroup.add(head);floodHeads.push(head);
+      const cone=new THREE.Mesh(new THREE.ConeGeometry(11,17,48,3,true),
+        new THREE.MeshBasicMaterial({color:0xdceaff,transparent:true,opacity:0,
+          blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));
+      cone.position.copy(sp.hp);cone.position.y-=8.2;envGroup.add(cone);floodCones.push(cone);
+      const pool=new THREE.Mesh(new THREE.CircleGeometry(10.5,40),
+        new THREE.MeshBasicMaterial({color:0xcfe0f2,transparent:true,opacity:0,
+          blending:THREE.AdditiveBlending,depthWrite:false}));
+      pool.rotation.x=-Math.PI/2;pool.position.copy(sp.pp);envGroup.add(pool);floodCones.push(pool);}
+  }else{
+    const _fw=cfg.weather,_fd=new THREE.Object3D();
+    const _heads=new THREE.InstancedMesh(new THREE.BoxGeometry(1.7,.55,.3),
+      new THREE.MeshStandardMaterial({color:0x222222,emissive:0xeef4ff,
+        emissiveIntensity:_fw==="night"?4.4:_fw==="rain"?2.6:0}),16);
+    _heads.name="floodHeadsInst";_heads.frustumCulled=false;
+    const _cones=new THREE.InstancedMesh(new THREE.ConeGeometry(11,17,48,3,true),
+      new THREE.MeshBasicMaterial({color:0xdceaff,transparent:true,
+        opacity:_fw==="night"?.006:_fw==="rain"?.005:0,
+        blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}),16);
+    _cones.name="floodConesInst";_cones.frustumCulled=false;
+    _cones.userData.floodKind="cone";_cones.visible=_fw==="night"||_fw==="rain";
+    const _pools=new THREE.InstancedMesh(new THREE.CircleGeometry(10.5,40),
+      new THREE.MeshBasicMaterial({color:0xcfe0f2,transparent:true,
+        opacity:_fw==="night"?.045:_fw==="rain"?.03:0,
+        blending:THREE.AdditiveBlending,depthWrite:false}),16);
+    _pools.name="floodPoolsInst";_pools.frustumCulled=false;
+    _pools.userData.floodKind="pool";_pools.visible=_fw==="night"||_fw==="rain";
+    _floodSpots.forEach((sp,i)=>{
+      _fd.rotation.set(0,0,0);_fd.position.copy(sp.hp);_fd.lookAt(sp.look);
+      _fd.updateMatrix();_heads.setMatrixAt(i,_fd.matrix);
+      _fd.rotation.set(0,0,0);_fd.position.copy(sp.hp);_fd.position.y-=8.2;
+      _fd.updateMatrix();_cones.setMatrixAt(i,_fd.matrix);
+      _fd.rotation.set(-Math.PI/2,0,0);_fd.position.copy(sp.pp);
+      _fd.updateMatrix();_pools.setMatrixAt(i,_fd.matrix);});
+    envGroup.add(_heads);envGroup.add(_cones);envGroup.add(_pools);
+    floodHeads.push(_heads);floodCones.push(_cones);floodCones.push(_pools);
+    envStats.floodInst={heads:16,cones:16,pools:16,draws:3,meshesBefore:48};
+  }
 }
   if(cfg.weather==="snow")buildSnowPolished(kind);
   if(typeof buildSignsPolished==="function")buildSignsPolished(kind);
@@ -28726,7 +28773,7 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
     envGroup.traverse(o=>{
       if(!o.isMesh)return;scanned2++;o.castShadow=false;
       const m=Array.isArray(o.material)?o.material[0]:o.material;
-      if(m&&m.transparent&&(m.opacity===undefined||m.opacity<0.03)){o.visible=false;hidden++;return;}
+      if(m&&m.transparent&&(m.opacity===undefined||m.opacity<0.03)&&!(o.userData&&o.userData.floodKind)){o.visible=false;hidden++;return;} /* APEX-ITER-FLOODINST */
       if(o.isInstancedMesh)return;
       const g=o.geometry;if(!g||!g.attributes.position)return;
       if(!g.boundingBox)g.computeBoundingBox();
@@ -35219,7 +35266,10 @@ function applyWeather(){
   contactMats.forEach(m=>m.opacity=cOp);
   floodHeads.forEach((h,i)=>{if(h.material.emissiveIntensity!==undefined&&i>=5)
     h.material.emissiveIntensity=(w==="night"?4.4:w==="rain"?2.6:0);}); /* APEX-POLISHED80-REFSCENES reflektorfej */
-  floodCones.forEach((c,i)=>{c.material.opacity=w==="night"?(i%2?.045:.006):w==="rain"?(i%2?.03:.005):0;}); /* APEX-ITER-FLOOD2 */
+  floodCones.forEach((c,i)=>{const k=c.userData&&c.userData.floodKind;
+    c.material.opacity=w==="night"?(k==="pool"?.045:k==="cone"?.006:(i%2?.045:.006))
+      :w==="rain"?(k==="pool"?.03:k==="cone"?.005:(i%2?.03:.005)):0;
+    if(k)c.visible=c.material.opacity>0;}); /* APEX-ITER-FLOODINST */
   const ridgeCols=w==="golden"?[0xffffff,0xf2e4d2,0xe2d8c8]:
                   w==="rain"?[0xb9c6cc,0xa7b6ba,0x93a5a4]:[0x2a3c52,0x22344a,0x1a2a3a];
   ridgeMats.forEach((m,i)=>{m.color.set(ridgeCols[i]);});

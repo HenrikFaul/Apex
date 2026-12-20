@@ -2720,3 +2720,46 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   rajtrács draw 346/306 (>300 mobilkapu, Object_# AI-részek +
   merged_0 játékosautó-csoportok), Suzuka cockpit kitakarás.
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 20:xx CET — reflektor-rendszer instancing (kapu 6. pont / draw)
+- Diagnózis (iter-unnamed3-diag, Miami): a közös reflektor-rendszer
+  pályánként 16 fej + 16 fény-kúp + 16 fényfolt = 48 külön mesh és
+  48 külön anyag volt, live-jelölés miatt merge-ből kizárva; éjjel
+  mind rajzolódott, nappal a kúp/folt opacity 0-val is mesh maradt.
+- Javítás (közös rendszer, minden pálya): APEX-ITER-FLOODINST —
+  3 InstancedMesh közös anyaggal (floodHeadsInst/floodConesInst/
+  floodPoolsInst, frustumCulled=false), applyWeather
+  userData.floodKind alapján állít opacityt és visible-t (nappal
+  kúp/folt nem rajzolódik), lowSimplify kivétel a floodKind-ra
+  (eddig low-on a 0,006 opacitys kúp éjjel is rejtve maradt).
+  Kill: ?nofloodinst=1. Patch: hidden_files/iter-floodinst-apply.py,
+  node --check OK.
+- Teszt: screenshot-kapu 640×360 low Hungaroring (zöld) / Miami
+  (városi) / Singapore (éjszakai) előtte/utána:
+  iter-floodinst-{before,after}-*.png + iter-floodinst-compare.png.
+  Konzolhiba/pageerror/failedReq 0/0/0. Hungaroring pixel-azonos
+  (changedPx 0,0%), Miami/Singapore diff AI-pool/HUD-időzítés.
+  Jelenet mesh-szám Hungaroring 770→725 (−45 = 48−3), Singapore
+  1167→1116. Probe Singapore éjjel: 3 instanced mesh ×16,
+  visible, fej emissiveIntensity 4,4, kúp opacity 0,006,
+  folt 0,045, chunk-culling nem fogja őket.
+- Őszintén: rajtrács headline draw alig mozdult (Hungaroring
+  280→280, Singapore 327→309 AI-pool szórással, Miami 339→382
+  AI-pool eltéréssel nem összevethető), mert a chunk-culling a
+  távoli reflektorokat eddig is elrejtette; a nyereség mesh/anyag-
+  szám (−45/pálya) és verseny közbeni draw, amikor több oszlop
+  egyszerre látszik éjjel.
+- Geometria (külön jelentve, draw-kör, forrásgeometria változatlan):
+  forrás-asset — játékosautó 935 036 tri (cél ≥2M/autó, ~2,1×
+  hiány); jelenet-census (low, after) Hungaroring 2 547 251 /
+  Miami 2 111 439 (AI-pool eltérés) / Singapore 2 616 493 tri
+  (cél milliárdos forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (low, 640×360, pixelRatio 1):
+  1 115 267/280, 1 804 995/382, 1 157 307/309.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5,
+  anyagok 7,2, mezőny/kamera 6,5, HUD 7, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10); Miami
+  rajtrács draw AI-pool függően 339–382 (>300 mobilkapu,
+  Object_#/merged_0 AI-részek), Suzuka cockpit kitakarás.
+- Godot ág nem változott, újraexport nem kellett.

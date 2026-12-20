@@ -812,3 +812,13 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   kill ?nooverpassbake=1.
 - Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána,
   konzolhiba 0; highway mesh Miami −18, Singapore −27.
+
+## 2026-12-20 APEX-ITER-FLOODINST
+- Reflektor-rendszer: 16 fej + 16 fény-kúp + 16 fényfolt (48 mesh/
+  anyag pályánként) helyett 3 InstancedMesh közös anyaggal, minden
+  pályán; applyWeather floodKind-alapú opacity/visible, low-on az
+  éjszakai kúp többé nem rejtett. Kill: ?nofloodinst=1.
+- Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána,
+  konzolhiba 0, Hungaroring pixel-azonos; jelenet mesh −45/pálya,
+  rajtrács draw Hungaroring 280→280, Singapore 327→309 (AI-pool
+  szórással).
