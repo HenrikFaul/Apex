@@ -1,5 +1,17 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — AI LOD gumi/ablaktörlő singletonok draw-vágása
+
+- Low/mobilon az AI LOD autók 4 gumi-singletonja a kerék-pivot merged
+  meshébe olvad (vertex-color sötétítés), az ablaktörlő rejtve;
+  játékosautó/desktop érintetlen. Kill: ?noaidraw=1.
+- Teszt: screenshot Hungaroring/Miami/Singapore előtte/utána,
+  konzolhiba 0. Miami azonos pool-census mellett Object_# 48→28,
+  draw 357→337. Forrás-census külön: 2 547 251 / 2 111 439 /
+  2 198 295 tri; renderelt/frame 1 106 273/272, 1 734 407/337,
+  980 650/295 tri/draw (low, 640×360) — Miami draw továbbra is a
+  mobilkapu felett, ez a következő hiány.
+
 ## 2026-12-20 — Kerék-árnyékcasterek vágva low/mobilon
 
 - AI-autónként a 4 kerék-bucket (GLB) / hátsó kerék-atlasz nem

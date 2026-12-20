@@ -185,7 +185,13 @@ h2.title span{color:var(--red)}
   #minimap{transform:scale(.62);transform-origin:top right;top:64px}
   #posbox{transform:scale(.82);transform-origin:top left}
   #speed{font-size:42px}.wrap{padding:3vh 5vw}}
-@media(max-height:500px){#tower{display:none}
+@media(max-height:500px){/* APEX-GT30-QA touch takaras csokkentes */
+  .tbtn{width:56px;height:56px;font-size:11px}.tbtn.big{width:62px;height:62px}
+  .tbtn.small{width:50px;height:50px}.tbtn.mini{width:40px;height:40px}
+  .tbtns{gap:7px}.trow-main{padding:0 8px 8px}
+  #steerpad{width:132px;height:40px;bottom:72px;left:8px}
+  #steerpad i{width:34px;height:34px}
+  #tower{display:none}
   #minimap{transform:scale(.5);transform-origin:top right;top:60px}}
 @media(prefers-reduced-motion:reduce){#prox{transition:none}.tbtn.pressed{transform:none}}
 /* APEX-UNREAL30-06-TRAM: érintő-HUD referenciaforma (pedál/nitro/körök).
@@ -32670,6 +32676,84 @@ function mergeCarMeshes(wrap,root,found,pivots,label){
       _sgStats.merged+" singleton -> "+_sgStats.into+" mesh (saved "+
       _sgStats.saved+", leftover "+_sgStats.leftover+")");
   }
+  /* APEX-ITER-AIDRAW: AI LOD autón low/mobilon a merge után maradt
+     singletonok (autónként jellemzően 4 gumi + 1 ablaktörlő = 5 draw,
+     Miami rajtrácson 47-55 Object_# draw) — a gumi a saját kerék-
+     pivotja legnagyobb opaque merged meshébe olvad vertex-color
+     sötétítéssel (távoli AI-n a gumitextúra nem olvasható, a sötét
+     gumi-siluett megmarad), az ablaktörlő-singleton rejtve.
+     Játékosautó és desktop nem-low érintetlen. Kill: ?noaidraw=1 */
+  if(!/[?&]noaidraw=1/.test((typeof location!=="undefined"&&location.search)||"")&&
+     /AI LOD/.test(label||"")&&
+     ((typeof IS_MOBILE!=="undefined"&&IS_MOBILE)||
+      (typeof cfg!=="undefined"&&cfg.quality==="low"))&&
+     typeof mergeGeometries==="function"){
+    const _adStats={tires:0,wipers:0,skipped:0,why:{}};
+    const _adWhy=w=>{_adStats.why[w]=(_adStats.why[w]||0)+1;};
+    try{
+      wrap.updateMatrixWorld(true);
+      const _adChain=o=>{let c="";for(let q=o.parent;q&&q!==wrap;q=q.parent)
+        c+=" "+(q.name||"");return c;};
+      const _adTri=o=>{const g=o.geometry;
+        return ((g.index?g.index.count:g.attributes.position.count)/3)|0;};
+      const _adKeep=new Set(["position","normal","uv","color"]);
+      const _adPrep=(mesh,bucket,dark)=>{
+        const geo=_mergePrepGeometry(mesh,bucket,_adKeep);
+        if(!geo)return null;
+        const n=geo.attributes.position.count;
+        if(!geo.attributes.normal)geo.computeVertexNormals();
+        if(!geo.attributes.uv)geo.setAttribute("uv",
+          new THREE.BufferAttribute(new Float32Array(n*2),2));
+        const col=new Float32Array(n*3);
+        const vc=geo.attributes.color;
+        for(let i=0;i<n;i++){
+          col[i*3]=dark*(vc?vc.getX(i):1);
+          col[i*3+1]=dark*(vc?vc.getY(i):1);
+          col[i*3+2]=dark*(vc?vc.getZ(i):1);}
+        geo.setAttribute("color",new THREE.BufferAttribute(col,3));
+        return geo;};
+      const _adMeshes=[];
+      wrap.traverse(o=>{if(o.isMesh&&isVisibleChain(o))_adMeshes.push(o);});
+      for(const o of _adMeshes){
+        if(!o.parent||/^(merged_|sgMerged_|lampCluster_|carAtlasMerged)/
+            .test(o.name||""))continue;
+        const chain=_adChain(o);
+        if(/wiper/i.test(chain)){o.visible=false;_adStats.wipers++;continue;}
+        if(!/tire|tyre/i.test(chain))continue;
+        const bucket=bucketOf(o);
+        if(bucket===root||bucket===wrap){_adStats.skipped++;_adWhy("bucketRoot:"+(bucket&&bucket.name));continue;}
+        let target=null;
+        bucket.traverse(m=>{
+          if(m===o||!m.isMesh||!isVisibleChain(m))return;
+          if(!/^(merged_|sgMerged_)/.test(m.name||""))return;
+          const mm=Array.isArray(m.material)?null:m.material;
+          if(!mm||(mm.transparent&&(mm.opacity??1)<0.98))return;
+          if(!target||_adTri(m)>_adTri(target))target=m;});
+        if(!target){_adStats.skipped++;_adWhy("noTarget");continue;}
+        const gT=_adPrep(target,bucket,1),gO=_adPrep(o,bucket,0.10);
+        if(!gT||!gO){_adStats.skipped++;_adWhy("prep");continue;}
+        let merged=null;
+        try{merged=mergeGeometries([gT,gO],false);}catch(e){merged=null;}
+        if(!merged){_adStats.skipped++;_adWhy("mergeNull idxT"+(gT.index?1:0)+"idxO"+(gO.index?1:0)+" attrT"+Object.keys(gT.attributes).join(",")+" attrO"+Object.keys(gO.attributes).join(","));continue;}
+        target.geometry=merged;
+        if(!target.material.vertexColors){
+          target.material=target.material.clone();
+          target.material.vertexColors=true;
+          target.material.needsUpdate=true;}
+        o.removeFromParent();
+        _adStats.tires++;
+      }
+    }catch(e){console.warn("[aidraw] sikertelen ("+label+"):",e);}
+    if(typeof window!=="undefined"){
+      const agg=window.__apexAiDraw||
+        (window.__apexAiDraw={cars:0,tires:0,wipers:0,skipped:0,last:null});
+      agg.cars++;agg.tires+=_adStats.tires;agg.wipers+=_adStats.wipers;
+      agg.skipped+=_adStats.skipped;
+      agg.last=Object.assign({label:label},_adStats);}
+    if(_adStats.tires||_adStats.wipers)console.debug("[aidraw] "+label+
+      ": gumi "+_adStats.tires+" beolvasztva, ablaktörlő "+
+      _adStats.wipers+" rejtve, kihagyva "+_adStats.skipped);
+  }
   let after=0;
   wrap.traverse(o=>{if(o.isMesh&&isVisibleChain(o))after++;});
   const stats={before:before,after:after,groups:mergedGroups,
@@ -35454,7 +35538,8 @@ function buildRace(){
         _ckOv={cockpit:_ov.cockpit,steerWheel:_ov.steerWheel,
           dashTex:_ov.dashTex,cockpitDetails:_ov.cockpitDetails};
         if(_ckOv.cockpit){_ckOv.cockpit.visible=false;cfg.glb.group.add(_ckOv.cockpit);}
-        if(_ckOv.steerWheel)cfg.glb.group.add(_ckOv.steerWheel);
+        if(_ckOv.steerWheel){if(cfg.car!=="formula"){_ckOv.steerWheel.position.set(0,.98,-.48);_ckOv.steerWheel.scale.setScalar(1.22);} /* APEX-GT30-QA kormany lathatosag */
+          cfg.glb.group.add(_ckOv.steerWheel);}
         cfg.glb._ckOverlay=_ckOv;cfg.glb._ckOverlayKind=cfg.car;
         window.__apexCockpitP0.overlay=true;
       }else _ckOv=cfg.glb._ckOverlay;

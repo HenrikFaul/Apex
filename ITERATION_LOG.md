@@ -2857,3 +2857,41 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   420 s után — többpályás screenshot-bizonyíték pótlás kell.
   Miami elhelyezés nem takarásban: torony középen chase+cockpit
   nézetben látszik, homlokzat pálya felé.
+
+## Iteráció 2026-12-20 22:xx CET — AI LOD gumi/ablaktörlő singleton draw-vágás (kapu 6. pont / draw)
+- Diagnózis (iter-aidraw before + sg-stats, 640×360 low): minden AI LOD
+  GLB autón 5 singleton maradt merge után (4 gumi Object_# a kerék-
+  pivotokban + 1 ablaktörlő), Miami rajtrácson Object_# 47–53 draw.
+  A felni merged célpont anyaga transparent-flagű (blendJunk), ezért
+  az első próbában noTarget volt a skip-ok.
+- Javítás (közös rendszer, minden pálya/AI LOD autó): APEX-ITER-AIDRAW
+  — low/mobilon a gumi-singleton a saját kerék-pivotja legnagyobb
+  opaque (vagy opacity≥0,98) merged meshébe olvad vertex-color
+  sötétítéssel (0,10), az ablaktörlő-singleton rejtve. Játékosautó és
+  desktop nem-low érintetlen. Kill: ?noaidraw=1.
+  Patch: hidden_files/iter-aidraw-apply.py, node --check OK.
+  Toyota GR GT3 (AI LOD) template: tires 4, wipers 1, skipped 0.
+- Teszt: screenshot-kapu 640×360 low Hungaroring (zöld) / Miami
+  (városi) / Singapore (éjszakai) előtte/utána:
+  iter-aidraw-{before,after,compare}-*.png. Konzolhiba/pageerror/
+  failedReq 0/0/0. Miami azonos AI-pool census mellett (srcTris
+  2 111 439): Object_# 48→28 (csak játékosautó maradt), headline draw
+  357→337 (shadowtrim-kör 367). Őszintén: a before-futás AI-poolja
+  eltért (Miami draw 333, srcTris 2 370 724), ezért a −20 az azonos
+  censusú köztes futáshoz mérve érvényes; Singapore pool is eltért.
+  ChangedPx Hungaroring 0,33% / Miami 0,40% (HUD-időzítés), vizuálisan
+  azonos; Singapore 5,38% AI-pool eltérés.
+- Geometria (külön jelentve, draw-kör, forrásgeometria változatlan):
+  forrás-asset — játékosautó 935 036 tri (cél ≥2M/autó, ~2,1×
+  hiány); jelenet-census (low, after) Hungaroring 2 547 251 /
+  Miami 2 111 439 / Singapore 2 198 295 (pool-eltérés) tri (cél
+  milliárdos forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (low, 640×360, pixelRatio 1, after):
+  1 106 273/272, 1 734 407/337, 980 650/295.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5,
+  anyagok 7,2, mezőny/kamera 6,5, HUD 7,5, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10); Miami
+  főpass-draw 337 (>300 mobilkapu) — merged_0_# 41 (AI karosszéria-
+  bucketek) és (unnamed) 28 a következő célpont.
+- Godot ág nem változott, újraexport nem kellett.
