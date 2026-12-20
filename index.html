@@ -22396,6 +22396,7 @@ function perf29ChunkVisible(center, radius, maxDist, camPos, wasVisible, sysKey)
   if(typeof _envDrawMob==="function"&&_envDrawMob())mobileScale*=.78; /* APEX-ENV-DRAW */
   if(typeof _apexEnvDraw3Part==="function"&&_apexEnvDraw3Part("cull"))mobileScale*=.80; /* APEX-ENV-DRAW3 */
   if(_mob&&typeof _next8Part==="function"&&_next8Part("cull"))mobileScale*=.72; /* APEX-NEXT8 env cull-kapu */
+  if(_mob&&typeof cfg!=="undefined"&&cfg.glb&&!cfg.builtinExplicit)mobileScale*=.82; /* APEX-P0NEXT3 GLB env cull */
   if(typeof _snowTri2CullScale==="function")
     mobileScale*=_snowTri2CullScale(sysKey); /* APEX-SNOW-TRI2 */
   const limit = (wasVisible ? maxDist * PERF29.cullHysteresis : maxDist) * mobileScale;
@@ -22422,7 +22423,7 @@ function updateChunkCulling(dt) {
         m.userData.chunkRadius;
       const _dfN=(typeof _snowDrawFixEff==="function")
         ?_snowDrawFixEff(m,nearest):nearest; /* APEX-SNOW-DRAWFIX */
-      const f = _snowTri2Density(m,_dfN,
+      const f = 0.7*_snowTri2Density(m,_dfN, /* APEX-P0NEXT3 env tri */
         (typeof _sgSnowDensity==="function")
         ?_sgSnowDensity(m,_dfN,apexDensityFactor(_dfN))
         :apexDensityFactor(_dfN)); /* APEX-SNOW-TRI2 */
@@ -22640,7 +22641,7 @@ function _apexAiDetailTier(v,L,dist,rank,mobCar){
   if(_apexAiDetailMob()&&!_apexAiDetailOff("ai")&&
      rank>=(_apexCarDrawMob()?1:2)){
     const prev=L._detailV2Tier||0;
-    tier=_apexCarDrawMob()?(dist>24?2:dist>12?1:0) /* APEX-P0NEXT */
+    tier=_apexCarDrawMob()?(dist>16?2:dist>8?1:0) /* APEX-P0NEXT3 */
       :(dist>45?2:dist>25?1:0);
     if(tier<prev){ /* hiszterézis: lefelé 42/22 m-nél enged */
       if(prev===2&&dist>(_apexCarDrawMob()?21:42))tier=2;
@@ -30694,7 +30695,7 @@ function buildCar(kind,color,accent,num,isPlayer,sponsor){
         cockpit.add(cyl(.03,.03,.95,cageMat,sd*.8,.92,.72,.5,0,sd*.1,18));
       }
       cockpit.add(cyl(.035,.035,1.5,cageMat,0,1.34,-.42,0,0,Math.PI/2,18));
-      cockpit.add(box(1.55,.05,.9,darkTrim,0,1.44,.62)); // tetőpanel belülről
+      {const _rp=box(1.55,.05,.9,darkTrim,0,1.44,.62);_rp.name='cockpitRoof';cockpit.add(_rp);} /* APEX-P0NEXT3 */
       // belső visszapillantó + oldal tükörlapok
       const mirrorMat=new THREE.MeshStandardMaterial({color:0xcfe0ec,roughness:.05,metalness:.95,envMapIntensity:2.2});
       cockpit.add(box(.42,.13,.03,darkTrim,0,1.30,-.82)); /* APEX-P0NEXT2 tukor fel */
@@ -35840,6 +35841,8 @@ function _cbStep(dt, dtRaw, p) {
   _cbE = _cbBlend.advance(dt);
   const vis = APEX_CAM_BLEND.visibility(_cbBlend.from, _cbBlend.to, _cbE, _cbBlend.active, camMode);
   if (p.visual.cockpit) p.visual.cockpit.visible = vis.cockpit;
+  if (p.visual.cockpit) { const _rp=p.visual.cockpit.getObjectByName('cockpitRoof');
+    if(_rp)_rp.visible=camMode!==1; } /* APEX-P0NEXT3 */
   if (p.visual.helmet) p.visual.helmet.visible = vis.helmetCabin;
   if (p.visual.cabin) p.visual.cabin.forEach(c => c.visible = vis.helmetCabin);
   if (p.visual.group&&p.visual.group.userData&&p.visual.group.userData._cemCabin) p.visual.group.userData._cemCabin.visible = vis.helmetCabin; /* APEX-CAR-ENV-MERGE6 */

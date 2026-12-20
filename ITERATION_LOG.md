@@ -2439,3 +2439,11 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   Hungaroring/Singapore draw >300 low-on (unnamed/Object_ mesh-ek,
   bldgTrim csoportok), Miami kamera-fal a rajt utáni tolakodásban.
 - Godot ág nem változott, újraexport nem kellett.
+
+## 2026-12-20 P0NEXT (GLB KPI + fallback + Miami/Suzuka)
+- Látható builtin fallback jelzés + gatewatch QA paraméter + ?mobile=1.
+- GLB low/mobil: játékos LOD, caster-whitelist (árnyék-pass vágás), AI tier/impostor szigorítás, env cull/scatter vágás.
+- Miami B1 pálma-merge+keretezés, Suzuka cockpit tükör/kamera/tetőpanel takarás javítás.
+- GLB mobil KPI builtinExplicit=false: Alpen 353 draw/1,488M tri, Singapore 406/1,568M, Hungaroring 294/1,703M (előtte Alpen GLB 883/4,204M). Draw/tri kapu GLB-ben még nincs mindenhol elérve.
+- Miami builtin 285 draw/1,173M tri, Suzuka cockpit 244/1,172M, konzolhiba 0.
+- Vercel Git auto-deploy kikapcsolva (ignored build step exit 0), hosted deploy az egyetlen út.
