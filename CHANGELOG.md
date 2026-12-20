@@ -805,3 +805,10 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 ## 2026-12-20 HenrisTower HQ
 - HenrisLabs HQ torony landmark minden pályán, mobil LOD és desktop high
   GLB streaminggel, KPI-őrző merge-dzsel.
+
+## 2026-12-20 APEX-ITER-OVERPASSBAKE
+- Felüljáró-forgalom autói mobil/low alatt vertex-color bake-kel
+  5→2 mesh/autó (standard test/üveg/gumi + basic lámpák HDR-rel),
+  kill ?nooverpassbake=1.
+- Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána,
+  konzolhiba 0; highway mesh Miami −18, Singapore −27.

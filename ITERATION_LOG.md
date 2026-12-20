@@ -2686,3 +2686,37 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   renderelt Las Vegas cockpit 1 001 522 tri/frame, draw 312
   (mobil cél <300, kicsivel felette).
 - Nem cinematic kész, pályák referencia-szint alatt.
+
+## Iteráció 2026-12-20 19:55 CET — felüljáró-forgalom bake (kapu 6. pont / draw)
+- Diagnózis (iter-unnamed2, 3 pálya): a highwayPanorama felüljáró-autói
+  noMerge alatt autónként 5 anyag-mesh-sel futottak (test/üveg/gumi/
+  fényszóró/zárófény), Singapore 9 autó = 45 mesh + 9 éjjeli streak,
+  Miami 6 autó = 30 mesh. Rajtrács-nézőponton frustumon kívül, verseny
+  közben viszont minden felüljárónál draw-t esznek.
+- Javítás (közös rendszer, minden városi pálya): APEX-ITER-OVERPASSBAKE —
+  mobil/low alatt vertex-color bake: standard részek (test+üveg+gumi)
+  egy mesh, basic lámpák (HDR színnel) egy mesh, azaz 5→2 mesh/autó.
+  Kill: ?nooverpassbake=1. Patch: hidden_files/iter-overpassbake-apply.py,
+  node --check OK.
+- Teszt: screenshot-kapu 640×360 low Hungaroring (zöld) / Miami (városi) /
+  Singapore (éjszakai) előtte/utána: iter-overpassbake-{before,after}-*.png
+  + iter-overpassbake-compare.png. Konzolhiba/pageerror/failedReq 0/0/0.
+  Jelenet vizuálisan azonos (diff csak HUD-időzítés). Highway mesh-szám
+  Miami 360→342 (−18 = 6 autó×3), Singapore 528→501 (−27 = 9 autó×3);
+  probe: SG 9 autó, 18 baked mesh + 9 streak, konzolhiba 0.
+  Rajtrács draw: Hungaroring 280→280, Singapore 306→306 (felüljáró
+  frustumon kívül), Miami 382→346, de ez AI-pool véletlennel kevert,
+  nem tulajdonítható tisztán a bake-nek.
+- Geometria (külön jelentve, draw-kör, forrásgeometria változatlan):
+  forrás-asset — játékosautó 935 036 tri (cél ≥2M/autó, ~2,1× hiány);
+  jelenet-census (low) Hungaroring 2 547 251 / Miami 2 111 439→2 370 724
+  (AI-pool eltérés) / Singapore 2 616 493 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (low, 640×360, pixelRatio 1):
+  1 115 087/280, 1 609 902/346, 1 147 271/306.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5, anyagok 7,2,
+  mezőny/kamera 6,5, HUD 7, geometria-sűrűség 4. Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10); Miami/Singapore
+  rajtrács draw 346/306 (>300 mobilkapu, Object_# AI-részek +
+  merged_0 játékosautó-csoportok), Suzuka cockpit kitakarás.
+- Godot ág nem változott, újraexport nem kellett.
