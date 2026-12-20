@@ -2392,3 +2392,10 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Következő legnagyobb hiány: geometria-sűrűség (4/10) mobil
   draw/tri-kerettel, mezőny/kamera (6/10), hósapka láthatósága.
 - Godot ág nem változott, újraexport nem kellett.
+
+## 2026-12-20 unreal30 (30 ügynök)
+- 30 sáv audit/patch: workspace/apex-assets/unreal30/ (30 README, 5148 sor).
+- Integrálva: fizika U17 (guminyomás, tengelyterhelés, traction cap, yaw-kick, FFB), hang19, tram06 pedál-HUD+sín, kamera16 (trauma-shake, FOV, lookback, replay, fotómód), minimap15 hibajavítások, AI védekezés/előzés, növényzet11 (fade, alfa-depth, tri-vágás), heap26 cache-leak javítás.
+- QA Miami low builtin: draw medián 295/p95 297, tri medián 1,183M, heap 82,4 MB, konzolhiba 0, 11 AI.
+- KPI másik pálya: Hungaroring 249/1,076M kapun belül; Alpen 313 draw, Singapore 372 draw kapu felett.
+- Őszinte pontozás: QA rubrika 0/7 jelenet, átlag 20,9/60 pontozható képeken. Nem cinematic kész.
