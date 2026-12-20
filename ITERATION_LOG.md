@@ -2079,3 +2079,35 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   szétterítés, hósapka láthatósága, aszfalt túl sötét/fehér zajos
   (anyagok 6/10).
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 11:22 CET — aszfalt-anyag: sötét + fehér zaj javítása (kapu 3. pont)
+- Hiány: az aszfalt túl sötét volt, erős fehér adalék-csillogással és
+  per-pixel szemcsével (crop-on fehér pöttyös zaj), erős normalScale-lel.
+- Javítás (közös rendszer, minden pálya): APEX-ITER-ASPHALT (6 hunk) —
+  albedo-alap 0,345→0,405, grain ±0,055→±0,025, aggHi 0,13→0,07,
+  olajfolt-sötétítés 0,30→0,22, felgumizott sáv 0,28→0,20, csillogó
+  adalék 16 000→5 000 db halványabb/sötétebb, normalScale 0,85→0,55,
+  roadMat envMapIntensity 0,4→0,55. Patch: hidden_files/iter-asphalt-apply.py.
+- Teszt: screenshot-kapu 640×360 low ugyanarról a start-nézőpontról
+  Hungaroring (zöld) / Monaco (városi) / Singapore (éjszakai)
+  előtte/utána: iter-asphalt-{before,after}-*.png +
+  iter-asphalt-crop-compare.png. Konzolhiba/pageerror/failedReq 0/0/0
+  mindkét körben. Útfelület-crop (60,260–220,350) átlagfény:
+  Hungaroring 53,2→60,1, Monaco 58,9→66,2, Singapore 34,1→37,4;
+  sötét pixel (lum<40): 22,4→19,6%, 7,8→2,4%, 72,2→64,4%.
+  Crop: fehér zaj eltűnt, repedések/anyag olvasható, Singapore nedves
+  reflexiója megmaradt.
+- Geometria (külön jelentve, anyag-kör, geometria változatlan):
+  forrás-asset — játékosautó 233 759 → 935 036 tri (cél ≥2M/autó,
+  ~2,1× hiány); jelenet-census (low, start) Hungaroring 2 917 433,
+  Monaco 1 947 500, Singapore 2 145 740 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta; az after-kör
+  censusában pályaváltási maradvány miatt Monaco alacsonyabbat mért,
+  a patch nem nyúl geometriához). Renderelt tri/frame (low, 640×360,
+  pixelRatio 1): 2 053 982, 1 249 312 (maradvány-hatás), 2 137 600.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 6,5,
+  anyagok 6→6,5, mezőny/kamera 6, HUD 6, geometria-sűrűség 4.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10), boot-blokk
+  szétterítés, hósapka láthatósága, fű-anyag részletessége.
+- Godot ág nem változott, újraexport nem kellett.

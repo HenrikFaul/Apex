@@ -1,5 +1,16 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — Aszfalt-anyag: világosabb, zajmentes
+
+- Az aszfalt nem sötét, fehér pöttyös zaj többé: világosabb albedo,
+  halványabb/kevesebb adalék-csillogás, finomabb szemcse és
+  felgumizott sáv, lágyabb normál, erősebb env-visszaverődés —
+  minden pályán, nedves éjszakai reflexió megőrizve.
+- Teszt: screenshot Hungaroring/Monaco/Singapore előtte/utána + crop,
+  konzolhiba 0. Út-átlagfény 53,2→60,1 / 58,9→66,2 / 34,1→37,4.
+  Forrás-census külön: 2 917 433 / 1 947 500 / 2 145 740 tri;
+  renderelt/frame 2 053 982 / — / 2 137 600 tri (low, 640×360).
+
 ## 2026-12-20 — Havas fenyő geometria + tűlevél-kártyaréteg
 
 - A havas fenyő nem 8 szegmenses flat tömör kúp többé: jitterelt
