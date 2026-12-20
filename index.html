@@ -35024,6 +35024,32 @@ const APEX_LIGHT_PRESETS = {
              { az: 140, el: 10, w: 16, col: _C(0x2fd8e0), i: 7 },
              { az: -170, el: 18, w: 18, col: _C(0xffb46b), i: 5 } ] },
   }),
+  /* APEX-UE5TAN22 Las Vegas Strip */
+  "vegas-night": _preset({
+    skyTop: _C(0x050812), skyMid: _C(0x101a38), skyBot: _C(0x3a1c4a),
+    sunDir: [-0.358, 0.835, -0.418], sunCol: _C(0xffd9a3),
+    cloudLit: _C(0x2a2a5e), cloudShadow: _C(0x0c1026), cloudBase: 0.10,
+    fogCol: _C(0x14102e), fogDensity: 0.00062,
+    sunColor: _C(0xffd9a3), sunI: 0.40, shadowBias: 0.04,
+    hemiSky: _C(0x2e3a66), hemiGround: _C(0x2a1a30), hemiI: 0.36,
+    fillColor: _C(0xffb46b), fillI: 0.18,
+    exposure: 1.42, bloomS: 0.58, bloomR: 0.55, bloomT: 1.02,
+    sat: 1.20, contrast: 1.08, lift: 0.006, vig: 0.18,
+    roadRough: 0.30, roadEnv: 1.10, roadColor: _C(0xb8a8bc), kerbRough: 0.38,
+    starOpacity: 0.70,
+    bounceColor: _C(0xffb46b), bounceI: 0.45,
+    rimColor: _C(0xff4fd8), rimI: 0.50,
+    neonAColor: _C(0xffb46b), neonAI: 0.55,
+    neonBColor: _C(0x2fd8e0), neonBI: 0.45,
+    env: { zenith: _C(0x080c20), horizon: _C(0x3a1c54), ground: _C(0x140e1c),
+           bounce: _C(0x6a4a2a), bounceI: 0.90, sunDisc: 4.0, sunGlow: 0.25,
+           horizonGlow: 0.80, cloudAmt: 0.08,
+           lobes: [
+             { az: 20, el: 16, w: 15, col: _C(0xffb46b), i: 12 },
+             { az: -90, el: 12, w: 14, col: _C(0xff4fd8), i: 10 },
+             { az: 140, el: 10, w: 16, col: _C(0x2fd8e0), i: 8 },
+             { az: -170, el: 18, w: 18, col: _C(0xffffff), i: 5 } ] },
+  }),
 };
 
 /* pálya + időjárás -> preset-név */
@@ -35032,7 +35058,7 @@ const APEX_LIGHT_TRACK_MAP = {
   "singapore|night": "singapore-night",
   "qiddiya|night": "qiddiya-night",
   "suzuka|golden": "suzuka-day",
-  "las-vegas|night": "qiddiya-night", /* APEX-GT30 Vegas neon magenta/cian */
+  "las-vegas|night": "vegas-night", /* APEX-UE5TAN22 Vegas sajat preset */
   "abu-dhabi|night": "qiddiya-night",
   "bahrain|night": "qiddiya-night",
   "jeddah|night": "singapore-night",
@@ -36799,18 +36825,18 @@ function stepAIInner(ai, dt) {
   const sm = sampleAt(ai.s,P0PERF?_smAI:undefined); /* APEX-P0PERF */
   ai.pos.copy(sm.pos).addScaledVector(sm.side, ai.lat);
   ai.pos.y = sm.pos.y + bankY(sm.idx, ai.lat); ai.bank = sm.bank;
-  const yawOff = clamp(ai.latVel * 0.022, -0.14, 0.14) + (ai.spinYaw || 0);
+  const yawOff = clamp(-ai.latVel * 0.022, -0.14, 0.14) + (ai.spinYaw || 0); /* APEX-UE5TAN22 Delta Rotator relatív yaw */
   ai.heading = Math.atan2(-sm.tan.x, -sm.tan.z) + yawOff;
   const v = ai.visual;
   v.group.position.copy(ai.pos); v.group.rotation.y = ai.heading; placeContact(v,ai.heading);
   v.group.rotation.z = ai.bank || 0;
   ai.spin += ai.speed / 0.37 * dt;
   if (v.wheels) for (const k in v.wheels) { const w = v.wheels[k]; w.spin.rotation.x = ai.spin;
-    if (w.front) w.steerG.rotation.y = clamp(signedCurv[sm.idx] * 900, -0.42, 0.42); }
+    if (w.front) w.steerG.rotation.y = clamp(signedCurv[sm.idx] * 140, -0.42, 0.42) /* APEX-UE5TAN22 steer */; }
   if (v.pivots) { for (const k of ["Wheel_FL", "Wheel_FR", "Wheel_RL", "Wheel_RR"]) {
       const pv = v.pivots[k]; if (!pv) continue;
       pv.rotation.x += ai.speed / 0.37 * dt;
-      if (k[6] === "F") pv.rotation.y = clamp(signedCurv[sm.idx] * 900, -0.42, 0.42); } }
+      if (k[6] === "F") pv.rotation.y = clamp(signedCurv[sm.idx] * 140, -0.42, 0.42) /* APEX-UE5TAN22 steer */; } }
   if (v.glow) { v.glow.material.opacity = cfg.weather === "night" ? 0.85 : cfg.weather === "rain" ? 0.5 : 0.12; v.glow.visible = (!_apexCarDrawMob() || v.glow.material.opacity > .2) && !(typeof _cemCarMob==="function"&&_cemCarMob()&&_cemPart("fx")); } /* APEX-CAR-ENV-MERGE6 */
   if (v.beam) { v.beam.material.opacity = cfg.weather === "night" ? 0.035 : cfg.weather === "rain" ? 0.02 : 0; v.beam.visible = v.beam.material.opacity > .01 && !_n11StreakOff(v); } /* APEX-NEXT11-SGDRAW */
   if (v.rainMat) v.rainMat.emissiveIntensity =
