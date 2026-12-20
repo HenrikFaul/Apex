@@ -1,5 +1,17 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — Miami aszfalt: száraz, matt, nem türkiz tükör
+
+- A Miami aranyóra útja sötét, fényes, helyenként türkiz/vizes
+  hatású volt; most világosabb meleg szürkésbarna, látható
+  szemcsével, kevesebb cián neon-filmmel.
+- Teszt: screenshot Hungaroring/Miami/Singapore előtte/utána,
+  konzolhiba 0. Miami út-átlag RGB 71,48,47→78,46,46.
+  Forrás-census külön: 2 511 434 / 2 075 622 / 2 580 676 tri;
+  renderelt/frame 1 080 520/307, 1 771 612/406, 1 111 348/330
+  tri/draw (low, 640×360) — Miami draw továbbra is a mobilkapu
+  felett, ez a következő hiány.
+
 ## 2026-12-20 — Pályaváltás után nem falat néz a kamera
 
 - A chase-kamera rugója pályaváltáskor a régi pálya koordinátáin

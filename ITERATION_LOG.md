@@ -2531,3 +2531,35 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Következő legnagyobb hiány: geometria-sűrűség (4/10); Miami
   rajtrács draw 408 és aszfalt teal/víz-hatás; Suzuka cockpit kitakarás.
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 18:xx CET — Miami száraz aszfalt (kapu 3. pont, anyagok)
+- Hiány: Miami aranyóra aszfaltja korábbi képen türkiz/vizes tükör,
+  e kör before-képén sötét vörösbarna, szemcse nélkül (út-crop
+  átlag RGB 71,48,47). Ok: roadRough 0,62 + roadEnv 0,55 + cián
+  env-lobe-ok (2,2/1,6) + neonB 0,18 + additív neon-film 0,12.
+- Javítás (APEX-ITER-ASPHALT2): roadRough 0,62→0,68, roadEnv
+  0,55→0,50, roadColor 0xbdb4a8→0xece0cc, neonB 0,18→0,11,
+  cián lobe 2,2→1,3 és 1,6→0,9, neon-film opacitás 0,12→0,07.
+  Első próbálkozás (0,80/0,36) túl sötét lett (67,38,37), ezért
+  köztes érték. Patch: hidden_files/iter-asphalt2-apply.py,
+  node --check OK.
+- Teszt: screenshot-kapu 640×360 low Hungaroring (zöld) / Miami
+  (városi) / Singapore (éjszakai) előtte/utána:
+  iter-asphalt2-{before,after}-*.png + iter-asphalt2-compare.png.
+  Konzolhiba/pageerror/failedReq 0/0/0. Miami út-crop átlag
+  71,48,47→78,46,46, türkiz-pixel 0,04% mindkét körben (ezen a
+  nézőponton a türkiz nem reprodukálódott, a sötét tükör igen);
+  Hungaroring/Singapore pixel-azonos (preset csak Miami).
+- Geometria (külön jelentve, anyag-kör, geometria változatlan):
+  forrás-asset — játékosautó 935 036 tri (cél ≥2M/autó, ~2,1×
+  hiány); jelenet-census (low) Hungaroring 2 511 434 / Miami
+  2 075 622 / Singapore 2 580 676 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (low, 640×360, pixelRatio 1):
+  1 080 520/307, 1 771 612/406, 1 111 348/330.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5,
+  anyagok 7→7,2, mezőny/kamera 6,5, HUD 7, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10); Miami
+  rajtrács draw 406 (>300 mobilkapu), Suzuka cockpit kitakarás.
+- Godot ág nem változott, újraexport nem kellett.
