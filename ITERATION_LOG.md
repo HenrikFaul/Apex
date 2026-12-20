@@ -1840,3 +1840,17 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Következő legnagyobb hiány: fény/kontaktárnyék (5/10, legalacsonyabb),
   éjszakai aszfalt túl barna/zajos, boot-blokk szétterítés.
 - Godot ág nem változott, újraexport nem kellett.
+
+## 2026-12-20 draw-rank + reference7 QA harness
+- Draw-rank terv: workspace/apex-assets/polished80/next/DRAW_RANK_PLAN.md (Miami 459 draw / 1,013M tri, cél <300 / <1,5M).
+- Integrálva rank1+5: nulla-opacity beam/streak visible-kapu játékos+AI, shadow whitelist mobil/low (transparent/FX/cockpit nem caster). Patch: polished80/next/patch-draw-rank.py, marker APEX-DRAW-RANK x5, node --check OK.
+- Reference7 QA harness: scripts/qa-reference7.mjs (4 pálya KPI + 7 jelenet chase/cockpit + mobil low builtin), node --check OK.
+- QA futás INCONCLUSIVE: gép load 9-12, párhuzamos iterációk; Miami KPI apexWait/screenshot/evaluate timeout, konzolhiba 0, report screenshots/reference7-report.json. Nyugodt gépen újra futtatandó, KPI/screenshot bizonyíték még nincs.
+- Referencia audit: polished80/next/REFERENCE7_AUDIT.md, 115/420 (27%), 0/7 kapu, legjobb Singapore 23/60.
+- Deploy dpl_7XieeiUaNaLfZCvANi1SGj1bVyNX, végpontok HTTP 200; GitHub commit 8ef68a163d51, push után újraélesítve.
+- Pontozás őszintén: növényzet 6, fény 5,5, anyag 6, mezőny/kamera 6, HUD 6, geometria 4. Nem cinematic kész, mobil draw<300 nincs bizonyítva.
+
+## 2026-12-20 AI detail-strip v2 + env mega-merge
+- Integrálva patch-ai-detail-v2.py (4 hunk, APEX-AI-DETAIL-V2): mobil/low AI tier 25/45m rank>=2, 2 legközelebbi védett, impostor rank>=4 125->85m, kill ?nodrawrank=ai,impostor. Modell -15..-60 draw.
+- Integrálva patch-env-mega.py (25 hunk, APEX-ENV-MEGA): kis-tri merge cella 780m, singleton rescue kiterjesztés, Miami transparent leftover bake, instanced sparse, felhő sprite 28->8 (jelenleg rejtett, 0 draw), kill ?nodrawrank=env,inst,fx. Modell -25..-80 draw, tri +0..4%.
+- node --check OK. Reference7 QA újra inconclusive: load/párhuzamos iteráció, Miami apexWait 180s timeout, screenshot/evaluate timeout, konzolhiba 0, 4 KPI eset flags false, 7 jelenet chase/cockpit screenshot nincs. Draw<300 nincs bizonyítva, audit 115/420 27% 0/7 változatlan bizonyíték nélkül.
