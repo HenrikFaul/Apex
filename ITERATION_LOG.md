@@ -1810,3 +1810,33 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Óriás backdrop/sky/terrain merge-kizárás (lavender fal regresszió javítva, screenshot next-miami-fixed.png).
 - QA low builtin: Miami 459 draw / 1 012 867 tri (guard előtt mérve; guard után screenshot OK, KPI evaluate timeout terhelés miatt INCONCLUSIVE), konzolhiba 0. Cél draw<300 még nincs elérve.
 - Deploy dpl_JCEsqCrXvU4ZNmicSbjgyaBf7MDQ, végpontok HTTP 200.
+
+## Iteráció 2026-12-20 05:58 CET — lomb/bokor blob-geometria 4× (kapu 1.+6. pont)
+- Hiány (screenshot): Singapore jobb oldali planter-bokrok és általában a
+  lomb-blobok faceted, solid, flatShading gömbök. Ok: a low/mobil
+  geometria-LOD minden ≥120 tri ikozaédert jitter nélküli detail1-re
+  (80 tri) cserélt; planterShrubs/hwShrubs/acacia solid színnel,
+  textúra nélkül futott.
+- Javítás (közös rendszer, minden pálya): LOD-padló detail2 (320 tri,
+  4×) jitterrel; acacia-korona, hwShrubs, planterShrubs detail2 +
+  jitter + leafTex foliageMat (alphaTest/A2C), világos tint;
+  blobsFar, sakura-blob, sivatagi boulder detail1→2, scree 0→1.
+  Patch: hidden_files/iter-blob-apply.py (APEX-ITER-BLOB, 14 marker).
+- Teszt: node --check OK; screenshot-kapu 640×360 low ugyanarról a
+  start-nézőpontról Hungaroring (zöld) / Monaco (városi) / Singapore
+  (éjszakai) előtte/utána: iter-blob-{before,after}-*.png +
+  after2-singapore (tint-finomítás). Konzolhiba/pageerror/failedReq
+  0/0/0 mind. A bokrok most leveles textúrájúak, nem faceted gömbök;
+  a korona egésze még blob-alapú.
+- Geometria (külön jelentve): forrás-asset — játékosautó 233 759 →
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census (low, start)
+  Hungaroring 2 371 845→2 908 645, Monaco 1 868 048→1 947 548,
+  Singapore 2 223 092→2 308 892 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta). Renderelt tri/frame
+  (low, 640×360, pixelRatio 1): 1 522 056→2 057 404/694 draw,
+  1 860 506→1 939 962/897, 2 171 482→2 257 282/947.
+- Őszinte pontozás (10-es): növényzet 6→6,5, fény/árnyék 5, anyagok 6,
+  mezőny/kamera 6, HUD 6, geometria-sűrűség 4. Nem "cinematic kész".
+- Következő legnagyobb hiány: fény/kontaktárnyék (5/10, legalacsonyabb),
+  éjszakai aszfalt túl barna/zajos, boot-blokk szétterítés.
+- Godot ág nem változott, újraexport nem kellett.

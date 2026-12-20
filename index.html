@@ -16760,7 +16760,7 @@ function buildCityDensityPatch(def,kind,dens,night,landmarkAnchors){
       for(let k=-1;k<=1;k++)
         shrubs.push({x:px+tangents[i].x*k*1.7,y:samples[i].y+.95,z:pz+tangents[i].z*k*1.7,
           sx:.95+r()*.5,sy:.62+r()*.35,rot:r()*6.28,
-          h:.27+r()*.06,sat:.32+r()*.18,li:.58+r()*.26});} /* APEX-ITER-BLOB tint */
+          h:.27+r()*.06,sat:.32+r()*.18,li:.40+r()*.20});} /* APEX-ITER-BLOB tint */
     if(planters.length){
       chunkedInst(new THREE.BoxGeometry(1.15,.64,5.6),
         new THREE.MeshStandardMaterial({color:0x4a5058,roughness:.85}),planters,
@@ -18302,7 +18302,7 @@ function buildHighwayPanoramaPolished(def, night) {
         const latS = lat - sgn * (1.1 + r() * 1.5);
         shrubList.push({ x: sm.pos.x + sm.side.x * latS, y: by + .55 + r() * .5,
           z: sm.pos.z + sm.side.z * latS, s: .8 + r() * .9, rot: r() * 6.28,
-          c: [0xb7d69a, 0xcfe3ae, 0xe2eec0, 0x9cc184][Math.floor(r() * 4)] }); /* APEX-ITER-BLOB tint */
+          c: [0x8fb873, 0xa8c98a, 0xbfd9a0, 0x7aa864][Math.floor(r() * 4)] }); /* APEX-ITER-BLOB tint */
       }
       if (r() < .9 * QS + .1) {
         const latT = lat - sgn * (.7 + r() * 2.2);

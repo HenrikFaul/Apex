@@ -1,5 +1,16 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — Lomb/bokor blob-geometria 4×
+
+- A low/mobil LOD eddig jitter nélküli detail1 (80 tri) gömbre cserélte
+  a lombot: faceted solid blobok. Most LOD-padló detail2 (320 tri, 4×)
+  jitterrel; acacia, highway-cserje és városi planter-bokor leveles
+  leafTex anyagot kapott solid flatShading helyett.
+- Teszt: screenshot Hungaroring/Monaco/Singapore előtte/utána,
+  konzolhiba 0. Forrás-census külön: 2 908 645 / 1 947 548 /
+  2 308 892 tri; renderelt/frame 2 057 404 / 1 939 962 /
+  2 257 282 tri (low, 640×360).
+
 ## 2026-12-20 — HUD-csonkolás javítása kis képernyőn
 
 - 640×360-on a felső delta-sáv 124→172px, a sebességpanel 132→150px:
