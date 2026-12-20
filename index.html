@@ -1291,6 +1291,26 @@ body.lowq #hud .hudbox{
   body.n11hud #hud[data-density="cockpit"] #bcstrip{width:104px}
   body.n11hud #hud[data-density="cockpit"] #banner{width:min(300px,40vw)}
 }
+
+/* APEX-ITER-HUDC4: kis viewport HUD-takaras csokkentes (kill ?nohudc4=1).
+   Torony/radio/lower-third/sebesseg/minimap kompaktabb, kozep szabadabb. */
+@media(max-width:980px),(max-height:600px){
+  body.hudc4 #hud{--pos-w:128px;--tower-w:128px}
+  body.hudc4 #posbox{width:140px;padding:3px 7px;white-space:nowrap}
+  body.hudc4 #posbox .big{font-size:17px}
+  body.hudc4 #tower{width:128px;top:70px;font-size:8.5px;line-height:1.12}
+  body.hudc4 #tower .trow{padding:0 5px;gap:3px}
+  body.hudc4 #minimap{width:84px;padding:3px 3px 1px}
+  body.hudc4 #map{width:76px;height:48px}
+  body.hudc4 #radio{width:128px;max-height:46px;font-size:9px;line-height:1.25;padding:4px 7px}
+  body.hudc4 #radio.show ~ #minimap{top:60px}
+  body.hudc4 #bc-lower{max-width:min(300px,47vw);font-size:10px}
+  body.hudc4 #speedbox{width:148px;min-width:0;padding:4px 7px}
+  body.hudc4 #speed{font-size:24px}
+  body.hudc4 #gear{font-size:17px}
+  body.hudc4 #banner{width:min(300px,40vw);font-size:10px}
+  body.hudc4 #count{font-size:clamp(64px,14vw,150px)}
+}
 </style>
 </head>
 <body>
@@ -4673,6 +4693,7 @@ function _heap82PruneCemFlat(){
 window.__apexP0Perf=P0PERF;
 if(P0PERF&&IS_MOBILE){cfg.quality="low";
   if(document.body)document.body.classList.add("lowq");}
+try{if(!new URLSearchParams(location.search).get("nohudc4")&&document.body)document.body.classList.add("hudc4");}catch(e){} /* APEX-ITER-HUDC4 */
 const renderer=new THREE.WebGLRenderer({antialias:!IS_MOBILE,powerPreference:IS_MOBILE?"low-power":"high-performance"}); /* P0: mobil MSAA ki, canvas-MSAA sem fizetendő */
 renderer.setClearColor(0x101722,1); /* fekete jelenet ellen: sosem tiszta fekete clear */
 renderer.domElement.addEventListener("webglcontextlost",e=>{e.preventDefault();window.__apexContextLost=true;console.warn("APEX WebGL context lost — render szünetel");const _t=document.getElementById("toast");if(_t){_t.textContent="Grafikus kontextus elveszett, helyreállítás…";_t.style.display="block";}});
@@ -39220,8 +39241,8 @@ async function startRace(opts){
       return;
     }
   }
-  mode="countdown";countdownT=3.6;syncTouch();
-  $("count").classList.add("on");$("count").textContent="3";
+  if(window.__apexSkipCount){window.__apexSkipCount=false;mode="race";countdownT=0;raceT=0;syncTouch();$("count").classList.remove("on");}else{mode="countdown";countdownT=3.6;syncTouch();
+  $("count").classList.add("on");$("count").textContent="3";} /* APEX-ITER-HUDC4 */
   floodHeads.slice(0,5).forEach(h=>h.material.emissiveIntensity=3.4);
   updateHUD(1);
 }
@@ -40341,7 +40362,7 @@ setTimeout(startPreload,300);
    });
  }}
 window.__apex={renderer:renderer,scene:scene,camera:camera,THREE:THREE,get composer(){return composer;},get ssaoPass(){return ssaoPass;},phys:APEX_PHYS,aiTune:AI_TUNE,aiCollisionStep:aiCollisionStep,get player(){return player;},get ais(){return ais;},get mode(){return mode;},preloadState:preloadState,startPreload:startPreload,ensureCategoryAI:ensureCategoryAI,currentCategory:currentCategory,parsedLOD:_parsedLOD,modelCats:MODEL_CATS,startRace:(opts)=>startRace(opts),ensurePlayerGLB:ensurePlayerGLB,ensureAIField:ensureAIField,input:input,keys:keys,sampleAt:sampleAt,get trackLen(){return trackLen;},get banks(){return banks;},envStats:()=>envStats,
-  skipCountdown:()=>{if(!player)return;countdownT=0;mode="race";raceT=0;if(player)player.lapStart=0;$("count").classList.remove("on");},
+  skipCountdown:()=>{window.__apexSkipCount=true;if(!player)return;countdownT=0;mode="race";raceT=0;if(player)player.lapStart=0;$("count").classList.remove("on");},
   step:(dt)=>{raceT+=dt;if(_P0COLL){const _n=Math.min(60,Math.max(1,Math.ceil(dt/0.0167))),_s=dt/_n;for(let i=0;i<_n;i++){stepPlayer(_s);for(const ai of ais)stepAI(ai,_s);aiCollisionStep(_s);}}else{stepPlayer(dt);for(const ai of ais)stepAI(ai,dt);}},
   setCam:(m)=>{camMode=m;updateCamera(1);updateHUD(1);},
   loadGLB:(buf,label,meta)=>loadGLBFromBuffer(buf,label||"test.glb",meta||{},null),loadF1:(id)=>loadF1Model(id),f1Models:F1_MODELS,loadGT3:(id)=>loadGT3Model(id),gt3Models:GT3_MODELS,loadModel:(sk,id)=>loadExtraModel(sk,id),extraSets:EXTRA_SETS,get cfg(){return cfg;},

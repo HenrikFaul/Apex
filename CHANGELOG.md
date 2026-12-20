@@ -1,5 +1,16 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — HUD kompakt v4 kis képernyőn
+
+- Kis viewporton a torony/rádió/lower-third/sebesség/minimap
+  kompaktabb, HUD-takarás ~33%→~25% (640×360); a visszaszámláló
+  nem tér vissza skip után. Kill: ?nohudc4=1.
+- Teszt: screenshot Hungaroring/Miami/Singapore előtte/utána,
+  konzolhiba 0. Forrás-census külön: 2 547 251 / 2 111 439 /
+  2 616 493 tri; renderelt/frame 1 106 273/272, 1 733 107/367,
+  1 099 562/293 tri/draw (low, 640×360) — Miami draw továbbra
+  is a mobilkapu felett, ez a következő hiány.
+
 ## 2026-12-20 — Cockpit P0: GLB fekete lapok megszüntetve
 
 - GLB autónál cockpit overlay (kormány/kéz/kijelző/tükör), osztály

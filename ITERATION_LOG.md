@@ -2763,3 +2763,36 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   rajtrács draw AI-pool függően 339–382 (>300 mobilkapu,
   Object_#/merged_0 AI-részek), Suzuka cockpit kitakarás.
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 21:xx CET — HUD kompakt v4 + visszaszámláló-race (kapu 5. pont)
+- Diagnózis (iter-fieldgrid before, 640×360 low): HUD panelek
+  ~33%-ot takartak (torony/rádió/lower-third/sebesség/minimap),
+  a skipCountdown után az async startRace folytatása visszatette
+  a „3" visszaszámlálót a kép közepére. A mezőny hiánya a
+  screenshoton harness-műtermék: 6 s álló lépés után az AI-k
+  50–96 m-re voltak elöl (aiProbe), nem játékhiba.
+- Javítás (közös rendszer, minden pálya): APEX-ITER-HUDC4 —
+  kis viewporton posbox 140, torony 128×113, minimap 84×67,
+  rádió 128×46, lower-third max 279×38, speedbox 148×91,
+  banner/count kisebb; HUD-takarás ~33%→~25% (dobozösszeg,
+  vignette nélkül). skipCountdown flaget az async startRace
+  tiszteletben tartja, „3" nem tér vissza. Kill: ?nohudc4=1.
+  Patch: hidden_files/iter-hudc4-apply.py, node --check OK.
+- Teszt: screenshot-kapu 640×360 low Hungaroring (zöld) / Miami
+  (városi) / Singapore (éjszakai) előtte/utána:
+  iter-fieldgrid-{before,after}-*.png + iter-fieldgrid-compare.png.
+  Konzolhiba/pageerror/failedReq 0/0/0.
+- Geometria (külön jelentve, HUD-kör, forrásgeometria változatlan):
+  forrás-asset — játékosautó 935 036 tri (cél ≥2M/autó, ~2,1×
+  hiány); jelenet-census (low) Hungaroring 2 547 251 / Miami
+  2 111 439 / Singapore 2 616 493 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (low, 640×360, pixelRatio 1, after):
+  1 106 273/272, 1 733 107/367, 1 099 562/293 (Miami/Singapore
+  AI-pool szórás, nem a HUD-kör hatása).
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5,
+  anyagok 7,2, mezőny/kamera 6,5, HUD 7,5, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10); Miami
+  rajtrács draw 367 (>300 mobilkapu, Object_#/merged_0 AI-részek).
+- Godot ág nem változott, újraexport nem kellett.
