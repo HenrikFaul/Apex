@@ -1803,3 +1803,10 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Következő legnagyobb hiány: lombkorona alfa-rétegzés / blob-bokrok
   (Singapore jobb oldal), fény/kontaktárnyék, boot-blokk szétterítés.
 - Godot ág nem változott, újraexport nem kellett.
+
+## 2026-12-20 next kör: draw-vágás + referencia grade
+- Miami autó-merge atlasz + env leftover merge + sysKey culling fix (?nomiamiDraw=1), közös env-draw (?noenvdraw=1): LOD2 low-on is, bake-kiterjesztés, singleton-rescue, post-merge culling, chunk konszolidáció.
+- Referencia grade patch: neon/hó/Miami/Suzuka/Singapore/Qiddiya/rain preset értékek, cockpit emissive, scene HUD akcent (0 új draw).
+- Óriás backdrop/sky/terrain merge-kizárás (lavender fal regresszió javítva, screenshot next-miami-fixed.png).
+- QA low builtin: Miami 459 draw / 1 012 867 tri (guard előtt mérve; guard után screenshot OK, KPI evaluate timeout terhelés miatt INCONCLUSIVE), konzolhiba 0. Cél draw<300 még nincs elérve.
+- Deploy dpl_JCEsqCrXvU4ZNmicSbjgyaBf7MDQ, végpontok HTTP 200.
