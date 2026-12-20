@@ -1972,3 +1972,41 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   boot-blokk szétterítés, fenyő-kártyaréteg (needle card hiányzik),
   geometria-sűrűség (4/10).
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 08:58 CET — kontaktárnyék-erősség (kapu 2. pont)
+- Hiány (screenshot): az autók alatt alig látható árnyékpool, az AI-mezőny
+  lebeg. Mérés: shadowTex mag-alfa 0,60 × opacity 0,52 (golden, SSAO
+  nélkül) = 0,31 effektív sötétítés; referenciákon 0,55–0,7. További hiba:
+  placeContact() a nap-azimut felé FORGATTA a blobot
+  (rotation.z=atan2(-lx,-lz)), így a textúrába égetett kerékfoltok és
+  sill-sávok lecsúsztak a kerekekről, amint a nap nem a kocsi
+  tengelyében állt.
+- Javítás (közös rendszer, minden pálya/autó): APEX-ITER-CONTACT
+  (6 hunk) — shadowTex alfa: halo 0,30→0,34, sziluett 0,48→0,62, mag
+  0,60→0,80, sill 0,42→0,55, kerékfolt 0,78→0,92, gradiens-stop
+  0,68→0,78 (élesebb perem); baseOpacity golden 0,52→0,70, rain
+  0,30→0,40, night 0,44→0,60; ssaoFactor 0,76/0,85/0,82→0,82/0,88/0,86;
+  placeContact forgatás nélkül (csak eltolás+nyújtás, stretch golden
+  1,22→1,14). Patch: hidden_files/iter-contact-apply.py.
+- Teszt: node --check OK; screenshot-kapu 640×360 low ugyanarról a
+  start-nézőpontról Hungaroring (zöld) / Monaco (városi) / Singapore
+  (éjszakai) előtte/utána: iter-contact-{before,after}-*.png.
+  Konzolhiba/pageerror/failedReq 0/0/0 mindkét körben. Játékosautó
+  alatti crop (215,245–425,315): Hungaroring átlagfény 79,2→74,0,
+  sötét pixel (lum<40) 33,9→40,5%; Monaco 90,2→88,7, sötét
+  14,0→18,9%; Singapore 90,4→88,4, sötét 33,5→34,0% (éjjel a pool
+  finomabb, nem neon). Vizuálisan sötétebb, földelt pool játékos és
+  AI alatt, nem túlzott.
+- Geometria (külön jelentve, fény-kör, változatlan): forrás-asset —
+  játékosautó 233 759 → 935 036 tri (cél ≥2M/autó, ~2,1× hiány);
+  jelenet-census (low, start) Hungaroring 2 907 785 / Monaco
+  1 947 548 / Singapore 2 145 740 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta). Renderelt
+  tri/frame (low, 640×360, pixelRatio 1): 2 053 748/435 draw,
+  1 949 154/577, 2 022 480/616.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 6→6,5,
+  anyagok 6, mezőny/kamera 6, HUD 6, geometria-sűrűség 4.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: fenyő-kártyaréteg (needle card hiányzik),
+  boot-blokk szétterítés, geometria-sűrűség (4/10).
+- Godot ág nem változott, újraexport nem kellett.

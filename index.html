@@ -4876,10 +4876,10 @@ const APEX_SSAO_PARAMS = {
   },
   contact: {
     // A jelenlegi applyWeather() értékei (blob-opacitás SSAO nélkül):
-    baseOpacity: { golden: 0.52, rain: 0.30, night: 0.44 },
+    baseOpacity: { golden: 0.70, rain: 0.40, night: 0.60 }, /* APEX-ITER-CONTACT */
     // Bekapcsolt SSAO mellett ennyivel szorzódik: az AO már földeli az
     // autót, a blob csak a kerékfoltot és az alvázmagot adja hozzá.
-    ssaoFactor: { golden: 0.76, rain: 0.85, night: 0.82 }
+    ssaoFactor: { golden: 0.82, rain: 0.88, night: 0.86 } /* APEX-ITER-CONTACT */
   }
 };
 
@@ -26998,14 +26998,14 @@ function rimTex(accent,rimColor,size){const S=size||256;return canvasTex(S,S,(x,
 const shadowTex=(()=>{const c=document.createElement("canvas");c.width=256;c.height=512;const x=c.getContext("2d");
   const blob=(cx,cy,rx,ry,a)=>{x.save();x.translate(cx,cy);x.scale(rx,ry);
     const g=x.createRadialGradient(0,0,.1,0,0,1);
-    g.addColorStop(0,"rgba(0,0,0,"+a+")");g.addColorStop(.68,"rgba(0,0,0,"+(a*.72)+")");
+    g.addColorStop(0,"rgba(0,0,0,"+a+")");g.addColorStop(.78,"rgba(0,0,0,"+(a*.78)+")"); /* APEX-ITER-CONTACT elesebb perem */
     g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;
     x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore();};
-  blob(128,256,126,252,.30);           // sprint40/17 v2: környezeti AO-udvar
-  blob(128,256,106,230,.48);           // karosszéria-sziluett
-  blob(128,256,84,198,.60);            // mag az autó alatt (volt .82: dupla-fekete)
-  for(const sx of[30,226])blob(sx,256,20,210,.42); // sill-AO sávok
-  for(const wx of[40,216])for(const wy of[98,414])blob(wx,wy,36,60,.78); // kerékfoltok
+  blob(128,256,126,252,.34);           // APEX-ITER-CONTACT: környezeti AO-udvar
+  blob(128,256,106,230,.62);           // karosszéria-sziluett (volt .48)
+  blob(128,256,84,198,.80);            // mag az autó alatt (volt .60: .31 effektiv, lebegett)
+  for(const sx of[30,226])blob(sx,256,20,210,.55); // sill-AO sávok (volt .42)
+  for(const wx of[40,216])for(const wy of[98,414])blob(wx,wy,36,60,.92); // kerékfoltok (volt .78)
   return new THREE.CanvasTexture(c);})();
 const contactMats=[];
 let contactOff=.5,contactStretch=1.22; // competitor2/05: nap-azimut szerinti eltolás/nyújtás
@@ -27015,7 +27015,7 @@ function placeContact(v,heading){const c=v&&v.contact;if(!c)return;
   const fx=-Math.sin(heading),fz=-Math.cos(heading),rx=Math.cos(heading),rz=-Math.sin(heading);
   const lx=wx*rx+wz*rz,lz=-(wx*fx+wz*fz);
   c.position.x=lx;c.position.z=lz;                       // y=.03 marad
-  c.rotation.set(-Math.PI/2,0,Math.atan2(-lx,-lz));
+  c.rotation.set(-Math.PI/2,0,0); /* APEX-ITER-CONTACT: forgatas nelkul, a texturaba egetett kerekfolt/sill a kereken marad; csak eltolás+nyujtas */
   c.scale.set(1,contactStretch,1);}
 const glowTex=(()=>{const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");
   const g=x.createRadialGradient(64,64,2,64,64,62);
@@ -31392,8 +31392,8 @@ function applyWeather(){
   scene.environment=envTex;
   // régi cloudMat.opacity/color sorok törölhetők (sprite-felhő kikapcsolva)
   if(apexSSAO)apexSSAO.setWeather(w);
-  const cOp=apexSSAO?apexSSAO.contactOpacity(w):(w==="golden"?.52:w==="rain"?.30:.44);
-  contactOff=w==="golden"?.5:w==="rain"?.12:.2;contactStretch=w==="golden"?1.22:w==="rain"?1.04:1.08;
+  const cOp=apexSSAO?apexSSAO.contactOpacity(w):(w==="golden"?.70:w==="rain"?.40:.60); /* APEX-ITER-CONTACT */
+  contactOff=w==="golden"?.5:w==="rain"?.12:.2;contactStretch=w==="golden"?1.14:w==="rain"?1.04:1.06;
   contactMats.forEach(m=>m.opacity=cOp);
   floodHeads.forEach((h,i)=>{if(h.material.emissiveIntensity!==undefined&&i>=5)
     h.material.emissiveIntensity=(w==="night"?4.4:w==="rain"?2.6:0);}); /* APEX-POLISHED80-REFSCENES reflektorfej */

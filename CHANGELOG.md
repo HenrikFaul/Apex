@@ -590,3 +590,11 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   5 675 130 tri/frame (low, 640×360), forrás-census külön:
   7 076 126 / 5 945 144 / 6 638 854 tri.
 - Deploy dpl_6AnR8tdifQVZMKE7GCVSC9rJkLnC, végpontok HTTP 200.
+
+## 2026-12-20 — Kontaktárnyék-erősség (APEX-ITER-CONTACT)
+- shadowTex alfa-profil erősítve (mag 0,60→0,80, kerékfolt 0,78→0,92),
+  kontakt-opacity golden/rain/night 0,52/0,30/0,44→0,70/0,40/0,60,
+  placeContact forgatás nélkül (kerékfolt a keréken marad).
+- Screenshot-kapu Hungaroring/Monaco/Singapore előtte/utána, konzolhiba
+  0; autó alatti sötét pixel Hungaroring 33,9→40,5%, Monaco
+  14,0→18,9%, Singapore 33,5→34,0%.
