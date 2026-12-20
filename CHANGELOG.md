@@ -1,5 +1,19 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — Kerék-árnyékcasterek vágva low/mobilon
+
+- AI-autónként a 4 kerék-bucket (GLB) / hátsó kerék-atlasz nem
+  castol többé low/mobilon; karosszéria + kontaktárnyék marad.
+  Kill: ?noshadowtrim=1.
+- Teszt: screenshot Hungaroring/Miami/Singapore előtte/utána,
+  konzolhiba 0. Shadow-caster 35→24 / 57→13 / 57→13, árnyék-tri
+  Hungaroring −84 304, Miami −119 680 (árnyék-frame-enként
+  −11/−44 draw; headline draw az ütemezett árnyék-pass miatt
+  változatlan 272/367/293). Forrás-census külön: 2 547 251 /
+  2 111 439 / 2 616 493 tri; renderelt/frame 1 106 273/272,
+  1 733 107/367, 1 099 562/293 tri/draw (low, 640×360) — Miami
+  főpass-draw továbbra is a mobilkapu felett, ez a következő hiány.
+
 ## 2026-12-20 — HUD kompakt v4 kis képernyőn
 
 - Kis viewporton a torony/rádió/lower-third/sebesség/minimap

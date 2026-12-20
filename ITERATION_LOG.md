@@ -2796,3 +2796,43 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Következő legnagyobb hiány: geometria-sűrűség (4/10); Miami
   rajtrács draw 367 (>300 mobilkapu, Object_#/merged_0 AI-részek).
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 21:50 CET — kerék-árnyékcaster vágás low/mobilon (kapu 6. pont / draw)
+- Diagnózis (iter-shadowtrim before, 640×360 low): minden AI-autó a
+  karosszéria mellett 4 kerék-buckettal is castolt (GLB: merged_1..4
+  Wheel_FL/FR/RL/RR alatt, Miami/Singapore 44 caster; atlas-ág:
+  wheelRearMerged, Hungaroring 11 caster). A kerékárnyék a
+  karosszéria + kontaktárnyék lábnyomán belül van.
+- Javítás (közös rendszer, minden pálya/autó): APEX-ITER-SHADOWTRIM —
+  bindGLB-ben Wheel_*/wheel*Merged pivot alatti mesh low/mobilon nem
+  castol; apexCarDrawCut keepCaster kizárja a wheelRearMerged szülőt.
+  Kill: ?noshadowtrim=1. Patch: hidden_files/iter-shadowtrim-apply.py,
+  node --check OK.
+- Teszt: screenshot-kapu 640×360 low Hungaroring (zöld) / Miami
+  (városi) / Singapore (éjszakai) előtte/utána:
+  iter-shadowtrim-{before,after}-*.png + iter-shadowtrim-compare.png.
+  Konzolhiba/pageerror/failedReq 0/0/0. Jelenet vizuálisan azonos,
+  diff HUD-időzítés/AI-pool (changedPx 2,7/2,7/7,0%).
+  Shadow-caster: Hungaroring 35→24, árnyék-tri 222 539→138 235
+  (−84 304); Miami 57→13, 294 897→175 217 (−119 680); Singapore
+  57→13 (AI-pool eltérés miatt árnyék-tri nem összevethető).
+  Őszintén: a headline draw (272/367/293) nem mozdult, mert az
+  árnyék-pass ütemezett (perf29, low-on nem minden frame) és a
+  harness manuális renderje nem tartalmazta; a nyereség
+  árnyék-frame-enként −11 (Hungaroring) / −44 (Miami, Singapore)
+  draw és a fenti árnyék-tri.
+- Geometria (külön jelentve, draw-kör, forrásgeometria változatlan):
+  forrás-asset — játékosautó 935 036 tri (cél ≥2M/autó, ~2,1×
+  hiány); jelenet-census (low, after) Hungaroring 2 547 251 /
+  Miami 2 111 439 / Singapore 2 616 493 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (low, 640×360, pixelRatio 1, after,
+  árnyék-pass nélkül): 1 106 273/272, 1 733 107/367, 1 099 562/293.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5,
+  anyagok 7,2, mezőny/kamera 6,5, HUD 7,5, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10); Miami
+  főpass-draw 367 (>300 mobilkapu) — Object_# AI-részek (53 draw:
+  Tire Object_ 4×11 + Wiper 11, Toyota GR GT3 singletonok) és
+  merged_0_# 41 a következő célpont.
+- Godot ág nem változott, újraexport nem kellett.

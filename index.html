@@ -21835,6 +21835,11 @@ function apexCarDrawCut(g,refs){
     if(!o.isMesh||!o.castShadow)return;
     const keepCaster=o.name==="carAtlasMerged"&&
       o.parent!==refs.steerWheel&&
+      /* APEX-ITER-SHADOWTRIM: hátsó kerék-atlasz nem castol low/mobilon
+         (karosszéria+kontaktárnyék fedi), autónként 1 árnyék-draw ki.
+         Kill: ?noshadowtrim=1 */
+      (/[?&]noshadowtrim=1/.test((typeof location!=="undefined"&&location.search)||"")||
+       !(o.parent&&o.parent.name==="wheelRearMerged"))&&
       !(refs.cockpit&&o.parent===refs.cockpit);
     if(!keepCaster)o.castShadow=false;});
   /* cockpit nezetben rejtendo kulso reszek (player) */
@@ -33072,7 +33077,20 @@ function bindGLB(root,label,meta){
        csak a legnagyobb tri-számú castoljon low/mobilon — a karosszéria
        és a kerekek árnyéka megmarad, a dísz/üveg/lámpa csoportok nem
        rajzolódnak újra az árnyék-passban. Kill: ?nodrawmerge=1 */
-    let _castTrim=0,_castKept=0;
+    let _castTrim=0,_castKept=0,_wheelCastOff=0;
+    /* APEX-ITER-SHADOWTRIM: low/mobilon a kerék-bucketok (Wheel_*
+       pivot alatti merged/carAtlasMerged) nem castolnak — árnyékuk a
+       karosszéria + kontaktárnyék lábnyomán belül van, autónként
+       4 árnyék-draw és ~11k árnyék-tri esik ki. Kill: ?noshadowtrim=1 */
+    if(!/[?&]noshadowtrim=1/.test((typeof location!=="undefined"&&location.search)||"")){
+      wrap.traverse(o=>{
+        if(!o.isMesh||!o.castShadow)return;
+        let inWheel=false;
+        for(let q=o.parent;q&&q!==wrap;q=q.parent)
+          if(/^Wheel_|wheelRearMerged|wheelFrontMerged/.test(q.name||"")){inWheel=true;break;}
+        if(inWheel){o.castShadow=false;_wheelCastOff++;}
+      });
+    }
     if(!/[?&]nodrawmerge=1/.test((typeof location!=="undefined"&&location.search)||"")){
       const _byParent=new Map();
       wrap.traverse(o=>{
@@ -33092,7 +33110,7 @@ function bindGLB(root,label,meta){
       }
     }
     window.__apexP0Next2={casterOff:_castOff,castTrim:_castTrim,
-      castKept:_castKept,label:label};
+      castKept:_castKept,wheelCastOff:_wheelCastOff,label:label};
   }
   /* TRI4X: merge UTÁN felezünk (lásd CAR_TRI4X blokk bindGLB előtt).
      stats.triangles innentől a subdivided (renderelt) szám,
