@@ -1,5 +1,21 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — Betöltési hiba javítása + mobil draw/tri vágás
+
+- A Miami patch egy kommentbe szúródott be, ezért a játék
+  SyntaxErrorral nem töltött be; a fejléc-komment helyreállt,
+  a modul újra parse-olható és verseny indul.
+- Érvénybe lépett a P0NEXT/P0NEXT2 csomag: GLB autók low
+  minőségben is LOD-ot kapnak, az AI részletesség/impostor
+  távolságok szigorodtak, csak a merged karosszéria castol
+  árnyékot low/mobilon, a csendes builtin-fallback látható
+  jelzést kap, Miami pálma-queue és chase-kamera, Suzuka
+  cockpit keretezés.
+- Teszt: screenshot Hungaroring/Miami/Singapore, konzolhiba 0.
+  Renderelt/frame: 1 402 926/327, 1 084 560/250,
+  1 155 614/335 tri/draw (low, 640x360); forrás-census külön:
+  2 559 434 / 2 127 942 / 2 624 996 tri.
+
 ## 2026-12-20 — Aszfalt: pókháló-repedések megszüntetése
 
 - A repedések száma csempénként 26→8, alfa 0,55→0,30, vonalvastagság

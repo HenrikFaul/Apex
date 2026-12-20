@@ -2399,3 +2399,43 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - QA Miami low builtin: draw medián 295/p95 297, tri medián 1,183M, heap 82,4 MB, konzolhiba 0, 11 AI.
 - KPI másik pálya: Hungaroring 249/1,076M kapun belül; Alpen 313 draw, Singapore 372 draw kapu felett.
 - Őszinte pontozás: QA rubrika 0/7 jelenet, átlag 20,9/60 pontozható képeken. Nem cinematic kész.
+
+## Iteráció 2026-12-20 17:xx CET — P0NEXT syntax-fix + draw/tri kapu
+- Kritikus hiány: a P0NEXT2 Miami-patch az első
+  `function buildMiamiCinematic(){` előfordulásra, egy kommentbe
+  szúródott be; a csonka fejléc-komment miatt az egész modul
+  SyntaxErrorral ("Unexpected strict mode reserved word") állt le,
+  a játék nem töltött be (QA: Alpen/Hungaroring/Miami/Singapore
+  timeout-not-race, pageerror 1). Az élő deploy még a P0NEXT előtti,
+  szintaktikailag ép változat volt (live game.js node --check OK,
+  P0NEXT marker 0), tehát a törött kód nem ment ki.
+- Javítás: APEX-ITER-SYNTAXFIX — a Miami polished fejléc-komment
+  helyreállítva (hidden_files/iter-syntaxfix-apply.py), node --check
+  a modulra OK. Ezzel a korábban elkészült, nem integrált P0NEXT/
+  P0NEXT2 is érvénybe lépett: GLB low LOD, AI tier/impostor
+  szigorítás (24/12 m, impostor 36 m), GLB caster-whitelist,
+  látható builtin-fallback jelzés, gatewatch, Miami pálma-queue +
+  chase-kamera, Suzuka cockpit keretezés.
+- Teszt: screenshot-kapu 640x360 low Hungaroring (zöld) / Miami
+  (városi) / Singapore (éjszakai): iter-drawgate-after-*.png +
+  iter-drawgate-compare.png. Konzolhiba/pageerror/failedReq 0/0/0,
+  GLB játékosautó betöltött (Porsche 992 GT3 R). Miami képén a
+  180 lépéses szimuláció után a kamera falat mutat (qa-fast Miami
+  builtin képe normális) — kamera-collider/mezőny-tolás őszintén
+  következő hiányként jelölve.
+- Geometria (külön jelentve): forrás-census (low, start)
+  Hungaroring 2 559 434 / Miami 2 127 942 / Singapore 2 624 996 tri
+  (cél milliárdos forrás-assetkönyvtár — nagyságrendekkel alatta;
+  játékosautó forrás 935 036 tri, cél >=2M/autó, ~2,1x hiány).
+  Renderelt tri/frame + draw (low, 640x360, pixelRatio 1):
+  Hungaroring 1 402 926/327 (CRACK-kör: 1 506 408/357),
+  Miami 1 084 560/250, Singapore 1 155 614/335 (CRACK-kör:
+  2 049 042/429; unreal30 QA: 372 draw). Tri-cél <1,5M mindhárom
+  pályán elérve ezen a mérésen, draw <300 csak Miamin.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5,
+  anyagok 7, mezőny/kamera 6, HUD 7, geometria-sűrűség 4.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10),
+  Hungaroring/Singapore draw >300 low-on (unnamed/Object_ mesh-ek,
+  bldgTrim csoportok), Miami kamera-fal a rajt utáni tolakodásban.
+- Godot ág nem változott, újraexport nem kellett.
