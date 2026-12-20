@@ -2563,3 +2563,11 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Következő legnagyobb hiány: geometria-sűrűség (4/10); Miami
   rajtrács draw 406 (>300 mobilkapu), Suzuka cockpit kitakarás.
 - Godot ág nem változott, újraexport nem kellett.
+
+## 2026-12-20 NEXT11 (Singapore GLB draw + wall/Suzuka + Miami anyag)
+- Singapore GLB draw-vágás mobil/low (APEX-NEXT11-SGDRAW, kill ?nonext11sg=1): streak/beam kapu tier2/impostor AI-n, merged üveg/fejlámpa tier2-rejtés, impostor 4→2 draw + küszöb 36→26 m, neon atlasz-merge, cityBuildings egyanyagú, sector2 kis-bucket merge. NEXT11b: AI tier 16/8→12/6 m.
+- Mérés qa-fast low mobile GLB builtinExplicit=false 11 AI konzolhiba0: Singapore draw medián 375→351→335, tri 1,444M→1,187M, census 351→311, heap 87,5→82,4 MB. Draw<300 GLB-ben továbbra sincs elérve (335), tri<1,5M igen.
+- Miami builtin qa-fast: 283 draw / 1,109M tri, census280, heap48,1 MB, konzolhiba0. Miami aszfalt teal gyökérok: env bounce/lobe türkiz + additív streak-film + halott road-paraméterek; javítva meleg bounce/tint, streak opacity .24→.12 (kill ?nonext11miami=1, 0 új draw).
+- Wall/Suzuka (APEX-NEXT11WALL, kill ?nonext11wall=1): __apexWall stats hook stepPlayer-ből, Suzuka tükörlap bake-kizárás + élő render-target hátrakamera cockpitban, HUD takarásmérés __apexHud11 + kis viewport CSS, vista anchor ferris/torii .14→.10 sakura .03→.012. Node teszt ALL PASS; böngészős wall/Suzuka probe ebben a körben nem futott (terhelés), nem bizonyított.
+- Integrációs ütközés javítva: _n11Part névütközés sgdraw/wall között (wall → _n11wPart), node --check OK.
+- Forrás-asset játékosautó 935036 tri cél>=2M; renderelt tri fent külön. Nem cinematic kész, telefonon hosszú játékra nem biztonságos.

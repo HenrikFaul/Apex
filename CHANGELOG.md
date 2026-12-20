@@ -772,3 +772,8 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - Low/mobil GLB shadow-caster trim: bucketenként csak a legnagyobb
   merged csoport castol. Shadow casters −36…−63%, shadow tri
   −9…−45% (Hungaroring/Miami/Singapore), konzolhiba 0.
+
+## 2026-12-20 NEXT11
+- Singapore GLB mobil draw 375→335, tri 1,444M→1,187M (qa-fast, konzolhiba 0); draw<300 még nincs.
+- Miami aszfalt teal/víz-hatás anyagjavítás, Miami builtin 283 draw/1,109M tri.
+- Wall stats hook, Suzuka élő tükör/HUD-mérés/vista anchor (böngészős bizonyíték hátravan).
