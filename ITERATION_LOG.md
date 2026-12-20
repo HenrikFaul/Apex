@@ -2362,3 +2362,33 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Következő legnagyobb hiány: geometria-sűrűség (4/10), hósapka
   láthatósága, mezőny/kamera (6/10).
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 16:xx CET — aszfalt-repedés/varrat (kapu 3. pont)
+- Hiány: minden pályán sötét pókháló-repedések az aszfalton (26 repedés/
+  11 m-es csempe, alfa 0,55, 1,6k vonal) + erős kátrányvarrat csempénként
+  (alfa 0,5) — a referenciák sima, finom szemcsés aszfaltjához képest
+  játékos, ismétlődő minta.
+- Javítás (közös rendszer, minden pálya): APEX-ITER-CRACK — repedés
+  26→8/csempé, alfa 0,55→0,30, vonal 1,6k→0,9k, szegmens rövidebb;
+  kátrányvarrat alfa 0,5→0,26, vastagság 3k→2k. Patch:
+  hidden_files/iter-crack-apply.py.
+- Teszt: screenshot-kapu 640×360 low Hungaroring (zöld) / Monaco
+  (városi) / Singapore (éjszakai) előtte/utána ugyanarról a nézőpontról:
+  iter-crack-{before,after}-*.png + iter-crack-compare.png.
+  Konzolhiba/pageerror/failedReq 0/0/0 mindkét körben. Út-crop
+  (140,225–270,345): Monaco sötét (<28) pixel 0,37%→0,17% (−54%),
+  átlagfény 71,6→72,0; Hungaroring 55,5→56,1; Singapore 54,2→54,3
+  (utóbbi kettő cropja árnyékot is tartalmaz, őszintén jelölve).
+- Geometria (külön jelentve, anyag-kör, geometria változatlan):
+  forrás-asset — játékosautó 233 759 → 935 036 tri (cél ≥2M/autó,
+  ~2,1× hiány); jelenet-census (low, after) Hungaroring 2 644 251,
+  Monaco 2 189 777 (pályaváltási maradvány; before 1 930 492),
+  Singapore 2 803 727 tri (cél milliárdos forrás-assetkönyvtár —
+  nagyságrendekkel alatta). Renderelt tri/frame (low, 640×360,
+  pixelRatio 1): 1 506 408/357 draw, 1 424 512/382, 2 049 042/429.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5,
+  anyagok 6,5→7, mezőny/kamera 6, HUD 7, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) mobil
+  draw/tri-kerettel, mezőny/kamera (6/10), hósapka láthatósága.
+- Godot ág nem változott, újraexport nem kellett.

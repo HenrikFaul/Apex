@@ -1,5 +1,14 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — Aszfalt: pókháló-repedések megszüntetése
+
+- A repedések száma csempénként 26→8, alfa 0,55→0,30, vonalvastagság
+  1,6k→0,9k; a kátrányvarrat alfa 0,5→0,26 — minden pályán.
+- Teszt: screenshot Hungaroring/Monaco/Singapore előtte/utána,
+  konzolhiba 0. Monaco út-crop sötét pixel 0,37%→0,17%.
+  Forrás-census külön: 2 644 251 / 2 189 777 / 2 803 727 tri;
+  renderelt/frame 1 506 408 / 1 424 512 / 2 049 042 tri (low, 640×360).
+
 ## 2026-12-20 — Miami mobil KPI: draw <300, tri <1,5M (crowd + árnyék)
 
 - Crowd low-on olcsóbb: személy 266->162 tri (fej/kar szegmens),
