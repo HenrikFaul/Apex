@@ -1,5 +1,23 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — Cockpit-belső GLB meshek csak cockpit nézetben low/mobilon
+
+- Diagnózis: a játékosautó 21 Object_# draw-jából 7 cockpit-belső
+  singleton (öv/SAS/elektronika/hab/display/LED, egyedi map,
+  csempézett UV — atlasz nem biztonságos) + 3 merged INT_ bucket
+  chase nézetben is minden frame rajzolódott. Most low/mobilon
+  belső meshek csak cockpit nézetben látszanak, AI LOD autón
+  mindig rejtve; kormány/üveg/ablakháló érintetlen, desktop
+  változatlan. Kill: ?noobjdraw=1.
+- Teszt: screenshot Hungaroring/Miami/Singapore előtte/utána,
+  konzolhiba 0, vizuálisan azonos. Azonos census mellett draw
+  Hungaroring 259→249, Singapore 274→264 (-10), renderelt tri
+  -1 806; Miami pool-eltérés miatt headline nem összevethető.
+  Cam-verify kill-switch A/B: chase -10 draw, cockpit azonos.
+  Forrás-census külön: 2 547 251 / 2 370 724 / 2 616 493 tri;
+  renderelt/frame 1 104 467/249, 1 575 753/292, 1 099 852/264
+  tri/draw (low, 640×360).
+
 ## 2026-12-20 — Egyedi textúrás kis env-táblák atlasz-merge-e low/mobilon
 
 - A féktávtáblák/signGantry/signsPost/bigScreen/pedBridge/frHouse

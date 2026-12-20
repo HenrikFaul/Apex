@@ -2989,3 +2989,62 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   (játékosautó GLB-részek); Miami draw rosszabb AI-poolnál újra
   300 fölé mehet.
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 23:xx CET — cockpit-belső GLB meshek cam-cullingja (kapu 6. pont / draw)
+- Diagnózis (iter-objdraw-diag, 640×360 low): a játékosautó
+  (Porsche 992 GT3 R) 21 látható Object_# draw-ja: 8 kerék-pivot
+  (4 rim nomap Physical + 4 tyre map, mozgó), 1 kormány
+  (INT_Steer), 3 külső statikus egyedi anyag (EXT_Grid_2 átlátszó,
+  EXT_Details normalMap, EXT_Mechanics nomap+normalMap), 2
+  féktárcsa (EXT_Disc/_0 egyedi map), 7 cockpit-belső singleton
+  (BELT/INT_SAS/INT_ELECTRONICS/SPARCO_FOAM/DISPLAY/DISPLAY_SAS/
+  LED_RACELOGIC). Miért nem sülnek össze: egyedi anyag/map miatt
+  singletonok, a poolKey map-uuid szerint bont, a bake textúrást/
+  normalMapot nem fogad; az UV csempézett (v=1..2, öv
+  -3,6..9,9), ezért atlasz-merge nem biztonságos. A belső
+  részek chase/hood/roof nézetben az üvegen át gyakorlatilag
+  nem látszanak, mégis minden frame rajzolódtak (+3 merged INT_
+  bucket: INT_DECALS/INT_Racelogic/INT_LED).
+- Javítás (közös rendszer, minden GLB autó/pálya, low/mobil):
+  APEX-ITER-OBJDRAW — mergeCarMeshes belső mesheket jelöl
+  (COCKPIT/CINTURE/DISPLAY/LED lánc vagy INT_/DISPLAY/BELT_/
+  SPARCO anyag; kormány/kerék/üveg/ablakháló/tükör kizárva):
+  játékosautón csak cockpit nézetben látszanak
+  (apexCarDrawCamVis), AI LOD autón mindig rejtve (Singapore
+  Ford Mustang GT3 AI LOD: 18 mesh). Desktop nem-low
+  érintetlen. Kill: ?noobjdraw=1.
+  Patch: hidden_files/iter-objdraw-apply.py, node --check OK.
+  Első próbában a castShadow-szűrő mindent kiszűrt (bind
+  merge-időben mindenkin true-ra állítja) — javítva, újramérve.
+- Teszt: screenshot-kapu 640×360 low Hungaroring (zöld) / Miami
+  (városi) / Singapore (éjszakai) előtte/utána:
+  iter-objdraw-{before,after,compare}-*.png. Konzolhiba/
+  pageerror/failedReq 0/0/0. Vizuálisan azonos (changedPx
+  1,70/2,44/2,45% HUD-időzítés). Azonos src-census mellett:
+  Hungaroring draw 259→249, Singapore 274→264 (mindkettő -10 =
+  7 Object_ + 3 merged INT_), renderelt tri -1 806 mindkettőn;
+  Object_# Hungaroring 21→14, Singapore 23→16. Miami AI-pool
+  eltért (src 2 111 439→2 370 724), headline nem összevethető,
+  játékosautón ott is 10 jelölt mesh. Cam-verify (Hungaroring,
+  kill-switch A/B): chase draw 318 vs 328 (-10), cockpit
+  291=291 (belső 10/10 látható), hood 204=204, roof 172 vs
+  182; kill-switchnél jelölés nincs. Konzolhiba 0.
+- Geometria (külön jelentve, draw-kör, forrásgeometria
+  változatlan): forrás-asset — játékosautó 935 036 tri (cél
+  ≥2M/autó, ~2,1× hiány); jelenet-census (low, after)
+  Hungaroring 2 547 251 / Miami 2 370 724 (pool-eltérés) /
+  Singapore 2 616 493 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (low, 640×360, pixelRatio 1,
+  after): 1 104 467/249, 1 575 753/292 (pool-eltérés),
+  1 099 852/264.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5,
+  anyagok 7,2, mezőny/kamera 6,5, HUD 7,5, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10);
+  Object_# maradék 14 (8 kerék rim/tyre mozgó pivotban, 1
+  kormány, 3 külső statikus, 2 féktárcsa — kerék rim+tyre
+  egybeolvasztása vertex-colorral a következő jelölt);
+  (unnamed) env Hungaroring 76 mesh/81 draw; Miami draw
+  pool-függően újra 300 fölé mehet.
+- Godot ág nem változott, újraexport nem kellett.

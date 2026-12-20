@@ -21864,8 +21864,18 @@ function apexCarDrawCut(g,refs){
 function apexCarDrawCamVis(p,vis){
   if(!_apexCarDrawMob()||!p||!p.visual||!p.visual.group)return;
   const grp=p.visual.group,list=grp.userData._cdHide;
-  if(!list)return;
   const hide=!!vis.cockpit;
+  /* APEX-ITER-OBJDRAW: cockpit-belső meshek csak cockpit nézetben
+     (a _cdHide fordítottja). Kill: ?noobjdraw=1 (jelölés sem fut). */
+  let interior=grp.userData._apexInterior;
+  if(!interior&&grp.traverse){grp.traverse(o=>{
+    if(!interior&&o.userData&&o.userData._apexInterior)
+      interior=o.userData._apexInterior;});
+    if(interior)grp.userData._apexInterior=interior;}
+  if(interior&&grp.userData._apexInteriorShown!==hide){
+    grp.userData._apexInteriorShown=hide;
+    for(const o of interior)o.visible=hide;}
+  if(!list)return;
   if(grp.userData._cdCamHide===hide)return;
   grp.userData._cdCamHide=hide;
   for(const o of list){
@@ -32993,6 +33003,53 @@ function mergeCarMeshes(wrap,root,found,pivots,label){
     if(_adStats.tires||_adStats.wipers)console.debug("[aidraw] "+label+
       ": gumi "+_adStats.tires+" beolvasztva, ablaktörlő "+
       _adStats.wipers+" rejtve, kihagyva "+_adStats.skipped);
+  }
+  /* APEX-ITER-OBJDRAW: diagnózis (2026-12-20, iter-objdraw-diag) —
+     a játékosautó 21 látható Object_# draw-jából 8 kerék-pivot
+     (rim nomap + tyre map, mozgó), 1 kormány, 3 külső statikus
+     egyedi anyag (grid/details/mechanics), 2 féktárcsa és 7
+     cockpit-belső singleton (öv/SAS/elektronika/hab/display x2/LED,
+     egyedi map, csempézett UV v=1..2 / öv -3,6..9,9 — atlasz nem
+     biztonságos). A belső részek chase/hood/roof nézetben az
+     üvegen át gyakorlatilag nem látszanak, mégis minden frame
+     rajzolódnak (+3 merged INT_ bucket). Low/mobilon ezért
+     megjelöljük őket: játékosautón csak cockpit nézetben
+     látszanak (apexCarDrawCamVis), AI LOD autón mindig rejtve.
+     Kizárva: kormány/kerék/üveg/ablakháló/tükör, árnyékcaster.
+     Desktop nem-low érintetlen. Kill: ?noobjdraw=1 */
+  let _odTagged=0,_odAiHidden=0;
+  if(!/[?&]noobjdraw=1/.test((typeof location!=="undefined"&&location.search)||"")&&
+     typeof _envDrawMob==="function"&&_envDrawMob()){
+    const _odList=[];
+    wrap.traverse(o=>{
+      if(!o.isMesh||!isVisibleChain(o))return; /* castShadow merge-időben mindenkin true (bind), nem szűrő */
+      const mat=Array.isArray(o.material)?null:o.material;
+      if(!mat)return;
+      let chain="";
+      for(let q=o.parent;q&&q!==wrap;q=q.parent)chain+=" "+(q.name||"");
+      const mn=mat.name||"";
+      if(/steer|wheel|glass|window|net|mirror/i.test(chain+" "+mn))return;
+      const interior=/(COCKPIT|CINTURE|DISPLAY|LED_RACELOGIC|INT_GEO)/i.test(chain)||
+        /^(INT_|DISPLAY|LED_RACELOGIC|BELT_|SPARCO)/i.test(mn);
+      if(!interior)return;
+      o.userData.apexInterior=true;
+      _odList.push(o);_odTagged++;
+    });
+    if(_odList.length){
+      if(/AI LOD/.test(label||"")){
+        for(const o of _odList){o.visible=false;_odAiHidden++;}
+      }else{
+        wrap.userData._apexInterior=_odList;
+        for(const o of _odList)o.visible=false;
+      }
+      if(typeof window!=="undefined"){
+        const agg=window.__apexObjDraw||
+          (window.__apexObjDraw={cars:0,tagged:0,aiHidden:0,last:null});
+        agg.cars++;agg.tagged+=_odTagged;agg.aiHidden+=_odAiHidden;
+        agg.last={label:label,tagged:_odTagged,aiHidden:_odAiHidden,
+          names:_odList.map(o=>(o.name||"(unnamed)")+":"+
+            ((o.material&&o.material.name)||""))};}
+    }
   }
   let after=0;
   wrap.traverse(o=>{if(o.isMesh&&isVisibleChain(o))after++;});
