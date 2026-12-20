@@ -2604,3 +2604,53 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   rajtrács draw 374 (Object_# 54 + merged_0 43 + unnamed 29),
   Suzuka cockpit kitakarás.
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 19:xx CET — marshal/LED tábla-merge + wiper tier (kapu 6. pont / draw)
+- Diagnózis (iter-unnamed-diag, 3 pálya): a marshal LED panelek
+  (14 × panel+hátlap+keret+oszlop = 56 mesh) és a LED-kivetítők
+  keret/oszlopai a csoport `noMerge` jelölése miatt minden pályán
+  külön draw-ként maradtak (staticMerged skipWhy noMerge:
+  Hungaroring 70 / Miami 99 / Singapore 130), pedig statikus
+  geometria közös anyagokkal. Az AI Toyota ablaktörlője
+  (Object_50 < Chassis-Wiper) a tier-classify névregexe miatt
+  tier0 maradt (ősfanév nem számított), minden távolságból rajzolódott.
+- Javítás (közös rendszer, minden pálya): APEX-ITER-SIGNSMERGE —
+  mobil/low alatt a signsMarshal/signsLedScreen csoport nem kap
+  noMerge-t, így a mergeStaticEnv összevonja őket; a közös mMat
+  élő marshal-textúra képviselő anyagként megmarad, a
+  textúra-frissítés változatlan. Kill: ?nosignsmerge=1. Plusz a
+  tier-classify mirror/wiper/etc. regexe az ősfanevet is nézi
+  (wiper tier1, >6 m-en rejtve rank>=1 AI-n).
+  Patch: hidden_files/iter-signsmerge-apply.py + iter-wiper-apply.py,
+  node --check OK.
+- Teszt: screenshot-kapu 640×360 low Hungaroring (zöld) / Miami
+  (városi) / Singapore (éjszakai) előtte/utána:
+  iter-signsmerge-{before,after}-*.png + iter-signsmerge-compare.png.
+  Konzolhiba/pageerror/failedReq 0/0/0 mindkét körben; jelenet
+  vizuálisan azonos (pixel-diff 9,7–13,4% csak HUD rádió/torony
+  időzítés). staticMerged: noMerge-skip 70→6 / 99→35 / 130→66
+  (−64/pálya), merged mesh 398→460 / 914→977 / 928→990, into
+  48→49 / 76→74 / 88→87 — a jelenet mesh-száma ~62-vel kevesebb
+  pályánként.
+- Őszintén: a rajtrács-nézőponton a marshal panelek nem voltak
+  frustumban, az összevont egészpályás mesh viszont mindig
+  rajzolódik, ezért a headline draw alig mozdult: 271→271 /
+  374→373 / 297→297, render-tri +2 916 / +1 522 / +4 238
+  (a távoli panelek trije is bekerül). A nyereség verseny közben
+  jelentkezik (több panel egyszerre látszik: 4 draw/panel helyett
+  összesen ~3), nem a rajtrács-mérésen.
+- Geometria (külön jelentve, draw-kör, forrásgeometria változatlan):
+  forrás-asset — játékosautó 935 036 tri (cél ≥2M/autó, ~2,1×
+  hiány); jelenet-census (low) Hungaroring 2 511 434 / Miami
+  2 075 622 / Singapore 2 580 676 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (low, 640×360, pixelRatio 1):
+  1 083 436/271, 1 773 164/373, 1 115 620/297.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5,
+  anyagok 7,2, mezőny/kamera 6,5, HUD 7, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10); Miami
+  rajtrács draw 373 (Object_# 54 = AI gumi+wiper, merged_0 43;
+  a harness rAF nélkül nem futtatja az AI LOD/impostor frissítést,
+  ezért ez a szám pesszimista), Suzuka cockpit kitakarás.
+- Godot ág nem változott, újraexport nem kellett.

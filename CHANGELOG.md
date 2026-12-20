@@ -784,3 +784,12 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   megőrizve, kill ?noboardatlas=1.
 - Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána,
   konzolhiba 0; draw 307→271 / 406→374 / 330→297 (low 640×360).
+
+## 2026-12-20 APEX-ITER-SIGNSMERGE
+- Marshal LED panelek (56 mesh) + LED-kivetítő keret/oszlop mobil/low
+  alatt mergeStaticEnv-be kerül (noMerge feloldva, élő marshal-textúra
+  képviselő anyagként marad), kill ?nosignsmerge=1.
+- AI tier-classify: wiper/mirror/etc. ősfanév alapján is tier1.
+- Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána,
+  konzolhiba 0; noMerge-skip −64/pálya, jelenet mesh −~62/pálya,
+  rajtrács draw 271→271 / 374→373 / 297→297 (low 640×360).

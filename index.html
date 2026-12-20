@@ -23153,7 +23153,10 @@ function _apexAiDetailClassify(v,root,allowFar){
       else if(isGlass)tier=0; /* kabin-sziluett marad */
       else if(inSteer||o===v.helmet||
         /steer|helmet|driver|seat|cockpit|dash|visor|glove/.test(nm+" "+an))tier=1;
-      else if(/mirror|antenna|canard|plate|badge|emblem|wiper|exhaust/.test(nm))tier=1;
+      /* APEX-ITER-SIGNSMERGE: wiper/mirror stb. az osfa-nevben is
+         szamit (Toyota AI: Object_50 < Chassis-Wiper, eddig tier0
+         maradt es minden tavolsagbol rajzolodott) */
+      else if(/mirror|antenna|canard|plate|badge|emblem|wiper|exhaust/.test(nm+" "+an))tier=1;
       else if(/grille|vent|louver|handle|fin/.test(nm)&&tris<350)tier=1;
       else if(/decal|banner|sticker/.test(matNames)&&tris<350)tier=1;
       else if(ms.some(m=>m&&m.transparent&&
