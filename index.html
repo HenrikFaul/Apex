@@ -1239,6 +1239,15 @@ body.lowq #hud .hudbox{
   #hud #radio.show ~ #bc-flag{top:calc(var(--g) +
     env(safe-area-inset-top,0px) + 138px)}
 }
+/* APEX-ITER-HUDLABEL2: h-gap rovid forma is 135px volt 114px dobozban */
+@media(max-width:820px),(max-height:480px){
+  #h-gap{font-size:9px;letter-spacing:-.01em}
+}
+/* APEX-ITER-HUDLABEL3: 124px szoveg 114px dobozban; betu mar 9px,
+   ezert bal oszlop 132->146px kis viewporton (toronynevek is fernek) */
+@media(max-width:820px),(max-height:480px){
+  #hud{--pos-w:146px;--tower-w:146px}
+}
 </style>
 </head>
 <body>
@@ -36426,8 +36435,17 @@ function updateHUD(dt){
   }
   {const spd=Math.max(p.kmh/3.6,16);
    const ahead=pos>1?sorted[pos-2]:null,behind=pos<sorted.length?sorted[pos]:null;
-   _hudSet("h-gap","Előtted: "+(ahead?"<b>"+ahead.name+"</b> +"+hu((ahead.progress-p.progress)/spd)+"s":"—")+
-     " · Mögötted: "+(behind?"<b>"+behind.name+"</b> −"+hu((p.progress-behind.progress)/spd)+"s":"—"),true);}
+   /* APEX-ITER-HUDLABEL: kis viewporton a teljes "Elotted: J. Martin +0,8s -
+      Mogotted: G. Judge -0,4s" 213px volt 114px dobozban (ellipsis vagta).
+      Roviden: vezeteknev + delta nyillal, minden info megmarad. */
+   const sn=n=>n.split(" ").slice(-1)[0];
+   if(innerWidth<=820||innerHeight<=480){
+     _hudSet("h-gap","▲ "+(ahead?"<b>"+sn(ahead.name)+"</b> +"+hu((ahead.progress-p.progress)/spd):"—")+
+       " · ▼ "+(behind?"<b>"+sn(behind.name)+"</b> −"+hu((p.progress-behind.progress)/spd):"—"),true);
+   }else{
+     _hudSet("h-gap","Előtted: "+(ahead?"<b>"+ahead.name+"</b> +"+hu((ahead.progress-p.progress)/spd)+"s":"—")+
+       " · Mögötted: "+(behind?"<b>"+behind.name+"</b> −"+hu((p.progress-behind.progress)/spd)+"s":"—"),true);
+   }}
   if(p.lap===cfg.laps&&!p.finalLapShown&&mode==="race"){p.finalLapShown=true;
     toast("UTOLSÓ KÖR! 🏁",2600);radio("Utolsó kör, Márk. Mindent bele!");}
   _hudSet("h-pos","P"+pos);_hudSet("h-posof","/"+entries.length);
@@ -36450,7 +36468,14 @@ function updateHUD(dt){
   
   if(tower!==p._towerShown){p._towerShown=tower;$("tower").innerHTML=tower;}
   _hudSet("h-track",currentTrack.name+" · "+WEATHERS[cfg.weather].label.split(",")[0]);
-  _hudSet("map-track",currentTrack.name.toUpperCase());$("map-track").style.overflow="hidden";$("map-track").style.textOverflow="ellipsis";
+  {let mn=currentTrack.name.toUpperCase();
+   if(innerWidth<=820||innerHeight<=480){
+     /* APEX-ITER-HUDLABEL: generikus rovidites, nem palyankenti hack */
+     mn=mn.replace(/\b(STREET CIRCUIT|CIRCUIT DE|CIRCUIT|INTERNATIONAL|AUTODROMO|GRAND PRIX)\b/g," ")
+          .replace(/^APEX\s+/,"").replace(/\s+/g," ").trim();
+     if(mn.length>16)mn=mn.split(" ").slice(0,2).join(" ");
+   }
+   _hudSet("map-track",mn);$("map-track").style.overflow="hidden";$("map-track").style.textOverflow="ellipsis";}
   _hudSet("map-lap","KÖR "+Math.min(p.lap,cfg.laps)+"/"+cfg.laps);
   {const frac=((p.progress%trackLen)+trackLen)%trackLen/trackLen;
    $("lapfill").style.width=Math.min(100,((Math.min(p.lap,cfg.laps)-1+frac)/cfg.laps)*100)+"%";}

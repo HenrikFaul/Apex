@@ -695,3 +695,11 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - Screenshot-kapu Hungaroring/Monaco/Singapore előtte/utána,
   konzolhiba 0; Singapore tiszta fehér pixel 0,173%→0,097% (−44%),
   nappali pályák változatlanok.
+
+## 2026-12-20 — HUD címke-csonkolás (APEX-ITER-HUDLABEL)
+- Kis viewporton h-gap rövid forma (▲/▼ vezetéknév + delta),
+  minimap pályanév generikusan rövidítve (MARINA BAY, MONACO),
+  bal HUD-oszlop 132→146 px; asztali elrendezés változatlan.
+- Screenshot-kapu Hungaroring/Monaco/Singapore előtte/utána,
+  konzolhiba 0; h-gap 213/114→128/128 px, clipCount 1→0 mindhárom
+  pályán, toronynevek is teljesen kiférnek.

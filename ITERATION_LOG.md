@@ -2332,3 +2332,33 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   címke csonkolása ("MARINA BAY S…", "CIRCUIT DE M…"), hósapka
   láthatósága.
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 15:xx CET — HUD címke-csonkolás megszüntetése (kapu 5. pont)
+- Hiány: előző körök által jelölt minimap-címke csonkolás („MARINA BAY
+  S…", „CIRCUIT DE M…") + h-gap sor levágása: 213 px szöveg 114 px
+  dobozban, clipCount=1 mindhárom kapu-pályán (640×360 low).
+- Javítás (közös rendszer, minden pálya, csak ≤820 px / ≤480 px):
+  APEX-ITER-HUDLABEL — h-gap rövid forma (▲ vezetéknév +delta ·
+  ▼ vezetéknév −delta), minimap-név generikus rövidítése (STREET
+  CIRCUIT/CIRCUIT DE/… elhagyása: MARINA BAY, MONACO); HUDLABEL2:
+  h-gap 9 px; HUDLABEL3: bal oszlop 132→146 px (toronynevek is
+  kiférnek: PIASTRI/TERAMA/JEFFEN/MARTIN/JUDGE). Asztali változatlan.
+  Patch: hidden_files/iter-hudlabel{,2,3}-apply.py.
+- Teszt: screenshot-kapu Hungaroring (zöld) / Monaco (városi) /
+  Singapore (éjszakai) előtte/utána: iter-hudlabel-{before,after3}-*.png
+  + iter-hudlabel-compare.png. Konzolhiba/pageerror/failedReq 0/0/0.
+  h-gap 213/114 → 128/128 px, clipCount 1→0 mindhárom pályán;
+  HUD-takarás 20,72→21,8% (Singapore 23,84→24,92%, bannerrel).
+- Geometria (külön jelentve, HUD-kör, geometria változatlan):
+  forrás-asset — játékosautó 233 759 → 935 036 tri (cél ≥2M/autó,
+  ~2,1× hiány); jelenet-census (low, after3) Hungaroring 2 644 251,
+  Monaco 1 930 492 (pályaváltási maradvány, before 2 189 777),
+  Singapore 2 803 727 tri (cél milliárdos forrás-assetkönyvtár —
+  nagyságrendekkel alatta). Renderelt tri/frame (low, 640×360,
+  pixelRatio 1): 1 506 408/357 draw, 1 659 004/433, 2 049 042/429.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5, anyagok 6,5,
+  mezőny/kamera 6, HUD 6,5→7, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10), hósapka
+  láthatósága, mezőny/kamera (6/10).
+- Godot ág nem változott, újraexport nem kellett.
