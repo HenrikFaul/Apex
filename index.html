@@ -29080,14 +29080,14 @@ function rimTex(accent,rimColor,size){const S=size||256;return canvasTex(S,S,(x,
 const shadowTex=(()=>{const c=document.createElement("canvas");c.width=256;c.height=512;const x=c.getContext("2d");
   const blob=(cx,cy,rx,ry,a)=>{x.save();x.translate(cx,cy);x.scale(rx,ry);
     const g=x.createRadialGradient(0,0,.1,0,0,1);
-    g.addColorStop(0,"rgba(0,0,0,"+a+")");g.addColorStop(.78,"rgba(0,0,0,"+(a*.78)+")"); /* APEX-ITER-CONTACT elesebb perem */
+    g.addColorStop(0,"rgba(0,0,0,"+a+")");g.addColorStop(.52,"rgba(0,0,0,"+(a*.70)+")");g.addColorStop(.82,"rgba(0,0,0,"+(a*.26)+")"); /* APEX-ITER-CONTACT2 lagy perem */
     g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;
     x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore();};
-  blob(128,256,126,252,.34);           // APEX-ITER-CONTACT: környezeti AO-udvar
-  blob(128,256,106,230,.62);           // karosszéria-sziluett (volt .48)
-  blob(128,256,84,198,.80);            // mag az autó alatt (volt .60: .31 effektiv, lebegett)
-  for(const sx of[30,226])blob(sx,256,20,210,.55); // sill-AO sávok (volt .42)
-  for(const wx of[40,216])for(const wy of[98,414])blob(wx,wy,36,60,.92); // kerékfoltok (volt .78)
+  blob(128,256,102,212,.20); /* APEX-ITER-CONTACT2 margó */           // APEX-ITER-CONTACT: környezeti AO-udvar
+  blob(128,256,90,194,.46);           // karosszéria-sziluett (volt .48)
+  blob(128,256,72,170,.68);            // mag az autó alatt (volt .60: .31 effektiv, lebegett)
+  for(const sx of[46,210])blob(sx,256,15,176,.38); // sill-AO sávok (volt .42)
+  for(const wx of[54,202])for(const wy of[120,392])blob(wx,wy,30,52,.82); // kerékfoltok (volt .78)
   return new THREE.CanvasTexture(c);})();
 const contactMats=[];
 let contactOff=.5,contactStretch=1.22; // competitor2/05: nap-azimut szerinti eltolás/nyújtás
