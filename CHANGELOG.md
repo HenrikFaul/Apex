@@ -1,5 +1,27 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — Alacsony szegmensszámú primitívek ~4× háromszög
+
+- A sima felületek nem kockásodnak alacsony szegmensszám miatt:
+  közönségfej 6×4→12×8, kar 5→10, izzók 8×6→16×12 és 10×8→20×16,
+  beacon/pálmadió 10×8→20×16, ág 5→12, törzs 7→14, oszlop 10→20,
+  drón-/csatornagyűrű duplázott szegmens — draw-call és LOD
+  változatlan, szándékos flat elemek (piramistető, sátor) érintetlenek.
+- Teszt: screenshot Hungaroring/Monaco/Singapore előtte/utána + crop,
+  konzolhiba 0. Forrás-census külön: 2 909 689→3 785 629 /
+  1 947 500→2 261 004 / 2 145 740→2 535 028 tri; renderelt/frame
+  2 169 848 / 2 053 190 / 2 263 348 tri (low, 640×360).
+
+## 2026-12-20 — Fű-anyag: mélyebb zöld, erősebb kaszálási sáv
+
+- A fű nem lapos olíva többé: mélyebb zöld alap, erősebb kaszálási
+  kontraszt, nagyobb fűszál-csomók világos csúccsal, kevesebb száraz
+  folt, erősebb normál — minden pályán.
+- Teszt: screenshot Hungaroring/Monaco/Singapore előtte/utána + crop,
+  konzolhiba 0. Forrás-census külön (anyag-kör, változatlan):
+  2 917 433 / 1 947 500 / 2 145 740 tri; renderelt/frame
+  2 053 324 / 1 952 790 / 2 067 420 tri (low, 640×360).
+
 ## 2026-12-20 — Aszfalt-anyag: világosabb, zajmentes
 
 - Az aszfalt nem sötét, fehér pöttyös zaj többé: világosabb albedo,
@@ -631,9 +653,3 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - Screenshot-kapu Hungaroring/Monaco/Singapore előtte/utána, konzolhiba
   0; autó alatti sötét pixel Hungaroring 33,9→40,5%, Monaco
   14,0→18,9%, Singapore 33,5→34,0%.
-
-## 2026-12-20 — Fű + kavics-kifutó anyag (APEX-ITER-GRASS/GRASS2)
-- Fű: mélyebb zöld alap, erősebb kaszálási sáv, nagyobb világos
-  csúcsú fűszál-csomók, kevesebb száraz folt, erősebb normal.
-- Kavics-kifutó: barna földút-jelleg megszüntetve, hűvös szürke-bézs
-  kőszín, finomabb bump. Screenshot-kapu 3 pályán, konzolhiba 0.

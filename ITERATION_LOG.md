@@ -2112,34 +2112,71 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   szétterítés, hósapka láthatósága, fű-anyag részletessége.
 - Godot ág nem változott, újraexport nem kellett.
 
-## Iteráció 2026-12-20 12:20 CET — fű+kavics-kifutó anyag (kapu 3. pont)
-- Hiány: aranyórában a fű lapos olíva volt (subpixel fűszálak, halvány
-  kaszálási sáv), a crop pedig megmutatta, hogy a domináns talaj a
-  barna kavics-kifutó — földútnak látszott minden pályán.
-- Javítás (közös rendszer): APEX-ITER-GRASS (6 hunk: mélyebb zöld alap
-  #3e6027→#33591f, erősebb kaszálási sáv, nagyobb világos csúcsú
-  fűszál-csomók 150k→110k, kevesebb száraz/földfolt, normal 1,6→2,3)
-  + APEX-ITER-GRASS2 (4 hunk: kavics-alap #665a48→#63625c, kőszín
-  melegsége g·0,74→g·0,93 kékarány, bump 0,15→0,08).
-  Patch: hidden_files/iter-grass-apply.py (+GRASS2 inline).
-- Teszt: screenshot-kapu 640×360 low ugyanarról a start-nézőpontról
-  Hungaroring (zöld) / Monaco (városi) / Singapore (éjszakai)
-  előtte/utána/utána2: iter-grass-{before,after,after2}-*.png +
-  iter-grass-crop-compare.png. Konzolhiba/pageerror/failedReq 0/0/0
-  mindhárom körben. Kifutó-crop (450,150–635,260) átlagfény:
-  Hungaroring 110,0→114,6, Monaco 126,5→130,2, Singapore 78,7→79,6;
-  meleg pixel Monaco 78,3→52,6%. Crop: barna földút helyett szürke
-  kavics, zöldebb fűsáv a kerb mellett.
-- Geometria (külön jelentve, anyag-kör, geometria változatlan):
-  forrás-asset — játékosautó 233 759 → 935 036 tri (cél ≥2M/autó,
-  ~2,1× hiány); jelenet-census (low, start) Hungaroring 2 917 433,
-  Monaco 1 947 500, Singapore 2 145 740 tri (cél milliárdos
+## Iteráció 2026-12-20 ~11:12 CET — fű-anyag kontraszt/részlet (kapu 3. pont) [utólag naplózva]
+- Hiány: aranyórában a fű lapos olíva, 150k apró fűszál subpixel,
+  kaszálási sáv alig látszott, száraz sárga foltok mosták ki.
+- Javítás (közös rendszer, minden pálya): APEX-ITER-GRASS (6 hunk) —
+  mélyebb zöld alap (#3e6027→#33591f), erősebb kaszálási sáv, nagyobb
+  fűszál-csomók világos csúccsal (110k, 1,9–3,2 px széles), kevesebb
+  száraz/földfolt, erősebb normal (1,6→2,3). Patch:
+  hidden_files/iter-grass-apply.py.
+- Teszt: screenshot-kapu 640×360 low Hungaroring/Monaco/Singapore
+  előtte/utána (after+after2): iter-grass-{before,after,after2}-*.png
+  + iter-grass-crop-compare.png. Konzolhiba/pageerror/failedReq 0/0/0.
+  Crop-értékelés őszintén: a fűsáv zöldebb/telítettebb, kaszálási
+  kontraszt enyhén jobban olvasható — szerény, nem drámai javulás.
+- Geometria (külön jelentve, anyag-kör, változatlan): forrás-asset —
+  játékosautó 233 759 → 935 036 tri (cél ≥2M/autó, ~2,1× hiány);
+  jelenet-census (low, start) Hungaroring 2 917 433 / Monaco
+  1 947 500 / Singapore 2 145 740 tri (cél milliárdos
   forrás-assetkönyvtár — nagyságrendekkel alatta). Renderelt
   tri/frame (low, 640×360, pixelRatio 1): 2 053 324/411 draw,
   1 952 790/534, 2 067 420/588.
 - Őszinte pontozás (10-es): növényzet 7, fény/árnyék 6,5,
-  anyagok 6,5, mezőny/kamera 6, HUD 6, geometria-sűrűség 4.
+  anyagok 6,5 (fű szerény javulás, pont nem nő), mezőny/kamera 6,
+  HUD 6, geometria-sűrűség 4. Nem "cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10), HUD #h-gap
+  csonkolás, boot-blokk szétterítés, hósapka láthatósága.
+- Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 ~12:24 CET — alacsony szegmensszámú primitívek ~4× tri (kapu 6. pont)
+- Hiány: sima felületek kockásodása alacsony szegmensszám miatt
+  (közönségfej Sphere 6×4, izzók 8×6/10×8, ág 5, oszlop 10 szegmens).
+- Audit: szándékos elemek kihagyva — Cone(4,2,4) piramistető és
+  Cone(1,1,4) sátor (flatShading), LOD-gyártók (Cylinder rt,rb,h,6
+  trunkLo; Sphere r,8,6 lampHeads/palmNuts LOD), jitterGeo lomb.
+- Javítás (közös rendszer, minden pálya): APEX-ITER-GEOSEG, 12 típus /
+  20 előfordulás, szegmensszám duplázva ≈4× tri, draw-call/instancing/
+  LOD változatlan: közönségfej 6×4→12×8, kar 5→10, izzó/drófény
+  8×6→16×12, izzó/sárkánynódusz/vonatlámpa/beacon/pálmadió
+  10×8→20×16, hungaro ág 5→12, törzs 7→14, jelző-/billboard-oszlop
+  10→20, dróngyűrű Torus 5×16→10×32, csatornagyűrű 4×14→8×28.
+  Patch: hidden_files/iter-geoseg-apply.py, harness iter-geoseg.mjs.
+- Teszt: node --check OK; screenshot-kapu 640×360 low ugyanarról a
+  start-nézőpontról Hungaroring/Monaco/Singapore előtte/utána:
+  iter-geoseg-{before,after}-*.png + iter-geoseg-crop-compare.png.
+  Konzolhiba/pageerror/failedReq 0/0/0 mindkét körben. Őszintén: az
+  érintett elemek (közönség, izzók) a start-nézőpontból 640×360-on
+  nem látszanak, a pixel-diff főleg HUD-rádió fade-időzítés —
+  vizuális javulást nem állítunk, a bizonyíték a census; közeli
+  nézőpontos ellenőrzés még hátravan.
+- Geometria (külön jelentve): forrás-asset — játékosautó 233 759 →
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census (low, start)
+  Hungaroring 2 909 689→3 785 629 (+875 940, +30%), Monaco
+  1 588 163→2 261 004 (a before-kör censusában pályaváltási maradvány
+  miatt alacsony érték; a fű-kör 1 947 500-as bázisához képest
+  +313 504), Singapore 2 145 740→2 535 028 (+389 288) tri (cél
+  milliárdos forrás-assetkönyvtár — továbbra is nagyságrendekkel
+  alatta). Renderelt tri/frame (low, 640×360, pixelRatio 1):
+  Hungaroring 2 068 652→2 169 848 (+4,9%)/430→430 draw, Monaco
+  1 231 160→2 053 190 (maradvány-zaj)/421→489 draw, Singapore
+  2 067 420→2 263 348 (+9,5%)/545→545 draw.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 6,5, anyagok 6,5,
+  mezőny/kamera 6, HUD 6, geometria-sűrűség 4 (census nőtt, de a
+  céltól nagyságrendekre, start-nézőpontból nem látható).
   Nem "cinematic kész".
-- Következő legnagyobb hiány: geometria-sűrűség (4/10), boot-blokk
-  szétterítés, hósapka láthatósága, égbolt/felhő lapossága.
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) közeli
+  ellenőrzéssel (közönség/izzó close-up), HUD #h-gap csonkolás
+  (clipCount 1 minden pályán), boot-blokk szétterítés, hósapka
+  láthatósága.
 - Godot ág nem változott, újraexport nem kellett.
