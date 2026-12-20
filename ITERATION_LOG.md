@@ -2010,3 +2010,34 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Következő legnagyobb hiány: fenyő-kártyaréteg (needle card hiányzik),
   boot-blokk szétterítés, geometria-sűrűség (4/10).
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 10:37 CET — fenyő tűlevél-kártyaréteg (kapu 1. pont)
+- Hiány: a lombos/nyárfa/bokor alfa-kártyát kapott, a fenyő csak 5 tömör
+  needleTex-kúp volt — sima kúp-sziluett minden természeti pályán.
+- Javítás (közös rendszer): APEX-ITER-NEEDLE(+2/3/4 finomítás crop-
+  bizonyíték alapján) — új needleCardTex (vékony tűlevelek, coverage
+  0,68), hajlított ágkártya-geometria, radiális droop-elhelyezés a kúp
+  helyi sugarához igazítva (rr = sx*(0,5+fy)*0,78–0,96), tier-LOD
+  14/8/2 kártya/réteg × TD, csúcsréteg (li=4) kártya nélkül (az lógott
+  ki az égbe lebegő darabként), li=3 fél sűrűség. Monaco/Singapore
+  városi pályán nincs nature-rendszer, ott geometria változatlan.
+  Patch: hidden_files/iter-needle{,2,3,4}-apply.py.
+- Teszt: node --check OK; screenshot-kapu 640×360 low ugyanarról a
+  start-nézőpontról Hungaroring (zöld) / Monaco (városi) / Singapore
+  (éjszakai) előtte/utána: iter-needle-{before,after,after2,after3,
+  after4}-*.png + iter-needle-crop-compare4.png. Konzolhiba/pageerror/
+  failedReq 0/0/0 minden körben. Első változat lebegő kártyadarabjait
+  a crop mutatta ki, 3 finomító kör kellett; végül a fenyő-sziluett
+  ágrendszerszerű, ég-darabok eltűntek.
+- Geometria (külön jelentve): forrás-asset — játékosautó 233 759 →
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census (low, start)
+  Hungaroring 2 907 805→2 917 433 (+9 628), Monaco 1 947 500,
+  Singapore 2 145 740 tri (cél milliárdos forrás-assetkönyvtár —
+  nagyságrendekkel alatta). Renderelt tri/frame (low, 640×360,
+  pixelRatio 1): 2 041 036→2 050 664/411 draw, 1 951 476/533,
+  2 067 420/588.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 6,5, anyagok 6,
+  mezőny/kamera 6, HUD 6, geometria-sűrűség 4. Nem "cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10), boot-blokk
+  szétterítés, havas fenyők (snowPines) kártyarétege hiányzik.
+- Godot ág nem változott, újraexport nem kellett.

@@ -1,5 +1,16 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — Fenyő tűlevél-kártyaréteg
+
+- A fenyő nem sima kúp többé: minden kúp-réteg peremére hajlított,
+  lehajló tűlevél-kártyák kerülnek (saját needleCardTex, tier-LOD
+  14/8/2 kártya/réteg), a kúp helyi sugarához igazítva, csúcsréteg
+  nélkül — a sziluett ágrendszerszerű.
+- Teszt: screenshot Hungaroring/Monaco/Singapore előtte/utána +
+  crop-összevetés, konzolhiba 0. Forrás-census külön: Hungaroring
+  2 907 805→2 917 433, Monaco 1 947 500, Singapore 2 145 740 tri;
+  renderelt/frame 2 050 664 / 1 951 476 / 2 067 420 tri (low, 640×360).
+
 ## 2026-12-20 — Lombkorona alfa-rétegzés
 
 - A lomb nem tömör blob többé: sötétebb mag (kind-alapú fényerő,

@@ -6542,6 +6542,8 @@ const blossomTex=foliageTexture(0x5a41,"blossom",
   {leafLen:4.2,base:0.55});                            // sakura
 const hedgeTex=foliageTexture(0xbe46,"hedge");         // sövény
 const leafCardTex=foliageTexture(0xca2d,"card");       // lombkártya
+const needleCardTex=foliageTexture(0x9eec,"card",
+  {leafLen:3.0,aspect:0.20,base:0.30,hi:0.85,coverage:0.68,alphaTest:0.30}); // APEX-ITER-NEEDLE3
 const tuftTex=foliageTexture(0x7f7,"tuft");            // aljnövényzet
 /* =====================================================================
    APEX Motorsport — polished60 / 06: NÖVÉNYZET BLENDING
@@ -25657,7 +25659,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
       const layers=[[2.15,3.4,3.1],[1.78,3.0,4.55],[1.42,2.7,5.9],[1.05,2.4,7.15],[.68,2.0,8.3]];
       layers.forEach((L,li)=>{
         pineLayers.push({x:sp.x+(tr()-.5)*.5*sp.s,y:sp.y+L[2]*sp.s,z:sp.z+(tr()-.5)*.5*sp.s,
-          sx:L[0]*sp.s,sy:L[1]*sp.s,rot:tr()*6.28,tier:sp.tier,
+          sx:L[0]*sp.s,sy:L[1]*sp.s,rot:tr()*6.28,tier:sp.tier,li2:li, /* APEX-ITER-NEEDLE4 */
           h:.325+tr()*.05,sat:.42+tr()*.2,li:.10+tr()*.09+(li*.018)});});
     }else if(sp.type==="poplar"){
       poplars.push({x:sp.x,y:sp.y+4.9*sp.s,z:sp.z,sx:1.15*sp.s,sy:3.3*sp.s,rot:sp.rot,tier:sp.tier,
@@ -25730,6 +25732,33 @@ function ridgeRing(radius,baseH,varH,color,seed){
     /* APEX-ITER-CANOPY: surubb/nagyobb kartyareteg */
     addCards(blobsNear,Math.round(18*TD),1.30);addCards(blobsMid,Math.round(9*TD),1.18);addCards(blobsFar,Math.round(4*TD),1.05);
     addCards(poplars,Math.round(12*TD),1.15);addCards(bushes,Math.round(10*TD),1.20);
+    /* APEX-ITER-NEEDLE: fenyő tűlevél-kártyák. A kúp-réteg alsó peremére
+       radiálisan, kifelé lehajolva (droop) ülnek, így a sziluett nem
+       sima kúp, hanem ágrendszer. Tier-LOD: 14/8/4 kártya rétegenként. */
+    const needleSpots=[];
+    for(const b of pineLayers){
+      if(b.li2>=4)continue; /* APEX-ITER-NEEDLE4 csúcsréteg kártya nélkül */
+      const per=Math.round((b.tier===0?14:b.tier===1?8:2)*TD*(b.li2===3?.5:1));
+      for(let k=0;k<per;k++){
+        const a=tr()*6.28,fy=.22+tr()*.26; /* APEX-ITER-NEEDLE3 */
+        const rr=b.sx*(.5+fy)*(.78+tr()*.18);
+        needleSpots.push({x:b.x+Math.cos(a)*rr,
+          y:b.y-b.sy*fy,z:b.z+Math.sin(a)*rr,
+          s:b.sx*(.42+tr()*.24),rot:Math.PI/2-a,tilt:.38+tr()*.30,
+          h:b.h,sat:b.sat*.95,li:Math.min(.30,b.li+.03)});}}
+    const needleGeo=new THREE.PlaneGeometry(1,1,3,1);
+    {const np=needleGeo.attributes.position;
+     for(let i=0;i<np.count;i++){const px=np.getX(i);
+       np.setZ(i,Math.pow(px+.5,2)*.26);} /* APEX-ITER-NEEDLE hajlított ágkártya */
+     needleGeo.computeVertexNormals();}
+    chunkedInst(needleGeo,foliageMat(needleCardTex,.97,0,"card"),needleSpots,
+      (c,i,m)=>{dummy.position.set(c.x,c.y,c.z);
+        dummy.rotation.order="YXZ";dummy.rotation.set(c.tilt,c.rot,0);
+        dummy.scale.set(c.s,c.s*.62,1);
+        dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
+        m.setColorAt(i,col.setHSL(c.h,c.sat,c.li));},
+      {shadow:false,pad:9,cell:340,name:"canopyCards"});
+    dummy.rotation.order="XYZ";envStats.needleCards=needleSpots.length;
     chunkedInst(new THREE.PlaneGeometry(1,1,2,2),foliageMat(leafCardTex,.97,0,"card"),cardSpots,
       (c,i,m)=>{dummy.position.set(c.x,c.y,c.z);
         dummy.rotation.set(c.tilt,c.rot,c.tilt*.6);dummy.scale.set(c.s,c.s*.82,1);
