@@ -1892,3 +1892,83 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   éjjel (floodlight spot/pool szín és erősség), boot-blokk
   szétterítés, lombkorona alfa-rétegzés.
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 05:58 CET — éjszakai reflektor hidegfehér (kapu 2. pont)
+- Hiány: Singapore éjjel meleg/barna mosás. Fontos mérés-tanulság: a
+  screenshot-kapu eddig a 2,4 s-os preset-blend elején készült (rAF
+  kikapcsolva, step() nem hív GI-update-et), ezért golden-preset
+  látszott éjjel is. Most __apex.lightGI teszt-hook + update(3) a
+  kapuban: blend befejezve mérünk. Blend után is meleg volt:
+  barna pixelarány 6,76%, képátlag (93,92,89), útcrop (41,46,52).
+- Okok: singapore-night/night env-lobe meleg fehér (0xfff0d8 i=14,
+  0xffe6c0 i=12, 0xffc46b i=9), meleg fill/bounce/neonA, legacy
+  éj-branch (fill 0xffc46b, út rough 0,24/env 1,15, exposure 1,68),
+  reflektor pool/cone additív meleg (0xffdf9e op 0,07), meleg
+  fényszóró/kúp/halo/csík.
+- Javítás (közös rendszer, minden éjszakai pálya): APEX-ITER-FLOOD
+  (19 hunk) + FLOOD2 (8) + FLOOD3 fényerő-vissza: hidegfehér lobe
+  (0xeaf2ff i=12,5 / 0xdceaff i=11 / 0xcfdce8 i=7), SG exposure
+  1,46→1,56, út rough 0,38→0,46 env 0,90→0,70, fill/bounce/neonA
+  hidegebb, legacy éj = preset-értékek, pool op 0,07→0,045
+  hideg színnel, lámpafej/halo/csík/fényszóró hidegfehér.
+  Patch: hidden_files/iter-flood-apply.py + iter-flood2-apply.py.
+- Teszt: node --check OK; screenshot-kapu 640×360 low, blend
+  befejezve, Hungaroring (zöld) / Monaco (városi) / Singapore
+  (éjszakai): iter-flood-before2-singapore.png (régi kód),
+  iter-flood-after4-*.png, after5-singapore (fényerő-finomítás).
+  Konzolhiba/pageerror/failedReq 0/0/0. Singapore barna pixelarány
+  6,76→3,13%, képátlag (93,92,89)→(82,90,100), útcrop
+  (41,46,52)→(37,46,58): kékesszürke floodlit-út, meleg akcentus
+  az épületeken/neonon maradt. Golden pályák változatlanok
+  (szándékos).
+- Geometria (külön jelentve, fény-kör, változatlan): forrás-asset —
+  játékosautó 233 759 → 935 036 tri (cél ≥2M/autó, ~2,1× hiány);
+  jelenet-census (low, start, after4) Hungaroring 2 916 389 /
+  Monaco 1 947 548 / Singapore 2 308 892 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta). Renderelt
+  tri/frame (low, 640×360, pixelRatio 1): 2 059 800/577 draw,
+  1 949 154/577, 2 269 152/627.
+- Őszinte pontozás (10-es): növényzet 6,5, fény/árnyék 5,5→6,
+  anyagok 6, mezőny/kamera 6, HUD 6, geometria-sűrűség 4.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: lombkorona alfa-rétegzés (blob-alap
+  még), kontaktárnyék-erősség, boot-blokk szétterítés.
+- Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-20 07:28 CET — lombkorona alfa-rétegzés (kapu 1. pont)
+- Hiány (screenshot): a lomb tömör blob-mag volt, a kártyaréteg nem törte
+  a sziluettet; Singapore planter-bokrai lime-zölden világítottak éjjel
+  (lime-pixelarány 2,69%, zöld-átlag RGB (96,150,103)). Okok: foliageMat
+  minden kindra 1,38× fényerő; planter-tint li 0,40–0,60 és akác
+  li 0,68–0,86 (fa-rendszer: 0,09–0,21); kártya csak 10/5/3 blobonként
+  (near/mid/far, TD-súlyozva), maggal azonos tónusban.
+- Javítás (közös rendszer, minden pálya): APEX-ITER-CANOPY (5 hunk) —
+  kind-alapú fényerő (blob-mag 1,10, needle 1,08, hedge 1,12, kártya
+  1,44, tuft 1,24), blobFill mag-tint li×0,8, kártya 18/9/4 + nyárfa 12
+  + bokor 10 blobonként, méret near 1,12→1,30, elhelyezés rr 0,86–1,22
+  (sziluett-törés), kártyahegy li +0,11 (cap 0,40). CANOPY2 (3 hunk):
+  planter li 0,17–0,28, akác li 0,30–0,42, graffiti-cserje paletta
+  sötétítve. Patch: hidden_files/iter-canopy-apply.py +
+  iter-canopy2-apply.py.
+- Teszt: screenshot-kapu 640×360 low ugyanarról a start-nézőpontról
+  Hungaroring (zöld) / Monaco (városi) / Singapore (éjszakai)
+  előtte/utána: iter-canopy-{before,after,after2}-*.png.
+  Konzolhiba/pageerror/failedReq 0/0/0 minden körben. Singapore
+  lime-pixel 2,69→2,38→1,81%, zöld-átlag (96,150,103)→(57,105,68):
+  sötét éjszakai bokor, nem neon. Hungaroring: sötétebb mag,
+  világosabb kártyahegyek, tört sziluett; zöld-pixel 3,13→2,45%
+  (kevesebb lapos zöld felület). Monaco gyakorlatilag változatlan.
+- Geometria (külön jelentve): forrás-asset — játékosautó 233 759 →
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census (low, start)
+  Hungaroring 2 916 389→2 934 713 (+18 324, +9 158 kártya-példány),
+  Monaco 1 622 883, Singapore 2 308 892 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta). Renderelt
+  tri/frame (low, 640×360, pixelRatio 1): 2 059 800→2 078 124/581
+  draw, 1 235 732/635, 2 269 152/627.
+- Őszinte pontozás (10-es): növényzet 6,5→7, fény/árnyék 6,
+  anyagok 6, mezőny/kamera 6, HUD 6, geometria-sűrűség 4.
+  Nem "cinematic kész".
+- Következő legnagyobb hiány: kontaktárnyék-erősség az autók alatt /
+  boot-blokk szétterítés, fenyő-kártyaréteg (needle card hiányzik),
+  geometria-sűrűség (4/10).
+- Godot ág nem változott, újraexport nem kellett.

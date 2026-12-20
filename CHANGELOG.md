@@ -1,5 +1,29 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-20 — Lombkorona alfa-rétegzés
+
+- A lomb nem tömör blob többé: sötétebb mag (kind-alapú fényerő,
+  blob 1,10×), sűrűbb és nagyobb alfa-kártyaréteg világosabb
+  hegyekkel (near 10→18 kártya/blob), sziluettet törő elhelyezéssel.
+- Városi planter-bokrok és akácok tintje normalizálva: Singapore
+  éjjel nem lime-zöld a bokor (lime-pixel 2,69→1,81%).
+- Teszt: screenshot Hungaroring/Monaco/Singapore előtte/utána,
+  konzolhiba 0. Forrás-census külön: 2 934 713 / 1 622 883 /
+  2 308 892 tri; renderelt/frame 2 078 124 / 1 235 732 /
+  2 269 152 tri (low, 640×360).
+
+## 2026-12-20 — Éjszakai reflektor hidegfehér
+
+- Singapore és minden éjszakai pálya meleg/barna mosása megszűnt:
+  hidegfehér floodlight env-lobe-ok, hidegebb fill/bounce, szárazabb
+  éjszakai aszfalt (rough 0,46, env 0,70), hideg fényfolt/kúp/halo
+  és fényszóró. A screenshot-kapu most befejezett preset-blenddel mér
+  (__apex.lightGI hook), nem a golden→éj átmenet elején.
+- Teszt: screenshot Hungaroring/Monaco/Singapore, konzolhiba 0;
+  Singapore barna pixelarány 6,76→3,13%, útcrop (41,46,52)→(37,46,58).
+  Forrás-census külön: 2 916 389 / 1 947 548 / 2 308 892 tri;
+  renderelt/frame 2 059 800 / 1 949 154 / 2 269 152 tri (low, 640×360).
+
 ## 2026-12-20 — Éjszakai talaj/út hidegebb tónus
 
 - Időjárás-tint a talajanyagokra is (kavics, fű-apron, beton, világos
