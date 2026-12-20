@@ -29083,15 +29083,16 @@ const shadowTex=(()=>{const c=document.createElement("canvas");c.width=256;c.hei
     g.addColorStop(0,"rgba(0,0,0,"+a+")");g.addColorStop(.52,"rgba(0,0,0,"+(a*.70)+")");g.addColorStop(.82,"rgba(0,0,0,"+(a*.26)+")"); /* APEX-ITER-CONTACT2 lagy perem */
     g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;
     x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore();};
-  blob(128,256,102,212,.20); /* APEX-ITER-CONTACT2 margó */           // APEX-ITER-CONTACT: környezeti AO-udvar
-  blob(128,256,90,194,.46);           // karosszéria-sziluett (volt .48)
-  blob(128,256,72,170,.68);            // mag az autó alatt (volt .60: .31 effektiv, lebegett)
-  for(const sx of[46,210])blob(sx,256,15,176,.38); // sill-AO sávok (volt .42)
-  for(const wx of[54,202])for(const wy of[120,392])blob(wx,wy,30,52,.82); // kerékfoltok (volt .78)
+  blob(128,256,102,212,.08); /* APEX-ITER-CONTACT2d */ /* APEX-ITER-CONTACT2 margó */           // APEX-ITER-CONTACT: környezeti AO-udvar
+  blob(128,256,90,194,.18);           // karosszéria-sziluett (volt .48)
+  blob(128,256,72,170,.32);            // mag az autó alatt (volt .60: .31 effektiv, lebegett)
+  for(const sx of[46,210])blob(sx,256,15,176,.14); // sill-AO sávok (volt .42)
+  for(const wx of[54,202])for(const wy of[120,392])blob(wx,wy,30,52,.45); // kerékfoltok (volt .78)
   return new THREE.CanvasTexture(c);})();
 const contactMats=[];
 let contactOff=.5,contactStretch=1.22; // competitor2/05: nap-azimut szerinti eltolás/nyújtás
 function placeContact(v,heading){const c=v&&v.contact;if(!c)return;
+  c.material.opacity=(typeof apexSSAO!=="undefined"&&apexSSAO)?apexSSAO.contactOpacity(cfg.weather):(cfg.weather==="golden"?.70:cfg.weather==="rain"?.40:.60); /* APEX-ITER-CONTACT2c */
   const d=skyUni.sunDir.value,il=1/Math.max(Math.hypot(d.x,d.z),.001);
   const wx=-d.x*il*contactOff,wz=-d.z*il*contactOff;
   const fx=-Math.sin(heading),fz=-Math.cos(heading),rx=Math.cos(heading),rz=-Math.sin(heading);
@@ -31468,7 +31469,11 @@ async function fetchModelBuffer(relPath,manifestKey,label,silent){
   if(cache){
     try{
       const hit=await cache.match(_heapCacheKey(relPath,manifestKey)); /* APEX-HEAP-DISPOSE */
-      if(hit){_fetchCachedKeys.add(manifestKey);return await hit.arrayBuffer();}
+      if(hit){const b=await hit.arrayBuffer();
+        /* APEX-P0-LOAD2 korrupt/csonka cache validalas: GLB magic+meret, kulonben evict */
+        const ok=b.byteLength>20&&new Uint8Array(b,0,4).join(",")==="103,108,84,70";
+        if(ok){_fetchCachedKeys.add(manifestKey);return b;}
+        await cache.delete(_heapCacheKey(relPath,manifestKey));}
     }catch(e){/* cache hiba: hálózati út */}
   }
   let buf=null;
@@ -31482,10 +31487,13 @@ async function fetchModelBuffer(relPath,manifestKey,label,silent){
     if(!_chunkManifest){
       const mr=await fetchRetry("assets/chunks/manifest.json",10000,3); /* APEX-P0-LOAD */
       if(!mr.ok)throw new Error("MISSING_ASSET_ERROR: "+label+" nem található sem fájlként ("+relPath+"), sem chunk-manifestben.");
-      _chunkManifest=await mr.json();
-      if(_chunkManifest.parts){const models={};
-        for(const part of _chunkManifest.parts){const pr=await fetchRetry("assets/chunks/"+part,10000,3);const pj=await pr.json();Object.assign(models,pj.models);} /* APEX-P0-LOAD */
-        _chunkManifest.models=models;}
+      const _cm=await mr.json(); /* APEX-P0-LOAD2 tranzakcios: csak teljes siker utan cache */
+      if(_cm.parts){const models={};
+        for(const part of _cm.parts){const pr=await fetchRetry("assets/chunks/"+part,10000,3);
+          if(!pr.ok)throw new Error("manifest resz hiba: "+part+" HTTP "+pr.status);
+          const pj=await pr.json();Object.assign(models,pj.models);}
+        _cm.models=models;}
+      _chunkManifest=_cm;
     }
     const entry=_chunkManifest.models[manifestKey];
     if(!entry)throw new Error("MISSING_ASSET_ERROR: "+label+" nincs a chunk-manifestben ("+manifestKey+").");
@@ -31500,6 +31508,7 @@ async function fetchModelBuffer(relPath,manifestKey,label,silent){
         const cr=await limitedFetch(_org?_org.url+"/"+_cp:_cp);
         if(!cr.ok)throw new Error("MISSING_ASSET_ERROR: chunk hiányzik: "+entry.chunks[i]);
         const part=new Uint8Array(await cr.arrayBuffer());
+        if(i*chunkSize+part.length>out.length)throw new Error("chunk meret hiba: "+entry.chunks[i]); /* APEX-P0-LOAD2 */
         out.set(part,i*chunkSize);
         doneChunks++;
         if(!silent)glbProgress(Math.min(doneChunks/entry.chunks.length,1)*.5,
