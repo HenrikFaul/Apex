@@ -1,5 +1,23 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-21 — Rajt-/pit-komplexum draw-vágás low/mobilon
+
+- APEX-ITER-STARTDRAW: pit-hall és irányítótorony-kabin
+  anyag-tömbös doboza 6 csoport helyett 3 (index-átrendezés
+  anyag szerint, pixel-azonos), rajtgantry 5 lámpája egy merged
+  mesh közös anyaggal (floodHeads index-szerződés megőrizve).
+  Minden pálya, desktop nem-low érintetlen. Kill: ?nostartdraw=1.
+  A kerék rim+tyre merge elvetve: fém felni vs matt textúrás
+  gumi egy anyaggal anyagromlást okozna a játékosautón.
+- Teszt: screenshot Hungaroring/Miami/Singapore előtte/utána,
+  konzolhiba 0. Hungaroring azonos census mellett draw 249→242,
+  renderelt tri változatlan 1 104 467, changedPx 0,00%;
+  kill-switch A/B 249 vs 242. Miami/Singapore AI-pool eltért,
+  headline nem összevethető (unnamed draw Miami 28→20).
+  Forrás-census külön: 2 547 251 / 2 370 724 / 2 616 493 tri;
+  renderelt/frame 1 104 467/242, 1 575 753/285, 1 099 852/257
+  tri/draw (low, 640×360).
+
 ## 2026-12-20 — Cockpit-belső GLB meshek csak cockpit nézetben low/mobilon
 
 - Diagnózis: a játékosautó 21 Object_# draw-jából 7 cockpit-belső

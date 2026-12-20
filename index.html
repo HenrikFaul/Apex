@@ -27748,6 +27748,44 @@ function buildHenrisTower(gen,trackId){
     envStats.henrisTower={track:trackId,error:String(e&&e.message||e)};});
 }
 
+/* APEX-ITER-STARTDRAW: rajt-/pit-komplexum draw-vagas (low/mobil).
+   Anyag-tombos doboz (pit-hall, toronykabin) 6 csoportja csak 3
+   kulonbozo anyagot hasznal: az index anyag szerint atrendezve
+   3 csoport = 3 draw, pixel-azonos (vertex/anyag valtozatlan).
+   Kill: ?nostartdraw=1 */
+function _apexStartDrawOn(){
+  return !/[?&]nostartdraw=1/.test(
+    (typeof location!=="undefined"&&location.search)||"")&&
+    typeof _envDrawMob==="function"&&_envDrawMob();}
+function apexRegroupBoxMats(mesh){
+  if(!_apexStartDrawOn()||!mesh||!Array.isArray(mesh.material))return mesh;
+  const geo=mesh.geometry;
+  if(!geo||!geo.index||!geo.groups||geo.groups.length<2)return mesh;
+  const idx=geo.index.array;
+  let covered=0;for(const g of geo.groups)covered+=g.count;
+  if(covered!==idx.length)return mesh;
+  const mats=[],seen=new Map();
+  for(const m of mesh.material)
+    if(!seen.has(m)){seen.set(m,mats.length);mats.push(m);}
+  if(mats.length>=mesh.material.length)return mesh;
+  const out=new idx.constructor(idx.length),groups=[];
+  let off=0;
+  for(const m of mats){
+    const start=off;
+    for(const g of geo.groups){
+      if(mesh.material[g.materialIndex]!==m)continue;
+      out.set(idx.subarray(g.start,g.start+g.count),off);
+      off+=g.count;}
+    groups.push({start:start,count:off-start,
+      materialIndex:seen.get(m)});}
+  geo.setIndex(new THREE.BufferAttribute(out,1));
+  geo.groups=groups;mesh.material=mats;
+  if(typeof window!=="undefined"){
+    const agg=window.__apexStartDraw||
+      (window.__apexStartDraw={regrouped:0,groupsBefore:0,
+        groupsAfter:0,lampsMerged:0});
+    agg.regrouped++;agg.groupsBefore+=6;agg.groupsAfter+=mats.length;}
+  return mesh;}
 async function buildEnvironment(){ /* APEX-NEXT9 async */
   const _gen=++_envBuildGen;
   perf29ResetChunks();perf29ForceShadow(); // sprint40/29
@@ -28706,8 +28744,9 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
     const s=ex.canvas.width/w;ex.fillStyle="#ff8a7a";
     ex.fillRect(0,(h-52*v)*s,w*s,52*v*s);});
   const pitSide=skinMat(facadeSkin(90210,{w:512,h:512,lit:.5,rows:4,cols:5}),.8);
-  const hall=new THREE.Mesh(new THREE.BoxGeometry(96,13,15),
-    [pitSide,pitSide,_roofMat,_roofMat,skinMat(pitFront,.9),pitSide]);
+  const hall=apexRegroupBoxMats(new THREE.Mesh(
+    new THREE.BoxGeometry(96,13,15),
+    [pitSide,pitSide,_roofMat,_roofMat,skinMat(pitFront,.9),pitSide]));
   hall.position.y=6.5;hall.castShadow=hall.receiveShadow=true;bld.add(hall);
   const bldRoof=new THREE.Mesh(new THREE.BoxGeometry(98,.5,17),
     darkMetalMat);
@@ -28734,8 +28773,9 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
     ex.fillText("APEX",w/2,214*v);ex.restore();});
   const cabSide=skinMat(facadeSkin(90212,{w:512,h:256,lit:.4,rows:2,cols:4}),.7);
   const cabMat=skinMat(cabFront,.9);
-  const cab=new THREE.Mesh(new THREE.BoxGeometry(10,4.6,10),
-    [cabSide,cabSide,_roofMat,_roofMat,cabMat,cabMat]);
+  const cab=apexRegroupBoxMats(new THREE.Mesh(
+    new THREE.BoxGeometry(10,4.6,10),
+    [cabSide,cabSide,_roofMat,_roofMat,cabMat,cabMat]));
   cab.position.y=23.2;cab.castShadow=true;tower.add(cab);
   const tRoof=new THREE.Mesh(new THREE.BoxGeometry(11,.4,11),
     new THREE.MeshStandardMaterial({color:0xc8102e,roughness:.6}));
@@ -28753,9 +28793,38 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
   const sign=new THREE.Mesh(new THREE.PlaneGeometry(ROAD_W+4,1.35),
     new THREE.MeshStandardMaterial({map:gantryTex,emissive:0xffffff,emissiveMap:gantryTex,emissiveIntensity:.5,side:THREE.DoubleSide}));
   sign.position.set(0,8.4,-.45);sign.rotation.y=Math.PI;gantry.add(sign);
-  for(let i=0;i<5;i++){const lamp=new THREE.Mesh(new THREE.SphereGeometry(.21,20,14),
-    new THREE.MeshStandardMaterial({color:0x220000,emissive:0xff2211,emissiveIntensity:0}));
-    lamp.position.set(-1.6+i*.8,7.35,.45);gantry.add(lamp);floodHeads.push(lamp);}
+  /* APEX-ITER-STARTDRAW: az 5 rajt lampa mindig egyutt kapcsol
+     (countdown slice(0,5) 3.4 -> 0, applyWeather i>=5 kihagyja),
+     ezert low/mobilon egy merged mesh kozos anyaggal; a
+     floodHeads index-szerzodes miatt ugyanaz a mesh kerul be 5x.
+     Kill: ?nostartdraw=1 */
+  if(_apexStartDrawOn()&&typeof mergeGeometries==="function"){
+    const _lg=[];
+    for(let i=0;i<5;i++){
+      const _g=new THREE.SphereGeometry(.21,20,14);
+      _g.translate(-1.6+i*.8,7.35,.45);_lg.push(_g);}
+    const _merged=mergeGeometries(_lg,false);
+    if(_merged){
+      const lamp=new THREE.Mesh(_merged,
+        new THREE.MeshStandardMaterial({color:0x220000,
+          emissive:0xff2211,emissiveIntensity:0}));
+      lamp.name="gantryLampsMerged";gantry.add(lamp);
+      for(let i=0;i<5;i++)floodHeads.push(lamp);
+      if(typeof window!=="undefined"){
+        const agg=window.__apexStartDraw||
+          (window.__apexStartDraw={regrouped:0,groupsBefore:0,
+            groupsAfter:0,lampsMerged:0});
+        agg.lampsMerged=5;}
+    }else{
+      for(let i=0;i<5;i++){const lamp=new THREE.Mesh(new THREE.SphereGeometry(.21,20,14),
+        new THREE.MeshStandardMaterial({color:0x220000,emissive:0xff2211,emissiveIntensity:0}));
+        lamp.position.set(-1.6+i*.8,7.35,.45);gantry.add(lamp);floodHeads.push(lamp);}
+    }
+  }else{
+    for(let i=0;i<5;i++){const lamp=new THREE.Mesh(new THREE.SphereGeometry(.21,20,14),
+      new THREE.MeshStandardMaterial({color:0x220000,emissive:0xff2211,emissiveIntensity:0}));
+      lamp.position.set(-1.6+i*.8,7.35,.45);gantry.add(lamp);floodHeads.push(lamp);}
+  }
   gantry.position.copy(g0.pos);gantry.rotation.y=Math.atan2(g0.tan.x,g0.tan.z);envGroup.add(gantry);
   // Reflektoroszlopok
   /* APEX-ITER-FLOODINST: 16 fej + 16 feny-kup + 16 fenyfolt eddig

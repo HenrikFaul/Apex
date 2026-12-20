@@ -3048,3 +3048,53 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   (unnamed) env Hungaroring 76 mesh/81 draw; Miami draw
   pool-függően újra 300 fölé mehet.
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-21 00:xx CET — rajt-/pit-komplexum draw-vágás (kapu 6. pont / draw)
+- Diagnózis (iter-unnamed4-diag + iter-startdraw before, 640×360
+  low): a logban jelölt kerék rim+tyre merge a játékosautón nem
+  biztonságos — rim fém (metal 1, rough 0,3, nomap, szín 505050),
+  tyre matt textúrás (rough 0,96, map); egy anyaggal valamelyik
+  romlik (fém felni mattá / gumi fémessé, textúravesztés). Ezért
+  az (unnamed) env-maradékból a minden pályán megépülő közös
+  rajt-/pit-komplexum a cél: pit-hall BoxGeometry 6 anyagcsoport,
+  de csak 3 különböző anyag (pitSide×3, roof×2, pitFront×1);
+  irányítótorony-kabin 6 csoport / 3 anyag; rajtgantry 5 lámpa
+  külön mesh+anyag (floodHeads[0..4]), pedig mindig együtt
+  kapcsolnak (countdown slice(0,5) 3,4→0, applyWeather i>=5).
+- Javítás (közös rendszer, minden pálya, low/mobil):
+  APEX-ITER-STARTDRAW — apexRegroupBoxMats az indexet anyag
+  szerint átrendezi (6→3 csoport, vertex/anyag változatlan,
+  pixel-azonos); az 5 lámpa egy merged mesh közös anyaggal, a
+  floodHeads index-szerződés miatt ugyanaz a mesh 5× kerül be.
+  Desktop nem-low érintetlen. Kill: ?nostartdraw=1.
+  Patch: hidden_files/iter-startdraw-apply.py, node --check OK.
+  Regroup pályánként 2 mesh (12→6 csoport), lámpa 5→1.
+- Teszt: screenshot-kapu 640×360 low Hungaroring (zöld) / Miami
+  (városi) / Singapore (éjszakai) előtte/utána:
+  iter-startdraw-{before,after,compare}-*.png. Konzolhiba/
+  pageerror/failedReq 0/0/0. Hungaroring azonos src-census és
+  kamera mellett draw 249→242 (−7 rajtrácson; a másik doboz
+  frustumon kívül volt), renderelt tri változatlan 1 104 467,
+  changedPx 0,00% (pixel-azonos). Kill-switch A/B Hungaroring:
+  249 vs 242, tri azonos, csoportok 6/6 vs 3/3. Miami AI-pool
+  eltért (src 2 788 922→2 370 724), headline nem összevethető
+  (282→285), unnamed draw 28→20; Singapore pool enyhén eltért,
+  draw 269→257, changedPx 4,50% mozgó mezőny/HUD-időzítés.
+- Geometria (külön jelentve, draw-kör, forrásgeometria
+  változatlan): forrás-asset — játékosautó 935 036 tri (cél
+  ≥2M/autó, ~2,1× hiány); jelenet-census (low, after)
+  Hungaroring 2 547 251 / Miami 2 370 724 (pool-eltérés) /
+  Singapore 2 616 493 tri (cél milliárdos forrás-assetkönyvtár
+  — nagyságrendekkel alatta). Renderelt tri/frame + draw (low,
+  640×360, pixelRatio 1, after): 1 104 467/242,
+  1 575 753/285 (pool-eltérés), 1 099 852/257.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5,
+  anyagok 7,2, mezőny/kamera 6,5, HUD 7,5, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10);
+  Object_# maradék 14 (kerék rim/tyre anyagromlás nélkül nem
+  olvasztható — multi-material csoport továbbra is 2 draw);
+  (unnamed) Hungaroring 71 mesh/73 draw (AI builtin meshek +
+  pályaszalagok védettek); Miami draw pool-függően újra 300
+  fölé mehet.
+- Godot ág nem változott, újraexport nem kellett.
