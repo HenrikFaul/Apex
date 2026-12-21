@@ -3285,3 +3285,50 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   Miami crowdPersons ~439k tri / 162 tri/fő távoli lelátó-LOD,
   mezőny/kamera 6,5.
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-21 02:25 CET — crowd ember-LOD geometria (kapu 6. pont / mobil terhelés)
+- Diagnózis: mobil/low ember 162 tri/fő, ebből a fejgömb (8×6)
+  ~80 tri (49%), karok 12 tri/kar; Miami crowdPersons 2707 fő
+  ~439k tri, Hungaroring 5739 fő, Singapore 2549 fő censusban.
+  A rajt-nézőpontból a lelátó nem látszik, a terhelés a lelátó
+  mellett elhaladva jelentkezik (tier-LOD mellett is).
+- Javítás (közös rendszer, mobil/low): APEX-ITER-CROWDGEO —
+  fej SphereGeometry 8×6→6×4 (80→36 tri), kar CylinderGeometry
+  6→5 szegmens (12→10 tri/kar); fő 162→114 tri (−29,6%),
+  létszám/sziluet/sapka-haj shader változatlan, desktop nem-low
+  érintetlen. Kill: ?nocrowdgeo=1 (régi low geometria).
+  Patch: hidden_files/iter-crowdgeo-apply.py, node --check OK.
+- Teszt: screenshot-kapu 640×360 low+mobil Hungaroring (zöld) /
+  Miami (városi) / Singapore (éjszakai) előtte/utána:
+  iter-mobshadow-crowdgeo-{before,after}-*.png,
+  iter-crowdgeo-compare-*.png. Konzolhiba/pageerror/failedReq
+  0/0/0, kill-switch Miami lefutott, hiba 0. ChangedPx:
+  Hungaroring 1,96%, Miami 0,08%, Singapore 2,50%
+  (HUD-időzítés/AI-pool szórás, crowd a nézőpontból nem látszik).
+  Census: Hungaroring src 2 548 009→2 272 537 (−275 472 =
+  pontosan 5739 fő × 48 tri), Singapore 2 793 615→2 661 250
+  (−132 365; crowd-megtakarítás 2549×48=122 352, maradék
+  AI-pool szórás), Miami AI-pool miatt nem összevethető
+  (crowd-megtakarítás elméletben 2707×48=129 936 tri).
+  Renderelt tri/frame: Hungaroring 914 441→883 625 (−3,4%),
+  Singapore 1 185 790→1 155 725 (−2,5%), Miami 1 671 875→
+  1 688 941 (AI-pool szórás, őszintén nem a patch hatása);
+  draw 262/309→299/280→285 (AI-pool szórással).
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány), desktop crowd
+  változatlan; jelenet-census (low+mobil, after) Hungaroring
+  2 272 537 / Miami 2 871 864 / Singapore 2 661 250 tri (cél
+  milliárdos forrás-assetkönyvtár — nagyságrendekkel alatta;
+  a census-csökkenés mobil LOD, nem forrásvesztés).
+  Renderelt tri/frame + draw fent (low+mobil, 640×360,
+  pixelRatio 1).
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék 7,5,
+  anyagok 7,2, mezőny/kamera 6,5, HUD 7,8,
+  geometria-sűrűség 4. Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) és
+  mezőny/kamera (6,5); Miami draw a 300-as mobilkapu körül
+  ingadozik AI-pooltól függően.
+- Deploy: Vercel dpl_F9oRfYxK8eNQVaRiM3qQrRmpxiTk, build
+  1aa7ae01c8fe, apex-alpha.vercel.app index/game.js.gz/
+  manifest HTTP 200, éles build-id egyezik. Godot ág nem
+  változott, újraexport nem kellett.

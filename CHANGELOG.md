@@ -999,3 +999,11 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   konzolhiba 0; Hungaroring kontroll változatlan, Miami draw
   302→299, renderelt tri a frond-részlet visszaállítása miatt
   nőtt (AI-pool szórással).
+
+## 2026-12-21 APEX-ITER-CROWDGEO
+- Mobil/low crowd ember-LOD: fejgömb 8×6→6×4 (80→36 tri),
+  kar 6→5 szegmens; fő 162→114 tri (−29,6%), létszám és
+  sziluet megőrizve, desktop érintetlen. Kill ?nocrowdgeo=1.
+- Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána,
+  konzolhiba 0; Hungaroring census −275 472 tri (5739×48),
+  renderelt tri −3,4% / Singapore −2,5%.

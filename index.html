@@ -2158,6 +2158,12 @@ class PartBuilder {
    6 sapka-ellenző 7 haj 8 cipő. aCap.a: 1 = sapka, 0 = haj (rgb = szín).
    Ülő: origó az ülésfelület, nézés +z. Álló: origó a talp, ~1,72 m. */
 function personGeometry(THREE, low = false) { /* APEX-NEXT10 */
+  /* APEX-ITER-CROWDGEO: mobil/low ember-LOD, fej 80->36 tri, kar 12->10 tri/kar,
+     fo 162->114 tri (-29,6%), letszam/sziluet megorizve, desktop erintetlen.
+     Kill: ?nocrowdgeo=1 */
+  if (low && typeof location !== "undefined" &&
+      /[?&]nocrowdgeo=1/.test(location.search)) low = "legacy";
+  const _cgHead = low === true, _cgArm = low === true;
   const pos = [], nor = [], uv = [], part = [], pivot = [];
   const push = (geo, partId, piv, matrix) => {
     const g = geo.index ? geo.toNonIndexed() : geo;
@@ -2195,14 +2201,14 @@ function personGeometry(THREE, low = false) { /* APEX-NEXT10 */
     push(legs, 2, [0, 0, 0], M(0, 0, 0)); }
   // karok: váll-pivot, lógó alaphelyzet (shader forgatja)
   for (const s of [-1, 1]) {
-    const arm = new THREE.CylinderGeometry(.05, .066, .54, low ? 6 : 10, 1, true); /* APEX-NEXT10 */
+    const arm = new THREE.CylinderGeometry(.05, .066, .54, _cgArm ? 5 : low ? 6 : 10, 1, true) /* APEX-ITER-CROWDGEO kar */; /* APEX-NEXT10 */
     push(arm, s < 0 ? 4 : 5, [s * .285, .545, 0],
          M(s * .285, .545 - .27, 0, 0, 0, 1, 1, 1.18));
   }
   // cipő: a lábszár alján előrenyúló doboz
   push(new THREE.BoxGeometry(.36, .09, .24), 8, [0, 0, 0], M(0, -.40, .36));
   // fej
-  push(new THREE.SphereGeometry(.138, low ? 8 : 12, low ? 6 : 8) /* APEX-NEXT10 fej */, 1, [0, .76, 0], M(0, .76, .01));
+  push(new THREE.SphereGeometry(.138, _cgHead ? 6 : low ? 8 : 12, _cgHead ? 4 : low ? 6 : 8) /* APEX-ITER-CROWDGEO fej */, 1, [0, .76, 0], M(0, .76, .01));
   // sapka: kúpos kupola + ellenző (shader rejti, ha nincs sapka)
   { // sapka-kupola: 7 tri-s legyező (a ConeGeometry degenerált quadokat is gyárt)
     const cp = [], cn = [], cu = [];
@@ -2246,6 +2252,12 @@ function personGeometry(THREE, low = false) { /* APEX-NEXT10 */
 }
 
 function standingPersonGeometry(THREE, low = false) { /* APEX-NEXT10 */
+  /* APEX-ITER-CROWDGEO: mobil/low ember-LOD, fej 80->36 tri, kar 12->10 tri/kar,
+     fo 162->114 tri (-29,6%), letszam/sziluet megorizve, desktop erintetlen.
+     Kill: ?nocrowdgeo=1 */
+  if (low && typeof location !== "undefined" &&
+      /[?&]nocrowdgeo=1/.test(location.search)) low = "legacy";
+  const _cgHead = low === true, _cgArm = low === true;
   const pos = [], nor = [], uv = [], part = [], pivot = [];
   const push = (geo, partId, piv, matrix) => {
     const g = geo.index ? geo.toNonIndexed() : geo;
@@ -2275,9 +2287,9 @@ function standingPersonGeometry(THREE, low = false) { /* APEX-NEXT10 */
     torso.computeVertexNormals(); }
   push(torso, 0, [0, .86, 0], M(0, 1.17, 0, .03));
   for (const sd of [-1, 1])
-    push(new THREE.CylinderGeometry(.05, .066, .58, low ? 6 : 10, 1, true), /* APEX-NEXT10 */
+    push(new THREE.CylinderGeometry(.05, .066, .58, _cgArm ? 5 : low ? 6 : 10, 1, true) /* APEX-ITER-CROWDGEO kar */, /* APEX-NEXT10 */
          sd < 0 ? 4 : 5, [sd * .285, 1.42, 0], M(sd * .285, 1.13, 0));
-  push(new THREE.SphereGeometry(.138, low ? 8 : 12, low ? 6 : 8) /* APEX-NEXT10 fej */, 1, [0, 1.60, 0], M(0, 1.60, .01));
+  push(new THREE.SphereGeometry(.138, _cgHead ? 6 : low ? 8 : 12, _cgHead ? 4 : low ? 6 : 8) /* APEX-ITER-CROWDGEO fej */, 1, [0, 1.60, 0], M(0, 1.60, .01));
   const dome = (r, y0, y1, zc) => {
     const cp = [], cn = [], cu = [];
     for (let i = 0; i < 6; i++) {
