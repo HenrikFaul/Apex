@@ -4162,3 +4162,56 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   HTTP 200, éles build-id egyezik, SMALLCELL az éles
   game6 chunkban jelen (2 találat). A deploy a párhuzamos
   LAYOUT-V3 módosítást is tartalmazza.
+
+## Iteráció 2026-12-21 16:51 CET — CROWD-TIER (kapu 6. pont / tri)
+- Diagnózis: low-on a lelátó crowd tier-küszöbe 110/200 m volt
+  (teljes létszám 110 m-ig, 55% 200 m-ig), loose tömeg 95 m /
+  láthatóság 320 m. Egy személy 114 tri, egy lelátó ~640 fő =
+  ~73k tri; 80 m felett mobil felbontáson szubpixeles.
+  Mellékkísérlet: SCATTERCELL (canopy/tuft/contact cella
+  340–460→220/180 m) mérve rossz csere (canopy draw 12→30,
+  tri csak −3k; crowdPersons nem chunkedInst-on megy),
+  visszavonva.
+- Javítás (közös rendszer, csak low, desktop érintetlen):
+  APEX-ITER-CROWD-TIER — lelátó tier [82,150,70,132] m,
+  loose [70,56] m, loose láthatóság 240 m. Kill: ?nocrowdtier=1.
+  Patch: hidden_files/iter-crowdtier-apply.py, node --check
+  SYNTAX_OK. Hatás sávonként: 82–110 m-en lelátónként
+  ~32,8k tri, 150–200 m-en ~40,1k tri megtakarítás
+  (LOD-sík a személyek helyett).
+- Teszt: screenshot-kapu rajtrácsról 640×360 low+mobil
+  Hungaroring (zöld) / Miami (városi) / Singapore (éjszakai)
+  before/after: iter-grid-{boardcam-before,crowdtier-after}-*.png.
+  Konzolhiba/pageerror/failedReq 0/0/0. Headline draw/tri
+  AI-pool szórás miatt nem összevethető (before 374/404/412,
+  after 317/418/358). A grid-QA rAF-kikapcsolása miatt a crowd
+  tier-frissítés (animate/cinematicAnims) ott nem fut, ezért
+  külön valós-rAF probe: Hungaroring közeli lelátók (36/42 m)
+  teljes létszám, távoliak (304–420 m) tier2 rejtve; Miami
+  121 m-es lelátó tier1 347/630 fő. Kill-futás Hungaroringon
+  azonos (lelátók 82 m alatt vagy 200 m felett), Miami kill
+  probe swiftshader-lassúság miatt leállítva — a gridponton
+  ott sem várható eltérés (121 m mindkét küszöbbel tier1).
+  Screenshot vizuálisan azonos.
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census
+  (low+mobil, rajtrács, after) Hungaroring 2 157 103 /
+  Miami 2 270 214 / Singapore 2 512 933 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (after): 1 769 401/317,
+  1 876 714/418, 1 825 406/358. Draw továbbra is 300 felett,
+  legnagyobb tételek: (unnamed) env 58–60, trees 58
+  (Hungaroring, 594k tri), merged_0 AI-bucket 13–43.
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék 7,7,
+  anyagok 7,4, mezőny/kamera 6,8, HUD 8,0,
+  geometria-sűrűség 4. Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) —
+  forrás-autó 935k vs ≥2M cél; renderelt oldalon trees
+  594k tri / 58 draw Hungaroringon és az (unnamed) env
+  mesh-ek (58–60 draw) a legnagyobb tételek.
+- Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_8FsgKwQmUU8uHJVRXrcC7poFM5Ce, build
+  463f54bb1389, apex-alpha.vercel.app index/style.css/
+  game.js.gz/game8.js.gz/assets/chunks/manifest.json
+  HTTP 200, éles build-id egyezik, CROWD-TIER az éles
+  game chunkban jelen (3 találat).

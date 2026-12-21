@@ -1219,3 +1219,13 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   forgásirány ellenőrizve, 559 kontrollpont. Kill: ?layout=v2.
 - Előtte/utána összesítő ábra és pályánkénti tábla:
   workspace/apex-assets/p0-layout-v3/REPORT.md.
+
+## 2026-12-21 APEX-ITER-CROWD-TIER
+- Low-on szigorúbb crowd LOD: lelátó tier-küszöb 110/200 m →
+  82/150 m, loose tömeg 95→70 m, loose láthatóság 320→240 m
+  (kill ?nocrowdtier=1). Desktop érintetlen. Sávonként
+  lelátónként ~33–40k tri megtakarítás verseny közben.
+- Screenshot-kapu Hungaroring/Miami/Singapore before/after,
+  konzolhiba 0, vizuálisan azonos; valós-rAF probe igazolta a
+  tier-viselkedést. SCATTERCELL kísérlet mérve elvetve
+  (canopy +18 draw, −3k tri).

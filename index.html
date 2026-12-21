@@ -3247,10 +3247,19 @@ function createCrowd60(THREE, opts = {}) {
         // 3 fokozat hiszterézissel: közel / közép 150-265 / távol >265
         let tier = st.tier;
         /* APEX-SG-SNOW-TRI: SG/hó low-on korábbi crowd-LOD */
+        /* APEX-ITER-CROWD-TIER: low-on a lelato crowd 110/200 m-ig
+           teljes letszammal rajzolodott (Hungaroring rajtracs:
+           2554 pld / 291k tri, Miami 1451 / 166k), pedig 80 m
+           felett egy szemely mobil felbontason szubpixeles.
+           Szigorubb tier-kuszob low-on, mint a ho-agban.
+           Kill: ?nocrowdtier=1. Desktop erintetlen. */
+        const _ctOff=typeof location!=="undefined"&&
+          /[?&]nocrowdtier=1/.test(location.search);
         const _ct=(typeof _snowTri2Crowd==="function"&&
             _snowTri2Crowd())?[80,140,68,122] /* APEX-SNOW-TRI2 */
           :(typeof _sgSnowCrowd==="function"&&_sgSnowCrowd())
-          ?[110,190,94,168]:(crowdLodLow?[110,200,92,172]:[150,265,128,235]); /* APEX-NEXT10 */
+          ?[110,190,94,168]:(crowdLodLow&&!_ctOff?[82,150,70,132]
+          :(crowdLodLow?[110,200,92,172]:[150,265,128,235])); /* APEX-NEXT10 */
         if (tier === 0 && d > _ct[1]) tier = 2;
         else if (tier === 0 && d > _ct[0]) tier = 1;
         else if (tier === 1 && d > _ct[1]) tier = 2;
@@ -3266,14 +3275,14 @@ function createCrowd60(THREE, opts = {}) {
         let tier = l.tier;
         /* APEX-SNOW-TRI2: loose tömeg korábbi ritkítása hóban */
         const _lt=(typeof _snowTri2Crowd==="function"&&
-          _snowTri2Crowd())?[100,85]:(crowdLodLow?[95,80]:[150,128]); /* APEX-NEXT10 */
+          _snowTri2Crowd())?[100,85]:(crowdLodLow&&!(typeof location!=="undefined"&&/[?&]nocrowdtier=1/.test(location.search))?[70,56]:(crowdLodLow?[95,80]:[150,128])); /* APEX-ITER-CROWD-TIER */
         if (tier === 0 && d > _lt[0]) tier = 1;
         else if (tier === 1 && d < _lt[1]) tier = 0;
         if (tier !== l.tier) {
           l.tier = tier;
           l.mesh.count = tier === 1 ? Math.ceil(l.count * .55) : l.count;
         }
-        l.mesh.visible = d < (crowdLodLow ? 320 : 460); /* APEX-NEXT10 */
+        l.mesh.visible = d < (crowdLodLow&&!(typeof location!=="undefined"&&/[?&]nocrowdtier=1/.test(location.search)) ? 240 : (crowdLodLow ? 320 : 460)); /* APEX-ITER-CROWD-TIER */
       }
     } else for (const st of stands) applyTier(st);
   }
