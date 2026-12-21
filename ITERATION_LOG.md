@@ -3627,3 +3627,52 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   game8.js.gz/manifest HTTP 200, éles build-id egyezik,
   style.css-ben HUDC6 jelen.
   GitHub HenrikFaul/Apex push: 263b3661bcc9.
+
+## Iteráció 2026-12-21 11:15 CET — TINYSIGN + interior merged + HEAVYLOD (kapu 6. pont / draw)
+- Diagnózis: Miami/Singapore rajtrács draw 367/348 (640×360 low+mobil),
+  főpassz-census 250/252 draw; legnagyobb csoport merged_0_# 43/49.
+  A Cockpit (4 084 tri/autó) és script_rt_dials_race (12 029 tri/autó)
+  merged interior bucketek AI-n is rajzolódtak, mert anyagnevük nem
+  INT_ prefixű, így az OBJDRAW rejtés nem fogta őket. Nehéz LOD-assetek
+  (McLaren 210 204, Audi R8 686 748, Bugatti 146 627 tri; 78 LOD-ból
+  3 db ≥120k) rank 1-ben 125 m-ig teljes részletességgel mentek.
+  Apró signage rendszerek (shopAwnings/bladePoles/bladeEdges/
+  neonStrips) chunkonként rajzolódtak pár száz tri-ért.
+- Javítás (közös rendszer, mobil/low, desktop érintetlen):
+  APEX-ITER-TINYSIGN — ≤8000 tri teljes rendszerű signage egy bucket;
+  OBJDRAW interior-regex kiterjesztve Cockpit/dials/dashboard/
+  interior nevekre; APEX-ITER-HEAVYLOD — rank 1 + lodTris ≥120 000
+  esetén impostor 48 m-től (hiszterézis 40 m), rank 0 sosem érintett.
+  Kill: ?notinysign=1 / ?noobjdraw=1 / ?noheavylod=1.
+  Patch: hidden_files/iter-tinysign-apply.py, node --check OK.
+- Teszt: screenshot-kapu rajtrácsról 640×360 low+mobil Hungaroring
+  (zöld) / Miami (városi) / Singapore (éjszakai) előtte/utána/kill:
+  iter-grid-{aicore-before,tinysign-after,tinysign-kill}-*.png,
+  iter-tinysign-compare-*.png. Konzolhiba/pageerror/failedReq 0/0/0
+  minden futásban. Azonos census mellett draw Miami 367→358 (−9),
+  Singapore 348→342 (−6), Hungaroring 239 változatlan (builtin mezőny);
+  renderelt tri Miami 1 951 853→1 915 097 (−36 756), Singapore
+  1 837 115→1 788 776 (−48 339), Hungaroring 982 369 változatlan.
+  Kill-futás Singapore azonos census mellett 358 draw / 1 838 921 tri
+  (visszaadja a vágást); Miami kill poolja eltért (census
+  2 453 688 vs 2 194 403), headline nem összevethető. ChangedPx
+  3,95%/4,50%/6,86% — HUD-popup zaj (Hungaroring render-számai
+  bitre azonosak), mezőny vizuálisan azonos.
+- Geometria (külön jelentve): forrás-asset — játékosautó 935 036 tri
+  (cél ≥2M/autó, ~2,1× hiány); jelenet-census (low+mobil, rajtrács,
+  after) Hungaroring 2 280 303 / Miami 2 194 403 / Singapore
+  2 671 285 tri (cél milliárdos forrás-assetkönyvtár — nagyságrendekkel
+  alatta). Renderelt tri/frame + draw (after): 982 369/239,
+  1 915 097/358, 1 788 776/342 (Miami/Singapore draw továbbra is
+  300 felett, AI-pool szórás).
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék 7,7,
+  anyagok 7,4, mezőny/kamera 6,8, HUD 8,0, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) — forrás-autó
+  935k vs ≥2M cél, Miami/Singapore rajtrács draw 300 felett,
+  AI-pool betöltődése nem determinisztikus.
+- Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_3iD2Z39jZ3T3R3ckqqzr8q4QxxCb, build
+  4f1fc001c55e, apex-alpha.vercel.app index/style/game.js.gz/
+  game8.js.gz/manifest HTTP 200, éles build-id egyezik,
+  TINYSIGN/HEAVYLOD az éles game chunkokban jelen.

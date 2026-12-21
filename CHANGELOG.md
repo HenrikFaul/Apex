@@ -1,5 +1,21 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-21 — TINYSIGN + interior merged rejtés + HEAVYLOD kapu
+
+- APEX-ITER-TINYSIGN (mobil/low): ≤8000 tri teljes rendszerű apró
+  signage (shopAwnings/bladePoles/bladeEdges/neonStrips) egy bucket;
+  OBJDRAW interior-regex kiterjesztve Cockpit/script_rt_dials_race/
+  dashboard/interior nevekre (AI-n eddig 4 084 + 12 029 tri/autó
+  feleslegesen rajzolódott). APEX-ITER-HEAVYLOD: rank 1 + lodTris
+  ≥120 000 esetén impostor 48 m-től (hiszterézis 40 m), rank 0
+  sosem érintett. Kill: ?notinysign=1 / ?noobjdraw=1 / ?noheavylod=1.
+- Teszt: rajtrács-screenshot Hungaroring/Miami/Singapore
+  előtte/utána/kill, konzolhiba 0. Azonos census mellett draw
+  Miami 367→358, Singapore 348→342, Hungaroring 239 változatlan;
+  renderelt tri −36 756 / −48 339 / 0. Forrás-census külön:
+  2 280 303 / 2 194 403 / 2 671 285 tri; renderelt/frame
+  982 369 / 1 915 097 / 1 788 776 tri (low, 640×360).
+
 ## 2026-12-21 — AI detail-tier azonnali init (rajtrács/pool-swap)
 
 - APEX-ITER-DETAILGATE: mobil/low-on a detail-tier eddig csak az
