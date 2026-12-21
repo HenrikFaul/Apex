@@ -4033,3 +4033,54 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   game8.js.gz/assets/chunks/manifest.json HTTP 200, éles
   build-id egyezik, PALMCELL az éles game6 chunkban jelen.
   GitHub HenrikFaul/Apex push: 9f5fdebba02f.
+
+## Iteráció 2026-12-21 15:38 CET — COLORCELL (kapu 6. pont / draw)
+- Diagnózis: az instCombine kizárta az instanceColor-os rendszereket,
+  így a planterShrubs (Singapore 6 chunk / 59 280 tri, Miami 4 chunk /
+  61 200 tri, 80 tri/példány) sosem chunkolódott újra. A
+  palmCoconuts (140 tri/példány, 61 740 tri, list 4 / cells 4) és a
+  lampHeads/lampHeads2 (~40k tri, list 4 / cells 4) 900 m cellával is
+  4 kvadráns-cella maradna, egy bucket pedig +40–62k tri-expozíció —
+  mérve elvetve, nem erőltetve.
+- Javítás (közös rendszer, mobil/low, desktop érintetlen):
+  APEX-ITER-COLORCELL — instanceColor rendszerek beengedve az
+  instCombine-ba, példányonkénti színmásolással (getColorAt/
+  setColorAt), színes/szintelen kulcs szétválasztva, 900 m cella
+  triPer≤160 esetén, cells<list kapuval. Kill: ?nocolorcell=1.
+  Patch: hidden_files/iter-colorcell-apply.py, node --check SYNTAX_OK.
+  Megjegyzés: egy after-futást szolgáltatás-újraindulás ölt meg
+  (TargetCloseError), újrafuttatva.
+- Teszt: screenshot-kapu rajtrácsról 640×360 low+mobil Hungaroring
+  (zöld) / Miami (városi) / Singapore (éjszakai)
+  before/after/kill: iter-grid-{coconutcell-before,colorcell-after,
+  colorcell-kill}-*.png. Konzolhiba/pageerror/failedReq 0/0/0 minden
+  futásban. Strukturális hatás: Singapore planterShrubs 6→4 mesh
+  (−2 draw), Miami list 4 / cells 4 miatt kihagyva (0), Hungaroring
+  instCombine csoport 0 (trees densityScatter/maxDist tervezett
+  kizárás, érintetlen). Kill-futás: Miami bitre azonos census/draw/
+  tri az afterrel (276 draw / 1 973 562 tri / src 2 763 104),
+  Hungaroring bitre azonos a before-ral (243 / 1 035 117 /
+  2 271 955), planterShrubs a killben nem chunkolódik. Singapore
+  headline draw (after 597 / kill 320) AI-pool/LOD betöltési
+  szórás miatt nem összevethető — a mesh-szám a mérvadó.
+  ChangedPx after-vs-kill 6,19%/1,62%/4,0% — AI-pool + HUD-időzítés.
+- Geometria (külön jelentve): forrás-asset — játékosautó 935 036 tri
+  (cél ≥2M/autó, ~2,1× hiány); jelenet-census (low+mobil, rajtrács,
+  before/kill) Hungaroring 2 271 955 / Miami 2 763 104 (kill) /
+  Singapore 2 533 651 (before) tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta). Renderelt
+  tri/frame + draw (before/kill): 1 035 117/243, 1 973 562/276
+  (kill, azonos after), Singapore pool-függő. Miami draw továbbra
+  is 300 körül/felett pool-függően, merged_0 a legnagyobb tétel.
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék 7,7,
+  anyagok 7,4, mezőny/kamera 6,8, HUD 8,0, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) — forrás-autó
+  935k vs ≥2M cél; draw-ban az AI-autó merged_0 bucketek
+  (37–78 mesh pool-függően) és az AI LOD tri-terhelése
+  (egy AI-autó merged bucketjei ~180k tri Singapore-on).
+- Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_5Dqc4nVb1ATrw95VK2AVgx15y71L, build
+  25cccbb03035, apex-alpha.vercel.app index/style.css/game.js.gz/
+  game8.js.gz/assets/chunks/manifest.json HTTP 200, éles build-id
+  egyezik, COLORCELL az éles game6 chunkban jelen (7 találat).

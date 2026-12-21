@@ -1192,3 +1192,13 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - Screenshot-kapu Hungaroring/Miami/Singapore kill/after,
   konzolhiba 0; draw 243→243 / 332→330 / 270→266, renderelt
   tri változatlan / változatlan / +6 852.
+
+## 2026-12-21 APEX-ITER-COLORCELL
+- instCombine instanceColor rendszerekre is (planterShrubs
+  Singapore 6→4 mesh), példányonkénti színmásolással, 900 m
+  cellával, cells<list kapuval (kill ?nocolorcell=1). Desktop
+  érintetlen.
+- Screenshot-kapu Hungaroring/Miami/Singapore before/after/kill,
+  konzolhiba 0; Miami kill bitre azonos az afterrel, Hungaroring
+  kill bitre azonos a before-ral; Singapore headline draw
+  AI-pool szórás miatt nem összevethető.
