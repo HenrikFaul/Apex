@@ -3957,3 +3957,8 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   Nuts mind a ≥75% kapun buknak, 54–120 tri/példány)
   maradtak.
 - Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_41PrrJdEokF3fw3Z2uuwNCiDT5kQ, build
+  0d9f72478702, apex-alpha.vercel.app index/style/game.js.gz/
+  game8.js.gz/assets/chunks/manifest.json HTTP 200, éles
+  build-id egyezik, CORNICECELL az éles game6 chunkban jelen.
+  GitHub HenrikFaul/Apex push: a2d0df892854.
