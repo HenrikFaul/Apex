@@ -3578,3 +3578,7 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   McLaren LOD 210k tri/AI decimálás, Miami/Singapore rajtrács
   draw 300 felett; utána HUD-fedése kis viewporton.
 - Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_D5gtSRdia5MVKYnxDtiRd83SULmE, build
+  de5f4a181f53, apex-alpha.vercel.app index/style/game.js.gz/
+  game8.js.gz/manifest HTTP 200, éles build-id egyezik.
+  GitHub HenrikFaul/Apex push: 8ec82337602c.
