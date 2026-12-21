@@ -4376,3 +4376,4 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   game.js.gz/game8.js.gz/assets/chunks/manifest.json
   HTTP 200, éles build-id egyezik, CROWDSEG az éles game.js.gz
   chunkban jelen (9 találat).
+  GitHub HenrikFaul/Apex push: e0ab66fc229d.
