@@ -979,3 +979,13 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 
 - GT30 QA: GT cockpit kormány/dash láthatóság és kis kijelzős touch takarás javítva;
   Las Vegas, Singapore, Qiddiya GLB chase/cockpit DOM screenshot és KPI rögzítve.
+
+## 2026-12-21 APEX-ITER-PALMCUT
+- Pálma/planter mega-chunkok (Miami fronds 87k tri R538,
+  coconuts 62k R538, Singapore planterShrubs 61k R465)
+  chunkedInst-ra téve mobil/low-on, 380 m cellával,
+  ritkítás nélkül, hajlított frond-geometriával.
+  Kill ?nopalmcut=1.
+- Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána,
+  konzolhiba 0, vizuálisan azonos; renderelt tri Miami
+  −1,0%, Singapore −4,1%, draw +9/+6 (chunkolás ára).

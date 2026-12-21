@@ -3188,3 +3188,60 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   palmFronds/palmCoconuts mega-chunk a következő jelölt;
   crowd távoli chunk ritkítása vagy szétvágása).
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-21 01:55 CET — palm/shrub mega-chunk vágás (kapu 6. pont / mobil terhelés)
+- Diagnózis (640×360 low+mobil): Miami palmFronds egyetlen
+  InstancedMesh 1617 példány/87 318 tri R538, palmCoconuts
+  441/61 740 tri R538, palmTrunks R537, palmSkirts R538 —
+  frustum- és távolság-culling sosem vágott (nearest −80 m).
+  Singapore planterShrubs 762/60 960 tri R465 egyetlen chunk,
+  palmRows-fronds 928/50 112 tri R501. Crowd Miami 439 266 tri
+  (7 chunk, R37–61, kompakt lelátó) — következő kör.
+- Javítás (közös rendszer, mobil/low): APEX-ITER-PALMCUT —
+  palmRows() és miamiPalmRowsV2() közvetlen InstancedMesh-ei
+  chunkedInst-on mennek (380 m cella, sparse ≤48, 1,1×CELL
+  merge), density-scatter 55%-os count-vágás visszaállítva
+  (nincs ritkítás), hajlított frond-geometria védve a
+  chunkedInst plane-LOD cseréjétől (parameters törölve; első
+  mérésben ez 54→2 tri/frond laposítást okozott, javítva).
+  planterShrubs is 380 m cellát kap. Desktop nem-low érintetlen.
+  Kill: ?nopalmcut=1. Patch: hidden_files/iter-palmcut-apply.py,
+  node --check OK.
+- Teszt: screenshot-kapu Hungaroring (zöld, kontroll) / Miami
+  (városi) / Singapore (éjszakai) előtte/utána:
+  iter-mobshadow-{crowdcull-before,palmcut-after2}-*.png,
+  iter-palmcut-compare-*.png. Konzolhiba/pageerror/failedReq
+  0/0/0. Vizuálisan azonos (changedPx 0,40% Miami, 1,76%
+  Singapore, HUD-időzítés). Census megőrizve: Miami src
+  2 788 922→2 788 924, Singapore 2 606 480→2 606 528 tri.
+  Chunk-sugár max: Miami fronds 538→482 (összes palm-rendszer),
+  coconuts 538→276, trunks 537→315; Singapore planterShrubs
+  465→229 (1→7 chunk), fronds 501→346. Renderelt tri/frame:
+  Miami 1 597 851→1 581 473 (−1,0%), Singapore
+  1 067 819→1 024 507 (−4,1%); draw őszintén nőtt:
+  283→292, 274→280 (chunkolás ára; valós loopban a távoli
+  palm-chunkok maxDist 280 m-en kívül cullolnak, a harness
+  RAF-off miatt ezt nem mutatja). Hungaroring kontroll
+  változatlan: 262 draw / 914 441 tri / src 2 548 009.
+  Kill-switch Miami: 306 draw / src 1 752 102 = chunkcut
+  baseline (AI-pool eltér az after2-től).
+- Geometria (külön jelentve, chunk-kör, forrásgeometria
+  változatlan): forrás-asset — játékosautó 935 036 tri (cél
+  ≥2M/autó, ~2,1× hiány); jelenet-census (low+mobil, after)
+  Hungaroring 2 548 009 / Miami 2 788 924 / Singapore
+  2 606 528 tri (cél milliárdos forrás-assetkönyvtár —
+  nagyságrendekkel alatta). Renderelt tri/frame + draw
+  (low+mobil, 640×360, pixelRatio 1, after): 914 441/262,
+  1 581 473/292, 1 024 507/280. AI-pool futásonként eltér,
+  headline csak azonos poolnál összevethető.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5,
+  anyagok 7,2, mezőny/kamera 6,5, HUD 7,8,
+  geometria-sűrűség 4. Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10);
+  Miami crowdPersons 439k tri / 162 tri/fő, távoli lelátó
+  LOD-sík a harnessban nem érvényesül; palmRowTrunks/
+  palmRowFronds R~490 chunkok még vágatlanok.
+- Deploy: Vercel dpl_8Tu1hCHjiL67Thk9HyCu4z6NQskZ, build
+  71322cb5482c, apex-alpha.vercel.app index/game.js.gz/
+  manifest HTTP 200. Godot ág nem változott, újraexport
+  nem kellett.

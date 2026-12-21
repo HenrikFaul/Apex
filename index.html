@@ -8927,6 +8927,13 @@ function palmFrondMat(seed){
   m.emissive=new THREE.Color(0x1d4d2a); /* APEX-POLISHED80-BIOMES2: ellenfényes pálma nem fekete sziluett */
   return m;
 }
+/* APEX-ITER-PALMCUT: chunkedInst scatter-nevekre 55%-ra vagna a
+   count-ot; a palm-chunkolas csak frustum-culling, nem ritkitas. */
+function _palmCutOn(){return ((typeof IS_MOBILE!=="undefined"&&IS_MOBILE)||
+  (typeof cfg!=="undefined"&&cfg.quality==="low"))&&
+  !(typeof location!=="undefined"&&/[?&]nopalmcut=1/.test(location.search));}
+function _palmCutFix(out){for(const m of out){
+  m.count=m.userData.fullCount;m.userData.densityScatter=false;}return out;}
 function palmRows(rows){
   const spots=[];
   for(const row of rows){
@@ -8936,6 +8943,26 @@ function palmRows(rows){
       const sm=sampleAt(trackLen*f);
       const p=sm.pos.clone().addScaledVector(sm.side,row.off);
       spots.push({p,y:sm.pos.y,s:.9+((i*37)%10)/22,rot:i*2.399});}}
+  if(_palmCutOn()){ /* APEX-ITER-PALMCUT */
+    const _fg=palmFrondGeo(5.9,2.8),_fm=palmFrondMat(4711);delete _fg.parameters; /* PALMCUT: hajlitott frond, nincs plane-LOD */
+    const _fl=[];spots.forEach(sp=>{for(let k=0;k<8;k++)
+      _fl.push({x:sp.p.x,y:sp.y+7.6*sp.s,z:sp.p.z,rot:sp.rot,s:sp.s,k});});
+    _palmCutFix(chunkedInst(new THREE.CylinderGeometry(.15,.27,7.4,12),
+      new THREE.MeshStandardMaterial({color:0x7a5c3e,roughness:.95}),
+      spots.map(sp=>({x:sp.p.x,y:sp.y+3.7*sp.s,z:sp.p.z,rot:sp.rot,s:sp.s})),
+      (t,j,m)=>{dummy.position.set(t.x,t.y,t.z);
+        dummy.rotation.set(.05,t.rot,.04);dummy.scale.setScalar(t.s);
+        dummy.updateMatrix();m.setMatrixAt(j,dummy.matrix);},
+      {shadow:true,pad:10,name:"palmTrunks"}));
+    _palmCutFix(chunkedInst(_fg,_fm,_fl,
+      (t,j,m)=>{dummy.position.set(t.x,t.y,t.z);
+        dummy.rotation.set((t.k%2)*.12,t.rot+t.k*Math.PI/4,(t.k%3)*.06);
+        dummy.scale.setScalar(t.s);dummy.updateMatrix();
+        m.setMatrixAt(j,dummy.matrix);},
+      {shadow:true,pad:14,name:"palmFronds"}))
+      .forEach(m=>{m.customDepthMaterial=
+        VB.alphaDepthMaterial(_fm,{kind:"frond"});});
+    dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);return;}
   const trunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.15,.27,7.4,12),
     new THREE.MeshStandardMaterial({color:0x7a5c3e,roughness:.95}),spots.length);
   const frondGeo=palmFrondGeo(5.9,2.8);
@@ -13218,6 +13245,50 @@ function miamiPalmRowsV2(rows){
     new THREE.MeshStandardMaterial({color:0x9a7b45,roughness:1,
       side:THREE.DoubleSide}),N);
 
+  if(_palmCutOn()){ /* APEX-ITER-PALMCUT */
+    const _tl=[],_fl=[],_nl=[],_sl=[];
+    spots.forEach(sp=>{
+      const cosR=Math.cos(sp.rot),sinR=Math.sin(sp.rot);
+      const cx=sp.p.x+crownX*sp.s*cosR,cz=sp.p.z-crownX*sp.s*sinR;
+      const cy=sp.y+crownY*sp.s;
+      _tl.push({x:sp.p.x,y:sp.y,z:sp.p.z,rot:sp.rot,s:sp.s,lean:sp.lean});
+      for(let k=0;k<FRONDS;k++)_fl.push({x:cx,
+        y:cy+((k<6)?.28:-.12)*sp.s,z:cz,rot:sp.rot,s:sp.s,k});
+      for(let k=0;k<3;k++){const a=sp.rot+k*2.09;_nl.push({
+        x:cx+Math.cos(a)*.42*sp.s,y:cy-.42*sp.s,
+        z:cz+Math.sin(a)*.42*sp.s,s:sp.s});}
+      _sl.push({x:cx,y:cy-.75*sp.s,z:cz,s:sp.s});});
+    _palmCutFix(chunkedInst(trunkGeo,trunks.material,_tl,
+      (t,j,m)=>{dummy.position.set(t.x,t.y,t.z);
+        dummy.rotation.set(0,t.rot,t.lean*.35);
+        dummy.scale.setScalar(t.s);dummy.updateMatrix();
+        m.setMatrixAt(j,dummy.matrix);},
+      {shadow:true,pad:10,name:"palmTrunks"}));
+    delete frondGeo.parameters; /* PALMCUT: hajlitott frond */
+    _palmCutFix(chunkedInst(frondGeo,frondMat,_fl,
+      (t,j,m)=>{const upper=t.k<6;dummy.position.set(t.x,t.y,t.z);
+        dummy.rotation.set((t.k%2)*.10,
+          t.rot+t.k*(Math.PI*2/FRONDS)+(upper?0:.31),
+          upper?-.34-(t.k%3)*.09:.30+(t.k%3)*.10);
+        dummy.scale.setScalar(t.s*(upper?.92:1.08));
+        dummy.updateMatrix();m.setMatrixAt(j,dummy.matrix);},
+      {shadow:true,pad:14,name:"palmFronds"}))
+      .forEach(m=>{m.customDepthMaterial=VB.alphaDepthMaterial(
+        frondMat,{kind:"frond",sway:.16,swayAxis:"x",
+        timeUniform:sway});});
+    _palmCutFix(chunkedInst(nuts.geometry,nuts.material,_nl,
+      (t,j,m)=>{dummy.position.set(t.x,t.y,t.z);
+        dummy.rotation.set(0,0,0);dummy.scale.setScalar(t.s);
+        dummy.updateMatrix();m.setMatrixAt(j,dummy.matrix);},
+      {shadow:false,pad:8,name:"palmCoconuts"}));
+    _palmCutFix(chunkedInst(skirt.geometry,skirt.material,_sl,
+      (t,j,m)=>{dummy.position.set(t.x,t.y,t.z);
+        dummy.rotation.set(Math.PI,0,0);dummy.scale.setScalar(t.s);
+        dummy.updateMatrix();m.setMatrixAt(j,dummy.matrix);},
+      {shadow:false,pad:8,name:"palmSkirts"}));
+    dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
+    envStats.miamiPalms={palms:N,fronds:_fl.length,coconuts:_nl.length};
+    return N;}
   let fn=0,nn=0;
   spots.forEach((s,j)=>{
     const cosR=Math.cos(s.rot),sinR=Math.sin(s.rot);
@@ -24135,10 +24206,17 @@ function chunkedInst(geo,mat,list,fill,opts){
      Hungaroring trees 477k, Miami bldgTrim 152k lathato tri.
      Mobil/low: kisebb cella, kozeli reszlet 100% marad.
      Kill: ?nochunkcut=1. Desktop nem-low erintetlen. */
-  const _chunkCut=_mobAM&&!(typeof location!=="undefined"&&
+  /* APEX-ITER-PALMCUT: palmFronds/palmCoconuts/planterShrubs mega-chunk
+     (Miami fronds 1617 pld/87k tri R538, coconuts 62k tri R538,
+     Singapore planterShrubs 61k tri R465) sosem cullolt frustumbol.
+     Mobil/low: 260 m cella, kozeli reszlet 100%. Kill: ?nopalmcut=1. */
+  const _palmCut=_mobAM&&!(typeof location!=="undefined"&&
+    /[?&]nopalmcut=1/.test(location.search))&&
+    /^(palmFronds|palmTrunks|palmCoconuts|palmSkirts|planterShrubs)$/.test(_sysKey||"");
+  const _chunkCut=_palmCut||(_mobAM&&!(typeof location!=="undefined"&&
     /[?&]nochunkcut=1/.test(location.search))&&
-    /^(trees|bldgTrim|tireStacks)$/.test(_sysKey||"");
-  if(_chunkCut){CELL=Math.min(CELL,_sysKey==="bldgTrim"?260:300);
+    /^(trees|bldgTrim|tireStacks)$/.test(_sysKey||""));
+  if(_chunkCut){CELL=Math.min(CELL,_palmCut?380:(_sysKey==="bldgTrim"?260:300));
     const _cc=(typeof window!=="undefined")?
       (window.__apexChunkCut=window.__apexChunkCut||{systems:0}):null;
     if(_cc)_cc.systems++;}
