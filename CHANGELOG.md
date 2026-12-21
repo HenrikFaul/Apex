@@ -1202,3 +1202,10 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   konzolhiba 0; Miami kill bitre azonos az afterrel, Hungaroring
   kill bitre azonos a before-ral; Singapore headline draw
   AI-pool szórás miatt nem összevethető.
+
+## 2026-12-21 APEX-LAYOUT-V3
+- Mind a 24 F1 pálya nyomvonala újraírva László referencia-
+  sziluettjei alapján: valós képarány, jellegzetes szakaszok,
+  forgásirány ellenőrizve, 559 kontrollpont. Kill: ?layout=v2.
+- Előtte/utána összesítő ábra és pályánkénti tábla:
+  workspace/apex-assets/p0-layout-v3/REPORT.md.

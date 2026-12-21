@@ -4085,3 +4085,25 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   game8.js.gz/assets/chunks/manifest.json HTTP 200, éles build-id
   egyezik, COLORCELL az éles game6 chunkban jelen (7 találat).
   GitHub HenrikFaul/Apex push: 95c5b0bc078c.
+
+## 2026-12-21 APEX-LAYOUT-V3 (F1 nyomvonal-javítás László referencia-képei alapján)
+- Gyökérok: a v2 kontrollpontok minden pályát közel négyzetes
+  0..1 tartományba nyújtottak, a képarány és sziluett torzult.
+- 24 F1 pálya újraírva a két referencia-sziluett-rács alapján
+  (elsődleges 2025-ös), 559 kontrollpont, saját közelítés,
+  valós képarány, forgásirány shoelace-ellenőrzéssel mind
+  egyezik a valós iránnyal (Suzuka nyolcas, 1 keresztezés),
+  önmetszés máshol 0. Monaco/Barcelona plakát-tájolásra
+  forgatva (-35/-25 fok, kiralitás megőrizve); Monza/
+  Zandvoort plakátja tükrözött tájolású, ott a valós
+  forgásirány maradt.
+- Bizonyíték: workspace/apex-assets/p0-layout-v3/
+  f1-24-elotte-utana.png (piros v3, szürke v2, sárga rajt),
+  REPORT.md pályánkénti táblával, audit-v3.json.
+- Portimao/Istanbul nincs a játékban — őszinte hiány.
+- Nem-F1 (Le Mans, Daytona, Nürburgring, Qiddiya, Alpen,
+  Neon, Desert) változatlan v2, spline zárt.
+- Kill switch: ?layout=v2 vagy ?layout=old.
+- Deploy: Vercel dpl_9hdEAMB58PZsWbN3qmPGQgkcAsD8, build
+  6ec20565d19c, apex-alpha.vercel.app végpontok HTTP 200,
+  APEX_LAYOUT_V3 az éles game2 chunkban jelen.
