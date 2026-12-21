@@ -154,3 +154,17 @@ A játék Kreditek képernyője modellenként mutatja a szerzőt és licencet.
 | Nissan GT-R R35 Nismo | 17.5 MB / 1150k tri | 1.59 MB / 242k · 0.65 MB / 69k | vecarz | CC BY | uid 9cfbe4727b7f4af0a11772687c4a1f59 |
 | McLaren P1 GTR | 3.8 MB / 139k tri | 2.24 MB / 108k · 1.74 MB / 47k | Ddiaz Design | CC BY | uid f822b82d7a444a4eab59d09c749eb4eb |
 | Toyota GR Yaris | 9 MB / 431k tri | 2.42 MB / 235k · 1.11 MB / 50k | 007 | CC BY | uid 721482e4ac044f41942815ac98eb7924 |
+
+## Pálya-középvonal adatbázis (2026-12-21, László küldte)
+- Forrás: racetrack-database (TUM Chair of Automotive Technology,
+  Alexander Heilmeier), tracks/*.csv középvonal + pályaszélesség,
+  racelines/*.csv minimum-görbületű ideális ív.
+- Licenc: GNU LGPL v3 (LICENSE fájl a csomagban). A középvonalak
+  eredetileg OpenStreetMap GPS pontokból készültek (OSM ODbL
+  megjelölés szükséges), simítással; szélességek műholdképből.
+- Felhasználás APEX-ben: 14 F1 pálya nyomvonala CSV-középvonalból
+  (Austin, Budapest, Melbourne, MexicoCity, Montreal, Monza,
+  Sakhir, SaoPaulo, Shanghai, Silverstone, Spa, Spielberg,
+  Suzuka, Zandvoort), játék-méretre skálázva, ~55 m-enként
+  mintavételezve. Catalunya és YasMarina CSV régi vonalvezetés,
+  ezért ott kézi közelítés maradt.

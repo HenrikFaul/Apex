@@ -4107,3 +4107,10 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Deploy: Vercel dpl_9hdEAMB58PZsWbN3qmPGQgkcAsD8, build
   6ec20565d19c, apex-alpha.vercel.app végpontok HTTP 200,
   APEX_LAYOUT_V3 az éles game2 chunkban jelen.
+- CSV-kör: László racetrack-database csomagja (LGPL-3.0, OSM-alap)
+  alapján 14 F1 pálya valós középvonalból (Austin, Budapest,
+  Melbourne, MexicoCity, Montreal, Monza, Sakhir, SaoPaulo,
+  Shanghai, Silverstone, Spa, Spielberg, Suzuka, Zandvoort);
+  Catalunya/YasMarina CSV régi, ott kézi maradt. Licenc rögzítve
+  ASSETS_LICENSES.md-ben. Deploy dpl_9iV4c8rH9iHv6Y3WNyb3k4ACfBVs,
+  build 2a0d0db90f83, végpontok HTTP 200.
