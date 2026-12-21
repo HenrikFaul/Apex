@@ -30195,21 +30195,25 @@ function apexEnvDraw2(){
         renderOrder:o.renderOrder,receiveShadow:!!o.receiveShadow};
         buckets.set(key,b);}
       b.items.push({o,tri});b.tri+=tri;}
+    /* APEX-ITER-MERGEBUDGET: bucket>=2, cap/budget emelve.
+       Kill: ?nomergebudget=1 */
+    const _mbOff=/[?&]nomergebudget=1/.test(
+      (typeof location!=="undefined"&&location.search)||"");
     const plan=[];
     for(const b of buckets.values()){
-      if(b.items.length<3)continue;
-      const cap=b.transp?8000:16000;
+      if(b.items.length<(_mbOff?3:2))continue;
+      const cap=_mbOff?(b.transp?8000:16000):(b.transp?12000:26000);
       let sel=b.items,selTri=b.tri;
       if(selTri>cap){
         sel=[];selTri=0;
         for(const i of[...b.items].sort((x,y)=>x.tri-y.tri)){
           if(selTri+i.tri>cap)break;
           sel.push(i);selTri+=i.tri;}
-        if(sel.length<3)continue;}
+        if(sel.length<(_mbOff?3:2))continue;}
       plan.push({b,sel,selTri,
         eff:(sel.length-1)/Math.max(selTri,1)});}
     plan.sort((x,y)=>y.eff-x.eff);
-    let budget=70000;
+    let budget=_mbOff?70000:120000; /* APEX-ITER-MERGEBUDGET */
     for(const e of plan){
       if(e.selTri>budget){skip("mergeBudget");continue;}
       const geos=[];

@@ -1101,3 +1101,14 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   Kill: ?nop0desk=1.
 - QA: Singapore/Hungaroring/Miami desktop viewport GLB screenshotok,
   konzolhiba 0, drift vr 0,80→4,77 m/s kézifékkel.
+
+## 2026-12-21 APEX-ITER-MERGEBUDGET + GROUPCUT + NEONCUT
+- envDraw2 merge mobil/low-on: bucket>=2, cap 26k/12k tri, budget
+  120k tri (kill ?nomergebudget=1); neon signage család egy bucket
+  <=8000 tri esetén (kill ?noneoncut=1); ismétlődő anyagú
+  anyag-tömb csoport-összevonása chunkedInst-ben (kill
+  ?nogroupcut=1). Desktop érintetlen.
+- Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána/kill,
+  konzolhiba 0; draw 239→238 / 358→357 / 342→342, renderelt tri
+  +410 / 0 / +72; kill pontosan a before-számokat adja vissza,
+  Miami pixel-azonos.

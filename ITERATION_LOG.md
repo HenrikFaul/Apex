@@ -3722,3 +3722,52 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   QA-ban Singapore/Miami felette, pool-szórás).
 - Őszinte pontozás (10): növényzet 7,2, fény 7,7, anyag 7,4,
   mezőny/kamera 6,8, HUD 8,0, geometria 4. Nem cinematic kész.
+
+## Iteráció 2026-12-21 12:05 CET — MERGEBUDGET + GROUPCUT + NEONCUT (kapu 6. pont / draw)
+- Diagnózis: Miami/Singapore rajtrács draw 358/342 (640×360 low+mobil),
+  cél <300. A TINYSIGN-ból kimaradt neonBlades/neonBladesV variánsonként
+  külön chunkedInst-hívás (Miami 8+6 mesh / 164+88 tri), a shopBands
+  anyag-tömbje [edge×4,face×2] 6 csoport/2 anyag; az envDraw2 merge
+  bucket>=3, cap 16k, budget 70k tri korlátokkal hagyott külön draw-okat.
+- Javítás (közös rendszer, mobil/low, desktop érintetlen):
+  APEX-ITER-NEONCUT — neon signage család (neonBlades/V, neonShop*,
+  neonBlade*, neonVending*) egy bucket <=8000 tri teljes rendszer esetén,
+  kill ?noneoncut=1; APEX-ITER-GROUPCUT — ismétlődő anyagú anyag-tömb
+  csoport-összevonás chunkedInst-ben (shopBands Miami 8 rendszer
+  48→16 csoport, Singapore 16 rendszer 96→32), kill ?nogroupcut=1;
+  APEX-ITER-MERGEBUDGET — envDraw2 merge bucket>=2, cap 26k/12k,
+  budget 120k tri, kill ?nomergebudget=1.
+  Patch: hidden_files/iter-{neoncut,groupcut,mergebudget}-apply.py.
+- Őszinte mérés: NEONCUT+GROUPCUT önmagában headline-neutrális volt
+  (a multi-material flatten a shopBands-t már egy draw-ra vitte, a neon
+  variánsok chunkjai a rajtrács-frustumban eleve mind látszottak);
+  a mért nyereség a MERGEBUDGET-é. Screenshot-kapu rajtrácsról
+  640×360 low+mobil Hungaroring (zöld) / Miami (városi) / Singapore
+  (éjszakai) előtte/utána/kill: iter-grid-{neoncut-before,
+  mergebudget-after,mergebudget-kill}-*.png,
+  iter-mergebudget-compare-*.png. Konzolhiba/pageerror/failedReq
+  0/0/0 minden futásban. Draw 239→238 / 358→357 / 342→342,
+  renderelt tri 982 369→982 779 (+410) / 1 915 097 változatlan /
+  1 788 776→1 788 848 (+72); Singapore envMerged 7→6 mesh.
+  Kill-futás mindhárom pályán pontosan a before-számokat adta vissza.
+  ChangedPx Miami 0,00% (pixel-azonos), Hungaroring 2,24% /
+  Singapore 7,73% — HUD-banner/időtorony időzítési zaj, a jelenet
+  vizuálisan azonos (compare-képeken ellenőrizve).
+- Geometria (külön jelentve): forrás-asset — játékosautó 935 036 tri
+  (cél ≥2M/autó, ~2,1× hiány); jelenet-census (low+mobil, rajtrács)
+  Hungaroring 2 280 303 / Miami 2 194 403 / Singapore 2 671 285 tri
+  (cél milliárdos forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (after): 982 779/238, 1 915 097/357,
+  1 788 848/342 (Miami/Singapore draw továbbra is 300 felett).
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék 7,7,
+  anyagok 7,4, mezőny/kamera 6,8, HUD 8,0, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) — forrás-autó
+  935k vs ≥2M cél; Miami/Singapore rajtrács draw 300 felett, a
+  fennmaradó draw zöme AI-autó merged bucket + bldgTrim chunk,
+  ezekhez LOD/decimálás kell, nem további merge-korlát-emelés.
+- Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_CoYPyZhzWySRk2hwu7ga23UCkiq8, build
+  6fb565ed46ab, apex-alpha.vercel.app index/style/game.js.gz/
+  game8.js.gz/manifest HTTP 200, éles build-id egyezik,
+  MERGEBUDGET az éles game6 chunkban jelen.
