@@ -24129,6 +24129,19 @@ function chunkedInst(geo,mat,list,fill,opts){
         geo.parameters.height||1);
     if(_lod){geo=_lod;
       envStats.atlasGeoSwaps=(envStats.atlasGeoSwaps||0)+1;}}
+  /* APEX-ITER-CHUNKCUT: trees/bldgTrim/tireStacks chunk-sugarak
+     400-944 m voltak (sparse-merge + instSmall 780-as cella), ezert
+     frustum- es tavolsag-culling gyakorlatilag sosem vagott:
+     Hungaroring trees 477k, Miami bldgTrim 152k lathato tri.
+     Mobil/low: kisebb cella, kozeli reszlet 100% marad.
+     Kill: ?nochunkcut=1. Desktop nem-low erintetlen. */
+  const _chunkCut=_mobAM&&!(typeof location!=="undefined"&&
+    /[?&]nochunkcut=1/.test(location.search))&&
+    /^(trees|bldgTrim|tireStacks)$/.test(_sysKey||"");
+  if(_chunkCut){CELL=Math.min(CELL,_sysKey==="bldgTrim"?260:300);
+    const _cc=(typeof window!=="undefined")?
+      (window.__apexChunkCut=window.__apexChunkCut||{systems:0}):null;
+    if(_cc)_cc.systems++;}
   const bucketMap=new Map();
   const px=it=>it.x!==undefined?it.x:(it.p?it.p.x:0);
   const py=it=>it.y!==undefined?it.y:(it.p?it.p.y:0);
@@ -24147,7 +24160,8 @@ function chunkedInst(geo,mat,list,fill,opts){
   let merged=0;
   if(buckets.length>1){
     const _ed2Sparse=_apexEnvDraw2Part("sparse")&&_instTpi>0&&_instTpi<=(_scatterAM?128:256); /* APEX-ENV-DRAW2 */
-    const _sparseN=_snowDrawFixSparse(opts,_snowTri2Sparse(opts,_instSmall?140:(_ed2Sparse?(_scatterAM?160:140):(_envDrawMob()?72:(_mobAM?28:10)))))*(typeof _apexEnvDraw4Part==="function"&&_apexEnvDraw4Part("cell")?1:1); /* APEX-ENV-DRAW4-CELL reverted */ /* APEX-SNOW-DRAWFIX+SNOW-TRI2+ENV-DRAW2 */
+    let _sparseN=_snowDrawFixSparse(opts,_snowTri2Sparse(opts,_instSmall?140:(_ed2Sparse?(_scatterAM?160:140):(_envDrawMob()?72:(_mobAM?28:10)))))*(typeof _apexEnvDraw4Part==="function"&&_apexEnvDraw4Part("cell")?1:1); /* APEX-ENV-DRAW4-CELL reverted */ /* APEX-SNOW-DRAWFIX+SNOW-TRI2+ENV-DRAW2 */
+    if(_chunkCut)_sparseN=Math.min(_sparseN,48); /* APEX-ITER-CHUNKCUT */
     const kept=buckets.filter(b=>b.length>=_sparseN);
     const sparse=buckets.filter(b=>b.length<_sparseN);
     for(const b of sparse){
@@ -24155,7 +24169,7 @@ function chunkedInst(geo,mat,list,fill,opts){
         const[cx,cz]=centroid(b);let best=null,bd=1e18;
         for(const k of kept){const[kx,kz]=centroid(k);
           const d=(kx-cx)*(kx-cx)+(kz-cz)*(kz-cz);if(d<bd){bd=d;best=k;}}
-        if(best&&bd<CELL*CELL*(_envDrawMob()?6.25:(_mobAM?2.56:1))&&
+        if(best&&bd<CELL*CELL*(_chunkCut?1.21:(_envDrawMob()?6.25:(_mobAM?2.56:1))) /* APEX-ITER-CHUNKCUT */&&
            ((!_instSmall&&!_ed2Sparse)||(best.length+b.length)*_instTpi<=(_ed2Sparse?(typeof _apexEnvDraw4Part==="function"&&_apexEnvDraw4Part("cell")?90000:90000):60000))){best.push(...b);merged++;continue;} /* APEX-ENV-MEGA+ENV-DRAW2 tri-őr */
       }
       kept.push(b);
@@ -35222,6 +35236,8 @@ function apexToHalf(val) {
    {az: fok, atan2(z,x) konvenció; el: eleváció fok; w: szélesség fok;
     col: sRGB; i: HDR intenzitás}                                    */
 function _preset(p) { return p; }
+const _SGNIGHTOWN_OFF=/[?&]nosgnightown=1/.test(location.search); /* APEX-HANDBOOK Marina */
+window.__apexSgNightOwn={off:_SGNIGHTOWN_OFF,hemiI:_SGNIGHTOWN_OFF?0.42:0.50,bloomT:_SGNIGHTOWN_OFF?1.05:1.12,contrast:_SGNIGHTOWN_OFF?1.07:1.02};
 const APEX_LIGHT_PRESETS = {
   /* Generikus aranyóra — a jelenlegi applyWeather golden ága,
      de hemi/fill csökkentve, mert az HDR IBL + bounce veszi át
@@ -35338,10 +35354,10 @@ const APEX_LIGHT_PRESETS = {
     cloudLit: _C(0x2a4060), cloudShadow: _C(0x0c1626), cloudBase: 0.14,
     fogCol: _C(0x16283f), fogDensity: 0.00072, /* APEX-POLISHED80-VISTA: SG köd ritkább, vista 500 m-en 84% -> 88% */
     sunColor: _C(0xaecdf2), sunI: 0.42, shadowBias: 0.04,
-    hemiSky: _C(0x4a6ea6), hemiGround: _C(0x1c2634), hemiI: 0.42,
+    hemiSky: _C(0x4a6ea6), hemiGround: _C(0x1c2634), hemiI: _SGNIGHTOWN_OFF?0.42:0.50, /* APEX-HANDBOOK */
     fillColor: _C(0xcfe0f2), fillI: 0.10, /* APEX-ITER-FLOOD hidegfeher reflektor */
-    exposure: 1.38, bloomS: 0.52 /* APEX-GT30 SG grade */ /* APEX-ITER-NIGHTCLIP volt 1.56/0.54 */ /* APEX-ITER-FLOOD3 */, bloomR: 0.52, bloomT: 1.05, /* APEX-POLISHED80-REFSCENES SG reflektor */
-    sat: 1.14, contrast: 1.07, lift: 0.008, vig: 0.13, /* APEX-GT30 */
+    exposure: 1.38, bloomS: 0.52 /* APEX-GT30 SG grade */ /* APEX-ITER-NIGHTCLIP volt 1.56/0.54 */ /* APEX-ITER-FLOOD3 */, bloomR: 0.52, bloomT: _SGNIGHTOWN_OFF?1.05:1.12, /* APEX-HANDBOOK */
+    sat: 1.14, contrast: _SGNIGHTOWN_OFF?1.07:1.02, lift: 0.008, vig: 0.13, /* APEX-HANDBOOK */
     roadRough: 0.46, roadEnv: 0.70, roadColor: _C(0x7d8fa3) /* APEX-ITER-FLOOD */, kerbRough: 0.34, /* APEX-ITER-GROUND2: szaraz ej, nem barna tukor */
     starOpacity: 0.45,
     bounceColor: _C(0x46586a), bounceI: 0.16, /* APEX-ITER-FLOOD */          // meleg városfény a talajról
@@ -35440,6 +35456,9 @@ const APEX_LIGHT_PRESETS = {
   }),
 };
 
+APEX_LIGHT_PRESETS["jeddah-night"]=JSON.parse(JSON.stringify(APEX_LIGHT_PRESETS["singapore-night"],(k,v)=>v&&v.isColor?{r:v.r,g:v.g,b:v.b}:v));
+/* APEX-HANDBOOK Jeddah klon regi ertekekkel, Marina grade nem szivarog */
+Object.assign(APEX_LIGHT_PRESETS["jeddah-night"],{hemiI:0.42,bloomT:1.05,contrast:1.07});
 /* pálya + időjárás -> preset-név */
 const APEX_LIGHT_TRACK_MAP = {
   "miami|golden": "miami-golden",
@@ -35449,7 +35468,7 @@ const APEX_LIGHT_TRACK_MAP = {
   "las-vegas|night": "vegas-night", /* APEX-UE5TAN22 Vegas sajat preset */
   "abu-dhabi|night": "qiddiya-night",
   "bahrain|night": "qiddiya-night",
-  "jeddah|night": "singapore-night",
+  "jeddah|night": "jeddah-night", /* APEX-HANDBOOK */
   "qatar|night": "qiddiya-night",
 };
 function apexLightResolve(weather, trackId) {
@@ -35909,6 +35928,7 @@ function buildRace(){
   clearRace();applyWeather();finished=false;raceT=0;
   try{apexBroadcastReset();}catch(e){} /* 15: elozo futam allapota nem szivarog at */
   tele.t=[];tele.speed=[];tele.thr=[];tele.brk=[];tele.steer=[];tele.latg=[];
+  _hbTele.head=0;_hbTele.count=0;_hbTele.header={build:window.__APEX_BUILD__||"local",track:currentTrack.id,car:cfg.car,weather:cfg.weather,assist:cfg.assist,inputVariant:window.__apexInputProf.variant,search:location.search}; /* APEX-HANDBOOK */
   const spec=CARS[cfg.car];
   // Játékos a 10. rajtkockában — van kit előzni
   const pSlot=9,gp=gridPose(pSlot);
@@ -35981,6 +36001,7 @@ function buildRace(){
     dmgAero:0,dmgSusp:0,dmgBrake:0,dmgCool:0,locked:false};
   visual.group.position.copy(player.pos);visual.group.rotation.y=player.heading;
   entries.push(player);
+  player._gate={nextGate:0,lapValid:true,events:[],invalid:[],jumps:[]}; /* APEX-HANDBOOK rajt: elso vart kapu 0 */
   let slot=0;
   RIVALS.forEach((r,i)=>{
     if(slot===pSlot)slot++;
@@ -36457,6 +36478,23 @@ const AudioSys = (() => {
 
 /* ================= Bemenet ================= */
 const P0STEER=!/nop0steer=1/.test(location.search); /* P0 kormányzás kill switch: ?nop0steer=1 */
+/* APEX-HANDBOOK input profilok: default pontosan legacy; B egyetlen valtozo: fekelsobbseg */
+const _HB_Q=new URLSearchParams(location.search);
+const APEX_INPUT_PROFILES={digital:{gasUp:4.2,gasDown:7,brakeUp:6.5,brakeDown:9,deadzone:0,expo:1},touch:{gasUp:4.2,gasDown:7,brakeUp:6.5,brakeDown:9,deadzone:.05,expo:1.35},pad:{gasUp:4.2,gasDown:7,brakeUp:6.5,brakeDown:9,deadzone:.12,expo:1.35}};
+const _HB_INPUT_OFF=_HB_Q.get("noinputprof")==="1";
+const _HB_INPUT_B=!_HB_INPUT_OFF&&_HB_Q.get("inputprof")==="B";
+window.__apexInputProf={off:_HB_INPUT_OFF,variant:_HB_INPUT_B?"B":"A",brakePriority:_HB_INPUT_B,profiles:APEX_INPUT_PROFILES};
+const _HB_TELE=_HB_Q.get("teleAB")==="1";
+const _hbTele={cols:["raceT","rawSteer","steerIn","target","steer","limit","rawGas","rawBrake","gas","brake","vf","yawRate","vr","lat","offtrack","progress"],buf:new Float32Array(16*3600),head:0,count:0,header:null,
+ push(v){if(!_HB_TELE)return;const o=this.head*16;for(let i=0;i<16;i++)this.buf[o+i]=v[i]||0;this.head=(this.head+1)%3600;this.count=Math.min(3600,this.count+1);},
+ rows(){const out=[],start=this.count<3600?0:this.head;for(let n=0;n<this.count;n++){const o=((start+n)%3600)*16;out.push(Array.from(this.buf.slice(o,o+16)));}return out;}};
+window.__apexTeleAB={enabled:_HB_TELE,cols:_hbTele.cols,header:()=>_hbTele.header,rows:()=>_hbTele.rows(),count:()=>_hbTele.count};
+/* APEX-HANDBOOK checkpoint validator: sorrend+irany, negativ tesztekkel */
+const _HB_GATE_OFF=_HB_Q.get("nogate")==="1";
+const APEX_GATE={gates:12,
+ crossed(s0,s1,L){if(!(s1>s0)||!(L>0))return[];const out=[],base=Math.floor(s0/L)*L;for(let k=0;k<12;k++){let g=base+k*L/12;if(g<=s0)g+=L;if(s0<g&&s1>=g)out.push([g,k]);}return out.sort((a,b)=>a[0]-b[0]).map(x=>x[1]);},
+ step(st,s0,s1,L){const crossed=this.crossed(s0,s1,L);for(const k of crossed){if(k===st.nextGate){st.nextGate=(k+1)%12;st.events.push(k);}else{st.lapValid=false;st.invalid.push({gate:k,expected:st.nextGate,s0,s1});}}return crossed;}};
+window.__apexGateValidator=APEX_GATE;
 const input={gas:0,brake:0,left:0,right:0,hand:0,boost:0,padSteer:0,padGas:0,padBrake:0,padHand:0};
 addEventListener("keydown",e=>{
   if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();
@@ -36487,10 +36525,13 @@ function pollInput(){
       input.padHand=bt(0)>.5?1:0;
       if(Math.abs(ax)>.12||input.padGas>.02||input.padBrake>.02)break;
     }}catch(_){}}
-  const gasT=Math.max(keys.KeyW||keys.ArrowUp?1:(touch.gas?touch.gasVal:0),input.padGas);
+  let gasT=Math.max(keys.KeyW||keys.ArrowUp?1:(touch.gas?touch.gasVal:0),input.padGas);
   const brkT=Math.max(keys.KeyS||keys.ArrowDown?1:(touch.brake?touch.brakeVal:0),input.padBrake);
-  input.gas+=THREE.MathUtils.clamp(gasT-input.gas,-pdt*7,pdt*4.2);
-  input.brake+=THREE.MathUtils.clamp(brkT-input.brake,-pdt*9,pdt*6.5);
+  input._rawGas=gasT;input._rawBrake=brkT; /* APEX-HANDBOOK nyers jel */
+  if(_HB_INPUT_B&&brkT>.02)gasT=0; /* APEX-HANDBOOK B: fekelsobbseg */
+  const _prof=APEX_INPUT_PROFILES.digital;
+  input.gas+=THREE.MathUtils.clamp(gasT-input.gas,-pdt*_prof.gasDown,pdt*_prof.gasUp);
+  input.brake+=THREE.MathUtils.clamp(brkT-input.brake,-pdt*_prof.brakeDown,pdt*_prof.brakeUp);
   input.left=(keys.KeyA||keys.ArrowLeft||touch.left)?1:0;
   input.right=(keys.KeyD||keys.ArrowRight||touch.right)?1:0;
   input.hand=(keys.Space||touch.hand||input.padHand)?1:0;
@@ -36580,7 +36621,7 @@ function toggleDRS(){
 function resetToTrack(){
   if(!player)return;const sm=sampleAt(player.progress);
   player.pos.copy(sm.pos);player.heading=Math.atan2(-sm.tan.x,-sm.tan.z);
-  player.vel.set(0,0,0);player.idx=sm.idx;player.steer=0;player._yawSm=0;
+  player.vel.set(0,0,0);player.idx=sm.idx;player.steer=0;player._yawSm=0;if(player._gate&&!_HB_GATE_OFF)player._gate.lapValid=false; /* APEX-HANDBOOK reset */
   toast("VISSZA A PÁLYÁRA",1200);
 }
 
@@ -36697,7 +36738,7 @@ function stepPlayer(dt){
     const _baseLimit=THREE.MathUtils.clamp(over*capYaw*_circle/Math.max(yawPerSteer,1e-6),.06,1);
     const limit=input.hand?Math.min(1,_baseLimit*2.2):_baseLimit;
     p._steerLimit=limit;
-    const target=THREE.MathUtils.clamp(steerIn,-1,1)*limit;
+    const target=THREE.MathUtils.clamp(steerIn,-1,1)*limit;p._steerTarget=target;p._steerIn=steerIn; /* APEX-HANDBOOK */
     const reversing=target!==0&&p.steer!==0&&Math.sign(target)!==Math.sign(p.steer);
     const shrinking=Math.abs(target)<Math.abs(p.steer);
     const rate=(reversing?4.2*limit+.9
@@ -36844,26 +36885,30 @@ function stepPlayer(dt){
   const sNow=p.idx*segLen;
   let ds=sNow-p.prevS;
   if(ds>trackLen/2)ds-=trackLen;if(ds<-trackLen/2)ds+=trackLen;
+  const _s0=p.progress; /* APEX-HANDBOOK */
+  if(p._gate&&!_HB_GATE_OFF){const _maxDs=(Math.abs(vf)+Math.abs(vr)+8)*dt+segLen*1.5;
+    if(Math.abs(ds)>_maxDs){p._gate.lapValid=false;p._gate.jumps.push({ds:+ds.toFixed(2),maxDs:+_maxDs.toFixed(2),raceT});}
+    APEX_GATE.step(p._gate,_s0,_s0+ds,trackLen);}
   p.progress+=ds;p.prevS=sNow;
   // kör / szektor
   const lapNow=Math.floor(p.progress/trackLen)+1;
   if(lapNow>p.lap&&p.progress>0){
     const lt=raceT-p.lapStart;p.lastLap=lt;
-    if(!p.bestLap||lt<p.bestLap){const first=!p.bestLap;p.bestLap=lt;p.bestTrace=p.curTrace.slice();
+    if((!p._gate||p._gate.lapValid||_HB_GATE_OFF)&&(!p.bestLap||lt<p.bestLap)){const first=!p.bestLap;p.bestLap=lt;p.bestTrace=p.curTrace.slice(); /* APEX-HANDBOOK */
       if(!first&&p.lap<cfg.laps)toast("LEGJOBB KÖR: "+fmtTime(lt)+" ⚡",2200);}
     if(!p.sectorTimes)p.sectorTimes=[null,null,null];p.sectorTimes[2]=raceT-p.sectorStart;if(!p.bestSectors)p.bestSectors=[null,null,null];if(p.bestSectors[2]==null||p.sectorTimes[2]<p.bestSectors[2])p.bestSectors[2]=p.sectorTimes[2];window.__apexGate={gate:0,lap:lapNow,sectorTimes:p.sectorTimes.slice()}; /* APEX-UE5NEXT checkpoint */
-    p.curTrace=[];p.lapStart=raceT;p.lap=lapNow;p.sector=0;p.sectorStart=raceT;
+    p.curTrace=[];p.lapStart=raceT;p.lap=lapNow;p.sector=0;p.sectorStart=raceT;if(p._gate)p._gate.lapValid=true; /* APEX-HANDBOOK uj kor */
     if(p.lap>cfg.laps)finishRace();
     else{toast("KÖR "+p.lap+"/"+cfg.laps+" · "+fmtTime(lt),2400);
       radio("Köridő "+fmtTime(lt)+". "+(cfg.laps-p.lap+1)+" kör van hátra.");}
   }
   const frac=((p.progress%trackLen)+trackLen)%trackLen/trackLen;
   const sec=Math.floor(frac*3);
-  if(sec!==p.sector&&p.progress>0){
+  if(sec!==p.sector&&p.progress>0&&ds>0&&sec===(p.sector+1)%3){ /* APEX-HANDBOOK csak elore, sorrendben */
     if(!p.sectorTimes)p.sectorTimes=[null,null,null];
     p.sectorTimes[p.sector]=raceT-p.sectorStart;
     if(!p.bestSectors)p.bestSectors=[null,null,null]; /* 15 */
-    if(p.bestSectors[p.sector]==null||p.sectorTimes[p.sector]<p.bestSectors[p.sector])
+    if((!p._gate||p._gate.lapValid||_HB_GATE_OFF)&&(p.bestSectors[p.sector]==null||p.sectorTimes[p.sector]<p.bestSectors[p.sector])) /* APEX-HANDBOOK */
       p.bestSectors[p.sector]=p.sectorTimes[p.sector];
     p.sector=sec;p.sectorStart=raceT;window.__apexGate={gate:sec*4,lap:p.lap,sectorTimes:p.sectorTimes.slice()};} /* APEX-UE5NEXT */
   if(p.progress>0&&p.idx%8===0)p.curTrace[p.idx]=raceT-p.lapStart;
@@ -36997,6 +37042,7 @@ function stepPlayer(dt){
     tele.brk.push(input.brake);tele.steer.push(p.steer);tele.latg.push(latG);
     if(tele.t.length>1400){tele.t.shift();tele.speed.shift();tele.thr.shift();
       tele.brk.shift();tele.steer.shift();tele.latg.shift();}}
+  if(_HB_TELE)_hbTele.push([raceT,p._steerIn||0,p._steerIn||0,p._steerTarget||0,p.steer,p._steerLimit||1,input._rawGas||0,input._rawBrake||0,input.gas,input.brake,vf,yawRate,vr,lat,p.offtrack?1:0,p.progress]); /* APEX-HANDBOOK 60Hz ring, csak opt-in */
   AudioSys.setClass&&AudioSys.setClass(cfg.car);AudioSys.setCamera&&AudioSys.setCamera(camMode);AudioSys.setWeather&&AudioSys.setWeather(cfg.weather);AudioSys.update(p.rpm,input.gas,Math.min(1,Math.abs(vr)/9+(input.hand?.5:0)),mode==="race",kmh,P0PERF?Object.assign(_audioOpts,{gear:p.gear,brake:input.brake,boost:!!p.boosting,offtrack:!!p.offtrack,rain:cfg.weather==="rain",wet:(typeof spray27State!=="undefined"?spray27State.wetness:(cfg.weather==="rain"?1:0)) /* APEX-AUDIO19 A3 */}):{gear:p.gear,brake:input.brake,boost:!!p.boosting,offtrack:!!p.offtrack,rain:cfg.weather==="rain",wet:(typeof spray27State!=="undefined"?spray27State.wetness:(cfg.weather==="rain"?1:0)) /* APEX-AUDIO19 A3 */}); /* APEX-P0PERF */
   if(AudioSys.a19&&mode==="race"&&((p._oppF=(p._oppF||0)+1)%6===0)){ /* APEX-AUDIO19 A7: legközelebbi ellenfél */
     let _bd=1e9,_bai=null;for(const _ai of ais){const _d=p.pos.distanceTo(_ai.pos);if(_d<_bd){_bd=_d;_bai=_ai;}}
@@ -37173,9 +37219,9 @@ function stepAIInner(ai, dt) {
     ai.mistakeT -= dt;
     latT = clamp(latT + ai.mistakeLat, -maxLat, maxLat);
     vAllow *= 0.965;
-  } else if (raceT > 15 && Math.random() < dt / (46 - 26 * (1 - ai.consistency))) {
+  } else if (raceT > 15 && ((ai._rng=((ai._rng||(12345+ai.name.length*999))*1664525+1013904223)>>>0)/4294967296) < dt / (46 - 26 * (1 - ai.consistency))) { /* APEX-HANDBOOK seedelt hiba */
     ai.mistakeT = 1.1;
-    ai.mistakeLat = (Math.random() < 0.5 ? -1 : 1) * (0.6 + Math.random() * 0.7);
+    ai.mistakeLat = (((ai._rng=(ai._rng*1664525+1013904223)>>>0)/4294967296) < 0.5 ? -1 : 1) * (0.6 + ((ai._rng=(ai._rng*1664525+1013904223)>>>0)/4294967296) * 0.7); /* APEX-HANDBOOK */
   }
 
   /* --- takedown-recovery: kipörgés, nem azonnali sebességfelezés --- */
@@ -37192,7 +37238,7 @@ function stepAIInner(ai, dt) {
   const _offLine = clamp((Math.abs(latT - _lineHere) - 1.8) / 3.2, 0, 1);
   if (curv[aiIdx(ai.s + 40)] > 0.004) vAllow *= 1 - 0.05 * _offLine;
 
-  ai.latT = latT;
+  ai.latT = latT; ai._tele={vAllow:+vAllow.toFixed(3),latT:+latT.toFixed(3),mu:+mu.toFixed(4),draft:+draft.toFixed(4),attacking:!!attacking,defending:ai.defendT>0}; /* APEX-HANDBOOK AI nem spline: dontesek lathatok */
   // laterális PD sebesség- és gyorsuláskorláttal (régen elsőrendű lag:
   // akár 6,3 m/s oldalirányú sebesség, sebességtől függetlenül)
   const latRateMax = clamp(2.0 + ai.speed * 0.055, 2.4, 6.2);
@@ -39496,6 +39542,13 @@ function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.re
   try{if(id!=="scr-garage"&&garageScene)garageScene.stop();}catch(e){}}
 function toMenu(){mode="menu";syncTouch();$("hud").classList.remove("on");show("scr-menu");
   buildShowcase();refreshSummary();AudioSys.update(0,0,0,false);}
+const APEX_TRACK_CARDS={ /* APEX-HANDBOOK palyakartyak */
+ singapore:{sig:"Nedves éjszaka, városi mélység, visszafogott színes tükröződés",ev:"Rajt + kiemelt kanyar + kijárat; nedves kör és nappali kontroll"},
+ qiddiya:{sig:"Sziklafal, emelt útvonal, olvasható LED-gyűrű",ev:"Emelt szakasz érkezése, féktáv láthatósága"},
+ miami:{sig:"Aranyóra, hosszú árnyék, marina és pálmák",ev:"Árnyékból napfénybe átmenet, kézi kör"},
+ suzuka:{sig:"Nyolcas sziluett, felüljáró, óriáskerék, sakura",ev:"Felüljáró két iránya, AI szegmens-ugrás nélkül"},
+ "las-vegas":{sig:"Neon Strip, pálmák, HenrisTower HQ",ev:"Éjszakai chase + cockpit, féktáv olvashatóság"}};
+window.__apexTrackCards=APEX_TRACK_CARDS;
 function buildTrackCards(){
   const grid=$("track-grid");grid.innerHTML="";
   for(const t of ALL_TRACKS){
@@ -39504,7 +39557,7 @@ function buildTrackCards(){
     b.innerHTML=(t.priority===1?'<span class="prio">★ KIEMELT</span>':'')+
       "<b>"+t.name+"</b><small>"+t.city+", "+t.country+" · "+t.series+
       "<br>"+t.length_km.toFixed(3).replace(".",",")+" km · "+t.corners+" kanyar · "+t.type+
-      " · "+t.time_of_day+"<br>"+t.environment+"</small>";
+      " · "+t.time_of_day+"<br>"+t.environment+(APEX_TRACK_CARDS[t.id]?"<br><i>"+APEX_TRACK_CARDS[t.id].sig+"</i><br>Bizonyíték: "+APEX_TRACK_CARDS[t.id].ev:"")+"</small>"; /* APEX-HANDBOOK */
     b.onclick=()=>{selectTrack(t.id).catch(e=>{if(!e._apexEnvStale)console.warn("selectTrack",e);});buildTrackCards(); /* APEX-NEXT9 */
       if(mode==="menu")buildShowcase();};
     grid.appendChild(b);
@@ -40893,7 +40946,7 @@ window.__apex={renderer:renderer,scene:scene,camera:camera,THREE:THREE,get compo
     camYaw=player.heading;
     camPos.copy(player.pos).add(new THREE.Vector3(Math.sin(camYaw)*5.6,1.95,Math.cos(camYaw)*5.6));_camAllowed=Infinity;
     try{_cam16Spring.init=false;_cam16Spring.vx=_cam16Spring.vy=_cam16Spring.vz=0;}catch(_){} /* APEX-ITER-CAMWALL */},
-  applyWeather:(w)=>{cfg.weather=w;applyWeather();perf29ForceShadow();},lightGI:apexLightGI /* APEX-ITER-FLOOD teszt-hook: blend befejezese screenshothoz */,perf29:()=>window.__apexPerf29,camMode:()=>camMode,track:()=>currentTrack,selectTrack:(id)=>selectTrack(id),tracks:ALL_TRACKS};
+  applyWeather:(w)=>{cfg.weather=w;applyWeather();perf29ForceShadow();},pollInput:pollInput,tele:tele,inputProf:window.__apexInputProf,teleAB:window.__apexTeleAB,gateValidator:APEX_GATE,trackCards:APEX_TRACK_CARDS, /* APEX-HANDBOOK */lightGI:apexLightGI /* APEX-ITER-FLOOD teszt-hook: blend befejezese screenshothoz */,perf29:()=>window.__apexPerf29,camMode:()=>camMode,track:()=>currentTrack,selectTrack:(id)=>selectTrack(id),tracks:ALL_TRACKS};
 if(new URLSearchParams(location.search).get("autostart"))startRace();
 </script>
 </body>

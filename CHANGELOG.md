@@ -1,5 +1,25 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-21 — Mega-chunk szétvágás low/mobilon (trees/bldgTrim/tireStacks)
+
+- APEX-ITER-CHUNKCUT: a 400–944 m sugarú instanced chunkok miatt a
+  frustum/távolság-culling nem vágott. Most low/mobilon trees/
+  tireStacks cella ≤300 m, bldgTrim ≤260 m, sparse-küszöb ≤48,
+  sparse-merge csak szomszédos cellába. Közeli részlet 100% marad,
+  desktop érintetlen. Kill: ?nochunkcut=1.
+- Teszt: screenshot Hungaroring/Miami/Singapore előtte/utána,
+  konzolhiba 0, vizuálisan azonos. Renderelt tri/frame
+  1 104 467→914 441 / 1 321 413→1 235 917 / 830 891→798 107;
+  draw 242→262 / 298→306 / 274→286 (Miami a 300-as kapu fölé).
+  Forrás-census külön: 2 548 009 / 1 752 102 / 1 569 331 tri.
+
+## 2026-12-21 — APEX kézikönyv kör (vezethetőség/AI/checkpoint/Marina/build)
+
+- Input profilok digital/touch/pad (default legacy), `?inputprof=B` fékelsőbbség; telemetria A/B opt-in 60 Hz ring `?teleAB=1`; checkpoint 12-kapus validátor sorrend+irány, best-guard, negatív tesztek 5/5; AI `_tele` + seedelt hiba.
+- Marina Bay preset-tulajdonos: hemiI 0,50, bloomT 1,12, contrast 1,02; Jeddah klón régi értékekkel; pályakártya aláírás+bizonyíték; build ID + deploy-napló; UE5 5.8 másolat egyesítve, DefaultScalability.ini.
+- QA Singapore night low/mobil 640×360 A/B chase+cockpit: konzolhiba 0, failed 0, heap 61 MB; B chase 234 draw/635 477 tri, cockpit 215/615 769. Frametime SwiftShader/manual render miatt nem valós GPU bizonyíték (p99 kiugrások). Nem cinematic kész.
+- Screenshot: screenshots/handbook-singapore-{chase,cockpit}.jpg; jelentés workspace/apex-assets/handbook/REPORT.md.
+
 ## 2026-12-21 — Kis viewport HUD-takarás csökkentése
 
 - APEX-ITER-HUDC5 (CSS-only, minden pálya): ≤820px széles vagy

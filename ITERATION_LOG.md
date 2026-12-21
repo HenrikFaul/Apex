@@ -3136,3 +3136,55 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   bldgTrim ~152k látható tri, Hungaroring trees 477k látható
   tri) — távolsági instance-vágás a következő jelölt.
 - Godot ág nem változott, újraexport nem kellett.
+
+## 2026-12-21 — APEX kézikönyv kör (vezethetőség/AI/checkpoint/Marina/build)
+
+- Input profilok digital/touch/pad (default legacy), `?inputprof=B` fékelsőbbség; telemetria A/B opt-in 60 Hz ring `?teleAB=1`; checkpoint 12-kapus validátor sorrend+irány, best-guard, negatív tesztek 5/5; AI `_tele` + seedelt hiba.
+- Marina Bay preset-tulajdonos: hemiI 0,50, bloomT 1,12, contrast 1,02; Jeddah klón régi értékekkel; pályakártya aláírás+bizonyíték; build ID + deploy-napló; UE5 5.8 másolat egyesítve, DefaultScalability.ini.
+- QA Singapore night low/mobil 640×360 A/B chase+cockpit: konzolhiba 0, failed 0, heap 61 MB; B chase 234 draw/635 477 tri, cockpit 215/615 769. Frametime SwiftShader/manual render miatt nem valós GPU bizonyíték (p99 kiugrások). Nem cinematic kész.
+- Screenshot: screenshots/handbook-singapore-{chase,cockpit}.jpg; jelentés workspace/apex-assets/handbook/REPORT.md.
+
+
+## Iteráció 2026-12-21 01:xx CET — mega-chunk szétvágás (kapu 6. pont / mobil terhelés)
+- Diagnózis (iter-trimdens-diag, 640×360 low+mobil): a trees/
+  bldgTrim/tireStacks chunk-sugarak 400–944 m voltak (sparse-merge
+  2,5×CELL távolságig + bldgTrim instSmall 780-as cella), ezért a
+  frustum- és távolság-culling gyakorlatilag sosem vágott:
+  Hungaroring trees 477 334 látható tri (19 mesh), Miami bldgTrim
+  152 028 tri, Singapore bldgTrim 79 668 tri.
+- Javítás (közös rendszer, minden pálya, low/mobil):
+  APEX-ITER-CHUNKCUT — chunkedInst-ban trees/tireStacks cella
+  ≤300 m, bldgTrim ≤260 m, sparse-küszöb ≤48, sparse-merge csak
+  1,1×CELL-en belül. Közeli részlet 100% marad (nincs ritkítás),
+  desktop nem-low érintetlen. Kill: ?nochunkcut=1.
+  Patch: hidden_files/iter-chunkcut-apply.py, node --check OK.
+  Hangolási körök mérve: 190/230 cella −189k tri Hungaroringon,
+  de Miami draw 322; 300/340 cella Miami draw 312 (nem monoton);
+  sparse 64 Hungaroring tri +43k. Végleges: 260/300/48.
+- Teszt: screenshot-kapu 640×360 low+mobil Hungaroring (zöld) /
+  Miami (városi) / Singapore (éjszakai) előtte/utána:
+  iter-chunkcut-{before,after,compare}-*.png. Konzolhiba/
+  pageerror/failedReq 0/0/0. Vizuálisan azonos (changedPx
+  0,20/2,20/2,01% HUD-időzítés). Kill-switch A/B Hungaroring:
+  242 draw / 1 104 467 tri = pontos baseline.
+  Renderelt tri/frame: Hungaroring 1 104 467→914 441 (−17,2%),
+  Miami 1 321 413→1 235 917 (−6,5%), Singapore
+  830 891→798 107 (−3,9%). Draw: 242→262, 298→306 (300-as
+  mobilkapu fölé +6, őszintén), 274→286 — a tri-vágásért cserébe.
+  Látható tri: trees 477 334→287 308, Miami bldgTrim
+  152 028→133 392, Singapore bldgTrim 79 668→71 448.
+- Geometria (külön jelentve, chunk-kör, forrásgeometria
+  változatlan): forrás-asset — játékosautó 935 036 tri (cél
+  ≥2M/autó, ~2,1× hiány); jelenet-census (low+mobil, after)
+  Hungaroring 2 548 009 / Miami 1 752 102 / Singapore 1 569 331
+  tri (cél milliárdos forrás-assetkönyvtár — nagyságrendekkel
+  alatta). Renderelt tri/frame + draw (low+mobil, 640×360,
+  pixelRatio 1, after): 914 441/262, 1 235 917/306, 798 107/286.
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5,
+  anyagok 7,2, mezőny/kamera 6,5, HUD 7,8, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) és Miami
+  draw 306 (crowdPersons ~439k chunk-tri / 4×~100k chunk,
+  palmFronds/palmCoconuts mega-chunk a következő jelölt;
+  crowd távoli chunk ritkítása vagy szétvágása).
+- Godot ág nem változott, újraexport nem kellett.
