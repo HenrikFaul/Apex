@@ -1042,3 +1042,13 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   konzolhiba 0; caster 24→4 / 13→3 / 13→3, árnyék-tri
   −80%/−82%/−73%, render headline változatlan (grid nem frissít
   árnyéktérképet).
+
+## 2026-12-21 APEX-ITER-TINTFIX
+- McLaren 720S GT3 AI egységes narancs anyaghiba javítva: a
+  tint csak a paint/primary anyagra kerül, a névben kódolt
+  fekete trim/kerék/rács/belső a nevüknek megfelelő sötét színt
+  kapja; egymanyagos tint-modelleknél legacy viselkedés marad.
+  Kill ?notintfix=1.
+- Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána/kill,
+  konzolhiba 0; Miami azonos poolnál tri/census változatlan,
+  draw +6.

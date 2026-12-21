@@ -3481,3 +3481,55 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Deploy: Vercel dpl_EhcuMCpmgjNY4XFX2bAdSaParw6b, build
   65570416930e, apex-alpha.vercel.app index/game.js.gz/
   game8.js.gz/manifest HTTP 200, éles build-id egyezik.
+
+## Iteráció 2026-12-21 09:47 CET — TINTFIX: narancs AI-autó anyaghiba (kapu 3./4. pont)
+- Diagnózis: a Singapore/Miami rajtrácson lapos narancs AI-autó a
+  McLaren 720S GT3 volt. GLB-jében 0 textúra/kép és nincs
+  baseColorFactor (minden anyag fehér-default), a színt az
+  anyagnevek kódolják (720s18_black1, PRIMARY=festék, grill,
+  dials, PHYS_CAR_VOID). A bindGLB tint (0xff8000) MINDEN map
+  nélküli közel-fehér anyagot narancsra festett — fekete trimet,
+  kerekeket, rácsot, belsőt is (merged body+kerék vertex-color
+  átlaga egységesen 1/0,216/0). Nem flood/emissive-kimosás.
+- Javítás (közös rendszer, minden pálya/minőség):
+  APEX-ITER-TINTFIX — ha a modellnek van paint-jellegű fehér
+  anyaga (paint/primary/body/livery/carpaint/exterior/shell), a
+  névben kódolt nem-festék anyagok a nevüknek megfelelő színt
+  kapják (black/carbon/gumi/rács/void 0x101114, belső/dials
+  0x1b1b1e, chrome/mirror fém szürke, fék szürke; üveg/lámpa
+  fehér marad). Egymanyagos tint-modelleknél (Williams DISCS,
+  Huracan STO CSR2_Badge, NASCAR) legacy egész-autós tint marad.
+  Kill: ?notintfix=1. Patch: hidden_files/iter-tintfix-apply.py,
+  node --check OK.
+- Teszt: screenshot-kapu rajtrácsról 640×360 low+mobil
+  Hungaroring/Miami/Singapore előtte/utána/kill:
+  iter-grid-tintfix-{before,after,kill}-*.png,
+  iter-tintfix-compare-*.png. Konzolhiba/pageerror/failedReq
+  0/0/0. AI-pool nem determinisztikus: Miami azonos poolnál
+  render-tri/census változatlan (2 236 663 / 2 871 886), draw
+  336→342 (+6, McLarenenként +2 bucket — a helyes színek ára);
+  kill bitre a before számokat adta. Anyag-bizonyíték after:
+  PRIMARY 94 887 tri továbbra is narancs (csak a festék),
+  fekete bucket 83 861 tri átlaga 0,021, kerekek 0,005–0,007.
+  ChangedPx 4,26%/2,71%/9,51% (Singapore-ban pool-szórás is).
+  Mellékdiagnózis: 21 névtelen mesh/32 028 tri = 7 talajréteg +
+  14 chunk-culling darab, merge nem éri meg; HUD kis viewporton
+  a képernyő 30,3–33,9%-át fedi.
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census
+  (low+mobil, after) Hungaroring 2 631 896 / Miami 2 871 886 /
+  Singapore 2 661 272 tri (cél milliárdos forrás-assetkönyvtár —
+  nagyságrendekkel alatta). McLaren LOD önmagában 210 332
+  tri/AI a többi AI 24–53k-jával szemben.
+  Renderelt tri/frame + draw (after): 1 706 515/363,
+  2 236 663/342, 1 790 743/451 (pool-szórás, nem patch-hatás).
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék 7,7,
+  anyagok 7,2→7,4, mezőny/kamera 6,7→6,8, HUD 7,8,
+  geometria-sűrűség 4. Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) —
+  McLaren LOD decimálás, Miami/Singapore rajtrács draw 300
+  felett; utána HUD-fedése kis viewporton (30–34%).
+- Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_2mr2AJXaX7QSCPaLvUZ5UVVrpbSD, build
+  c32c4b6febc1, apex-alpha.vercel.app index/style/game.js.gz/
+  game8.js.gz/manifest+0+3 HTTP 200, éles build-id egyezik.

@@ -33643,6 +33643,56 @@ function subdivideCarGroupTri4x(wrap,label,meta){
     (skipped?", "+skipped+" kihagyva":"")+", "+stats.ms+" ms)");
   return stats;
 }
+/* APEX-ITER-TINTFIX: a MODEL_FIX tint eddig MINDEN map nélküli,
+   közel-fehér anyagot befestett. A McLaren 720S GT3 GLB-ben nincs
+   textúra és nincs baseColorFactor (minden anyag fehér-default),
+   az anyag­nevek kódolják a szándékolt színt (720s18_black1
+   84 550 tri LOD, 720s18_mesh_shader, 720s18_grill1,
+   script_rt_dials_race, PHYS_CAR_VOID, PRIMARY = festék) — így az
+   egész autó (fekete trim, kerekek, rács, belső) egységes
+   ff8000 narancs lett (vertex-color mean 1/0,216/0 minden
+   merged body+kerék mesh-en, Singapore/Miami rajtrács).
+   Javítás (közös rendszer, minden pálya/minőség): ha a modellnek
+   van valódi paint-jellegű fehér anyaga (paint/primary/body/
+   livery/carpaint/exterior/shell), a névben kódolt nem-festék
+   anyagok nem kapnak tintet, hanem a nevüknek megfelelő színt
+   (black/carbon/gumi/rács/void -> sötét, belső/dials -> sötét,
+   chrome/mirror -> fém szürke, fék -> szürke; üveg/lámpa fehér
+   marad, azt átlátszóság/emissive vezérli). Egymanyagos
+   tint-modelleknél (pl. Williams DISCS, Huracan STO CSR2_Badge)
+   nincs paint-anyag, ott a legacy egész-autós tint marad.
+   Kill: ?notintfix=1 (régi viselkedés) */
+const _apexTintFixOff=()=>
+  /[?&]notintfix=1/.test((typeof location!=="undefined"&&location.search)||"");
+function _apexTintApply(m,fix,meta,hasPaint){
+  if(!fix.tint||m.map||!m.color||
+     !(m.color.r>.92&&m.color.g>.92&&m.color.b>.92))return;
+  const nm=m.name||"";
+  const dark=/black|carbon|tire|tyre|rubber|grill|grille|mesh_shader|void|plastic/i.test(nm);
+  const inner=/interior|cockpit|dials|seat|driver|steer/i.test(nm);
+  const glass=/glass|window|windscreen|canopy/i.test(nm);
+  const metal=/chrome|mirror|aluminium|aluminum/i.test(nm);
+  const lamp=/light|lamp|lens|led/i.test(nm);
+  const brake=/brake|disc|caliper/i.test(nm);
+  const stat=(kind)=>{if(typeof window==="undefined")return;
+    const st=window.__apexTintFix||
+      (window.__apexTintFix={tinted:{},restored:{}});
+    const k=((meta&&meta.modelId)||"?")+"|"+nm;
+    st[kind][k]=(st[kind][k]||0)+1;};
+  if(!_apexTintFixOff()&&hasPaint&&
+     (dark||inner||glass||metal||lamp||brake)){
+    if(dark)m.color.setHex(0x101114);
+    else if(inner)m.color.setHex(0x1b1b1e);
+    else if(metal)m.color.setHex(0x9aa0a6);
+    else if(brake)m.color.setHex(0x565b61);
+    /* roughness érintetlen: draw-semleges javítás */
+    stat("restored");
+    return;
+  }
+  m.color.setHex(fix.tint);
+  if("roughness" in m)m.roughness=Math.min(m.roughness??.4,.38);
+  stat("tinted");
+}
 function bindGLB(root,label,meta){
   meta=meta||{};
   const fix=MODEL_FIX[meta.modelId]||{};
@@ -33665,6 +33715,15 @@ function bindGLB(root,label,meta){
   wrap.updateMatrixWorld(true);
   // node-gyűjtés + statisztika + anyagfinomítás
   const found={},wheelCandidates=[];
+  /* APEX-ITER-TINTFIX: van-e valódi paint-jellegű fehér anyag? */
+  let _tintHasPaint=false;
+  if(fix.tint&&!_apexTintFixOff())root.traverse(o=>{
+    if(!o.isMesh||!o.visible)return;
+    const ms=Array.isArray(o.material)?o.material:[o.material];
+    for(const m of ms)if(m&&!m.map&&m.color&&
+      m.color.r>.92&&m.color.g>.92&&m.color.b>.92&&
+      /paint|primary|body|livery|carpaint|exterior|shell/i.test(m.name||""))
+      _tintHasPaint=true;});
   let tris=0,meshes=0;const mats=new Set(),texs=new Set();
   root.traverse(o=>{
     if(o.isMesh&&!o.visible)return;
@@ -33677,8 +33736,7 @@ function bindGLB(root,label,meta){
       const ms=Array.isArray(o.material)?o.material:[o.material];
       ms.forEach((m,mi)=>{
         if(!m)return;mats.add(m);
-        if(fix.tint&&!m.map&&m.color&&m.color.r>.92&&m.color.g>.92&&m.color.b>.92){
-          m.color.setHex(fix.tint);if("roughness" in m)m.roughness=Math.min(m.roughness??.4,.38);}
+        _apexTintApply(m,fix,meta,_tintHasPaint); /* APEX-ITER-TINTFIX */
         if(m.map)texs.add(m.map);
         /* 5. csomag: osztályozott clearcoat, minden térkép megmarad */
         upgradeCarMaterial(o,mi,m);
