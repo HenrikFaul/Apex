@@ -22211,6 +22211,21 @@ const _apexDiscLampOff=k=>_apexDiscLampKill.has("1")||
   _apexDiscLampKill.has("all")||_apexDiscLampKill.has(k);
 const _apexDiscLampMob=()=>(typeof IS_MOBILE!=="undefined"&&IS_MOBILE)||
   (typeof cfg!=="undefined"&&cfg.quality==="low");
+/* APEX-ITER-WHEELCUT: a rajtrács névtelen mesh-ei (11 AI x 10) három
+   okból nem olvadtak atlaszba mobil/low-on:
+   (a) féktárcsa 4/autó: a globális discTex nem volt a heap keep-listán,
+       egy autó-dispose image=null-ra ürítette, utána drawTile(discMat)
+       mindig bukott -> disc + hátsó nyereg merge sosem futott;
+   (b) rajtszám-tábla 4/autó: plateMat emissiveIntensity .08 miatt az
+       eligible() emissive-kizárása fogta (tile 3 már az atlaszban volt);
+   (c) hátsó féknyereg 2/autó: gyűjtése az (a) miatt bukó _dlDisc mögé
+       volt kötve.
+   Javítás: discTex/treadTex/paintPeelTex keep, plateMat emissive-
+   kivétel 1.08 vertex-color bake-kel, nyereg-gyűjtés leválasztva.
+   Desktop nem-low: csak a keep-lista bővül (textúra nem semmisül meg).
+   Kill: ?nowheelcut=1 */
+const _apexWheelCutOff=(typeof location!=="undefined"&&
+  /[?&]nowheelcut=1/.test(location.search));
 const __apexDiscLamp={cars:0,glowDiscs:0,caliperMerged:0,
   lampBefore:0,lampAfter:0,glbGroups:0,glbMerged:0};
 if(typeof window!=="undefined")window.__apexDiscLamp=__apexDiscLamp;
@@ -22287,7 +22302,9 @@ function apexMiamiCarMerge(g,refs){
     if(liveMats.has(m)||(m.transparent&&!(refs.isPlayer===false&&
       _apexCarDrawMob()&&m===refs.glass)))return false;
     if(m.emissive&&m.emissiveIntensity>.05&&
-       (m.emissive.r+m.emissive.g+m.emissive.b)>.01)return false;
+       (m.emissive.r+m.emissive.g+m.emissive.b)>.01&&
+       /* APEX-ITER-WHEELCUT: plateMat .08 emissive statikus, atlaszba mehet */
+       (_apexWheelCutOff||m!==refs.plateMat))return false;
     if(m.map&&!tileOf.has(m))return false; /* ismeretlen textura: marad */
     if(!o.geometry||!o.geometry.attributes.position||
        !o.geometry.attributes.normal)return false;
@@ -22314,8 +22331,10 @@ function apexMiamiCarMerge(g,refs){
                  v0+(inset+v*(1-2*inset))/ROWS);
     }
     const c=o.material.color||{r:1,g:1,b:1};
+    /* APEX-ITER-WHEELCUT: plate emissive .08 -> vertex-color szorzo */
+    const _ck=(!_apexWheelCutOff&&o.material===refs.plateMat)?1.08:1;
     const colArr=new Float32Array(cnt*3);
-    for(let i=0;i<cnt;i++){colArr[i*3]=c.r;colArr[i*3+1]=c.g;colArr[i*3+2]=c.b;}
+    for(let i=0;i<cnt;i++){colArr[i*3]=c.r*_ck;colArr[i*3+1]=c.g*_ck;colArr[i*3+2]=c.b*_ck;}
     geo.setAttribute("color",new THREE.BufferAttribute(colArr,3));
     return geo;
   };
@@ -22347,6 +22366,17 @@ function apexMiamiCarMerge(g,refs){
      rainMat és glass szándékosan érintetlen (villogás / cabin-toggle). */
   let _calipers=[];
   if(_dlDisc||_dlLamp)__apexDiscLamp.cars++;
+  /* APEX-ITER-WHEELCUT: nyereg-gyűjtés _dlDisc nélkül is (statikus) */
+  if(!_apexWheelCutOff&&refs.wheels){
+    for(const k of["RL","RR"]){
+      const w=refs.wheels[k];
+      if(w&&w.steerG){
+        const cal=w.steerG.children.filter(o=>o.isMesh&&
+          o.material!==refs.blurMat);
+        if(cal.length===1)_calipers.push(cal[0]);
+      }
+    }
+  }
   if(_dlDisc&&refs.wheels){
     const glow=[];
     for(const k in refs.wheels){
@@ -22361,7 +22391,7 @@ function apexMiamiCarMerge(g,refs){
         gm.visible=false;gm.castShadow=false;gm.receiveShadow=false;
         w.spin.add(gm);glow.push(gm);
       }
-      if((k==="RL"||k==="RR")&&w.steerG){
+      if(_apexWheelCutOff&&(k==="RL"||k==="RR")&&w.steerG){
         const cal=w.steerG.children.filter(o=>o.isMesh&&
           o.material!==refs.blurMat);
         if(cal.length===1)_calipers.push(cal[0]);
@@ -27303,7 +27333,10 @@ function _heapKeepGlobals(keepGeo,keepMat,keepTex){
   const texs=[()=>_apexRoomAtlas,()=>_apexFacadeAtlas,()=>leafTex,
     ()=>needleTex,()=>blossomTex,()=>hedgeTex,()=>leafCardTex,
     ()=>needleCardTex,()=>tuftTex,()=>checkerTex,()=>tireWallTex,
-    ()=>carbonTex,()=>grilleTex,()=>treeShadowTex,()=>shadowTex,()=>glowTex];
+    ()=>carbonTex,()=>grilleTex,()=>treeShadowTex,()=>shadowTex,()=>glowTex,
+    /* APEX-ITER-WHEELCUT: osztott autó-textúrák, dispose ne ürítse őket
+       (discTex image=null miatt bukott a disc-atlasz minden futásban) */
+    ...(_apexWheelCutOff?[]:[()=>discTex,()=>treadTex,()=>paintPeelTex])];
   for(const f of texs){const t=_heapTry(f);if(t&&t.isTexture)keepTex.add(t);}
   _heapTry(()=>{for(const m of _apexBakeMats.values())keepMat.add(m);});
   _heapTry(()=>{for(const k in _bannerCache)keepTex.add(_bannerCache[k]);});
@@ -31066,6 +31099,108 @@ function placeContact(v,heading){const c=v&&v.contact;if(!c)return;
   c.position.x=lx;c.position.z=lz;                       // y=.03 marad
   c.rotation.set(-Math.PI/2,0,0); /* APEX-ITER-CONTACT: forgatas nelkul, a texturaba egetett kerekfolt/sill a kereken marad; csak eltolás+nyujtas */
   c.scale.set(1,contactStretch,1);}
+/* APEX-ITER-AICONTACT: a GLB AI-autok eddig nem kaptak kontaktarnyekot
+   (csak a jatekos GLB es a builtin autok), ezert mobil/low-on - ahol a
+   valodi shadow-caster kapu 1-3 autóra vag - a mezony tobbi resze
+   lebegett. Egy InstancedMesh mind a 11 AI-ra: +1 draw osszesen,
+   napirany-eltolas/nyujtas a placeContact matekjaval, opacity a
+   contactMats kozos vezerlesevel. Kill: ?noaicontact=1 */
+let _aiContactIM=null,_aiContactMat=null;
+const _acDummy=(typeof THREE!=="undefined")?new THREE.Object3D():null;
+function apexAiContactUpdate(ai){
+  const v=ai&&ai.visual;if(!_aiContactIM||!v||v._acIdx===undefined||v._acIdx<0)return;
+  const d=_acDummy;
+  if(v.group&&v.group.visible===false){d.position.set(0,-999,0);d.rotation.set(0,0,0);d.scale.setScalar(.0001);}
+  else{
+    const sd=skyUni.sunDir.value,il=1/Math.max(Math.hypot(sd.x,sd.z),.001);
+    const wx=-sd.x*il*contactOff,wz=-sd.z*il*contactOff;
+    const fx=-Math.sin(ai.heading),fz=-Math.cos(ai.heading),rx=Math.cos(ai.heading),rz=-Math.sin(ai.heading);
+    const lx=wx*rx+wz*rz,lz=-(wx*fx+wz*fz);
+    const ch=Math.cos(ai.heading),sh=Math.sin(ai.heading);
+    d.position.set(ai.pos.x+lx*ch+lz*sh,ai.pos.y+.03,ai.pos.z-lx*sh+lz*ch);
+    d.rotation.set(-Math.PI/2,ai.heading,0,"YXZ");
+    d.scale.set(1,contactStretch,1);
+  }
+  d.updateMatrix();_aiContactIM.setMatrixAt(v._acIdx,d.matrix);
+  _aiContactIM.instanceMatrix.needsUpdate=true;
+}
+function apexAiContactEnsure(){
+  if(/[?&]noaicontact=1/.test(location.search))return;
+  if(typeof ais==="undefined"||!ais.length||!raceGroup)return;
+  if(_aiContactIM){if(_aiContactIM.parent)_aiContactIM.parent.remove(_aiContactIM);
+    _aiContactIM.geometry.dispose();_aiContactIM=null;}
+  if(!_aiContactMat){_aiContactMat=new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,
+    depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});}
+  if(!contactMats.includes(_aiContactMat))contactMats.push(_aiContactMat);
+  _aiContactMat.opacity=(typeof apexSSAO!=="undefined"&&apexSSAO)?apexSSAO.contactOpacity(cfg.weather)
+    :(cfg.weather==="golden"?.42:cfg.weather==="rain"?.26:.36);
+  _aiContactIM=new THREE.InstancedMesh(new THREE.PlaneGeometry(3.3,6.2),_aiContactMat,ais.length);
+  _aiContactIM.name="aiContactShadows";_aiContactIM.renderOrder=1;
+  _aiContactIM.frustumCulled=false;_aiContactIM.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  raceGroup.add(_aiContactIM);
+  ais.forEach((ai,i)=>{if(ai.visual)ai.visual._acIdx=(ai.visual.glb?i:-1);apexAiContactUpdate(ai);});
+}
+/* APEX-ITER-SHADOWGATE: a shadow-caster rank-kapu (NEXT8/NEXT10)
+   eddig csak az updateCarLOD első kiértékelésekor (0,25 s) lépett
+   életbe, addig mind a 11 AI castolt (rajtrács-mérés: Miami 12
+   caster/184 510 árnyék-tri, Singapore 12/422 891, Hungaroring
+   builtin 22 carAtlasMerged/133 650). Ráadásul az updateCarLOD
+   GLB-whitelistje csak builtin neveket engedett
+   (carAtlasMerged/cabinMerged6), így a legközelebbi GLB AI is
+   elvesztette a valódi árnyékát, és high-LOD váltáskor az új
+   csoport casterei kapu nélkül kapcsolódtak be.
+   Javítás (csak mobil/low): buildRace + swapAIVisuals után azonnal
+   alkalmazzuk a kaput (legközelebbi AI <=38 m castol, többi nem,
+   kontaktárnyék mindenkinek marad), az eredeti bind-trim caster-
+   halmazt userData.apexCaster tag őrzi (kerék/lámpa caster nem
+   kapcsol vissza), az updateCarLOD és a setAIHigh ugyanezt a
+   taget használja. Desktop nem-low érintetlen.
+   Kill: ?noshadowgateinit=1 (a ?noshadowgate=1 is kikapcsolja) */
+const _apexShadowGateOff=()=>
+  /[?&]noshadowgate(init)?=1/.test((typeof location!=="undefined"&&location.search)||"");
+const _apexShadowGateMob=()=>
+  (typeof IS_MOBILE!=="undefined"&&IS_MOBILE)||
+  (typeof _envDrawMob==="function"&&_envDrawMob());
+function _apexCasterKeep(o){
+  if(o.userData&&o.userData.apexCaster!==undefined)
+    return !!o.userData.apexCaster;
+  return /^merged_0_|^carAtlasMerged$|^cabinMerged6$/.test(o.name||"");
+}
+function _apexCasterApply(root,on){
+  if(!root)return;
+  root.traverse(o=>{if(!o.isMesh)return;
+    const ms=Array.isArray(o.material)?o.material:[o.material];
+    /* blendJunk karosszéria (transparent, opacity>=.98) castolhat:
+       az árnyék-depth a sziluettet adja, nem az átlátszóságot */
+    const fx=ms.some(m=>m&&m.transparent&&(m.opacity??1)<.98)||
+      /contact|streak|beam|glow|cockpit|steer|helmet|glass|lens/i.test(o.name||"");
+    o.castShadow=!!on&&!fx&&_apexCasterKeep(o);});
+}
+function apexShadowGateInit(){
+  if(_apexShadowGateOff()||!_apexShadowGateMob())return;
+  if(typeof ais==="undefined"||!ais.length)return;
+  const ref=(typeof player!=="undefined"&&player&&player.pos)?
+    player.pos:camera.position;
+  const ranked=ais.filter(a=>a.visual&&a.visual.group)
+    .map(a=>({a:a,dist:ref.distanceTo(a.pos)}))
+    .sort((x,y)=>x.dist-y.dist);
+  let kept=0,off=0,before=0,after=0;
+  ranked.forEach((r,rank)=>{
+    const v=r.a.visual,L=v._lod;
+    const on=r.dist<=38&&rank<1;
+    if(!v._casterTagged){v._casterTagged=true;
+      v.group.traverse(o=>{if(o.isMesh)
+        o.userData.apexCaster=!!o.castShadow;});}
+    v.group.traverse(o=>{if(o.isMesh&&o.castShadow)before++;});
+    _apexCasterApply(v.group,on);
+    v.group.traverse(o=>{if(o.isMesh&&o.castShadow)after++;});
+    if(on)kept++;else off++;
+    if(L)L.shadowOn=on;else v._shadowGateOn=on;
+  });
+  if(typeof window!=="undefined")
+    window.__apexShadowGate={cars:ranked.length,kept:kept,off:off,
+      castersBefore:before,castersAfter:after};
+}
 const glowTex=(()=>{const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");
   const g=x.createRadialGradient(64,64,2,64,64,62);
   g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.35,"rgba(255,240,210,.5)");g.addColorStop(1,"rgba(255,240,210,0)");
@@ -34453,6 +34588,10 @@ function setAIHigh(v,wantHigh){
   if(L.highGroup)L.highGroup.visible=wantHigh;
   v.pivots=to||null;
   L.isHigh=wantHigh;
+  /* APEX-ITER-SHADOWGATE: high-LOD csoport casterei se kerüljék
+     meg a rank-kaput váltáskor (mobil/low) */
+  if(!_apexShadowGateOff()&&_apexShadowGateMob())
+    _apexCasterApply(wantHigh?L.highGroup:L.lodGroup,!!L.shadowOn);
 }
 function requestAIHigh(v){
   const L=v._lod;if(!L||L.highGroup||L.highRequested)return;
@@ -34511,8 +34650,11 @@ function updateCarLOD(dt){
       const active=L.isHigh?L.highGroup:L.lodGroup;
       if(active)active.traverse(o=>{if(!o.isMesh)return; /* APEX-DRAW-RANK shadow */
         const _ms=Array.isArray(o.material)?o.material:[o.material];
-        const _fx=_mobCar&&(_ms.some(m=>m&&m.transparent)||/contact|streak|beam|glow|cockpit|steer|helmet|glass|lens/i.test(o.name||""));
-        o.castShadow=shadowOn&&!_fx&&(!_mobCar||o.name==="carAtlasMerged"||o.name==="cabinMerged6");}); /* APEX-NEXT10 whitelist */
+        const _fx=_mobCar&&(_ms.some(m=>m&&m.transparent&&
+          (_apexShadowGateOff()||(m.opacity??1)<.98))||/contact|streak|beam|glow|cockpit|steer|helmet|glass|lens/i.test(o.name||"")); /* APEX-ITER-SHADOWGATE blendJunk */
+        o.castShadow=shadowOn&&!_fx&&(!_mobCar||
+          (_apexShadowGateOff()?(o.name==="carAtlasMerged"||o.name==="cabinMerged6")
+            :_apexCasterKeep(o)));}); /* APEX-NEXT10+SHADOWGATE whitelist */
     }
     v.group.visible=r.dist<=(_mobCar?550:CAR_LOD.hideDist); /* impostor sáv */
     /* APEX-AI-DETAIL-V2: 25/45 m tier + legacy far-strip; desktop
@@ -34573,6 +34715,8 @@ function swapAIVisuals(){
     ai.visual.group.position.copy(ai.pos);ai.visual.group.rotation.y=ai.heading;
     raceGroup.add(ai.visual.group);
   });
+  apexAiContactEnsure(); /* APEX-ITER-AICONTACT */
+  apexShadowGateInit(); /* APEX-ITER-SHADOWGATE */
 }
 let _ensureQueued=false;
 function ensureCategoryAI(){
@@ -35996,6 +36140,10 @@ function clearRace(){
       for(const m of ms){keepM.add(m);for(const k in m)if(m[k]&&m[k].isTexture)keepT.add(m[k]);
       if(_heap82Part("race")&&typeof _heapTexOfMat==="function")_heapTexOfMat(m,keepT);}}); /* APEX-HEAP82 uniform/aux */
     if(typeof _geoCache!=="undefined")for(const k in _geoCache)keepG.add(_geoCache[k]);
+    /* APEX-ITER-WHEELCUT: globális osztott textúrák (discTex stb.)
+       clearRace-ben se ürüljenek, különben a következő build atlasza bukik */
+    if(!_apexWheelCutOff&&typeof _heapKeepGlobals==="function")
+      _heapKeepGlobals(keepG,keepM,keepT);
     raceGroup.traverse(o=>{
       if(o.isInstancedMesh)o.dispose();
       if(o.geometry&&!keepG.has(o.geometry))o.geometry.dispose();
@@ -36135,6 +36283,8 @@ function buildRace(){
     v.group.position.copy(ai.pos);v.group.rotation.y=ai.heading;v.group.rotation.z=ai.bank||0;
     ais.push(ai);entries.push(ai);
   });
+  apexAiContactEnsure(); /* APEX-ITER-AICONTACT */
+  apexShadowGateInit(); /* APEX-ITER-SHADOWGATE */
   camMode=0;camYaw=player.heading;
   {const _cs=sampleAt(gp.s-5.6);camPos.copy(_cs.pos).addScaledVector(_cs.side,gp.lat);camPos.y=player.pos.y+1.95;_camAllowed=Infinity;
    /* APEX-ITER-CAMWALL: a chase-rugo regi palya koordinatain maradt,
@@ -37361,7 +37511,7 @@ function stepAIInner(ai, dt) {
   const yawOff = clamp(-ai.latVel * 0.022, -0.14, 0.14) + (ai.spinYaw || 0); /* APEX-UE5TAN22 Delta Rotator relatív yaw */
   ai.heading = Math.atan2(-sm.tan.x, -sm.tan.z) + yawOff;
   const v = ai.visual;
-  v.group.position.copy(ai.pos); v.group.rotation.y = ai.heading; placeContact(v,ai.heading);
+  v.group.position.copy(ai.pos); v.group.rotation.y = ai.heading; placeContact(v,ai.heading); apexAiContactUpdate(ai); /* APEX-ITER-AICONTACT */
   v.group.rotation.z = ai.bank || 0;
   ai.spin += ai.speed / 0.37 * dt;
   if (v.wheels) for (const k in v.wheels) { const w = v.wheels[k]; w.spin.rotation.x = ai.spin;

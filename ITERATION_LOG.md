@@ -3332,3 +3332,152 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   1aa7ae01c8fe, apex-alpha.vercel.app index/game.js.gz/
   manifest HTTP 200, éles build-id egyezik. Godot ág nem
   változott, újraexport nem kellett.
+
+## Iteráció 2026-12-21 03:02 CET — GLB AI kontaktárnyék instanced (kapu 2./4. pont)
+- Diagnózis: a GLB AI-autók nem kaptak kontaktárnyékot (csak a
+  játékos GLB és a builtin autók); mobil/low-on a valódi
+  shadow-caster kapu 1–3 autóra vág, így a mezőny többi része
+  lebegett. Mérés rajtrács-nézőpontból (12 step): Miami és
+  Singapore AI 0/11 kontakt, Hungaroring builtin 11/11.
+- Javítás (közös rendszer, minden pálya): APEX-ITER-AICONTACT —
+  egy InstancedMesh mind a 11 AI-ra (+1 draw összesen, nem +11),
+  napirány-eltolás/nyújtás a placeContact matekjával, opacity a
+  contactMats közös vezérlésével, rejtett AI-nál nulla skála,
+  buildRace + swapAIVisuals újraépíti. Kill: ?noaicontact=1.
+  Patch: hidden_files/iter-aicontact-apply.py, node --check OK.
+- Teszt: screenshot-kapu rajtrácsról 640×360 low+mobil
+  Hungaroring (zöld) / Miami (városi) / Singapore (éjszakai)
+  előtte/utána: iter-grid-aicontact-{before,after}-*.png,
+  iter-aicontact-compare-*.png. Konzolhiba/pageerror/failedReq
+  0/0/0, kill-switch Miami lefutott, hiba 0. Hungaroring azonos
+  poolnál draw 325→326 (+1 instanced), renderelt tri
+  981 453→981 475 (+22 = 11 instance × 2 tri), changedPx 0,87%.
+  Miami/Singapore AI-pool futásonként eltér (src/draw headline
+  nem összevethető; Singapore after draw 802 a high-LOD pool
+  betöltődése miatt, nem a patch), changedPx 5,68%/10,16%
+  pool-szórás + kontaktárnyék.
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census
+  (low+mobil, after, rajtrács) Hungaroring 2 272 559 / Miami
+  2 871 886 / Singapore 2 490 288 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (after): 981 475/326,
+  2 236 663/336, 3 277 689/802 (pool-szórás, l. fent).
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék
+  7,5→7,6, anyagok 7,2, mezőny/kamera 6,5→6,7, HUD 7,8,
+  geometria-sűrűség 4. Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10);
+  rajtrácson a draw minden pályán 300 felett (325–398 before),
+  Miami/Singapore AI-pool betöltődése nem determinisztikus.
+- Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_6zCp99gjHWqmz6zULRvs9V58avJz, build
+  11ffb5ae0dfc, apex-alpha.vercel.app index/game.js.gz/
+  game8.js.gz/manifest HTTP 200, éles build-id egyezik.
+  GitHub push kétszer service-restart miatt megszakadt, remote
+  head változatlan (dde1cb2) — következő kör újrapróbálja.
+
+## Iteráció 2026-12-21 05:52 CET — névtelen kerék/tábla mesh atlasz (kapu 6. pont / draw)
+- Diagnózis: a Hungaroring rajtrács 118 névtelen meshéből 110 volt
+  11 builtin AI × 10: féktárcsa 4/autó (Cylinder 176 tri, discMat),
+  rajtszám-tábla 4/autó (Plane 2 tri, plateMat), hátsó féknyereg
+  2/autó (Box 12 tri, accentMat). Egyik sem olvadt atlaszba:
+  (a) a globális discTex nem volt a heap keep-listán és a clearRace()
+  nem hívta a _heapKeepGlobals-t, így egy dispose image=null-ra
+  ürítette, utána drawTile(discMat) minden buildnél bukott (disc +
+  hátsó nyereg merge sosem futott, a tárcsatextúra is halott volt);
+  (b) plateMat emissiveIntensity .08 miatt az eligible()
+  emissive-kizárása fogta a táblákat (tile 3 már az atlaszban volt);
+  (c) a hátsó nyereg gyűjtése a bukó _dlDisc mögé volt kötve.
+- Javítás (közös rendszer, mobil/low): APEX-ITER-WHEELCUT —
+  discTex/treadTex/paintPeelTex heap-keep + clearRace keep-globals,
+  plateMat emissive-kivétel 1.08 vertex-color bake-kel, nyereg-
+  gyűjtés leválasztva _dlDisc-ről. Desktop nem-low: csak a keep-lista
+  bővül (osztott textúra nem semmisül meg), merge továbbra is
+  mobil/low. Kill: ?nowheelcut=1.
+  Patch: hidden_files/iter-wheelcut-apply.py, node --check OK.
+- Teszt: screenshot-kapu rajtrácsról 640×360 low+mobil
+  Hungaroring (zöld) / Miami (városi) / Singapore (éjszakai)
+  előtte/utána: iter-grid-wheelcut-{before,after}-*.png,
+  iter-wheelcut-compare-*.png. Konzolhiba/pageerror/failedReq
+  0/0/0. Hungaroring azonos poolnál draw 326→239 (−87 = frustumban
+  lévő 35 tárcsa + 35 tábla + 17 nyereg), visMeshes 284→197,
+  névtelen 118→31, renderelt tri 981 475→982 369 (+0,09%, a tárcsa
+  most a castShadow kerék-atlaszban van, shadowTri +4 224).
+  Miami 399/2 149 153 és Singapore 376/1 935 801 változatlan
+  (GLB AI-pool, builtin mezőny ott nincs; a javítás builtin
+  mezőnyre/playerre hat). ChangedPx 4,64%/4,25%/4,56% — HUD-popup
+  zaj (Miami/Singapore render-számai bitre azonosak), mezőny
+  vizuálisan azonos. Kill-switch Hungaroring lefutott: draw 326,
+  pontosan a before számok, hiba 0.
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census
+  (low+mobil, after, rajtrács) Hungaroring 2 280 303 / Miami
+  2 194 403 / Singapore 2 671 285 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta; census +7 744
+  Hungaroringon a rejtett disc-glow duplikátumok miatt, csak forró
+  tárcsánál látszanak, axelenként 1-1 mergelt meshként).
+  Renderelt tri/frame + draw (after): 982 369/239,
+  2 149 153/399, 1 935 801/376 (Miami/Singapore GLB-pool draw
+  továbbra is 300 felett).
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék 7,6,
+  anyagok 7,2, mezőny/kamera 6,7, HUD 7,8,
+  geometria-sűrűség 4. Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10);
+  Miami/Singapore GLB-pool rajtrács draw 376–399 (merged_0/Object_
+  GLB mesh-ek), AI-pool betöltődése nem determinisztikus.
+- Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_GwwrStpuTeXzq2DW2kLMKc6CDG5E, build
+  e6ee372447a2, apex-alpha.vercel.app index/game.js.gz/
+  game8.js.gz/manifest HTTP 200, éles build-id egyezik.
+
+## Iteráció 2026-12-21 06:49 CET — shadow-caster kapu init + GLB whitelist (kapu 2./4. pont)
+- Diagnózis: a shadow-caster rank-kapu (NEXT8/NEXT10) csak az
+  updateCarLOD első kiértékelésekor (0,25 s) lépett életbe, addig
+  mind a 11 AI castolt a rajtrácson: Hungaroring 24 caster /
+  151 752 árnyék-tri, Miami 13 / 184 510, Singapore 13 / 423 107.
+  Az updateCarLOD GLB-whitelistje csak builtin neveket engedett
+  (carAtlasMerged/cabinMerged6), így a legközelebbi GLB AI is
+  elvesztette a valódi árnyékát; high-LOD váltáskor az új csoport
+  casterei kapu nélkül kapcsolódtak be; a blendJunk karosszéria
+  (transparent, opacity>=.98) fx-szűrője a Miami legközelebbi AI
+  casterét is megölte.
+- Javítás (közös rendszer, mobil/low): APEX-ITER-SHADOWGATE —
+  buildRace + swapAIVisuals után azonnali kapu (legközelebbi AI
+  <=38 m castol, többi nem, kontaktárnyék mindenkinek marad),
+  eredeti bind-trim caster-halmaz userData.apexCaster taggel
+  (kerék/lámpa caster nem kapcsol vissza), updateCarLOD és
+  setAIHigh ugyanezt a taget használja, blendJunk castolhat.
+  Desktop nem-low érintetlen. Kill: ?noshadowgateinit=1.
+  Patch: hidden_files/iter-shadowgate-apply.py, node --check OK.
+- Teszt: screenshot-kapu rajtrácsról 640x360 low+mobil
+  Hungaroring (zöld) / Miami (városi) / Singapore (éjszakai)
+  előtte/utána: iter-grid-{glbcut-before,shadowgate-after}-*.png,
+  iter-shadowgate-compare-*.png. Konzolhiba/pageerror/failedReq
+  0/0/0. Caster 24→4 / 13→3 / 13→3, árnyék-tri 151 752→30 252
+  (−80%) / 184 510→33 230 (−82%) / 423 107→113 253 (−73%);
+  a megmaradó caster a játékos + legközelebbi AI. Renderelt
+  draw/tri headline változatlan (239/982 369, 399/2 149 153,
+  376/1 935 801), mert a grid kézi renderje nem frissíti az
+  árnyéktérképet — a nyereség az árnyék-pass censusában van,
+  éles animate-loopban shadow-frissítéskor jelentkezik.
+  ChangedPx 2,17%/2,11%/0,01% (HUD-popup zaj, Singapore
+  gyakorlatilag azonos). Kill-switch mindhárom pályán bitre a
+  before számokat adta, hiba 0.
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  935 036 tri (cél >=2M/autó, ~2,1x hiány); jelenet-census
+  (low+mobil, after, rajtrács) Hungaroring 2 280 303 / Miami
+  2 194 403 / Singapore 2 671 285 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (after): 982 369/239,
+  2 149 153/399, 1 935 801/376 (Miami/Singapore GLB-pool draw
+  továbbra is 300 felett).
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék
+  7,6→7,7, anyagok 7,2, mezőny/kamera 6,7, HUD 7,8,
+  geometria-sűrűség 4. Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10);
+  Singapore legközelebbi AI caster-body 95 151 tri (LOD-modell
+  túl sűrű), Miami/Singapore rajtrács draw 376–399.
+- Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_EhcuMCpmgjNY4XFX2bAdSaParw6b, build
+  65570416930e, apex-alpha.vercel.app index/game.js.gz/
+  game8.js.gz/manifest HTTP 200, éles build-id egyezik.

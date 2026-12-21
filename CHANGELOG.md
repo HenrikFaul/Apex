@@ -1,5 +1,18 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-21 — GLB AI kontaktárnyék (instanced, +1 draw)
+
+- APEX-ITER-AICONTACT: a GLB AI-autók eddig kontaktárnyék nélkül
+  lebegtek, ahol a mobil shadow-caster kapu nem engedte őket.
+  Most egy InstancedMesh ad mind a 11 AI-nak napirány-eltolt
+  kontaktárnyékot (+1 draw összesen), közös opacity-vezérléssel.
+  Kill: ?noaicontact=1.
+- Teszt: rajtrács-screenshot Hungaroring/Miami/Singapore
+  előtte/utána, konzolhiba 0. Hungaroring azonos poolnál draw
+  325→326, renderelt tri +22. Forrás-census külön:
+  2 272 559 / 2 871 886 / 2 490 288 tri; renderelt/frame
+  981 475 / 2 236 663 / 3 277 689 tri (AI-pool szórás).
+
 ## 2026-12-21 — Mega-chunk szétvágás low/mobilon (trees/bldgTrim/tireStacks)
 
 - APEX-ITER-CHUNKCUT: a 400–944 m sugarú instanced chunkok miatt a
@@ -1007,3 +1020,25 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána,
   konzolhiba 0; Hungaroring census −275 472 tri (5739×48),
   renderelt tri −3,4% / Singapore −2,5%.
+
+## 2026-12-21 APEX-ITER-WHEELCUT
+- Névtelen builtin-autó mesh-ek atlaszba mobil/low-on: féktárcsa
+  4/autó (discTex heap-keep + clearRace keep-globals, eddig
+  image=null miatt bukott a disc-atlasz), rajtszám-tábla 4/autó
+  (plateMat emissive-kivétel, 1.08 vertex-color bake), hátsó
+  féknyereg 2/autó (gyűjtés leválasztva _dlDisc-ről).
+  Kill ?nowheelcut=1.
+- Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána,
+  konzolhiba 0; Hungaroring rajtrács draw 326→239 (−87),
+  névtelen mesh 118→31, Miami/Singapore GLB-pool változatlan.
+
+## 2026-12-21 APEX-ITER-SHADOWGATE
+- Shadow-caster rank-kapu azonnal buildRace/swap után mobil/low-on
+  (legközelebbi AI <=38 m castol, többi kontaktárnyékkal), eredeti
+  caster-halmaz userData.apexCaster taggel; updateCarLOD GLB
+  whitelist és setAIHigh ugyanezt használja, blendJunk castolhat.
+  Kill ?noshadowgateinit=1.
+- Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána,
+  konzolhiba 0; caster 24→4 / 13→3 / 13→3, árnyék-tri
+  −80%/−82%/−73%, render headline változatlan (grid nem frissít
+  árnyéktérképet).
