@@ -3533,3 +3533,48 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Deploy: Vercel dpl_2mr2AJXaX7QSCPaLvUZ5UVVrpbSD, build
   c32c4b6febc1, apex-alpha.vercel.app index/style/game.js.gz/
   game8.js.gz/manifest+0+3 HTTP 200, éles build-id egyezik.
+
+## Iteráció 2026-12-21 10:15 CET — DETAILGATE: AI detail-tier init (kapu 4./6. pont)
+- Diagnózis: az AI detail-tier (rank>=1, tier1 >6 m, tier2 >12 m
+  mobil/low) csak az updateCarLOD első kiértékelésekor (0,25 s)
+  lépett életbe, swapAIVisuals után (pool-betöltés verseny
+  közben) minden új GLB AI teljes részletességgel rajzolódott:
+  rajtrács-censusban minden AI _lod.dist=Infinity, tier nélkül.
+- Javítás (közös rendszer, csak mobil/low, élő versenyben):
+  APEX-ITER-DETAILGATE — buildRace + swapAIVisuals után azonnal
+  detail-tier ugyanazzal a _apexAiDetailTier-rel (hiszterézis/
+  key-cache változatlan, impostor initkor nem kapcsol). Rank
+  minden AI között (pool-betöltéskor subset-rank a legközelebbi
+  GLB-t is tier2-re tette), távolság chase-kameráról ha az a
+  játékos mögött van, különben játékos-távolság+4,5 m; menü/
+  showcase alatt nem fut (régi pozíciók fordított rankot adnának).
+  Desktop nem-low érintetlen. Kill: ?nodetailgateinit=1.
+  Patch: hidden_files/iter-detailgate-apply.py, node --check OK.
+- Teszt: screenshot-kapu rajtrácsról 640x360 low+mobil
+  Hungaroring (zöld) / Miami (városi) / Singapore (éjszakai)
+  előtte/utána/kill: iter-grid-detailgate-{before,after5,kill}-*.png.
+  Konzolhiba/pageerror/failedReq 0/0/0. Azonos forrás-census
+  mellett Miami draw 355→337 (-18), renderelt tri
+  1 835 457→1 736 794 (-98 663); Singapore draw 382→348 (-34),
+  tri 1 935 801→1 837 115 (-98 686); Hungaroring builtin
+  mezőny, bitre változatlan 239/982 369. Kill-futás poolja
+  eltért, headline nem összevethető. Megjegyzés: harnessban a
+  kamera initkor nem chase, ezért a játékos mögötti két AI
+  tier2-t kapott; az első valódi updateCarLOD-kiértékelés
+  kamera-távolsággal ezt tier0/1-re korrigálja (hiszterézis
+  <10 m-en enged).
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  935 036 tri (cél >=2M/autó, ~2,1x hiány); jelenet-census
+  (low+mobil, rajtrács) Hungaroring 2 280 303 / Miami
+  2 453 688 / Singapore 2 671 285 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (after): 982 369/239,
+  1 736 794/337, 1 837 115/348 (Miami/Singapore draw továbbra
+  is 300 felett).
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék 7,7,
+  anyagok 7,4, mezőny/kamera 6,8, HUD 7,8,
+  geometria-sűrűség 4. Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) —
+  McLaren LOD 210k tri/AI decimálás, Miami/Singapore rajtrács
+  draw 300 felett; utána HUD-fedése kis viewporton.
+- Godot ág nem változott, újraexport nem kellett.

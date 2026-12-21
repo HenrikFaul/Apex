@@ -31201,6 +31201,61 @@ function apexShadowGateInit(){
     window.__apexShadowGate={cars:ranked.length,kept:kept,off:off,
       castersBefore:before,castersAfter:after};
 }
+/* APEX-ITER-DETAILGATE: az AI detail-tier (APEX-AI-DETAIL-V2:
+   rank>=1, tier1 >6 m, tier2 >12 m mobil/low-on) eddig csak az
+   updateCarLOD elso kiertekelesekor (0,25 s) lepett eletbe, es
+   swapAIVisuals utan (pool-betoltes verseny kozben) minden uj
+   GLB AI teljes reszletesseggel rajzolodott a kovetkezo
+   kiertekelesig: rajtrács-censusban minden AI _lod.dist=Infinity,
+   tier nelkul (Miami/Singapore draw 355/382, merged_0 49/52).
+   Javitas (kozos rendszer, csak mobil/low): buildRace es
+   swapAIVisuals utan azonnal alkalmazzuk a detail-tiert a
+   jatekos/kamera tavolsag + rank alapjan, ugyanazzal a
+   _apexAiDetailTier fuggvennyel, amit az updateCarLOD hasznal
+   (hiszterezis/key-cache valtozatlan, impostor NEM kapcsol
+   initkor: doboz-autot nem teszunk a rajtra). Desktop
+   nem-low erintetlen. Kill: ?nodetailgateinit=1 */
+function apexDetailGateInit(){
+  if(/[?&]nodetailgateinit=1/.test(
+    (typeof location!=="undefined"&&location.search)||""))return;
+  if(!_apexShadowGateMob())return;
+  if(typeof ais==="undefined"||!ais.length)return;
+  if(typeof _apexAiDetailTier!=="function")return;
+  /* csak elo versenyben: menu/showcase alatt az AI-poziciok
+     regiek, a rank forditott lenne (legkozelebbi AI tier2) */
+  if(typeof mode!=="undefined"&&mode!=="race"&&mode!=="countdown")return;
+  const ref=(typeof player!=="undefined"&&player&&player.pos)?
+    player.pos:camera.position;
+  /* kamera csak akkor rank-alap, ha chase-pozicioban van
+     (jatekos mogott, <=15 m): showcase/menu kameraval a rank
+     forditott lenne. Jatekos-tavolsag +4,5 m a fallback, de az
+     a jatekos mogotti AI-kat tulbecsuli (tier2 a legkozelebbire),
+     ezert chase-kameraval a valodi kamera-tavolsag szamit. */
+  const _fwd=(typeof player!=="undefined"&&player)?
+    {x:-Math.sin(player.heading||0),z:-Math.cos(player.heading||0)}:null;
+  const camOk=!!_fwd&&camera.position.distanceTo(ref)<=15&&
+    (camera.position.x-ref.x)*_fwd.x+
+    (camera.position.z-ref.z)*_fwd.z<1;
+  /* rank MINDEN AI kozott: pool-betolteskor csak nehany GLB AI
+     van, subset-ranknal a legkozelebbi GLB is tier2-t kapott */
+  const ranked=ais.filter(a=>a.visual&&a.visual.group)
+    .map(a=>({a:a,dist:(camOk?camera.position.distanceTo(a.pos)
+      :ref.distanceTo(a.pos)+4.5)}))
+    .sort((x,y)=>x.dist-y.dist);
+  let tiered=0,hidden=0;
+  ranked.forEach((r,rank)=>{
+    const v=r.a.visual,L=v._lod;if(!L)return;
+    L.dist=r.dist;
+    _apexAiDetailTier(v,L,r.dist,rank,true);
+    if(L._detailV2Tier>0)tiered++;
+    if(L._detailV2Hidden)
+      hidden+=L._detailV2Hidden[0]+L._detailV2Hidden[1]+
+        L._detailV2Hidden[2];
+  });
+  if(typeof window!=="undefined")
+    window.__apexDetailGate={cars:ranked.length,tiered:tiered,
+      hidden:hidden,camOk:camOk};
+}
 const glowTex=(()=>{const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");
   const g=x.createRadialGradient(64,64,2,64,64,62);
   g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.35,"rgba(255,240,210,.5)");g.addColorStop(1,"rgba(255,240,210,0)");
@@ -34775,6 +34830,7 @@ function swapAIVisuals(){
   });
   apexAiContactEnsure(); /* APEX-ITER-AICONTACT */
   apexShadowGateInit(); /* APEX-ITER-SHADOWGATE */
+  apexDetailGateInit(); /* APEX-ITER-DETAILGATE */
 }
 let _ensureQueued=false;
 function ensureCategoryAI(){
@@ -36343,6 +36399,7 @@ function buildRace(){
   });
   apexAiContactEnsure(); /* APEX-ITER-AICONTACT */
   apexShadowGateInit(); /* APEX-ITER-SHADOWGATE */
+  apexDetailGateInit(); /* APEX-ITER-DETAILGATE */
   camMode=0;camYaw=player.heading;
   {const _cs=sampleAt(gp.s-5.6);camPos.copy(_cs.pos).addScaledVector(_cs.side,gp.lat);camPos.y=player.pos.y+1.95;_camAllowed=Infinity;
    /* APEX-ITER-CAMWALL: a chase-rugo regi palya koordinatain maradt,

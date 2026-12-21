@@ -1,5 +1,19 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-21 — AI detail-tier azonnali init (rajtrács/pool-swap)
+
+- APEX-ITER-DETAILGATE: mobil/low-on a detail-tier eddig csak az
+  updateCarLOD első kiértékelésekor (0,25 s) lépett életbe;
+  pool-swap után minden új GLB AI teljes részletességgel
+  rajzolódott. Most buildRace/swapAIVisuals után azonnal tier
+  (rank minden AI között, chase-kamera-távolság, impostor
+  initkor nem). Kill: ?nodetailgateinit=1.
+- Teszt: rajtrács-screenshot Hungaroring/Miami/Singapore
+  előtte/utána, konzolhiba 0. Azonos census mellett draw
+  Miami 355→337, Singapore 382→348, renderelt tri -98,7k/-98,7k;
+  Hungaroring változatlan. Forrás-census külön:
+  2 280 303 / 2 453 688 / 2 671 285 tri.
+
 ## 2026-12-21 — GLB AI kontaktárnyék (instanced, +1 draw)
 
 - APEX-ITER-AICONTACT: a GLB AI-autók eddig kontaktárnyék nélkül
