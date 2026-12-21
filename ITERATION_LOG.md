@@ -3863,3 +3863,48 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   game8.js.gz/manifest HTTP 200, éles build-id egyezik,
   SIGNATLAS az éles game6 chunkban jelen.
   GitHub HenrikFaul/Apex push: 8734f2f75384.
+
+## Iteráció 2026-12-21 13:39 CET — TRIMCELL (kapu 6. pont / draw)
+- Diagnózis: Miami/Singapore rajtrács draw 332/314 (640×360 low+mobil),
+  cél <300. A bldgTrim rendszerek (parapet/cornice/rooftop, 12
+  tri/példány, 20–65k tri/rendszer) a INSTCOMBINE 20k küszöbe felett
+  360–620 m cellákra estek: Miami 24, Singapore 14 látható trim-draw.
+  Melléklelet: CELL=1e9 mellett floor(x/CELL) negatív koordinátán −1,
+  így az „egy bucket" valójában 4 kvadráns-cella volt.
+- Javítás (közös rendszer, mobil/low, desktop érintetlen):
+  APEX-ITER-TRIMCELL — ≤24 tri/példány és ≤65k rendszer-tri esetén
+  egy bucket (max. tri-expozíció rendszerenként 65k), nagy CELL-nél
+  egyetlen „all" kulcs. Kill: ?notrimcell=1.
+  Patch: hidden_files/iter-trimcell-apply.py.
+- Teszt: screenshot-kapu rajtrácsról 640×360 low+mobil Hungaroring
+  (zöld) / Miami (városi) / Singapore (éjszakai) előtte/utána/kill:
+  iter-grid-trimcell-{before,after2,kill}-*.png,
+  iter-trimcell-compare-*.png. Konzolhiba/pageerror/failedReq 0/0/0.
+  Azonos census (Singapore): draw 314→302 az első lépcsőben,
+  trim-mesh 35→4 a véglegesben; Miami trim-mesh 33→8, látható
+  trim-draw 24→7 (cornice 32 tri/példány, küszöbön kívül marad).
+  Hungaroring változatlan 238 draw / 982 779 tri. Kill-futás
+  pontosan a before-számokat adta vissza (238/332/314). Az after2
+  futásban az AI-pool eltért (Miami census 2 871 886, Singapore
+  merged_0 69 mesh), ezért az összesített draw (272/344) nem
+  összevethető — a trim-mesh/draw számok a mérvadók. ChangedPx
+  0,56%/5,01%/5,41% — AI-pool + HUD-időzítés, épületek/trim
+  vizuálisan azonosak (compare-képeken ellenőrizve).
+- Geometria (külön jelentve): forrás-asset — játékosautó 935 036 tri
+  (cél ≥2M/autó, ~2,1× hiány); jelenet-census (low+mobil, rajtrács,
+  before) Hungaroring 2 280 303 / Miami 2 194 403 /
+  Singapore 2 671 285 tri (cél milliárdos forrás-assetkönyvtár —
+  nagyságrendekkel alatta). Renderelt tri/frame + draw (before):
+  982 779/238, 1 915 193/332, 1 788 812/314; Singapore azonos
+  census mellett after 1 788 848 tri / 302 draw.
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék 7,7,
+  anyagok 7,4, mezőny/kamera 6,8, HUD 8,0, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) — forrás-autó
+  935k vs ≥2M cél; draw-ban a cornice (32 tri/példány) és az
+  AI-autó merged bucketek (merged_0 34–69, pool-függő) maradtak.
+- Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_eRVvYbPGeUSVUJ3XeE7LNLQjWmfc, build
+  25799c974b06, apex-alpha.vercel.app index/style/game.js.gz/
+  game8.js.gz/assets/chunks/manifest.json HTTP 200, éles build-id
+  egyezik, TRIMCELL az éles game6 chunkban jelen.

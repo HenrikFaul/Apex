@@ -29250,7 +29250,17 @@ function apexInstCombine(){
     const _triPer=((first.geometry.index?first.geometry.index.count:
       first.geometry.attributes.position.count)/3)|0;
     const _sysTri=list.reduce((a,o)=>a+o.count*_triPer,0);
-    const CELL=_sysTri<=20000?1e9:
+    /* APEX-ITER-TRIMCELL: a bldgTrim rendszerek (parapet/cornice/
+       rooftop, 12 tri/peldany, rendszerenkent 20-65k tri) a 20k
+       kuszob folott 360-620 m cellakra estek szet: Miami rajtracon
+       24, Singapore-on 14 draw csak trim-chunk. Kis tri/peldany
+       (<=24) es <=65k rendszer-tri eseten egy bucket: a maximalis
+       tri-expozicio rendszerenkent 65k, cserebe 4-6 draw helyett 1.
+       Kill: ?notrimcell=1 (az INSTCOMBINE alap marad). */
+    const _trimCell=!/notrimcell=1/.test(
+      (typeof location!=="undefined"&&location.search)||"");
+    const CELL=(_sysTri<=20000||
+      (_trimCell&&_sysTri<=65000&&_triPer<=24))?1e9:
       Math.max(360,Math.min(620,medR*2.0));
     const cells=new Map();let total=0;
     for(const o of list){
@@ -29258,7 +29268,7 @@ function apexInstCombine(){
       for(let i=0;i<o.count;i++){
         o.getMatrixAt(i,m4);m4.premultiply(rel);
         v.setFromMatrixPosition(m4);
-        const k=Math.floor(v.x/CELL)+":"+Math.floor(v.z/CELL);
+        const k=CELL>1e8?"all":Math.floor(v.x/CELL)+":"+Math.floor(v.z/CELL); /* APEX-ITER-TRIMCELL */
         if(!cells.has(k))cells.set(k,[]);
         cells.get(k).push(m4.clone());total++;
       }

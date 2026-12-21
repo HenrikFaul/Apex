@@ -1,5 +1,20 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-21 — TRIMCELL bldgTrim egy-bucket (draw-csökkentés)
+
+- APEX-ITER-TRIMCELL (mobil/low): ≤24 tri/példány és ≤65k
+  rendszer-tri instanced rendszerek (bldgTrim parapet/rooftop)
+  egyetlen bucketbe; a CELL=1e9 kvadráns-hiba (floor negatív
+  koordinátán) is javítva. Kill: ?notrimcell=1.
+- Teszt: rajtrács-screenshot Hungaroring/Miami/Singapore
+  előtte/utána/kill, konzolhiba 0. Singapore azonos census
+  mellett draw 314→302 (első lépcső), trim-mesh 35→4; Miami
+  trim-mesh 33→8, látható trim-draw 24→7; Hungaroring
+  változatlan 238. Forrás-census külön: 2 280 303 /
+  2 194 403 / 2 671 285 tri; renderelt/frame before
+  982 779 / 1 915 193 / 1 788 812 tri (low, 640×360).
+
+
 ## 2026-12-21 — SIGNATLAS signage-atlasz (draw −21 városi pályákon)
 
 - APEX-ITER-SIGNATLAS (mobil/low): neonBlades/neonBladesV/shopBands
