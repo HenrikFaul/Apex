@@ -24260,6 +24260,33 @@ function chunkedInst(geo,mat,list,fill,opts){
   const _sysKey=opts.name?opts.name.split(':')[0]:null;
   const _sys=(PERF29.enabled&&_sysKey)?PERF29.systems[_sysKey]:null;
   const _mobAM=_apexMob();
+  /* APEX-ITER-GROUPCUT: ismetlodo anyagu anyag-tomb csoport-osszevonas
+     (shopBands 6 csoport/2 anyag = 6 draw/mesh helyett 2).
+     Pixel-azonos, mobil/low. Kill: ?nogroupcut=1 */
+  if(_mobAM&&Array.isArray(mat)&&geo&&geo.index&&geo.groups&&
+     geo.groups.length===mat.length&&mat.length>1&&
+     new Set(mat).size<mat.length&&
+     !/[?&]nogroupcut=1/.test((typeof location!=="undefined"&&
+       location.search)||"")){
+    const _uniq=[...new Set(mat)];const _origGroups=geo.groups.length;
+    const _src=geo.index.array;
+    const _parts=_uniq.map(()=>[]);
+    geo.groups.forEach((g,gi)=>{
+      const _dst=_parts[_uniq.indexOf(mat[gi])];
+      for(let k=g.start;k<g.start+g.count;k++)_dst.push(_src[k]);});
+    const _g2=geo.clone();
+    _g2.setIndex(_parts.flat());
+    _g2.clearGroups();
+    let _off=0;
+    _parts.forEach((part,mi)=>{
+      _g2.addGroup(_off,part.length,mi);_off+=part.length;});
+    geo=_g2;mat=_uniq;
+    if(typeof window!=="undefined"){
+      const _gc=window.__apexGroupCut||
+        (window.__apexGroupCut={systems:0,groupsBefore:0,groupsAfter:0,names:{}});
+      _gc.systems++;_gc.groupsBefore+=_origGroups;
+      _gc.groupsAfter+=_uniq.length;
+      const _nk=opts.name||"?";_gc.names[_nk]=(_gc.names[_nk]||0)+1;}}
   const _scatterAM=_mobAM&&APEX_SCATTER_RE.test(opts.name||"");
   let CELL=(_sys&&_sys.cell)||opts.cell||520;
   if(_scatterAM)CELL=_envDrawMob()?Math.min(Math.max(CELL,340),460)
@@ -24346,10 +24373,17 @@ function chunkedInst(geo,mat,list,fill,opts){
      <=8000 tri, egyetlen bucket: a tri-expozicio elhanyagolhato, a
      latvany pixel-azonos, csak a draw csokken. Desktop erintetlen.
      Kill: ?notinysign=1 */
+  /* APEX-ITER-NEONCUT: neon signage csalad is egy bucket
+     <=8000 tri teljes rendszer eseten (neonBlades/neonBladesV
+     Miami 14 draw/252 tri volt). Kill: ?noneoncut=1 */
+  const _neonCut=_mobAM&&!(typeof location!=="undefined"&&
+    /[?&]noneoncut=1/.test(location.search))&&
+    /^(neonBlades|neonBladesV|neonShopfronts|neonShopBacks|neonCanopies|neonShopSigns|neonBladeSigns|neonBladeMounts|neonVendingSigns|neonVendingFronts)$/
+      .test(_sysKey||"")&&list.length*_instTpi<=8000;
   const _tinySign=_mobAM&&!(typeof location!=="undefined"&&
     /[?&]notinysign=1/.test(location.search))&&
-    /^(shopBands|shopAwnings|bladePoles|bladeEdges|neonStrips)$/
-      .test(_sysKey||"")&&list.length*_instTpi<=8000;
+    (/^(shopBands|shopAwnings|bladePoles|bladeEdges|neonStrips)$/
+      .test(_sysKey||"")||_neonCut)&&list.length*_instTpi<=8000;
   if(_tinySign&&typeof window!=="undefined"){
     const _ts=window.__apexTinySign||
       (window.__apexTinySign={systems:0,instances:0,tris:0,names:{}});
@@ -41341,12 +41375,13 @@ function animate(){
     else countdownT=Math.max(0,(_cdEnd-performance.now())/1000);
     pollInput();
     const c=Math.ceil(countdownT-.6);
-    if(c!==lastCount&&c>=0){lastCount=c;
+    if(c!==lastCount&&c>=0){lastCount=c;window.__apexCountdown.log.push({t:performance.now(),ev:"count",c}); /* APEX-P0DESK */
       $("count").textContent=c===0?"RAJT!":c;
       AudioSys.beep(c===0?1046:523,c===0?.5:.22);
       if(c===0)floodHeads.slice(0,5).forEach(h=>{const _fm=h&&h.material?h.material:h;if(_fm)_fm.emissiveIntensity=0;});} /* APEX-P0DESK */
     if(player)AudioSys.update(.35+input.gas*.55,input.gas,0,true);
     if(countdownT<=0){mode="race";raceT=0;player.lapStart=0;lastCount=4;
+      window.__apexCountdown.log.push({t:performance.now(),ev:"GO",why:"wall"});clearTimeout(_cdWatch);syncTouch(); /* APEX-P0DESK */
       setTimeout(()=>$("count").classList.remove("on"),650);
       radio("Rajt! Tiszta első kanyart, Márk!");
       if(_crowd60){_crowd60.setExcitement(1);_crowd60.celebrate();

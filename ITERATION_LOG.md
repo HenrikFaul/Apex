@@ -3677,3 +3677,48 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   game8.js.gz/manifest HTTP 200, éles build-id egyezik,
   TINYSIGN/HEAVYLOD az éles game chunkokban jelen.
   GitHub HenrikFaul/Apex push: 7803f9951297.
+
+## 2026-12-21 APEX-P0DESK — desktop fekete téglalap + beragadó countdown + drift
+- László desktop screenshot (Marina Bay, P10, countdown 3→1 perceken át,
+  középen ~70% fekete téglalap, oldalsávokban pálya/HUD, PC-n nincs drift).
+- Gyökérokok:
+  1. Countdown idődilatáció: countdownT clampelt dt-ből fogyott
+     (max 0,05 s/frame), min. 72 frame; lassú frame-nél perceken át tartott.
+     Javítás: falióra-countdown (performance.now végidő), 6 s watchdog
+     kényszer-GO, pause-korrekció, __apexCountdown időbélyeges log.
+     Kill: ?nop0desk=1.
+  2. Kamera-ütközés a chase kamerát min. 1,35 m-re húzhatta a fejhez
+     (rajtrács AI-box / proxy-AABB t=0 hamis találat) → saját karosszéria
+     fekete tömegként töltötte ki a kép közepét. Javítás: min. 3,4 m
+     chase-táv, 1,2 m-nél közelebbi találat ignorálása, proxy-AABB
+     matrixWorld beszorzása, __apexCamColl telemetria, composer RT=canvas
+     kényszerített méretezés countdown-indításkor.
+  3. floodHeads vegyes mesh+anyag lista: h.material anyag-elemnél
+     undefined → kivétel desktop boot/start úton (applyWeather,
+     startRace, countdown GO). Őrözött anyag-hozzáférés mindhárom helyen.
+  4. WebGL context-restore nem indította újra a RAF-loopot: scheduleAnimate.
+  5. Drift PC-n: látható DRIFT gomb desktopon (egérrel tartható,
+     "Space / X" felirattal), X alias, slip-generálás kézifék+kormányzásnál
+     (eddig vr kézifékkel csak elhalt, drift nem keletkezett), help frissítve.
+- QA desktop viewport, valódi GLB (builtinExplicit=false, 11 AI):
+  Singapore 1366×768 GT3 éjjel countdown/chase/cockpit screenshot,
+  fekete téglalap nincs, DRIFT gomb látszik; chase 53 km/h, cockpit
+  63 km/h; draw 448, renderelt tri 2 624 281/frame, heap 57,5 MB.
+  Hungaroring 1920×1080 F1 golden countdown/chase, draw 321,
+  tri 978 109/frame, heap 54,2 MB. Miami 1366×768 GT3 éjjel chase
+  43–53 km/h, draw 582, tri 3 159 693/frame, heap 35,6 MB.
+  Konzolhiba/pageerror/failed request 0/0/0 minden futásban.
+  Screenshotok: screenshots/p0desk-*.jpg.
+  Caveat: QA SwiftShader + quality=low desktop viewporton; auto minőség
+  SwiftShader alatt frame-percek miatt nem screenshot-kapuzható itt.
+  Countdown-log: arm→első frame a végidő után GO (wall), screenshot-
+  capture blokkolás alatt is egy frame alatt átvált, nem 72 frame.
+- Drift teszt (90 km/h, A+Space 1 s): kontroll maxVr 0,80 m/s,
+  slip 1,4°; kézifékkel maxVr 4,77 m/s, slip 12,5°, Δheading
+  0,30→0,67 rad. X alias input.hand=1, egérgomb mouseHand=1/pressed,
+  elengedésre 0.
+- Geometria külön: forrás-asset játékosautó 935 036 tri (cél ≥2M),
+  renderelt tri/frame fent pályánként (cél mobil <1,5M — desktop low
+  QA-ban Singapore/Miami felette, pool-szórás).
+- Őszinte pontozás (10): növényzet 7,2, fény 7,7, anyag 7,4,
+  mezőny/kamera 6,8, HUD 8,0, geometria 4. Nem cinematic kész.

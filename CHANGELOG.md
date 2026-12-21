@@ -1092,3 +1092,12 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   Kill ?nohudc6=1.
 - Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána/kill,
   konzolhiba 0; kill pontosan a before-fedést adja vissza.
+
+## 2026-12-21 APEX-P0DESK
+- Desktop P0: falióra-countdown + watchdog (beragadó 3-2-1 vége),
+  chase kamera min. 3,4 m (fekete téglalap saját karosszériából vége),
+  floodHeads anyag-kivétel javítva, context-restore loop-újraindítás,
+  desktop DRIFT gomb (egér/Space/X) + működő slip-generálás.
+  Kill: ?nop0desk=1.
+- QA: Singapore/Hungaroring/Miami desktop viewport GLB screenshotok,
+  konzolhiba 0, drift vr 0,80→4,77 m/s kézifékkel.
