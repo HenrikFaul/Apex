@@ -4114,3 +4114,51 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   Catalunya/YasMarina CSV régi, ott kézi maradt. Licenc rögzítve
   ASSETS_LICENSES.md-ben. Deploy dpl_9iV4c8rH9iHv6Y3WNyb3k4ACfBVs,
   build 2a0d0db90f83, végpontok HTTP 200.
+
+## Iteráció 2026-12-21 16:24 CET — SMALLCELL (kapu 6. pont / draw)
+- Diagnózis: az instCombine list<4 rendszereket átugrotta, pedig
+  2–3 chunkos kis-tri rendszerek (Miami bldgTrim:roof/parapet,
+  palmTrunks/Trunks2/RowTrunks/Skirts; Singapore bldgTrim:roof,
+  rails/railPosts) egy bucketbe vonhatók a meglévő korlátokkal.
+  Mellékpróba: CARPOOL (pool-kulcs a fő autó-merge-ben) mérve
+  nulla hatású mindhárom pályán (kill bitre azonos), visszavonva.
+- Javítás (közös rendszer, mobil/low, desktop érintetlen):
+  APEX-ITER-SMALLCELL — list>=2, de csak egy-bucket esetben
+  (CELL=1e9: sysTri<=20k, ill. trim sysTri<=65k és triPer<=36).
+  Kill: ?nosmallcell=1. Patch: hidden_files/iter-smallcell-apply.py,
+  node --check SYNTAX_OK.
+- Teszt: screenshot-kapu rajtrácsról 640×360 low+mobil
+  Hungaroring (zöld) / Miami (városi) / Singapore (éjszakai)
+  before/after/kill: iter-grid-{carpool-kill,smallcell-after,
+  smallcell-kill}-*.png. Konzolhiba/pageerror/failedReq 0/0/0.
+  Azonos census mellett draw 322→322 / 464→458 (−6) /
+  361→358 (−3), renderelt tri 1 623 763 változatlan /
+  2 174 062→2 174 074 (+12) / 1 825 346→1 825 406 (+60).
+  Miami instCombine 45→58 mesh bemenet, 6 új kis rendszer;
+  Singapore 51→58, 3 új kis rendszer. Kill Miami bitre a
+  baseline-t adta (464); Hungaroring/Singapore kill-futásba
+  párhuzamos LAYOUT-V3 módosítás érkezett (eltérő rajtpozíció/
+  AI-pool), ezért ott a before-szám a mérvadó. ChangedPx
+  after-vs-baseline 0,33%/0,24%/0,24% — HUD-időzítés.
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census
+  (low+mobil, rajtrács) Hungaroring 2 264 251 / Miami
+  2 010 929 / Singapore 2 512 933 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (after): 1 623 763/322,
+  2 174 074/458, 1 825 406/358. Draw továbbra is 300 felett
+  mindhárom pályán az új layout rajthelyein.
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék 7,7,
+  anyagok 7,4, mezőny/kamera 6,8, HUD 8,0,
+  geometria-sűrűség 4. Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) —
+  forrás-autó 935k vs ≥2M cél; draw-ban az (unnamed) env
+  mesh-ek (Miami 60, Singapore 55), merged_0 AI-bucket
+  (37/43) és envMerged (28/18) a legnagyobb tételek.
+- Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_52Y1gLLPhACRwVMCt7eaQNDiCppV, build
+  2a0d0db90f83, apex-alpha.vercel.app index/style.css/
+  game.js.gz/game8.js.gz/assets/chunks/manifest.json
+  HTTP 200, éles build-id egyezik, SMALLCELL az éles
+  game6 chunkban jelen (2 találat). A deploy a párhuzamos
+  LAYOUT-V3 módosítást is tartalmazza.

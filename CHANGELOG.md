@@ -1,5 +1,15 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-21 — SMALLCELL 2–3 chunkos kis rendszerek egy bucketben
+- APEX-ITER-SMALLCELL (mobil/low): az instCombine list<4
+  rendszerei is összevonódnak, csak egy-bucket esetben
+  (sysTri<=20k, ill. trim <=65k/<=36 tri-per). Kill
+  ?nosmallcell=1, desktop érintetlen. CARPOOL-próba mérve
+  nulla hatású, visszavonva.
+- Screenshot-kapu Hungaroring/Miami/Singapore, konzolhiba 0;
+  azonos census mellett draw 322/464→458/361→358,
+  renderelt tri gyakorlatilag változatlan (+0/+12/+60).
+
 ## 2026-12-21 — P0 vezethetőség/nyomvonal/egyéniség/drift (László 14:03+14:08)
 
 - Terv: workspace/apex-assets/p0-drive-plan/PLAN.md, 31 pályás státusz: STATUS-31.md.
