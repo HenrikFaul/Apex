@@ -1,5 +1,17 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-21 — SIGNATLAS signage-atlasz (draw −21 városi pályákon)
+
+- APEX-ITER-SIGNATLAS (mobil/low): neonBlades/neonBladesV/shopBands
+  variánsok (22 mesh Miami, külön textúra/anyag) egy 2048×2048
+  atlaszba sütve egyetlen merged meshbe, anyag-szín vertex-colorban.
+  Kill: ?nosignatlas=1.
+- Teszt: rajtrács-screenshot Hungaroring/Miami/Singapore
+  előtte/utána/kill, konzolhiba 0. Azonos census mellett draw
+  238→238 / 353→332 / 335→314, renderelt tri bitre azonos
+  (982 779 / 1 915 193 / 1 788 812). Forrás-census külön:
+  2 280 303 / 2 194 403 / 2 671 285 tri.
+
 ## 2026-12-21 — TINYSIGN + interior merged rejtés + HEAVYLOD kapu
 
 - APEX-ITER-TINYSIGN (mobil/low): ≤8000 tri teljes rendszerű apró

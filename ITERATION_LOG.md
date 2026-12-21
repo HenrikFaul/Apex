@@ -3821,3 +3821,44 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   game8.js.gz/manifest HTTP 200, éles build-id egyezik,
   INSTCOMBINE az éles game6 chunkban és style.css-ben jelen.
   GitHub HenrikFaul/Apex push: 637d858cdb30.
+
+## Iteráció 2026-12-21 13:05 CET — SIGNATLAS (kapu 6. pont / draw)
+- Diagnózis: Miami/Singapore rajtrács draw 353/335 (640×360 low+mobil),
+  cél <300. A neon/shop signage variánsonként külön textúrát/anyagot
+  használt (neonBlades 6 + neonBladesV 8 + shopBands 8 = 22 mesh
+  Miami, ~900 tri összesen), ezért az INSTCOMBINE/TINYSIGN nem tudta
+  összevonni őket.
+- Javítás (közös rendszer, mobil/low, desktop érintetlen):
+  APEX-ITER-SIGNATLAS — a signage instanced rendszerek egy
+  2048×2048 atlaszba sütve egyetlen merged meshbe (signAtlasMerged),
+  anyag-szín (éjjeli 1,35–2,0 scalar) vertex-colorba égetve,
+  textúra nélküli csoport (shopBand él) fehér atlasz-cellára mutat.
+  Kill: ?nosignatlas=1. Patch: hidden_files/iter-signatlas-apply.py.
+- Teszt: screenshot-kapu rajtrácsról 640×360 low+mobil Hungaroring
+  (zöld) / Miami (városi) / Singapore (éjszakai) előtte/utána/kill:
+  iter-grid-signatlas-{before,after,kill}-*.png,
+  iter-signatlas-compare-*.png. Konzolhiba/pageerror/failedReq
+  0/0/0 minden futásban. Azonos census mellett draw
+  238→238 / 353→332 (−21) / 335→314 (−21), renderelt tri
+  bitre azonos: 982 779 / 1 915 193 / 1 788 812. Kill-futás
+  pontosan a before-számokat adta vissza (238/353/335). ChangedPx
+  2,24%/1,89%/8,17% — HUD-banner időzítési zaj, jelenet
+  vizuálisan azonos (compare-képeken ellenőrizve, signage olvasható).
+- Geometria (külön jelentve): forrás-asset — játékosautó 935 036 tri
+  (cél ≥2M/autó, ~2,1× hiány); jelenet-census (low+mobil, rajtrács)
+  Hungaroring 2 280 303 / Miami 2 194 403 / Singapore 2 671 285 tri
+  (cél milliárdos forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (after): 982 779/238, 1 915 193/332,
+  1 788 812/314 (Miami/Singapore draw továbbra is 300 felett).
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék 7,7,
+  anyagok 7,4, mezőny/kamera 6,8, HUD 8,0, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) — forrás-autó
+  935k vs ≥2M cél; Miami/Singapore draw 300 felett, a fennmaradó
+  draw zöme AI-autó merged bucket (merged_0 34/43) + lampCluster +
+  bldgTrim chunk.
+- Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_4HpR2ZptSbxQhAkDkwE6z7xwYeCp, build
+  65b6e3de65de, apex-alpha.vercel.app index/style/game.js.gz/
+  game8.js.gz/manifest HTTP 200, éles build-id egyezik,
+  SIGNATLAS az éles game6 chunkban jelen.
