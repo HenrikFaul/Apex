@@ -1,5 +1,27 @@
 # ITERATION_LOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-21 — P0 vezethetőség/nyomvonal/egyéniség/drift (László 14:03+14:08)
+
+- Terv: workspace/apex-assets/p0-drive-plan/PLAN.md, 31 pályás státusz: STATUS-31.md.
+- Vezethetőség (?nop0drive=1 kill): attack/yaw-lag, lágy súrlódási kör, trail-brake
+  segéd, kis-sebességű lock, kifutó mu, segéd alapból 2. Szimulált teljes kör
+  emberi inputtal: Hungaroring fal 5/3/2→0/0/0, Miami 5/3/2→0/0/0, Monaco 13/11/13→5/3/3
+  (régi geometrián mérve; új nyomvonalon Monaco audit PASS, Rmin 17,3 m).
+- Monaco eltűnés gyökérok: visszaforduló kontrollpontok 141° törés/Rmin 12,7 m
+  ~1 km-nél, út önmagára hajtódott. Mind a 31 pálya audit: 21/31→26/31 PASS szigorú
+  geometriai küszöbbel (5 FAIL valós hajtű, Rmin≥12,6 m), végigjárás 31/31.
+- Valós nyomvonal mind a 31 pályán: 814 új kontrollpont, forgásirány-hiba 19/26→0/26,
+  Suzuka nyolcas híd e-mezővel, kill ?layout=old. Részleges: Le Mans/Nürburgring plafon,
+  Qiddiya feltételezett.
+- Egyéniség mind a 31 pályán (?nop0identity=1): szélesség/kerb/kifutó/fal-közelség/
+  emelkedés/tapadás/köd/sűrűség/kártya-címke, nincs új mesh/draw.
+- Drift (?nop0drift=1): nagy gomb desktop+mobil, slip-kijelzés, állapotgép,
+  ellenkormányzással ≥2,9 s tartható drift 60/90/130 km/h-n, sima visszahozás.
+- Melléklelet: szintaxishiba az index.html-ben (játék nem bootolt) javítva.
+- Pontozás: növényzet 7,2 fény 7,7 anyag 7,4 mezőny/kamera 6,8 HUD 8,0 geometria 4.
+  Nem cinematic kész. Forrás játékosautó 935 036 tri (cél ≥2M).
+
+
 Perzisztens fejlesztési napló Vale szabálya szerint: **iterációnként javíts, mérj,
 tesztelj, értékelj, tervezz, javíts — visszarontás nem lehet, csak előre.**
 Minden kör végén regresszió-ellenőrzés: menü, garázs, 3 autóosztály, 3 időjárás,
@@ -3962,3 +3984,51 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   game8.js.gz/assets/chunks/manifest.json HTTP 200, éles
   build-id egyezik, CORNICECELL az éles game6 chunkban jelen.
   GitHub HenrikFaul/Apex push: a2d0df892854.
+
+## Iteráció 2026-12-21 15:21 CET — PALMCELL (kapu 6. pont / draw)
+- Diagnózis: a palm rendszerek (palmFronds/Fronds2/RowFronds/Nuts,
+  54–120 tri/példány, rendszerenként 44–111k tri) 360–620 m
+  cellával 4–8 cellára estek, a ≥75% kapu mindet kihagyta.
+  Egy bucket túl nagy tri-expozíció (Miami összesen ~334k tri).
+- Javítás (közös rendszer, mobil/low, desktop érintetlen):
+  APEX-ITER-PALMCELL — palm* rendszerekre 900 m cella
+  (triPer≤120, sysTri≤130k) + szigorú cells<list kapu, csak
+  valódi draw-megtakarításnál chunkol újra. Kill: ?nopalmcell=1.
+  Patch: hidden_files/iter-palmcell-apply.py. Mellékmérések:
+  1400 m cella is 4 kvadráns-cella maradt; fél-sík bucket
+  Miami −8 draw, de +64 320 renderelt tri (+3,4%) — elvetve,
+  marad a 900 m cella (PALMCELL2 megjegyzés a kódban).
+  Megjegyzés: futás közben párhuzamos P0/LAYOUT-V2 módosítás
+  érkezett az index.html-be, ezért a before/after összevetés
+  az új layouton kill-futással készült, azonos census mellett.
+- Teszt: screenshot-kapu rajtrácsról 640×360 low+mobil
+  Hungaroring (zöld) / Miami (városi) / Singapore (éjszakai)
+  kill/after: iter-grid-palmcell-{kill,after4}-*.png,
+  iter-palmcell-compare-*.png. Konzolhiba/pageerror/failedReq
+  0/0/0 minden futásban. Azonos census mellett draw
+  243→243 / 332→330 (−2) / 270→266 (−4), renderelt tri
+  1 035 117 változatlan / 1 897 635 változatlan /
+  1 721 353→1 728 205 (+6 852, +0,4%). Miami palm mesh
+  20→16, Singapore 18→12. ChangedPx 1,60%/2,21%/4,36% —
+  HUD-banner időzítés, jelenet vizuálisan azonos
+  (compare-képeken ellenőrizve).
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census
+  (low+mobil, rajtrács) Hungaroring 2 271 955 / Miami
+  2 085 621 / Singapore 2 533 651 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (after): 1 035 117/243,
+  1 897 635/330, 1 728 205/266. Miami draw továbbra is
+  300 felett (új layout, merged_0 37).
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék 7,7,
+  anyagok 7,4, mezőny/kamera 6,8, HUD 8,0,
+  geometria-sűrűség 4. Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) —
+  forrás-autó 935k vs ≥2M cél; draw-ban az AI-autó merged
+  bucketek (merged_0 37 Miami / 42 Singapore) és a
+  palmCoconuts (140 tri/példány, küszöbön kívül) maradtak.
+- Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_EjAZfgVRX3PLe9mQ2g5Awr5QXvEK, build
+  547873b74ec7, apex-alpha.vercel.app index/style/game.js.gz/
+  game8.js.gz/assets/chunks/manifest.json HTTP 200, éles
+  build-id egyezik, PALMCELL az éles game6 chunkban jelen.

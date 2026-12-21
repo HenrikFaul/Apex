@@ -1,5 +1,27 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-21 — P0 vezethetőség/nyomvonal/egyéniség/drift (László 14:03+14:08)
+
+- Terv: workspace/apex-assets/p0-drive-plan/PLAN.md, 31 pályás státusz: STATUS-31.md.
+- Vezethetőség (?nop0drive=1 kill): attack/yaw-lag, lágy súrlódási kör, trail-brake
+  segéd, kis-sebességű lock, kifutó mu, segéd alapból 2. Szimulált teljes kör
+  emberi inputtal: Hungaroring fal 5/3/2→0/0/0, Miami 5/3/2→0/0/0, Monaco 13/11/13→5/3/3
+  (régi geometrián mérve; új nyomvonalon Monaco audit PASS, Rmin 17,3 m).
+- Monaco eltűnés gyökérok: visszaforduló kontrollpontok 141° törés/Rmin 12,7 m
+  ~1 km-nél, út önmagára hajtódott. Mind a 31 pálya audit: 21/31→26/31 PASS szigorú
+  geometriai küszöbbel (5 FAIL valós hajtű, Rmin≥12,6 m), végigjárás 31/31.
+- Valós nyomvonal mind a 31 pályán: 814 új kontrollpont, forgásirány-hiba 19/26→0/26,
+  Suzuka nyolcas híd e-mezővel, kill ?layout=old. Részleges: Le Mans/Nürburgring plafon,
+  Qiddiya feltételezett.
+- Egyéniség mind a 31 pályán (?nop0identity=1): szélesség/kerb/kifutó/fal-közelség/
+  emelkedés/tapadás/köd/sűrűség/kártya-címke, nincs új mesh/draw.
+- Drift (?nop0drift=1): nagy gomb desktop+mobil, slip-kijelzés, állapotgép,
+  ellenkormányzással ≥2,9 s tartható drift 60/90/130 km/h-n, sima visszahozás.
+- Melléklelet: szintaxishiba az index.html-ben (játék nem bootolt) javítva.
+- Pontozás: növényzet 7,2 fény 7,7 anyag 7,4 mezőny/kamera 6,8 HUD 8,0 geometria 4.
+  Nem cinematic kész. Forrás játékosautó 935 036 tri (cél ≥2M).
+
+
 ## 2026-12-21 — CORNICECELL cornice egy-bucket (Miami draw −7)
 - APEX-ITER-CORNICECELL (mobil/low): TRIMCELL egy-bucket
   ≤36 tri/példányig kiterjesztve, változatlan ≤65k
@@ -1161,3 +1183,12 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána/kill,
   konzolhiba 0; draw 238→238 / 357→353 / 342→335, renderelt tri
   +0/+96/−36; kill pontosan a before-számokat adja vissza.
+
+## 2026-12-21 APEX-ITER-PALMCELL
+- Palm instanced rendszerek (palmFronds/Fronds2/RowFronds/Nuts)
+  900 m cellával újrachunkolva mobil/low-on, cells<list kapuval
+  (kill ?nopalmcell=1). Fél-sík bucket mérve elvetve
+  (+64k renderelt tri Miami).
+- Screenshot-kapu Hungaroring/Miami/Singapore kill/after,
+  konzolhiba 0; draw 243→243 / 332→330 / 270→266, renderelt
+  tri változatlan / változatlan / +6 852.
