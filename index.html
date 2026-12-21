@@ -8590,6 +8590,233 @@ function neonSignMesh(text,color,w,h,vertical){
     new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));
   m.material.color.setScalar(1.7);return m;
 }
+
+/* ===== APEX-P0BLD — épület-az-úton guard (P0 sáv A) =====
+   Gyökérok: az elhelyezések csak a horgony-mintaponttól mért középpont-
+   távolságot ellenőrizték (19/15 m), a forgatott alaprajz sarkai viszont
+   11-25 m-re nyúlnak ki a középpontból, hajtűben/sikánban a túloldali
+   pályaszakaszra lógva. Ez a guard minden épület-elhelyezésnél a teljes
+   alaprajzi lenyomatot méri a középvonal minden szakaszához.
+   Zóna = ROAD_W/2 + kifutó + 2 m. Sértés+blokkoló y: kifelé tolás, különben
+   eldobás. Kill: ?nop0bld=1. Állapot: window.__apexP0Bld. */
+const P0BLD_OFF=(typeof location!=="undefined"&&/[?&]nop0bld=1/.test(location.search));
+const P0BLD_SAFETY=2.0;
+let _p0bldGrid=null,_p0bldGridKey="",_p0bldDropped=[];
+const _p0bldStats={track:null,checked:0,pushed:0,dropped:0,zeroed:0,hidden:0,off:P0BLD_OFF};
+if(typeof window!=="undefined")window.__apexP0Bld=_p0bldStats;
+function p0bldReset(trackId){_p0bldDropped=[];_p0bldGrid=null;_p0bldGridKey="";
+  _p0bldStats.track=trackId;_p0bldStats.checked=0;_p0bldStats.pushed=0;
+  _p0bldStats.dropped=0;_p0bldStats.zeroed=0;_p0bldStats.hidden=0;}
+function p0bldZone(){let runoff=4.2;
+  try{const id=p0id(currentTrack);if(id&&id.runoffW!=null)runoff=id.runoffW;}catch(e){}
+  return ROAD_W/2+runoff+P0BLD_SAFETY;}
+function _p0bldBuildGrid(){
+  const key=(currentTrack?currentTrack.id:"")+"|"+Math.round(trackLen)+"|"+samples.length;
+  if(_p0bldGrid&&_p0bldGridKey===key)return _p0bldGrid;
+  const CELL=40,grid=new Map();
+  for(let i=0;i<samples.length;i++){const p=samples[i];
+    const k=Math.floor(p.x/CELL)+":"+Math.floor(p.z/CELL);
+    if(!grid.has(k))grid.set(k,[]);grid.get(k).push(i);}
+  _p0bldGrid={grid,CELL};_p0bldGridKey=key;return _p0bldGrid;}
+function _p0bldHull(P){
+  const seen=new Map();
+  for(const q of P)seen.set(q[0].toFixed(2)+","+q[1].toFixed(2),q);
+  const p=[...seen.values()].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  if(p.length<3)return p;
+  const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const lo=[],hi=[];
+  for(const q of p){while(lo.length>=2&&cross(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q);}
+  for(let i=p.length-1;i>=0;i--){const q=p[i];
+    while(hi.length>=2&&cross(hi[hi.length-2],hi[hi.length-1],q)<=0)hi.pop();hi.push(q);}
+  return lo.slice(0,-1).concat(hi.slice(0,-1));}
+function _p0bldPtSeg(p,u,v){
+  const vx=v[0]-u[0],vz=v[1]-u[1],L2=vx*vx+vz*vz||1e-9;
+  let t=((p[0]-u[0])*vx+(p[1]-u[1])*vz)/L2;t=Math.max(0,Math.min(1,t));
+  const qx=u[0]+vx*t,qz=u[1]+vz*t;
+  return [Math.hypot(p[0]-qx,p[1]-qz),qx,qz,t];}
+function _p0bldInPoly(x,z,poly){let ins=false;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const xi=poly[i][0],zi=poly[i][1],xj=poly[j][0],zj=poly[j][1];
+    if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)ins=!ins;}
+  return ins;}
+/* Lenyomat (XZ pontok) távolsága a középvonaltól. Csak a zónán belüli
+   találat számít: ha nincs szakasz a lenyomat+zón+8 m környezetében,
+   dist=Infinity (rendben). Visszaadja a legközelebbi középvonal-pontot
+   és annak útszintjét is (tolási irány + blokkolás-teszthez). */
+function p0bldFootDist(corners){
+  const poly=_p0bldHull(corners);
+  if(poly.length<3||!samples.length)return{dist:Infinity,poly};
+  const zone=p0bldZone(),{grid,CELL}=_p0bldBuildGrid();
+  let mnx=1e18,mxx=-1e18,mnz=1e18,mxz=-1e18;
+  for(const q of poly){mnx=Math.min(mnx,q[0]);mxx=Math.max(mxx,q[0]);
+    mnz=Math.min(mnz,q[1]);mxz=Math.max(mxz,q[1]);}
+  const R=zone+8;let best=Infinity,bx=0,bz=0,by=0;const seen=new Set();
+  for(let gx=Math.floor((mnx-R)/CELL);gx<=Math.floor((mxx+R)/CELL);gx++)
+  for(let gz=Math.floor((mnz-R)/CELL);gz<=Math.floor((mxz+R)/CELL);gz++){
+    const cell=grid.get(gx+":"+gz);if(!cell)continue;
+    for(const i of cell){if(seen.has(i))continue;seen.add(i);
+      const p=samples[i],q=samples[(i+1)%samples.length];
+      if(_p0bldInPoly(p.x,p.z,poly))return{dist:0,cx:p.x,cz:p.z,roadY:p.y,poly};
+      for(let e=0;e<poly.length;e++){
+        const a=poly[e],b=poly[(e+1)%poly.length];
+        let r=_p0bldPtSeg(a,[p.x,p.z],[q.x,q.z]);
+        if(r[0]<best){best=r[0];bx=r[1];bz=r[2];by=p.y+(q.y-p.y)*r[3];}
+        r=_p0bldPtSeg(b,[p.x,p.z],[q.x,q.z]);
+        if(r[0]<best){best=r[0];bx=r[1];bz=r[2];by=p.y+(q.y-p.y)*r[3];}
+        r=_p0bldPtSeg([p.x,p.z],a,b);
+        if(r[0]<best){best=r[0];bx=p.x;bz=p.z;by=p.y;}
+      }}}
+  return{dist:best,cx:bx,cz:bz,roadY:by,poly};}
+const _P0BLD_EXEMPT=/terrain|ridge|road|kerb|runoff|apron|refl|water|lake|pool|fountain|harbor|tree|palm|frond|canopy|pine|spruce|sakura|blossom|foliage|reed|leaf|rock|boulder|stone|mesa|undergrowth|tuft|bush|shrub|hedge|crowd|person|fence|rail|barrier|guard|lamp|pole|sign|banner|flag|tire|tyre|planter|grass|flower|cone|chevron|board|gantry|streak|sheen|halo|glow|laser|firework|dust|smoke|sky|cloud|peak|shadow|flood|neon|blade|awning|shopband|umbrella|yacht|boat|tent|bridge|tunnel|gate|arch|ceremony|pitbuilding|startcomplex|grandstand/i;
+function _p0bldNameOf(o,root){const chain=[];let p=o;
+  while(p&&p!==root){if(p.name)chain.push(p.name);p=p.parent;}
+  return chain.join("/");}
+/* Objektum (group/mesh) világ-lenyomata + y-tartománya. null, ha nem
+   épület-szerű (alacsony / vékony / pályát követő óriás-merged). */
+function p0bldObjFoot(obj){
+  obj.updateMatrixWorld(true);
+  const corners=[];let minY=Infinity,maxY=-Infinity,meshes=0;
+  const v=new THREE.Vector3();
+  obj.traverse(o=>{
+    if(!o.isMesh||o.isInstancedMesh||!o.geometry||!o.geometry.attributes.position)return;
+    if(_P0BLD_EXEMPT.test(_p0bldNameOf(o,obj)))return;
+    const mats=Array.isArray(o.material)?o.material:[o.material];
+    if(mats.every(m=>!m||(m.transparent&&m.opacity<0.5)||m.blending===THREE.AdditiveBlending))return;
+    const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();
+    const bb=g.boundingBox;if(!bb||!isFinite(bb.min.x))return;
+    meshes++;
+    for(const x of[bb.min.x,bb.max.x])for(const y of[bb.min.y,bb.max.y])
+    for(const z of[bb.min.z,bb.max.z]){
+      v.set(x,y,z).applyMatrix4(o.matrixWorld);
+      corners.push([v.x,v.z]);
+      if(v.y<minY)minY=v.y;if(v.y>maxY)maxY=v.y;}});
+  if(!meshes||corners.length<4)return null;
+  let mnx=1e18,mxx=-1e18,mnz=1e18,mxz=-1e18;
+  for(const q of corners){mnx=Math.min(mnx,q[0]);mxx=Math.max(mxx,q[0]);
+    mnz=Math.min(mnz,q[1]);mxz=Math.max(mxz,q[1]);}
+  const fw=mxx-mnx,fd=mxz-mnz,h=maxY-minY;
+  if(h<4||Math.min(fw,fd)<3.5||fw>240||fd>240)return null;
+  return{corners,minY,maxY,fw,fd,h,cx:(mnx+mxx)/2,cz:(mnz+mxz)/2};}
+/* true = rendben (vagy nem épület / nem blokkol). Sértésnél tolási irányt ad. */
+function p0bldCheckFoot(foot){
+  _p0bldStats.checked++;
+  const r=p0bldFootDist(foot.corners);
+  if(r.dist>=p0bldZone())return{ok:true};
+  const blocking=foot.minY<r.roadY+5.5&&foot.maxY>r.roadY+0.3;
+  if(!blocking)return{ok:true,over:true,dist:r.dist};
+  let dx=foot.cx-r.cx,dz=foot.cz-r.cz;const L=Math.hypot(dx,dz);
+  if(L<0.01){dx=1;dz=0;}else{dx/=L;dz/=L;}
+  return{ok:false,dist:r.dist,dx,dz,need:p0bldZone()-r.dist};}
+/* Objektum kifelé tolása (dirX,dirZ irányban, ha adott; különben a
+   legközelebbi középvonal-ponttól elfelé), max 60 m. true = elfér. */
+function p0bldPushObj(obj,dirX,dirZ){
+  for(let step=0;step<30;step++){
+    const foot=p0bldObjFoot(obj);if(!foot)return true;
+    const chk=p0bldCheckFoot(foot);if(chk.ok)return step>0?(_p0bldStats.pushed++,true):true;
+    const dx=dirX!=null?dirX:chk.dx,dz=dirZ!=null?dirZ:chk.dz;
+    const move=Math.max(2,Math.min(12,chk.need+1));
+    obj.position.x+=dx*move;obj.position.z+=dz*move;}
+  const foot=p0bldObjFoot(obj);
+  return !foot||p0bldCheckFoot(foot).ok;}
+/* chunkedInst épület-listák: tolás-vagy-eldobás; trim: eldobás. */
+function p0bldFilterChunk(name,list){
+  if(P0BLD_OFF||!name||!list||!list.length)return list;
+  const isBldg=/^(cityBuildings|cityInfill|cityStreetWall|cityGapWall|cityFarRow)$/.test(name);
+  const isTrim=/^bldgTrim:/.test(name);
+  if(!isBldg&&!isTrim)return list;
+  const zone=p0bldZone(),out=[];
+  for(const it of list){
+    const cx=it.p?it.p.x:it.x,cz=it.p?it.p.z:it.z;
+    if(cx==null){out.push(it);continue;}
+    const wid=it.wid!=null?it.wid:(it.sx||0),dep=it.dep!=null?it.dep:(it.sz||0);
+    const rot=it.rot||0,cs=Math.cos(rot),sn=Math.sin(rot);
+    const cornersAt=(ox,oz)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>{
+      const lx=a*wid/2,lz=b*dep/2;
+      return[ox+lx*cs+lz*sn,oz-lx*sn+lz*cs];});
+    if(isTrim){
+      let drop=false;
+      for(const d of _p0bldDropped){
+        const dx=cx-d.x,dz=cz-d.z;
+        if(dx*dx+dz*dz<d.r*d.r){drop=true;break;}}
+      if(!drop&&wid>3&&dep>3){
+        const r=p0bldFootDist(cornersAt(cx,cz));
+        if(r.dist<zone)drop=true;}
+      if(drop){_p0bldStats.dropped++;continue;}
+      out.push(it);continue;}
+    /* épület: blokkolás-teszt y-val */
+    const minY=(it.p?it.p.y:it.y||0)-0.6,maxY=minY+(it.hgt||10);
+    let ox=cx,oz=cz,ok=false;
+    for(let step=0;step<16;step++){
+      _p0bldStats.checked++;
+      const r=p0bldFootDist(cornersAt(ox,oz));
+      if(r.dist>=zone||!(minY<r.roadY+5.5&&maxY>r.roadY+0.3)){ok=true;break;}
+      let dx=ox-r.cx,dz=oz-r.cz;const L=Math.hypot(dx,dz)||1;
+      const move=Math.max(2,Math.min(12,zone-r.dist+1));
+      ox+=dx/L*move;oz+=dz/L*move;
+      if(step===15){const r2=p0bldFootDist(cornersAt(ox,oz));
+        ok=r2.dist>=zone||!(minY<r2.roadY+5.5&&maxY>r2.roadY+0.3);}}
+    if(!ok){_p0bldStats.dropped++;
+      _p0bldDropped.push({x:cx,z:cz,r:Math.hypot(wid,dep)/2+1.5});
+      continue;}
+    if(ox!==cx||oz!==cz){_p0bldStats.pushed++;
+      if(it.p){it.p.x=ox;it.p.z=oz;}else{it.x=ox;it.z=oz;}}
+    out.push(it);}
+  return out;}
+/* Sweep merge előtt: közvetlen envGroup.add landmarkok, vista-csoport,
+   instanced maradékok (qiddiyaDistrict, skyline, trim-fins stb.). */
+function p0bldSweep(){
+  if(P0BLD_OFF||typeof envGroup==="undefined"||!envGroup)return;
+  const zone=p0bldZone();
+  /* 1) instanced: sértő példányok nullázása (két menet: épület, majd trim) */
+  const instMeshes=[];
+  envGroup.traverse(o=>{if(o.isInstancedMesh&&o.visible)instMeshes.push(o);});
+  const m4=new THREE.Matrix4(),v=new THREE.Vector3(),zero=new THREE.Matrix4().makeScale(0,0,0);
+  for(const pass of[0,1])for(const o of instMeshes){
+    const name=_p0bldNameOf(o,envGroup);
+    if(_P0BLD_EXEMPT.test(name))continue;
+    const isTrim=/bldgTrim/.test(name);
+    if(pass===0&&isTrim)continue;
+    if(pass===1&&!isTrim)continue;
+    const g=o.geometry;if(!g||!g.attributes.position)continue;
+    if(!g.boundingBox)g.computeBoundingBox();
+    const bb=g.boundingBox;if(!bb||!isFinite(bb.min.x))continue;
+    o.updateMatrixWorld(true);
+    let changed=false;
+    for(let i=0;i<o.count;i++){
+      o.getMatrixAt(i,m4);m4.premultiply(o.matrixWorld);
+      const corners=[];let minY=Infinity,maxY=-Infinity;
+      for(const x of[bb.min.x,bb.max.x])for(const y of[bb.min.y,bb.max.y])
+      for(const z of[bb.min.z,bb.max.z]){
+        v.set(x,y,z).applyMatrix4(m4);corners.push([v.x,v.z]);
+        if(v.y<minY)minY=v.y;if(v.y>maxY)maxY=v.y;}
+      let mnx=1e18,mxx=-1e18,mnz=1e18,mxz=-1e18;
+      for(const q of corners){mnx=Math.min(mnx,q[0]);mxx=Math.max(mxx,q[0]);
+        mnz=Math.min(mnz,q[1]);mxz=Math.max(mxz,q[1]);}
+      const fw=mxx-mnx,fd=mxz-mnz,h=maxY-minY;
+      const cx=(mnx+mxx)/2,cz=(mnz+mxz)/2;
+      let drop=false;
+      if(isTrim){for(const d of _p0bldDropped){
+        const dx=cx-d.x,dz=cz-d.z;
+        if(dx*dx+dz*dz<d.r*d.r){drop=true;break;}}}
+      if(!drop){
+        if(!isTrim&&(h<4||Math.min(fw,fd)<3.5||fw>240||fd>240))continue;
+        if(isTrim&&Math.min(fw,fd)<0.1)continue;
+        _p0bldStats.checked++;
+        const r=p0bldFootDist(corners);
+        if(r.dist<zone&&(isTrim||(minY<r.roadY+5.5&&maxY>r.roadY+0.3)))drop=true;}
+      if(drop){o.setMatrixAt(i,zero);changed=true;_p0bldStats.zeroed++;
+        if(!isTrim)_p0bldDropped.push({x:cx,z:cz,r:Math.hypot(fw,fd)/2+1.5});}}
+    if(changed)o.instanceMatrix.needsUpdate=true;}
+  /* 2) csoportok/mesh-ek közvetlenül az envGroup alatt: tolás vagy elrejtés */
+  for(const child of[...envGroup.children]){
+    if(!child.visible||child.isInstancedMesh)continue;
+    const name=_p0bldNameOf(child,envGroup);
+    if(_P0BLD_EXEMPT.test(name))continue;
+    const foot=p0bldObjFoot(child);if(!foot)continue;
+    const chk=p0bldCheckFoot(foot);if(chk.ok)continue;
+    if(p0bldPushObj(child))continue;
+    child.visible=false;_p0bldStats.hidden++;}}
+
 function placeOnTrack(obj,f,offset,yawExtra){
   const sm=sampleAt(trackLen*f);
   obj.position.copy(sm.pos).addScaledVector(sm.side,offset);
@@ -8597,6 +8824,11 @@ function placeOnTrack(obj,f,offset,yawExtra){
   obj.lookAt(sm.pos.x,obj.position.y,sm.pos.z);
   obj.rotateY(Math.PI); // +z homlokzat a pálya felé
   if(yawExtra)obj.rotateY(yawExtra);
+  /* APEX-P0BLD: zóna-ellenőrzés minden mintapontra; tolás kifelé, különben eldobás */
+  if(!P0BLD_OFF&&offset!==0&&!_P0BLD_EXEMPT.test(obj.name||"")){
+    const _sgn=offset>0?1:-1;
+    if(!p0bldPushObj(obj,sm.side.x*_sgn,sm.side.z*_sgn)){
+      _p0bldStats.dropped++;return obj;}}
   envGroup.add(obj);return obj;
 }
 const _kitGeo={};
@@ -13099,6 +13331,13 @@ function qiddiyaDistrict(){
       const w=18+r()*34,h=6+Math.pow(r(),1.7)*22,d=16+r()*26;
       dummy.position.set(pos.x,sm.pos.y+h/2-1,pos.z);
       dummy.rotation.set(0,Math.atan2(sm.tan.x,sm.tan.z)+(r()-.5)*.5,0);
+      /* APEX-P0BLD: forgatott alaprajz vs minden mintapont */
+      if(!P0BLD_OFF){const _cs=Math.cos(dummy.rotation.y),_sn=Math.sin(dummy.rotation.y);
+        const _corn=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>{
+          const lx=a*w/2,lz=b*d/2;
+          return[pos.x+lx*_cs+lz*_sn,pos.z-lx*_sn+lz*_cs];});
+        const _r=p0bldFootDist(_corn);
+        if(_r.dist<p0bldZone()&&sm.pos.y-1<_r.roadY+5.5)continue;}
       dummy.scale.set(w,h,d);dummy.updateMatrix();
       if(APEX_INTERIOR)apexWriteBldg({wid:w,hgt:h,dep:d,x:pos.x,z:pos.z,
         apex:{lit:.42,warm:.72,variant:si}},n,inst);
@@ -25240,6 +25479,7 @@ function _snowDrawFixTick(cam){
   __apexSnowDrawFixStats.superActive=active;}
 function chunkedInst(geo,mat,list,fill,opts){
   opts=opts||{};
+  list=p0bldFilterChunk(opts.name,list); /* APEX-P0BLD */
   if(!list||!list.length)return [];
   // Azonos anyagokból álló anyag-tömb (pl. [trim,trim]) csoportonként
   // külön draw callt adna ugyanarra a látványra — egy anyagra omlasztjuk.
@@ -29115,7 +29355,10 @@ function buildHenrisTower(gen,trackId){
     tower.position.set(place.x,place.y-2,place.z);
     tower.rotation.y=place.yaw;
     tower.userData.noMerge=true;tower.userData.live=true;tower.visible=true;tower.traverse(o=>{o.visible=true;if(o.isMesh){o.frustumCulled=true;if(o.geometry)o.geometry.computeBoundingSphere();}}); /* APEX-UE5NEXT */
-    _ref10hnTower(tower,mobile);targetEnv.add(tower);
+    _ref10hnTower(tower,mobile);
+    /* APEX-P0BLD: torony-lenyomat ellenőrzése add előtt */
+    if(!P0BLD_OFF&&!p0bldPushObj(tower)){_p0bldStats.dropped++;return;}
+    targetEnv.add(tower);
     const st=_henrisCache[(mobile?'henris-tower-lod':'henris-tower')+'Stats']||{};
     envStats.henrisTower={track:trackId,variant:mobile?'mobile':'high',tri:st.tri||0,
       prim:st.prim||0,draw:st.draw||tower.children.length,heightM:172.7,
@@ -29670,6 +29913,7 @@ async function buildEnvironment(){ /* APEX-NEXT9 async */ /* REF10-START */
   const nature=(kind==="alpen"||kind==="nature"||kind==="park");
   const clearZones=[]; // kemping/épület zónák, ahová fa nem kerül
   envStats={track:def.id,kind:kind};window.__apexEnvStats=envStats;
+  p0bldReset(def.id); /* APEX-P0BLD */
   buildHenrisTower(_gen,def.id); /* APEX-HENRIS-TOWER streaming csak pályával */
 /* tri4x/03: keresztprofilok — útkorona +3,5 cm középen (a tükör-réteg
    ugyanezt kapja, különben átütne), lekerekített kerb, enyhe runoff-tál. */
@@ -30782,6 +31026,7 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
     envStats.lowSimplify={scanned:scanned2,hidden};
   }
 try{buildRef11Vista();}catch(e){console.warn("ref11vm",e);} /* APEX-REF11-VISTAMULTI */
+try{p0bldSweep();}catch(e){console.warn("p0bld sweep",e);} /* APEX-P0BLD */
 await _envYield(_gen,"pre-merge"); /* APEX-NEXT9 */
 mergeStaticEnv();
 await _envYield(_gen,"post-merge"); /* APEX-NEXT9 */
@@ -41338,8 +41583,9 @@ function updateCamera(dtRaw){
     local.x+=THREE.MathUtils.clamp(-_latCk*.018,-.045,.045)*headScale;
     local.y+=THREE.MathUtils.clamp(_accCk*.00035,-.02,.015)*headScale;
     const _headCk=camMode===1&&!_GT30_OFF?_gt30.heading:p.heading;
+    const _localY=local.y; /* APEX-P0COCK3: local.y add(p.pos) utan mar vilag-Y, dupla hozzaadas 2m-rel emelte a kamerat */
     const world=local.applyAxisAngle(P0PERF?_cUp:new THREE.Vector3(0,1,0),_headCk).add(p.pos);
-    if(camMode===1&&!_GT30_OFF)world.y=_gt30.y+local.y;
+    if(camMode===1&&!_GT30_OFF)world.y=_gt30.y+_localY;
     if(camMode===1&&!_GT30_OFF)world.y+=(p._visBob||0)*.65; /* APEX-GT30 overlay szinkron */
     camera.position.copy(world);
     const _fwdCk=camMode===1&&!_GT30_OFF?new THREE.Vector3(-Math.sin(_headCk),0,-Math.cos(_headCk)):fwd;
@@ -41409,6 +41655,272 @@ function updateCamera(dtRaw){
   $("speedlines").style.opacity=0; // sprint40/19: 3D szelcsik valtja
   updateSunAndSky(p.pos);updateSunFX(dt); apexLightGI.update(dt,p.pos);
 }
+
+/* ============================================================
+   APEX-P0COCK — garantált cockpit-rig + önjavító láthatóság.
+   Kill: ?nop0cock=1. A régi overlay (buildCar cockpit/steer)
+   megmarad, ez a rig attól független: saját anyagok clipping
+   nélkül, frustumCulled=false, minden frame-ben újracsatlakozik
+   a játékos groupjához és camMode===1-ben kényszerítve látszik.
+   Így merge-bake / clipping-traverse / tükör-RT kivétel /
+   vista-override stale állapot sem tudja eltüntetni.
+   ============================================================ */
+const _P0COCK_OFF = /[?&]nop0cock=1/.test(location.search);
+const _p0cock = { rig: null, kind: null, steer: null, dashCtx: null,
+  dashTex: null, lastDash: 0, stripped: 0, ticks: 0, errors: 0,
+  strippedFor: new WeakSet() };
+window.__apexP0Cockpit = { enabled: !_P0COCK_OFF, rigVisible: false,
+  kind: null, attached: false, strippedMats: 0, ticks: 0, errors: 0 };
+const _P0COCK_EYE = { formula: [0, 1.06, .12], hyper: [0, 1.12, .24],
+  gt3: [0, 1.16, .16], nascar: [0, 1.18, .20], street: [0, 1.16, .18] };
+const _P0COCK_CLIPZ = { formula: -.10, hyper: -.30, gt3: -.34,
+  nascar: -.34, street: -.30 };
+
+function _p0cockBuild(kind) {
+  const eye = (typeof _CK_EYE !== "undefined" && _CK_EYE[kind]) ||
+    _P0COCK_EYE[kind] || _P0COCK_EYE.gt3;
+  const ey = eye[1], ez = eye[2];
+  const formula = kind === "formula";
+  const hyper = kind === "hyper";
+  const accent = (typeof player !== "undefined" && player && player.color) ||
+    0xff2a1a;
+  const dark = new THREE.MeshStandardMaterial({ color: 0x14171c,
+    roughness: .82, metalness: .15, envMapIntensity: .5 });
+  const carbon = new THREE.MeshStandardMaterial({ color: 0x1d2126,
+    roughness: .45, metalness: .45, envMapIntensity: .8 });
+  const pad = new THREE.MeshStandardMaterial({ color: 0x232830,
+    roughness: .95, metalness: 0, envMapIntensity: .35 });
+  const paint = new THREE.MeshStandardMaterial({ color: accent,
+    roughness: .34, metalness: .1, envMapIntensity: 1.1 });
+  const mirrorGlass = new THREE.MeshBasicMaterial({ color: 0x9fc4d8, side: THREE.DoubleSide }); /* APEX-P0COCK7 */
+  const glove = new THREE.MeshStandardMaterial({ color: 0x15171c,
+    roughness: .92, metalness: 0 });
+  const rig = new THREE.Group();
+  rig.name = "p0cockRig";
+  const add = (parent, mesh, x, y, z, rx, ry, rz) => {
+    mesh.position.set(x || 0, y || 0, z || 0);
+    mesh.rotation.set(rx || 0, ry || 0, rz || 0);
+    mesh.castShadow = false; mesh.receiveShadow = false;
+    mesh.frustumCulled = false; mesh.renderOrder = 10;
+    parent.add(mesh); return mesh;
+  };
+  const bx = (parent, w, h, d, mat, x, y, z, rx, ry, rz) =>
+    add(parent, new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat),
+      x, y, z, rx, ry, rz);
+  const cy = (parent, r, len, mat, x, y, z, rx, ry, rz) =>
+    add(parent, new THREE.Mesh(
+      new THREE.CylinderGeometry(r, r, len, 14), mat), x, y, z, rx, ry, rz);
+
+  /* --- kormány kézzel + élő dash (minden osztály) --- */
+  const steer = new THREE.Group();
+  steer.position.set(0, ey - .24, ez - .62);
+  steer.rotation.x = -.42;
+  rig.add(steer);
+  add(steer, new THREE.Mesh(new THREE.TorusGeometry(.19, .032, 10, 30),
+    dark), 0, 0, 0);
+  bx(steer, .35, .055, .045, carbon, 0, 0, .012);
+  bx(steer, .05, .30, .04, carbon, 0, -.10, .01);
+  bx(steer, .028, .052, .064, paint, 0, .19, 0); /* 12 órás jel */
+  const dc = document.createElement("canvas");
+  dc.width = 256; dc.height = 128;
+  _p0cock.dashCtx = dc.getContext("2d");
+  _p0cock.dashTex = new THREE.CanvasTexture(dc);
+  _p0cock.dashTex.colorSpace = THREE.SRGBColorSpace;
+  const dash = add(steer, new THREE.Mesh(new THREE.PlaneGeometry(.26, .13),
+    new THREE.MeshBasicMaterial({ map: _p0cock.dashTex })), 0, .02, .045);
+  dash.renderOrder = 11;
+  for (const sd of [-1, 1]) {
+    const hand = add(steer, new THREE.Mesh(
+      new THREE.SphereGeometry(.062, 20, 14), glove), sd * .185, -.01, .04);
+    hand.scale.set(.95, .68, 1.3);
+    cy(steer, .052, .17, pad, sd * .21, -.10, .14, .9, 0, sd * .35);
+    const dial = cy(steer, .026, .022, new THREE.MeshStandardMaterial({
+      color: 0x1a1e24, roughness: .4, metalness: .6,
+      emissive: sd < 0 ? 0xff3b1f : 0x37c8e0, emissiveIntensity: .8 }),
+      sd * .105, -.085, .04, Math.PI / 2, 0, 0);
+    dial.renderOrder = 11;
+  }
+  _p0cock.steer = steer;
+
+  if (formula) {
+    /* --- halo + középoszlop + orr + tükrök + cockpit-perem --- */
+    add(rig, new THREE.Mesh(
+      new THREE.TorusGeometry(.44, .034, 12, 32, Math.PI), carbon),
+      0, ey + .07, ez - .40, Math.PI / 2, 0, Math.PI);
+    cy(rig, .032, .46, carbon, 0, ey - .12, ez - .84, .5, 0, 0);
+    bx(rig, .09, .05, .16, paint, 0, ey + .07, ez - .84);
+    bx(rig, .34, .10, 1.55, paint, 0, ey - .48, ez - 1.60, .06, 0, 0);
+    bx(rig, .12, .11, 1.55, carbon, 0, ey - .47, ez - 1.60, .06, 0, 0);
+    for (const sd of [-1, 1]) {
+      bx(rig, .20, .13, .04, carbon, sd * .62, ey - .06, ez - .58, 0, sd * .45, 0);
+      add(rig, new THREE.Mesh(new THREE.PlaneGeometry(.17, .10),
+        mirrorGlass), sd * .62, ey - .06, ez - .555, 0, sd * .45, 0);
+      cy(rig, .013, .30, carbon, sd * .47, ey - .08, ez - .55, 0, 0, sd * 1.35);
+      bx(rig, .09, .07, 1.0, pad, sd * .40, ey - .22, ez - .42, 0, 0, sd * -.1);
+      bx(rig, .10, .30, .34, pad, sd * .36, ey - .06, ez + .18, 0, sd * .15, sd * -.12);
+    }
+  } else {
+    /* --- zárt autó: dash, A-oszlop, tetőkeret, tükrök, motorháztető --- */
+    const px = hyper ? .62 : .70;          /* A-oszlop x */
+    const roofY = ey + (hyper ? .22 : .26);
+    bx(rig, 1.55, .16, .40, carbon, 0, ey - .46, ez - 1.25, .3, 0, 0);
+    bx(rig, 1.55, .04, .28, dark, 0, ey - .36, ez - 1.30, .3, 0, 0);
+    bx(rig, .5, .34, .7, dark, 0, ey - .62, ez - .55, .1, 0, 0);
+    for (const sd of [-1, 1]) {
+      cy(rig, .030, 1.25, pad, sd * px, ey - .08, ez - 1.05, .62, 0, sd * .16);
+      bx(rig, .08, .10, 1.25, dark, sd * .82, ey - .38, ez - .35);
+      bx(rig, .21, .14, .045, carbon, sd * .92, ey - .22, ez - .88, 0, sd * .5, 0);
+      add(rig, new THREE.Mesh(new THREE.PlaneGeometry(.18, .11),
+        mirrorGlass), sd * .92, ey - .22, ez - .855, 0, sd * .5, 0);
+      cy(rig, .014, .34, carbon, sd * .79, ey - .18, ez - .88, 0, 0, sd * 1.25);
+    }
+    bx(rig, px * 2 + .12, .06, .16, dark, 0, roofY + .10, ez - 1.05, -.18, 0, 0);
+    bx(rig, .44, .12, .03, dark, 0, ey + .24, ez - 1.15);
+    add(rig, new THREE.Mesh(new THREE.PlaneGeometry(.48, .12),
+      mirrorGlass), 0, ey + .24, ez - 1.13);
+    const hoodW = hyper ? 1.2 : (kind === "nascar" ? 1.55 : 1.45);
+    bx(rig, hoodW, .06, 1.65, paint, 0, ey - .55, ez - 2.05, .10, 0, 0);
+    bx(rig, .30, .065, 1.65, carbon, 0, ey - .545, ez - 2.05, .10, 0, 0);
+  }
+  rig.visible = false;
+  return rig;
+}
+
+function _p0cockDash() {
+  const now = performance.now();
+  if (now - _p0cock.lastDash < 100 || !_p0cock.dashCtx) return;
+  _p0cock.lastDash = now;
+  const x = _p0cock.dashCtx, p = player || {};
+  x.fillStyle = "#0a0e14"; x.fillRect(0, 0, 256, 128);
+  x.fillStyle = "#37e08b";
+  x.fillRect(8, 8, 240 * Math.min(1, Math.max(0, p.rpm || 0)), 14);
+  x.fillStyle = "#ffffff"; x.font = "900 52px Arial"; x.textAlign = "center";
+  x.fillText(String(p.gear === -1 ? "R" : (p.gear || 1)), 58, 88);
+  x.font = "900 44px Arial"; x.textAlign = "right";
+  x.fillText(String(Math.round(Math.abs(p.kmh || 0))), 205, 88);
+  x.font = "700 18px Arial"; x.fillStyle = "#9fd8ff";
+  x.fillText("km/h", 248, 88);
+  x.font = "900 20px Arial"; x.textAlign = "left";
+  x.fillStyle = p.drs ? "#37c8e0" : "#3a4552";
+  x.fillText("DRS", 10, 118);
+  x.fillStyle = "#ffb400";
+  x.fillText("P" + (p.position || "-"), 200, 118);
+  if (_p0cock.dashTex) _p0cock.dashTex.needsUpdate = true;
+}
+
+function _p0cockStripClipping(root) {
+  if (!root || _p0cock.strippedFor.has(root)) return;
+  _p0cock.strippedFor.add(root);
+  root.traverse(o => {
+    if (!o.isMesh || !o.material) return;
+    const ms = Array.isArray(o.material) ? o.material : [o.material];
+    for (const m of ms) if (m && m.clippingPlanes) {
+      m.clippingPlanes = null; m.needsUpdate = true;
+      _p0cock.stripped++;
+    }
+  });
+}
+
+function _p0cockTick() {
+  if (_P0COCK_OFF) return;
+  _p0cock.ticks++;
+  const S = window.__apexP0Cockpit;
+  S.ticks = _p0cock.ticks; S.errors = _p0cock.errors;
+  S.strippedMats = _p0cock.stripped;
+  /* HUD-sűrűség: eddig senki nem állította, a cockpit-CSS halott volt */
+  try {
+    const hud = document.getElementById("hud");
+    if (hud) hud.dataset.density =
+      camMode === 1 ? "cockpit" : (camMode === 0 ? "full" : "mid");
+  } catch (_) {}
+  const inRace = (mode === "race" || mode === "countdown" || mode === "pit");
+  let override = false;
+  try { override = !!(window.__apexRef11 && __apexRef11.active()); }
+  catch (_) {}
+  if (!player || !player.visual || !player.visual.group || !inRace) {
+    if (_p0cock.rig) _p0cock.rig.visible = false;
+    S.rigVisible = false; S.attached = false;
+    return;
+  }
+  const grp = player.visual.group;
+  /* APEX-P0COCK2: group-pozíció szinkron tickben is (teleport/QA/headless
+     alatt az animate visual-sync nem fut, a rig a régi helyen maradna) */
+  try { grp.position.copy(player.pos);
+    grp.position.y += (player._visBob || 0);
+    grp.rotation.y = player.heading; } catch (_) {}
+  /* tükör-RT kivétel / stale állapot után is legyen autó */
+  if (!override) grp.visible = true;
+  const kind = (typeof cfg !== "undefined" && cfg.car) || "gt3";
+  if (!_p0cock.rig || _p0cock.kind !== kind) {
+    if (_p0cock.rig && _p0cock.rig.parent)
+      _p0cock.rig.parent.remove(_p0cock.rig);
+    _p0cock.rig = _p0cockBuild(kind);
+    _p0cock.kind = kind;
+  }
+  if (_p0cock.rig.parent !== grp) grp.add(_p0cock.rig);
+  S.kind = kind; S.attached = _p0cock.rig.parent === grp;
+  const show = camMode === 1 && !override;
+  _p0cock.rig.visible = show;
+  S.rigVisible = show;
+  if (show) {
+    /* régi overlay: láthatóság + clipping-mentesítés (önjavítás) */
+    if (player.visual.cockpit) { /* APEX-P0COCK4: rig helyettesiti a regi overlayt */
+      player.visual.cockpit.visible = false;
+    }
+    if (player.visual.steerWheel) {
+      player.visual.steerWheel.visible = false;
+    }
+    if (player.visual.cabin) player.visual.cabin.forEach(c => c.visible = false);
+    if (player.visual.helmet) player.visual.helmet.visible = false;
+    if (grp.userData && grp.userData._cemCabin) grp.userData._cemCabin.visible = false;
+    /* APEX-P0COCK5: mobil merge-bake cockpit/steer mesh takarta a kilatast */
+    grp.traverse(o => { if (o.name === "cockpitMerged" ||
+      o.name === "steerLitBaked" || o.name === "steerGlowBaked" ||
+      o.name === "steerBtnBaked" || o.name === "cabinMerged6")
+      o.visible = false; });
+    if (_p0cock.steer)
+      _p0cock.steer.rotation.z = -((player.steer || 0) * 1.15);
+    _p0cockDash();
+    if (camera && Math.abs(camera.near - .12) > .001) {
+      camera.near = .12; camera.updateProjectionMatrix();
+    }
+  }
+  /* clipping sík: csak cockpitban és csak GLB karosszériára;
+     vista/replay/photo alatt kikapcsolva, hogy ne vágja az autót */
+  if (typeof _ckPlane !== "undefined") {
+    if (show && !(typeof _CKP0_OFF !== "undefined" && _CKP0_OFF)) { /* APEX-P0COCK6 builtin is */
+      if (!_p0cock.clipDone) _p0cock.clipDone = new WeakSet();
+      if (!_p0cock.clipDone.has(grp)) { _p0cock.clipDone.add(grp);
+        const _cm = new Map();
+        grp.traverse(o => { if (!o.isMesh || !o.material) return;
+          let n = o, inRig = false;
+          while (n) { if (n.name === "p0cockRig") { inRig = true; break; } n = n.parent; }
+          if (inRig) return;
+          const conv = m => { if (!m) return m;
+            if (!_cm.has(m)) { const c = m.clone();
+              c.clippingPlanes = [_ckPlane]; c.clipShadows = true; _cm.set(m, c); }
+            return _cm.get(m); };
+          o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material); });
+      }
+      const cz = _P0COCK_CLIPZ[kind] != null ? _P0COCK_CLIPZ[kind] : -.34;
+      const h = player.heading || 0;
+      _ckPlane.normal.set(-Math.sin(h), 0, -Math.cos(h));
+      const px = player.pos.x + Math.sin(h) * cz;
+      const pz = player.pos.z + Math.cos(h) * cz;
+      _ckPlane.constant = -(_ckPlane.normal.x * px + _ckPlane.normal.z * pz);
+    } else _ckPlane.constant = 1e6;
+  }
+}
+
+if (!_P0COCK_OFF) {
+  const _p0cockUpdateCameraOrig = updateCamera;
+  updateCamera = function (dtRaw) {
+    _p0cockUpdateCameraOrig(dtRaw);
+    try { _p0cockTick(); }
+    catch (e) { _p0cock.errors++; }
+  };
+}
+
 
 /* ============================================================
    APEX polished 7/20 — Monza/Laguna telemetria HUD (broadcast)

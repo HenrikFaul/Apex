@@ -1273,3 +1273,7 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - Singapore/Qiddiya/Henris-neon/Alpen-tram/drive/GT3/Budapest/
   esős-cockpit/rajtjelenet/garázs patchek, kill switchekkel.
   Részletek ITERATION_LOG.md REF10 bejegyzés.
+
+## 2026-12-21 P0 épület + cockpit
+- Épület-az-úton guard minden pályára (?nop0bld=1 kill).
+- Cockpit rig + kamera-Y és merge-takarás javítás (?nop0cock=1 kill).

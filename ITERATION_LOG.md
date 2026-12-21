@@ -4466,3 +4466,22 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   ~20-27/60, kapu 42/60, NEM cinematic kész, látványterv-szint nincs elérve.
 - Hosted build NPART 8->10 (game8 base64 limit). Deploy
   dpl_9BKoucuuUVMarWSXi8C5CJkfb8Zo build 92e468f1e405, végpontok HTTP 200.
+
+## 2026-12-21 P0 épület-az-úton + cockpit (László telefonos screenshot)
+- Épület-guard APEX-P0BLD (?nop0bld=1): forgatott alaprajz mérve a középvonal
+  minden szakaszához, zóna = fél pályaszélesség + kifutó + 2 m, sértésnél
+  kifelé tolás/eldobás. Audit 31 pálya előtt: 15 319 asset, 885 zóna-sértés,
+  826 blokkoló, 141 úttesten. Monaco hotel:NORDWALD középvonal dist=0 volt
+  (túloldali szakasz futott át rajta). After 8 pálya: Monaco 34/30/2 -> 4/1/0,
+  Neon/Interlagos/Singapore/Hungaroring -> 0/0/0, Suzuka 4/2/1, Las Vegas
+  4/4/2, Qiddiya 50/6/2 (szikla/felüljáró kivételek). Kill bitre eredeti.
+- Cockpit APEX-P0COCK (?nop0cock=1): független rig kormány+kéz+élő dash+
+  tükör, formula halo+orr, zárt autó A-oszlop/tetőkeret/motorháztető.
+  Gyökérokok: kamera-Y dupla hozzáadás (local.y add után) 2 m-rel emelte a
+  kamerát; mobil cockpitMerged/steer bake takarta a kilátást; builtinre nem
+  volt clipping; régi overlay duplázott. Mind javítva, probe screenshot
+  GT3 + formula cockpitban kormány/dash/A-oszlop/halo látszik, kilátás szabad.
+- QA: konzolhiba/pageerror/failed 0/0/0, draw 142-465, renderelt tri
+  448k-1,17M/frame mobil/low, heap ~30 MB. Forrás-játékosautó 935 036 tri
+  (cél >=2M) külön. Pontozás nem változott érdemben: ~20-27/60, kapu 42,
+  NEM cinematic kész. László telefonos elfogadása hátravan.
