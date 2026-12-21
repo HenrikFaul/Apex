@@ -1,5 +1,15 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-21 — CROWDSEG crowd 2. mobil tier (tri −19%/fő)
+- APEX-ITER-CROWDSEG (mobil/low): fej 6×4=36→5×3=20 tri,
+  kar 5→4 szegmens, sapka/haj kupola 6→5 tri; ülő 114→92,
+  álló 118→96 tri/fő. Desktop/high változatlan.
+  Kill ?nocrowdseg=1.
+- Screenshot-kapu Hungaroring/Miami/Singapore
+  előtte/utána/kill, konzolhiba 0; renderelt tri azonos
+  pool mellett −83 974 / −59 554, Singapore azonos poolú
+  after/kill −28 358, kill Hungaroringon bitre before.
+
 ## 2026-12-21 — SMALLCELL 2–3 chunkos kis rendszerek egy bucketben
 - APEX-ITER-SMALLCELL (mobil/low): az instCombine list<4
   rendszerei is összevonódnak, csak egy-bucket esetben

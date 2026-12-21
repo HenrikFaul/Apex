@@ -4324,3 +4324,55 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   HTTP 200, éles build-id egyezik, VEGSEG az éles game
   chunkokban jelen (6 találat).
   GitHub HenrikFaul/Apex push: 028011d995e8.
+
+## Iteráció 2026-12-21 19:12 CET — CROWDSEG (kapu 4./6. pont / tri)
+- Diagnózis: teljes instanced-probe (iter-allprobe.log) szerint a
+  crowdPersons a legnagyobb közös tétel mindhárom tesztpályán:
+  114 tri/fő ülő, 118 álló, látható tri rajtrács low+mobil
+  Hungaroring 291 156 (2 554 fő), Miami 144 552 + 21 594 álló,
+  Singapore 73 758. A CROWDGEO tier után is fej 36 tri (6×4 gömb),
+  kar 10 tri/kar (5 szegmens), sapka+haj kupola 6+6 tri maradt.
+- Javítás (közös crowd-rendszer, csak mobil/low, desktop/high és
+  ?nocrowdgeo=1 legacy változatlan): APEX-ITER-CROWDSEG — fej
+  5×3 = 20 tri, kar 4 szegmens = 8 tri/kar, kupola 5 tri.
+  Ülő 114→92, álló 118→96 tri/fő (−19%). Kill: ?nocrowdseg=1.
+  Patch: hidden_files/iter-crowdseg-apply.py, node --check a fő
+  scriptre SYNTAX_OK (a 0. blokk importmap JSON).
+- Teszt: screenshot-kapu rajtrácsról 640×360 low+mobil
+  Hungaroring (zöld) / Miami (városi) / Singapore (éjszakai)
+  before/after/kill: iter-grid-crowdseg-{before,after,kill}-*.png.
+  Konzolhiba/pageerror/failedReq 0/0/0 minden futásban.
+  Renderelt tri azonos AI-pool mellett Hungaroring
+  1 645 089→1 561 115 (−83 974, −5,1%), Miami
+  2 077 669→2 018 115 (−59 554, −2,9%); draw 311→311 / 389→389.
+  Singapore headline AI-pool szórás miatt before-ral nem
+  összevethető; azonos poolú after/kill párban renderelt
+  1 719 369 vs 1 747 727 (−28 358), látható tri különbség
+  14 234 = 647 látható fő × 22 tri pontosan. Kill Hungaroringon
+  bitre a before-számokat adja (311 / 1 645 089 / census
+  1 989 555). ChangedPx after-vs-before 0,83% / 0,0% (Miami
+  pixelazonos) / 4,2% (pool-szórás).
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census
+  (low+mobil, rajtrács, after) Hungaroring 1 877 597 /
+  Miami 2 456 520 / Singapore 2 358 783 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta; a census
+  csökkenése a mobil LOD-tier, nem a forráskönyvtáré).
+  Renderelt tri/frame + draw (after): 1 561 115/311,
+  2 018 115/389, 1 719 369/343 (pool-függő). Draw továbbra is
+  300 felett, legnagyobb tételek: merged_0 AI-bucket
+  (43 Miami / 42–69 Singapore pool-függően), trees 58 draw /
+  466k tri Hungaroringon, (unnamed) env 48–53.
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék 7,7,
+  anyagok 7,4, mezőny/kamera 6,8, HUD 8,0,
+  geometria-sűrűség 4. Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) —
+  forrás-autó 935k vs ≥2M cél; renderelt oldalon a merged_0
+  AI-bucket draw/tri-terhelése és a trees 466k tri / 58 draw
+  Hungaroringon.
+- Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_73DXRzRUvAgrT5Dgj3dpmFWDo2Q1, build
+  8ed57ea67f99, apex-alpha.vercel.app index/style.css/
+  game.js.gz/game8.js.gz/assets/chunks/manifest.json
+  HTTP 200, éles build-id egyezik, CROWDSEG az éles game.js.gz
+  chunkban jelen (9 találat).
