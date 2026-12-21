@@ -1339,6 +1339,48 @@ body.lowq #hud .hudbox{
   body.hudc4 #bcstrip{width:150px}
   body.hudc4 #banner{width:min(260px,40vw)}
 }
+
+/* APEX-ITER-HUDC6: kis viewport HUD-takaras tovabb csokkentve.
+   640x360 rajtrács-meres (HUDC5 utan): panelek a kepernyo
+   29,6% (Hungaroring/Miami) ill. 33,9%-at (Singapore, bannerrel)
+   fedtek; legnagyobb elemek: prox 270x46, bc-battle 262x23,
+   banner 256x38, bc-lower 240x38, tower 118x111, speedbox
+   132x87. HUDC6 az atmeneti elemeket (prox/battle/banner/
+   lower-third) es a torony/sebesseg/pozicio/radio/minimap
+   panelt kompaktabbá teszi csak kis viewporton; informacio
+   nem tunik el, desktop erintetlen. Kill: ?nohudc6=1 */
+@media(max-width:820px),(max-height:480px){
+  body.hudc6 #hud{--pos-w:108px;--tower-w:108px}
+  body.hudc6 #posbox{width:118px;padding:2px 6px}
+  body.hudc6 #posbox .big{font-size:14px}
+  body.hudc6 #tower{width:108px;top:56px;font-size:7.5px;line-height:1.05}
+  body.hudc6 #tower .thead{font-size:8px;padding:1px 5px;margin-bottom:1px}
+  body.hudc6 #tower .trow{padding:0 4px;gap:2px;
+    grid-template-columns:15px 3px minmax(0,1fr) auto auto}
+  body.hudc6 #tower .tbar2{height:9px}
+  body.hudc6 #tower .chip{width:10px;height:10px;line-height:9px;font-size:7px}
+  body.hudc6 #minimap{width:68px;padding:2px 2px 1px}
+  body.hudc6 #map{width:60px;height:38px}
+  body.hudc6 #radio{width:104px;max-height:38px;font-size:8px;
+    line-height:1.15;padding:2px 5px}
+  body.hudc6 #speedbox{width:118px;padding:2px 5px}
+  body.hudc6 #speed{font-size:19px}
+  body.hudc6 #gear{font-size:14px}
+  body.hudc6 #bcstrip{width:136px}
+  body.hudc6 #banner{width:min(220px,34vw);font-size:9.5px;
+    line-height:1.15;padding:3px 6px}
+  body.hudc6 #bc-battle{max-width:min(200px,32vw);font-size:8.5px;
+    padding:2px 6px 3px;overflow:hidden;text-overflow:ellipsis}
+  body.hudc6 #bc-lower{max-width:min(190px,30vw)}
+  body.hudc6 #bc-lower .bc2-chip{padding:0 6px;font-size:8px}
+  body.hudc6 #bc-lower .bc2-ltxt{padding:3px 8px 3px 6px}
+  body.hudc6 #bc-lower .bc2-ltxt b{font-size:10px}
+  body.hudc6 #bc-lower .bc2-ltxt small{font-size:8.5px}
+  body.hudc6 #prox{gap:26vw;font-size:22px;top:60%}
+  body.hudc6 #radio b{font-size:8px;letter-spacing:.02em}
+  body.hudc6 #speedbox .flags{font-size:7px;gap:2px}
+  body.hudc6 #speedbox .flag{padding:1px 3px}
+}
 </style>
 </head>
 <body>
@@ -4734,6 +4776,7 @@ window.__apexP0Perf=P0PERF;
 if(P0PERF&&IS_MOBILE){cfg.quality="low";
   if(document.body)document.body.classList.add("lowq");}
 try{if(!new URLSearchParams(location.search).get("nohudc4")&&document.body)document.body.classList.add("hudc4");}catch(e){} /* APEX-ITER-HUDC4 */
+try{if(!new URLSearchParams(location.search).get("nohudc6")&&document.body)document.body.classList.add("hudc6");}catch(e){} /* APEX-ITER-HUDC6 */
 const renderer=new THREE.WebGLRenderer({antialias:!IS_MOBILE,powerPreference:IS_MOBILE?"low-power":"high-performance"}); /* P0: mobil MSAA ki, canvas-MSAA sem fizetendő */
 renderer.setClearColor(0x101722,1); /* fekete jelenet ellen: sosem tiszta fekete clear */
 renderer.domElement.addEventListener("webglcontextlost",e=>{e.preventDefault();window.__apexContextLost=true;console.warn("APEX WebGL context lost — render szünetel");const _t=document.getElementById("toast");if(_t){_t.textContent="Grafikus kontextus elveszett, helyreállítás…";_t.style.display="block";}});

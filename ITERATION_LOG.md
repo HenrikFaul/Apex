@@ -3582,3 +3582,47 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   de5f4a181f53, apex-alpha.vercel.app index/style/game.js.gz/
   game8.js.gz/manifest HTTP 200, éles build-id egyezik.
   GitHub HenrikFaul/Apex push: 8ec82337602c.
+
+## Iteráció 2026-12-21 10:27 CET — HUDC6: kis viewport HUD-fedése (kapu 5. pont)
+- Diagnózis: 640×360 rajtrácson a HUD-panelek (vignette nélkül)
+  a képernyő 29,6%-át (Hungaroring/Miami), bannerrel 33,9%-át
+  (Singapore) fedték HUDC5 után is. Legnagyobb elemek: prox
+  270×46, bc-battle 262×23, banner 256×38, bc-lower 240×38,
+  tower 118×111, speedbox 132×87 — a mezőny/kamera látványát
+  takarták telefonos fekvő nézetben.
+- Javítás (közös rendszer, csak <=820px széles vagy <=480px
+  magas viewport, desktop érintetlen): APEX-ITER-HUDC6 —
+  átmeneti elemek kompaktálva (prox 200×30, bc-battle 200×19
+  ellipsis-szel, banner 218×30, bc-lower 190×30), tower
+  108×99, speedbox 118×84, posbox 118, radio 104×38, minimap
+  68×56, bcstrip 136. Információ nem tűnik el; rádiócím és
+  NITRO-flag vágása külön javítva. Kill: ?nohudc6=1.
+  Patch: hidden_files/iter-hudc6-apply.py.
+- Teszt: screenshot-kapu rajtrácsról 640×360 low+mobil
+  Hungaroring (zöld) / Miami (városi) / Singapore (éjszakai)
+  előtte/utána/kill: iter-grid-hudc6-{before,after2,kill}-*.png,
+  iter-hudc6-compare-*.png. Konzolhiba/pageerror/failedReq
+  0/0/0 minden futásban. HUD-fedése 29,6%→21,9% / 29,6%→21,9% /
+  33,9%→24,7%. Kill-futás pontosan a before-fedést adta vissza
+  (29,6/29,6/33,9%), render-számok after/kill azonosak.
+  ChangedPx 14,33%/18,10%/16,61% (HUD-átrendeződés; Miami
+  AI-poolja before/after eltért, after/kill azonos pool).
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census
+  (low+mobil, rajtrács) Hungaroring 2 280 303 / Miami
+  2 871 886 / Singapore 2 661 272 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (after): 982 369/239,
+  2 138 000/324, 1 690 413/401 (Miami/Singapore draw továbbra
+  is 300 felett, pool-szórás).
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék 7,7,
+  anyagok 7,4, mezőny/kamera 6,8, HUD 7,8→8,0,
+  geometria-sűrűség 4. Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) —
+  McLaren LOD 210k tri/AI decimálás, Miami/Singapore rajtrács
+  draw 300 felett.
+- Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_Eyk8U9q3vFUw1NcSgL1wKMiNCBev, build
+  54791d3a7e3e, apex-alpha.vercel.app index/style/game.js.gz/
+  game8.js.gz/manifest HTTP 200, éles build-id egyezik,
+  style.css-ben HUDC6 jelen.

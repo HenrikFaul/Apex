@@ -1066,3 +1066,13 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána/kill,
   konzolhiba 0; Miami azonos poolnál tri/census változatlan,
   draw +6.
+
+## 2026-12-21 APEX-ITER-HUDC6
+- Kis viewport (<=820px / <=480px magas) HUD-fedése csökkentve:
+  640×360 rajtrácson 29,6%→21,9% (Hungaroring/Miami),
+  33,9%→24,7% (Singapore). Átmeneti elemek (prox/battle/
+  banner/lower-third) és tower/speedbox/posbox/radio/minimap
+  kompaktabbak, információvesztés nélkül, desktop érintetlen.
+  Kill ?nohudc6=1.
+- Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána/kill,
+  konzolhiba 0; kill pontosan a before-fedést adja vissza.
