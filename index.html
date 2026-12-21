@@ -1317,6 +1317,28 @@ body.lowq #hud .hudbox{
   body.hudc4 #banner{width:min(300px,40vw);font-size:10px}
   body.hudc4 #count{font-size:clamp(64px,14vw,150px)}
 }
+
+/* APEX-ITER-HUDC5: kis viewport (<=820px szeles vagy <=480px magas)
+   HUD-takaras tovabb csokkentve: 640x360-on a panelek a kepernyo
+   25,3%-at fedtek (Singapore atmeneti banner/prox elemekkel 37,6%).
+   Torony/sebesseg/minimap/radio/lower-third kompaktabb, a kozep es
+   az auto koruli ter szabadabb; desktop erintetlen.
+   Kill: ?nohudc4=1 (a hudc4 osztalyt kapcsolja ki). */
+@media(max-width:820px),(max-height:480px){
+  body.hudc4 #hud{--pos-w:118px;--tower-w:118px}
+  body.hudc4 #posbox{width:128px;padding:3px 6px}
+  body.hudc4 #posbox .big{font-size:15px}
+  body.hudc4 #tower{width:118px;top:62px;font-size:8px;line-height:1.08}
+  body.hudc4 #minimap{width:74px;padding:2px 2px 1px}
+  body.hudc4 #map{width:66px;height:42px}
+  body.hudc4 #radio{width:116px;max-height:42px;font-size:8.5px;line-height:1.2;padding:3px 6px}
+  body.hudc4 #bc-lower{max-width:min(240px,38vw)}
+  body.hudc4 #speedbox{width:132px;padding:3px 6px}
+  body.hudc4 #speed{font-size:21px}
+  body.hudc4 #gear{font-size:15px}
+  body.hudc4 #bcstrip{width:150px}
+  body.hudc4 #banner{width:min(260px,40vw)}
+}
 </style>
 </head>
 <body>

@@ -3098,3 +3098,41 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   pályaszalagok védettek); Miami draw pool-függően újra 300
   fölé mehet.
 - Godot ág nem változott, újraexport nem kellett.
+
+## Iteráció 2026-12-21 01:xx CET — kis viewport HUD-takarás (kapu 5. pont)
+- Diagnózis (mobil mód, 640×360 low, pixelRatio 1): a HUD-panelek
+  (posbox+tower+radio+minimap+speedbox+bcstrip+bc-lower) a képernyő
+  25,3%-át fedték mindhárom tesztpályán; Singapore-on átmeneti
+  banner/prox/battle elemekkel 37,6%. László P0 panasza a
+  használhatatlan felület telefonon.
+- Javítás (közös rendszer, minden pálya, CSS-only):
+  APEX-ITER-HUDC5 — ≤820px széles vagy ≤480px magas viewporton
+  torony 128→118px, sebességpanel 148→132px, minimap 84→74px,
+  rádió 128→116px, lower-third max 279→240px, posbox 140→128px,
+  bcstrip 172→150px. Desktop érintetlen. Kill: ?nohudc4=1.
+  Patch: hidden_files/iter-hudc5-apply.py.
+- Teszt: screenshot-kapu mobil módban Hungaroring (zöld) / Miami
+  (városi) / Singapore (éjszakai) előtte/utána:
+  iter-mobshadow-{before,after}-*.png, iter-hudc5-compare-*.png.
+  Konzolhiba/pageerror/failedReq 0/0/0. HUD-fedettség
+  25,3%→21,9% (Hungaroring/Miami), Singapore 37,6%→34,1%
+  (átmeneti elemekkel). Azonos census/kamera mellett draw és
+  renderelt tri változatlan mindhárom pályán.
+- Geometria (külön jelentve, HUD-kör, forrásgeometria
+  változatlan): forrás-asset — játékosautó 935 036 tri (cél
+  ≥2M/autó, ~2,1× hiány); jelenet-census (low+mobil, after)
+  Hungaroring 2 547 251 / Miami 1 752 102 / Singapore 1 569 331
+  tri (cél milliárdos forrás-assetkönyvtár — nagyságrendekkel
+  alatta). Renderelt tri/frame + draw (low+mobil, 640×360,
+  pixelRatio 1, after): 1 104 467/242, 1 321 413/298,
+  830 891/274. Árnyék-pass census 147 528 tri / 24 caster
+  (harnessban LOD-kapu előtti állapot; éles loopban a kapu
+  0,25 s-on belül csak a legközelebbi AI-t engedi castolni).
+- Őszinte pontozás (10-es): növényzet 7, fény/árnyék 7,5,
+  anyagok 7,2, mezőny/kamera 6,5, HUD 7,5→7,8,
+  geometria-sűrűség 4. Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) és a
+  mobil render-terhelés (Miami 298 draw / 1,32M tri low+mobilon;
+  bldgTrim ~152k látható tri, Hungaroring trees 477k látható
+  tri) — távolsági instance-vágás a következő jelölt.
+- Godot ág nem változott, újraexport nem kellett.

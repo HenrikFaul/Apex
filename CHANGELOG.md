@@ -1,5 +1,19 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-21 — Kis viewport HUD-takarás csökkentése
+
+- APEX-ITER-HUDC5 (CSS-only, minden pálya): ≤820px széles vagy
+  ≤480px magas viewporton kompaktabb torony (128→118px),
+  sebességpanel (148→132px), minimap (84→74px), rádió
+  (128→116px), lower-third (max 279→240px), posbox (140→128px),
+  bcstrip (172→150px). Desktop érintetlen. Kill: ?nohudc4=1.
+- Teszt: screenshot mobil módban Hungaroring/Miami/Singapore
+  előtte/utána, konzolhiba 0. HUD-fedettség 640×360-on
+  25,3%→21,9% (Singapore átmeneti elemekkel 37,6%→34,1%),
+  draw/renderelt tri változatlan: 242/1 104 467,
+  298/1 321 413, 274/830 891. Forrás-census külön:
+  2 547 251 / 1 752 102 / 1 569 331 tri.
+
 ## 2026-12-21 — Rajt-/pit-komplexum draw-vágás low/mobilon
 
 - APEX-ITER-STARTDRAW: pit-hall és irányítótorony-kabin
