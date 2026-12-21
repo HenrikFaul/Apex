@@ -3909,3 +3909,51 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   game8.js.gz/assets/chunks/manifest.json HTTP 200, éles build-id
   egyezik, TRIMCELL az éles game6 chunkban jelen.
   GitHub HenrikFaul/Apex push: 2ff13db9995e.
+
+## Iteráció 2026-12-21 14:34 CET — CORNICECELL (kapu 6. pont / draw)
+- Diagnózis: a TRIMCELL után Miami cornice rendszerek maradtak
+  chunkolva (32 tri/példány, a ≤24 küszöbön kívül): rajtrácson
+  cornice 3 + cornice#it 4 látható draw / 60 384 tri. Új
+  instCombine detail-probe mérte: rendszer-tri csak 40 512 /
+  34 176 (≤65k plafon alatt). Első lépcső 900 m cella nem hatott
+  (4-4 cella, cornice#it a ≥75% kapun elbukott, headline
+  bitre azonos — őszintén mérve, after/after2 log).
+- Javítás (közös rendszer, mobil/low, desktop érintetlen):
+  APEX-ITER-CORNICECELL — TRIMCELL egy-bucket kiterjesztve
+  ≤36 tri/példányra változatlan ≤65k rendszer-tri plafonnal;
+  65–130k rendszerre 900 m cella. Kill: ?nocornicecell=1.
+  Patch: hidden_files/iter-cornicecell-apply.py. Mellékhiba:
+  a detail-probe első változata szintaxishibát vitt be
+  (names:{}},detail), a QA betöltés elakadt; node --check
+  kapuval javítva, utána SYNTAX_OK.
+- Teszt: screenshot-kapu rajtrácsról 640×360 low+mobil
+  Hungaroring (zöld) / Miami (városi) / Singapore (éjszakai)
+  előtte/utána/kill: iter-grid-cornicecell-{before,after3,kill}-*.png,
+  iter-cornicecell-compare-*.png. Konzolhiba/pageerror/failedReq
+  0/0/0 minden futásban. Azonos census (Miami 2 194 403,
+  Singapore 2 671 285) mellett draw 238→238 / 312→305 (−7) /
+  290→290, visDraws 198/204→199/216, renderelt tri bitre
+  azonos: 982 779 / 1 915 193 / 1 788 848. Miami instCombine
+  38→6 mesh (cornice −5, cornice#it −4). Kill-futás pontosan
+  a before-számokat adta vissza (238/312/290). ChangedPx
+  1,66%/3,41%/8,26% — AI-pool + HUD-banner időzítés, jelenet
+  vizuálisan azonos (compare-képeken ellenőrizve).
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census
+  (low+mobil, rajtrács) Hungaroring 2 280 303 / Miami
+  2 194 403 / Singapore 2 671 285 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (after): 982 779/238,
+  1 915 193/305, 1 788 848/290. Miami/Singapore draw a
+  300-as cél körül/felett pool-függően (Miami ebben a
+  poolban 305, Singapore 290).
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék 7,7,
+  anyagok 7,4, mezőny/kamera 6,8, HUD 8,0,
+  geometria-sűrűség 4. Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) —
+  forrás-autó 935k vs ≥2M cél; draw-ban az AI-autó merged
+  bucketek (merged_0 34 Miami / 43 Singapore) és a palm
+  rendszerek (detail-probe: palmFronds/Fronds2/RowFronds/
+  Nuts mind a ≥75% kapun buknak, 54–120 tri/példány)
+  maradtak.
+- Godot ág nem változott, újraexport nem kellett.

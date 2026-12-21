@@ -1,5 +1,17 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-21 — CORNICECELL cornice egy-bucket (Miami draw −7)
+- APEX-ITER-CORNICECELL (mobil/low): TRIMCELL egy-bucket
+  ≤36 tri/példányig kiterjesztve, változatlan ≤65k
+  rendszer-tri plafonnal (Miami cornice 40 512 + cornice#it
+  34 176 tri rendszer); 65–130k rendszerre 900 m cella.
+  instCombine detail-probe (név/list/triPer/sysTri/cell/cells).
+  Kill ?nocornicecell=1, desktop érintetlen.
+- Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána/kill,
+  konzolhiba 0; azonos census mellett draw 238/312→305/290,
+  renderelt tri bitre azonos, kill pontosan a before-számokat
+  adja vissza.
+
 ## 2026-12-21 — TRIMCELL bldgTrim egy-bucket (draw-csökkentés)
 
 - APEX-ITER-TRIMCELL (mobil/low): ≤24 tri/példány és ≤65k
