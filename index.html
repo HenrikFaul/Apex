@@ -29383,12 +29383,21 @@ function apexInstCombine(){
   if(/[?&]noinstcombine=1/.test((typeof location!=="undefined"&&
     location.search)||""))return st;
   st.active=true;
+  /* APEX-ITER-COLORCELL: az instCombine eddig kizarta az
+     instanceColor-os rendszereket (o.instanceColor), igy pl. a
+     Hungaroring trees rendszere (rajtracson 34 lathato mesh /
+     266048 tri) sosem chunkolodott ujra. Szinek peldanyonkent
+     masolva, matrixok bitre azonosak, csak a culling-granularitas
+     valtozik. Kill: ?nocolorcell=1. */
+  const _colorCell=!/nocolorcell=1/.test(
+    (typeof location!=="undefined"&&location.search)||"");
   envGroup.updateMatrixWorld(true);
   const invEnv=new THREE.Matrix4().copy(envGroup.matrixWorld).invert();
   const groups=new Map();
   for(const o of [...envGroup.children]){
-    if(!o.isInstancedMesh||!o.visible||!o.name||o.instanceColor||
-       !o.geometry||!o.geometry.attributes.position)continue;
+    if(!o.isInstancedMesh||!o.visible||!o.name||
+       (o.instanceColor&&!_colorCell)||
+       !o.geometry||!o.geometry.attributes.position)continue; /* APEX-ITER-COLORCELL */
     const ud=o.userData||{};
     if(ud.densityScatter||ud.noMerge)continue;
     const mats=Array.isArray(o.material)?o.material:[o.material];
@@ -29399,7 +29408,7 @@ function apexInstCombine(){
       (g.groups?g.groups.map(x=>x.count+":"+x.materialIndex).join(","):"");
     const key=[o.name,mats.map(m=>m.uuid).join(","),geoSig,
       o.castShadow?1:0,o.receiveShadow?1:0,o.renderOrder,
-      ud.maxDist||0,ud.sysKey||""].join("#");
+      ud.maxDist||0,ud.sysKey||"",o.instanceColor?1:0].join("#"); /* APEX-ITER-COLORCELL */
     if(!groups.has(key))groups.set(key,[]);
     groups.get(key).push(o);
   }
@@ -29450,10 +29459,12 @@ function apexInstCombine(){
     const _palmCell=!/nopalmcell=1/.test(
       (typeof location!=="undefined"&&location.search)||"")&&
       /^palm/.test(first.name||"");
+    const _isColor=!!(_colorCell&&first.instanceColor); /* APEX-ITER-COLORCELL */
     const CELL=(_sysTri<=20000||
       (_trimCell&&_sysTri<=65000&&
        (_triPer<=24||(_corniceCell&&_triPer<=36))))?1e9:
       (_palmCell&&_triPer<=120&&_sysTri<=130000)?900:
+      (_isColor&&_triPer<=160)?900:
       (_corniceCell&&_triPer<=40&&_sysTri<=130000)?900:
       Math.max(360,Math.min(620,medR*2.0));
     const cells=new Map();let total=0;
@@ -29467,29 +29478,35 @@ function apexInstCombine(){
            ezert marad a 900 m cella. */
         const k=CELL>1e8?"all":Math.floor(v.x/CELL)+":"+Math.floor(v.z/CELL); /* APEX-ITER-TRIMCELL */
         if(!cells.has(k))cells.set(k,[]);
-        cells.get(k).push(m4.clone());total++;
+        let _c=null; /* APEX-ITER-COLORCELL */
+        if(_isColor&&o.instanceColor){_c=new THREE.Color();
+          o.getColorAt(i,_c);}
+        cells.get(k).push({m:m4.clone(),c:_c});total++;
       }
     }
     st.detail.push({name:first.name,list:list.length,triPer:_triPer,
       sysTri:_sysTri,cell:CELL>1e8?"all":CELL,cells:cells.size,
       inst:total}); /* APEX-ITER-CORNICECELL */
-    if(!total||cells.size>=(_palmCell?list.length:
-      list.length*0.75)){st.skipped++;continue;} /* APEX-ITER-PALMCELL */
+    if(!total||cells.size>=((_palmCell||_isColor)?list.length:
+      list.length*0.75)){st.skipped++;continue;} /* APEX-ITER-PALMCELL+COLORCELL */
     let made=0;
     for(const mats4 of cells.values()){
       let cx=0,cy=0,cz=0;
-      for(const mm of mats4){v.setFromMatrixPosition(mm);
+      for(const _e of mats4){v.setFromMatrixPosition(_e.m);
         cx+=v.x;cy+=v.y;cz+=v.z;}
       cx/=mats4.length;cy/=mats4.length;cz/=mats4.length;
       let r=0;
-      for(const mm of mats4){v.setFromMatrixPosition(mm);
+      for(const _e of mats4){v.setFromMatrixPosition(_e.m);
         const d=Math.hypot(v.x-cx,v.y-cy,v.z-cz);if(d>r)r=d;}
       const geo=first.geometry.clone();
       geo.boundingSphere=new THREE.Sphere(
         new THREE.Vector3(cx,cy,cz),r+16);
       const m=new THREE.InstancedMesh(geo,first.material,mats4.length);
-      mats4.forEach((mm,i)=>m.setMatrixAt(i,mm));
+      mats4.forEach((_e,i)=>{m.setMatrixAt(i,_e.m);
+        if(_e.c)m.setColorAt(i,_e.c);}); /* APEX-ITER-COLORCELL */
       m.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+      if(m.instanceColor){m.instanceColor.setUsage(
+        THREE.StaticDrawUsage);m.instanceColor.needsUpdate=true;}
       m.name=first.name;m.castShadow=first.castShadow;
       m.receiveShadow=first.receiveShadow;
       m.renderOrder=first.renderOrder;m.frustumCulled=true;
