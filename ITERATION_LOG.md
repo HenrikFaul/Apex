@@ -3772,3 +3772,51 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   game8.js.gz/manifest HTTP 200, éles build-id egyezik,
   MERGEBUDGET az éles game6 chunkban jelen.
   GitHub HenrikFaul/Apex push: 22a1f41a11c7.
+
+## Iteráció 2026-12-21 12:55 CET — INSTCOMBINE + DRIFT kompakt (kapu 6. pont / draw + HUD)
+- Diagnózis: Miami/Singapore rajtrács draw 357/342 (640×360 low+mobil),
+  cél <300. Draw-probe (onAfterRender + shadow-különbség): árnyékpassz
+  csak +3 draw/+33k tri, a többlet főpassz. Azonos nevű/anyagú
+  instanced rendszerek (bldgTrim:*) több chunkedInst-hívásból,
+  hívásanként chunkolva épülnek; neonBladesV/shopBands variánsonként
+  saját textúrát használ, atlasz nélkül nem vonható össze.
+  A 124×56-os DRIFT gomb 640×360-on takarta a rádiót.
+- Javítás (közös rendszer, mobil/low, desktop nem-low érintetlen):
+  APEX-ITER-INSTCOMBINE — env-építés végén azonos név/anyag/
+  geometria/flag instanced rendszerek példányainak egyben
+  újrachunkolása (densityScatter/instanceColor kizárva), csak
+  ≥25% draw-megtakarításnál; kill ?noinstcombine=1. V1 ugyanakkora
+  cellával groups=0-t adott (őszintén mérve, a 331-es Miami draw
+  pool-szórás volt), INSTCOMBINE2: ≤20k tri rendszer egy bucket,
+  közepesekre nagyobb cella (360–620 m). DRIFT gomb ≤820px széles
+  vagy ≤480px magas viewporton kompakt (96×42, felirat nélkül).
+  Patch: hidden_files/iter-instcombine{,2}-apply.py.
+- Teszt: screenshot-kapu rajtrácsról 640×360 low+mobil Hungaroring
+  (zöld) / Miami (városi) / Singapore (éjszakai) előtte/utána/kill:
+  iter-grid-instcombine-{before,after3,kill}-*.png,
+  iter-instcombine-compare-*.png. Konzolhiba/pageerror/failedReq
+  0/0/0 minden futásban. Draw 238→238 / 357→353 (−4) / 342→335 (−7),
+  renderelt tri 982 779 változatlan / 1 915 097→1 915 193 (+96) /
+  1 788 848→1 788 812 (−36). InstCombine stat: Miami 2 csoport
+  13→8 mesh, Singapore 2 csoport 15→9 mesh. Kill-futás pontosan a
+  before-számokat adta vissza (238/357/342). ChangedPx
+  5,49%/4,95%/8,34% — HUD-banner időzítés + DRIFT-gomb mérete,
+  jelenet vizuálisan azonos (compare-képeken ellenőrizve).
+- Geometria (külön jelentve): forrás-asset — játékosautó 935 036 tri
+  (cél ≥2M/autó, ~2,1× hiány); jelenet-census (low+mobil, rajtrács)
+  Hungaroring 2 280 303 / Miami 2 194 403 / Singapore 2 671 285 tri
+  (cél milliárdos forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (after): 982 779/238, 1 915 193/353,
+  1 788 812/335 (Miami/Singapore draw továbbra is 300 felett).
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék 7,7,
+  anyagok 7,4, mezőny/kamera 6,8, HUD 8,0, geometria-sűrűség 4.
+  Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) — forrás-autó
+  935k vs ≥2M cél; Miami/Singapore draw 300 felett, a fennmaradó
+  draw zöme AI-autó merged bucket + saját textúrás signage
+  variánsok (atlasz kell hozzájuk).
+- Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_CtLstQfimYjKRVSsdNRtAZMfF3y8, build
+  1e08a5de0f6f, apex-alpha.vercel.app index/style/game.js.gz/
+  game8.js.gz/manifest HTTP 200, éles build-id egyezik,
+  INSTCOMBINE az éles game6 chunkban és style.css-ben jelen.

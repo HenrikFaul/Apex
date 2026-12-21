@@ -1112,3 +1112,13 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   konzolhiba 0; draw 239→238 / 358→357 / 342→342, renderelt tri
   +410 / 0 / +72; kill pontosan a before-számokat adja vissza,
   Miami pixel-azonos.
+
+## 2026-12-21 APEX-ITER-INSTCOMBINE + DRIFT kompakt
+- Azonos nevű/anyagú instanced env-rendszerek (bldgTrim:*) egyben
+  újrachunkolva mobil/low-on, ≥25% draw-megtakarítási kapuval
+  (kill ?noinstcombine=1); ≤20k tri rendszer egy bucket.
+- DRIFT gomb kis viewporton (≤820×480) kompakt 96×42, nem takarja
+  a rádiót.
+- Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána/kill,
+  konzolhiba 0; draw 238→238 / 357→353 / 342→335, renderelt tri
+  +0/+96/−36; kill pontosan a before-számokat adja vissza.
