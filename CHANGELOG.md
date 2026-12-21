@@ -1240,3 +1240,13 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - Screenshot-kapu Hungaroring/Miami/Singapore
   before/after/kill, konzolhiba 0; azonos census mellett
   draw −6 mindhárom pályán, renderelt tri +6.
+
+## 2026-12-21 APEX-ITER-VEGSEG
+- A NEXT9 tri-tierből kimaradt növényzet-geometriák mobil/low
+  szegmens-tierje: pálmalevél 54→28, fenyőkúp 126→60,
+  kókusz/palmNuts 140/120→80, fa-kontaktkorong 30→18
+  tri/példány (kill ?novegseg=1). Desktop/high változatlan.
+- Screenshot-kapu Hungaroring/Miami/Singapore before/after/kill,
+  konzolhiba 0; renderelt tri −124k/−172k/−78k (−7,0/−7,7/−4,6%),
+  draw 311→311 / 398→389 / 406→399; kill bitre a before-számokat
+  adja, jelenet vizuálisan azonos.

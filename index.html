@@ -4777,6 +4777,17 @@ const RIVALS=[["K. Piastri",0x2a6df4,0xffd400,"NORDWALD"],["L. Moretti",0xd40000
 
 /* ================= Renderer / jelenet ================= */
 const _next9Part=k=>{try{const q=new URLSearchParams(location.search).get("nonext9");if(!q)return true;if(q==="1"||q==="all")return false;return q.split(",").indexOf(k)<0;}catch(e){return true;}};const _next9Low=()=>_next9Part("tri")&&(IS_MOBILE||(typeof cfg!=="undefined"&&cfg.quality==="low")); /* APEX-NEXT9 */
+/* APEX-ITER-VEGSEG: a NEXT9 tri-tierbol kimaradt novenyzet-
+   geometriak mobil/low szegmens-tierje. Merve (rajtracs, low):
+   palmalevel 54 tri/peldany (Miami 4903 lathato peldany =
+   264k tri, Singapore 2118 = 114k), fenyokup 18x3=126 tri
+   (Hungaroring 1938 peldany = 244k tri, a chunkedInst geo-LOD
+   160 tri kuszobe alatt, ezert sosem kapott LOD-ot), kokusz
+   10x8=140, palmNuts 14x10->LOD 120, fa-kontaktkorong 30.
+   Low tier: level 7x2=28, kup 12x2=60, kokusz/nuts 8x6=80,
+   korong 18. Desktop/high valtozatlan. Kill: ?novegseg=1 */
+const _vegSegLow=()=>_next9Low()&&
+  !/[?&]novegseg=1/.test((typeof location!=="undefined"&&location.search)||"");
 const IS_MOBILE=(()=>{try{if(/[?&]mobile=1/.test(location.search))return true; /* APEX-P0NEXT2 QA */return matchMedia("(pointer:coarse)").matches&&navigator.maxTouchPoints>0&&(Math.min(screen.width,screen.height)<1100||/Android|iPhone|iPad/i.test(navigator.userAgent));}catch(e){return false;}})();
 window.__apexMobile=IS_MOBILE;
 /* APEX-P0PERF: kill switch ?nop0perf=1. Mobilon a quality AZONNAL
@@ -9144,7 +9155,7 @@ function palmFrondTex(seed){
   },1,1);
 }
 function palmFrondGeo(wd,ht){
-  const g=new THREE.PlaneGeometry(wd,ht,_next9Low()?9:14,_next9Low()?3:5); /* APEX-NEXT9 frond */
+  const g=new THREE.PlaneGeometry(wd,ht,_vegSegLow()?7:_next9Low()?9:14,_vegSegLow()?2:_next9Low()?3:5); /* APEX-NEXT9 frond APEX-ITER-VEGSEG */
   const fp=g.attributes.position;
   for(let vi=0;vi<fp.count;vi++){
     const fx=fp.getX(vi), fy=fp.getY(vi), t=fx/wd+.5;
@@ -13473,7 +13484,7 @@ function miamiPalmRowsV2(rows){
 
   /* kókuszfürt + száraz szoknya a korona tövében */
   const nuts=new THREE.InstancedMesh(
-    new THREE.SphereGeometry(.30,_next9Low()?10:20,_next9Low()?8:16), /* APEX-NEXT9 kokusz */
+    new THREE.SphereGeometry(.30,_vegSegLow()?8:_next9Low()?10:20,_vegSegLow()?6:_next9Low()?8:16), /* APEX-NEXT9 kokusz APEX-ITER-VEGSEG */
     new THREE.MeshStandardMaterial({color:0x6d8f3a,roughness:.85}),N*3);
   const skirt=new THREE.InstancedMesh(
     new THREE.ConeGeometry(1.15,1.5,10,1,true),
@@ -17631,7 +17642,7 @@ function buildCityDensityPatch(def,kind,dens,night,landmarkAnchors){
     palm2.forEach(t=>{for(let k=0;k<5;k++)nutList.push({
       x:t.x+Math.cos(t.rot+k*2.1)*.34*t.s,y:t.y+6.25*t.s,
       z:t.z+Math.sin(t.rot+k*2.1)*.34*t.s,s:t.s});});
-    chunkedInst(new THREE.SphereGeometry(.17,14,10),
+    chunkedInst(new THREE.SphereGeometry(.17,_vegSegLow()?8:14,_vegSegLow()?6:10), /* APEX-ITER-VEGSEG */
       new THREE.MeshStandardMaterial({color:0x5c4a26,roughness:.9}),nutList,
       (t,j,m)=>{dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,0,0);
         dummy.scale.setScalar(t.s);dummy.updateMatrix();
@@ -28724,7 +28735,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
     foliageMat(leafTex,.97,0,"blob"),blobsMid,blobFill,false);
   inst(jitter(new THREE.IcosahedronGeometry(1,1) /* APEX-U30-VEG11 far */, .46,606), /* APEX-ITER-BLOB */
     foliageMat(leafTex,.97,0,"blob"),blobsFar,blobFill,false);
-  inst(jitter(new THREE.ConeGeometry(1,1,18,3),.2,303), /* APEX-U30-VEG11 */
+  inst(jitter(new THREE.ConeGeometry(1,1,_vegSegLow()?12:18,_vegSegLow()?2:3),.2,303), /* APEX-U30-VEG11 APEX-ITER-VEGSEG */
     foliageMat(needleTex,.97,0,"needle"),pineLayers,blobFill,false);
   inst(jitter(new THREE.IcosahedronGeometry(1,_next9Low()?1:2) /* APEX-NEXT9 blob */,.36,404),
     foliageMat(leafTex,.95,0,"blob"),poplars,blobFill);
@@ -28826,7 +28837,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
     tshList.push({x:sp.x+1.1*sp.s,y:sp.y+.32,z:sp.z+.7*sp.s,rot:sp.rot,sx:R,sy:R*.82});}
   for(const b of bushes)
     tshList.push({x:b.x+.5,y:b.y-.30,z:b.z+.3,rot:b.rot,sx:b.sx*1.5,sy:b.sx*1.25});
-  chunkedInst(new THREE.CircleGeometry(1,30),
+  chunkedInst(new THREE.CircleGeometry(1,_vegSegLow()?18:30), /* APEX-ITER-VEGSEG */
     VB.contactShadowMaterial(), /* APEX-U30-VEG11 */
     tshList,(c,i,m)=>{dummy.position.set(c.x,c.y,c.z);
       dummy.rotation.set(-Math.PI/2,0,c.rot);dummy.scale.set(c.sx,c.sy,1);

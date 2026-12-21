@@ -4272,3 +4272,54 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   HTTP 200, éles build-id egyezik, PITBOX az éles game6
   chunkban jelen (1 találat).
   GitHub HenrikFaul/Apex push: 309fc652867e.
+
+## Iteráció 2026-12-21 17:24 CET — VEGSEG (kapu 1./6. pont / tri)
+- Diagnózis: a NEXT9 tri-tierből kimaradt növényzet-geometriák
+  mobil/low-on is teljes szegmensszámmal rajzolódtak:
+  pálmalevél 54 tri/példány (Miami rajtrács 4 903 látható
+  példány = 264k tri, Singapore 2 118 = 114k), fenyőkúp
+  18×3 = 126 tri (Hungaroring 1 938 példány = 244k tri; a
+  chunkedInst geo-LOD 160 tri küszöbe alatt, ezért sosem
+  kapott LOD-ot), kókusz 10×8 = 140, palmNuts 14×10 → LOD
+  120, fa-kontaktkorong 30 tri/példány.
+- Javítás (közös növényzet-rendszer, csak mobil/low, desktop/
+  high változatlan): APEX-ITER-VEGSEG — levél 7×2 = 28,
+  fenyőkúp 12×2 = 60, kókusz/nuts 8×6 = 80, kontaktkorong
+  18 szegmens. Kill: ?novegseg=1. Patch:
+  hidden_files/iter-vegseg-apply.py, node --check SYNTAX_OK.
+- Teszt: screenshot-kapu rajtrácsról 640×360 low+mobil
+  Hungaroring (zöld) / Miami (városi) / Singapore (éjszakai)
+  before/after/kill: iter-grid-vegseg-{before,after,kill}-*.png.
+  Konzolhiba/pageerror/failedReq 0/0/0 minden futásban.
+  Renderelt tri 1 769 407→1 645 089 (−124 318, −7,0%) /
+  2 250 007→2 077 669 (−172 338, −7,7%) /
+  1 690 739→1 613 067 (−77 672, −4,6%); draw 311→311 /
+  398→389 / 406→399 (instCombine cella-küszöb mellékhatás).
+  Trees látható tri Hungaroringon 594 108→466 200.
+  Kill mindhárom pályán bitre a before-számokat adja.
+  ChangedPx 0,15%/1,82%/2,34% — HUD-banner/rádió időzítés,
+  jelenet vizuálisan azonos.
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census
+  (low+mobil, rajtrács, after) Hungaroring 1 989 555 /
+  Miami 2 516 074 / Singapore 2 404 848 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta; a census
+  csökkenése a mobil LOD-tier, nem a forráskönyvtáré).
+  Renderelt tri/frame + draw (after): 1 645 089/311,
+  2 077 669/389, 1 613 067/399. Draw továbbra is 300 felett,
+  legnagyobb tételek: merged_0 AI-bucket (43 Miami /
+  69 Singapore), trees 58 draw / 466k tri Hungaroringon,
+  (unnamed) env 48–53.
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék 7,7,
+  anyagok 7,4, mezőny/kamera 6,8, HUD 8,0,
+  geometria-sűrűség 4. Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) —
+  forrás-autó 935k vs ≥2M cél; renderelt oldalon a
+  merged_0 AI-bucket draw/tri-terhelése és a trees
+  466k tri / 58 draw Hungaroringon.
+- Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_B69X7AABzxh6UNaXmYLdEK8zD1uH, build
+  a52524256382, apex-alpha.vercel.app index/style.css/
+  game.js.gz/game8.js.gz/assets/chunks/manifest.json
+  HTTP 200, éles build-id egyezik, VEGSEG az éles game
+  chunkokban jelen (6 találat).
