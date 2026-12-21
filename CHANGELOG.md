@@ -1260,3 +1260,8 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   konzolhiba 0; renderelt tri −124k/−172k/−78k (−7,0/−7,7/−4,6%),
   draw 311→311 / 398→389 / 406→399; kill bitre a before-számokat
   adja, jelenet vizuálisan azonos.
+
+## 2026-12-21 REF10
+- Singapore/Qiddiya/Henris-neon/Alpen-tram/drive/GT3/Budapest/
+  esős-cockpit/rajtjelenet/garázs patchek, kill switchekkel.
+  Részletek ITERATION_LOG.md REF10 bejegyzés.

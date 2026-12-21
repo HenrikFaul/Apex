@@ -4377,3 +4377,68 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   HTTP 200, éles build-id egyezik, CROWDSEG az éles game.js.gz
   chunkban jelen (9 találat).
   GitHub HenrikFaul/Apex push: e0ab66fc229d.
+
+## Zárás 2026-12-21 20:58 CET — 3 napos perzisztens kör vége
+- A 3 napos, kérdezés nélküli iterációs kör lejárt; az
+  apex-persistent-iterations ütemezés leállítva, új iteráció
+  ebben a futásban nem indult. Folytatás László döntésére vár
+  (csendes folytatás / óránkénti jelentés / leállítás).
+- Utolsó iteráció: CROWDSEG (19:12 CET), deploy
+  dpl_73DXRzRUvAgrT5Dgj3dpmFWDo2Q1, build 8ed57ea67f99,
+  GitHub HenrikFaul/Apex push e0ab66fc229d (majd bd3b2a96e038).
+  Élő ellenőrzés záráskor: apex-alpha.vercel.app index és
+  assets/chunks/manifest.json HTTP 200.
+- Állás: 31 pálya, 24 F1 nyomvonal valós képaránnyal (14 CSV-
+  középvonalból, 10 kézi közelítés), P0 vezethetőség/drift/
+  egyéniség élesben. Őszinte pontozás (10-es): növényzet 7,2,
+  fény/árnyék 7,7, anyagok 7,4, mezőny/kamera 6,8, HUD 8,0,
+  geometria-sűrűség 4. Nem „cinematic kész".
+- Geometria külön: forrás játékosautó 935 036 tri (cél
+  ≥2M/autó, ~2,1× hiány); jelenet-census low+mobil rajtrács
+  Hungaroring 1 877 597 / Miami 2 456 520 / Singapore
+  2 358 783 tri (cél milliárdos forráskönyvtár — alatta).
+  Renderelt tri/frame + draw: 1 561 115/311, 2 018 115/389,
+  1 719 369/343 (pool-függő).
+- Nyitott: László telefonos elfogadása nem igazolt; UE5
+  Content üres, Windows/RTX fordítás hátravan; Godot ág nem
+  változott a záró körökben, újraexport nem kellett.
+  Következő legnagyobb hiány: geometria-sűrűség (4/10).
+
+## 2026-12-21 REF10 nagy kör (10+6+10 referencia-kép, 11 sáv)
+- Singapore: landmark méret/pozíció, éjjeli spray-floor, beacon/lézer/
+  sheen-ribbon/flood-glow, magyar HUD-chip (+4 draw mobil, kill
+  ?noref10sg=1). Qiddiya: óriás Blade-gyűrű R95, hullámvasút-sziluett,
+  stadion-kupola, vízpark-fény, cockpit halo-sáv/szögletes kormány/
+  LED/gombok (+6 draw mobil, ?noref10qd=1).
+- HenrisTower éjjeli vörös neon (mobil glow 2,7x, desktop ruby core
+  3,4 bloom fölé, meleg üveg-emissive) + neon város nedves csík 1,4x,
+  planar 0,44->0,70 (0 új draw, ?noref10hn=1).
+- Alpen hó: talaj-fehérítés albedo-levétellel, fenyő-hó, hópehely
+  bokeh (+1 draw); tram TRAM ONLY + felsővezeték + lámpafolt + hold
+  (+3 draw, ?noref10at=1). Jelölők neon-city-n is.
+- Irányíthatóság: teljes kör szimuláció Singapore/Qiddiya fal 0/0/0,
+  Monaco 2/2/2, Hungaroring 0/0/1 -> patch után 0/0/0; digitális
+  kormány-cél szűrés tau80ms, yaw-tau 55ms, cockpit szem-Y/look-pitch
+  (?noref10drive=1). Drift tartható 2,7-2,8s slip>10 fok.
+- GT3: spray-görbe, aranyóra damp, nap 11,7 fok melegebb fény,
+  livery-részlet, mezőny-sűrűség (0 új draw, ?noref10gt3=1).
+- Budapest vista Hungaroringon: Duna, Parlament, Lánchíd, lámpasor,
+  tükörfény-csíkok (+5 draw, ?noref10bp=1). Esős cockpit: csepp-
+  overlay 0 WebGL draw, halo APEX tábla, tükör/dash glow (+4 draw
+  csak cockpit, ?noref10rain=1). Rajtjelenet: ceremónia-mesh,
+  lámpasor, GO-burst, RAJT HUD-tábla, kamera-sweep (+3 draw,
+  ?noref10start=1). Garázs: fekete-vörös neon, oszlop-neoncsövek,
+  hero-gyűrű, Veronica 2D kártya (+2+1 draw, ?noref10garage=1);
+  fotorealisztikus 3D Veronica asset nélkül nem megy, sprite-bekötési
+  pont adott.
+- Skill: ue5-racing-game 47->252 sor, cinematic-track-builder
+  130->282 sor, kézikönyv + internetes forrásellenőrzéssel.
+- QA mobil/low 640x360 builtin: Singapore chase draw 320 tri
+  807956, Qiddiya 345/772853, neon 185/879148, Alpen 153/390632,
+  Hungaroring 157-293 (mód/pool függő), heap 54-65MB, konzolhiba/
+  pageerror/failed 0/0/0. Screenshotok ref10-*.jpg, ref10b-*.jpg.
+- Geometria külön: forrás-játékosautó 935036 tri (cél >=2M),
+  renderelt tri/frame fent pályánként. Pontozás jelenetenként
+  ~18-24/60, kapu 42/60 — NEM cinematic kész, referencia-szint
+  nincs elérve. Következő legnagyobb hiány: landmark-vista
+  kompozíció + HUD/drift méret kis viewporton + GLB hero mezőny.
