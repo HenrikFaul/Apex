@@ -30651,7 +30651,20 @@ function apexEnvDraw2(){
       const transp=!!m.transparent;
       const op=(m.opacity===undefined)?1:m.opacity;
       const additive=(m.blending===THREE.AdditiveBlending);
-      if(transp&&!additive&&op<0.85){skip("mergeTransp");continue;}
+      /* APEX-ITER-PITBOX: a boxutca-festes pitBox kvadok (10 db,
+         2 tri/db, azonos anyag, depthWrite, op 0.8) minden
+         palyan kimaradtak az envMerge-bol az op<0.85 kapu miatt
+         (mergeTransp kihagyas 10/12/10), mig a slotMat festes
+         36 kvadja mar egy bucketbe olvadt. Szuk kivetel: kis-tri
+         (<=12), texturamentes, depthWrite-os festes-kvad op>=0.75
+         eseten pool-kulccsal osszevonhato; az atfedes-rendezes
+         sik festesnel nem szamit. Kill: ?nopitbox=1. */
+      const _pbOff=/[?&]nopitbox=1/.test(
+        (typeof location!=="undefined"&&location.search)||"");
+      const _pbPaint=!_pbOff&&transp&&m.depthWrite&&!m.map&&
+        tri<=12&&op>=0.75;
+      if(transp&&!additive&&op<0.85&&!_pbPaint){
+        skip("mergeTransp");continue;}
       let key=null,kind=null,bk=null;
       bk=(typeof apexBakeKey==="function")?apexBakeKey(m):null;
       if(bk){key="B#"+bk;kind="bake";}

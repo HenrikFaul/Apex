@@ -4216,3 +4216,58 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   HTTP 200, éles build-id egyezik, CROWD-TIER az éles
   game chunkban jelen (3 találat).
   GitHub HenrikFaul/Apex push: ad4680850e21.
+
+## Iteráció 2026-12-21 17:08 CET — PITBOX (kapu 6. pont / draw)
+- Diagnózis: az (unnamed) Group<Scene MeshStandardMaterial
+  21 mesh / 32 028 tri mindhárom pályán = 7 útszalag-ribbon
+  (8 000 + 6×4 000 tri, védett road/kerb/runoff/apron anyag,
+  jogosan nem vonódik össze) + 14 db 2-tri festés-kvad.
+  Ebből 10 db boxutca pitBox-kvad (azonos anyag, op 0,8,
+  depthWrite) minden pályán kimaradt az envMerge-ből az
+  op<0,85 mergeTransp kapu miatt (kihagyás 10/12/10),
+  miközben a slotMat festés 36 kvadja már egy bucketbe
+  olvadt. A maradék kvadok egyediek (checker, pitLine,
+  paintedAsphalt textúrák), nem vonhatók össze.
+- Javítás (közös rendszer, mobil/low, desktop érintetlen):
+  APEX-ITER-PITBOX — szűk kivétel az envDraw2 merge-ben:
+  kis-tri (<=12), textúramentes, depthWrite-os festés-kvad
+  op>=0,75 esetén pool-kulccsal összevonható. Kill:
+  ?nopitbox=1. Patch: hidden_files/iter-pitbox-apply.py,
+  node --check SYNTAX_OK.
+- Teszt: screenshot-kapu rajtrácsról 640×360 low+mobil
+  Hungaroring (zöld) / Miami (városi) / Singapore
+  (éjszakai) before/after/kill:
+  iter-grid-pitbox-{before,after,kill}-*.png.
+  Konzolhiba/pageerror/failedReq 0/0/0 minden futásban.
+  Azonos census mellett draw 317→311 / 404→398 /
+  412→406 (mind −6), renderelt tri +6 mindhárom pályán
+  (a frustumon kívüli 3 pitBox-kvad a bucketben már
+  rajzolódik). Unnamed mesh 58→51 / 60→53 / 55→48,
+  envMerged2_pool bucket +1 pályánként. Kill Hungaroring/
+  Miami bitre a before-számokat adja, Singapore unnamed
+  55/60 visszaáll (headline AI-pool szórás). ChangedPx
+  1,59%/1,53%/4,37% — HUD-banner időzítés, jelenet
+  vizuálisan azonos.
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census
+  (low+mobil, rajtrács) Hungaroring 2 157 103 / Miami
+  2 688 412 / Singapore 2 502 920 tri (cél milliárdos
+  forrás-assetkönyvtár — nagyságrendekkel alatta).
+  Renderelt tri/frame + draw (after): 1 769 407/311,
+  2 250 007/398, 1 690 739/406. Draw továbbra is 300
+  felett, legnagyobb tételek: merged_0 AI-bucket
+  (43 Miami / 69 Singapore), trees 58 draw / 594k tri
+  Hungaroringon, (unnamed) env 48–53.
+- Őszinte pontozás (10-es): növényzet 7,2, fény/árnyék 7,7,
+  anyagok 7,4, mezőny/kamera 6,8, HUD 8,0,
+  geometria-sűrűség 4. Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10) —
+  forrás-autó 935k vs ≥2M cél; renderelt oldalon a
+  merged_0 AI-bucket draw/tri-terhelése és a trees
+  594k tri / 58 draw Hungaroringon.
+- Godot ág nem változott, újraexport nem kellett.
+- Deploy: Vercel dpl_F32a8auAhjFM1YyjYPAUufjWLcMr, build
+  8c6173acb64a, apex-alpha.vercel.app index/style.css/
+  game.js.gz/game8.js.gz/assets/chunks/manifest.json
+  HTTP 200, éles build-id egyezik, PITBOX az éles game6
+  chunkban jelen (1 találat).

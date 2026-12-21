@@ -1229,3 +1229,14 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   konzolhiba 0, vizuálisan azonos; valós-rAF probe igazolta a
   tier-viselkedést. SCATTERCELL kísérlet mérve elvetve
   (canopy +18 draw, −3k tri).
+
+## 2026-12-21 APEX-ITER-PITBOX
+- A boxutca pitBox festés-kvadok (10 db/pálya, op 0,8) az
+  envMerge op<0,85 kapuja miatt sosem vonódtak össze;
+  szűk kivétel kis-tri, textúramentes, depthWrite-os
+  festés-kvadokra op>=0,75 esetén (kill ?nopitbox=1).
+  Desktop érintetlen. Az (unnamed) 21 mesh/32k tri többi
+  része útszalag-ribbon és egyedi festés, jogosan külön.
+- Screenshot-kapu Hungaroring/Miami/Singapore
+  before/after/kill, konzolhiba 0; azonos census mellett
+  draw −6 mindhárom pályán, renderelt tri +6.
