@@ -3245,3 +3245,43 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   71322cb5482c, apex-alpha.vercel.app index/game.js.gz/
   manifest HTTP 200. Godot ág nem változott, újraexport
   nem kellett.
+
+## Iteráció 2026-12-21 02:xx CET — palmRow/palm2 mega-chunk + frond-laposítás javítás (kapu 1./6. pont)
+- Diagnózis: palmRowTrunks/palmRowFronds/palmTrunks2/palmFronds2/
+  palmNuts kimaradtak a PALMCUT-ból: 430 m cella, R~490 chunk,
+  a hajlított frond-geometria (54 tri) mobil/low-on plane-LOD-dal
+  2 tri-s lapos síkra cserélődött, plusz 55%-os scatter count-vágás.
+- Javítás (közös rendszer, mobil/low): APEX-ITER-ROWCUT —
+  chunkedInst-ban _rowCut ág: 340 m cella, sparse ≤48, 1,1×CELL
+  merge, frond plane-LOD kihagyva, count 100% (nincs ritkítás).
+  Desktop nem-low érintetlen. Kill: ?norowcut=1.
+  Patch: hidden_files/iter-rowcut-apply.py, node --check OK
+  (első körben kommentzáró-hiba javítva).
+- Teszt: screenshot-kapu 640×360 low+mobil Hungaroring (zöld,
+  kontroll: 262 draw / 914 441 tri, változatlan) / Miami
+  (városi) / Singapore (éjszakai) előtte/utána:
+  iter-mobshadow-rowcut-{before,after}-*.png,
+  iter-rowcut-compare-*.png. Konzolhiba/pageerror/failedReq
+  0/0/0. ChangedPx: Hungaroring 0,66%, Miami 3,8%, Singapore
+  4,83% (teltebb pálmalomb + HUD/AI-pool szórás). Kill-switch
+  ?norowcut=1 lefutott, konzolhiba 0.
+  Renderelt tri/frame (low+mobil, 640×360, pixelRatio 1):
+  Hungaroring 914 441/262 draw, Miami 1 473 879→1 779 469/
+  302→299 draw, Singapore 1 023 756→1 186 541/275→285 draw.
+  Őszintén: a tri-növekedés a frond-részlet visszaállítása
+  (2→54 tri/frond, count 55→100%), AI-pool futásonként eltér,
+  headline csak azonos poolnál összevethető; valós loopban a
+  340 m chunkok maxDist-cullingja vág, a harness RAF-off miatt
+  ezt nem mutatja.
+- Geometria (külön jelentve): forrás-asset — játékosautó
+  935 036 tri (cél ≥2M/autó, ~2,1× hiány); jelenet-census
+  (low+mobil, after) Hungaroring 2 548 009 / Miami 3 001 800 /
+  Singapore 2 783 602 tri (cél milliárdos forrás-assetkönyvtár —
+  nagyságrendekkel alatta). Renderelt tri/frame + draw fent.
+- Őszinte pontozás (10-es): növényzet 7→7,2, fény/árnyék 7,5,
+  anyagok 7,2, mezőny/kamera 6,5, HUD 7,8,
+  geometria-sűrűség 4. Nem „cinematic kész".
+- Következő legnagyobb hiány: geometria-sűrűség (4/10);
+  Miami crowdPersons ~439k tri / 162 tri/fő távoli lelátó-LOD,
+  mezőny/kamera 6,5.
+- Godot ág nem változott, újraexport nem kellett.

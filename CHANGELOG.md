@@ -989,3 +989,13 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána,
   konzolhiba 0, vizuálisan azonos; renderelt tri Miami
   −1,0%, Singapore −4,1%, draw +9/+6 (chunkolás ára).
+
+## 2026-12-21 APEX-ITER-ROWCUT
+- palmRow/palm2 rendszerek (430 m cella, R~490 chunk, frond
+  plane-LOD laposítás 54→2 tri, 55% count) chunkedInst _rowCut
+  ágra téve mobil/low-on: 340 m cella, frond-geometria védve,
+  count 100%. Kill ?norowcut=1.
+- Screenshot-kapu Hungaroring/Miami/Singapore előtte/utána,
+  konzolhiba 0; Hungaroring kontroll változatlan, Miami draw
+  302→299, renderelt tri a frond-részlet visszaállítása miatt
+  nőtt (AI-pool szórással).

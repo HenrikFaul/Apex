@@ -24169,7 +24169,15 @@ function chunkedInst(geo,mat,list,fill,opts){
   if(_instSmall){_apexEnvMegaStats.instSparseSystems++;
     if(list.length*_instTpi<=60000){CELL=Math.max(CELL,780);
       _apexEnvMegaStats.instCellSystems++;}}
-  if(_mobAM&&geo&&geo.parameters&&(_scatterAM||_envDrawMob())){ /* geometria-LOD mobilon:
+  /* APEX-ITER-ROWCUT: palmRow es palm2 rendszerek kimaradtak a
+     PALMCUT-bol: 430 m cella, R~490 chunk, hajlitott frond plane-LOD
+     lapositassal es 55%-os scatter count-vagassal. Mobil/low: 340 m
+     cella, frond-geometria vedve, count 100%. Kill: ?norowcut=1. */
+  const _rowCut=_mobAM&&!(typeof location!=="undefined"&&
+    /[?&]norowcut=1/.test(location.search))&&
+    /^(palmRowTrunks|palmRowFronds|palmTrunks2|palmFronds2|palmNuts)$/.test(_sysKey||"");
+  if(_mobAM&&geo&&geo.parameters&&(_scatterAM||_envDrawMob())&&
+     !(_rowCut&&geo.type==="PlaneGeometry")){ /* geometria-LOD mobilon:
       180 tri-s lomb-blob a census-tri zöme (11-audit), detail1 = 80 tri */
     const _tpi=(geo.index?geo.index.count:geo.attributes.position.count)/3;
     let _lod=null;
@@ -24213,10 +24221,10 @@ function chunkedInst(geo,mat,list,fill,opts){
   const _palmCut=_mobAM&&!(typeof location!=="undefined"&&
     /[?&]nopalmcut=1/.test(location.search))&&
     /^(palmFronds|palmTrunks|palmCoconuts|palmSkirts|planterShrubs)$/.test(_sysKey||"");
-  const _chunkCut=_palmCut||(_mobAM&&!(typeof location!=="undefined"&&
+  const _chunkCut=_rowCut||_palmCut||(_mobAM&&!(typeof location!=="undefined"&&
     /[?&]nochunkcut=1/.test(location.search))&&
     /^(trees|bldgTrim|tireStacks)$/.test(_sysKey||""));
-  if(_chunkCut){CELL=Math.min(CELL,_palmCut?380:(_sysKey==="bldgTrim"?260:300));
+  if(_chunkCut){CELL=Math.min(CELL,_rowCut?340:(_palmCut?380:(_sysKey==="bldgTrim"?260:300)));
     const _cc=(typeof window!=="undefined")?
       (window.__apexChunkCut=window.__apexChunkCut||{systems:0}):null;
     if(_cc)_cc.systems++;}
@@ -24281,8 +24289,8 @@ function chunkedInst(geo,mat,list,fill,opts){
     const m=new THREE.InstancedMesh(g,mat,bucket.length);
     bucket.forEach((it,i)=>fill(it,i,m));
     m.userData.fullCount=bucket.length;
-    m.userData.densityScatter=!!_scatterAM;
-    m.count=_scatterAM?Math.max(1,Math.round(bucket.length*.55)):bucket.length;
+    m.userData.densityScatter=_rowCut?false:!!_scatterAM; /* APEX-ITER-ROWCUT */
+    m.count=(_scatterAM&&!_rowCut)?Math.max(1,Math.round(bucket.length*.55)):bucket.length;
     m.matrixAutoUpdate=false;m.updateMatrix();
     m.instanceMatrix.setUsage(THREE.StaticDrawUsage);
     m.castShadow=opts.shadow!==undefined?opts.shadow:(_sys&&_sys.shadow!==undefined?_sys.shadow:true);
