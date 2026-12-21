@@ -4442,3 +4442,27 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   ~18-24/60, kapu 42/60 — NEM cinematic kész, referencia-szint
   nincs elérve. Következő legnagyobb hiány: landmark-vista
   kompozíció + HUD/drift méret kis viewporton + GLB hero mezőny.
+
+## 2026-12-21 REF11 kör (8 sáv, László: „nem adhatunk alá")
+- Singapore vista-precinct: MBS/lótusz/Supertree/Flyer rajtról FOV-n belülre
+  mozgatva (+2 draw, ?noref11sg=1). Qiddiya vista+rajt: Blade-gyűrű/
+  sziklafal/stadion/coaster rajtrács elé, generic város visszavéve,
+  sivatagi arany (+3 draw, ?noref11qd=1). Vista-multi: Vegas/neon/Alpen/
+  Budapest közös vista-horgony (+2..3 draw/pálya, ?noref11vm=1).
+- HUD kis képernyőn: fedés 640x360 állandó 18,35->11,22%, érintő
+  34,07->17,36%; 480x270 állandó 32,63->14,60% (?noref11hud=1).
+- GLB hero: részleges fallback (hero nem dobódik el), mobil 3/desktop 8
+  AI-modell, outlier LOD kizárva (?noref11glb=1). Vista-kamera V gombbal,
+  replay UI, fotómód HUD-rejtés (?noref11vcam=1).
+- Veronica: Meshy rigelt GLB 80k tri/1,12MB + LOD 31,5k/356KB garázsba
+  kötve (?noref11vero=1); hosztolt csomagba base64-limit miatt még nem
+  került be (404 -> 2D kártya fallback), chunkolás következő kör.
+- Drive audit: regresszió nincs; Vegas/Qiddiya/Singapore fal 0, Monaco 2,
+  Miami 3 (féktáv), Suzuka 2-5 (vonal). Drift 2,7-2,8s.
+- QA mobil/low 640x360 builtin, 8 eset, konzolhiba/failed 0/0, draw
+  163-364, renderelt tri 576k-909k/frame, heap 57,5MB. Forrás-játékosautó
+  935036 tri (cél >=2M) külön. Screenshot ref11-*.jpg: RAJT-banner és
+  épületkanyon a grid-képeken még takarja a vistát — pontozás jelenetenként
+  ~20-27/60, kapu 42/60, NEM cinematic kész, látványterv-szint nincs elérve.
+- Hosted build NPART 8->10 (game8 base64 limit). Deploy
+  dpl_9BKoucuuUVMarWSXi8C5CJkfb8Zo build 92e468f1e405, végpontok HTTP 200.

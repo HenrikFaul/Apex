@@ -1,5 +1,13 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-21 — REF11 vista/HUD/GLB-hero/Veronica (8 sáv)
+- Singapore/Qiddiya/Vegas/neon/Alpen/Budapest vista-kompozíció,
+  HUD-fedés 640x360 állandó 18,35->11,22%, GLB részleges fallback,
+  vista-kamera (V), replay UI, Meshy Veronica rigelt GLB garázsban.
+  Kill switchek: ?noref11sg/qd/vm/hud/glb/vcam/vero=1.
+- QA 8 eset mobil/low, konzolhiba 0, draw 163-364. Pontozás
+  ~20-27/60, kapu 42 — nem cinematic kész.
+
 ## 2026-12-21 — CROWDSEG crowd 2. mobil tier (tri −19%/fő)
 - APEX-ITER-CROWDSEG (mobil/low): fej 6×4=36→5×3=20 tri,
   kar 5→4 szegmens, sapka/haj kupola 6→5 tri; ülő 114→92,
