@@ -1,0 +1,23 @@
+{
+  "comment": "AI-vezeto parameterek (W09 4.4). A sim/ai/params.ts DEFAULT_AI_PARAMS ertekeivel egyezik; egysegteszt orzi. Nincs tapadas-/motorero-szorzo.",
+  "schemaVersion": 1,
+  "params": {
+    "lookaheadTimeSec": 0.52,
+    "lookaheadMinM": 5,
+    "lookaheadMaxM": 44,
+    "lateralErrorGainRadPerM": 0.03,
+    "speedKpPerMps": 0.22,
+    "speedKiPerM": 0.03,
+    "throttlePerAccelMps2": 0.16,
+    "brakePerDecelMps2": 0.11,
+    "pedalHysteresisMps": 0.35,
+    "trafficHorizonSec": 1.5,
+    "sideClearanceM": 0.6,
+    "overtakeExtraSpaceM": 1.0,
+    "overtakeOffsetM": 3.4,
+    "planningIntervalSteps": 4,
+    "stuckMinSec": 3,
+    "stuckSpeedMps": 1,
+    "spinSlipRad": 0.785
+  }
+}

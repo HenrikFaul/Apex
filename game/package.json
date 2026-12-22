@@ -38,7 +38,8 @@
     "track:validate": "node tools/track/validate.mjs",
     "track:build": "node tools/track/build-geometry.mjs",
     "track:evidence": "node tools/track/write-evidence.mjs",
-    "materials:validate": "node tools/materials/validate.mjs"
+    "materials:validate": "node tools/materials/validate.mjs",
+    "race:evidence": "node tools/speed-profile/evidence.mjs"
   },
   "dependencies": {
     "three": "0.188.0"

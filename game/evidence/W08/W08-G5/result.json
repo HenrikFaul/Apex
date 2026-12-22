@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W08",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T19:34:17Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1, GPU nelkul",
+  "browser": "node",
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W08 sav)",
+  "gate": "W08-G5",
+  "status": "PASS",
+  "scenario": {
+    "id": "sim-hash-across-rigs"
+  },
+  "measurements": {
+    "hashIdentical": true,
+    "rigs": "none/chase/cockpit/hood/tcam",
+    "scenario": "GT3, 8 s, 120 Hz, gaz/kormany/fek sorozat, kamera 60 Hz"
+  },
+  "thresholds": {
+    "hashMustMatch": true
+  },
+  "attachments": [],
+  "notes": "tests/unit/camera-sim-hash.test.ts. A kamera csak olvassa a pillanatkepet; a sim-bol csak tipust importal (statikus teszt orzi)."
+}

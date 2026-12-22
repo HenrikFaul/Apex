@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W09",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T20:17:42Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1, GPU nelkul",
+  "browser": "node",
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W09 sav)",
+  "gate": "W09-G1",
+  "status": "PASS",
+  "scenario": {
+    "id": "start-lights"
+  },
+  "measurements": {
+    "unitTests": "lámpák csak RENDER_READY + GRID_READY után; seedelt tartás; korai rajt 0,3 m"
+  },
+  "thresholds": {
+    "timingExactToStep": true
+  },
+  "attachments": [],
+  "notes": "Böngészős szinkron és emberi próba NOT RUN (D-REF)."
+}

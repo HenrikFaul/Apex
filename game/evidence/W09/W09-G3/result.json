@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W09",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T20:17:42Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1, GPU nelkul",
+  "browser": "node",
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W09 sav)",
+  "gate": "W09-G3",
+  "status": "PASS",
+  "scenario": {
+    "id": "SC-RACE-SKILL"
+  },
+  "measurements": {
+    "single": {
+      "gt3": {
+        "apex-oval": {
+          "predictedLapSec": 52.24,
+          "lapsSec": [
+            56.59,
+            53.33
+          ],
+          "bestDeviationPct": 2.08,
+          "contacts": 0,
+          "wallHits": 0,
+          "resets": 0,
+          "finishedAll": true
+        },
+        "apex-test": {
+          "predictedLapSec": 89.1,
+          "lapsSec": [
+            92.24,
+            89.17
+          ],
+          "bestDeviationPct": 0.08,
+          "contacts": 0,
+          "wallHits": 0,
+          "resets": 0,
+          "finishedAll": true
+        }
+      },
+      "formula": {
+        "apex-oval": {
+          "predictedLapSec": 41.96,
+          "lapsSec": [
+            47.71,
+            43.2
+          ],
+          "bestDeviationPct": 2.97,
+          "contacts": 0,
+          "wallHits": 0,
+          "resets": 0,
+          "finishedAll": true
+        },
+        "apex-test": {
+          "predictedLapSec": 76.96,
+          "lapsSec": [
+            85.3,
+            80.96
+          ],
+          "bestDeviationPct": 5.2,
+          "contacts": 0,
+          "wallHits": 0,
+          "resets": 0,
+          "finishedAll": true
+        }
+      },
+      "hypercar": {
+        "apex-oval": {
+          "predictedLapSec": 43.68,
+          "lapsSec": [
+            47.9,
+            44.89
+          ],
+          "bestDeviationPct": 2.77,
+          "contacts": 0,
+          "wallHits": 0,
+          "resets": 0,
+          "finishedAll": true
+        },
+        "apex-test": {
+          "predictedLapSec": 77.86,
+          "lapsSec": [
+            81.82,
+            78.94
+          ],
+          "bestDeviationPct": 1.39,
+          "contacts": 0,
+          "wallHits": 0,
+          "resets": 0,
+          "finishedAll": true
+        }
+      }
+    }
+  },
+  "thresholds": {
+    "gt3DeviationPctMax": 3
+  },
+  "attachments": [],
+  "notes": "GT3 és hypercar 3%-on belül mindkét pályán; formula eltérése nagyobb (lásd single), őszintén jelentve."
+}

@@ -1,0 +1,80 @@
+{
+  "gt3": {
+    "topSpeedKmh": 295.2,
+    "lateralAccelMps2At50": 13.27,
+    "brakeDecelMps2At50": 15.8,
+    "accelMps2At20": 8.08,
+    "tracks": {
+      "apex-oval": {
+        "predictedLapSec": 52.24,
+        "predictedSectorsSec": [
+          14.56,
+          17.79,
+          19.89
+        ],
+        "profileHash": "08b66ef9"
+      },
+      "apex-test": {
+        "predictedLapSec": 89.1,
+        "predictedSectorsSec": [
+          18.19,
+          35.23,
+          35.68
+        ],
+        "profileHash": "4545120b"
+      }
+    }
+  },
+  "formula": {
+    "topSpeedKmh": 331,
+    "lateralAccelMps2At50": 21.2,
+    "brakeDecelMps2At50": 26.26,
+    "accelMps2At20": 8.3,
+    "tracks": {
+      "apex-oval": {
+        "predictedLapSec": 41.96,
+        "predictedSectorsSec": [
+          11.83,
+          14.7,
+          15.43
+        ],
+        "profileHash": "c1cd4d28"
+      },
+      "apex-test": {
+        "predictedLapSec": 76.96,
+        "predictedSectorsSec": [
+          15.84,
+          30.22,
+          30.9
+        ],
+        "profileHash": "0b1a4567"
+      }
+    }
+  },
+  "hypercar": {
+    "topSpeedKmh": 335.6,
+    "lateralAccelMps2At50": 19.21,
+    "brakeDecelMps2At50": 19.04,
+    "accelMps2At20": 10.85,
+    "tracks": {
+      "apex-oval": {
+        "predictedLapSec": 43.68,
+        "predictedSectorsSec": [
+          12.19,
+          15.13,
+          16.37
+        ],
+        "profileHash": "d6ccdf93"
+      },
+      "apex-test": {
+        "predictedLapSec": 77.86,
+        "predictedSectorsSec": [
+          15.87,
+          30.65,
+          31.34
+        ],
+        "profileHash": "57b1a9cc"
+      }
+    }
+  }
+}

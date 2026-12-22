@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W09",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T20:17:42Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1, GPU nelkul",
+  "browser": "node",
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W09 sav)",
+  "gate": "W09-G5",
+  "status": "HOLD",
+  "scenario": {
+    "id": "micro-perf-local-node"
+  },
+  "measurements": {
+    "perf": {
+      "cars": 20,
+      "ticks": 9532,
+      "wallMs": 3702.4,
+      "msPerTickAllCars": 0.3884,
+      "usPerCarTick": 19.4
+    }
+  },
+  "thresholds": {
+    "dRefFrameBudget": "NOT RUN"
+  },
+  "attachments": [],
+  "notes": "Helyi Node mikro-mérés kész; D-REF képkockaidő-mérés NOT RUN."
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cameras.schema.json",
+  "title": "APEX kamera-beallitasok (W08 4.9)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "chasePresets",
+    "chasePreset",
+    "speedReferenceMps",
+    "springOmegaRadPs",
+    "headingTauSec",
+    "fovBaseDeg",
+    "fovMaxDeg",
+    "clearanceM",
+    "sweepRadiusM"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "chasePresets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["near", "far"],
+      "properties": {
+        "near": { "$ref": "#/$defs/preset" },
+        "far": { "$ref": "#/$defs/preset" }
+      }
+    },
+    "chasePreset": { "enum": ["near", "far"] },
+    "speedReferenceMps": { "type": "number", "minimum": 10, "maximum": 120 },
+    "springOmegaRadPs": { "type": "number", "minimum": 2, "maximum": 30 },
+    "headingTauSec": { "type": "number", "minimum": 0.08, "maximum": 0.12 },
+    "lookAheadAtRestM": { "type": "number", "minimum": 2, "maximum": 30 },
+    "lookAheadAtSpeedM": { "type": "number", "minimum": 2, "maximum": 40 },
+    "lateralOffsetGainMPerMps2": { "type": "number", "minimum": 0 },
+    "lateralOffsetMaxM": { "type": "number", "minimum": 0, "maximum": 0.8 },
+    "lookInsideGainMPerMps2": { "type": "number", "minimum": 0 },
+    "lookInsideMaxM": { "type": "number", "minimum": 0 },
+    "fovBaseDeg": { "type": "number", "minimum": 30, "maximum": 90 },
+    "fovMaxDeg": { "type": "number", "minimum": 30, "maximum": 100 },
+    "fovTauSec": { "type": "number", "minimum": 0.01 },
+    "fovOffsetDeg": { "type": "number", "minimum": -15, "maximum": 15 },
+    "pivotHeightM": { "type": "number", "minimum": 0.5, "maximum": 2 },
+    "sweepRadiusM": { "type": "number", "minimum": 0.05, "maximum": 0.5 },
+    "clearanceM": { "type": "number", "minimum": 0.3, "maximum": 1 },
+    "shortenedMarginM": { "type": "number", "minimum": 0, "maximum": 1 },
+    "raiseMaxM": { "type": "number", "minimum": 0, "maximum": 1.5 },
+    "raiseStepM": { "type": "number", "minimum": 0.01, "maximum": 1.5 },
+    "fallbackHysteresisSec": { "type": "number", "minimum": 0, "maximum": 2 },
+    "armLengthenTauSec": { "type": "number", "minimum": 0.01 },
+    "armShortenTauSec": { "type": "number", "minimum": 0.01 },
+    "shakeEnabled": { "type": "boolean" },
+    "shakeMaxM": { "type": "number", "minimum": 0, "maximum": 0.02 },
+    "shakeMaxDeg": { "type": "number", "minimum": 0, "maximum": 0.3 },
+    "cockpitFovDeg": { "type": "number", "minimum": 30, "maximum": 100 },
+    "hoodFovDeg": { "type": "number", "minimum": 30, "maximum": 100 },
+    "tcamFovDeg": { "type": "number", "minimum": 30, "maximum": 100 },
+    "freeFovDeg": { "type": "number", "minimum": 30, "maximum": 100 },
+    "nearExternalM": { "type": "number", "minimum": 0.05, "maximum": 1 },
+    "nearCockpitM": { "type": "number", "minimum": 0.01, "maximum": 0.5 },
+    "farM": { "type": "number", "minimum": 500, "maximum": 20000 },
+    "headMoveMaxM": { "type": "number", "minimum": 0, "maximum": 0.03 },
+    "lookIntoCornerEnabled": { "type": "boolean" },
+    "lookIntoCornerMaxDeg": { "type": "number", "minimum": 0, "maximum": 8 },
+    "horizonLockEnabled": { "type": "boolean" },
+    "switchFadeSec": { "type": "number", "minimum": 0, "maximum": 0.5 },
+    "freeSpeedMps": { "type": "number", "minimum": 0.1 },
+    "freeRadiusM": { "type": "number", "minimum": 0.3, "maximum": 1 }
+  },
+  "$defs": {
+    "preset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["distanceAtRestM", "distanceAtSpeedM", "heightAtRestM", "heightAtSpeedM"],
+      "properties": {
+        "distanceAtRestM": { "type": "number", "exclusiveMinimum": 0 },
+        "distanceAtSpeedM": { "type": "number", "exclusiveMinimum": 0 },
+        "heightAtRestM": { "type": "number", "exclusiveMinimum": 0 },
+        "heightAtSpeedM": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  }
+}

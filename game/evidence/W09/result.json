@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W09",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T20:17:42Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1, GPU nelkul",
+  "browser": "node",
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W09 sav)",
+  "gate": "QG-AI-01, QG-RACE-01, QG-SIM-01, W09-G1..G5",
+  "status": "HOLD",
+  "scenario": {
+    "id": "race-director-ai-v1"
+  },
+  "measurements": {
+    "unitAndSimTests": "W09: 39/39 PASS (20 versenybíró + 11 AI/profil + 8 forgatókönyv); teljes regresszió 524/525, az egyetlen bukás (előzés-érintés) javítva, újrafuttatás a koordinátor integrációjában",
+    "coverageSimAi": "sor 100%, ág 96,92%",
+    "coverageSimRace": "sor 97,14%, ág 88,51%",
+    "checkDeps": "PASS: 136 forrásfájl, 0 sértés, 0 körkörös import",
+    "profiles": {
+      "gt3": {
+        "topSpeedKmh": 295.2,
+        "lateralAccelMps2At50": 13.27,
+        "brakeDecelMps2At50": 15.8,
+        "accelMps2At20": 8.08,
+        "tracks": {
+          "apex-oval": {
+            "predictedLapSec": 52.24,
+            "predictedSectorsSec": [
+              14.56,
+              17.79,
+              19.89
+            ],
+            "profileHash": "08b66ef9"
+          },
+          "apex-test": {
+            "predictedLapSec": 89.1,
+            "predictedSectorsSec": [
+              18.19,
+              35.23,
+              35.68
+            ],
+            "profileHash": "4545120b"
+          }
+        }
+      },
+      "formula": {
+        "topSpeedKmh": 331,
+        "lateralAccelMps2At50": 21.2,
+        "brakeDecelMps2At50": 26.26,
+        "accelMps2At20": 8.3,
+        "tracks": {
+          "apex-oval": {
+            "predictedLapSec": 41.96,
+            "predictedSectorsSec": [
+              11.83,
+              14.7,
+              15.43
+            ],
+            "profileHash": "c1cd4d28"
+          },
+          "apex-test": {
+            "predictedLapSec": 76.96,
+            "predictedSectorsSec": [
+              15.84,
+              30.22,
+              30.9
+            ],
+            "profileHash": "0b1a4567"
+          }
+        }
+      },
+      "hypercar": {
+        "topSpeedKmh": 335.6,
+        "lateralAccelMps2At50": 19.21,
+        "brakeDecelMps2At50": 19.04,
+        "accelMps2At20": 10.85,
+        "tracks": {
+          "apex-oval": {
+            "predictedLapSec": 43.68,
+            "predictedSectorsSec": [
+              12.19,
+              15.13,
+              16.37
+            ],
+            "profileHash": "d6ccdf93"
+          },
+          "apex-test": {
+            "predictedLapSec": 77.86,
+            "predictedSectorsSec": [
+              15.87,
+              30.65,
+              31.34
+            ],
+            "profileHash": "57b1a9cc"
+          }
+        }
+      }
+    },
+    "single": {
+      "gt3": {
+        "apex-oval": {
+          "predictedLapSec": 52.24,
+          "lapsSec": [
+            56.59,
+            53.33
+          ],
+          "bestDeviationPct": 2.08,
+          "contacts": 0,
+          "wallHits": 0,
+          "resets": 0,
+          "finishedAll": true
+        },
+        "apex-test": {
+          "predictedLapSec": 89.1,
+          "lapsSec": [
+            92.24,
+            89.17
+          ],
+          "bestDeviationPct": 0.08,
+          "contacts": 0,
+          "wallHits": 0,
+          "resets": 0,
+          "finishedAll": true
+        }
+      },
+      "formula": {
+        "apex-oval": {
+          "predictedLapSec": 41.96,
+          "lapsSec": [
+            47.71,
+            43.2
+          ],
+          "bestDeviationPct": 2.97,
+          "contacts": 0,
+          "wallHits": 0,
+          "resets": 0,
+          "finishedAll": true
+        },
+        "apex-test": {
+          "predictedLapSec": 76.96,
+          "lapsSec": [
+            85.3,
+            80.96
+          ],
+          "bestDeviationPct": 5.2,
+          "contacts": 0,
+          "wallHits": 0,
+          "resets": 0,
+          "finishedAll": true
+        }
+      },
+      "hypercar": {
+        "apex-oval": {
+          "predictedLapSec": 43.68,
+          "lapsSec": [
+            47.9,
+            44.89
+          ],
+          "bestDeviationPct": 2.77,
+          "contacts": 0,
+          "wallHits": 0,
+          "resets": 0,
+          "finishedAll": true
+        },
+        "apex-test": {
+          "predictedLapSec": 77.86,
+          "lapsSec": [
+            81.82,
+            78.94
+          ],
+          "bestDeviationPct": 1.39,
+          "contacts": 0,
+          "wallHits": 0,
+          "resets": 0,
+          "finishedAll": true
+        }
+      }
+    },
+    "detHashes": [
+      "c539adca/ebcacff5",
+      "c539adca/ebcacff5",
+      "c539adca/ebcacff5",
+      "c539adca/ebcacff5"
+    ],
+    "nobandIdentical": true,
+    "field": {
+      "apex-oval": {
+        "finishedAll": true,
+        "simTimeSec": 309.1,
+        "wallMs": 14325,
+        "ticks": 37086,
+        "contacts": 0,
+        "contactsPerCar": 0,
+        "wallHits": 0,
+        "resets": 0,
+        "stuckEpisodes": 0,
+        "invalidLapEvents": 0,
+        "logHash": "0ad26100",
+        "stateHash": "23fce189"
+      },
+      "apex-test": {
+        "finishedAll": true,
+        "simTimeSec": 640.4,
+        "wallMs": 34651,
+        "ticks": 76848,
+        "contacts": 63,
+        "contactsPerCar": 6.3,
+        "wallHits": 27658,
+        "resets": 0,
+        "stuckEpisodes": 9,
+        "invalidLapEvents": 12,
+        "logHash": "a652e7a6",
+        "stateHash": "ff844d99"
+      }
+    },
+    "perf": {
+      "cars": 20,
+      "ticks": 9532,
+      "wallMs": 3702.4,
+      "msPerTickAllCars": 0.3884,
+      "usPerCarTick": 19.4
+    }
+  },
+  "thresholds": {
+    "gt3DeviationPctMax": 3,
+    "contactsPerCarMax": 2,
+    "resets": 0,
+    "stuckEpisodes": 0
+  },
+  "attachments": [
+    "profiles.json",
+    "field-results.json"
+  ],
+  "notes": "HOLD: QG-AI-01 apex-test mezőny küszöb felett (érintés/visszahelyezés), formula profil-eltérés >3%, D-REF/böngészős/emberi kapuk NOT RUN, app állapotgép-bekötés és debug overlay a koordinátor/W08 sáv integrációja."
+}

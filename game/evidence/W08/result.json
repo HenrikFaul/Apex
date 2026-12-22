@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W08",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T19:34:17Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1, GPU nelkul",
+  "browser": "node",
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W08 sav)",
+  "gate": "QG-STAB-02/03 + W08-G1..G5",
+  "status": "HOLD",
+  "scenario": {
+    "id": "camera-system-invariants"
+  },
+  "measurements": {
+    "unitAndSimTests": "487/487 PASS (429 alap + 57 uj W08 + 1 parhuzamos W09 savbol a futas idejen)",
+    "typecheck": "tsc --noEmit tiszta",
+    "checkDeps": "PASS: 128 forrasfajl, 0 sertes, 0 korkoros import",
+    "eslintCamera": "tiszta",
+    "fuzzViolations": 0,
+    "lagM": 0.0,
+    "headingTauMs": 100.0,
+    "overshootPct": 0.0,
+    "ciUpdateMsPerFrame": "0.020-0.030",
+    "sweepGridVsBrute": "100000 veletlen sopres egyezik, max vizsgalt proxy <= 30"
+  },
+  "thresholds": {
+    "clearanceMinM": 0.3,
+    "headingTauMs": "80-120",
+    "lagMaxM": 0.02,
+    "overshootMaxPct": 5,
+    "updateMaxMsDRef": 0.1
+  },
+  "attachments": [
+    "UTMUTATO.md"
+  ],
+  "notes": "HOLD: gepi kapuk (QG-STAB-03, W08-G3, W08-G5) PASS; QG-STAB-02 NOT RUN (kepernyos korbejaras), W08-G1/G2 kepei es bongeszos fust NOT RUN, W08-G4 D-REF/M-REF NOT RUN, tulaj kezi probaja hatravan. A kamera meg nincs bekotve a game/renderer retegekbe (koordinator integrálja): nezet-toltes, utkozok W05 proxykbol, reteg-maszk a renderernek, fade-overlay, statisztika stats.json-ba, render/index export. Bundle-keret valtozatlan (a kamera-modult meg semmi nem importalja a jatekbol)."
+}

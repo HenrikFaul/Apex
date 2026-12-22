@@ -1,0 +1,60 @@
+{
+  "comment": "Versenyszabalyok csomagonkent (W09 4.1, 6). A sim/race/rules.ts RULES_PACKS ertekeivel egyezik; egysegteszt orzi.",
+  "schemaVersion": 1,
+  "packs": {
+    "easy": {
+      "packId": "easy",
+      "settleSec": 1.0,
+      "lightIntervalSec": 1.0,
+      "holdMinSec": 0.8,
+      "holdMaxSec": 2.2,
+      "jumpStartThresholdM": 0.3,
+      "jumpStartPenaltySec": 5,
+      "offTrackMinSec": 0.5,
+      "warningsBeforePenalty": 3,
+      "trackLimitsPenaltySec": 5,
+      "resetGhostSec": 2,
+      "yellowSpeedMps": 5,
+      "yellowMinSec": 2,
+      "finishTimeoutBestLapFactor": 1.5,
+      "wrongWayMinSec": 2,
+      "trackLimitsEnabled": false
+    },
+    "normal": {
+      "packId": "normal",
+      "settleSec": 1.0,
+      "lightIntervalSec": 1.0,
+      "holdMinSec": 0.8,
+      "holdMaxSec": 2.2,
+      "jumpStartThresholdM": 0.3,
+      "jumpStartPenaltySec": 5,
+      "offTrackMinSec": 0.5,
+      "warningsBeforePenalty": 3,
+      "trackLimitsPenaltySec": 5,
+      "resetGhostSec": 2,
+      "yellowSpeedMps": 5,
+      "yellowMinSec": 2,
+      "finishTimeoutBestLapFactor": 1.5,
+      "wrongWayMinSec": 2,
+      "trackLimitsEnabled": true
+    },
+    "strict": {
+      "packId": "strict",
+      "settleSec": 1.0,
+      "lightIntervalSec": 1.0,
+      "holdMinSec": 0.8,
+      "holdMaxSec": 2.2,
+      "jumpStartThresholdM": 0.3,
+      "jumpStartPenaltySec": 10,
+      "offTrackMinSec": 0.5,
+      "warningsBeforePenalty": 2,
+      "trackLimitsPenaltySec": 5,
+      "resetGhostSec": 2,
+      "yellowSpeedMps": 5,
+      "yellowMinSec": 2,
+      "finishTimeoutBestLapFactor": 1.5,
+      "wrongWayMinSec": 2,
+      "trackLimitsEnabled": true
+    }
+  }
+}

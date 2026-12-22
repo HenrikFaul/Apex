@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W08",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T19:34:17Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1, GPU nelkul",
+  "browser": "node",
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W08 sav)",
+  "gate": "QG-STAB-03",
+  "status": "PASS",
+  "scenario": {
+    "id": "fuzz-p-10000 + fuzz-t-4x60s"
+  },
+  "measurements": {
+    "fuzzPoses": 10000,
+    "fuzzSeed": 20261222,
+    "rigs": "chase/cockpit/hood/tcam",
+    "invariantViolations": 0,
+    "chaseStageHistogramOf2500": {
+      "full": 2172,
+      "shortened": 72,
+      "raised": 38,
+      "nearChase": 15,
+      "hood": 203
+    },
+    "minExternalClearanceM": 0.3008,
+    "scriptedSeries": "falat suroló, megpordulo, falba tolato, mezony; 4 x 3600 kepkocka, 0 sertes"
+  },
+  "thresholds": {
+    "invariantViolationsMax": 0,
+    "clearanceMinM": 0.3
+  },
+  "attachments": [],
+  "notes": "Gepi resz PASS (tests/unit/camera-fuzz.test.ts). A hood-lepcso 203/2500 esetben lepett eletbe: veletlen helyzetekben a tobbi auto a nearChase horgonyt is elfoglalhatja; ez szerelt tartalek, nem invariens-sertes. Valodi palyakon (W14-W16) a kapu ujrafuttatasa kotelezo (W08 9. pont)."
+}

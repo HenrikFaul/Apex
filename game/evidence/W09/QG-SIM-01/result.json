@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W09",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T20:17:42Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1, GPU nelkul",
+  "browser": "node",
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W09 sav)",
+  "gate": "QG-SIM-01",
+  "status": "PASS",
+  "scenario": {
+    "id": "SC-RACE-DET"
+  },
+  "measurements": {
+    "hashes30_60_144_60Fps": [
+      "c539adca/ebcacff5",
+      "c539adca/ebcacff5",
+      "c539adca/ebcacff5",
+      "c539adca/ebcacff5"
+    ]
+  },
+  "thresholds": {
+    "identicalHashes": true
+  },
+  "attachments": [],
+  "notes": "6 autós futam, futamnapló- és állapot-hash FPS-független."
+}
