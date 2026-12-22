@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schemas/input-profile.schema.json",
+  "device": "gamepad",
+  "stickInnerDeadzone": 0.08,
+  "stickOuterDeadzone": 0.97,
+  "stickExponent": 1.6,
+  "triggerDeadzone": 0.02,
+  "triggerExponent": 1,
+  "smoothingTauSec": 0,
+  "pedalPriority": "brake"
+}

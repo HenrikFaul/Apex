@@ -5,7 +5,7 @@
   "status": "FAIL",
   "buildId": "nogit-20261222",
   "commit": "nogit",
-  "timestampUtc": "2026-12-22T14:32:48.037Z",
+  "timestampUtc": "2026-12-22T19:16:22.236Z",
   "profile": "CI",
   "hardware": "linux/x64, node v24.22.1",
   "browser": "node",
@@ -31,85 +31,85 @@
       "name": "typecheck",
       "command": "npm run typecheck",
       "exitCode": 0,
-      "durationMs": 9703
+      "durationMs": 5990
     },
     {
       "name": "lint+deps+format",
       "command": "npm run lint",
       "exitCode": 0,
-      "durationMs": 15537
+      "durationMs": 9756
     },
     {
       "name": "deps-selftest",
       "command": "node tools/check-deps.mjs --selftest",
       "exitCode": 0,
-      "durationMs": 188
+      "durationMs": 84
     },
     {
       "name": "selftest:gates",
       "command": "npm run selftest:gates",
       "exitCode": 0,
-      "durationMs": 2503
+      "durationMs": 1184
     },
     {
       "name": "unit+sim tests + coverage",
       "command": "npm test",
       "exitCode": 0,
-      "durationMs": 30983
+      "durationMs": 31069
     },
     {
       "name": "build",
       "command": "npm run build",
       "exitCode": 0,
-      "durationMs": 1748
+      "durationMs": 815
     },
     {
       "name": "manifest",
       "command": "npm run validate:manifest",
       "exitCode": 0,
-      "durationMs": 553
+      "durationMs": 262
     },
     {
       "name": "assets-check",
       "command": "npm run assets:check",
       "exitCode": 0,
-      "durationMs": 536
+      "durationMs": 306
     },
     {
       "name": "assets-license",
       "command": "npm run assets:license-report",
       "exitCode": 0,
-      "durationMs": 543
+      "durationMs": 273
     },
     {
       "name": "assets-selftest",
       "command": "npm run assets:selftest",
       "exitCode": 0,
-      "durationMs": 506
+      "durationMs": 287
     },
     {
       "name": "reproducible-build",
       "command": "npm run build:repro-check",
       "exitCode": 0,
-      "durationMs": 4811
+      "durationMs": 2244
     },
     {
       "name": "check-bundle",
       "command": "npm run check:bundle",
       "exitCode": 0,
-      "durationMs": 578
+      "durationMs": 272
     },
     {
       "name": "e2e-smoke",
       "command": "node tools/e2e-smoke.mjs",
       "exitCode": 0,
-      "durationMs": 311
+      "durationMs": 123
     },
     {
       "name": "perf-smoke",
       "command": "node tools/perf-smoke.mjs",
       "exitCode": 1,
-      "durationMs": 154
+      "durationMs": 105
     }
   ],
   "notes": "Osszesitett gepi kapusor (W01-W04 integracio). Tulajdonosi kapuk kulon: W01-G1/G4 HOLD, W01-G5 NOT RUN, QG-STAB-01 HOLD (nincs bongeszos teszt). Perf HOLD: a W03 harness devOnly buildbe kerult (dist-harness/), az eles JS igy 577625 B, de a three.js WebGLRenderer onmagaban ~536 kB, tehat az 524288 B keret keretlazitas nelkul nem teljesitheto; dontes tulaj/W19. Lasd evidence/W01/gap-report.md."

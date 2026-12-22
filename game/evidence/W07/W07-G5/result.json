@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W07",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T18:54:05Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1, GPU nelkul",
+  "browser": "node",
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W07 sav)",
+  "gate": "W07-G5",
+  "status": "HOLD",
+  "scenario": {
+    "id": "assist-synthetic-models"
+  },
+  "measurements": {
+    "absSynthetic": "blokkolas <0.15 s (nelkule >1 s), fekmunka-proxy romlas <5%",
+    "tcSynthetic": "gazvisszavetel kiporgesnel, integral telitesvedelemmel",
+    "escSynthetic": "yaw-tulloves magas szinten >=30%-kal kisebb szintetikus modellen"
+  },
+  "thresholds": {
+    "absBrakeDistanceMaxRatio": 1.05,
+    "absLockMaxSec": 0.15,
+    "escOvershootReductionMin01": 0.3
+  },
+  "attachments": [],
+  "notes": "HOLD: szabalyozok szintetikus kerék/yaw modellen bizonyitva (tests/unit/assist.test.ts); jarmuszintu manoverek (fekut, nedves 0-100, M-LIFT) W06 modellel: NOT RUN."
+}

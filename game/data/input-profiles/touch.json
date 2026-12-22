@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schemas/input-profile.schema.json",
+  "device": "touch",
+  "steerDeadzone": 0.04,
+  "steerExponent": 1.2,
+  "pedalDeadzone": 0.02,
+  "pedalExponent": 1,
+  "autoThrottle": false,
+  "tiltSteering": false,
+  "tiltFullLockDeg": 35,
+  "smoothingTauSec": 0,
+  "pedalPriority": "brake"
+}

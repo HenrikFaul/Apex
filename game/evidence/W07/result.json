@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W07",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T18:54:05Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1, GPU nelkul",
+  "browser": "node",
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W07 sav)",
+  "gate": "W07-G1..G6 + QG-HAND-01/04 (gepi resz)",
+  "status": "HOLD",
+  "scenario": {
+    "id": "input-profiles-assists-probes"
+  },
+  "measurements": {
+    "unitAndSimTests": "360/360 PASS (275 alap + 85 uj W07)",
+    "coverageSimInput": "sor 93.81%, ag 82.38%",
+    "coverageSimAssist": "sor 92.68%, ag 89.18%",
+    "checkDeps": "PASS: 98 forrasfajl, 0 sertes, 0 korkoros import",
+    "selftestGates": "PASS 15/15 (uj: wall-clock-in-sim-input, dom-in-sim-assist)",
+    "probeStepKeyboard120Kmh": "cel 0.72, 63% 100 ms, 90% 150 ms, tulloves 0 (profil-szint)",
+    "probeTap80Keyboard": "csucs-kormany 0.379, impulzus 0.0273 s, maradek 1 s utan 0",
+    "probeFps": "30/60/144 FPS hash azonos: 175c6f31"
+  },
+  "thresholds": {
+    "coverageLinesMinPct": 85,
+    "coverageBranchesMinPct": 75
+  },
+  "attachments": [
+    "ab-sample.md",
+    "human-ab/UTMUTATO.md"
+  ],
+  "notes": "HOLD: a W06 jarmufizika parhuzamos savban keszul, ebben a masolatban a yaw-alapu kapuk (QG-HAND-01, W07-G1/G2, W07-G5 jarmu-resze) nem merhetok; valos keszulekes es emberi A-B-B-A proba (W07-G6) a tulaj D-REF/M-REF merese. Lint: a W07 fajlok tisztak; a teljes lint a W06 sav felkesz sim/vehicle fajljain bukik (nem W07)."
+}

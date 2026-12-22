@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W07",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T18:54:05Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1, GPU nelkul",
+  "browser": "node",
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W07 sav)",
+  "gate": "QG-HAND-04",
+  "status": "HOLD",
+  "scenario": {
+    "id": "latency-edge-to-sim-response"
+  },
+  "measurements": {
+    "ciStepLevelMaxMs": 8.33,
+    "budget60FpsMs": 25,
+    "samplesWithinBudget": "200/200"
+  },
+  "thresholds": {
+    "maxStepsPlusFrames": "1 lepes + 1 kepkocka"
+  },
+  "attachments": [],
+  "notes": "HOLD: CI-ben a lepes-szintu resz bizonyitva (el -> elso szimulacios valasz <= 1 lepes, 200 esemeny); a kepkocka-resz es D-REF eloszlas a tulaj merese: NOT RUN."
+}

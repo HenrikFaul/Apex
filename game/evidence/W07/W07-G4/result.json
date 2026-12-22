@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W07",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T18:54:05Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1, GPU nelkul",
+  "browser": "node",
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W07 sav)",
+  "gate": "W07-G4",
+  "status": "HOLD",
+  "scenario": {
+    "id": "P-WS-P-FOCUS-disconnect"
+  },
+  "measurements": {
+    "throttleDuringBoth": 0,
+    "brakeDuringBoth": 1,
+    "residualThrottle": 0,
+    "residualBrake": 0,
+    "throttleAtFocusTick": 0,
+    "pauseRequested": true
+  },
+  "thresholds": {
+    "residualCommand": 0
+  },
+  "attachments": [],
+  "notes": "HOLD: szkriptelt probak PASS (P-WS, P-FOCUS, lecsatlakozas szimulalt eszközzel); bongeszos fustteszt valos billentyu-esemenyekkel NOT RUN (kompozicios gyoker bekotes + tulaj gep)."
+}

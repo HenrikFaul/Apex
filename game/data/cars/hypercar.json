@@ -1,0 +1,107 @@
+{
+  "id": "hypercar",
+  "displayName": "APEX Hypercar",
+  "massKg": 1050,
+  "cgHeightM": 0.27,
+  "cgToFrontAxleM": 1.45,
+  "wheelbaseM": 2.9,
+  "trackFrontM": 1.66,
+  "trackRearM": 1.64,
+  "wheelRadiusM": 0.35,
+  "wheelInertiaKgM2": 1.15,
+  "inertiaPitchKgM2": 1350,
+  "inertiaYawKgM2": 1420,
+  "inertiaRollKgM2": 340,
+  "suspension": {
+    "springFrontNpm": 57000,
+    "springRearNpm": 57000,
+    "damperBumpFrontNsPm": 2900,
+    "damperReboundFrontNsPm": 4500,
+    "damperBumpRearNsPm": 2900,
+    "damperReboundRearNsPm": 4500,
+    "travelFrontM": 0.1,
+    "travelRearM": 0.1,
+    "antiRollFrontNpm": 16000,
+    "antiRollRearNpm": 11000,
+    "restLengthFrontM": 0.125,
+    "restLengthRearM": 0.125,
+    "mountAboveCgM": 0.16,
+    "bumpStopRateNpm": 320000
+  },
+  "brake": {
+    "maxTorqueTotalNm": 8600,
+    "balanceFront": 0.62,
+    "handbrakeRearTorqueNm": 3800
+  },
+  "drivetrain": {
+    "drivenAxle": "awd",
+    "frontTorqueShare": 0.35,
+    "gearRatios": [
+      2.885,
+      2.244,
+      1.795,
+      1.49,
+      1.266,
+      1.106,
+      1.0
+    ],
+    "reverseRatio": 2.2,
+    "finalDrive": 3.12,
+    "efficiency": 0.92,
+    "shiftTimeSec": 0.14,
+    "revLimitRpm": 8200,
+    "idleRpm": 1500,
+    "launchRpm": 4800,
+    "upshiftRpm": 8000,
+    "downshiftRpm": 4000,
+    "engineBrakeTorqueNm": 100,
+    "diffPreloadNm": 90,
+    "diffLockCoeffNmPerRadPs": 14,
+    "torqueCurve": [
+      {
+        "rpm": 2500,
+        "torqueNm": 410
+      },
+      {
+        "rpm": 3500,
+        "torqueNm": 505
+      },
+      {
+        "rpm": 4500,
+        "torqueNm": 560
+      },
+      {
+        "rpm": 5500,
+        "torqueNm": 575
+      },
+      {
+        "rpm": 6500,
+        "torqueNm": 600
+      },
+      {
+        "rpm": 7500,
+        "torqueNm": 630
+      },
+      {
+        "rpm": 8200,
+        "torqueNm": 580
+      }
+    ],
+    "engineInertiaKgM2": 0.2
+  },
+  "aero": {
+    "clAFrontM2": 1.45,
+    "clARearM2": 1.75,
+    "cdAM2": 0.9,
+    "drsClARearDeltaM2": 0.7,
+    "drsCdADeltaM2": 0.22
+  },
+  "steering": {
+    "maxSteerAngleRad": 0.5,
+    "lagTauSec": 0.03
+  },
+  "collisionHalfLengthM": 2.5,
+  "collisionHalfWidthM": 1.02,
+  "tireId": "slick-hypercar",
+  "sourceNote": "W06 4.9 hypercar sor: 1050 kg, ~470 kW a kereken, ClA 3,2 m2, CdA 0,90 m2, AWD 35/65 nyomatekelosztassal (LMH-jellegu hibrid hossziranyu eloszlas egyszerusitve, kulon elektromos motor modell nelkul)."
+}

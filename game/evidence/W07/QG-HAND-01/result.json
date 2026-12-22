@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W07",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T18:54:05Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1, GPU nelkul",
+  "browser": "node",
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W07 sav)",
+  "gate": "QG-HAND-01",
+  "status": "NOT RUN",
+  "scenario": {
+    "id": "P-STEP-gamepad-gt3-120kmh"
+  },
+  "measurements": {
+    "profileStepMs": 8.33,
+    "profileTargetSteer": 1
+  },
+  "thresholds": {
+    "yaw63MsMin": 80,
+    "yaw63MsMax": 180,
+    "overshootMax01": 0.15
+  },
+  "attachments": [],
+  "notes": "NOT RUN: yaw-rata mereshez W06 jarmumodell kell (parhuzamos sav). Profil-szint: analog lepcso azonnali (1 lepes), simitas nincs."
+}

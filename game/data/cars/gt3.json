@@ -1,0 +1,110 @@
+{
+  "id": "gt3",
+  "displayName": "APEX GT3",
+  "massKg": 1300,
+  "cgHeightM": 0.28,
+  "cgToFrontAxleM": 1.35,
+  "wheelbaseM": 2.7,
+  "trackFrontM": 1.62,
+  "trackRearM": 1.6,
+  "wheelRadiusM": 0.35,
+  "wheelInertiaKgM2": 1.1,
+  "inertiaPitchKgM2": 1750,
+  "inertiaYawKgM2": 1850,
+  "inertiaRollKgM2": 420,
+  "suspension": {
+    "springFrontNpm": 59000,
+    "springRearNpm": 59000,
+    "damperBumpFrontNsPm": 3300,
+    "damperReboundFrontNsPm": 5100,
+    "damperBumpRearNsPm": 3300,
+    "damperReboundRearNsPm": 5100,
+    "travelFrontM": 0.12,
+    "travelRearM": 0.12,
+    "antiRollFrontNpm": 18000,
+    "antiRollRearNpm": 12000,
+    "restLengthFrontM": 0.134,
+    "restLengthRearM": 0.134,
+    "mountAboveCgM": 0.15,
+    "bumpStopRateNpm": 350000
+  },
+  "brake": {
+    "maxTorqueTotalNm": 10300,
+    "balanceFront": 0.63,
+    "handbrakeRearTorqueNm": 4200
+  },
+  "drivetrain": {
+    "drivenAxle": "rear",
+    "frontTorqueShare": 0,
+    "gearRatios": [
+      2.54,
+      1.96,
+      1.575,
+      1.34,
+      1.146,
+      1.0
+    ],
+    "reverseRatio": 2.2,
+    "finalDrive": 3.62,
+    "efficiency": 0.92,
+    "shiftTimeSec": 0.12,
+    "revLimitRpm": 8100,
+    "idleRpm": 1500,
+    "launchRpm": 4500,
+    "upshiftRpm": 7900,
+    "downshiftRpm": 3800,
+    "engineBrakeTorqueNm": 90,
+    "diffPreloadNm": 80,
+    "diffLockCoeffNmPerRadPs": 12,
+    "torqueCurve": [
+      {
+        "rpm": 2000,
+        "torqueNm": 380
+      },
+      {
+        "rpm": 3000,
+        "torqueNm": 460
+      },
+      {
+        "rpm": 4000,
+        "torqueNm": 520
+      },
+      {
+        "rpm": 5000,
+        "torqueNm": 555
+      },
+      {
+        "rpm": 6000,
+        "torqueNm": 545
+      },
+      {
+        "rpm": 7000,
+        "torqueNm": 535
+      },
+      {
+        "rpm": 7800,
+        "torqueNm": 490
+      },
+      {
+        "rpm": 8200,
+        "torqueNm": 450
+      }
+    ],
+    "engineInertiaKgM2": 0.18
+  },
+  "aero": {
+    "clAFrontM2": 0.9,
+    "clARearM2": 1.1,
+    "cdAM2": 0.95,
+    "drsClARearDeltaM2": 0.45,
+    "drsCdADeltaM2": 0.18
+  },
+  "steering": {
+    "maxSteerAngleRad": 0.55,
+    "lagTauSec": 0.03
+  },
+  "collisionHalfLengthM": 2.35,
+  "collisionHalfWidthM": 1.0,
+  "tireId": "slick-gt3",
+  "sourceNote": "W06 4.9 GT3 sor: 1300 kg, ~370 kW a kereken, ClA 2,0 m2, CdA 0,95 m2. A vegsebesseget a 6. fokozat attetele korlatozza (~292 km/h leszabalyozasnal), ahogy BoP-os GT3 autoknal gyakori. Rugoallando a statikus osszenyomasbol (rugout 45%-a), csillapitas 0,38/0,58 arany."
+}

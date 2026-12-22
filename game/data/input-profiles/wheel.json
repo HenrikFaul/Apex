@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/input-profile.schema.json",
+  "device": "wheel",
+  "steerCalibration": { "min": -1, "center": 0, "max": 1 },
+  "deviceRangeDeg": 900,
+  "vehicleRangeDeg": 540,
+  "throttleCalibration": { "min": 0, "max": 1 },
+  "brakeCalibration": { "min": 0, "max": 1 },
+  "clutchCalibration": { "min": 0, "max": 1 },
+  "pedalDeadzone": 0.02,
+  "pedalExponent": 1,
+  "smoothingTauSec": 0,
+  "pedalPriority": "both",
+  "forceFeedbackSupported": false
+}

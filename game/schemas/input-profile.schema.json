@@ -1,0 +1,70 @@
+{
+  "$defs": {
+    "axisCalibration": {
+      "properties": {
+        "center": { "type": "number" },
+        "max": { "type": "number" },
+        "min": { "type": "number" }
+      },
+      "required": ["min", "center", "max"],
+      "type": "object"
+    },
+    "pedalCalibration": {
+      "properties": { "max": { "type": "number" }, "min": { "type": "number" } },
+      "required": ["min", "max"],
+      "type": "object"
+    }
+  },
+  "$id": "apex/input-profile.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "$schema": { "type": "string" },
+    "autoThrottle": { "type": "boolean" },
+    "brakeAttackSec": { "maximum": 2, "minimum": 0.01, "type": "number" },
+    "brakeCalibration": { "$ref": "#/$defs/pedalCalibration" },
+    "brakeReleaseSec": { "maximum": 2, "minimum": 0.01, "type": "number" },
+    "clutchCalibration": { "$ref": "#/$defs/pedalCalibration" },
+    "counterSteerToZeroSec": { "maximum": 2, "minimum": 0.01, "type": "number" },
+    "device": { "enum": ["keyboard", "gamepad", "wheel", "touch"] },
+    "deviceRangeDeg": { "maximum": 1440, "minimum": 90, "type": "number" },
+    "forceFeedbackSupported": { "const": false },
+    "handbrakeAttackSec": { "maximum": 2, "minimum": 0.01, "type": "number" },
+    "handbrakeReleaseSec": { "maximum": 2, "minimum": 0.01, "type": "number" },
+    "pedalDeadzone": { "maximum": 0.5, "minimum": 0, "type": "number" },
+    "pedalExponent": { "maximum": 4, "minimum": 0.3, "type": "number" },
+    "pedalPriority": { "enum": ["brake", "throttle", "both"] },
+    "smoothingTauSec": { "maximum": 0.2, "minimum": 0, "type": "number" },
+    "speedRangeEnabled": { "type": "boolean" },
+    "speedRangePoints": {
+      "items": {
+        "properties": {
+          "range01": { "maximum": 1, "minimum": 0.05, "type": "number" },
+          "speedKmh": { "maximum": 400, "minimum": 0, "type": "number" }
+        },
+        "required": ["speedKmh", "range01"],
+        "type": "object"
+      },
+      "minItems": 2,
+      "type": "array"
+    },
+    "steerAttackSec": { "maximum": 2, "minimum": 0.01, "type": "number" },
+    "steerCalibration": { "$ref": "#/$defs/axisCalibration" },
+    "steerDeadzone": { "maximum": 0.5, "minimum": 0, "type": "number" },
+    "steerExponent": { "maximum": 4, "minimum": 0.3, "type": "number" },
+    "steerReleaseSec": { "maximum": 2, "minimum": 0.01, "type": "number" },
+    "stickExponent": { "maximum": 4, "minimum": 0.3, "type": "number" },
+    "stickInnerDeadzone": { "maximum": 0.5, "minimum": 0, "type": "number" },
+    "stickOuterDeadzone": { "maximum": 1, "minimum": 0.5, "type": "number" },
+    "throttleAttackSec": { "maximum": 2, "minimum": 0.01, "type": "number" },
+    "throttleCalibration": { "$ref": "#/$defs/pedalCalibration" },
+    "throttleReleaseSec": { "maximum": 2, "minimum": 0.01, "type": "number" },
+    "tiltFullLockDeg": { "maximum": 90, "minimum": 5, "type": "number" },
+    "tiltSteering": { "type": "boolean" },
+    "triggerDeadzone": { "maximum": 0.5, "minimum": 0, "type": "number" },
+    "triggerExponent": { "maximum": 4, "minimum": 0.3, "type": "number" },
+    "vehicleRangeDeg": { "maximum": 1440, "minimum": 90, "type": "number" }
+  },
+  "required": ["device", "pedalPriority"],
+  "title": "Bemeneti profil adatfajl (W07 4.3-4.4); futasideju validalas: sim/input/profile-data.ts",
+  "type": "object"
+}

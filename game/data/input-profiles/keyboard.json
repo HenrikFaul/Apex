@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/input-profile.schema.json",
+  "device": "keyboard",
+  "steerAttackSec": 0.22,
+  "steerReleaseSec": 0.16,
+  "counterSteerToZeroSec": 0.12,
+  "throttleAttackSec": 0.2,
+  "throttleReleaseSec": 0.1,
+  "brakeAttackSec": 0.12,
+  "brakeReleaseSec": 0.08,
+  "handbrakeAttackSec": 0.08,
+  "handbrakeReleaseSec": 0.08,
+  "speedRangeEnabled": true,
+  "speedRangePoints": [
+    { "speedKmh": 0, "range01": 1 },
+    { "speedKmh": 60, "range01": 1 },
+    { "speedKmh": 120, "range01": 0.72 },
+    { "speedKmh": 180, "range01": 0.5 },
+    { "speedKmh": 250, "range01": 0.35 },
+    { "speedKmh": 320, "range01": 0.3 }
+  ],
+  "pedalPriority": "brake"
+}

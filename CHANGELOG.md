@@ -1300,3 +1300,7 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
   Legacy index.html változatlan, deploy nem történt.
 - GitHub push blokkolva: 403 Resource not accessible by integration
   (kártya jóváhagyva); távoli main változatlan 1337a69, push nem történt.
+
+## 2026-12-22
+- game/: W06 járműfizika+gumimodell, W07 bemenet/profilok/segédek; tesztek 429/429.
+- GitHub main: 9f9dddde703c (W03–W05+W11).

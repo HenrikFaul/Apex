@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W07",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T18:54:05Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1, GPU nelkul",
+  "browser": "node",
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W07 sav)",
+  "gate": "W07-G2",
+  "status": "NOT RUN",
+  "scenario": {
+    "id": "P-TAP80-120kmh"
+  },
+  "measurements": {
+    "keyboardPeakSteer": 0.379,
+    "keyboardImpulseAreaSec": 0.0273,
+    "residualSteerAfter1s": 0,
+    "gamepadPeakSteer": 1
+  },
+  "thresholds": {
+    "lateralOffset1sMMin": 0.3,
+    "lateralOffset1sMMax": 1.2,
+    "headingReturnDeg": 0.5
+  },
+  "attachments": [],
+  "notes": "NOT RUN: oldalelmozdulas/iranyvisszateres W06 jarmumodellel merendo. Profil-szint: impulzus megjelenik, nem ragad be, maradek 0."
+}

@@ -1,0 +1,266 @@
+{
+  "classes": {
+    "gt3": {
+      "accel": {
+        "zeroTo100Sec": 3.55,
+        "zeroTo200Sec": 9.7,
+        "topSpeedKmh": 291.2686,
+        "distanceM": 5417.0606
+      },
+      "brake200Modulated": {
+        "distanceM": 91.0592,
+        "avgDecelMps2": 16.9473,
+        "lockSteps": 0,
+        "stopTimeSec": 3.7167
+      },
+      "brake100Modulated": {
+        "distanceM": 26.735,
+        "avgDecelMps2": 14.4306,
+        "lockSteps": 0,
+        "stopTimeSec": 2.1583
+      },
+      "brake200FullLock": {
+        "distanceM": 109.212,
+        "avgDecelMps2": 14.1304,
+        "lockSteps": 442,
+        "stopTimeSec": 4.2083
+      },
+      "skidpad150": {
+        "maxLatAccelG": 1.5053,
+        "speedAtMaxKmh": 171,
+        "radiusM": 150
+      },
+      "skidpad50": {
+        "maxLatAccelG": 1.3003,
+        "speedAtMaxKmh": 90,
+        "radiusM": 50
+      },
+      "stepSteer": {
+        "steadyYawRateRadPs": 0.2781,
+        "timeTo63Ms": 125,
+        "timeTo90Ms": 216.6667,
+        "overshootPct": 2.2122,
+        "steadyLatAccelG": 0.9444
+      },
+      "rest60": {
+        "displacementM": 0,
+        "maxSpeedMps": 0.0006
+      },
+      "bandCellsPass": {
+        "zeroTo100": true,
+        "zeroTo200": true,
+        "topSpeedKmh": true,
+        "brake200M": true,
+        "brake100M": true,
+        "latG150": true,
+        "step63Ms": true,
+        "overshoot": true
+      }
+    },
+    "formula": {
+      "accel": {
+        "zeroTo100Sec": 2.8667,
+        "zeroTo200Sec": 5.7083,
+        "topSpeedKmh": 324.3211,
+        "distanceM": 6235.8759
+      },
+      "brake200Modulated": {
+        "distanceM": 58.8786,
+        "avgDecelMps2": 26.21,
+        "lockSteps": 0,
+        "stopTimeSec": 2.5917
+      },
+      "brake100Modulated": {
+        "distanceM": 19.3228,
+        "avgDecelMps2": 19.9662,
+        "lockSteps": 0,
+        "stopTimeSec": 1.625
+      },
+      "brake200FullLock": {
+        "distanceM": 63.759,
+        "avgDecelMps2": 24.2038,
+        "lockSteps": 249,
+        "stopTimeSec": 2.7083
+      },
+      "skidpad150": {
+        "maxLatAccelG": 3.0958,
+        "speedAtMaxKmh": 243,
+        "radiusM": 150
+      },
+      "skidpad50": {
+        "maxLatAccelG": 2.2255,
+        "speedAtMaxKmh": 117,
+        "radiusM": 50
+      },
+      "stepSteer": {
+        "steadyYawRateRadPs": 0.4927,
+        "timeTo63Ms": 75,
+        "timeTo90Ms": 133.3333,
+        "overshootPct": 2.0009,
+        "steadyLatAccelG": 1.6832
+      },
+      "rest60": {
+        "displacementM": 0,
+        "maxSpeedMps": 0.0044
+      },
+      "bandCellsPass": {
+        "zeroTo100": true,
+        "zeroTo200": true,
+        "topSpeedKmh": true,
+        "brake200M": true,
+        "brake100M": true,
+        "latG150": true,
+        "step63Ms": true,
+        "overshoot": true
+      }
+    },
+    "hypercar": {
+      "accel": {
+        "zeroTo100Sec": 2.8833,
+        "zeroTo200Sec": 7.1833,
+        "topSpeedKmh": 330.2979,
+        "distanceM": 6160.0028
+      },
+      "brake200Modulated": {
+        "distanceM": 78.637,
+        "avgDecelMps2": 19.6245,
+        "lockSteps": 0,
+        "stopTimeSec": 3.2833
+      },
+      "brake100Modulated": {
+        "distanceM": 24.003,
+        "avgDecelMps2": 16.0731,
+        "lockSteps": 0,
+        "stopTimeSec": 1.9583
+      },
+      "brake200FullLock": {
+        "distanceM": 91.3919,
+        "avgDecelMps2": 16.8856,
+        "lockSteps": 348,
+        "stopTimeSec": 3.7083
+      },
+      "skidpad150": {
+        "maxLatAccelG": 2.3797,
+        "speedAtMaxKmh": 216,
+        "radiusM": 150
+      },
+      "skidpad50": {
+        "maxLatAccelG": 1.5793,
+        "speedAtMaxKmh": 99,
+        "radiusM": 50
+      },
+      "stepSteer": {
+        "steadyYawRateRadPs": 0.3844,
+        "timeTo63Ms": 100,
+        "timeTo90Ms": 150,
+        "overshootPct": 4.8335,
+        "steadyLatAccelG": 1.3005
+      },
+      "rest60": {
+        "displacementM": 0,
+        "maxSpeedMps": 0.0032
+      },
+      "bandCellsPass": {
+        "zeroTo100": true,
+        "zeroTo200": true,
+        "topSpeedKmh": true,
+        "brake200M": true,
+        "brake100M": true,
+        "latG150": true,
+        "step63Ms": true,
+        "overshoot": true
+      }
+    }
+  },
+  "fps": {
+    "gt3": {
+      "hash30": "f3ea9fcb",
+      "hash60": "f3ea9fcb",
+      "hash144": "f3ea9fcb",
+      "identical": true
+    },
+    "formula": {
+      "hash30": "70281346",
+      "hash60": "70281346",
+      "hash144": "70281346",
+      "identical": true
+    },
+    "hypercar": {
+      "hash30": "6e0b9e68",
+      "hash60": "6e0b9e68",
+      "hash144": "6e0b9e68",
+      "identical": true
+    }
+  },
+  "field20": [
+    {
+      "hash": "a8b7c966",
+      "finite": true,
+      "minGapM": 9.2068,
+      "carCount": 20,
+      "seconds": 60
+    },
+    {
+      "hash": "a8b7c966",
+      "finite": true,
+      "minGapM": 9.2068,
+      "carCount": 20,
+      "seconds": 60
+    },
+    {
+      "hash": "a8b7c966",
+      "finite": true,
+      "minGapM": 9.2068,
+      "carCount": 20,
+      "seconds": 60
+    }
+  ],
+  "wall100": {
+    "crossedWall": false,
+    "speedBeforeMps": 26.0192,
+    "speedAfterMps": 9.2633,
+    "maxBeyondM": -0.081,
+    "impactImpulseNs": 39054.945
+  },
+  "wall350": {
+    "crossedWall": false,
+    "speedBeforeMps": 93.2654,
+    "speedAfterMps": 53.6183,
+    "maxBeyondM": -0.081,
+    "impactImpulseNs": 53.7396
+  },
+  "drift": {
+    "sustainedSec": 2.4,
+    "maxSlipAngleDeg": 28.5187,
+    "minSpeedDuringDriftMps": 18.7473,
+    "recovered": true
+  },
+  "lift": {
+    "yawRateBeforeRadPs": 0.5739,
+    "maxYawRateAfterRadPs": 0.5739,
+    "maxSlipAngleDeg": 6.5529,
+    "recovered": true,
+    "finite": true
+  },
+  "kerb": {
+    "maxVerticalAccelMps2": 14.8833,
+    "maxCgHeightM": 0.3609,
+    "airborneSteps": 6
+  },
+  "slalom": {
+    "gatesPassed": 8,
+    "gatesTotal": 8,
+    "maxSpeedKmh": 86.4
+  },
+  "onTrack": {
+    "distanceM": 1672.2114,
+    "finite": true,
+    "maxSpeedKmh": 248.4822
+  },
+  "fuzz": {
+    "steps": 1000000,
+    "nonFiniteCount": 0,
+    "maxSpeedMps": 22.7421,
+    "finalHash": "903e6286"
+  }
+}

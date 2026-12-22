@@ -43,6 +43,23 @@ function readFixture(name) {
   );
 }
 {
+  // W07 9: fali ora a sim/input alatt, DOM a segedretegben.
+  const errors = checkSource('src/sim/input/x.ts', readFixture('wall-clock-in-sim-input.ts'));
+  check(
+    'wall-clock-in-sim-input',
+    errors.some((e) => e.includes('performance.now')),
+    errors.join('; '),
+  );
+}
+{
+  const errors = checkSource('src/sim/assist/x.ts', readFixture('dom-in-sim-assist.ts'));
+  check(
+    'dom-in-sim-assist',
+    errors.some((e) => e.includes('document')),
+    errors.join('; '),
+  );
+}
+{
   const cycles = findCycles(
     new Map([
       [

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W07",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T18:54:05Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1, GPU nelkul",
+  "browser": "node",
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W07 sav)",
+  "gate": "W07-G1",
+  "status": "NOT RUN",
+  "scenario": {
+    "id": "P-STEP-keyboard-gt3-120kmh"
+  },
+  "measurements": {
+    "profileTargetSteer": 0.72,
+    "profile63Ms": 100,
+    "profile90Ms": 150,
+    "overshoot01": 0
+  },
+  "thresholds": {
+    "yaw63MsMin": 120,
+    "yaw63MsMax": 260,
+    "overshootMax01": 0.15
+  },
+  "attachments": [],
+  "notes": "NOT RUN: yaw-meres W06 jarmumodellel. Profil-szint a savban van; a teljes lanc (kormanymu+gumi+yaw) kesese a W07 12.2 szerint ~120-260 ms varhato."
+}

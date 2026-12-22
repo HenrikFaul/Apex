@@ -4545,3 +4545,10 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   bukas perf-smoke bundle 577 625 > 524 288 B (valtozatlan,
   keret nem lazitva). Legacy index.html erintetlen sha256 376952ec.
 - Eles deploy nem tortent (uj vaz, HOLD kapuk).
+
+## 2026-12-22 — W06 járműfizika + W07 bemenet/profilok (plans sprint)
+- W06: determinisztikus járműmodell Pacejka gumival, GT3/formula/hypercar adatból; GT3 fékút 200-ról 91,1 m, oldalgyorsulás 1,505 g, 0–100 3,55 s; determinizmus hash azonos 30/60/144 FPS. Kapuk PASS, W06-G4 HOLD (D-REF), evidence HOLD.
+- W07: eszközréteg (billentyű/kontroller/kormány/érintő), profilok, segédek (ABS/TC/ESC), determinisztikus InputFrame 120 Hz, replay-formátum, A/B generátor. W07-G3 PASS, emberi A–B–B–A NOT RUN (László).
+- Tesztek 275 → 429/429 PASS (41 fájl), gate 13/14 (bundle 577 625 > 524 288 B, keret nem lazítva).
+- GitHub push végre sikerült: W03–W05+W11 commit 9f9dddde703c (267 fájl); korábbi 403 lehetséges oka .github/workflows fájl workflows-engedély nélkül.
+- Legacy index.html érintetlen, éles deploy nem történt.

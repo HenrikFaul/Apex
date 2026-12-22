@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W07",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T18:54:05Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1, GPU nelkul",
+  "browser": "node",
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W07 sav)",
+  "gate": "W07-G3",
+  "status": "PASS",
+  "scenario": {
+    "id": "P-FPS-30-60-144"
+  },
+  "measurements": {
+    "hash30": "175c6f31",
+    "hash60": "175c6f31",
+    "hash144": "175c6f31",
+    "identical": true
+  },
+  "thresholds": {
+    "telemetryIdenticalPerTick": true
+  },
+  "attachments": [],
+  "notes": "PASS: ugyanaz az esemensysor 30/60/144 FPS kepkocka-csoportositassal belyegezve tickre azonos keretsort ad (tests/sim/input-probes.test.ts)."
+}

@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W06",
+  "gate": "QG-SIM-01+QG-HAND-01..03+W06-G1..G6 (osszegzes)",
+  "buildId": "nogit-w06-vehicle",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T19:13:07.706Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1",
+  "browser": "node",
+  "scenario": {
+    "id": "w06-maneuver-pad-flat-and-apex-oval",
+    "seed": 20261222
+  },
+  "runs": {
+    "count": 3
+  },
+  "operator": "automata (W06 jarmufizika)",
+  "attachments": [
+    "maneuvers.json",
+    "setup-sheets.json",
+    "tire-curves.csv",
+    "tire-curves.svg"
+  ],
+  "status": "HOLD",
+  "measurements": {
+    "gates": {
+      "QG-SIM-01": {
+        "status": "PASS",
+        "fps": {
+          "gt3": {
+            "hash30": "f3ea9fcb",
+            "hash60": "f3ea9fcb",
+            "hash144": "f3ea9fcb",
+            "identical": true
+          },
+          "formula": {
+            "hash30": "70281346",
+            "hash60": "70281346",
+            "hash144": "70281346",
+            "identical": true
+          },
+          "hypercar": {
+            "hash30": "6e0b9e68",
+            "hash60": "6e0b9e68",
+            "hash144": "6e0b9e68",
+            "identical": true
+          }
+        },
+        "field20Hashes": [
+          "a8b7c966",
+          "a8b7c966",
+          "a8b7c966"
+        ],
+        "field20MinGapM": 9.207
+      },
+      "QG-HAND-01": {
+        "status": "PASS (fizikai szint; teljes kapu W07-ben)",
+        "gt3StepSteer": {
+          "steadyYawRateRadPs": 0.2781,
+          "timeTo63Ms": 125,
+          "timeTo90Ms": 216.6667,
+          "overshootPct": 2.2122,
+          "steadyLatAccelG": 0.9444
+        }
+      },
+      "QG-HAND-02": {
+        "status": "PASS",
+        "brake200M": 91.0592,
+        "brake100M": 26.735
+      },
+      "QG-HAND-03": {
+        "status": "PASS",
+        "latG150": 1.5053
+      },
+      "W06-G1": {
+        "status": "PASS",
+        "classGatePass": {
+          "gt3": true,
+          "formula": true,
+          "hypercar": true
+        }
+      },
+      "W06-G2": {
+        "status": "PASS"
+      },
+      "W06-G3": {
+        "status": "PASS",
+        "fuzz": {
+          "steps": 1000000,
+          "nonFiniteCount": 0,
+          "maxSpeedMps": 22.7421,
+          "finalHash": "903e6286"
+        }
+      },
+      "W06-G4": {
+        "status": "HOLD",
+        "reason": "a meres nem D-REF gepen keszult; a tulaj D-REF merese hianyzik",
+        "stepCost": {
+          "steps": 300000,
+          "microsecondsPerStep": 7.7489,
+          "heapDeltaBytes": -159768,
+          "note": "sik fold, GT3, 2 belso allepes; nem D-REF gep, a kapu HOLD"
+        }
+      },
+      "W06-G5": {
+        "status": "PASS",
+        "wall100": {
+          "crossedWall": false,
+          "speedBeforeMps": 26.0192,
+          "speedAfterMps": 9.2633,
+          "maxBeyondM": -0.081,
+          "impactImpulseNs": 39054.945
+        },
+        "wall350": {
+          "crossedWall": false,
+          "speedBeforeMps": 93.2654,
+          "speedAfterMps": 53.6183,
+          "maxBeyondM": -0.081,
+          "impactImpulseNs": 53.7396
+        }
+      },
+      "W06-G6": {
+        "status": "PASS",
+        "reason": "a sim/vehicle es sim/tire alatt nincs bemenet-/segedfuggo ag, Math.random es megjelenitesi import (eslint + check-deps); a parancs kozvetlenul erkezik, seged csak a tesztpad vezetoiben van"
+      },
+      "browser-smoke": {
+        "status": "NOT RUN",
+        "reason": "bongeszos fustteszt ebben a korben nem futott"
+      },
+      "owner-measurement": {
+        "status": "NOT RUN",
+        "reason": "tulaj manover-jelentes atnezese es D-REF meres hianyzik, ezert HOLD"
+      }
+    },
+    "gt3": {
+      "zeroTo100Sec": 3.55,
+      "zeroTo200Sec": 9.7,
+      "topSpeedKmh": 291.2686,
+      "brake200M": 91.0592,
+      "brake100M": 26.735,
+      "latG150": 1.5053,
+      "step63Ms": 125
+    },
+    "formula": {
+      "zeroTo100Sec": 2.8667,
+      "zeroTo200Sec": 5.7083,
+      "topSpeedKmh": 324.3211,
+      "brake200M": 58.8786,
+      "brake100M": 19.3228,
+      "latG150": 3.0958,
+      "step63Ms": 75
+    },
+    "hypercar": {
+      "zeroTo100Sec": 2.8833,
+      "zeroTo200Sec": 7.1833,
+      "topSpeedKmh": 330.2979,
+      "brake200M": 78.637,
+      "brake100M": 24.003,
+      "latG150": 2.3797,
+      "step63Ms": 100
+    },
+    "drift": {
+      "sustainedSec": 2.4,
+      "maxSlipAngleDeg": 28.5187,
+      "minSpeedDuringDriftMps": 18.7473,
+      "recovered": true
+    },
+    "slalom": {
+      "gatesPassed": 8,
+      "gatesTotal": 8,
+      "maxSpeedKmh": 86.4
+    },
+    "stepMicroseconds": 7.75,
+    "heapDeltaBytes": -159768
+  },
+  "thresholds": {
+    "gt3Brake200M": [
+      90,
+      115
+    ],
+    "gt3LatG150": [
+      1.5,
+      2
+    ],
+    "stepMicrosecondsMax": 40,
+    "restDisplacementMMax": 0.01,
+    "fuzzNonFiniteMax": 0
+  },
+  "steps": [
+    {
+      "name": "maneuvers+determinism+fuzz+perf+evidence",
+      "command": "node tools/vehicle/evidence.mjs",
+      "exitCode": 0,
+      "durationMs": 21734
+    }
+  ],
+  "notes": "HOLD: tulaj-meres (D-REF lepes-koltseg, manover-jelentes atnezes) es bongeszos fustteszt nem futott. Elteresek a leirastol: belso 2 allepes (240 Hz) + felig implicit kerekdinamika; motor-tehetetlenseg attetelen at a kerekeken; formula CdA 1,10 m2 az 1,30 helyett (520 kW mellett 1,30-cal a vegsebesseg a celsav alatt lenne); anizotrop mu_x/mu_y a 4.5 keplete szerint; esemenyek bitmezokent az allapotban (a hivo publikalja az esemenybuszra). Ho/kopas/uzemanyag/serules W10, bemeneti segedek W07."
+}

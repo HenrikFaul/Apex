@@ -1,0 +1,108 @@
+{
+  "id": "formula",
+  "displayName": "APEX Formula",
+  "massKg": 780,
+  "cgHeightM": 0.25,
+  "cgToFrontAxleM": 1.98,
+  "wheelbaseM": 3.6,
+  "trackFrontM": 1.8,
+  "trackRearM": 1.75,
+  "wheelRadiusM": 0.36,
+  "wheelInertiaKgM2": 0.9,
+  "inertiaPitchKgM2": 1100,
+  "inertiaYawKgM2": 1150,
+  "inertiaRollKgM2": 260,
+  "suspension": {
+    "springFrontNpm": 64000,
+    "springRearNpm": 67000,
+    "damperBumpFrontNsPm": 2600,
+    "damperReboundFrontNsPm": 3900,
+    "damperBumpRearNsPm": 2900,
+    "damperReboundRearNsPm": 4400,
+    "travelFrontM": 0.06,
+    "travelRearM": 0.07,
+    "antiRollFrontNpm": 26000,
+    "antiRollRearNpm": 18000,
+    "restLengthFrontM": 0.117,
+    "restLengthRearM": 0.121,
+    "mountAboveCgM": 0.2,
+    "bumpStopRateNpm": 500000
+  },
+  "brake": {
+    "maxTorqueTotalNm": 9400,
+    "balanceFront": 0.55,
+    "handbrakeRearTorqueNm": 3000
+  },
+  "drivetrain": {
+    "drivenAxle": "rear",
+    "frontTorqueShare": 0,
+    "gearRatios": [
+      2.625,
+      2.3,
+      2.1,
+      1.95,
+      1.75,
+      1.5875,
+      1.4625,
+      1.3625
+    ],
+    "reverseRatio": 2.4,
+    "finalDrive": 4.0,
+    "efficiency": 0.92,
+    "shiftTimeSec": 0.06,
+    "revLimitRpm": 14500,
+    "idleRpm": 4000,
+    "launchRpm": 9500,
+    "upshiftRpm": 14200,
+    "downshiftRpm": 9000,
+    "engineBrakeTorqueNm": 60,
+    "diffPreloadNm": 60,
+    "diffLockCoeffNmPerRadPs": 10,
+    "torqueCurve": [
+      {
+        "rpm": 6000,
+        "torqueNm": 270
+      },
+      {
+        "rpm": 8000,
+        "torqueNm": 340
+      },
+      {
+        "rpm": 10000,
+        "torqueNm": 400
+      },
+      {
+        "rpm": 12000,
+        "torqueNm": 440
+      },
+      {
+        "rpm": 13000,
+        "torqueNm": 425
+      },
+      {
+        "rpm": 14200,
+        "torqueNm": 385
+      },
+      {
+        "rpm": 15000,
+        "torqueNm": 340
+      }
+    ],
+    "engineInertiaKgM2": 0.12
+  },
+  "aero": {
+    "clAFrontM2": 1.8,
+    "clARearM2": 2.2,
+    "cdAM2": 1.1,
+    "drsClARearDeltaM2": 1.1,
+    "drsCdADeltaM2": 0.32
+  },
+  "steering": {
+    "maxSteerAngleRad": 0.42,
+    "lagTauSec": 0.03
+  },
+  "collisionHalfLengthM": 2.85,
+  "collisionHalfWidthM": 1.0,
+  "tireId": "slick-formula",
+  "sourceNote": "W06 4.9 formula sor: 780 kg, ~520 kW a kereken, ClA 4,0 m2. Elteres a tablazattol: CdA 1,10 m2 az 1,30 helyett, mert 520 kW mellett 1,30 m2-rel a vegsebesseg ~311 km/h lenne, a 320-340 km/h celsav alatt; 1,10 m2 (L/D=3,6) fizikai tartomanyban van es a celsavot adja. Sulyeloszlas 45/55 elol/hatul."
+}
