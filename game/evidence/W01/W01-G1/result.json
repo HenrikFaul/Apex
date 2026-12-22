@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W01",
+  "gate": "W01-G1",
+  "status": "HOLD",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T13:07:32.189Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1",
+  "browser": "node",
+  "scenario": {
+    "id": "SC-CI-PR"
+  },
+  "measurements": {
+    "stepsPassed": 0,
+    "stepsTotal": 0
+  },
+  "thresholds": {},
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata",
+  "attachments": [],
+  "steps": [],
+  "notes": "HOLD: a CI fajl a repo gyokereben van (.github/workflows/game-ci.yml), de PR-futas es agvedelem beallitasa tulajdonosi lepes; bizonyitek: docs/owner/branch-protection.md alapjan kepernyokep + PR-futas hivatkozas."
+}

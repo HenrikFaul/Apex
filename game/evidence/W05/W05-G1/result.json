@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W05",
+  "gate": "W05-G1",
+  "buildId": "nogit-w05-lane-b",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T14:23:01.572Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1",
+  "browser": "node",
+  "scenario": {
+    "id": "control-tracks-validate+geometry-v0"
+  },
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W05 sav B)",
+  "attachments": [],
+  "status": "PASS",
+  "measurements": {
+    "controlTracks": {
+      "apex-oval": {
+        "nominalLengthM": 2730.97,
+        "measuredLengthM": 2730.97,
+        "lengthDeviationPct": 0,
+        "controlPoints": 325,
+        "gates": 14,
+        "gridSlots": 24,
+        "rMinM": 160.95,
+        "minParallelDistanceM": 59.74,
+        "validationErrors": 0,
+        "validationWarnings": 0,
+        "geometryTriangles": 30158,
+        "geometryDrawCalls": 7
+      },
+      "apex-test": {
+        "nominalLengthM": 3383.77,
+        "measuredLengthM": 3383.74,
+        "lengthDeviationPct": 0.001,
+        "controlPoints": 487,
+        "gates": 17,
+        "gridSlots": 24,
+        "rMinM": 14.77,
+        "minParallelDistanceM": 30.04,
+        "validationErrors": 0,
+        "validationWarnings": 0,
+        "geometryTriangles": 41690,
+        "geometryDrawCalls": 7
+      }
+    },
+    "validationErrorsTotal": 0,
+    "validatorSelftestPassed": 18,
+    "validatorSelftestTotal": 18
+  },
+  "thresholds": {
+    "validationErrors": 0,
+    "lengthDeviationMaxPct": 2,
+    "gateSpacingM": "100..400",
+    "gridSlotsMin": 24
+  },
+  "steps": [
+    {
+      "name": "generate-control-tracks",
+      "command": "node tools/track/generate-control-tracks.mjs",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "name": "validate control tracks",
+      "command": "node tools/track/validate.mjs apex-oval apex-test",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "name": "validator selftest (hibas mintak)",
+      "command": "node tools/track/validate.mjs --selftest",
+      "exitCode": 0,
+      "durationMs": 0
+    },
+    {
+      "name": "build-geometry v0",
+      "command": "node tools/track/build-geometry.mjs apex-oval apex-test",
+      "exitCode": 0,
+      "durationMs": 0
+    }
+  ],
+  "notes": "W05-G1: ket kontrollpalya validalasa 0 hiba. A geometria koztes JSON formatum (geometry.v0.json), meg nem GLB/W04 manifest. Szurke-dobozos bejaras (QG-STAB-02) es lekérdezes-kapuk (G3/G5/G6) a sav A / kesobbi lepes dolga, itt NOT RUN."
+}

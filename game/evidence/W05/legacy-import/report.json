@@ -1,0 +1,1005 @@
+{
+  "schemaVersion": 1,
+  "sprint": "W05",
+  "gate": "W05-G2",
+  "tool": "tools/track/import-legacy.mjs",
+  "version": "w05-b-1",
+  "source": "tracks/tracks.json (csak olvasva)",
+  "sourceTrackCount": 27,
+  "specExpectedTrackCount": 31,
+  "countNote": "A specifikacio 31 legacy palyat emlit, a tracks/tracks.json viszont 27-et tartalmaz (tracks/TRACKS.md is 27-et ir). Hianyzo palyat nem talalunk ki; a jelentes a forras mind a 27 palyajarol keszult.",
+  "thresholds": {
+    "lengthDeviationMaxPct": 2,
+    "minRadiusM": 12,
+    "widthRangeM": [
+      8,
+      20
+    ],
+    "maxGradePct": 12,
+    "maxCurvatureJumpPer2M": 0.02,
+    "parallelRule": "tavolsag > szelessegosszeg + 4 m (iv-tavolsag > 60 m, kozel parhuzamos irany |cos|>0.7, 10 m-es mintazas)",
+    "measurementMethod": "centripetal Catmull-Rom, 2 m-es ivhossz-mintak, irany +-4 m hurbol, kappa=-d(phi)/ds"
+  },
+  "summary": {
+    "total": 27,
+    "pass": 19,
+    "fail": 8
+  },
+  "tracks": [
+    {
+      "legacyId": "monaco",
+      "legacyName": "Circuit de Monaco",
+      "candidateId": null,
+      "displayName": null,
+      "status": "FAIL",
+      "nominalLengthM": 3337,
+      "measuredLengthM": 3337,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 1447.93,
+      "controlPointCount": 14,
+      "widthM": 11,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 3.2,
+      "maxCurvatureJumpPer2M": 0.1103,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 20.25,
+      "parallelRequiredM": 26,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [
+        "minimalis sugar 3.2 m < 12 m",
+        "gorbulet-ugras 0.1103 /m (2 m-es mintan) > 0.02 /m kuszob",
+        "parhuzamos szakaszok tavolsaga 20.25 m <= 26 m (szelessegosszeg+4) s=830.2/890.3"
+      ],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (14 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": null,
+      "candidateValidation": null
+    },
+    {
+      "legacyId": "las-vegas",
+      "legacyName": "Las Vegas Strip Circuit",
+      "candidateId": "cand-solyomvolgyi-palya",
+      "displayName": "Sólyomvölgyi Pálya",
+      "status": "PASS",
+      "nominalLengthM": 6201,
+      "measuredLengthM": 6201,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 2694.38,
+      "controlPointCount": 12,
+      "widthM": 11,
+      "direction": "counterclockwise",
+      "winding": 1,
+      "rMinM": 76.54,
+      "maxCurvatureJumpPer2M": 0.0013,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 58.78,
+      "parallelRequiredM": 26,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (12 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-solyomvolgyi-palya/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    },
+    {
+      "legacyId": "abu-dhabi",
+      "legacyName": "Yas Marina Circuit",
+      "candidateId": "cand-ezustejszakai-utcai-kor",
+      "displayName": "Ezüstéjszakai Utcai Kör",
+      "status": "PASS",
+      "nominalLengthM": 5281,
+      "measuredLengthM": 5281,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 2562.87,
+      "controlPointCount": 12,
+      "widthM": 13,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 127.3,
+      "maxCurvatureJumpPer2M": 0.0012,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 59.61,
+      "parallelRequiredM": 30,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (12 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-ezustejszakai-utcai-kor/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    },
+    {
+      "legacyId": "singapore",
+      "legacyName": "Marina Bay Street Circuit",
+      "candidateId": "cand-obolparti-nagydij-palya",
+      "displayName": "Öbölparti Nagydíj Pálya",
+      "status": "PASS",
+      "nominalLengthM": 4940,
+      "measuredLengthM": 4940,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 2210.98,
+      "controlPointCount": 12,
+      "widthM": 11,
+      "direction": "counterclockwise",
+      "winding": 1,
+      "rMinM": 82.27,
+      "maxCurvatureJumpPer2M": 0.0015,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 59.02,
+      "parallelRequiredM": 26,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (12 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-obolparti-nagydij-palya/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    },
+    {
+      "legacyId": "baku",
+      "legacyName": "Baku City Circuit",
+      "candidateId": "cand-szelkapu-utcai-kor",
+      "displayName": "Szélkapu Utcai Kör",
+      "status": "PASS",
+      "nominalLengthM": 6003,
+      "measuredLengthM": 6003,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 2920.19,
+      "controlPointCount": 17,
+      "widthM": 11,
+      "direction": "counterclockwise",
+      "winding": 1,
+      "rMinM": 26.75,
+      "maxCurvatureJumpPer2M": 0.0034,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 59.01,
+      "parallelRequiredM": 26,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (17 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-szelkapu-utcai-kor/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    },
+    {
+      "legacyId": "hungaroring",
+      "legacyName": "Hungaroring",
+      "candidateId": "cand-dombhati-ring",
+      "displayName": "Dombháti Ring",
+      "status": "PASS",
+      "nominalLengthM": 4381,
+      "measuredLengthM": 4381,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 1847.59,
+      "controlPointCount": 13,
+      "widthM": 13,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 19.43,
+      "maxCurvatureJumpPer2M": 0.0052,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 58.49,
+      "parallelRequiredM": 30,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (13 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-dombhati-ring/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    },
+    {
+      "legacyId": "spa",
+      "legacyName": "Circuit de Spa-Francorchamps",
+      "candidateId": "cand-fenyofas-hegyi-palya",
+      "displayName": "Fenyőfás Hegyi Pálya",
+      "status": "PASS",
+      "nominalLengthM": 7004,
+      "measuredLengthM": 7004,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 3480.95,
+      "controlPointCount": 15,
+      "widthM": 13,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 45.93,
+      "maxCurvatureJumpPer2M": 0.0021,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 58.71,
+      "parallelRequiredM": 30,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (15 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-fenyofas-hegyi-palya/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    },
+    {
+      "legacyId": "silverstone",
+      "legacyName": "Silverstone Circuit",
+      "candidateId": "cand-repuloter-szeli-kor",
+      "displayName": "Repülőtér-széli Kör",
+      "status": "PASS",
+      "nominalLengthM": 5891,
+      "measuredLengthM": 5891,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 2697.32,
+      "controlPointCount": 15,
+      "widthM": 13,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 24.7,
+      "maxCurvatureJumpPer2M": 0.0035,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 59.08,
+      "parallelRequiredM": 30,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (15 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-repuloter-szeli-kor/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    },
+    {
+      "legacyId": "monza",
+      "legacyName": "Autodromo Nazionale Monza",
+      "candidateId": "cand-kiralyi-park-palya",
+      "displayName": "Királyi Park Pálya",
+      "status": "PASS",
+      "nominalLengthM": 5793,
+      "measuredLengthM": 5793,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 2711.4,
+      "controlPointCount": 12,
+      "widthM": 13,
+      "direction": "counterclockwise",
+      "winding": 1,
+      "rMinM": 73.62,
+      "maxCurvatureJumpPer2M": 0.0011,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 58.77,
+      "parallelRequiredM": 30,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (12 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-kiralyi-park-palya/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    },
+    {
+      "legacyId": "suzuka",
+      "legacyName": "Suzuka Circuit",
+      "candidateId": null,
+      "displayName": null,
+      "status": "FAIL",
+      "nominalLengthM": 5807,
+      "measuredLengthM": 5807,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 2574.03,
+      "controlPointCount": 16,
+      "widthM": 13,
+      "direction": "clockwise",
+      "winding": 0,
+      "rMinM": 73.17,
+      "maxCurvatureJumpPer2M": 0.0014,
+      "selfIntersectionCount": 1,
+      "minParallelDistanceM": 15.15,
+      "parallelRequiredM": 30,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [
+        "be nem jelentett onmetszes 1 helyen (s=1370.2/4610.8)",
+        "koruljaras nem egyszeres (winding=0)",
+        "parhuzamos szakaszok tavolsaga 15.15 m <= 30 m (szelessegosszeg+4) s=1360.2/4600.8"
+      ],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (16 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": null,
+      "candidateValidation": null
+    },
+    {
+      "legacyId": "interlagos",
+      "legacyName": "Autódromo José Carlos Pace (Interlagos)",
+      "candidateId": "cand-toparti-dombkor",
+      "displayName": "Tóparti Dombkör",
+      "status": "PASS",
+      "nominalLengthM": 4309,
+      "measuredLengthM": 4309,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 1873.05,
+      "controlPointCount": 16,
+      "widthM": 13,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 15.17,
+      "maxCurvatureJumpPer2M": 0.0089,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 45,
+      "parallelRequiredM": 30,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (16 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-toparti-dombkor/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    },
+    {
+      "legacyId": "cota",
+      "legacyName": "Circuit of the Americas",
+      "candidateId": "cand-csillagvolgyi-palya",
+      "displayName": "Csillagvölgyi Pálya",
+      "status": "PASS",
+      "nominalLengthM": 5513,
+      "measuredLengthM": 5513,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 2733.2,
+      "controlPointCount": 14,
+      "widthM": 13,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 21.06,
+      "maxCurvatureJumpPer2M": 0.0041,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 59.06,
+      "parallelRequiredM": 30,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (14 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-csillagvolgyi-palya/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    },
+    {
+      "legacyId": "zandvoort",
+      "legacyName": "Circuit Zandvoort",
+      "candidateId": "cand-homokdunes-parti-kor",
+      "displayName": "Homokdűnés Parti Kör",
+      "status": "PASS",
+      "nominalLengthM": 4259,
+      "measuredLengthM": 4259,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 1981.13,
+      "controlPointCount": 15,
+      "widthM": 13,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 23.19,
+      "maxCurvatureJumpPer2M": 0.0041,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 59,
+      "parallelRequiredM": 30,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (15 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-homokdunes-parti-kor/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    },
+    {
+      "legacyId": "red-bull-ring",
+      "legacyName": "Red Bull Ring",
+      "candidateId": "cand-bikaszarv-ring",
+      "displayName": "Bikaszarv Ring",
+      "status": "PASS",
+      "nominalLengthM": 4318,
+      "measuredLengthM": 4318,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 1940.79,
+      "controlPointCount": 14,
+      "widthM": 13,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 18.93,
+      "maxCurvatureJumpPer2M": 0.0058,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 59.21,
+      "parallelRequiredM": 30,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (14 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-bikaszarv-ring/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    },
+    {
+      "legacyId": "bahrain",
+      "legacyName": "Bahrain International Circuit",
+      "candidateId": "cand-sivatagi-ejszakai-kor",
+      "displayName": "Sivatagi Éjszakai Kör",
+      "status": "PASS",
+      "nominalLengthM": 5412,
+      "measuredLengthM": 5412,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 2451.51,
+      "controlPointCount": 14,
+      "widthM": 13,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 18.22,
+      "maxCurvatureJumpPer2M": 0.0061,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 59.21,
+      "parallelRequiredM": 30,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (14 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-sivatagi-ejszakai-kor/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    },
+    {
+      "legacyId": "jeddah",
+      "legacyName": "Jeddah Corniche Circuit",
+      "candidateId": "cand-tengerparti-gyorskor",
+      "displayName": "Tengerparti Gyorskör",
+      "status": "PASS",
+      "nominalLengthM": 6174,
+      "measuredLengthM": 6174,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 2760.14,
+      "controlPointCount": 16,
+      "widthM": 11,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 26.28,
+      "maxCurvatureJumpPer2M": 0.0033,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 59.21,
+      "parallelRequiredM": 26,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (16 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-tengerparti-gyorskor/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    },
+    {
+      "legacyId": "melbourne",
+      "legacyName": "Albert Park Circuit",
+      "candidateId": null,
+      "displayName": null,
+      "status": "FAIL",
+      "nominalLengthM": 5278,
+      "measuredLengthM": 5278,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 2246.52,
+      "controlPointCount": 15,
+      "widthM": 11,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 10.76,
+      "maxCurvatureJumpPer2M": 0.0156,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 59.27,
+      "parallelRequiredM": 26,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [
+        "minimalis sugar 10.76 m < 12 m"
+      ],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (15 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": null,
+      "candidateValidation": null
+    },
+    {
+      "legacyId": "shanghai",
+      "legacyName": "Shanghai International Circuit",
+      "candidateId": null,
+      "displayName": null,
+      "status": "FAIL",
+      "nominalLengthM": 5451,
+      "measuredLengthM": 5451,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 2505.66,
+      "controlPointCount": 14,
+      "widthM": 13,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 8.43,
+      "maxCurvatureJumpPer2M": 0.0234,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 51.01,
+      "parallelRequiredM": 30,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [
+        "minimalis sugar 8.43 m < 12 m",
+        "gorbulet-ugras 0.0234 /m (2 m-es mintan) > 0.02 /m kuszob"
+      ],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (14 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": null,
+      "candidateValidation": null
+    },
+    {
+      "legacyId": "miami",
+      "legacyName": "Miami International Autodrome",
+      "candidateId": "cand-obolhid-palya",
+      "displayName": "Öbölhíd Pálya",
+      "status": "PASS",
+      "nominalLengthM": 5412,
+      "measuredLengthM": 5412,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 2305.99,
+      "controlPointCount": 16,
+      "widthM": 11,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 20.42,
+      "maxCurvatureJumpPer2M": 0.0048,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 59.1,
+      "parallelRequiredM": 26,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (16 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-obolhid-palya/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    },
+    {
+      "legacyId": "imola",
+      "legacyName": "Autodromo Enzo e Dino Ferrari",
+      "candidateId": "cand-erdei-sikan-kor",
+      "displayName": "Erdei Sikán Kör",
+      "status": "PASS",
+      "nominalLengthM": 4909,
+      "measuredLengthM": 4909,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 2273.28,
+      "controlPointCount": 14,
+      "widthM": 13,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 12.66,
+      "maxCurvatureJumpPer2M": 0.0116,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 59.35,
+      "parallelRequiredM": 30,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (14 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-erdei-sikan-kor/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    },
+    {
+      "legacyId": "barcelona",
+      "legacyName": "Circuit de Barcelona-Catalunya",
+      "candidateId": null,
+      "displayName": null,
+      "status": "FAIL",
+      "nominalLengthM": 4657,
+      "measuredLengthM": 4657,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 2166.72,
+      "controlPointCount": 14,
+      "widthM": 13,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 7.63,
+      "maxCurvatureJumpPer2M": 0.0281,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 43.39,
+      "parallelRequiredM": 30,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [
+        "minimalis sugar 7.63 m < 12 m",
+        "gorbulet-ugras 0.0281 /m (2 m-es mintan) > 0.02 /m kuszob"
+      ],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (14 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": null,
+      "candidateValidation": null
+    },
+    {
+      "legacyId": "montreal",
+      "legacyName": "Circuit Gilles-Villeneuve",
+      "candidateId": null,
+      "displayName": null,
+      "status": "FAIL",
+      "nominalLengthM": 4361,
+      "measuredLengthM": 4361,
+      "lengthDeviationPct": 0.0001,
+      "scaleMPerUnit": 2056.54,
+      "controlPointCount": 15,
+      "widthM": 11,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 5.84,
+      "maxCurvatureJumpPer2M": 0.045,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 31.18,
+      "parallelRequiredM": 26,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [
+        "minimalis sugar 5.84 m < 12 m",
+        "gorbulet-ugras 0.045 /m (2 m-es mintan) > 0.02 /m kuszob"
+      ],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (15 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": null,
+      "candidateValidation": null
+    },
+    {
+      "legacyId": "mexico-city",
+      "legacyName": "Autódromo Hermanos Rodríguez",
+      "candidateId": null,
+      "displayName": null,
+      "status": "FAIL",
+      "nominalLengthM": 4304,
+      "measuredLengthM": 4304,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 2028.37,
+      "controlPointCount": 14,
+      "widthM": 13,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 8.93,
+      "maxCurvatureJumpPer2M": 0.0209,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 54.03,
+      "parallelRequiredM": 30,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [
+        "minimalis sugar 8.93 m < 12 m",
+        "gorbulet-ugras 0.0209 /m (2 m-es mintan) > 0.02 /m kuszob"
+      ],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (14 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": null,
+      "candidateValidation": null
+    },
+    {
+      "legacyId": "qatar",
+      "legacyName": "Lusail International Circuit",
+      "candidateId": null,
+      "displayName": null,
+      "status": "FAIL",
+      "nominalLengthM": 5419,
+      "measuredLengthM": 5419,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 2448.02,
+      "controlPointCount": 14,
+      "widthM": 13,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 9.77,
+      "maxCurvatureJumpPer2M": 0.018,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 59.48,
+      "parallelRequiredM": 30,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [
+        "minimalis sugar 9.77 m < 12 m"
+      ],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (14 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": null,
+      "candidateValidation": null
+    },
+    {
+      "legacyId": "le-mans",
+      "legacyName": "Circuit de la Sarthe (Le Mans)",
+      "candidateId": "cand-hosszuegyenes-endurance-kor",
+      "displayName": "Hosszúegyenes Endurance Kör",
+      "status": "PASS",
+      "nominalLengthM": 13626,
+      "measuredLengthM": 13626,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 5704.89,
+      "controlPointCount": 13,
+      "widthM": 13,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 14.85,
+      "maxCurvatureJumpPer2M": 0.0074,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 59.04,
+      "parallelRequiredM": 30,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (13 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-hosszuegyenes-endurance-kor/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    },
+    {
+      "legacyId": "daytona",
+      "legacyName": "Daytona International Speedway (ovál)",
+      "candidateId": "cand-haromivu-parti-ring",
+      "displayName": "Háromívű Parti Ring",
+      "status": "PASS",
+      "nominalLengthM": 4023,
+      "measuredLengthM": 4023,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 1616.35,
+      "controlPointCount": 12,
+      "widthM": 18,
+      "direction": "counterclockwise",
+      "winding": 1,
+      "rMinM": 371.39,
+      "maxCurvatureJumpPer2M": 0.0002,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 59.96,
+      "parallelRequiredM": 40,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (12 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-haromivu-parti-ring/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    },
+    {
+      "legacyId": "nurburgring-gt",
+      "legacyName": "Nürburgring Nordschleife (GT rövidített)",
+      "candidateId": "cand-sotet-erdei-kor",
+      "displayName": "Sötét Erdei Kör",
+      "status": "PASS",
+      "nominalLengthM": 20832,
+      "measuredLengthM": 20832,
+      "lengthDeviationPct": 0,
+      "scaleMPerUnit": 9065.38,
+      "controlPointCount": 13,
+      "widthM": 13,
+      "direction": "clockwise",
+      "winding": -1,
+      "rMinM": 16.45,
+      "maxCurvatureJumpPer2M": 0.0064,
+      "selfIntersectionCount": 0,
+      "minParallelDistanceM": 59.02,
+      "parallelRequiredM": 30,
+      "maxGradePct": null,
+      "gradeNote": "nem ellenorizheto: a forrasban nincs magassagadat",
+      "failures": [],
+      "warnings": [
+        "magassagprofil ismeretlen (a forrasban nincs): lapos helykitolto, emelkedo nem ellenorizheto",
+        "doles ismeretlen (a forrasban nincs): 0 fok helykitolto",
+        "kepaarany a normalizalt forrasbol nem ellenorizheto (egyenletes lepték feltetelezve)",
+        "ritka kontrollpont (13 db): a gorbulet/sugar a spline kozelitese"
+      ],
+      "candidatePath": "data/tracks/_candidates/cand-sotet-erdei-kor/track.json",
+      "candidateValidation": {
+        "errors": [],
+        "warnings": [
+          "elevation-unknown",
+          "bank-unknown"
+        ]
+      }
+    }
+  ]
+}

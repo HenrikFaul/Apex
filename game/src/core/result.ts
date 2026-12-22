@@ -8,14 +8,7 @@
  */
 
 export type ErrorCategory =
-  | 'config'
-  | 'state'
-  | 'sim'
-  | 'asset'
-  | 'input'
-  | 'io'
-  | 'resource'
-  | 'internal';
+  'config' | 'state' | 'sim' | 'asset' | 'input' | 'io' | 'resource' | 'internal';
 
 export const ErrorCode = {
   ConfigInvalid: 'CONFIG_INVALID',
@@ -100,8 +93,7 @@ export function toApexError(
 }
 
 export type Result<T, E = ApexError> =
-  | { readonly ok: true; readonly value: T }
-  | { readonly ok: false; readonly error: E };
+  { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: E };
 
 export function ok<T>(value: T): Result<T, never> {
   return { ok: true, value };

@@ -1,0 +1,33 @@
+{
+  "id": "hdri-sample-noon",
+  "kind": "hdri",
+  "licenseId": "own-cc0-2026",
+  "devOnly": false,
+  "bundles": [
+    "core",
+    "start:sample"
+  ],
+  "budgets": {
+    "bytes": 4000000,
+    "materialSlots": 0,
+    "tris": []
+  },
+  "files": [
+    {
+      "file": "hdri-sample-noon.ppm",
+      "role": "hdri"
+    }
+  ],
+  "gpuBytesEstimate": 98304,
+  "trisPerLod": [],
+  "materialSlots": 0,
+  "anchors": [],
+  "textures": [
+    {
+      "role": "hdri",
+      "size": 128,
+      "colorSpace": "linear"
+    }
+  ],
+  "notes": "Equirect gradiens + napkorong minta; eloszurt kornyezetterkep es nap-metaadat kivonasa NOT RUN (W11)."
+}

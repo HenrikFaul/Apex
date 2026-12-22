@@ -1,0 +1,45 @@
+{
+  "id": "prop-sample-barrier",
+  "kind": "prop",
+  "licenseId": "own-cc0-2026",
+  "devOnly": false,
+  "bundles": [
+    "start:sample"
+  ],
+  "budgets": {
+    "bytes": 2000000,
+    "materialSlots": 4,
+    "tris": [
+      20000,
+      5000,
+      1000
+    ]
+  },
+  "files": [
+    {
+      "file": "prop-sample-barrier.glb",
+      "role": "lod0"
+    }
+  ],
+  "gpuBytesEstimate": 2048,
+  "trisPerLod": [
+    12
+  ],
+  "materialSlots": 1,
+  "anchors": [
+    "Body"
+  ],
+  "bounds": {
+    "min": [
+      -1,
+      0,
+      -0.25
+    ],
+    "max": [
+      1,
+      0.8,
+      0.25
+    ]
+  },
+  "notes": "Kornyezeti mintaelem, egyetlen LOD (harom LOD cel: W14-W16 tartalommal)."
+}

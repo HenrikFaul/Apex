@@ -1,4 +1,185 @@
 {
-  "schemaVersion": 1,
-  "assets": []
+  "schemaVersion": 2,
+  "pipelineVersion": "w04-1",
+  "assets": [
+    {
+      "id": "car-sample-grey",
+      "kind": "car",
+      "licenseId": "own-cc0-2026",
+      "devOnly": false,
+      "pipelineVersion": "w04-1",
+      "sourceRef": "assets-src/car/car-sample-grey/asset.json",
+      "files": [
+        {
+          "path": "assets/car/car-sample-grey.dc13aa9a.glb",
+          "sha256": "dc13aa9a0ab5c5b6c45c8b2783db4cef2a3eabd43c5651293267cea4e680839e",
+          "bytes": 1212,
+          "role": "lod0"
+        }
+      ],
+      "gpuBytesEstimate": 4096,
+      "trisPerLod": [
+        12
+      ],
+      "materialSlots": 1,
+      "anchors": [
+        "Body",
+        "Wheel_FL",
+        "Wheel_FR",
+        "Wheel_RL",
+        "Wheel_RR",
+        "SteeringWheel",
+        "Cam_Cockpit"
+      ],
+      "bounds": {
+        "min": [
+          -0.95,
+          0,
+          -2.2
+        ],
+        "max": [
+          0.95,
+          1.2,
+          2.2
+        ]
+      },
+      "variants": {
+        "mobile": {
+          "textureScale": 0.5,
+          "maxLod": 1
+        }
+      },
+      "bundles": [
+        "start:sample"
+      ]
+    },
+    {
+      "id": "hdri-sample-noon",
+      "kind": "hdri",
+      "licenseId": "own-cc0-2026",
+      "devOnly": false,
+      "pipelineVersion": "w04-1",
+      "sourceRef": "assets-src/hdri/hdri-sample-noon/asset.json",
+      "files": [
+        {
+          "path": "assets/hdri/hdri-sample-noon.168e4b97.ppm",
+          "sha256": "168e4b970049e735767975a3c6ac3a0b2f7bbe25f97baa25b7433c83d4db7298",
+          "bytes": 24590,
+          "role": "hdri"
+        }
+      ],
+      "gpuBytesEstimate": 98304,
+      "trisPerLod": [],
+      "materialSlots": 0,
+      "anchors": [],
+      "bundles": [
+        "core",
+        "start:sample"
+      ]
+    },
+    {
+      "id": "prop-sample-barrier",
+      "kind": "prop",
+      "licenseId": "own-cc0-2026",
+      "devOnly": false,
+      "pipelineVersion": "w04-1",
+      "sourceRef": "assets-src/prop/prop-sample-barrier/asset.json",
+      "files": [
+        {
+          "path": "assets/prop/prop-sample-barrier.a157524f.glb",
+          "sha256": "a157524f35b11d00eee3022fb7499b7b31365dcb320df26bf4b88cea269f650f",
+          "bytes": 892,
+          "role": "lod0"
+        }
+      ],
+      "gpuBytesEstimate": 2048,
+      "trisPerLod": [
+        12
+      ],
+      "materialSlots": 1,
+      "anchors": [
+        "Body"
+      ],
+      "bounds": {
+        "min": [
+          -1,
+          0,
+          -0.25
+        ],
+        "max": [
+          1,
+          0.8,
+          0.25
+        ]
+      },
+      "bundles": [
+        "start:sample"
+      ]
+    },
+    {
+      "id": "texture-sample-grey",
+      "kind": "texture-set",
+      "licenseId": "own-cc0-2026",
+      "devOnly": false,
+      "pipelineVersion": "w04-1",
+      "sourceRef": "assets-src/texture-set/texture-sample-grey/asset.json",
+      "files": [
+        {
+          "path": "assets/texture-set/texture-sample-grey-albedo.6cb9a644.ppm",
+          "sha256": "6cb9a64429688449487402c7c75101335e844cce741744b2b7b3a92385d86349",
+          "bytes": 12301,
+          "role": "albedo"
+        },
+        {
+          "path": "assets/texture-set/texture-sample-grey-normal.5fd72d35.ppm",
+          "sha256": "5fd72d35187b0444829a9932303766f3ef1dd34b37ced2515847829466ad87e7",
+          "bytes": 12301,
+          "role": "normal"
+        },
+        {
+          "path": "assets/texture-set/texture-sample-grey-orm.7c4aeca9.ppm",
+          "sha256": "7c4aeca92b2bc5636ca3199e1a16d2cf1e76afa7690174e3c5e82e9d4a645067",
+          "bytes": 12301,
+          "role": "orm"
+        }
+      ],
+      "gpuBytesEstimate": 49152,
+      "trisPerLod": [],
+      "materialSlots": 0,
+      "anchors": [],
+      "variants": {
+        "mobile": {
+          "textureScale": 0.5
+        }
+      },
+      "bundles": [
+        "core",
+        "start:sample"
+      ]
+    }
+  ],
+  "bundles": [
+    {
+      "id": "core",
+      "assetIds": [
+        "hdri-sample-noon",
+        "texture-sample-grey"
+      ],
+      "byteLimitDesktop": 3000000,
+      "byteLimitMobile": 2000000,
+      "gpuByteLimit": 67108864
+    },
+    {
+      "id": "start:sample",
+      "assetIds": [
+        "car-sample-grey",
+        "hdri-sample-noon",
+        "prop-sample-barrier",
+        "texture-sample-grey"
+      ],
+      "byteLimitDesktop": 20000000,
+      "byteLimitMobile": 8000000,
+      "gpuByteLimit": 402653184
+    }
+  ]
 }

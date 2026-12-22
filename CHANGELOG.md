@@ -1,5 +1,14 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-22 — W05 pályarendszer v2 + W11 világítás/anyagok (plans)
+- game/src/sim/track: pályaadat, geometria, lekérdezések,
+  zóna-validátor; kontrollpályák apex-oval/apex-test;
+  legacy-import 19 PASS jelölt / 8 FAIL (forrás 27 pálya).
+- game/src/render/lighting + materials: presetek, expozíció,
+  kaszkád-árnyék konfiguráció, 16 PBR mesteranyag validátorral.
+- Tesztek 275/275, gate 13/14 (bundle-keret bukás változatlan).
+  Legacy érintetlen, éles deploy nem történt.
+
 ## 2026-12-21 — REF11 vista/HUD/GLB-hero/Veronica (8 sáv)
 - Singapore/Qiddiya/Vegas/neon/Alpen/Budapest vista-kompozíció,
   HUD-fedés 640x360 állandó 18,35->11,22%, GLB részleges fallback,
@@ -1277,3 +1286,17 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 ## 2026-12-21 P0 épület + cockpit
 - Épület-az-úton guard minden pályára (?nop0bld=1 kill).
 - Cockpit rig + kamera-Y és merge-takarás javítás (?nop0cock=1 kill).
+
+## 2026-12-22
+- Új game/ kódbázis váz (W01) és motor-mag (W02) a plans audit alapján; legacy játék változatlan.
+
+## 2026-12-22 APEX integráció (W03+W04+gap)
+- W03 harness devOnly buildbe (`build:harness` → dist-harness/); éles
+  JS 1 251 347 → 577 625 B. Perf-kapu HOLD: 577 625 > 524 288 B keret
+  (three.js WebGLRenderer önmagában 535 851 B), keret nem lazítva.
+- @types/three 0.188.0 és playwright-core 1.57.0 pontos verzióra
+  rögzítve package.json + package-lock.json-ban.
+- Teszt 157/157 PASS, gate 13/14 (egyetlen bukás perf-smoke).
+  Legacy index.html változatlan, deploy nem történt.
+- GitHub push blokkolva: 403 Resource not accessible by integration
+  (kártya jóváhagyva); távoli main változatlan 1337a69, push nem történt.

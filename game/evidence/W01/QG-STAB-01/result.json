@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W01",
+  "gate": "QG-STAB-01",
+  "status": "HOLD",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T13:07:32.188Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1",
+  "browser": "node",
+  "scenario": {
+    "id": "SC-SMOKE-HTTP"
+  },
+  "measurements": {
+    "stepsPassed": 2,
+    "stepsTotal": 2
+  },
+  "thresholds": {
+    "consoleErrors": 0
+  },
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata",
+  "attachments": [],
+  "steps": [
+    {
+      "name": "build",
+      "command": "npm run build",
+      "exitCode": 0,
+      "durationMs": 1505
+    },
+    {
+      "name": "e2e-smoke-http",
+      "command": "node tools/e2e-smoke.mjs",
+      "exitCode": 0,
+      "durationMs": 168
+    }
+  ],
+  "notes": "HOLD: csak HTTP fustteszt van, valodi bongeszos (Playwright) konzolhiba-figyeles meg nincs bekotve (G-05). Bongeszos PASS nem adhato ki."
+}

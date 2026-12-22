@@ -3,13 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>APEX Motorsport (uj kodbaszis, W01 vaz)</title>
+    <title>APEX Motorsport (uj kodbaszis, W03 renderer-alap)</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b1020; color: #e8ecf2; font-family: system-ui, sans-serif; }
+      #app { display: flex; flex-direction: column; height: 100%; }
+      header { padding: 8px 12px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+      header h1 { font-size: 16px; margin: 0; }
+      header p { margin: 0; font-size: 13px; opacity: 0.85; }
+      #render-host { position: relative; flex: 1; min-height: 0; }
+    </style>
   </head>
   <body>
     <main id="app">
-      <h1>APEX Motorsport</h1>
-      <p id="status">Betoltes...</p>
-      <p>Build: <span id="build-id">-</span></p>
+      <header>
+        <h1>APEX Motorsport</h1>
+        <p id="status">Betoltes...</p>
+        <p>Build: <span id="build-id">-</span></p>
+      </header>
+      <div id="render-host"></div>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

@@ -1,0 +1,468 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apex/track.schema.json",
+  "title": "Palyaadat v1 (W05 4.1): data/tracks/<id>/track.json. Hossz meterben, szog fokban, Y felfele. Szemantikus szabalyok: src/sim/track/validate.ts",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "centerline",
+    "surfaces",
+    "kerbs",
+    "boundaries",
+    "runoff",
+    "grid",
+    "timing",
+    "cameras",
+    "occupancy",
+    "crossings"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inspirationNote": {
+          "type": "string"
+        },
+        "direction": {
+          "enum": ["clockwise", "counterclockwise"]
+        },
+        "nominalLengthM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": ["schemaVersion", "id", "displayName", "direction", "nominalLengthM"]
+    },
+    "centerline": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "interpolation": {
+          "const": "centripetal-catmull-rom"
+        },
+        "closed": {
+          "const": true
+        },
+        "controlPoints": {
+          "type": "array",
+          "minItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              },
+              "widthLeftM": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "widthRightM": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "bankDeg": {
+                "type": "number",
+                "minimum": -30,
+                "maximum": 30
+              }
+            },
+            "required": ["x", "y", "z", "widthLeftM", "widthRightM", "bankDeg"]
+          }
+        }
+      },
+      "required": ["interpolation", "closed", "controlPoints"]
+    },
+    "surfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sStartM": {
+            "type": "number",
+            "minimum": 0
+          },
+          "sEndM": {
+            "type": "number",
+            "minimum": 0
+          },
+          "lateralMinM": {
+            "type": "number"
+          },
+          "lateralMaxM": {
+            "type": "number"
+          },
+          "surfaceId": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "wetness": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": ["sStartM", "sEndM", "lateralMinM", "lateralMaxM", "surfaceId"]
+      }
+    },
+    "kerbs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sStartM": {
+            "type": "number",
+            "minimum": 0
+          },
+          "sEndM": {
+            "type": "number",
+            "minimum": 0
+          },
+          "side": {
+            "enum": ["left", "right"]
+          },
+          "profile": {
+            "enum": ["flat", "sausage", "step"]
+          },
+          "widthM": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "heightM": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": ["sStartM", "sEndM", "side", "profile", "widthM", "heightM"]
+      }
+    },
+    "boundaries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "side": {
+            "enum": ["left", "right", "island"]
+          },
+          "type": {
+            "enum": ["guardrail", "concrete", "tire", "fence"]
+          },
+          "restitution": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "friction": {
+            "type": "number",
+            "minimum": 0
+          },
+          "heightM": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "points": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "z": {
+                  "type": "number"
+                }
+              },
+              "required": ["x", "y", "z"]
+            }
+          },
+          "openings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sStartM": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "sEndM": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "purpose": {
+                  "enum": ["pit-entry", "pit-exit", "marshal"]
+                }
+              },
+              "required": ["sStartM", "sEndM", "purpose"]
+            }
+          }
+        },
+        "required": ["id", "side", "type", "restitution", "friction", "heightM", "points"]
+      }
+    },
+    "runoff": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sStartM": {
+            "type": "number",
+            "minimum": 0
+          },
+          "sEndM": {
+            "type": "number",
+            "minimum": 0
+          },
+          "side": {
+            "enum": ["left", "right"]
+          },
+          "extentM": {
+            "type": "number",
+            "minimum": 0
+          },
+          "surfaceId": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": ["sStartM", "sEndM", "side", "extentM", "surfaceId"]
+      }
+    },
+    "pitLane": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entrySM": {
+          "type": "number",
+          "minimum": 0
+        },
+        "exitSM": {
+          "type": "number",
+          "minimum": 0
+        },
+        "side": {
+          "enum": ["left", "right"]
+        },
+        "speedLimitMps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "boxes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "sM": {
+                "type": "number",
+                "minimum": 0
+              },
+              "lateralM": {
+                "type": "number"
+              }
+            },
+            "required": ["sM", "lateralM"]
+          }
+        }
+      },
+      "required": ["entrySM", "exitSM", "side", "speedLimitMps", "boxes"]
+    },
+    "grid": {
+      "type": "array",
+      "minItems": 24,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sM": {
+            "type": "number",
+            "minimum": 0
+          },
+          "lateralM": {
+            "type": "number"
+          },
+          "headingOffsetDeg": {
+            "type": "number"
+          }
+        },
+        "required": ["sM", "lateralM", "headingOffsetDeg"]
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gates": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "sM": {
+                "type": "number",
+                "minimum": 0
+              },
+              "kind": {
+                "enum": ["start-finish", "sector", "checkpoint"]
+              }
+            },
+            "required": ["sM", "kind"]
+          }
+        },
+        "sectorBoundariesSM": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "required": ["gates", "sectorBoundariesSM"]
+    },
+    "racingLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "generatorVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sampleStepM": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "lateralOffsetsM": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "speedProfilesMps": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "required": ["generatorVersion", "sampleStepM", "lateralOffsetsM", "speedProfilesMps"]
+    },
+    "cameras": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "position": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            },
+            "required": ["x", "y", "z"]
+          },
+          "lookAtSM": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": ["id", "position", "lookAtSM"]
+      }
+    },
+    "occupancy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "safetyMarginM": {
+          "type": "number",
+          "minimum": 2
+        }
+      },
+      "required": ["safetyMarginM"]
+    },
+    "crossings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sRangeAM": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "sRangeBM": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "levelDifferenceM": {
+            "type": "number",
+            "minimum": 5
+          }
+        },
+        "required": ["id", "sRangeAM", "sRangeBM", "levelDifferenceM"]
+      }
+    }
+  }
+}

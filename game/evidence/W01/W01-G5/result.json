@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W01",
+  "gate": "W01-G5",
+  "status": "NOT RUN",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T13:07:34.021Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1",
+  "browser": "node",
+  "scenario": {
+    "id": "SC-LEGACY-BASELINE"
+  },
+  "measurements": {
+    "stepsPassed": 0,
+    "stepsTotal": 0
+  },
+  "thresholds": {},
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata",
+  "attachments": [],
+  "steps": [],
+  "notes": "NOT RUN: legacy-alapvonal merese a tulaj D-REF gepen (tools/legacy-baseline/ jegyzokonyv). A W20 nem indithato nelkule."
+}

@@ -1,68 +1,116 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "sprint": "W01",
-  "gate": "QG-CODE-01+QG-BUILD-01 (vaz)",
-  "status": "PASS",
+  "gate": "gate",
+  "status": "FAIL",
   "buildId": "nogit-20261222",
-  "timestampUtc": "2026-12-22T09:13:55.802Z",
-  "profile": "CI/local node (szoftveres kornyezet; teljesitmeny-/latvanykapu itt nem adhato ki)",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T14:32:48.037Z",
+  "profile": "CI",
   "hardware": "linux/x64, node v24.22.1",
+  "browser": "node",
+  "scenario": {
+    "id": "SC-AGGREGATE"
+  },
   "measurements": {
-    "stepsPassed": 8,
-    "stepsTotal": 8
+    "stepsPassed": 13,
+    "stepsTotal": 14
   },
   "thresholds": {
-    "typeAndLintErrors": 0
+    "typeAndLintErrors": 0,
+    "linesPct": 85,
+    "branchesPct": 75
   },
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata",
+  "attachments": [],
   "steps": [
     {
       "name": "typecheck",
       "command": "npm run typecheck",
       "exitCode": 0,
-      "durationMs": 3055
+      "durationMs": 9703
     },
     {
-      "name": "lint+deps",
+      "name": "lint+deps+format",
       "command": "npm run lint",
       "exitCode": 0,
-      "durationMs": 3882
+      "durationMs": 15537
     },
     {
       "name": "deps-selftest",
       "command": "node tools/check-deps.mjs --selftest",
       "exitCode": 0,
-      "durationMs": 112
+      "durationMs": 188
     },
     {
-      "name": "unit+sim tests",
+      "name": "selftest:gates",
+      "command": "npm run selftest:gates",
+      "exitCode": 0,
+      "durationMs": 2503
+    },
+    {
+      "name": "unit+sim tests + coverage",
       "command": "npm test",
       "exitCode": 0,
-      "durationMs": 3083
+      "durationMs": 30983
     },
     {
       "name": "build",
       "command": "npm run build",
       "exitCode": 0,
-      "durationMs": 685
+      "durationMs": 1748
     },
     {
       "name": "manifest",
       "command": "npm run validate:manifest",
       "exitCode": 0,
-      "durationMs": 375
+      "durationMs": 553
+    },
+    {
+      "name": "assets-check",
+      "command": "npm run assets:check",
+      "exitCode": 0,
+      "durationMs": 536
+    },
+    {
+      "name": "assets-license",
+      "command": "npm run assets:license-report",
+      "exitCode": 0,
+      "durationMs": 543
+    },
+    {
+      "name": "assets-selftest",
+      "command": "npm run assets:selftest",
+      "exitCode": 0,
+      "durationMs": 506
+    },
+    {
+      "name": "reproducible-build",
+      "command": "npm run build:repro-check",
+      "exitCode": 0,
+      "durationMs": 4811
+    },
+    {
+      "name": "check-bundle",
+      "command": "npm run check:bundle",
+      "exitCode": 0,
+      "durationMs": 578
     },
     {
       "name": "e2e-smoke",
       "command": "node tools/e2e-smoke.mjs",
       "exitCode": 0,
-      "durationMs": 152
+      "durationMs": 311
     },
     {
       "name": "perf-smoke",
       "command": "node tools/perf-smoke.mjs",
-      "exitCode": 0,
-      "durationMs": 110
+      "exitCode": 1,
+      "durationMs": 154
     }
   ],
-  "notes": "Bongeszo (Playwright) es legacy-alapvonal D-REF meres: NOT RUN, tulajdonosi gepre hatravan."
+  "notes": "Osszesitett gepi kapusor (W01-W04 integracio). Tulajdonosi kapuk kulon: W01-G1/G4 HOLD, W01-G5 NOT RUN, QG-STAB-01 HOLD (nincs bongeszos teszt). Perf HOLD: a W03 harness devOnly buildbe kerult (dist-harness/), az eles JS igy 577625 B, de a three.js WebGLRenderer onmagaban ~536 kB, tehat az 524288 B keret keretlazitas nelkul nem teljesitheto; dontes tulaj/W19. Lasd evidence/W01/gap-report.md."
 }

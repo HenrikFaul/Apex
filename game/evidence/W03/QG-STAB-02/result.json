@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "sprint": "W03",
+  "gate": "QG-STAB-02",
+  "status": "NOT RUN",
+  "buildId": "nogit-20261222",
+  "timestampUtc": "2026-12-22T12:59:31.794Z",
+  "profile": "CI/local (szoftveres kornyezet; teljesitmeny-/latvanykapu itt nem adhato ki)",
+  "hardware": "linux/x64, node v24.22.1",
+  "measurements": {
+    "detectorUnitTestExitCode": 0
+  },
+  "thresholds": {
+    "maxNearBlackRatioPerFrame": 0.02,
+    "hardMaxNearBlackRatio": 0.1,
+    "maxClearColorRatio": 0
+  },
+  "steps": [
+    {
+      "name": "unit black-frame-detector.test.ts",
+      "command": "npx vitest run tests/unit/black-frame-detector.test.ts",
+      "exitCode": 0,
+      "durationMs": 1740
+    }
+  ],
+  "notes": "Korbejaras nem futott; detektor egysegteszt szintetikus kepeken futott. NOT RUN: nincs elerheto headless Chromium ebben a kornyezetben (APEX_CHROME nincs beallitva, playwright chromium nincs telepitve). Parancs tulaj/CI gepen: npx playwright-core install chromium && npm run build && node tools/w03-harness.mjs"
+}

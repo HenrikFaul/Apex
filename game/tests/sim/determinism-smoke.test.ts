@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { Prng } from '../../src/core/prng.js';
-import { SIM_DT_SECONDS, SIM_STEP_HZ } from '../../src/sim/index.js';
+import { Prng } from '../../src/core/prng';
+import { SIM_DT_SECONDS, SIM_STEP_HZ } from '../../src/sim/index';
 
 // W01 sim-fustteszt: a determinizmus alapja (seedelt PRNG, fix lepes).
 // Valodi szcenario-tesztek W02/W06-tol (QG-SIM-01).

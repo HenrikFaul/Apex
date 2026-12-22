@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W05",
+  "gate": "W05-G1+W05-G2 (sav B osszegzes)",
+  "buildId": "nogit-w05-lane-b",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T14:23:01.576Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1",
+  "browser": "node",
+  "scenario": {
+    "id": "lane-b-tools-control-legacy-geometry"
+  },
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W05 sav B)",
+  "attachments": [],
+  "status": "HOLD",
+  "measurements": {
+    "w05g1": "PASS",
+    "w05g2": "HOLD",
+    "controlTracks": {
+      "apex-oval": {
+        "nominalLengthM": 2730.97,
+        "measuredLengthM": 2730.97,
+        "lengthDeviationPct": 0,
+        "controlPoints": 325,
+        "gates": 14,
+        "gridSlots": 24,
+        "rMinM": 160.95,
+        "minParallelDistanceM": 59.74,
+        "validationErrors": 0,
+        "validationWarnings": 0,
+        "geometryTriangles": 30158,
+        "geometryDrawCalls": 7
+      },
+      "apex-test": {
+        "nominalLengthM": 3383.77,
+        "measuredLengthM": 3383.74,
+        "lengthDeviationPct": 0.001,
+        "controlPoints": 487,
+        "gates": 17,
+        "gridSlots": 24,
+        "rMinM": 14.77,
+        "minParallelDistanceM": 30.04,
+        "validationErrors": 0,
+        "validationWarnings": 0,
+        "geometryTriangles": 41690,
+        "geometryDrawCalls": 7
+      }
+    },
+    "legacy": {
+      "total": 27,
+      "pass": 19,
+      "fail": 8
+    },
+    "validatorSelftest": "18/18"
+  },
+  "thresholds": {
+    "validationErrors": 0
+  },
+  "steps": [
+    {
+      "name": "generate+validate+import+build+evidence",
+      "command": "node tools/track/write-evidence.mjs",
+      "exitCode": 0,
+      "durationMs": 0
+    }
+  ],
+  "notes": "Sav B leadandok: data/surfaces.json + semak, kontrollpalyak, legacy-import karanten, validator (zona alapszint), geometria-epito v0. Nyitott: GLB/W04 manifest integracio, racingLine kitoltese (T-W05-07), 31 vs 27 palya elteres, package.json scriptek bevezetese."
+}

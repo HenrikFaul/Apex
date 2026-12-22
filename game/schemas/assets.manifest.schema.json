@@ -1,27 +1,215 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "apex/assets.manifest.schema.json",
-  "title": "Asset manifest v1",
+  "title": "Asset manifest v1 (W04 4.7), schemaVersion=2. Migracio v0-rol: npm run assets:build",
   "type": "object",
-  "required": ["schemaVersion", "assets"],
+  "required": [
+    "schemaVersion",
+    "pipelineVersion",
+    "assets",
+    "bundles"
+  ],
   "additionalProperties": false,
   "properties": {
-    "schemaVersion": { "const": 1 },
+    "schemaVersion": {
+      "const": 2
+    },
+    "pipelineVersion": {
+      "type": "string",
+      "minLength": 1
+    },
     "assets": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "path", "sha256", "bytes", "licenseId"],
         "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "licenseId",
+          "devOnly",
+          "pipelineVersion",
+          "sourceRef",
+          "files",
+          "gpuBytesEstimate",
+          "trisPerLod",
+          "materialSlots",
+          "anchors",
+          "bundles"
+        ],
         "properties": {
-          "id": { "type": "string", "minLength": 1 },
-          "path": { "type": "string", "minLength": 1, "not": { "pattern": "^/|\\.\\." } },
-          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
-          "bytes": { "type": "integer", "minimum": 0 },
-          "licenseId": { "type": "string", "minLength": 1 },
-          "lod": { "type": "integer", "minimum": 0, "maximum": 3 },
-          "gpuBytesEstimate": { "type": "integer", "minimum": 0 },
-          "tags": { "type": "array", "items": { "type": "string" } }
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "car",
+              "track-piece",
+              "prop",
+              "texture-set",
+              "hdri",
+              "audio"
+            ]
+          },
+          "licenseId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "devOnly": {
+            "type": "boolean"
+          },
+          "pipelineVersion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceRef": {
+            "type": "string",
+            "minLength": 1
+          },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "sha256",
+                "bytes",
+                "role"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "not": {
+                    "pattern": "^/|\\.\\."
+                  }
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "role": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "gpuBytesEstimate": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "trisPerLod": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "materialSlots": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "bounds": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "min",
+              "max"
+            ],
+            "properties": {
+              "min": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "max": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          },
+          "variants": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "textureScale": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "maxLod": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3
+                }
+              }
+            }
+          },
+          "bundles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "bundles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "assetIds",
+          "byteLimitDesktop",
+          "byteLimitMobile"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assetIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "byteLimitDesktop": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "byteLimitMobile": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "gpuByteLimit": {
+            "type": "integer",
+            "minimum": 0
+          }
         }
       }
     }

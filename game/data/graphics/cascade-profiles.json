@@ -1,0 +1,70 @@
+{
+  "$schema": "../../schemas/cascade-profiles.schema.json",
+  "profiles": [
+    {
+      "profile": "ultra",
+      "count": 4,
+      "resolution": 2048,
+      "maxDistanceM": 250,
+      "filterSize": 5,
+      "splitLambda": 0.75,
+      "updateEveryFrames": [1, 1, 2, 4],
+      "transitionBandRatio": 0.1,
+      "contactShadow": "screen-space",
+      "shadowBudgetMs": 2.5,
+      "contactBudgetMs": 0.6
+    },
+    {
+      "profile": "high",
+      "count": 4,
+      "resolution": 2048,
+      "maxDistanceM": 250,
+      "filterSize": 5,
+      "splitLambda": 0.75,
+      "updateEveryFrames": [1, 1, 2, 4],
+      "transitionBandRatio": 0.1,
+      "contactShadow": "screen-space",
+      "shadowBudgetMs": 2.5,
+      "contactBudgetMs": 0.6
+    },
+    {
+      "profile": "medium",
+      "count": 3,
+      "resolution": 1536,
+      "maxDistanceM": 180,
+      "filterSize": 3,
+      "splitLambda": 0.75,
+      "updateEveryFrames": [1, 2, 4],
+      "transitionBandRatio": 0.1,
+      "contactShadow": "projected-blob",
+      "shadowBudgetMs": 2.5,
+      "contactBudgetMs": 0.1
+    },
+    {
+      "profile": "low",
+      "count": 2,
+      "resolution": 1024,
+      "maxDistanceM": 120,
+      "filterSize": 3,
+      "splitLambda": 0.75,
+      "updateEveryFrames": [1, 2],
+      "transitionBandRatio": 0.1,
+      "contactShadow": "projected-blob",
+      "shadowBudgetMs": 2.5,
+      "contactBudgetMs": 0.1
+    },
+    {
+      "profile": "mobile",
+      "count": 2,
+      "resolution": 1024,
+      "maxDistanceM": 100,
+      "filterSize": 2,
+      "splitLambda": 0.75,
+      "updateEveryFrames": [1, 4],
+      "transitionBandRatio": 0.1,
+      "contactShadow": "projected-blob",
+      "shadowBudgetMs": 4.0,
+      "contactBudgetMs": 0.1
+    }
+  ]
+}

@@ -1,6 +1,36 @@
 {
   "schemaVersion": 1,
-  "note": "Licenc-nyilvantartas vaz (QG-LEGAL-01). Kiadott buildben csak terjesztheto licencu asset lehet; valodi marka/logo/palyanev csak irasos licenccel. Minden manifest-bejegyzes licenseId-janak itt kell szerepelnie.",
-  "licenses": [],
-  "assets": []
+  "note": "Licenc-nyilvantartas (W04 4.12, QG-LEGAL-01). Minden manifest-asset licenseId-janak itt kell szerepelnie, proofFile bizonyitekkal; valodi marka csak brandLicenseRef-fel. Ellenorzo: npm run assets:license-report",
+  "licenses": [
+    {
+      "licenseId": "own-cc0-2026",
+      "name": "Sajat keszitesu mintaasset, CC0-1.0 ala helyezve",
+      "spdx": "CC0-1.0",
+      "redistributionAllowed": true,
+      "commercialAllowed": true,
+      "attributionRequired": false,
+      "source": "tools/assets/generate-samples.mjs (determinisztikus, sajat generalas)",
+      "proofFile": "docs/licenses/own-cc0-2026.txt",
+      "containsRealBrand": false,
+      "notes": "Nincs kulso forras, nincs valodi marka/logo/palyanev."
+    }
+  ],
+  "assets": [
+    {
+      "assetId": "car-sample-grey",
+      "licenseId": "own-cc0-2026"
+    },
+    {
+      "assetId": "prop-sample-barrier",
+      "licenseId": "own-cc0-2026"
+    },
+    {
+      "assetId": "texture-sample-grey",
+      "licenseId": "own-cc0-2026"
+    },
+    {
+      "assetId": "hdri-sample-noon",
+      "licenseId": "own-cc0-2026"
+    }
+  ]
 }

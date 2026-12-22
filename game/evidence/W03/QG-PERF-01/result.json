@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "sprint": "W03",
+  "gate": "QG-PERF-01",
+  "status": "NOT RUN",
+  "buildId": "nogit-20261222",
+  "timestampUtc": "2026-12-22T12:59:31.795Z",
+  "profile": "CI/local (szoftveres kornyezet; teljesitmeny-/latvanykapu itt nem adhato ki)",
+  "hardware": "linux/x64, node v24.22.1",
+  "measurements": {
+    "accounting": {
+      "three-webglImportMs": 61.6,
+      "three-webglExports": 443,
+      "three-webglHasWebGPURenderer": false,
+      "three-webglHasWebGLRenderer": true,
+      "three-webgpuImportMs": 90.8,
+      "three-webgpuExports": 637,
+      "three-webgpuHasWebGPURenderer": true,
+      "three-webgpuHasWebGLRenderer": false,
+      "bundleBytes:three.module.js": 675006,
+      "bundleBytes:three.webgpu.js": 1437729,
+      "bundleBytes:three.core.js": 1500994,
+      "bundleBytes:three.tsl.js": 10283,
+      "adrSceneTriangles": 1617602,
+      "adrSceneDrawCalls": 302,
+      "adrSceneInstanced": 10000,
+      "cpuFramePrepMsP50": 0.028,
+      "cpuFramePrepMsP95": 0.061,
+      "note": "CPU-oldali accounting Node-ban; GPU kepkockaido NOT RUN (nincs bongeszo/GPU ebben a kornyezetben). SwiftShader-adat kapura amugy sem hasznalhato (W03 4.1)."
+    }
+  },
+  "thresholds": {
+    "emptySceneDRefMs": 2,
+    "calibrationDRefMs": 4,
+    "calibrationDrawCalls": 20,
+    "emptySceneMRefMs": 6,
+    "calibrationMRefMs": 10
+  },
+  "steps": [],
+  "notes": "D-REF/M-REF tulaj-gep kapu; szoftveres megjelenitorol nem adhato ki (W03 4.13). Utmutato: docs/adr/0001-render-path.md."
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W05",
+  "gate": "W05-G2",
+  "buildId": "nogit-w05-lane-b",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T14:23:01.575Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1",
+  "browser": "node",
+  "scenario": {
+    "id": "legacy-import-quarantine"
+  },
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata (W05 sav B)",
+  "attachments": [],
+  "status": "HOLD",
+  "measurements": {
+    "sourceTrackCount": 27,
+    "specExpectedTrackCount": 31,
+    "reported": 27,
+    "passCandidates": 19,
+    "fail": 8,
+    "failIds": [
+      "monaco",
+      "suzuka",
+      "melbourne",
+      "shanghai",
+      "barcelona",
+      "montreal",
+      "mexico-city",
+      "qatar"
+    ]
+  },
+  "thresholds": {
+    "lengthDeviationMaxPct": 2,
+    "minRadiusM": 12,
+    "widthRangeM": [
+      8,
+      20
+    ],
+    "maxGradePct": 12,
+    "maxCurvatureJumpPer2M": 0.02,
+    "parallelRule": "tavolsag > szelessegosszeg + 4 m (iv-tavolsag > 60 m, kozel parhuzamos irany |cos|>0.7, 10 m-es mintazas)",
+    "measurementMethod": "centripetal Catmull-Rom, 2 m-es ivhossz-mintak, irany +-4 m hurbol, kappa=-d(phi)/ds"
+  },
+  "steps": [
+    {
+      "name": "import-legacy",
+      "command": "node tools/track/import-legacy.mjs",
+      "exitCode": 0,
+      "durationMs": 0
+    }
+  ],
+  "notes": "W05-G2 HOLD: a jelentes a forras mind a 27 palyajarol kesz (PASS/FAIL okokkal), de a specifikacio 31 palyat var; a tracks/tracks.json 27-et tartalmaz. Reszletek: evidence/W05/legacy-import/report.json + summary.md."
+}

@@ -1,0 +1,56 @@
+{
+  "id": "texture-sample-grey",
+  "kind": "texture-set",
+  "licenseId": "own-cc0-2026",
+  "devOnly": false,
+  "bundles": [
+    "core",
+    "start:sample"
+  ],
+  "budgets": {
+    "bytes": 4000000,
+    "materialSlots": 0,
+    "tris": []
+  },
+  "files": [
+    {
+      "file": "albedo.ppm",
+      "role": "albedo"
+    },
+    {
+      "file": "normal.ppm",
+      "role": "normal"
+    },
+    {
+      "file": "orm.ppm",
+      "role": "orm"
+    }
+  ],
+  "gpuBytesEstimate": 49152,
+  "trisPerLod": [],
+  "materialSlots": 0,
+  "anchors": [],
+  "textures": [
+    {
+      "role": "albedo",
+      "size": 64,
+      "colorSpace": "srgb"
+    },
+    {
+      "role": "normal",
+      "size": 64,
+      "colorSpace": "linear"
+    },
+    {
+      "role": "orm",
+      "size": 64,
+      "colorSpace": "linear"
+    }
+  ],
+  "variants": {
+    "mobile": {
+      "textureScale": 0.5
+    }
+  },
+  "notes": "PPM forras-minta; KTX2 kodolas + ORM-csomagolas ellenorzese NOT RUN (nincs kodolo). ORM csatornak: R=takaras G=erdesseg B=femesseg."
+}

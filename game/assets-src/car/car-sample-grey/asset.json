@@ -1,0 +1,58 @@
+{
+  "id": "car-sample-grey",
+  "kind": "car",
+  "licenseId": "own-cc0-2026",
+  "devOnly": false,
+  "bundles": [
+    "start:sample"
+  ],
+  "budgets": {
+    "bytes": 12000000,
+    "materialSlots": 12,
+    "tris": [
+      300000,
+      60000,
+      15000,
+      3000
+    ]
+  },
+  "files": [
+    {
+      "file": "car-sample-grey.glb",
+      "role": "lod0"
+    }
+  ],
+  "gpuBytesEstimate": 4096,
+  "trisPerLod": [
+    12
+  ],
+  "materialSlots": 1,
+  "anchors": [
+    "Body",
+    "Wheel_FL",
+    "Wheel_FR",
+    "Wheel_RL",
+    "Wheel_RR",
+    "SteeringWheel",
+    "Cam_Cockpit"
+  ],
+  "bounds": {
+    "min": [
+      -0.95,
+      0,
+      -2.2
+    ],
+    "max": [
+      0.95,
+      1.2,
+      2.2
+    ]
+  },
+  "variants": {
+    "mobile": {
+      "textureScale": 0.5,
+      "maxLod": 1
+    }
+  },
+  "notes": "Szurke mintaauto teljes csomopont-szerzodessel (W04 4.4/4.13), egyetlen LOD; LOD-lanc generalasa es meshopt/KTX2 kodolas NOT RUN (nincs kodolo-fuggoseg)."
+}

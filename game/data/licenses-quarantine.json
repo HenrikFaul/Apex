@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "note": "Karantén-lista (W04 4.12): nem terjesztheto legacy keszletek. Ezekbol semmi nem kerulhet a public/assets ala uj licenc-bejegyzes es ujrageneralas nelkul. A legacy modellek masolasa licenc-bejegyzes nelkul tiltott (W04 fejlec).",
+  "quarantine": [
+    {
+      "id": "legacy-vehicle-models",
+      "status": "not-distributable",
+      "reason": "Valodi markas / nem kereskedelmi licencu letoltott modellek (DEF-039); repoban sincsenek (DEF-036)."
+    },
+    {
+      "id": "legacy-track-geometry",
+      "status": "not-distributable",
+      "reason": "Legacy palyageometria csak olvashato referencia; W05 ujraepiti ellenorzott adatkent."
+    },
+    {
+      "id": "legacy-embedded-images",
+      "status": "not-distributable",
+      "reason": "Base64-be agyazott kepek a legacy forrasban (DEF-009); forras es licenc tisztazatlan."
+    }
+  ]
+}

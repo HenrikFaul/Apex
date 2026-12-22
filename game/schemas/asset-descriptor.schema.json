@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apex/asset-descriptor.schema.json",
+  "title": "Forras-leiro (W04 4.3): assets-src/<fajta>/<id>/asset.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "licenseId",
+    "devOnly",
+    "bundles",
+    "budgets",
+    "files",
+    "gpuBytesEstimate",
+    "trisPerLod",
+    "materialSlots",
+    "anchors"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "kind": {
+      "enum": [
+        "car",
+        "track-piece",
+        "prop",
+        "texture-set",
+        "hdri",
+        "audio"
+      ]
+    },
+    "licenseId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "devOnly": {
+      "type": "boolean"
+    },
+    "bundles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bytes",
+        "materialSlots",
+        "tris"
+      ],
+      "properties": {
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "materialSlots": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tris": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "role"
+        ],
+        "properties": {
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "not": {
+              "pattern": "^/|\\.\\."
+            }
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceSha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "gpuBytesEstimate": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "trisPerLod": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "materialSlots": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "anchors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "max": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "variants": {
+      "type": "object"
+    },
+    "textures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "size",
+          "colorSpace"
+        ],
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "colorSpace": {
+            "enum": [
+              "srgb",
+              "linear"
+            ]
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

@@ -14,4 +14,18 @@ describe('check-deps fuggosegi szabaly', () => {
     const out = execFileSync('node', ['tools/check-deps.mjs'], { encoding: 'utf8' });
     expect(out).toContain('check-deps PASS');
   });
+  it('a szkript tablaja megegyezik a W01 4.5 tablaval', async () => {
+    // @ts-expect-error - .mjs eszkoz tipusdeklaracio nelkul
+    const { ALLOWED } = await import('../../tools/check-deps.mjs');
+    expect(ALLOWED).toEqual({
+      core: [],
+      sim: ['core'],
+      assets: ['core'],
+      render: ['core', 'sim', 'assets'],
+      audio: ['core', 'sim', 'assets'],
+      ui: ['core', 'sim', 'assets'],
+      debug: ['core', 'sim', 'render', 'assets', 'audio', 'ui'],
+      game: ['core', 'sim', 'render', 'assets', 'audio', 'ui', 'game', 'debug'],
+    });
+  });
 });

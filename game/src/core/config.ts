@@ -35,8 +35,18 @@ export const LAYER_ORDER: readonly LayerName[] = [
 ];
 
 export type FieldSchema =
-  | { readonly type: 'number'; readonly default: number; readonly min: number; readonly max: number }
-  | { readonly type: 'integer'; readonly default: number; readonly min: number; readonly max: number }
+  | {
+      readonly type: 'number';
+      readonly default: number;
+      readonly min: number;
+      readonly max: number;
+    }
+  | {
+      readonly type: 'integer';
+      readonly default: number;
+      readonly min: number;
+      readonly max: number;
+    }
   | { readonly type: 'boolean'; readonly default: boolean }
   | { readonly type: 'string'; readonly default: string }
   | { readonly type: 'enum'; readonly default: string; readonly values: readonly string[] };
@@ -51,12 +61,33 @@ export interface ResolvedConfig {
   get(key: string): ConfigValue;
   /** Soronként: kulcs = érték (réteg). Naplóba és hibakereséshez. */
   explain(): string;
+  /** Stabil (kulcs szerint rendezett) JSON a telemetria futás-fejlécéhez. */
+  resolvedJson(): string;
+}
+
+function validateNumeric(
+  key: string,
+  field: Extract<FieldSchema, { type: 'number' | 'integer' }>,
+  value: unknown,
+): string | undefined {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    return `${key}: véges szám kell, kapott: ${String(value)}`;
+  }
+  if (field.type === 'integer' && !Number.isInteger(value)) {
+    return `${key}: egész szám kell, kapott: ${value}`;
+  }
+  if (value < field.min || value > field.max) {
+    return `${key}: tartomány [${field.min}, ${field.max}], kapott: ${value}`;
+  }
+  return undefined;
 }
 
 function validateValue(key: string, field: FieldSchema, value: unknown): string | undefined {
   switch (field.type) {
     case 'boolean':
-      return typeof value === 'boolean' ? undefined : `${key}: boolean kell, kapott: ${typeof value}`;
+      return typeof value === 'boolean'
+        ? undefined
+        : `${key}: boolean kell, kapott: ${typeof value}`;
     case 'string':
       return typeof value === 'string' ? undefined : `${key}: string kell, kapott: ${typeof value}`;
     case 'enum':
@@ -64,36 +95,27 @@ function validateValue(key: string, field: FieldSchema, value: unknown): string 
         ? undefined
         : `${key}: engedélyezett értékek [${field.values.join(', ')}], kapott: ${String(value)}`;
     case 'number':
-    case 'integer': {
-      if (typeof value !== 'number' || !Number.isFinite(value)) {
-        return `${key}: véges szám kell, kapott: ${String(value)}`;
-      }
-      if (field.type === 'integer' && !Number.isInteger(value)) {
-        return `${key}: egész szám kell, kapott: ${value}`;
-      }
-      if (value < field.min || value > field.max) {
-        return `${key}: tartomány [${field.min}, ${field.max}], kapott: ${value}`;
-      }
-      return undefined;
-    }
+    case 'integer':
+      return validateNumeric(key, field, value);
   }
 }
 
-export function resolveConfig(
-  schema: ConfigSchema,
-  layers: ConfigLayers,
-): Result<ResolvedConfig, ApexError> {
+interface Resolution {
+  readonly issues: string[];
+  readonly values: Record<string, ConfigValue>;
+  readonly provenance: Record<string, LayerName | 'default'>;
+}
+
+function collectResolution(schema: ConfigSchema, layers: ConfigLayers): Resolution {
   const issues: string[] = [];
   const values: Record<string, ConfigValue> = {};
   const provenance: Record<string, LayerName | 'default'> = {};
-
   for (const [key, field] of Object.entries(schema)) {
     const issue = validateValue(key, field, field.default);
     if (issue !== undefined) issues.push(`séma-alapérték hibás — ${issue}`);
     values[key] = field.default;
     provenance[key] = 'default';
   }
-
   for (const layerName of LAYER_ORDER) {
     const layer = layers[layerName];
     if (layer === undefined) continue;
@@ -112,23 +134,13 @@ export function resolveConfig(
       provenance[key] = layerName;
     }
   }
+  return { issues, values, provenance };
+}
 
-  if (issues.length > 0) {
-    return err(
-      new ApexError({
-        code: ErrorCode.ConfigInvalid,
-        category: 'config',
-        message: `Érvénytelen konfiguráció: ${issues.length} probléma.`,
-        recoverable: true,
-        issues,
-        context: { issueCount: issues.length },
-      }),
-    );
-  }
-
-  const frozenValues = Object.freeze({ ...values });
-  const frozenProvenance = Object.freeze({ ...provenance });
-  return ok({
+function buildResolved(resolution: Resolution): ResolvedConfig {
+  const frozenValues = Object.freeze({ ...resolution.values });
+  const frozenProvenance = Object.freeze({ ...resolution.provenance });
+  return {
     values: frozenValues,
     provenance: frozenProvenance,
     get(key: string): ConfigValue {
@@ -149,7 +161,35 @@ export function resolveConfig(
         .map((key) => `${key} = ${String(frozenValues[key])} (${frozenProvenance[key]})`)
         .join('\n');
     },
-  });
+    resolvedJson(): string {
+      const sorted: Record<string, ConfigValue> = {};
+      for (const key of Object.keys(frozenValues).sort()) {
+        const value = frozenValues[key];
+        if (value !== undefined) sorted[key] = value;
+      }
+      return JSON.stringify(sorted);
+    },
+  };
+}
+
+export function resolveConfig(
+  schema: ConfigSchema,
+  layers: ConfigLayers,
+): Result<ResolvedConfig, ApexError> {
+  const resolution = collectResolution(schema, layers);
+  if (resolution.issues.length > 0) {
+    return err(
+      new ApexError({
+        code: ErrorCode.ConfigInvalid,
+        category: 'config',
+        message: `Érvénytelen konfiguráció: ${resolution.issues.length} probléma.`,
+        recoverable: true,
+        issues: resolution.issues,
+        context: { issueCount: resolution.issues.length },
+      }),
+    );
+  }
+  return ok(buildResolved(resolution));
 }
 
 /**
@@ -181,3 +221,53 @@ export const GAME_CONFIG_SCHEMA: ConfigSchema = {
   'setup.brakeBiasFront': { type: 'number', default: 0.56, min: 0.4, max: 0.75 },
   'setup.finalDriveRatio': { type: 'number', default: 3.4, min: 2, max: 6 },
 };
+
+/**
+ * Feature flag nyilvántartás (W02 4.6): legfeljebb 10 élő flag, mindegyik
+ * gazdával és lejárati sprinttel. Lejárt flag a validációt megbuktatja,
+ * így a CI is piros lesz — nincs örökre bent maradó kapcsoló (DEF-033).
+ */
+export interface FeatureFlag {
+  readonly id: string;
+  readonly defaultValue: boolean;
+  readonly owner: string;
+  /** Sprintazonosító, pl. 'W12'; ebben a sprintben már nem élhet. */
+  readonly expiresInSprint: string;
+}
+
+export const MAX_LIVE_FEATURE_FLAGS = 10;
+export const FEATURE_FLAGS: readonly FeatureFlag[] = [];
+
+function sprintNumber(id: string): number | undefined {
+  const m = /^[WU](\d{2})$/.exec(id);
+  return m ? Number(m[1]) : undefined;
+}
+
+/** Visszaadja a problemak listajat; ures lista = ervenyes nyilvántartás. */
+export function validateFeatureFlags(
+  flags: readonly FeatureFlag[],
+  currentSprint: string,
+): string[] {
+  const issues: string[] = [];
+  const current = sprintNumber(currentSprint);
+  if (current === undefined) issues.push(`currentSprint: hibás sprintazonosító '${currentSprint}'`);
+  if (flags.length > MAX_LIVE_FEATURE_FLAGS) {
+    issues.push(`feature flag: ${flags.length} élő flag, a korlát ${MAX_LIVE_FEATURE_FLAGS}`);
+  }
+  const seen = new Set<string>();
+  for (const flag of flags) {
+    if (flag.id.length === 0) issues.push('feature flag: üres azonosító');
+    if (seen.has(flag.id)) issues.push(`feature flag '${flag.id}': duplikált azonosító`);
+    seen.add(flag.id);
+    if (flag.owner.length === 0) issues.push(`feature flag '${flag.id}': nincs gazda`);
+    const expiry = sprintNumber(flag.expiresInSprint);
+    if (expiry === undefined) {
+      issues.push(`feature flag '${flag.id}': hibás lejárati sprint '${flag.expiresInSprint}'`);
+    } else if (current !== undefined && expiry <= current) {
+      issues.push(
+        `feature flag '${flag.id}': lejárt (${flag.expiresInSprint} <= ${currentSprint}), törölni kell`,
+      );
+    }
+  }
+  return issues;
+}

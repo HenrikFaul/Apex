@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W11",
+  "gate": "W11-G1..G6 (gepi resz)",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T14:35:00Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1, GPU nelkul",
+  "browser": "node",
+  "scenario": { "id": "lighting-materials-data-validation" },
+  "runs": { "count": 1 },
+  "operator": "automata (W11 sav + integracio)",
+  "attachments": [],
+  "status": "HOLD",
+  "measurements": {
+    "materialsValidate": "PASS: 16 anyag, 5 preset, 0 sertes",
+    "unitTestsW11": "55/55 PASS",
+    "greyCalibrationCpu": "18% szurke egysegnyi megvilagitassal ~117.6 sRGB (cel 110-128)"
+  },
+  "gates": {
+    "W11-G1": "HOLD (ADR-005 vaz, GPU-meres nelkul nincs dontes)",
+    "W11-G2": "NOT RUN (GPU + HDRI kell)",
+    "W11-G3": "NOT RUN (D-REF GPU kell)",
+    "W11-G4": "PASS gepi resz",
+    "W11-G5": "NOT RUN (nincs texturas palyafelulelet)",
+    "W11-G6": "HOLD (ADR-006 vaz + B-logika, A/B dontes meresre var)"
+  },
+  "notes": "HDRI/texturak not-acquired; renderer-integracio es tulajdonosi D-REF/M-REF meres hatravan."
+}

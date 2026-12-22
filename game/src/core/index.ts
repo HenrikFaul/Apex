@@ -16,3 +16,4 @@ export * from './config';
 export * from './telemetry';
 export * from './scheduler';
 export * from './command-queue';
+export * from './logger';

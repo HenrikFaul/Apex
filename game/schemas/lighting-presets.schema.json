@@ -1,0 +1,104 @@
+{
+  "$id": "apex/lighting-presets.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "presets": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "autoBrightenEvPerSec": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "autoDarkenEvPerSec": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "autoExposureRangeEv": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "envIntensity": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "exposureEv": {
+            "type": "number"
+          },
+          "gradeLutAssetId": {
+            "type": ["string", "null"]
+          },
+          "gradeMaxDeviation": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "greyTargetSrgb": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": "number"
+          },
+          "greyToleranceSrgb": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "hdriAssetId": {
+            "type": ["string", "null"]
+          },
+          "hdriStatus": {
+            "enum": ["not-acquired", "licensed"]
+          },
+          "id": {
+            "enum": ["day-clear", "overcast", "golden-hour", "dusk", "night-city"]
+          },
+          "sunColorTempK": {
+            "maximum": 12000,
+            "minimum": 1000,
+            "type": "number"
+          },
+          "sunDirection": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "sunIntensity": {
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "hdriAssetId",
+          "hdriStatus",
+          "sunDirection",
+          "sunIntensity",
+          "envIntensity",
+          "sunColorTempK",
+          "exposureEv",
+          "autoExposureRangeEv",
+          "autoBrightenEvPerSec",
+          "autoDarkenEvPerSec",
+          "greyTargetSrgb",
+          "greyToleranceSrgb",
+          "gradeLutAssetId",
+          "gradeMaxDeviation"
+        ],
+        "type": "object"
+      },
+      "maxItems": 5,
+      "minItems": 5,
+      "type": "array"
+    }
+  },
+  "required": ["presets"],
+  "title": "Napszak-presetek (W11 4.2): data/graphics/lighting-presets.json",
+  "type": "object"
+}

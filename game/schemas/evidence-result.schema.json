@@ -1,37 +1,76 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "apex/evidence-result.schema.json",
-  "title": "Kapu-bizonyitek result.json v1 (KOZOS_ALAP 5)",
-  "type": "object",
-  "required": ["schemaVersion", "sprint", "gate", "status", "buildId", "timestampUtc", "steps"],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "properties": {
-    "schemaVersion": { "const": 1 },
-    "sprint": { "type": "string", "pattern": "^[WU][0-9]{2}$" },
-    "gate": { "type": "string", "minLength": 1 },
-    "status": { "enum": ["PASS", "HOLD", "FAIL", "NOT RUN"] },
-    "buildId": { "type": "string", "minLength": 1 },
-    "timestampUtc": { "type": "string", "format": "date-time" },
-    "profile": { "type": "string" },
+    "attachments": { "items": { "type": "string" }, "type": "array" },
+    "browser": { "type": "string" },
+    "buildId": { "minLength": 1, "type": "string" },
+    "commit": { "minLength": 1, "type": "string" },
+    "gate": { "minLength": 1, "type": "string" },
     "hardware": { "type": "string" },
-    "track": { "type": "string" },
-    "car": { "type": "string" },
-    "weather": { "type": "string" },
-    "seed": { "type": "integer" },
     "measurements": { "type": "object" },
-    "thresholds": { "type": "object" },
-    "steps": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["name", "command", "exitCode", "durationMs"],
-        "properties": {
-          "name": { "type": "string" },
-          "command": { "type": "string" },
-          "exitCode": { "type": "integer" },
-          "durationMs": { "type": "number", "minimum": 0 }
-        }
-      }
+    "notes": { "type": "string" },
+    "operator": { "minLength": 1, "type": "string" },
+    "profile": { "enum": ["D-REF", "D-MIN", "M-REF", "CI"] },
+    "runs": {
+      "properties": {
+        "count": { "minimum": 1, "type": "integer" },
+        "median": { "type": "number" },
+        "spread": { "type": "number" }
+      },
+      "required": ["count"],
+      "type": "object"
     },
-    "notes": { "type": "string" }
-  }
+    "scenario": {
+      "properties": {
+        "camera": { "type": "string" },
+        "car": { "type": "string" },
+        "id": { "minLength": 1, "type": "string" },
+        "seed": { "type": "integer" },
+        "track": { "type": "string" },
+        "weather": { "type": "string" }
+      },
+      "required": ["id"],
+      "type": "object"
+    },
+    "schemaVersion": { "enum": [1, 2] },
+    "sprint": { "pattern": "^[WU][0-9]{2}$", "type": "string" },
+    "status": { "enum": ["PASS", "HOLD", "FAIL", "NOT RUN"] },
+    "steps": {
+      "items": {
+        "properties": {
+          "command": { "type": "string" },
+          "durationMs": { "minimum": 0, "type": "number" },
+          "exitCode": { "type": "integer" },
+          "name": { "type": "string" }
+        },
+        "required": ["name", "command", "exitCode", "durationMs"],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "thresholds": { "type": "object" },
+    "timestampUtc": { "format": "date-time", "type": "string" }
+  },
+  "required": [
+    "schemaVersion",
+    "sprint",
+    "gate",
+    "status",
+    "buildId",
+    "commit",
+    "timestampUtc",
+    "profile",
+    "hardware",
+    "browser",
+    "scenario",
+    "measurements",
+    "thresholds",
+    "runs",
+    "operator",
+    "attachments",
+    "notes"
+  ],
+  "title": "Kapu-bizonyitek result.json v2 (W01 4.8; v1 visszafele kompatibilis olvasas)",
+  "type": "object"
 }

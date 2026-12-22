@@ -56,7 +56,9 @@ export class Prng {
   }
 
   /** Egyenletes eloszlás [0, 1) intervallumon, 32 bit felbontással. */
-  next(): number { return this.nextFloat(); }
+  next(): number {
+    return this.nextFloat();
+  }
   nextFloat(): number {
     return this.nextUint32() / 4294967296;
   }

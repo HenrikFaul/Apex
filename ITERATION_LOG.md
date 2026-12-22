@@ -4485,3 +4485,63 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
   448k-1,17M/frame mobil/low, heap ~30 MB. Forrás-játékosautó 935 036 tri
   (cél >=2M) külön. Pontozás nem változott érdemben: ~20-27/60, kapu 42,
   NEM cinematic kész. László telefonos elfogadása hátravan.
+
+## 2026-12-22 — Plans audit sprint W01+W02 (tiszta újraírás)
+- plans branch leltár: README, KOZOS_ALAP, SPRINT_TERKEP, audit A01/A02/A04/A05 létezik; 00/01/02/03/04, A03/A06–A16, web/W01–W20, ue5/U01–U06 részletes fájlok hiányoznak.
+- W01 váz game/ alatt (Vite+TS strict), gate PASS 8/8; W02 core 13 modul integrálva, lane-tesztek 70/70, lefedettség 98,51% sor.
+- Legacy index.html érintetlen (sha256 376952ec…50999), éles deploy nem történt, legacy alapvonal HOLD (D-REF NOT RUN), UE5 U01 NOT RUN, verzió-döntés 5.6 vs 5.8 nyitott.
+
+## 2026-12-22 — APEX integrációs sáv (W03+W04+gap után): harness devOnly, perf HOLD
+- W03 harness kizárva az éles bundle-ből: `vite build` csak játék-entry;
+  harness külön devOnly build (`npm run build:harness`, `--mode harness`
+  → `dist-harness/`, gitignore), `tools/w03-harness.mjs` azt szolgálja ki
+  (hiány esetén megépíti). Éles JS: 1 251 347 B → 577 625 B (egyetlen
+  main chunk, gzip ~146 kB).
+- Perf-kapu őszintén HOLD, keret nem lazítva: 577 625 B > 524 288 B.
+  Ok bizonyítva: a three.js `WebGLRenderer` önmagában 535 851 B
+  minifikálva (named vs namespace import azonos, esnext target azonos),
+  tehát three-alapú éles bundle 512 KiB alatt nem fér el. Döntés
+  (keret ADR-rel / render-út váltás) tulajdonos/W19.
+- Függőségek pontos verzión: `@types/three` 0.188.0, `playwright-core`
+  1.57.0 — package.json már pontos volt, package-lock.json gyökér
+  bejegyzései `^`-ról pontosra szinkronizálva (telepített verziók
+  változatlanok).
+- `npm test`: 157/157 PASS (18 fájl, coverage sor 99,83% / ág 93,51%
+  core+sim). `npm run gate`: 13/14 PASS, egyetlen bukás perf-smoke
+  (577 625 > 524 288 B), bizonyíték game/evidence/W01/gate/result.json.
+- CI: bináris minta-assetek nem részei az UTF-8 snapshotnak, a
+  game-ci static/build job determinisztikusan generálja őket
+  (assets:samples + assets:build, idempotens, hash-azonos).
+- Legacy index.html érintetlen (sha256 376952ec…50999), éles deploy
+  nem történt (új váz).
+- GitHub push (HenrikFaul/Apex main, game/ + .github/, 185 UTF-8 fájl,
+  590 172 B; 12 bináris minta-asset kizárva, CI generálja): jóváhagyási
+  kártya approved, de a GitHub MCP push_files 403 „Resource not
+  accessible by integration" hibával elutasította (tree létrehozás).
+  Távoli main változatlan: 1337a69d0267012992f2add9ec06285e8bab43ac.
+  Push NEM történt; GitHub App írási jogosultság/repo-kiválasztás
+  tulajdonosi ellenőrzése kell, utána a manifesttel újra futtatható.
+
+## 2026-12-22 — W05 palyarendszer v2 + W11 vilagitas/anyagok (plans sprint)
+- W05 sav A: sim/track mag (Catmull-Rom, ivhossz, keretek, sutott
+  mintasor, project/surfaceAt/sweepWalls/gatesCrossed allokacio-
+  mentesen, zona-validator teljes nyomvonalra, idealis iv +
+  sebessegprofil), 63/63 sajat teszt, coverage sim/track sor
+  96,74% / ag 84,5%. Mikro: surfaceAt 0,48 us, sweepWalls 0,93 us,
+  project 2,68 us (koltsegvetes 2,0 — D-REF ujrameres kell).
+- W05 sav B: kontrollpalyak apex-oval 2730,97 m / apex-test
+  3383,74 m validalva PASS, geometria 30 158 / 41 690 tri, 7 draw
+  (koztes JSON, meg nem GLB/manifest). Legacy-import: forras 27
+  palya (nem 31), 19 PASS jelolt / 8 FAIL okokkal, W05-G2 HOLD.
+- W11: lighting (5 preset, expozicio, kaszkad-tabla + texel-snap,
+  ejszakai B-logika) + materials (16 mesteranyag, 17 szabalyos
+  validator, texel-suruseg), 55/55 teszt, materials:validate PASS
+  0 sertes. ADR-005/006 vaz HOLD, HDRI/textura not-acquired,
+  GPU-kapuk NOT RUN.
+- Integracio: package.json scriptek (track:*, materials:validate),
+  determinizmus-tesztek explicit 60 s timeout (assert valtozatlan,
+  megosztott VM terheles), structuredClone lint javitas.
+- Meres: npm test 275/275 PASS (30 fajl), gate 13/14, egyetlen
+  bukas perf-smoke bundle 577 625 > 524 288 B (valtozatlan,
+  keret nem lazitva). Legacy index.html erintetlen sha256 376952ec.
+- Eles deploy nem tortent (uj vaz, HOLD kapuk).

@@ -1,6 +1,6 @@
-# Hozzajarulasi szabalyok (W01)
+# Hozzajarulasi szabalyok (W01+W02)
 
-Forras: KOZOS_ALAP.md (kotlezo alap) es SPRINT_TERKEP.md W01.
+Forras: KOZOS_ALAP.md (kotelezo alap), SPRINT_TERKEP.md es a W01/W02 sprintfajlok.
 
 ## Hatarok
 
@@ -30,5 +30,9 @@ Forras: KOZOS_ALAP.md (kotlezo alap) es SPRINT_TERKEP.md W01.
 Tesztelesi sorrend (KOZOS_ALAP 6): statikus -> egyseg -> sim szcenario -> integracio ->
 bongeszo fust -> kepernyos/vizualis -> kezi proba. Egy szint csak zold elozo szint utan.
 
-Parancsok: `npm run dev|build|typecheck|lint|test|test:sim|e2e|perf|gate`
-Kapu-bizonyitek: `npm run gate` -> evidence/W01/gate/result.json
+Parancsok: `npm run dev|build|typecheck|lint|test|test:sim|e2e|perf|gate|selftest:gates`
+Egyetlen kapu: `npm run gate -- <kapu-azonosito>` (definiciok: tools/gates.json).
+Uj gepi szabaly csak a hozza tartozo szandekosan hibas mintaval egyutt veheto fel
+(tests/fixtures/violations/, `npm run selftest:gates`).
+Kapu-bizonyitek: `npm run gate` -> evidence/W01/gate/result.json;
+kapunkent: evidence/<sprint>/<kapu>/result.json (schemaVersion 2).

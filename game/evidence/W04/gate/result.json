@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "sprint": "W04",
+  "gate": "QG-LEGAL-01+W04-G1..G4 (funkcionalis); QG-LOAD-02/W04-G5 NOT RUN",
+  "status": "FAIL",
+  "buildId": "nogit-20261222",
+  "timestampUtc": "2026-12-22T13:18:50.086Z",
+  "profile": "CI/local node (szoftveres kornyezet; teljesitmeny-/latvanykapu itt nem adhato ki)",
+  "hardware": "linux/x64, node v24.22.1",
+  "measurements": {
+    "assets": 4,
+    "files": 6,
+    "totalBytes": 63597,
+    "bundles": 2,
+    "deterministicManifestLock": 1,
+    "stepsPassed": 9,
+    "stepsTotal": 10
+  },
+  "thresholds": {
+    "licenseViolations": 0,
+    "budgetViolations": 0,
+    "leaksAfter50Cycles": 0
+  },
+  "steps": [
+    {
+      "name": "assets:samples (determinisztikus mintak)",
+      "command": "npm run assets:samples",
+      "exitCode": 0,
+      "durationMs": 426
+    },
+    {
+      "name": "assets:build #1",
+      "command": "npm run assets:build",
+      "exitCode": 0,
+      "durationMs": 387
+    },
+    {
+      "name": "assets:build #2 (W04-G1 determinizmus)",
+      "command": "npm run assets:build",
+      "exitCode": 0,
+      "durationMs": 387
+    },
+    {
+      "name": "assets:check",
+      "command": "npm run assets:check",
+      "exitCode": 0,
+      "durationMs": 398
+    },
+    {
+      "name": "validate:manifest",
+      "command": "npm run validate:manifest",
+      "exitCode": 0,
+      "durationMs": 629
+    },
+    {
+      "name": "assets:license-report (QG-LEGAL-01)",
+      "command": "npm run assets:license-report",
+      "exitCode": 0,
+      "durationMs": 533
+    },
+    {
+      "name": "assets:pull (helyi hash)",
+      "command": "npm run assets:pull",
+      "exitCode": 0,
+      "durationMs": 499
+    },
+    {
+      "name": "assets:selftest (kapuk onprobaja)",
+      "command": "npm run assets:selftest",
+      "exitCode": 0,
+      "durationMs": 523
+    },
+    {
+      "name": "npm test (nulla-regresszio)",
+      "command": "npm test",
+      "exitCode": 0,
+      "durationMs": 10766
+    },
+    {
+      "name": "npm run gate (nulla-regresszio)",
+      "command": "npm run gate",
+      "exitCode": 1,
+      "durationMs": 33230
+    }
+  ],
+  "notes": "PASS (funkcionalis): QG-LEGAL-01, W04-G1 determinizmus, W04-G2 koltsegvetes, W04-G3 nincs nema tartalek, W04-G4 dist tisztasag (selftest), QG-MEM-02 50 ciklus 0 szivargas (teszt). NOT RUN: QG-LOAD-02 hideg/meleg betoltes + foszal-blokk D-REF-en (tulaj); W04-G5 tiszta klon pull+build (ADR-004 dontes + feltoltes utan); meshopt/KTX2/LOD/HDRI-eloszures kodolas; worker-dekodolas + GPU-feltoltes (W03); Cache Storage adapter; bongeszos fustteszt (Playwright nincs bekotve). ADR-004: javaslat objektumtar, statusz HOLD tulaj-dontesig. Gate: 13/14 lepes PASS; perf-smoke FAIL a parhuzamos W03 three.js harness JS-merete miatt (1251347 B > 524288 B koltsegvetes), nem W04 asset-okozta."
+}

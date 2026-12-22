@@ -1,3 +1,4 @@
 # debug/
 
-Telemetria, overlay-ek, meroszondak. Eles buildben nincs window.* kampo (tiltolista 6).
+Mero-overlay, statisztika (stats.json), fekete-kep detektor (W03).
+A NaN-or a render retegben el, innen ujraexportalva.

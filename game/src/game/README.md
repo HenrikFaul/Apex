@@ -1,3 +1,4 @@
 # game/
 
-Kompozicios gyoker: allapotok es rendszerek osszekotese (W02+). Egyedul ez a reteg ismer minden masikat.
+Kompozicios gyoker: allapotok es rendszerek osszekotese (W03: app.ts —
+renderer-burok + kalibracios jelenet + fix lepesu ciklus interpolacioval).

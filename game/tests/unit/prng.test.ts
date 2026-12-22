@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { Prng } from '../../src/core/prng.js';
-import { isValidBuildId } from '../../src/core/build-id.js';
+import { Prng } from '../../src/core/prng';
+import { isValidBuildId } from '../../src/core/build-id';
 
 describe('Prng (seedelt, determinisztikus)', () => {
   it('azonos seed -> azonos sorozat', () => {

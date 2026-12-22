@@ -38,6 +38,11 @@ export interface TimeDebtEvent {
   readonly totalDroppedSec: number;
 }
 
+export interface SimClock {
+  readonly tick: number;
+  readonly timeSec: number;
+}
+
 export interface FrameReport {
   readonly steps: number;
   /** Render-interpolációs tényező [0, 1): előző és aktuális állapot között. */
@@ -71,6 +76,18 @@ export class FixedLoop {
   private readonly debtLog: TimeDebtEvent[] = [];
   private pausedFlag = false;
   private pausedSecTotal = 0;
+  // Ujrahasznositott jelentes (S-02): allandosult allapotban kepkockankent
+  // nincs uj objektum. A hivo csak olvassa, es nem tarolhatja el kovetkezo
+  // kepkockara, mert a kovetkezo advance felulirja.
+  private readonly reportObj: {
+    steps: number;
+    alpha: number;
+    tick: number;
+    simTimeSec: number;
+    droppedSec: number;
+    paused: boolean;
+  } = { steps: 0, alpha: 0, tick: 0, simTimeSec: 0, droppedSec: 0, paused: false };
+  private readonly clockObj: { tick: number; timeSec: number } = { tick: 0, timeSec: 0 };
 
   constructor(options: FixedLoopOptions) {
     const stepHz = options.stepHz ?? SIM_STEP_HZ;
@@ -89,6 +106,13 @@ export class FixedLoop {
     this.unitsPerSec = stepHz * UNITS_PER_STEP;
     this.onStep = options.onStep;
     this.onTimeDebt = options.onTimeDebt;
+  }
+
+  /** Szimulacios ora; ujrahasznositott, csak olvashato nezet. */
+  get clock(): SimClock {
+    this.clockObj.tick = this.tickCount;
+    this.clockObj.timeSec = this.simTimeSec;
+    return this.clockObj;
   }
 
   get tick(): number {
@@ -201,13 +225,12 @@ export class FixedLoop {
   }
 
   private report(steps: number, droppedSec: number, paused: boolean): FrameReport {
-    return {
-      steps,
-      alpha: this.alpha,
-      tick: this.tickCount,
-      simTimeSec: this.simTimeSec,
-      droppedSec,
-      paused,
-    };
+    this.reportObj.steps = steps;
+    this.reportObj.alpha = this.alpha;
+    this.reportObj.tick = this.tickCount;
+    this.reportObj.simTimeSec = this.simTimeSec;
+    this.reportObj.droppedSec = droppedSec;
+    this.reportObj.paused = paused;
+    return this.reportObj;
   }
 }

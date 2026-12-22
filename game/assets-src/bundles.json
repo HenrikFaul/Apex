@@ -1,0 +1,16 @@
+{
+  "bundles": [
+    {
+      "id": "core",
+      "byteLimitDesktop": 3000000,
+      "byteLimitMobile": 2000000,
+      "gpuByteLimit": 67108864
+    },
+    {
+      "id": "start:sample",
+      "byteLimitDesktop": 20000000,
+      "byteLimitMobile": 8000000,
+      "gpuByteLimit": 402653184
+    }
+  ]
+}

@@ -73,6 +73,20 @@ export interface RunHeader {
   readonly trackId: string;
   readonly carId: string;
   readonly startedAtTick: number;
+  readonly platform?: string;
+  /** A feloldott konfiguracio kivonata (config.resolvedJson hash-e). */
+  readonly configDigest?: string;
+  readonly tireCompound?: string;
+  readonly assists?: string;
+  readonly weather?: string;
+  readonly sampleDivisor?: number;
+}
+
+export interface ChannelDef {
+  readonly name: string;
+  readonly unit: string;
+  /** Minden N-edik ticken mintavetelezunk (1 = minden tick). */
+  readonly sampleDivisor: number;
 }
 
 export interface TelemetrySample {
@@ -94,10 +108,48 @@ export const DEFAULT_TELEMETRY_CAPACITY = 65536;
 export class TelemetryRecorder {
   readonly header: RunHeader;
   private readonly buffer: RingBuffer<TelemetrySample>;
+  private readonly channelDefs = new Map<string, ChannelDef>();
 
   constructor(header: RunHeader, capacity: number = DEFAULT_TELEMETRY_CAPACITY) {
     this.header = header;
     this.buffer = new RingBuffer<TelemetrySample>(capacity);
+  }
+
+  /**
+   * Csatorna nyilvantartasba vetele (W02 4.9). Ha van regisztralt csatorna,
+   * csak regisztralt csatornara lehet rogziiteni; regisztracio nelkul a
+   * regi (szabad) mod el, hogy a vaz hivok ne torjenek.
+   */
+  registerChannel(def: ChannelDef): void {
+    if (def.name.length === 0 || def.unit.length === 0) {
+      throw new ApexError({
+        code: ErrorCode.SimInvalidArgument,
+        category: 'sim',
+        message: 'TelemetryRecorder.registerChannel: nev es mertekegyseg kotelezo.',
+        context: { channel: def.name },
+      });
+    }
+    if (!Number.isInteger(def.sampleDivisor) || def.sampleDivisor <= 0) {
+      throw new ApexError({
+        code: ErrorCode.SimInvalidArgument,
+        category: 'sim',
+        message: 'TelemetryRecorder.registerChannel: a mintaveteli oszto pozitiv egesz kell.',
+        context: { channel: def.name, sampleDivisor: def.sampleDivisor },
+      });
+    }
+    if (this.channelDefs.has(def.name)) {
+      throw new ApexError({
+        code: ErrorCode.SimInvalidArgument,
+        category: 'sim',
+        message: `TelemetryRecorder.registerChannel: duplikalt csatorna '${def.name}'.`,
+        context: { channel: def.name },
+      });
+    }
+    this.channelDefs.set(def.name, def);
+  }
+
+  registeredChannels(): ChannelDef[] {
+    return [...this.channelDefs.values()].sort((a, b) => a.name.localeCompare(b.name));
   }
 
   get size(): number {
@@ -117,6 +169,16 @@ export class TelemetryRecorder {
         context: { tick, channel, value: String(value) },
       });
     }
+    const def = this.channelDefs.get(channel);
+    if (this.channelDefs.size > 0 && def === undefined) {
+      throw new ApexError({
+        code: ErrorCode.SimInvalidArgument,
+        category: 'sim',
+        message: `TelemetryRecorder.record: nem regisztralt csatorna '${channel}'.`,
+        context: { tick, channel },
+      });
+    }
+    if (def !== undefined && tick % def.sampleDivisor !== 0) return;
     this.buffer.push({ tick, channel, value });
   }
 

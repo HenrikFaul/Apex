@@ -17,6 +17,8 @@ export type EventMap = Record<string, unknown>;
 export interface EmitReport {
   readonly delivered: number;
   readonly errors: readonly ApexError[];
+  /** Igaz, ha a kezbesites kozben kiadott esemenyt sorba allitottuk. */
+  readonly queued?: boolean;
 }
 
 type Handler<Payload> = (payload: Payload) => void;
@@ -30,6 +32,8 @@ interface Subscription<Payload> {
 export class EventBus<Events extends Record<keyof Events, unknown>> implements Disposable {
   private readonly subscriptions = new Map<keyof Events, Set<Subscription<never>>>();
   private disposed = false;
+  private emitting = false;
+  private readonly pendingQueue: { event: keyof Events; payload: unknown }[] = [];
 
   on<K extends keyof Events>(event: K, handler: Handler<Events[K]>): Disposable {
     return this.subscribe(event, handler, false);
@@ -40,6 +44,30 @@ export class EventBus<Events extends Record<keyof Events, unknown>> implements D
   }
 
   emit<K extends keyof Events>(event: K, payload: Events[K]): EmitReport {
+    // Kezbesites kozben kiadott esemeny sorba all (W02 4.5: nincs ujrabelepés);
+    // a sor a kulso kezbesites befejezese utan, sorrendben urul.
+    if (this.emitting) {
+      this.pendingQueue.push({ event, payload });
+      return { delivered: 0, errors: [], queued: true };
+    }
+    this.emitting = true;
+    try {
+      let report = this.deliver(event, payload);
+      let delivered = report.delivered;
+      const errors: ApexError[] = [...report.errors];
+      while (this.pendingQueue.length > 0) {
+        const next = this.pendingQueue.shift() as { event: keyof Events; payload: unknown };
+        report = this.deliver(next.event, next.payload as Events[typeof next.event]);
+        delivered += report.delivered;
+        errors.push(...report.errors);
+      }
+      return { delivered, errors };
+    } finally {
+      this.emitting = false;
+    }
+  }
+
+  private deliver<K extends keyof Events>(event: K, payload: Events[K]): EmitReport {
     const set = this.subscriptions.get(event);
     if (set === undefined || set.size === 0) return { delivered: 0, errors: [] };
     let delivered = 0;

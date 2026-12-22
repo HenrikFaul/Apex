@@ -1,0 +1,196 @@
+{
+  "gates": [
+    {
+      "id": "QG-CODE-01",
+      "kind": "static",
+      "scenario": "SC-STATIC",
+      "sprint": "W01",
+      "steps": [
+        ["typecheck", "npm run typecheck"],
+        ["lint+deps+format", "npm run lint"]
+      ],
+      "thresholds": {
+        "typeAndLintErrors": 0
+      }
+    },
+    {
+      "id": "QG-BUILD-01",
+      "kind": "build",
+      "notes": "HOLD-resz (G-03): ebben a munka-masolatban nincs .git, a buildId nogit- elotagu; valodi klonban/CI-ben a SHA beeg. A reprodukalhatosag gepileg PASS.",
+      "scenario": "SC-BUILD-TWICE",
+      "sprint": "W01",
+      "steps": [
+        ["build", "npm run build"],
+        ["reproducible-build", "npm run build:repro-check"]
+      ],
+      "thresholds": {
+        "filesDiffering": 0
+      }
+    },
+    {
+      "id": "QG-STAB-01",
+      "kind": "functional",
+      "maxStatus": "HOLD",
+      "notes": "HOLD: csak HTTP fustteszt van, valodi bongeszos (Playwright) konzolhiba-figyeles meg nincs bekotve (G-05). Bongeszos PASS nem adhato ki.",
+      "scenario": "SC-SMOKE-HTTP",
+      "sprint": "W01",
+      "steps": [
+        ["build", "npm run build"],
+        ["e2e-smoke-http", "node tools/e2e-smoke.mjs"]
+      ],
+      "thresholds": {
+        "consoleErrors": 0
+      }
+    },
+    {
+      "holdStatus": "HOLD",
+      "id": "W01-G1",
+      "kind": "owner",
+      "notes": "HOLD: a CI fajl a repo gyokereben van (.github/workflows/game-ci.yml), de PR-futas es agvedelem beallitasa tulajdonosi lepes; bizonyitek: docs/owner/branch-protection.md alapjan kepernyokep + PR-futas hivatkozas.",
+      "scenario": "SC-CI-PR",
+      "sprint": "W01",
+      "steps": []
+    },
+    {
+      "id": "W01-G2",
+      "kind": "static",
+      "scenario": "SC-GATE-SELFTEST",
+      "sprint": "W01",
+      "steps": [["selftest:gates", "npm run selftest:gates"]],
+      "thresholds": {
+        "fixturesCaught": "all"
+      }
+    },
+    {
+      "holdStatus": "HOLD",
+      "id": "W01-G3",
+      "kind": "owner",
+      "notes": "HOLD: az or szkript kesz es onprobaja zold, de a 901104b alapvonaltol szamitott diff ebben a .git nelkuli masolatban nem futtathato; CI-ben a legacy-untouched feladat futtatja PR-onkent.",
+      "scenario": "SC-LEGACY-DIFF",
+      "sprint": "W01",
+      "steps": [
+        [
+          "legacy-untouched-selftest",
+          "node tools/check-legacy-untouched.mjs --files game/src/main.ts .github/workflows/game-ci.yml"
+        ]
+      ]
+    },
+    {
+      "holdStatus": "HOLD",
+      "id": "W01-G4",
+      "kind": "owner",
+      "notes": "HOLD: kulon Vercel elonezeti projekt letrehozasa tulajdonosi lepes (docs/owner/vercel-preview.md); a game/vercel.json fejlecekkel kesz.",
+      "scenario": "SC-VERCEL-PREVIEW",
+      "sprint": "W01",
+      "steps": []
+    },
+    {
+      "holdStatus": "NOT RUN",
+      "id": "W01-G5",
+      "kind": "owner",
+      "notes": "NOT RUN: legacy-alapvonal merese a tulaj D-REF gepen (tools/legacy-baseline/ jegyzokonyv). A W20 nem indithato nelkule.",
+      "scenario": "SC-LEGACY-BASELINE",
+      "sprint": "W01",
+      "steps": []
+    },
+    {
+      "id": "QG-SIM-01",
+      "kind": "sim",
+      "scenario": "SC-DET-01",
+      "sprint": "W02",
+      "steps": [["determinism-harness", "npx vitest run tests/sim/determinism-harness.test.ts"]],
+      "thresholds": {
+        "hashMismatchTicks": 0
+      }
+    },
+    {
+      "id": "QG-SIM-02",
+      "kind": "sim",
+      "scenario": "SC-DEBT-01",
+      "sprint": "W02",
+      "steps": [["determinism-harness", "npx vitest run tests/sim/determinism-harness.test.ts"]],
+      "thresholds": {
+        "droppedStepsAtOrBelow100ms": 0
+      }
+    },
+    {
+      "id": "QG-CODE-02",
+      "kind": "static",
+      "notes": "Lefedettseg a src/core + src/sim alatt; a kuszob a vitest.config.ts-ben kenyszeritett.",
+      "scenario": "SC-COVERAGE",
+      "sprint": "W02",
+      "steps": [["test+coverage", "npm test"]],
+      "thresholds": {
+        "branchesPct": 75,
+        "linesPct": 85
+      }
+    },
+    {
+      "id": "QG-CODE-03",
+      "kind": "static",
+      "scenario": "SC-STRUCTURE",
+      "sprint": "W02",
+      "steps": [["lint", "npm run lint"]],
+      "thresholds": {
+        "structuralViolations": 0
+      }
+    },
+    {
+      "id": "W02-G1",
+      "kind": "sim",
+      "notes": "A FrameReport ujrahasznositott objektum; 10000 kepkockan azonossag-teszt bizonyitja.",
+      "scenario": "SC-ALLOC",
+      "sprint": "W02",
+      "steps": [["fixed-loop-tests", "npx vitest run tests/unit/fixed-loop.test.ts"]],
+      "thresholds": {
+        "reportObjectsPerFrame": 0
+      }
+    },
+    {
+      "id": "W02-G2",
+      "kind": "sim",
+      "scenario": "SC-RESTART-01",
+      "sprint": "W02",
+      "steps": [["disposable-tests", "npx vitest run tests/unit/disposable-result.test.ts"]],
+      "thresholds": {
+        "liveResourcesAfter100Restarts": 0
+      }
+    },
+    {
+      "id": "W02-G3",
+      "kind": "sim",
+      "scenario": "SC-TRANSITIONS",
+      "sprint": "W02",
+      "steps": [["state-machine-tests", "npx vitest run tests/unit/state-machine.test.ts"]],
+      "thresholds": {
+        "stateEventCoveragePct": 100
+      }
+    },
+    {
+      "id": "W02-G4",
+      "kind": "build",
+      "scenario": "SC-BUNDLE-NO-URL",
+      "sprint": "W02",
+      "steps": [
+        ["build", "npm run build"],
+        ["check-bundle", "npm run check:bundle"],
+        ["feature-flag-tests", "npx vitest run tests/unit/config-commandqueue.test.ts"]
+      ],
+      "thresholds": {
+        "expiredFlags": 0,
+        "urlReadsInBundle": 0
+      }
+    },
+    {
+      "holdStatus": "NOT RUN",
+      "id": "QG-PERF-01",
+      "kind": "perf",
+      "notes": "Teljesitmenykapu csak D-REF/M-REF gepen adhato ki; CI profilon NOT RUN.",
+      "scenario": "SC-PERF",
+      "sprint": "W19",
+      "steps": []
+    }
+  ],
+  "note": "Kapu-definiciok (W01 4.8). A futtato: npm run gate -- <kapu> [--profile CI] [--scenario id]; npm run gate -- all --sprint W01|W02; argumentum nelkul az osszesitett gepi kapusor fut.",
+  "schemaVersion": 1
+}

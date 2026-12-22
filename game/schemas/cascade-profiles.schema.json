@@ -1,0 +1,83 @@
+{
+  "$id": "apex/cascade-profiles.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "profiles": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "contactBudgetMs": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "contactShadow": {
+            "enum": ["screen-space", "projected-blob"]
+          },
+          "count": {
+            "enum": [2, 3, 4]
+          },
+          "filterSize": {
+            "enum": [2, 3, 5]
+          },
+          "maxDistanceM": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "profile": {
+            "enum": ["low", "medium", "high", "ultra", "mobile"]
+          },
+          "resolution": {
+            "enum": [1024, 1536, 2048]
+          },
+          "shadowBudgetMs": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "splitLambda": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "transitionBandRatio": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "updateEveryFrames": {
+            "items": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maxItems": 4,
+            "minItems": 2,
+            "type": "array"
+          }
+        },
+        "required": [
+          "profile",
+          "count",
+          "resolution",
+          "maxDistanceM",
+          "filterSize",
+          "splitLambda",
+          "updateEveryFrames",
+          "transitionBandRatio",
+          "contactShadow",
+          "shadowBudgetMs",
+          "contactBudgetMs"
+        ],
+        "type": "object"
+      },
+      "maxItems": 5,
+      "minItems": 5,
+      "type": "array"
+    }
+  },
+  "required": ["profiles"],
+  "title": "Kaszk\u00e1dolt \u00e1rny\u00e9k profilok (W11 4.3): data/graphics/cascade-profiles.json",
+  "type": "object"
+}

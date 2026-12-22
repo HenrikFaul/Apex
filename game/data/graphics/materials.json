@@ -1,0 +1,199 @@
+{
+  "$schema": "../../schemas/materials.schema.json",
+  "materials": [
+    {
+      "id": "asphalt",
+      "category": "dielectric",
+      "baseColorSrgb": [72, 74, 78],
+      "metalness": 0,
+      "roughness": 0.85,
+      "textureSetId": null,
+      "textureStatus": "not-acquired",
+      "normalMapColorSpace": null,
+      "ormChannelOrder": null,
+      "asphaltLayers": {
+        "microTileM": 4,
+        "macroScaleM": 90,
+        "rubberLineMask": true,
+        "patchDecals": true,
+        "wetnessInputsPrepared": true
+      }
+    },
+    {
+      "id": "track-paint",
+      "category": "dielectric",
+      "baseColorSrgb": [225, 225, 220],
+      "metalness": 0,
+      "roughness": 0.55,
+      "textureSetId": null,
+      "textureStatus": "not-acquired",
+      "normalMapColorSpace": null,
+      "ormChannelOrder": null
+    },
+    {
+      "id": "kerb",
+      "category": "dielectric",
+      "baseColorSrgb": [165, 45, 40],
+      "metalness": 0,
+      "roughness": 0.7,
+      "textureSetId": null,
+      "textureStatus": "not-acquired",
+      "normalMapColorSpace": null,
+      "ormChannelOrder": null
+    },
+    {
+      "id": "concrete",
+      "category": "dielectric",
+      "baseColorSrgb": [150, 148, 142],
+      "metalness": 0,
+      "roughness": 0.9,
+      "textureSetId": null,
+      "textureStatus": "not-acquired",
+      "normalMapColorSpace": null,
+      "ormChannelOrder": null
+    },
+    {
+      "id": "guardrail",
+      "category": "metal",
+      "baseColorSrgb": [170, 175, 180],
+      "metalness": 0.85,
+      "roughness": 0.45,
+      "textureSetId": null,
+      "textureStatus": "not-acquired",
+      "normalMapColorSpace": null,
+      "ormChannelOrder": null
+    },
+    {
+      "id": "tire-wall",
+      "category": "dielectric",
+      "baseColorSrgb": [48, 48, 50],
+      "metalness": 0,
+      "roughness": 0.9,
+      "textureSetId": null,
+      "textureStatus": "not-acquired",
+      "normalMapColorSpace": null,
+      "ormChannelOrder": null
+    },
+    {
+      "id": "grass",
+      "category": "dielectric",
+      "baseColorSrgb": [70, 110, 55],
+      "metalness": 0,
+      "roughness": 0.95,
+      "textureSetId": null,
+      "textureStatus": "not-acquired",
+      "normalMapColorSpace": null,
+      "ormChannelOrder": null,
+      "alphaTest": 0.5
+    },
+    {
+      "id": "gravel",
+      "category": "dielectric",
+      "baseColorSrgb": [140, 128, 110],
+      "metalness": 0,
+      "roughness": 0.95,
+      "textureSetId": null,
+      "textureStatus": "not-acquired",
+      "normalMapColorSpace": null,
+      "ormChannelOrder": null
+    },
+    {
+      "id": "glass",
+      "category": "transmissive",
+      "baseColorSrgb": [200, 220, 225],
+      "metalness": 0,
+      "roughness": 0.05,
+      "textureSetId": null,
+      "textureStatus": "not-acquired",
+      "normalMapColorSpace": null,
+      "ormChannelOrder": null,
+      "transmission": 0.9
+    },
+    {
+      "id": "car-paint",
+      "category": "dielectric",
+      "baseColorSrgb": [180, 30, 35],
+      "metalness": 0,
+      "roughness": 0.35,
+      "textureSetId": null,
+      "textureStatus": "not-acquired",
+      "normalMapColorSpace": null,
+      "ormChannelOrder": null,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.08
+    },
+    {
+      "id": "carbon",
+      "category": "dielectric",
+      "baseColorSrgb": [42, 42, 46],
+      "metalness": 0.05,
+      "roughness": 0.4,
+      "textureSetId": null,
+      "textureStatus": "not-acquired",
+      "normalMapColorSpace": null,
+      "ormChannelOrder": null,
+      "clearcoat": 0.6,
+      "clearcoatRoughness": 0.25
+    },
+    {
+      "id": "tire",
+      "category": "dielectric",
+      "baseColorSrgb": [38, 38, 40],
+      "metalness": 0,
+      "roughness": 0.9,
+      "textureSetId": null,
+      "textureStatus": "not-acquired",
+      "normalMapColorSpace": null,
+      "ormChannelOrder": null
+    },
+    {
+      "id": "brake-disc",
+      "category": "metal",
+      "baseColorSrgb": [120, 118, 115],
+      "metalness": 0.9,
+      "roughness": 0.5,
+      "textureSetId": null,
+      "textureStatus": "not-acquired",
+      "normalMapColorSpace": null,
+      "ormChannelOrder": null,
+      "brakeGlowC": {
+        "start": 400,
+        "full": 800
+      }
+    },
+    {
+      "id": "emissive-sign",
+      "category": "emissive",
+      "baseColorSrgb": [240, 240, 240],
+      "metalness": 0,
+      "roughness": 0.4,
+      "textureSetId": null,
+      "textureStatus": "not-acquired",
+      "normalMapColorSpace": null,
+      "ormChannelOrder": null,
+      "emissiveIntensity": 2.0
+    },
+    {
+      "id": "upholstery",
+      "category": "dielectric",
+      "baseColorSrgb": [60, 55, 70],
+      "metalness": 0,
+      "roughness": 0.95,
+      "textureSetId": null,
+      "textureStatus": "not-acquired",
+      "normalMapColorSpace": null,
+      "ormChannelOrder": null
+    },
+    {
+      "id": "interior-plastic",
+      "category": "dielectric",
+      "baseColorSrgb": [52, 52, 56],
+      "metalness": 0,
+      "roughness": 0.75,
+      "textureSetId": null,
+      "textureStatus": "not-acquired",
+      "normalMapColorSpace": null,
+      "ormChannelOrder": null
+    }
+  ]
+}

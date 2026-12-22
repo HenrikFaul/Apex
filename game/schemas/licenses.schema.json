@@ -1,29 +1,90 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "apex/licenses.schema.json",
-  "title": "Licenc-nyilvantartas v1",
+  "title": "Licenc-nyilvantartas v1 (W04 4.12, QG-LEGAL-01)",
   "type": "object",
-  "required": ["schemaVersion", "licenses"],
+  "required": [
+    "schemaVersion",
+    "licenses"
+  ],
   "properties": {
-    "schemaVersion": { "const": 1 },
-    "note": { "type": "string" },
+    "schemaVersion": {
+      "const": 1
+    },
+    "note": {
+      "type": "string"
+    },
     "licenses": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["licenseId", "name", "redistributionAllowed", "commercialAllowed", "source"],
+        "required": [
+          "licenseId",
+          "name",
+          "redistributionAllowed",
+          "commercialAllowed",
+          "source",
+          "proofFile",
+          "containsRealBrand"
+        ],
         "properties": {
-          "licenseId": { "type": "string", "minLength": 1 },
-          "name": { "type": "string", "minLength": 1 },
-          "spdx": { "type": "string" },
-          "redistributionAllowed": { "type": "boolean" },
-          "commercialAllowed": { "type": "boolean" },
-          "attributionRequired": { "type": "boolean" },
-          "source": { "type": "string", "minLength": 1 },
-          "notes": { "type": "string" }
+          "licenseId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "spdx": {
+            "type": "string"
+          },
+          "redistributionAllowed": {
+            "type": "boolean"
+          },
+          "commercialAllowed": {
+            "type": "boolean"
+          },
+          "attributionRequired": {
+            "type": "boolean"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "proofFile": {
+            "type": "string",
+            "minLength": 1
+          },
+          "containsRealBrand": {
+            "type": "boolean"
+          },
+          "brandLicenseRef": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
         }
       }
     },
-    "assets": { "type": "array" }
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "assetId",
+          "licenseId"
+        ],
+        "properties": {
+          "assetId": {
+            "type": "string"
+          },
+          "licenseId": {
+            "type": "string"
+          }
+        }
+      }
+    }
   }
 }

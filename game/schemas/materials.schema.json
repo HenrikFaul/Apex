@@ -1,0 +1,143 @@
+{
+  "$id": "apex/materials.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "materials": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "alphaTest": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "asphaltLayers": {
+            "additionalProperties": false,
+            "properties": {
+              "macroScaleM": {
+                "maximum": 120,
+                "minimum": 60,
+                "type": "number"
+              },
+              "microTileM": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "patchDecals": {
+                "type": "boolean"
+              },
+              "rubberLineMask": {
+                "type": "boolean"
+              },
+              "wetnessInputsPrepared": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "microTileM",
+              "macroScaleM",
+              "rubberLineMask",
+              "patchDecals",
+              "wetnessInputsPrepared"
+            ],
+            "type": "object"
+          },
+          "baseColorSrgb": {
+            "items": {
+              "maximum": 255,
+              "minimum": 0,
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "brakeGlowC": {
+            "additionalProperties": false,
+            "properties": {
+              "full": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "start": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              }
+            },
+            "required": ["start", "full"],
+            "type": "object"
+          },
+          "category": {
+            "enum": ["dielectric", "metal", "emissive", "transmissive"]
+          },
+          "clearcoat": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "clearcoatRoughness": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "emissiveIntensity": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "type": "string"
+          },
+          "metalness": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "normalMapColorSpace": {
+            "enum": ["linear", "srgb", null]
+          },
+          "ormChannelOrder": {
+            "enum": ["occlusion-roughness-metalness", "metalness-roughness-occlusion", null]
+          },
+          "roughness": {
+            "maximum": 1,
+            "minimum": 0.05,
+            "type": "number"
+          },
+          "textureSetId": {
+            "type": ["string", "null"]
+          },
+          "textureStatus": {
+            "enum": ["not-acquired", "licensed"]
+          },
+          "transmission": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "baseColorSrgb",
+          "metalness",
+          "roughness",
+          "textureSetId",
+          "textureStatus",
+          "normalMapColorSpace",
+          "ormChannelOrder"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": ["materials"],
+  "title": "PBR mesteranyagok (W11 4.5): data/graphics/materials.json",
+  "type": "object"
+}

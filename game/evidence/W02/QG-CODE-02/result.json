@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W02",
+  "gate": "QG-CODE-02",
+  "status": "PASS",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T13:06:19.443Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1",
+  "browser": "node",
+  "scenario": {
+    "id": "SC-COVERAGE"
+  },
+  "measurements": {
+    "stepsPassed": 1,
+    "stepsTotal": 1
+  },
+  "thresholds": {
+    "branchesPct": 75,
+    "linesPct": 85
+  },
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata",
+  "attachments": [],
+  "steps": [
+    {
+      "name": "test+coverage",
+      "command": "npm test",
+      "exitCode": 0,
+      "durationMs": 20082
+    }
+  ],
+  "notes": "Lefedettseg a src/core + src/sim alatt; a kuszob a vitest.config.ts-ben kenyszeritett."
+}
