@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apex/licenses.schema.json",
+  "title": "Licenc-nyilvantartas v1",
+  "type": "object",
+  "required": ["schemaVersion", "licenses"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "note": { "type": "string" },
+    "licenses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["licenseId", "name", "redistributionAllowed", "commercialAllowed", "source"],
+        "properties": {
+          "licenseId": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "spdx": { "type": "string" },
+          "redistributionAllowed": { "type": "boolean" },
+          "commercialAllowed": { "type": "boolean" },
+          "attributionRequired": { "type": "boolean" },
+          "source": { "type": "string", "minLength": 1 },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "assets": { "type": "array" }
+  }
+}

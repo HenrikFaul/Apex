@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apex/assets.manifest.schema.json",
+  "title": "Asset manifest v1",
+  "type": "object",
+  "required": ["schemaVersion", "assets"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "sha256", "bytes", "licenseId"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1, "not": { "pattern": "^/|\\.\\." } },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "bytes": { "type": "integer", "minimum": 0 },
+          "licenseId": { "type": "string", "minLength": 1 },
+          "lod": { "type": "integer", "minimum": 0, "maximum": 3 },
+          "gpuBytesEstimate": { "type": "integer", "minimum": 0 },
+          "tags": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

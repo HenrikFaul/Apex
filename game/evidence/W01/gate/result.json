@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "sprint": "W01",
+  "gate": "QG-CODE-01+QG-BUILD-01 (vaz)",
+  "status": "PASS",
+  "buildId": "nogit-20261222",
+  "timestampUtc": "2026-12-22T09:13:55.802Z",
+  "profile": "CI/local node (szoftveres kornyezet; teljesitmeny-/latvanykapu itt nem adhato ki)",
+  "hardware": "linux/x64, node v24.22.1",
+  "measurements": {
+    "stepsPassed": 8,
+    "stepsTotal": 8
+  },
+  "thresholds": {
+    "typeAndLintErrors": 0
+  },
+  "steps": [
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "durationMs": 3055
+    },
+    {
+      "name": "lint+deps",
+      "command": "npm run lint",
+      "exitCode": 0,
+      "durationMs": 3882
+    },
+    {
+      "name": "deps-selftest",
+      "command": "node tools/check-deps.mjs --selftest",
+      "exitCode": 0,
+      "durationMs": 112
+    },
+    {
+      "name": "unit+sim tests",
+      "command": "npm test",
+      "exitCode": 0,
+      "durationMs": 3083
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "exitCode": 0,
+      "durationMs": 685
+    },
+    {
+      "name": "manifest",
+      "command": "npm run validate:manifest",
+      "exitCode": 0,
+      "durationMs": 375
+    },
+    {
+      "name": "e2e-smoke",
+      "command": "node tools/e2e-smoke.mjs",
+      "exitCode": 0,
+      "durationMs": 152
+    },
+    {
+      "name": "perf-smoke",
+      "command": "node tools/perf-smoke.mjs",
+      "exitCode": 0,
+      "durationMs": 110
+    }
+  ],
+  "notes": "Bongeszo (Playwright) es legacy-alapvonal D-REF meres: NOT RUN, tulajdonosi gepre hatravan."
+}
