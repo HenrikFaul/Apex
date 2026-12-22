@@ -113,8 +113,8 @@ Egy szint csak akkor futtatható, ha az összes előző zöld. Kódteszt PASS ne
 | QG-SIM-01 | determinizmus: azonos seed + bemeneti napló | bitre azonos állapot-hash 60 s után, 3 futásban és 30/60/144 FPS megjelenítés mellett |
 | QG-SIM-02 | valós idejűség | a szimulációs idő nem marad el a fali órától, amíg a képkockaidő ≤ 100 ms |
 | QG-HAND-01 | lépcsős kormányválasz (GT3, 120 km/h, száraz) | yaw-ráta 63%-a 80–180 ms alatt, túllövés ≤ 15% |
-| QG-HAND-02 | fékút (GT3, száraz, 200 → 0 km/h) | 110–140 m; 100 → 0 km/h: 30–38 m |
-| QG-HAND-03 | tartós oldalgyorsulás (GT3, száraz, 150 m sugár) | 1,4–1,9 g |
+| QG-HAND-02 | fékút (GT3, slick gumi, száraz, 200 → 0 km/h) | 90–115 m; 100 → 0 km/h: 25–32 m (levezetés: `web/W06` 12.2) |
+| QG-HAND-03 | tartós oldalgyorsulás (GT3, slick gumi, száraz, 150 m sugár) | 1,5–2,0 g |
 | QG-HAND-04 | bemeneti késleltetés (billentyű-él → első szimulációs válasz) | ≤ 1 szimulációs lépés + 1 képkocka |
 | QG-AI-01 | 20 autós, 5 körös futam | 0 beragadt autó, 0 teleport, minden kör érvényes, az AI ugyanazt a fizikát használja |
 | QG-RACE-01 | körérvényesítés negatív tesztjei (kihagyott kapu, rossz irány, dupla érintés, levágás) | mind helyesen elutasítva |
