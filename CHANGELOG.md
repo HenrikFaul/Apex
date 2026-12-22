@@ -1304,3 +1304,7 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 ## 2026-12-22
 - game/: W06 járműfizika+gumimodell, W07 bemenet/profilok/segédek; tesztek 429/429.
 - GitHub main: 9f9dddde703c (W03–W05+W11).
+
+## 2026-12-22
+- game/: W10 gumi ho/kopas, uzemanyag/fekho/serules/ERS/DRS,
+  box-allapotgep, AI taktika/strategia; apex-test erintes 57 -> 5.

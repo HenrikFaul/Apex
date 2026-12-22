@@ -15,3 +15,10 @@ export {
   trackBoundsAt,
 } from './speed-profile';
 export type { PerformanceEnvelope, SpeedProfile } from './speed-profile';
+export * from './tactics';
+export * from './congestion';
+export * from './defend';
+export * from './mistakes';
+export * from './strategy';
+export * from './driver-hook';
+export * from './planner';

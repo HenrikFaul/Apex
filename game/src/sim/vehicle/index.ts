@@ -12,3 +12,7 @@ export * from './ground';
 export * from './drivetrain';
 export * from './collision';
 export * from './vehicle-step';
+export * from './fuel';
+export * from './brake-thermal';
+export * from './damage';
+export * from './ers';

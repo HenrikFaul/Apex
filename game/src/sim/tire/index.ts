@@ -5,3 +5,6 @@
  */
 
 export * from './tire-model';
+export * from './compounds';
+export * from './thermal';
+export * from './wear';

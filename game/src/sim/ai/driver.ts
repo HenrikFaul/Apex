@@ -31,7 +31,9 @@ export { wrapS } from './types';
 export type { AiBehavior, AiDebugState, AiRaceContext, AiSelfState, NearbyCar } from './types';
 import type { SpeedProfile } from './speed-profile';
 import { trackBoundsAt } from './speed-profile';
-import { closingPotential, followCap, tryOvertake } from './traffic';
+import { stuckRecoveryDecision } from './congestion';
+import { DriverTacticsHook } from './driver-hook';
+import type { OwnDashboard } from './mistakes';
 
 export class AiDriver {
   readonly debug: AiDebugState = {
@@ -60,14 +62,20 @@ export class AiDriver {
   private plannedOffsetM = 0;
   private currentOffsetM = 0;
   private plannedCapMps = Infinity;
-  private sideBlockLeft = false;
-  private sideBlockRight = false;
+  private minLateralM = -Infinity;
+  private maxLateralM = Infinity;
   private stuckTimerSec = 0;
   private reverseTimerSec = 0;
   private reverseCooldownSec = 0;
   private stuckCount = 0;
   private lastStuckTimeSec = -100;
   private readonly targetPos = { x: 0, y: 0, z: 0 };
+  // W10 AI v2 kampó: taktika, védekezés, hibamodell, műszerfal.
+  private readonly hook: DriverTacticsHook;
+  private plannedOffsetAbsolute = false;
+  private plannedAbsoluteLateralM: number | null = null;
+  private currentAbsoluteLateralM: number | null = null;
+  private throttleCap01 = 1;
   private readonly aheadPos = { x: 0, y: 0, z: 0 };
 
   constructor(
@@ -87,6 +95,17 @@ export class AiDriver {
     this.noisePhase = prng.nextRange(0, Math.PI * 2);
     this.noisePeriodSec = prng.nextRange(17, 31);
     this.lineBiasM = prng.nextRange(-1.1, 1.1);
+    this.hook = new DriverTacticsHook(query, profile, skill.skill01, seed, carId);
+  }
+
+  /** Saját műszerfal (gumi/üzemanyag) — a párhuzamos rendszerek kampója. */
+  setDashboard(dashboard: OwnDashboard | null): void {
+    this.hook.setDashboard(dashboard);
+  }
+
+  /** Kék zászló jelzése a versenybírótól (lekörözött autó). */
+  setBlueFlag(blueFlag: boolean): void {
+    this.hook.setBlueFlag(blueFlag);
   }
 
   get reactionTimeSec(): number {
@@ -113,7 +132,7 @@ export class AiDriver {
       return;
     }
     if (this.stepCount % this.params.planningIntervalSteps === 0) {
-      this.plan(self, nearby, context);
+      this.plan(self, nearby, context, dtSec);
     }
     const behavior = this.updateBehavior(self, dtSec);
     this.debug.behavior = behavior;
@@ -175,11 +194,20 @@ export class AiDriver {
 
   private reverseCommand(self: AiSelfState, out: DriverCommand): void {
     const headingError = wrapAngle(this.trackHeadingRad(self.sM) - self.headingRad);
+    // Beragadás-feloldás: mögöttünk álló autóba nem tolatunk (W10 4.8).
+    const recovery = stuckRecoveryDecision(self, this.hook.lastOthers, this.hook.sampler);
+    if (recovery.action === 'wait' && this.debug.behavior === 'stuck-reverse') {
+      out.gearRequest = 0;
+      out.throttle = 0;
+      out.brake = 1;
+      out.steer = 0;
+      return;
+    }
     out.gearRequest = self.gear === -1 ? 0 : -1;
     out.throttle = self.gear === -1 ? 0.55 : 0;
     out.brake = 0;
     // Tolatás közben a kormány fordítva forgatja az orrot a pályairány felé.
-    out.steer = clamp(-headingError * 1.4, -1, 1);
+    out.steer = clamp(-headingError * 1.4 + recovery.steerBias * 0.5, -1, 1);
     if (Math.abs(headingError) < 0.5 && this.debug.behavior === 'reverse') {
       this.reverseTimerSec = 0;
       out.gearRequest = 1;
@@ -207,7 +235,24 @@ export class AiDriver {
       -offsetRate,
       offsetRate,
     );
-    let targetLateralM = lineOffsetM + this.lineBiasM + this.currentOffsetM;
+    let targetLateralM =
+      lineOffsetM + (this.plannedOffsetAbsolute ? 0 : this.lineBiasM) + this.currentOffsetM;
+    if (this.plannedAbsoluteLateralM !== null) {
+      // Abszolút cél-oldalpozíció (előzés/térhagyás): az ideális ív
+      // oldalmozgása nem viszi magával a célt a másik autó felé.
+      if (this.currentAbsoluteLateralM === null) {
+        this.currentAbsoluteLateralM = self.lateralM;
+      }
+      const absoluteRate = 3 * dtSec;
+      this.currentAbsoluteLateralM += clamp(
+        this.plannedAbsoluteLateralM - this.currentAbsoluteLateralM,
+        -absoluteRate,
+        absoluteRate,
+      );
+      targetLateralM = this.currentAbsoluteLateralM;
+    } else {
+      this.currentAbsoluteLateralM = null;
+    }
     // Rajtsáv-tartás: az első másodpercekben mindenki a saját sávjában
     // marad, és fokozatosan olvad az ideális ívre (tömeges rajtütközés ellen).
     if (this.gridLateralM === null) this.gridLateralM = self.lateralM;
@@ -224,10 +269,9 @@ export class AiDriver {
       // így az autó nem vág át merőlegesen a pályán.
       targetLateralM = clamp(targetLateralM, self.lateralM - 5, self.lateralM + 5);
     }
-    // Mellette haladó autó felé soha nem kormányoz, sőt aktívan
-    // távolodik tőle, amíg a másik autó el nem megy.
-    if (this.sideBlockLeft) targetLateralM = Math.min(targetLateralM, self.lateralM - 0.7);
-    if (this.sideBlockRight) targetLateralM = Math.max(targetLateralM, self.lateralM + 0.7);
+    // Mellette haladó autó térhagyásán belülre soha nem kormányoz: a
+    // cél-oldalpozíció a másik autóhoz mért határon belül marad.
+    targetLateralM = clamp(targetLateralM, this.minLateralM, this.maxLateralM);
     targetLateralM = clamp(targetLateralM, bounds.rightM + halfWidth, bounds.leftM - halfWidth);
     this.query.positionAt(targetSM, targetLateralM, this.targetPos);
     out.steer = this.steerToward(self, lineOffsetM);
@@ -285,6 +329,9 @@ export class AiDriver {
       this.skill.consistencyNoise01 *
         Math.sin((2 * Math.PI * this.timeSec) / this.noisePeriodSec + this.noisePhase);
     let target = base * this.skill.skill01 * noise;
+    target *= this.hook.dashboardProfileScale();
+    const activeMistake = this.hook.activeMistake;
+    if (activeMistake) target *= activeMistake.targetSpeedScale;
     if (self.offTrack) target = Math.min(target, 12);
     // Nagy úszási szögnél gázelvétel: a vezető nem erőlteti a csúszást.
     if (Math.abs(self.bodySlipRad) > 0.22) target *= 0.88;
@@ -360,6 +407,7 @@ export class AiDriver {
     if (self.forwardSpeedMps < 2 && target > 5) out.throttle = Math.max(out.throttle, 0.75);
     // Forgalmi plafon: a gáz is korlátozott, nem csak a fék avatkozik be,
     // különben a követő autó a rajt után az előtte haladóba gyorsul.
+    out.throttle = Math.min(out.throttle, this.throttleCap01);
     if (Number.isFinite(this.plannedCapMps)) {
       const headroom = this.plannedCapMps - self.forwardSpeedMps;
       out.throttle *= clamp((headroom + 3) / 5, 0, 1);
@@ -367,49 +415,38 @@ export class AiDriver {
     }
   }
 
-  /** Tervezés: ütközéskerülés és egyszerű előzés egyenesben (W09 4.4). */
-  private plan(self: AiSelfState, nearby: readonly NearbyCar[], context: AiRaceContext): void {
-    this.plannedOffsetM = 0;
-    this.plannedCapMps = Infinity;
-    this.sideBlockLeft = false;
-    this.sideBlockRight = false;
-    const lengthM = this.query.lengthM;
-    for (const other of nearby) {
-      if (other.carId === -1) continue;
-      const dsAhead = this.query.distanceAhead(self.sM, other.sM);
-      const dsSigned = dsAhead > lengthM / 2 ? dsAhead - lengthM : dsAhead;
-      const latDiff = other.lateralM - self.lateralM;
-      const sideBySide =
-        Math.abs(dsSigned) < self.carLengthM + 2 && Math.abs(latDiff) < self.carWidthM + 1.4;
-      if (sideBySide) {
-        if (latDiff > 0) this.sideBlockLeft = true;
-        else this.sideBlockRight = true;
-      }
-      if (dsSigned <= 0) continue;
-      const closing = self.speedMps - other.speedMps;
-      const horizonM = Math.max(14, closing * this.params.trafficHorizonSec + self.carLengthM + 6);
-      const inCorridor =
-        Math.abs(latDiff) < (self.carWidthM + other.widthM) / 2 + this.params.sideClearanceM;
-      if (!inCorridor || dsSigned > horizonM + 30) continue;
-      const overtakeOffset = tryOvertake({
-        query: this.query,
-        profile: this.profile,
-        params: this.params,
-        self,
-        other,
-        closing: closingPotential(this.profile, this.skill.skill01, self, other, dsSigned, closing),
-        context,
-        sideBlockLeft: this.sideBlockLeft,
-        sideBlockRight: this.sideBlockRight,
-      });
-      const overtake = overtakeOffset !== null;
-      if (overtake) this.plannedOffsetM = overtakeOffset;
-      if (!overtake) {
-        this.plannedCapMps = Math.min(
-          this.plannedCapMps,
-          followCap(this.profile, this.query.lengthM, self, other, dsSigned),
-        );
-      }
+  /**
+   * Tervezés (W10 4.8): a taktika-kampó döntése ív-eltolásról,
+   * sebességplafonról és gázplafonról.
+   */
+  private plan(
+    self: AiSelfState,
+    nearby: readonly NearbyCar[],
+    context: AiRaceContext,
+    dtSec: number,
+  ): void {
+    const decision = this.hook.plan({
+      self,
+      nearby,
+      context,
+      nowSec: this.timeSec,
+      planDtSec: dtSec * this.params.planningIntervalSteps,
+    });
+    if (decision.absoluteLateralM === null && this.plannedAbsoluteLateralM !== null) {
+      // Visszatérés az ideális ívre ugrás nélkül: az eltolás-simítás a
+      // jelenlegi oldalpozícióról indul visszafelé.
+      this.currentOffsetM = clamp(
+        self.lateralM - this.profile.offsetAt(self.sM) - this.lineBiasM,
+        -4,
+        4,
+      );
     }
+    this.plannedOffsetM = decision.offsetM;
+    this.plannedCapMps = decision.capMps;
+    this.plannedOffsetAbsolute = decision.offsetAbsolute;
+    this.plannedAbsoluteLateralM = decision.absoluteLateralM;
+    this.throttleCap01 = decision.throttleCap01;
+    this.minLateralM = decision.minLateralM;
+    this.maxLateralM = decision.maxLateralM;
   }
 }

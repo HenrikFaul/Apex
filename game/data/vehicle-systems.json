@@ -1,0 +1,155 @@
+{
+  "comment": "W10 jarmu-reszrendszerek parameterei osztalyonkent (T-W10-03/04/05). A mezonevek tartalmazzak a mertekegyseget (Kg, Kw, MJ, Ns, C, M, Rad, Sec, Kmh, WPerK). A src/sim modulok FUEL_PARAMS / BRAKE_THERMAL_PARAMS / DAMAGE_PARAMS / ERS_PARAMS / DRS_PARAMS ertekeivel egyezik; egysegteszt orzi (a sim nem importal JSON-t).",
+  "schemaVersion": 1,
+  "fuel": {
+    "formula": {
+      "tankCapacityKg": 110,
+      "specificConsumptionKgPerKwh": 0.2,
+      "idleConsumptionKgPerHour": 2.5,
+      "tankOffsetBehindCgM": 0.35,
+      "tankHeightAboveCgM": 0.04,
+      "consumptionScale": 1
+    },
+    "gt3": {
+      "tankCapacityKg": 120,
+      "specificConsumptionKgPerKwh": 0.27,
+      "idleConsumptionKgPerHour": 3.5,
+      "tankOffsetBehindCgM": 0.55,
+      "tankHeightAboveCgM": 0.1,
+      "consumptionScale": 1
+    },
+    "hypercar": {
+      "tankCapacityKg": 95,
+      "specificConsumptionKgPerKwh": 0.21,
+      "idleConsumptionKgPerHour": 3,
+      "tankOffsetBehindCgM": 0.3,
+      "tankHeightAboveCgM": 0.05,
+      "consumptionScale": 1
+    }
+  },
+  "brakeThermal": {
+    "formula": {
+      "discMassKg": 1.4,
+      "specificHeatJPerKgK": 1100,
+      "heatShareToDisc": 0.92,
+      "coolingBaseWPerK": 3.5,
+      "coolingPerSpeedWPerKPerMps": 0.85,
+      "fadeStartTempC": 850,
+      "fadeFullTempC": 1150,
+      "fadeMinScale": 0.6,
+      "initialTempC": 120,
+      "maxTempC": 1400
+    },
+    "gt3": {
+      "discMassKg": 7.5,
+      "specificHeatJPerKgK": 520,
+      "heatShareToDisc": 0.9,
+      "coolingBaseWPerK": 6,
+      "coolingPerSpeedWPerKPerMps": 1.1,
+      "fadeStartTempC": 560,
+      "fadeFullTempC": 760,
+      "fadeMinScale": 0.65,
+      "initialTempC": 80,
+      "maxTempC": 900
+    },
+    "hypercar": {
+      "discMassKg": 1.8,
+      "specificHeatJPerKgK": 1100,
+      "heatShareToDisc": 0.92,
+      "coolingBaseWPerK": 4,
+      "coolingPerSpeedWPerKPerMps": 0.95,
+      "fadeStartTempC": 820,
+      "fadeFullTempC": 1120,
+      "fadeMinScale": 0.6,
+      "initialTempC": 120,
+      "maxTempC": 1350
+    }
+  },
+  "damage": {
+    "formula": {
+      "damageScale": 1,
+      "halfLengthM": 2.85,
+      "halfWidthM": 1,
+      "aeroImpulseThresholdsNs": [2500, 7000, 14000],
+      "suspensionImpulseThresholdsNs": [2000, 5500, 11000],
+      "engineImpulseThresholdsNs": [9000, 16000, 26000],
+      "downforceScaleByLevel": [1, 0.93, 0.84, 0.72],
+      "dragScaleByLevel": [1, 1.05, 1.11, 1.18],
+      "cornerGripScaleByLevel": [1, 0.96, 0.9, 0.82],
+      "toeOffsetRadByLevel": [0, 0.004, 0.009, 0.016],
+      "enginePowerScaleByLevel": [1, 0.95, 0.88, 0.78],
+      "repairSecPerAeroLevel": 6,
+      "repairSecPerSuspensionLevel": 9,
+      "repairSecPerEngineLevel": 14
+    },
+    "gt3": {
+      "damageScale": 1,
+      "halfLengthM": 2.35,
+      "halfWidthM": 1,
+      "aeroImpulseThresholdsNs": [3200, 9000, 18000],
+      "suspensionImpulseThresholdsNs": [2600, 7000, 14000],
+      "engineImpulseThresholdsNs": [11000, 20000, 32000],
+      "downforceScaleByLevel": [1, 0.93, 0.84, 0.72],
+      "dragScaleByLevel": [1, 1.05, 1.11, 1.18],
+      "cornerGripScaleByLevel": [1, 0.96, 0.9, 0.82],
+      "toeOffsetRadByLevel": [0, 0.004, 0.009, 0.016],
+      "enginePowerScaleByLevel": [1, 0.95, 0.88, 0.78],
+      "repairSecPerAeroLevel": 6,
+      "repairSecPerSuspensionLevel": 9,
+      "repairSecPerEngineLevel": 14
+    },
+    "hypercar": {
+      "damageScale": 1,
+      "halfLengthM": 2.5,
+      "halfWidthM": 1.02,
+      "aeroImpulseThresholdsNs": [3000, 8500, 17000],
+      "suspensionImpulseThresholdsNs": [2400, 6500, 13000],
+      "engineImpulseThresholdsNs": [10000, 19000, 30000],
+      "downforceScaleByLevel": [1, 0.93, 0.84, 0.72],
+      "dragScaleByLevel": [1, 1.05, 1.11, 1.18],
+      "cornerGripScaleByLevel": [1, 0.96, 0.9, 0.82],
+      "toeOffsetRadByLevel": [0, 0.004, 0.009, 0.016],
+      "enginePowerScaleByLevel": [1, 0.95, 0.88, 0.78],
+      "repairSecPerAeroLevel": 6,
+      "repairSecPerSuspensionLevel": 9,
+      "repairSecPerEngineLevel": 14
+    }
+  },
+  "ers": {
+    "formula": {
+      "enabled": true,
+      "batteryCapacityMJ": 4,
+      "initialSocFraction": 1,
+      "maxDeployPowerKw": 160,
+      "maxHarvestPowerKw": 120,
+      "lapDeployLimitMJ": 4,
+      "harvestEfficiency": 0.85,
+      "minDeploySpeedKmh": 0
+    },
+    "gt3": {
+      "enabled": false,
+      "batteryCapacityMJ": 0,
+      "initialSocFraction": 0,
+      "maxDeployPowerKw": 0,
+      "maxHarvestPowerKw": 0,
+      "lapDeployLimitMJ": 0,
+      "harvestEfficiency": 0,
+      "minDeploySpeedKmh": 0
+    },
+    "hypercar": {
+      "enabled": true,
+      "batteryCapacityMJ": 6,
+      "initialSocFraction": 1,
+      "maxDeployPowerKw": 200,
+      "maxHarvestPowerKw": 180,
+      "lapDeployLimitMJ": 6,
+      "harvestEfficiency": 0.85,
+      "minDeploySpeedKmh": 120
+    }
+  },
+  "drs": {
+    "gapThresholdSec": 1,
+    "disabledFirstLaps": 2,
+    "wetnessThreshold01": 0.15
+  }
+}

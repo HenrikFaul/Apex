@@ -1,0 +1,122 @@
+{
+  "comment": "Gumi-keverekek, ho- es kopasmodell parameterek (W10 4.2-4.3, T-W10-01/02). A src/sim/tire/compounds.ts DEFAULT_COMPOUND_DATA ertekeivel egyezik; egysegteszt orzi. A hangolas itt tortenik (etap-szcenariokkal, W10 7.), a kod csak tartomanyt ellenoriz.",
+  "compounds": [
+    {
+      "baseGripScale": 1.015,
+      "bellCoeff": 0.18,
+      "cliffAt": 0.7,
+      "designLifeLaps4km": 12,
+      "id": "soft",
+      "optimumTempC": 100,
+      "sourceNote": "W10 4.3 tabla: optimum 100 degC, +1,5% alaptapadas, kb. 12 kor, szakadek 70%.",
+      "wearGripSlopePostCliff": 0.65,
+      "wearGripSlopePreCliff": 0.05,
+      "wearRatePerMJ": 0.162037,
+      "windowC": 48
+    },
+    {
+      "baseGripScale": 1.0,
+      "bellCoeff": 0.18,
+      "cliffAt": 0.75,
+      "designLifeLaps4km": 20,
+      "id": "medium",
+      "optimumTempC": 105,
+      "sourceNote": "W10 4.3 tabla: optimum 105 degC, referencia-tapadas, kb. 20 kor, szakadek 75%.",
+      "wearGripSlopePostCliff": 0.6,
+      "wearGripSlopePreCliff": 0.04,
+      "wearRatePerMJ": 0.104167,
+      "windowC": 55
+    },
+    {
+      "baseGripScale": 0.985,
+      "bellCoeff": 0.18,
+      "cliffAt": 0.8,
+      "designLifeLaps4km": 32,
+      "id": "hard",
+      "optimumTempC": 110,
+      "sourceNote": "W10 4.3 tabla: optimum 110 degC, -1,5% alaptapadas, kb. 32 kor, szakadek 80%.",
+      "wearGripSlopePostCliff": 0.55,
+      "wearGripSlopePreCliff": 0.0325,
+      "wearRatePerMJ": 0.069444,
+      "windowC": 62
+    },
+    {
+      "baseGripScale": 1.0,
+      "bellCoeff": 0.18,
+      "cliffAt": 0.75,
+      "designLifeLaps4km": 18,
+      "id": "inter",
+      "optimumTempC": 75,
+      "sourceNote": "W10 4.3 tabla: optimum 75 degC; nedves tapadas es hangolas W13. Elettartam becsles.",
+      "wearGripSlopePostCliff": 0.55,
+      "wearGripSlopePreCliff": 0.04,
+      "wearRatePerMJ": 0.115741,
+      "windowC": 40
+    },
+    {
+      "baseGripScale": 1.0,
+      "bellCoeff": 0.18,
+      "cliffAt": 0.75,
+      "designLifeLaps4km": 15,
+      "id": "wet",
+      "optimumTempC": 60,
+      "sourceNote": "W10 4.3 tabla: optimum 60 degC; nedves tapadas es hangolas W13. Elettartam becsles.",
+      "wearGripSlopePostCliff": 0.55,
+      "wearGripSlopePreCliff": 0.04,
+      "wearRatePerMJ": 0.138889,
+      "windowC": 35
+    }
+  ],
+  "referenceLap": {
+    "comment": "Hangolasi horgony: a wearRatePerMJ ertekek ebbol szarmaznak, wearRatePerMJ = (cliffAt / designLifeLaps4km) / slipEnergyPerLapMJ. A homodell referencia-allapota (4000 W csuszas, 3500 N, 45 m/s, 25 degC levego) kb. 104 degC futofeluletet ad, a kozepes keverek optimuma korul.",
+    "lapLengthM": 4000,
+    "lapTimeSec": 90,
+    "meanSlipPowerW": 4000,
+    "slipEnergyPerLapMJ": 0.36
+  },
+  "schemaVersion": 1,
+  "thermal": {
+    "airCoolingBaseWPerK": 5,
+    "airCoolingPerSpeedWPerKPerMps": 0.7,
+    "carcassCoolingWPerK": 3,
+    "carcassHeatCapacityJPerK": 3000,
+    "conductionWPerK": 55,
+    "gripFloor": 0.75,
+    "maxTempC": 250,
+    "minTempC": -40,
+    "rollingHeatCoeff": 0.0045,
+    "slipHeatFraction": 0.6,
+    "surfaceHeatCapacityJPerK": 700
+  },
+  "units": {
+    "airCoolingBaseWPerK": "W/K, futofelulet levegos hulese allo helyzetben",
+    "airCoolingPerSpeedWPerKPerMps": "W/K per (m/s), levegos hules sebessegfuggo resze: h(v) = base + perSpeed * |vx|",
+    "baseGripScale": "dimenzio nelkuli szorzo a kozepes keverekhez kepest",
+    "bellCoeff": "dimenzio nelkuli, mu_ho = max(0.75, 1 - bellCoeff * ((T_f - optimumTempC) / windowC)^2)",
+    "carcassCoolingWPerK": "W/K, karkasz hulese a levego fele",
+    "carcassHeatCapacityJPerK": "J/K, karkasz hokapacitasa",
+    "cliffAt": "kopas 0..1, a szakadek helye",
+    "conductionWPerK": "W/K, vezetes futofelulet es karkasz kozott",
+    "designLifeLaps4km": "kor (4 km-es palya), tervezett elettartam a szakadekig",
+    "gripFloor": "dimenzio nelkuli, tapadas-szorzo also korlatja",
+    "maxTempC": "degC, homerseklet felso korlatja",
+    "minTempC": "degC, homerseklet also korlatja",
+    "optimumTempC": "degC, optimalis futofelulet-homerseklet",
+    "overheatAccelPerK": "1/K, kopasgyorsulas a tulmelegedesi sav folott",
+    "overheatFactorMax": "dimenzio nelkuli, a tulmelegedesi kopastenyezo felso korlatja",
+    "overheatMarginK": "K, tulmelegedesi sav kezdete az optimum folott",
+    "rollingHeatCoeff": "dimenzio nelkuli, gordulesi hobevitel: P = rollingHeatCoeff * Fz[N] * |vx|[m/s] wattban",
+    "slipHeatFraction": "dimenzio nelkuli, a csuszasi teljesitmeny gumiba juto hanyada",
+    "surfaceHeatCapacityJPerK": "J/K, futofelulet-reteg hokapacitasa",
+    "wearGripSlopePostCliff": "tapadasveszteseg kopas-egysegenkent a szakadek utan",
+    "wearGripSlopePreCliff": "tapadasveszteseg kopas-egysegenkent a szakadek elott",
+    "wearRatePerMJ": "1/MJ csuszasi munka, optimalis homersekleten, 1x kopas-szaballyal",
+    "windowC": "K, haranggorbe szelesseg: ekkora elteresnel a tapadasveszteseg bellCoeff"
+  },
+  "wear": {
+    "gripFloor": 0.75,
+    "overheatAccelPerK": 0.02,
+    "overheatFactorMax": 3,
+    "overheatMarginK": 10
+  }
+}

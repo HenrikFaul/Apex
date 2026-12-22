@@ -8,3 +8,6 @@ export * from './rules';
 export { RaceDirector } from './director';
 export { RaceHarness } from './harness';
 export type { RaceEntryConfig, RaceHarnessConfig, RaceHarnessResult } from './harness';
+export * from './pit';
+export * from './pit-data';
+export * from './drs';

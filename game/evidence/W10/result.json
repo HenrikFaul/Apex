@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W10",
+  "timestampUtc": "2026-12-22T22:00:00Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24, GPU nelkul",
+  "status": "HOLD",
+  "gate": "QG-AI-01 (kiegeszitve), QG-SIM-01, W10-G1..G6",
+  "measurements": {
+    "newTests": "95/95 PASS (gumi 29, jarmurendszerek 25, box 23, AI 18)",
+    "regressionParts": "unit 475/475, sim w10+input+maneuvers 130/130, w09 szcenariok 8/8, determinizmus zold; teljes npm test futas SIGTERM-mel megszakadt megosztott VM terheles alatt, reszekben igazolva",
+    "tire": "allandosult T_f 104,0 C (optimum 105), kopas/kor lagy 5,83% kozepes 3,75% kemeny 2,50%, szakadek 12/20/32 kor, semleges szorzo pontosan 1, lefedettseg 98,3% sor",
+    "fuelBrakeDamage": "uzemanyag-merleghiba 1,6e-10 g, fekho energiamerleg relativ hiba 9,2e-15, 80 km/h falerintes aero 3/motor 2 szint, javitas utan szorzok 1",
+    "pit": "SC-PIT-50 elokeszites 10 seed x 20 auto: holtpont 0, buntetes 0, makespan atlag 97,7 s; kerekcsere 2,517-3,429 s",
+    "fieldApexTest20x2": "erintes 57 (W09) -> 10 -> 5, fal-tick 14195 -> 503, beragadas 8 -> 1, reset 0, mindenki celba ert",
+    "fieldApexOval20x2": "erintes 0, fal 0, reset 0, beragadas 0",
+    "overtakeRegression": "gyorsabb AI (1.0) megelozi a lassabbat (0.9) ovalon erintes nelkul, sorrend [2,1]",
+    "bundle": "577625 B valtozatlan (> 524288 keret, gate egyetlen ismert bukasa, keret nem lazitva)",
+    "checkDeps": "PASS 156 forrasfajl, 0 korkoros import (planner/tactics kor javitva)"
+  },
+  "notRun": ["SC-RACE-20x20 teljes hosszu futam", "SC-STINT/SC-COMPOUNDS palyas etap", "SC-IDENT visszajatszas", "D-REF/M-REF tulaj meresek", "bongeszo fustteszt"],
+  "notes": "HOLD: rendszerek modulszinten keszek es teszteltek, app-reteg bekotes (harness dashboard/blue-flag, HUD szerzodes forras-tesztek W10-G5, hosszu futam szcenariok T-W10-11) kovetkezo kor. Legacy index.html erintetlen, eles deploy nem tortent."
+}

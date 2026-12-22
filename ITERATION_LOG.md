@@ -4552,3 +4552,18 @@ Következő: 33-eso, 07+09, 25-hungaroring, 27-vegas, 21-qiddiya,
 - Tesztek 275 → 429/429 PASS (41 fájl), gate 13/14 (bundle 577 625 > 524 288 B, keret nem lazítva).
 - GitHub push végre sikerült: W03–W05+W11 commit 9f9dddde703c (267 fájl); korábbi 403 lehetséges oka .github/workflows fájl workflows-engedély nélkül.
 - Legacy index.html érintetlen, éles deploy nem történt.
+
+## 2026-12-22 — W10 AI v2 + strategia/box/gumi/serules (plans sprint)
+- 4 parhuzamos sav: gumi ho/kopas (29 teszt, allandosult 104 C,
+  szakadek 12/20/32 kor), uzemanyag/fekho/serules/ERS/DRS (25 teszt,
+  merlegek zartak), box-allapotgep (23 teszt, SC-PIT elokeszites
+  holtpont 0), AI taktika/strategia (18 teszt).
+- apex-test mezoeny 20x2: erintes 57 -> 5, beragadas 8 -> 1;
+  apex-oval 0 erintes. Elozes-regresszio (gyorsabb AI nem elozott)
+  gyokerok-javitassal zarva, teszt nem gyengitve.
+- Tesztek reszekben: unit 475/475, sim 130/130 + w09 8/8;
+  teljes npm test SIGTERM megosztott VM alatt. Bundle 577 625 B
+  valtozatlan, gate bukas tovabbra is csak bundle-keret.
+- HOLD: T-W10-11 hosszu futam szcenariok, HUD szerzodes
+  forras-tesztek, app-bekotes kovetkezo kor. Legacy erintetlen,
+  eles deploy nem tortent. Evidence: game/evidence/W10/result.json.
