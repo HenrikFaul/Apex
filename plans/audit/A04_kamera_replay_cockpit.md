@@ -1,4 +1,6 @@
 # A04 — Kamera (chase/cockpit/hood/T-cam), CAM16, replay, fotómód, vista, cockpit-rig
+
+> **Részjegyzet.** Az ezt író ügynök a használati limiten megszakadt, ezért a megállapítások nyers munkaközi jegyzetek; a kódhivatkozások viszont gépileg ellenőrzöttek. Az összevont értékelés és a hibaregiszter: `../00_AUDIT_KODMINOSEG.md`.
 > Auditált commit: 901104b · Lefedettség: index.html 40354–41912 teljesen elolvasva (kontextus-ellenőrzés folyamatban); mintavételezve: 40290–40353
 
 ## 1. Megállapítások
@@ -25,16 +27,16 @@
 - Bizonyíték: [index.html:41198] `setInterval(() => {`
 
 ## 2. Zónatérkép
-(készül)
+(nem készült el — lásd az összevont auditot)
 
 ## 3. Kódminőségi értékelés
-(készül)
+(nem készült el — lásd az összevont auditot)
 
 ## 4. Átvihető elemek
-(készül)
+(nem készült el — lásd az összevont auditot)
 
 ## 5. Tanulságok az újraíráshoz
-(készül)
+(nem készült el — lásd az összevont auditot)
 
 ## 6. Nyitott kérdések
-(készül)
+(nem készült el — lásd az összevont auditot)

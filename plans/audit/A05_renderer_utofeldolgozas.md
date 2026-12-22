@@ -1,5 +1,7 @@
 # A05 — Renderer, jelenet, fények, árnyék, shaderek, SSAO, utófeldolgozás, minőségi szintek
 
+> **Részjegyzet.** Az ezt író ügynök a használati limiten megszakadt, ezért a megállapítások nyers munkaközi jegyzetek; a kódhivatkozások viszont gépileg ellenőrzöttek. Az összevont értékelés és a hibaregiszter: `../00_AUDIT_KODMINOSEG.md`.
+
 > Auditált commit: 901104b · Lefedettség: teljesen elolvasva index.html 4988–6317 (a teljes zóna); mintavételezve: – (MUNKAKÖZI ÁLLAPOT: a kereszthivatkozások ellenőrzése és a végleges megállapítás-lista folyamatban)
 
 ## 1. Megállapítások
@@ -32,20 +34,20 @@
 
 ## 2. Zónatérkép
 
-(készül)
+(nem készült el — lásd az összevont auditot)
 
 ## 3. Kódminőségi értékelés
 
-(készül)
+(nem készült el — lásd az összevont auditot)
 
 ## 4. Átvihető elemek
 
-(készül)
+(nem készült el — lásd az összevont auditot)
 
 ## 5. Tanulságok az újraíráshoz
 
-(készül)
+(nem készült el — lásd az összevont auditot)
 
 ## 6. Nyitott kérdések
 
-(készül)
+(nem készült el — lásd az összevont auditot)

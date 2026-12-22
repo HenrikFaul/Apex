@@ -1,4 +1,6 @@
 # A02 — Fizikai modell (APEX_PHYS), bemenet, játékos-fizika (stepPlayer)
+
+> **Részjegyzet.** Az ezt író ügynök a használati limiten megszakadt, ezért a megállapítások nyers munkaközi jegyzetek; a kódhivatkozások viszont gépileg ellenőrzöttek. Az összevont értékelés és a hibaregiszter: `../00_AUDIT_KODMINOSEG.md`.
 > Auditált commit: 901104b · Lefedettség: index.html 4537–4988 és 39199–39807 teljesen elolvasva; a hívási környezet (animate-alciklus, spec-táblák, nearestIdx, p0id) mintavételezése folyamatban (MUNKAKÖZI ÁLLAPOT — a végleges szerkezet a mintavétel után készül el)
 
 ## 1. Megállapítások (munkaközi jegyzetek az első szeletből, 4537–4988)

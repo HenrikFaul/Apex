@@ -1,5 +1,7 @@
 # A01 — Főciklus, rajtfolyamat, boot, versenyállapot
 
+> **Részjegyzet.** Az ezt író ügynök a használati limiten megszakadt, ezért a megállapítások nyers munkaközi jegyzetek; a kódhivatkozások viszont gépileg ellenőrzöttek. Az összevont értékelés és a hibaregiszter: `../00_AUDIT_KODMINOSEG.md`.
+
 > Auditált commit: 901104b · Lefedettség: index.html 38571–38799 és 43002–44682 teljesen elolvasva; mintavétel: 42868–43001, 36696–36805, 37160–37374, 21880–21980, 5960–6095, 23940–24060, 24150–24260, 44683–44917 (MUNKAKÖZI ÁLLAPOT — a függőségek mintavétele és a végleges szöveg még hátravan)
 
 ## 1. Megállapítások
@@ -26,20 +28,20 @@
 
 ## 2. Zónatérkép
 
-(készül)
+(nem készült el — lásd az összevont auditot)
 
 ## 3. Kódminőségi értékelés
 
-(készül)
+(nem készült el — lásd az összevont auditot)
 
 ## 4. Átvihető elemek
 
-(készül)
+(nem készült el — lásd az összevont auditot)
 
 ## 5. Tanulságok az újraíráshoz
 
-(készül)
+(nem készült el — lásd az összevont auditot)
 
 ## 6. Nyitott kérdések
 
-(készül)
+(nem készült el — lásd az összevont auditot)
