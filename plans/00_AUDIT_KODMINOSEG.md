@@ -227,6 +227,7 @@ Súlyosság: P0 = a tulaj öt panaszának közvetlen oka vagy a fejlesztést ell
 | DEF-042 | P2 | UE5 váz: soha nem fordított kód, vegyes nyelvű azonosítók, nincs tartalom | U01 |
 | DEF-043 | P2 | Párhuzamos replay-megoldások, időzítős állapot-szinkron | W20 |
 | DEF-044 | P2 | Hatókör-szétfolyás négy platformra | W19, U06 |
+| DEF-045 | P1 | A nedvesség három független állapot: a fizika az egész pályára kétállású kapcsolót lát ([index.html:4586] `const wet = weather.wet > 0;`), a permet és a pályatükör saját állapotot vezet — a látvány és a tapadás szétcsúszik | W13 |
 
 ## 10. Mit jelent ez a tervre nézve
 
