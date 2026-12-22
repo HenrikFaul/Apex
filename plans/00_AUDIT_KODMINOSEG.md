@@ -85,7 +85,7 @@ Kiegészítő próbák: `high` szinten 48 autóirányból 38 hibás; a beépíte
 
 **Nem vizsgált, de valószínű kapcsolat:** a többmintás élsimítást és a környezeti takarást a projekt szintén „fekete jelenet" miatt tiltotta le. Mivel ezek is szomszédos képpontokat olvasnak, elképzelhető, hogy ugyanaz a NaN-forrás állt mögöttük. Ezt a W12 a NaN-felületes próbajelenettel dönti el.
 
-**Javítás a legacy játékban:** a tulaj külön kérésére önálló pull requestben elkészült ([HenrikFaul/Apex#2](https://github.com/HenrikFaul/Apex/pull/2)): a `physDefaults` lista megkapta az `anisotropy:0, anisotropyRotation:0` mezőket. Ez egyetlen sor. A módosított fájllal két pályán, pályánként 12 irányból mérve a hibás irányok száma 10-ről 0-ra csökkent. Az összefésülés önmagában nem élesít, mert a git-alapú telepítés ki van kapcsolva.
+**Javítás a legacy játékban:** a tulaj külön kérésére önálló pull requestben elkészült, és a `main` ágba beolvasztva ([HenrikFaul/Apex#2](https://github.com/HenrikFaul/Apex/pull/2), `699b8be` commit): a `physDefaults` lista megkapta az `anisotropy:0, anisotropyRotation:0` mezőket. Ez egyetlen sor. A módosított fájllal két pályán, pályánként 12 irányból mérve a hibás irányok száma 10-ről 0-ra csökkent. Az összefésülés önmagában nem élesít, mert a git-alapú telepítés ki van kapcsolva. A DEF-046 az éles játékban addig nyitott, amíg az új telepítés ki nem megy, és a tulaj nem ellenőrizte.
 
 A fentitől függetlenül a kódban **nincs olyan szabály, amely garantálná, hogy a kamera és a néző között nem áll opak geometria**, és nincs automata teszt, amely fekete képet keresne. Három további mechanizmus is tud sötét vagy takart képet adni:
 
