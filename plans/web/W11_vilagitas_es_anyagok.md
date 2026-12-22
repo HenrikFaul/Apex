@@ -8,7 +8,7 @@
 | Előfeltétel | W03 (renderer-alap, lezárt render-ADR), W04 (asset-pipeline: textúrák, HDRI) |
 | Érintett könyvtárak | `game/src/render/lighting/**`, `game/src/render/materials/**`, `game/src/render/passes/**`, `game/assets-src/**` (HDRI-k, textúrakészletek), `game/data/graphics/**`, `game/tools/materials/**`, `game/tests/**` |
 | Tiltott területek | a legacy; a `sim/**`; canvasra rajzolt textúra és kódból generált „környezettérkép" a játékban |
-| Kapcsolódó hibák | DEF-020, DEF-021, DEF-023, DEF-005 |
+| Kapcsolódó hibák | DEF-020, DEF-021, DEF-023, DEF-005, DEF-046 |
 | Kapcsolódó kapuk | QG-VIS-02, QG-PERF-01, QG-STAB-02; sprintkapuk: W11-G1…G6 |
 | Átvett elemek | a legacy napszak-presetjeinek hangulat-leírása (aranyóra, borult, éjszaka) célként; képlet és shader nem |
 | Közös szabályok | `plans/KOZOS_ALAP.md`, `plans/SPRINT_TERKEP.md` W11 szakasza; a kézikönyv 8. és 9.2 pontja |
@@ -109,7 +109,9 @@ Tartományok (a validátor ellenőrzi): fémesség 0; a száraz aszfalt alapszí
 
 **Texel-sűrűség szabvány:** pálya közeli felületek 512 képpont/m (LOD0), középtáv 128, távol 32. Egy eszköz az UV-kból és a textúraméretekből kiszámolja a tényleges sűrűséget, és hőtérképen mutatja; a szabványtól 2×-nél jobban eltérő felület hibalistára kerül.
 
-**Paraméter-validátor** (egységtesztelt szabályok): nem fém anyag fémessége ≤ 0,05; alapszín a fizikai tartományban (nem világító anyagnál sRGB 30–240); érdesség ≥ 0,05; a normáltérkép lineáris színterű; az ORM csatornakiosztása helyes.
+**Paraméter-validátor** (egységtesztelt szabályok): nem fém anyag fémessége ≤ 0,05; alapszín a fizikai tartományban (nem világító anyagnál sRGB 30–240); érdesség ≥ 0,05; a normáltérkép lineáris színterű; az ORM csatornakiosztása helyes; **minden mező kitöltött és véges**.
+
+**Teljes anyagleírás (DEF-046 szerkezeti kizárása).** Az anyagok egyetlen gyártófüggvényen át, teljes sémából készülnek: minden mező kötelező vagy sémában rögzített alapértékű, definiálatlan érték nem jut a megjelenítőig. Kész anyag típusának futásidejű átalakítása és mezőmásolása tilos. Irányfüggő (anizotróp) anyag — szálcsiszolt felni, karbon — csak akkor engedélyezett, ha a sémában az erősség **és** az irányszög is szerepel, és a háló érvényes tangens-térrel rendelkezik; ezt a validátor ellenőrzi.
 
 ### 4.6. Hibakereső nézetek
 
@@ -155,10 +157,10 @@ Cél: 4.4. Lépések: mérőjelenet; mindkét jelölt mérése; ADR; a választo
 Cél: 4.5 aszfaltja. Lépések: textúrakészletek beszerzése és licencelése; réteges anyag; gumicsík-maszk a pályaadatból; festés; nedvesség-bemenetek helye. Elfogadás: a kontrollpályán közelről és 200 m-ről sem látszik csempézés; a validátor zöld.
 
 **T-W11-08 — Mesteranyagok II.: jármű- és környezeti anyagok**
-Cél: 4.5 többi anyaga. Lépések: fényezés pehely- és lakkréteggel; üveg; karbon; abroncs; féktárcsa-izzás a W10 adatából; korlát, beton, gumifal, fű, kavics, világító táblák. Elfogadás: anyag-gömbök a kalibrációs jelenetben (arany-kép); a validátor zöld.
+Cél: 4.5 többi anyaga. Lépések: fényezés pehely- és lakkréteggel; üveg; karbon; abroncs; féktárcsa-izzás a W10 adatából; korlát, beton, gumifal, fű, kavics, világító táblák. Elfogadás: anyag-gömbök a kalibrációs jelenetben (arany-kép); a validátor zöld; QG-STAB-04 minden anyag-gömbön 0.
 
 **T-W11-09 — Texel-sűrűség, validátor, hibakereső nézetek**
-Cél: 4.5 utolsó két pontja és 4.6. Lépések: sűrűség-számító eszköz és hőtérkép; paraméter-validátor szabályai egyenként tesztelve; nézetek. Elfogadás: W11-G4 és W11-G5.
+Cél: 4.5 utolsó két pontja és 4.6. Lépések: sűrűség-számító eszköz és hőtérkép; paraméter-validátor szabályai egyenként tesztelve, köztük hiányzó és nem véges mezővel; nézetek. Elfogadás: W11-G4 és W11-G5.
 
 **T-W11-10 — A kontrollpálya nappali öltöztetése, kalibráció, mérés**
 Cél: 4.7 és a kapuk bizonyítékai. Lépések: az „Apex Oval" az új anyagokkal és presettel; arany-képek rögzített kamerákból; teljesítménymérés 20 mintaautóval; pontozólap a „felület" és „világítás" tengelyre. Elfogadás: QG-VIS-02, QG-PERF-01 (a tulaj D-REF és M-REF mérésével).
@@ -212,6 +214,7 @@ Cél: 4.7 és a kapuk bizonyítékai. Lépések: az „Apex Oval" az új anyagok
 | W11-G2 | szürke-kalibráció presetenként | a szürke gömb megjelenített értéke 110–128 a nappali preseten; a többi preseten a rögzített célérték ± 8 | arany-kép mérés | `evidence/W11/W11-G2/` |
 | W11-G3 | árnyékstabilitás | az árnyékszél-pixelek időbeli szórása a rögzített küszöb alatt a svenk alatt | mérő-szkript, D-REF | `evidence/W11/W11-G3/` |
 | W11-G4 | anyag-validáció | 0 sértés az összes anyagon | `npm run materials:validate` | `evidence/W11/W11-G4/` |
+| QG-STAB-04 | nem véges képpont a HDR jelenetpufferben (anyag-gömbök és kontrollpálya, minden preset) | 0 | böngészős teszt; D-REF ismétlés | `evidence/W11/QG-STAB-04/` |
 | W11-G5 | texel-sűrűség | a pálya közeli felületének ≥ 95%-a a szabvány 2×-es sávjában | sűrűség-eszköz | `evidence/W11/W11-G5/` |
 | W11-G6 | éjszakai fények stratégiája | ADR-006 mérési táblával; a választott megoldás a költségvetésen belül | T-W11-06 | `docs/adr/0006-night-lights.md` |
 
@@ -247,7 +250,7 @@ A látvány-pontozólap (QG-VIS-01) „felület" és „világítás" tengelye i
 **Kész, ha:**
 
 - [ ] a T-W11-01…10 lezárva, bizonyítékkal;
-- [ ] QG-STAB-02, W11-G1, W11-G4, W11-G5 **PASS**;
+- [ ] QG-STAB-02, QG-STAB-04, W11-G1, W11-G4, W11-G5 **PASS**;
 - [ ] QG-VIS-02, QG-PERF-01, W11-G2, W11-G3, W11-G6 PASS a tulaj D-REF/M-REF mérésével, vagy dokumentáltan NOT RUN és a sprint HOLD;
 - [ ] a 9. fejezet listája kipipálva;
 - [ ] a `plans/README.md` állapottáblája frissítve.

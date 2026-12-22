@@ -103,6 +103,7 @@ Egy szint csak akkor futtatható, ha az összes előző zöld. Kódteszt PASS ne
 | QG-STAB-01 | nem kezelt hiba / `console.error` 10 perces futamban | 0 |
 | QG-STAB-02 | fekete-kép detektor rögzített körbejáráson (középső 60%-os képmező, nappali pálya) | képkockánként ≤ 2% közel fekete pixel; egyetlen képkocka sem > 10% |
 | QG-STAB-03 | kamera-invariáns: távolság bármely opak ütközőtől | ≥ 0,30 m minden képkockán, minden kameramódban |
+| QG-STAB-04 | nem véges (NaN vagy végtelen) képpont a HDR jelenetpufferben, az utófeldolgozás előtt; a QG-STAB-02 körbejárásán, minden minőségi profilon, valamint minden autóval nyolc irányból | 0 képpont |
 | QG-LOAD-01 | hideg betöltés a használható menüig (D-REF, 50 Mbit/s) | ≤ 4,0 s; meleg ≤ 1,5 s |
 | QG-LOAD-02 | „Verseny" → első képkocka a rajtrácson | hideg ≤ 6,0 s, meleg ≤ 2,5 s; közben nincs 100 ms-nál hosszabb főszál-blokk |
 | QG-LOAD-03 | visszaszámlálás hossza és simasága | a beállított idő ± 50 ms; közben p95 képkockaidő ≤ 20 ms (D-REF) |
@@ -139,6 +140,8 @@ Egy szint csak akkor futtatható, ha az összes előző zöld. Kódteszt PASS ne
 10. Hiúsági mérőszám (pl. forrás-háromszögszám) minőségi célként.
 11. Közvetlen kézi deploy élesre kapuk nélkül; build, amely nem állítható elő tiszta klónból.
 12. Licenc nélküli valódi márka, logó, pálya- vagy versenyzőnév; nem kereskedelmi licencű asset nyilvános buildben.
+13. Anyagtípus futásidejű átalakítása mezőmásolással; hiányzó mező elfedése alapértékkel a használat helyén (`x || 0`); nem véges anyag- vagy shader-paraméter (DEF-046).
+14. Hibajavítás lezárása reprodukció nélkül: előbb a hibát kimutató, bukó teszt, utána a javítás, amelytől ugyanaz a teszt átmegy.
 
 ## 9. Sprint-térkép és függőségek
 

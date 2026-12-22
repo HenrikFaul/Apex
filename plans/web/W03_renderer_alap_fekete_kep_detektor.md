@@ -8,8 +8,8 @@
 | Előfeltétel | W01, W02 kilépési kapui |
 | Érintett könyvtárak | `game/src/render/**`, `game/src/debug/**`, `game/src/game/**` (bekötés), `game/tests/unit/**`, `game/tests/e2e/**`, `game/tests/visual/**`, `game/tests/perf/**`, `game/docs/adr/` |
 | Tiltott területek | a legacy; `game/src/sim/**` és `game/src/core/**` viselkedése (csak használhatók, nem módosíthatók ebben a sprintben) |
-| Kapcsolódó hibák | DEF-004, DEF-005, DEF-008, DEF-026, DEF-028, DEF-029 |
-| Kapcsolódó kapuk | QG-STAB-01, QG-STAB-02 (infrastruktúra), QG-PERF-01 (üres és kalibrációs jelenet); sprintkapuk: W03-G1…G6 |
+| Kapcsolódó hibák | DEF-004, DEF-005, DEF-008, DEF-026, DEF-028, DEF-029, DEF-046 |
+| Kapcsolódó kapuk | QG-STAB-01, QG-STAB-02 (infrastruktúra), QG-STAB-04, QG-PERF-01 (üres és kalibrációs jelenet); sprintkapuk: W03-G1…G6 |
 | Közös szabályok | `plans/KOZOS_ALAP.md`, `plans/SPRINT_TERKEP.md` W03 szakasza |
 
 ## 1. Cél és eredmény
@@ -140,10 +140,18 @@ Mért értékek: CPU-idő bontva (szimuláció, megjelenítés-előkészítés, 
 - **Küszöb (QG-STAB-02, nappali jelenet):** képkockánként ≤ 2% közel fekete pixel a középső mezőben, egyetlen mintavételezett képkocka sem > 10%; magenta 0%. Éjszakai jelenetre a küszöböt az arany fénysűrűség-hisztogramtól való eltérés adja (a W15 rögzíti).
 - **Körbejáró harness:** rögzített kamerapályát játszik le N képkockán, minden k-adikon mintavételez, a legrosszabb öt képkockát képként menti, és `result.json`-t ír. Ebben a sprintben a kalibrációs jeleneten fut; a W08-tól a pályákon, minden kameramódban.
 - **Önpróba:** egy teszt szándékosan a kép 30%-át lefedő fekete négyzetet tesz a jelenetbe — a detektornak buknia kell; a négyzet nélkül át kell mennie.
+- **Érvénytelen mérés kizárása:** ha az adott képkockán nem történt rajzolás (például képkocka-korlát miatt), a visszaolvasott puffer üres, és hamis fekete eredményt ad. A detektor ezért ellenőrzi, hogy a mintavételezett képkocka ténylegesen kirajzolódott, és az átlátszó képpontok arányát is jelenti; nullánál nagyobb arány esetén a mérés érvénytelen, nem bukott.
 
 ### 4.10. NaN-őr
 
 Fejlesztői és tesztbuildben a megjelenítés előtt a kamera és az objektumok transzformációi végességre ellenőrizve; nem véges érték kivétel az entitás azonosítójával. Éles buildben a képkocka kimarad, a hiba egyszer naplózódik, és az állapotgép hibajelzést kap.
+
+**Képpont-szintű ellenőrzés (QG-STAB-04).** A legacy fekete téglalapját nem hibás mátrix, hanem hibás anyagparaméter okozta (DEF-046), ezért a transzformációk ellenőrzése önmagában kevés:
+
+- **Paraméter-őr:** minden anyag- és shader-paraméter (skalár, vektor, szín, mátrix) feltöltés előtt végességre ellenőrzött. Fejlesztői és tesztbuildben az első nem véges vagy definiálatlan érték kivétel, az anyag és a mező nevével. Éles buildben az anyag dokumentált tartalékanyagra vált, és a hiba egyszer naplózódik.
+- **Képpont-őr:** mintavételkor a HDR jelenetpuffer lebegőpontos visszaolvasással, az utófeldolgozás **előtt**; a nem véges képpontok száma, befoglaló téglalapja, és a forrásobjektum azonosítója (az objektumok egyenkénti, elkülönített kirajzolásával). Küszöb: 0.
+- **Önpróba:** egy teszt néhány képpontos, szándékosan NaN-t adó felületet tesz a jelenetbe. A képpont-őrnek jeleznie kell, és meg kell neveznie az objektumot; a felület nélkül 0 az eredmény.
+- **Forrás-szabály:** a shaderekben a nullával osztható osztás, a negatív alapú hatvány, a nem pozitív gyök és logaritmus, valamint a nullvektor normalizálása védett segédfüggvényen át történik; a nyers alakot a lint-szkript jelzi.
 
 ### 4.11. Kalibrációs jelenet
 
@@ -194,7 +202,7 @@ Cél: 4.7. Lépések: aszinkron fordítás, feltöltés, két rejtett képkocka,
 Cél: 4.8. Lépések: mérők, gyűrűpufferes százalékosok, overlay 4 Hz-es frissítéssel, `dumpStats`, a harness kimenete. Elfogadás: a mérés költsége mérve ≤ 0,1 ms; a `stats.json` sémával validált.
 
 **T-W03-09 — Fekete-kép detektor és körbejáró harness**
-Cél: 4.9 és 4.10. Lépések: visszaolvasás, mérőszámok tiszta függvényekben (szintetikus képeken egységtesztelve: teljesen fekete, 50%-os fekete téglalap, L-alak, zaj, magenta folt), harness, önpróba a fekete négyzettel, NaN-őr. Elfogadás: az önpróba a várt módon bukik és megy át; `npm run gate -- QG-STAB-02 --scenario SC-CALIB-FLY` érvényes eredményt ír.
+Cél: 4.9 és 4.10. Lépések: visszaolvasás, mérőszámok tiszta függvényekben (szintetikus képeken egységtesztelve: teljesen fekete, 50%-os fekete téglalap, L-alak, zaj, magenta folt), harness, önpróba a fekete négyzettel, paraméter-őr és képpont-őr a saját önpróbájával. Elfogadás: mindkét önpróba a várt módon bukik és megy át; `npm run gate -- QG-STAB-02 --scenario SC-CALIB-FLY` érvényes eredményt ír.
 
 **T-W03-10 — Kalibrációs jelenet és arany-kép infrastruktúra**
 Cél: 4.11 és 4.12. Lépések: jelenet, felvételi szkript, összehasonlító (eltérő pixelarány és szerkezeti hasonlóság), profilhoz kötött tárolás, generáló útmutató a tulajnak. Elfogadás: az összehasonlító egységtesztjei (azonos kép, 1 pixel eltérés, eltolt kép, színeltolás); CI-ben a funkcionális állítások zöldek.
@@ -218,7 +226,7 @@ Cél: 4.11 és 4.12. Lépések: jelenet, felvételi szkript, összehasonlító (
 - Állapot-őr: egymásba ágyazás, kiegyensúlyozatlan verem kivétele.
 - Detektor: a 4.9 mérőszámai szintetikus képeken, ismert várt értékekkel; az L-alakú fekete terület legnagyobb téglalapja helyes.
 - Arany-kép összehasonlító: a négy alapeset.
-- NaN-őr: nem véges mátrix felismerése.
+- NaN-őr: nem véges mátrix, valamint definiálatlan és nem véges anyagparaméter felismerése (köztük az anizotrópia iránya); a hibaüzenet tartalmazza az anyag és a mező nevét.
 
 **3. Determinisztikus szcenáriók:** az SC-DET-01 hash-naplója **változatlan** a megjelenítő bekapcsolása mellett is (a megjelenítés nem hat a szimulációra).
 
@@ -246,7 +254,8 @@ Cél: 4.11 és 4.12. Lépések: jelenet, felvételi szkript, összehasonlító (
 | W03-G3 | célpuffer-invariáns és szivárgás átméretezésnél | 100 átméretezés után 0 eltérés, változatlan erőforrásszám | böngészős teszt | `evidence/W03/W03-G3/` |
 | W03-G4 | előmelegítés | az első 60 képkocka mind ≤ 33 ms (D-REF) | teljesítmény-harness | `evidence/W03/W03-G4/` |
 | W03-G5 | egyetlen megjelenítő kontextus | a létrehozások száma a teljes munkamenetben 1 | teszt | `evidence/W03/W03-G5/` |
-| W03-G6 | a detektor önpróbája | a fekete négyzetes jelenet bukik, a tiszta átmegy | teszt | `evidence/W03/W03-G6/` |
+| W03-G6 | a detektor önpróbája | a fekete négyzetes jelenet bukik, a tiszta átmegy; a ki nem rajzolt képkocka érvénytelen, nem bukott | teszt | `evidence/W03/W03-G6/` |
+| QG-STAB-04 | nem véges képpont a HDR jelenetpufferben (kalibrációs jelenet, minden profil) | 0; a NaN-felületes önpróba bukik, és megnevezi az objektumot | böngészős teszt | `evidence/W03/QG-STAB-04/` |
 
 A QG-PERF-01, W03-G1 és W03-G4 a tulaj gépén futtatandó; bizonyíték nélkül NOT RUN, a sprint HOLD.
 
@@ -279,7 +288,7 @@ A QG-PERF-01, W03-G1 és W03-G4 a tulaj gépén futtatandó; bizonyíték nélk�
 **Kész, ha:**
 
 - [ ] a T-W03-01…10 lezárva, bizonyítékkal;
-- [ ] QG-STAB-01, QG-STAB-02, W03-G2, W03-G3, W03-G5, W03-G6 **PASS**;
+- [ ] QG-STAB-01, QG-STAB-02, QG-STAB-04, W03-G2, W03-G3, W03-G5, W03-G6 **PASS**;
 - [ ] QG-PERF-01, W03-G1, W03-G4 PASS a tulaj mérése alapján, vagy dokumentáltan NOT RUN és a sprint HOLD;
 - [ ] a 9. fejezet listája kipipálva;
 - [ ] a `plans/README.md` állapottáblája frissítve.

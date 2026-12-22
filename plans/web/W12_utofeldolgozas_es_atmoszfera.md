@@ -8,7 +8,7 @@
 | Előfeltétel | W11 kilépési kapui (HDR-lánc, árnyék, anyagok, lezárt tónusleképezés-ADR) |
 | Érintett könyvtárak | `game/src/render/passes/**`, `game/src/render/postfx/**`, `game/src/render/atmosphere/**`, `game/src/render/quality/**`, `game/data/graphics/**`, `game/tests/**`, `game/tools/visual-metrics/**` |
 | Tiltott területek | a legacy; a `sim/**`; funkció futásidejű, végleges kikapcsolása hiba elfedésére |
-| Kapcsolódó hibák | DEF-005, DEF-022, DEF-031, DEF-026 |
+| Kapcsolódó hibák | DEF-005, DEF-022, DEF-031, DEF-026, DEF-046 |
 | Kapcsolódó kapuk | QG-PERF-01 (teljes lánccal), QG-STAB-02, QG-VIS-02; sprintkapuk: W12-G1…G6 |
 | Átvett elemek | a legacy sebességérzet-effektjeinek szándéka (mozgáselmosás, látószög) — megvalósítás nélkül |
 | Közös szabályok | `plans/KOZOS_ALAP.md`, `plans/SPRINT_TERKEP.md` W12 szakasza; a kézikönyv 9.2, 9.4 és 12.1 pontja |
@@ -96,6 +96,12 @@ Fél felbontású sugárkövetés a nézeti térben (32 lineáris lépés + bin�
 
 Energiaőrző, kemény küszöb nélküli lánc: 5–6 szintű lekicsinyítés és sátorszűrős felskálázás, a teljes energia 3–6%-ának visszakeverésével. Mivel a világító felületek ereje kalibrált (W11), a fényszórók, féklámpák és neonok **maguktól** ragyognak, a szürke aszfalt nem. Lencsekosz és lencsefény alapból nincs (legfeljebb visszafogott nap-fényfolt, kapcsolhatóan).
 
+**Bemenet-védelem (DEF-046).** A többlépcsős elmosás egyetlen hibás képpontot is a fél képernyőre szétterít: a legacy láncban néhány képpontos NaN-folt a kép szélességének 51%-át takarta el. Ezért:
+
+- a lánc első lekicsinyítése a nem véges bemenetet nullára cseréli, a fényességet pedig a lebegőpontos célpuffer tartományán belüli rögzített felső határra vágja (a túlcsordult érték a tónusleképezésben szintén feketét ad);
+- a védelem **második vonal**, nem megoldás: fejlesztői és tesztbuildben a cserélt képpontok száma mérve van, és nullánál nagyobb érték a QG-STAB-04 bukása. A hibát a forrásnál kell javítani;
+- ugyanez a szabály érvényes minden olyan lépésre, amely a szomszédos vagy az előző képkocka képpontjait olvassa (időbeli élsimítás, takarás, tükröződés, mozgáselmosás): ezek a hibás értéket térben vagy időben továbbadják.
+
 ### 4.6. Mozgáselmosás és mélységélesség
 
 - **Mozgáselmosás:** objektumonkénti sebességből (autók, kerekek) és a kamera mozgásából, magas profilon 8 mintával; a zárszög beállítás (0–180°); alapértelmezés: követő nézetben alacsony erősséggel be, belső nézetben ki; a beállításokban kapcsolható. A HUD-ot nem érinti (külön DOM-réteg).
@@ -171,7 +177,7 @@ Cél: 4.3. Lépések: horizont-alapú számítás fél felbontáson; éltartó f
 Cél: 4.4. Lépések: sugárkövetés; érdesség-elmosás; képszéli elhalványítás; szonda-tartalék; érdességküszöb. Elfogadás: próba-jelenet tükröző padlóval: a tükörkép helyes; a képernyőn kívüli tartalomnál a szonda ad értéket (nincs lyuk, nincs fekete).
 
 **T-W12-06 — Bloom**
-Cél: 4.5. Lépések: lekicsinyítő és felskálázó lánc; energia-arány; profil szerinti szintszám. Elfogadás: a kalibrációs jelenet szürke gömbje körül nincs ragyogás; egy 50× fényerejű világító gömb körül van; elszigetelt arany-kép.
+Cél: 4.5. Lépések: lekicsinyítő és felskálázó lánc; energia-arány; profil szerinti szintszám; bemenet-védelem számlálóval. Elfogadás: a NaN-felületes próbajelenetben a kész képen nincs fekete téglalap, miközben a számláló jelez; a kalibrációs jelenet szürke gömbje körül nincs ragyogás; egy 50× fényerejű világító gömb körül van; elszigetelt arany-kép.
 
 **T-W12-07 — Mozgáselmosás és mélységélesség**
 Cél: 4.6. Lépések: sebesség-alapú elmosás; zárszög-beállítás; nézetenkénti alapérték; mélységélesség az állapotgép őrfeltételével. Elfogadás: a mélységélesség `Racing` állapotban nem kapcsolható (teszt); az elmosás kikapcsolva nulla költségű.
@@ -236,7 +242,8 @@ Cél: a kapuk bizonyítékai. Lépések: `tools/visual-metrics` (villódzás, sz
 | W12-G1 | időbeli stabilitás | él-villódzás a rögzített küszöb alatt; szellemkép ≤ 2 képpont | `tools/visual-metrics`, D-REF | `evidence/W12/W12-G1/` |
 | W12-G2 | képesség-hiány kezelése | minden képesség egyenkénti hiányával érvényes (nem fekete) kép | füstteszt | `evidence/W12/W12-G2/` |
 | W12-G3 | dinamikus felbontás | lengés nélkül beáll; a szimulációs hash változatlan | egységteszt + D-REF mérés | `evidence/W12/W12-G3/` |
-| W12-G4 | élsimítás + bloom | nincs fekete képkocka egyik profilon sem | füstteszt + D-REF | `evidence/W12/W12-G4/` |
+| W12-G4 | élsimítás + bloom | nincs fekete képkocka egyik profilon sem; a NaN-felületes próbajelenetben sem keletkezik fekete téglalap | füstteszt + D-REF | `evidence/W12/W12-G4/` |
+| QG-STAB-04 | nem véges képpont az utófeldolgozás bemenetén (körbejárás, minden profil) | 0; a bloom védelmi számlálója is 0 | körbejáró harness; D-REF ismétlés | `evidence/W12/QG-STAB-04/` |
 | W12-G5 | profil-mátrix | minden profil helyes képet ad és a saját költségvetésén belül marad a referencia-hardverén | teljesítmény-harness | `evidence/W12/W12-G5/` |
 | W12-G6 | gráf-validáció | 0 írás–olvasás ütközés; a hibás minták elutasítva | egységteszt | `evidence/W12/W12-G6/` |
 
@@ -270,7 +277,7 @@ Cél: a kapuk bizonyítékai. Lépések: `tools/visual-metrics` (villódzás, sz
 **Kész, ha:**
 
 - [ ] a T-W12-01…11 lezárva, bizonyítékkal;
-- [ ] QG-STAB-02, W12-G2, W12-G6 és a W12-G3 fej nélküli része **PASS**;
+- [ ] QG-STAB-02, QG-STAB-04, W12-G2, W12-G6 és a W12-G3 fej nélküli része **PASS**;
 - [ ] QG-PERF-01, QG-VIS-02, W12-G1, W12-G4, W12-G5 PASS a tulaj D-REF/M-REF mérésével, vagy dokumentáltan NOT RUN és a sprint HOLD;
 - [ ] a 9. fejezet listája kipipálva;
 - [ ] a `plans/README.md` állapottáblája frissítve.

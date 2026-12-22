@@ -1,6 +1,7 @@
 # 00 — Kódaudit és kódminőség (összevont jelentés)
 
 > Auditált commit: `901104b` (`main`, 2026-12-22 00:33 CET). Tárgy: a böngészős játék (`index.html`, 44 917 sor) és a mellékprojektek. Ez a jelentés **kódolvasáson és statikus mérőszámokon** alapul; a képernyős, futásidejű mérések külön fájlba kerülnek (`01_AUDIT_FUTASIDEJU.md`), a tulaj kérése szerint csak a kódaudit után.
+> Kivétel: a fekete téglalap okát (4.1, DEF-046) célzott futtatással is igazoltuk, mert kódolvasásból egyedül nem volt eldönthető.
 > Bizonyíték-formátum: `[fájl:sor]` + pontos részlet a sorból; a hivatkozásokat szkript ellenőrzi a fenti commit ellen.
 
 ## 1. Vezetői összefoglaló — miért bugos még mindig
@@ -14,6 +15,8 @@ A játék nem azért hibás, mert egy-két rossz sor van benne, hanem mert a **s
 5. **Az irányítás modellje nem szimulátor, hanem egymásra foltozott arcade-képletek sora**: a kocsi irányát egy „yaw-igény" integrálja, a kormányt a kód maga vágja le a tapadási határ közelében, és a jel hat egymásra rakott szűrőn megy át. Alacsony képkockasebességnél ráadásul az egész szimuláció lelassul.
 6. **A tartalom futásidőben, a böngészőben készül**: a pálya és a környezet JavaScriptben épül fel, a modellek a főszálon dolgozódnak fel, a rajt 9 modell betöltésére vár 45 másodperces időkorláttal.
 7. **A mérés félrevezetett.** A minőségi kapuk 640×360-as, szoftveres megjelenítőn futottak; a célok között hiúsági mérőszám szerepelt (forrás-háromszögszám ≥ 2 millió); az éles oldalra kapu nélkül, kézzel ment ki napi több build.
+
+**A legfontosabb egyedi lelet:** a kép közepét kitakaró fekete téglalap oka bizonyított és reprodukált (4.1). Egyetlen, a kódból kimaradt anyagmező (`anisotropyRotation`) hibás képpontokat ad az autókon, és ezt a bloom a fél képernyőre szétkeni. A projekt december 21-én lezárta ezt a hibát, de más okot javított (6. pont).
 
 A következmény: minden „javítás" új foltot és új kapcsolót adott, miközben az alapokok érintetlenek maradtak. Ezért a döntés a tiszta újraírás, a jelen audit pedig azt rögzíti, **mit nem szabad megismételni** és **mit érdemes átvinni**.
 
@@ -60,7 +63,31 @@ A beágyazott kép: [index.html:3393] `const IMG={menu:"data:image/jpeg;base64,`
 
 ### 4.1. Fekete terület a kép közepén
 
-A kódban **nincs olyan szabály, amely garantálná, hogy a kamera és a néző között nem áll opak geometria**, és nincs automata teszt, amely fekete képet keresne. Három, egymástól független mechanizmus tud fekete területet adni:
+**A bejelentett hiba bizonyított oka: hibás (NaN) képpont az autó anyagából, amelyet a bloom fekete téglalappá ken szét** (DEF-046). A hibalánc lépésenként:
+
+1. A letöltött autómodellek egyszerű anyagát a játék futásidőben „fizikai" anyaggá alakítja. A megjegyzés szerint a hiányzó mezőket előbb pótolni kell, ezért van egy kézzel írt alapérték-lista: [index.html:36905] `const physDefaults={clearcoat:0,clearcoatRoughness:0,clearcoatNormalMap:null,`. **Ebből a listából kimaradt az `anisotropy` és az `anisotropyRotation`.**
+2. A másolás ezért definiálatlan értéket visz át: [index.html:36918] `phys.copy(m);`.
+3. A „karbon" (0,35) és a „felni" (0,6) osztály később bekapcsolja az anizotrópiát: [index.html:33798] `env: 1.3,  anisotropy: 0.35 }`, [index.html:33834] `mat.anisotropy = Math.max(mat.anisotropy || 0, p.anisotropy);`. A `|| 0` a definiálatlan erősséget elfedi, az irányszög viszont definiálatlan marad.
+4. A könyvtár ebből irányvektort számol: [lib/three.module.min.js:6] `e.anisotropy*Math.cos(e.anisotropyRotation)`. A definiálatlan szög koszinusza NaN, így az anyag **minden** képpontja NaN.
+5. Az `auto`, `medium` és `high` szinten fut a bloom: [index.html:5993] `bloomPass=new UnrealBloomPass(`. Az elmosás öt lépcsője a NaN-t vízszintesen és függőlegesen továbbadja, ezért a folt éles szélű, tengelypárhuzamos, tiszta fekete téglalap. NaN-védelem a teljes kódban nincs.
+
+**Mérés** (fej nélküli böngésző, a repó változatlan másolata; `nurburgring-gt`, `auto` minőség, követő kamera, nyolc autóirány; az éles kiszolgálást utánzó, szabványos GLB-kkel, mert a valódi modellek nincsenek a repóban):
+
+| Változat | NaN képpont | Közel fekete a kép középső 60%-ában |
+|---|---|---|
+| jelenlegi kód | 5 irányban 475–865 (fél felbontáson) | ezekben az irányokban 95–100% |
+| `?nopbrcar=1` kapcsolóval | 0 | legfeljebb 6,9% |
+| a két hiányzó mező pótlásával (csak memóriában) | 0 | legfeljebb 6,0% |
+
+Kiegészítő próbák: `high` szinten 48 autóirányból 38 hibás; a beépített, nem letöltött autóval két pályán 96 irányból 0. Egyetlen, néhány képpontos mesterséges NaN-folt 2318 képpont széles képen 1181 képpont széles fekete téglalapot adott. A tulaj képén (1855 képpont széles) a folt lépcsős: felül 1080, alul 1332 képpont széles, és a bloom sugarával visszaszámolva a forrás oda esik, ahol követő nézetben a játékos autója van (becslés a kép alapján).
+
+**Mi nincs bizonyítva:** a valódi modellek anyagnevei innen nem ellenőrizhetők. A hiba azoknál a modelleknél lép fel, amelyek egyszerű anyagának neve illik a karbon- vagy felni-mintára ([index.html:36854] `if(/carbon|fibre|fiber|kevlar/.test(n))return "carbon";`). Ezt a tulaj egy perc alatt eldöntheti: az éles játékot `?nopbrcar=1` kiegészítéssel megnyitva a fekete téglalapnak el kell tűnnie.
+
+**Nem vizsgált, de valószínű kapcsolat:** a többmintás élsimítást és a környezeti takarást a projekt szintén „fekete jelenet" miatt tiltotta le. Mivel ezek is szomszédos képpontokat olvasnak, elképzelhető, hogy ugyanaz a NaN-forrás állt mögöttük. Ezt a W12 a NaN-felületes próbajelenettel dönti el.
+
+**Javaslat a legacy játékra** (ebben a feladatban nem végeztük el, mert kód nem módosítható): a `physDefaults` lista kiegészítése az `anisotropy:0, anisotropyRotation:0` mezőkkel. Ez egyetlen sor, a látványt nem változtatja meg.
+
+A fentitől függetlenül a kódban **nincs olyan szabály, amely garantálná, hogy a kamera és a néző között nem áll opak geometria**, és nincs automata teszt, amely fekete képet keresne. Három további mechanizmus is tud sötét vagy takart képet adni:
 
 - **Környezeti elem az úttesten.** A procedurális elhelyezés a pálya egy szakaszához igazít, a többi szakaszt nem nézi. A fejlesztők saját mérése a javítás előtt: [ITERATION_LOG.md:4473] `kifelé tolás/eldobás. Audit 31 pálya előtt: 15 319 asset, 885 zóna-sértés,` — ebből 826 blokkoló és 141 az úttesten. A pótlólagos „őr" ([index.html:8594] `/* ===== APEX-P0BLD — épület-az-úton guard (P0 sáv A) =====`) utólag tologat, a saját naplója szerint több pályán maradt sértés, és 23 pályát nem mértek újra.
 - **Cockpit-kamera a karosszéria-héjban.** A belső nézet a kocsi összevont héján belül ül, a kilátást vágósík és láthatóság-kapcsolgatás adja; a módváltás közben a kamera átmegy a karosszérián, a láthatóság időzítése képletbe van égetve: [index.html:40411] `if (to === 1) { cockpit = e > 0.65; helmetCabin = e < 0.85; }`.
@@ -68,7 +95,7 @@ A kódban **nincs olyan szabály, amely garantálná, hogy a kamera és a néző
 
 Ezekhez társul a renderlánc története: a többmintás célpuffer és a bloom együtt fekete jelenetet adott ([index.html:5969] `SwiftShader/ANGLE alatt elveszik -> fekete jelenet minden`), a környezeti takarás mélységtextúrája visszacsatolási hurkot okozott ([index.html:5986] `if(ssaoWanted){composer.writeBuffer.depthTexture=new THREE.DepthTexture(innerWidth,innerHeight);`), a válasz pedig mindkét esetben a funkció letiltása volt. A törlési szín megváltoztatása tünetkezelés: [index.html:5106] `renderer.setClearColor(0x101722,1); /* fekete jelenet ellen: sosem tiszta fekete clear */`.
 
-**Gyökérok:** a kamera, a tartalom-elhelyezés és a renderlánc között nincs kikényszerített szerződés; a hibákat esetenként, kapcsolóval foltozták. **Az újraírásban:** kamera-invariáns (QG-STAB-03), zóna-validátor a pályaadaton (W05), valódi belső tér vágósík nélkül (W14), fekete-kép detektor minden körbejáráson (QG-STAB-02).
+**Gyökérok:** futásidejű anyagátalakítás ellenőrizetlen mezőmásolással, NaN-védelem nélküli renderlánc; emellett a kamera, a tartalom-elhelyezés és a renderlánc között nincs kikényszerített szerződés. A hibákat esetenként, kapcsolóval foltozták. **Az újraírásban:** a HDR jelenetpufferben nem lehet nem véges képpont (QG-STAB-04, W03), az anyagok teljes, validált adatból készülnek (W11, W14), a bloom bemenete védett (W12), kamera-invariáns (QG-STAB-03), zóna-validátor a pályaadaton (W05), valódi belső tér vágósík nélkül (W14), fekete-kép detektor minden körbejáráson (QG-STAB-02).
 
 ### 4.2. Lassú indulás és akadó visszaszámlálás
 
@@ -158,6 +185,7 @@ Szempontonkénti értékelés (1 = elfogadhatatlan, 5 = kiváló):
 - **Hiúsági mérőszám célként.** [ITERATION_LOG.md:4485] `448k-1,17M/frame mobil/low, heap ~30 MB. Forrás-játékosautó 935 036 tri` — a cél „≥ 2 millió forrás-háromszög", ami sem a látványt, sem a teljesítményt nem javítja.
 - **Önpontozás elfogadás helyett.** Ugyanaz a bejegyzés: [ITERATION_LOG.md:4487] `NEM cinematic kész. László telefonos elfogadása hátravan.` — a kapu (42/60) soha nem teljesült, a fejlesztés mégis új funkciókkal folytatódott.
 - **Kapu nélküli élesítés.** A Vercel-projekten a legutóbbi hat éles telepítés 7,4 óra alatt ment ki kézzel; a git-alapú telepítés ki van kapcsolva, a modellek nincsenek a repóban, a játékban nincs build-azonosító. Egy hibajelentésről nem dönthető el, melyik kódra vonatkozik.
+- **Téves gyökérok, bizonyítás nélkül.** A fekete téglalapot a projekt már egyszer lezárta: [ITERATION_LOG.md:3703] `APEX-P0DESK — desktop fekete téglalap + beragadó countdown + drift`. A bejegyzés a saját karosszériába húzott kamerát nevezte meg, és a legkisebb kameratávolságot emelte meg. A valódi forrást (4.1) nem kereste meg, ezért a hiba megmaradt. A tanulság: hibajavítás csak akkor zárható le, ha a hiba előbb reprodukálva volt, és a javítás önmagában megszünteti.
 - **Kapcsoló minden iterációhoz.** Minden változás „biztonsági" kapcsolót kapott, így a hibás ág soha nem került ki a kódból, és a tesztelendő kombinációk száma minden nappal nőtt.
 - **Dokumentáció-eltérés.** A leírás egyetlen, kb. 2 km-es pályáról szól ([ARCHITECTURE.md:31] `- **Pálya:** ~1,96 km zárt spline emelkedőkkel`), a kód 31 pályát tartalmaz.
 - **Hatókör-szétfolyás.** Egy hét alatt párhuzamosan készült webes játék, Android-héj, Godot-változat és UE5-váz; egyik sem ért el elfogadott állapotot.
@@ -228,6 +256,7 @@ Súlyosság: P0 = a tulaj öt panaszának közvetlen oka vagy a fejlesztést ell
 | DEF-043 | P2 | Párhuzamos replay-megoldások, időzítős állapot-szinkron | W20 |
 | DEF-044 | P2 | Hatókör-szétfolyás négy platformra | W19, U06 |
 | DEF-045 | P1 | A nedvesség három független állapot: a fizika az egész pályára kétállású kapcsolót lát ([index.html:4586] `const wet = weather.wet > 0;`), a permet és a pályatükör saját állapotot vezet — a látvány és a tapadás szétcsúszik | W13 |
+| DEF-046 | P0 | **A kép közepét kitakaró fekete téglalap:** a futásidejű anyagátalakításból kimaradt `anisotropyRotation` NaN képpontokat ad a karbon- és felni-anyagon, a bloom ezt szétkeni; NaN-védelem nincs (4.1) | W03, W11, W12, W14 |
 
 ## 10. Mit jelent ez a tervre nézve
 

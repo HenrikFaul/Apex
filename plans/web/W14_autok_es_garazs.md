@@ -8,7 +8,7 @@
 | Előfeltétel | W04 (asset-pipeline, jármű-szerződés, licenc-nyilvántartás), W08 (kamera-horgonyok, invariáns), W11 (jármű-anyagok), W12 (utófeldolgozás); a sérülés-vizuálhoz W10 |
 | Érintett könyvtárak | `game/assets-src/vehicles/**`, `game/data/vehicles/**`, `game/src/render/vehicle/**`, `game/src/render/garage/**`, `game/src/game/garage/**`, `game/tools/vehicle-validate/**`, `game/tests/**` |
 | Tiltott területek | a legacy; valódi márka, modellnév, logó, szponzor, versenyfestés; nem terjeszthető licencű modell; második megjelenítő kontextus |
-| Kapcsolódó hibák | DEF-003, DEF-024, DEF-025, DEF-028, DEF-039 |
+| Kapcsolódó hibák | DEF-003, DEF-024, DEF-025, DEF-028, DEF-039, DEF-046 |
 | Kapcsolódó kapuk | QG-VIS-01 (jármű és nézet), QG-PERF-02 (20 autó a rajtrácson), QG-LEGAL-01, QG-STAB-02, QG-STAB-03, QG-MEM-02; sprintkapuk: W14-G1…G7 |
 | Átvett elemek | a legacy csomópont-elnevezési szerződése (a W04-ben már rögzítve), a festés-zónák gondolata (alapszín, kiemelő szín, rajtszám, szponzor-helyek) |
 | Közös szabályok | `plans/KOZOS_ALAP.md`, `plans/SPRINT_TERKEP.md` W14 szakasza; a kézikönyv 8. és 10. fejezete |
@@ -128,6 +128,7 @@ Tengelyek a W04 4.2 szerint: Y felfelé, előre a helyi −Z, jobbra +X; 1 egys�
 
 - **Fényezés-leírás (adat):** alapszín, kiemelő szín, fémes és lakk-paraméterek, mintázat-azonosító (a maszk-textúra csatornái jelölik ki a zónákat), rajtszám, szponzor-matricák helyei és azonosítói.
 - **Megvalósítás:** a W11 fényezés-anyaga a maszk csatornái szerint színez; a rajtszám és a matricák egy autónkénti kis atlaszból kerülnek fel (betöltéskor egyszer összeállítva, nem képkockánként).
+- **Anyag-hozzárendelés:** a modell anyaghelyei az offline láncban, név szerinti kézi táblával kapnak mesteranyagot (W11). Futásidejű, névminta alapú osztályozás és anyagtípus-átalakítás nincs: a legacy fekete téglalapja pontosan itt keletkezett (DEF-046), a karbon- és felni-anyag hiányos átalakításából. Ismeretlen anyaghely a validátor hibája.
 - **Fiktív szponzorok:** saját készítésű logókészlet (legalább 12), licenc-bejegyzéssel; valódi cégnév vagy logó nem szerepelhet.
 - **Mezőny:** legalább 10 fényezés osztályonként; a húszautós rajtrácson nincs két azonos színpárosítás és rajtszám; a fényezés a mezőny-leíró adatból jön (a W09 munkamenet-beállításának része), seedelt kiosztással.
 
@@ -177,7 +178,7 @@ Cél: 4.2. Lépések: autónként a választott út; a licenc-szövegek másolat
 Cél: 4.3 és 4.4. Lépések: a W04 validátorának bővítése az új csomópontokkal, forgáspont-tűréssel, LOD-, anyag- és textúra-korlátokkal, a fizikai adattal való egyezéssel, a szélvédő-kúp és a kamera-horgonyok ellenőrzésével. Elfogadás: minden szabályra megfelelő és sértő minta; a mintaautó (W04) átmegy vagy dokumentáltan mentesül.
 
 **T-W14-03 — `apx-gt3` a teljes láncon**
-Cél: az első hős-autó. Lépések: forrásmodell a szerződés szerint; négy LOD; textúrakészletek; belső tér; a validátor futtatása; bekötés a járműadathoz. Elfogadás: W14-G1 erre az autóra; arany-képek a kalibrációs jelenetben nyolc irányból.
+Cél: az első hős-autó. Lépések: forrásmodell a szerződés szerint; négy LOD; textúrakészletek; belső tér; a validátor futtatása; bekötés a járműadathoz. Elfogadás: W14-G1 és QG-STAB-04 erre az autóra; arany-képek a kalibrációs jelenetben nyolc irányból.
 
 **T-W14-04 — `apx-formula` és `apx-hyper`**
 Cél: a másik két hős-autó ugyanazon a láncon. Lépések: mint a T-W14-03; a formulánál `DRS_Flap` és glória; a hypercarnál hibrid-kijelzés a műszerfalon. Elfogadás: W14-G1 mindkettőre.
@@ -254,6 +255,7 @@ Cél: 4.12 és a kapuk bizonyítékai. Lépések: tiltott-szó ellenőrzés; kam
 | QG-STAB-02 / QG-STAB-03 | fekete-kép detektor és kamera-invariáns mindhárom autóval, minden nézetben | a globális küszöbök | körbejáró és fuzz-harness | `evidence/W14/QG-STAB/` |
 | QG-MEM-02 | 10 autóváltás és 10 garázs ↔ verseny váltás | heap-növekmény ≤ 5 MB; erőforrásszám változatlan | szivárgás-teszt | `evidence/W14/QG-MEM-02/` |
 | W14-G1 | jármű-validátor | 0 hiba mindhárom autón | `npm run vehicles:validate` | `evidence/W14/W14-G1/` |
+| QG-STAB-04 | nem véges képpont autónként, LOD-onként, nyolc irányból, követő és belső nézetből, minden profilon | 0 | böngészős teszt; D-REF ismétlés | `evidence/W14/QG-STAB-04/` |
 | W14-G2 | belső nézet | a szélvédő-kúp szabad; sötét fedés 25–45% (zárt) / 10–30% (formula); a műszerfal élő | képelemzés + teszt | `evidence/W14/W14-G2/` |
 | W14-G3 | LOD-váltás | a váltási képpárok eltérése a rögzített küszöb alatt; nincs látható pattanás 60 FPS-es felvételen | mérő-szkript, D-REF | `evidence/W14/W14-G3/` |
 | W14-G4 | költségvetés autónként | háromszög, anyaghely, textúra és GPU-memória a 4.3 korlátain belül | validátor + mérés | `evidence/W14/W14-G4/` |
@@ -292,7 +294,7 @@ Cél: 4.12 és a kapuk bizonyítékai. Lépések: tiltott-szó ellenőrzés; kam
 **Kész, ha:**
 
 - [ ] a T-W14-01…12 lezárva, bizonyítékkal;
-- [ ] QG-LEGAL-01, QG-MEM-02, QG-STAB-03, W14-G1, W14-G4, W14-G6, W14-G7 **PASS**;
+- [ ] QG-LEGAL-01, QG-MEM-02, QG-STAB-03, QG-STAB-04, W14-G1, W14-G4, W14-G6, W14-G7 **PASS**;
 - [ ] QG-VIS-01 (jármű és nézet), QG-PERF-02, QG-STAB-02, W14-G2, W14-G3, W14-G5 PASS a tulaj D-REF/M-REF mérésével és pontozásával, vagy dokumentáltan NOT RUN és a sprint HOLD;
 - [ ] a 9. fejezet listája kipipálva;
 - [ ] a `plans/README.md` állapottáblája frissítve.
