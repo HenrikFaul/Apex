@@ -132,7 +132,7 @@ Ehhez jön, hogy a 3 MB-os fájlt a böngésző minden betöltéskor újra érte
 - **Kikapcsolt minőségi funkciók.** Az élsimítás mintaszáma a kiszámítás után nullázódik: [index.html:6031] `msaa=0; /* composer MSAA tiltva: bloom+MSAA fekete jelenet (diag10), lasd setupComposer */`; a környezeti takarás csak URL-kapcsolóval él: [index.html:5976] `const ssaoWanted=!IS_MOBILE&&new URLSearchParams(location.search).get("ssao")==="1";`; mobilon az utófeldolgozó lánc 4×4-es csonk: [index.html:5972] `const _tiny=P0PERF&&IS_MOBILE; /* APEX-P0PERF: mobilon composer sosem`.
 - **A bloom shaderét futásidőben, szövegcserével írják át:** [index.html:5994] `_lh.fragmentShader=_lh.fragmentShader.replace("float v = dot( texel.xyz, luma );"` — a könyvtár frissítésekor csendben megszűnik működni.
 - **A tartalom procedurális:** 831 geometria- és 782 anyag-konstruktor, 32 vászonra rajzolt textúra; a pályák dobozokból és rajzolt homlokzatokból állnak, textúrakészletek nélkül.
-- **Az autók** vagy kódból formázott karosszériák, vagy valódi márkás, nem kereskedelmi licencű letöltött modellek. A háromszög-négyszerezés a saját megjegyzése szerint sem ad részletet: [index.html:35797] `ŐSZINTE MEGJEGYZÉS: a sík felezés önmagában NEM ad új részletet`.
+- **Az autók** vagy kódból formázott karosszériák, vagy valódi márkás, vegyes licencű (CC BY, CC BY-NC-SA, részben ismeretlen) letöltött modellek. A háromszög-négyszerezés a saját megjegyzése szerint sem ad részletet: [index.html:35797] `ŐSZINTE MEGJEGYZÉS: a sík felezés önmagában NEM ad új részletet`.
 - **A fejlesztők saját értékelése:** [CHANGELOG.md:9] `~20-27/60, kapu 42 — nem cinematic kész.`
 
 **Gyökérok:** a látványt kódból próbálták előállítani asset-pipeline és fényrendszer nélkül, a megjelenítési döntéseket pedig szoftveres megjelenítőn tapasztalt hibák vezérelték. **Az újraírásban:** renderer-alap méréssel (W03), valódi assetek (W04, W14–W16), fény és anyag (W11), utófeldolgozás (W12), kapuk: QG-VIS-01…02.
@@ -185,17 +185,17 @@ Szempontonkénti értékelés (1 = elfogadhatatlan, 5 = kiváló):
 - **Hiúsági mérőszám célként.** [ITERATION_LOG.md:4485] `448k-1,17M/frame mobil/low, heap ~30 MB. Forrás-játékosautó 935 036 tri` — a cél „≥ 2 millió forrás-háromszög", ami sem a látványt, sem a teljesítményt nem javítja.
 - **Önpontozás elfogadás helyett.** Ugyanaz a bejegyzés: [ITERATION_LOG.md:4487] `NEM cinematic kész. László telefonos elfogadása hátravan.` — a kapu (42/60) soha nem teljesült, a fejlesztés mégis új funkciókkal folytatódott.
 - **Kapu nélküli élesítés.** A Vercel-projekten a legutóbbi hat éles telepítés 7,4 óra alatt ment ki kézzel; a git-alapú telepítés ki van kapcsolva, a modellek nincsenek a repóban, a játékban nincs build-azonosító. Egy hibajelentésről nem dönthető el, melyik kódra vonatkozik.
-- **Téves gyökérok, bizonyítás nélkül.** A fekete téglalapot a projekt már egyszer lezárta: [ITERATION_LOG.md:3703] `APEX-P0DESK — desktop fekete téglalap + beragadó countdown + drift`. A bejegyzés a saját karosszériába húzott kamerát nevezte meg, és a legkisebb kameratávolságot emelte meg. A valódi forrást (4.1) nem kereste meg, ezért a hiba megmaradt. A tanulság: hibajavítás csak akkor zárható le, ha a hiba előbb reprodukálva volt, és a javítás önmagában megszünteti.
+- **Téves gyökérok, bizonyítás nélkül.** A fekete téglalapot a projekt már egyszer lezárta: [ITERATION_LOG.md:3703] `APEX-P0DESK — desktop fekete téglalap + beragadó countdown + drift`. A bejegyzés a saját karosszériába húzott kamerát nevezte meg, és a legkisebb kameratávolságot emelte meg. A valódi forrást (4.1) nem kereste meg, ezért a hiba megmaradt. A záró próba ráadásul nem is láthatta a hibát: [ITERATION_LOG.md:3734] `Caveat: QA SwiftShader + quality=low desktop viewporton;`, alacsony szinten pedig nincs bloom ([index.html:44640] `renderer.render(scene,camera); /* P0 low: nincs composer */`). A tanulság: hibajavítás csak akkor zárható le, ha a hiba előbb reprodukálva volt, és a javítás önmagában megszünteti.
 - **Kapcsoló minden iterációhoz.** Minden változás „biztonsági" kapcsolót kapott, így a hibás ág soha nem került ki a kódból, és a tesztelendő kombinációk száma minden nappal nőtt.
 - **Dokumentáció-eltérés.** A leírás egyetlen, kb. 2 km-es pályáról szól ([ARCHITECTURE.md:31] `- **Pálya:** ~1,96 km zárt spline emelkedőkkel`), a kód 31 pályát tartalmaz.
 - **Hatókör-szétfolyás.** Egy hét alatt párhuzamosan készült webes játék, Android-héj, Godot-változat és UE5-váz; egyik sem ért el elfogadott állapotot.
-- **Jogi kockázat.** Az alapértelmezett autók valódi márkák letöltött, nem kereskedelmi licencű modelljei, a pályák valódi versenypályák nevét viselik, a játék pedig nyilvános címen fut.
+- **Jogi kockázat.** Az alapértelmezett autók valódi márkák letöltött, vegyes, részben ismeretlen licencű modelljei, a pályák valódi versenypályák nevét viselik, a játék pedig nyilvános címen fut.
 
 ## 7. Mellékprojektek
 
 - **UE5 (`ue5/`)**: 3513 sor C++ váz UE 5.6-ra, tartalom nélkül (a `Content/` alatt csak helykitöltők). A kód ebben a környezetben soha nem fordult. Az azonosítók vegyesen magyarok és angolok: [ue5/Source/ApexMotorsport/ApexVehiclePawn.h:42] `float TomegKg = 1200.0f;`. Értéke: használható kiindulás az osztályszerkezethez és a pálya-spline adatokhoz, de minden állítása „NOT RUN" a tulaj gépén történő fordításig.
 - **Godot (`godot/`)** és **Android (`android/`)**: kísérleti héjak a legacy játék köré; az újraírás nem épít rájuk. Az Android-csomagolást a W19 az új buildre építi újra.
-- **Adatfájlok**: `tracks/tracks.json` (31 pálya kontrollpontjai), `vehicle_rig_map.json` (csomópont-elnevezési szerződés), `ue5/Tracks/*_spline.json` — ezek a legértékesebb átvihető elemek, karantén-validáció után.
+- **Adatfájlok**: `tracks/tracks.json` (27 pálya, 381 kontrollpont; további 4 pálya csak az `index.html`-ben él, együtt 31 pálya, 814 pont), `vehicle_rig_map.json` (csomópont-elnevezési szerződés), `ue5/Tracks/*_spline.json` — ezek a legértékesebb átvihető elemek, karantén-validáció után.
 
 ## 8. A megkezdett újraírás állapota (`main`, `1337a69`)
 
@@ -203,6 +203,7 @@ Az audit ideje alatt a `main` ágra felkerült egy „W01+W02" commit, amely a `
 
 - **Jó irány:** a fix lépésű ciklus egész számú akkumulátorral dolgozik, az eldobott időt naplózott időadósságként kezeli, típusos hibákat dob; van függőségi ellenőrző, manifest-séma és bizonyíték-séma.
 - **Hiány:** a CI-folyamat a `game/.github/workflows/` alatt van, ahol a GitHub nem futtatja — a védőháló tehát még nem él. Nincs lefedettség-mérő eszköz, és a 12 magmodulra 4 tesztfájl jut, így a QG-CODE-02 nem igazolható. A ciklus képkockánként új jelentés-objektumot hoz létre.
+- **Frissítés (`699b8be`):** a `main` ágon azóta a W01–W11 első változata is megjelent. Ezt ez az audit nem vizsgálta; az állapotukat a sprintfájlok kapuinak bizonyítéka dönti el.
 - **Következmény:** a W01 és W02 sprint nem tekinthető lezártnak a részletes sprintfájl kapuinak bizonyítéka nélkül.
 
 ## 9. Hibaregiszter
@@ -249,7 +250,7 @@ Súlyosság: P0 = a tulaj öt panaszának közvetlen oka vagy a fejlesztést ell
 | DEF-036 | P0 | Nem reprodukálható build, kapu nélküli kézi élesítés | W01, W04, W20 |
 | DEF-037 | P1 | Mérés szoftveres megjelenítőn és 640×360-on; önpontozás; hiúsági mérőszám | W01, W19 |
 | DEF-038 | P2 | Dokumentáció-eltérés a kódtól | W01 |
-| DEF-039 | P1 | Jogi kockázat: valódi márkák, pályanevek, nem kereskedelmi licenc | W04, W14, W16 |
+| DEF-039 | P1 | Jogi kockázat: valódi márkák, pályanevek, hiányzó vagy korlátozott terjesztési jog | W04, W14, W16 |
 | DEF-040 | P2 | Három egymásra rétegzett HUD-rendszer, csonkolt feliratok, dekorációs értékek | W17 |
 | DEF-041 | P2 | Szintetizált motorhang, képkockánkénti hangfrissítés | W18 |
 | DEF-042 | P2 | UE5 váz: soha nem fordított kód, vegyes nyelvű azonosítók, nincs tartalom | U01 |

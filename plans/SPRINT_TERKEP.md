@@ -25,8 +25,8 @@
 - **Cél:** stabil, mérhető megjelenítő alap, amelyen a későbbi látvány épül.
 - **Kötelező tartalom:** render-ADR méréssel (WebGPU-út vs. WebGL2 tartalék) elfogadási listával: HDR célpuffer, élsimítás, kaszkádolt árnyék, IBL, példányosítás, KTX2, tömörített geometria, utófeldolgozó lánc, GPU-időmérés; renderer-burok képesség-felderítéssel; eszköz-/kontextusvesztés teljes helyreállítása; átméretezés és DPR kezelése dinamikus felbontás-kampóval; lineáris színkezelés; képkocka-gráf váz explicit bemenetekkel/kimenetekkel és célpuffer-készlettel; állapot-fegyelem (viewport/scissor/célpuffer verem) fejlesztői assertekkel; szimuláció-pillanatkép interpolációja; mérő-overlay (CPU/GPU idő, draw call, háromszög, textúra, memória-becslés) és `stats.json`; fekete-kép detektor és automata körbejáró harness; NaN-őr a kameramátrixokon; kalibrációs jelenet (színtábla, szürke és króm gömb, rács); arany-kép tesztinfrastruktúra.
 - **Kulcstesztek:** kontextusvesztés-szimuláció utáni helyreállás; 100 átméretezés szivárgás nélkül; minden pass önálló vizuális tesztje; célpuffer-méret egyezés a vászonnal minden DPR-váltás után.
-- **Kapuk:** QG-STAB-01, QG-STAB-02 (infrastruktúra), QG-PERF-01 üres jeleneten.
-- **Legacy-tanulság:** MSAA + bloom és SSAO fekete jelenet; a javítás helyett letiltott funkciók; szoftveres GL-ben hozott renderdöntések.
+- **Kapuk:** QG-STAB-01, QG-STAB-02 (infrastruktúra), QG-STAB-04, QG-PERF-01 üres jeleneten.
+- **Legacy-tanulság:** NaN képpontból bloommal fekete téglalap (DEF-046); MSAA + bloom és SSAO fekete jelenet; a javítás helyett letiltott funkciók; szoftveres GL-ben hozott renderdöntések.
 
 ### W04 — Asset-pipeline: GLB/meshopt/KTX2, LOD, manifest, worker-betöltő, cache, licencek
 - **Cél:** minden asset offline előkészítve, hash-sel azonosítva, költségvetéssel és licenccel érkezik; a betöltés nem blokkolja a főszálat.
@@ -37,7 +37,7 @@
 
 ### W05 — Pályarendszer v2: három útvonal, felület, falak, kapuk, zóna-validátor
 - **Cél:** a pálya ellenőrzött adat, amelyből fizika, AI, versenybíró és kép ugyanazt olvassa.
-- **Kötelező tartalom:** pályaadat-séma v1; importáló a legacy `tracks/tracks.json` kontrollpontjaiból karanténnal (zárt hurok, minimális sugár, önmetszés, szélesség, magasság); ívhossz-paraméterezés, csavarodás-minimalizált keretek, dőlés; három útvonal: fizikai úttest, haladási vonal (szektorok, irányított kapuk), ideális ív + sebességprofil (offline, előre–hátra menettel); felület-lekérdezés a szimulációnak (`magasság, normál, felületazonosító, nedvesség`) térbeli indexszel és szegmens-folytonossággal a kereszteződő szakaszokhoz; falak polilinekként, rázókő, kifutó-zónák fizikai paraméterekkel, boxutca; úttest-, rázókő- és falgeometria generálása méteres UV-vel (offline vagy workerben); zóna-foglalási térkép és validátor (környezeti elem nem metszhet foglalt zónát); két kontrollpálya: „Apex Oval" és mérőpálya (egyenes, állandó sugarú ív, szlalom, rázókő, száraz/nedves sáv); valós pályanevek fiktív megfelelői.
+- **Kötelező tartalom:** pályaadat-séma v1; importáló a legacy pályák kontrollpontjaiból (27 a `tracks/tracks.json`-ban, 4 az `index.html`-ben) karanténnal, csak a validátor próbájaként (zárt hurok, minimális sugár, önmetszés, szélesség, magasság); ívhossz-paraméterezés, csavarodás-minimalizált keretek, dőlés; három útvonal: fizikai úttest, haladási vonal (szektorok, irányított kapuk), ideális ív + sebességprofil (offline, előre–hátra menettel); felület-lekérdezés a szimulációnak (`magasság, normál, felületazonosító, nedvesség`) térbeli indexszel és szegmens-folytonossággal a kereszteződő szakaszokhoz; falak polilinekként, rázókő, kifutó-zónák fizikai paraméterekkel, boxutca; úttest-, rázókő- és falgeometria generálása méteres UV-vel (offline vagy workerben); zóna-foglalási térkép és validátor (környezeti elem nem metszhet foglalt zónát); két kontrollpálya: „Apex Oval" és mérőpálya (egyenes, állandó sugarú ív, szlalom, rázókő, száraz/nedves sáv); valós pályanevek fiktív megfelelői.
 - **Kulcstesztek:** minden pálya séma- és geometria-validációja; ívhossz-pontosság < 0,1%; felület-lekérdezés és generált mesh eltérése < 1 cm; haladás monotonitása; kereszteződés-teszt; zóna-validátor negatív tesztje.
 - **Kapuk:** QG-RACE-01 (infrastruktúra), QG-CODE-02.
 - **Legacy-tanulság:** 141 környezeti elem az úttesten; láthatatlan oldal-clamp fal helyett; pálya-geometria csak a spline körüli „sín".
@@ -53,7 +53,7 @@
 - **Cél:** minden eszközön kiszámítható, mérhetően jó irányítás; a segédek külön rétegben.
 - **Kötelező tartalom:** eszközréteg (billentyű, gamepad, kormány, érintő) időbélyeges nyers mintákkal; mintavétel szimulációs lépésenként; profilok: digitális (külön felfutás/elengedés, sebességfüggő segéd dokumentáltan), gamepad (holtzóna, görbe, ravaszok), kormány (kalibrálás, forgástartomány, erő-visszacsatolás ha van eszköz), érintő; segédréteg (ABS, kipörgésgátló, stabilitás, kormánysegéd-szintek) a fizikai magon kívül, kapcsolhatóan; szabályok (két irány együtt = semleges, gáz+fék elsőbbség, fókuszvesztés és lecsatlakozás = biztonságos semleges); nyers/feldolgozott/kerékszög telemetria; szkriptelt próbák (80 ms koppintás, lépcső, irányváltás, hosszú fék, gáz+fék) és összehasonlító jelentés; emberi A–B–B–A jegyzőkönyv; újrakiosztás adatmodellje.
 - **Kulcstesztek:** leképező függvények szélső esetei (NaN, túlcsordulás, előjel); próbák azonos eredménye 30/60/144 FPS-en; fókuszvesztés-teszt; késleltetés-mérés.
-- **Kapuk:** QG-HAND-01 (billentyűprofillal), QG-HAND-04; kézi próba D-REF gépen (addig HOLD).
+- **Kapuk:** QG-HAND-01 (analóg lépcső; billentyűre külön sprintkapu), QG-HAND-04; kézi próba D-REF gépen (addig HOLD).
 - **Legacy-tanulság:** négy egymásra rakott késleltetés; kormány automatikus levágása a tapadási határ 102–108%-ára; fali órás rámpa képkockánként egyszer.
 
 ### W08 — Kamera-rendszer invariánsokkal
@@ -81,47 +81,47 @@
 - **Cél:** fizikailag következetes fény és anyag, kalibrálható referenciákkal.
 - **Kötelező tartalom:** HDR-lánc, expozíció (pályánkénti kézi preset + korlátozott automata), tónusleképezés ADR-rel; IBL valódi HDRI-kből napszakonként; nap irányfény kaszkádolt árnyékkal, árnyéktávolság és költségvetés; érintkezési árnyék; éjszakai helyi fények stratégiája (fürtözött fények vagy előre sütött fénytérkép/szondák, ADR); PBR mesteranyagok: réteges aszfalt (mikro, makrovariáció, gumicsík, javítófolt, festés; méteres UV; nedvességre előkészítve), rázókő, beton, korlát, gumifal, fű, üveg, autófényezés (lakkréteg, flake), karbon, gumi, világító táblák; texel-sűrűség szabvány; anyag-hibakereső nézetek; kalibrációs jelenet.
 - **Kulcstesztek:** anyagparaméter-tartományok (az aszfalt nem fém); kalibrációs arany-képek; árnyékstabilitás kameramozgásnál; funkciónkénti költség.
-- **Kapuk:** QG-VIS-02 kalibrációs jeleneten, QG-PERF-01 világítással.
+- **Kapuk:** QG-VIS-02 kalibrációs jeleneten, QG-PERF-01 világítással, QG-STAB-04.
 - **Legacy-tanulság:** analitikus/gradiens env valódi HDRI helyett; canvas-textúrák; egyetlen 40–68 m-es árnyéktérkép.
 
 ### W12 — Utófeldolgozás és atmoszféra
 - **Cél:** mozgásban stabil, mozifilmes kép a költségvetésen belül.
 - **Kötelező tartalom:** élsimítás (időbeli, tartalékkal), élesítés; környezeti takarás fél felbontáson; tükröződés nedves útra és fényezésre (képernyőtéri, tartalékkal); HDR bloom; visszafogott lencsehatások; mozgáselmosás kapcsolhatóan; mélységélesség csak visszajátszásban/fotómódban; színkorrekció; ég és atmoszféra, felhők, magassági köd és légtávlat, korlátozott fénypászmák; minőségi szintek adatként; dinamikus felbontás hiszterézissel (a szimulációt soha nem érinti); pass-sorrend, célpuffer-formátumok, pass-onkénti ms-költség.
 - **Kulcstesztek:** pass-onkénti arany-kép; villódzás-mérőszám mozgó klipen; pass-onkénti idő D-REF gépen; a felbontás-szabályozó szimulációs tesztjei.
-- **Kapuk:** QG-PERF-01 teljes lánccal, QG-STAB-02, QG-VIS-02.
+- **Kapuk:** QG-PERF-01 teljes lánccal, QG-STAB-02, QG-STAB-04, QG-VIS-02.
 - **Legacy-tanulság:** csak bloom + FXAA maradt aktív; funkciók végleges letiltása hiba miatt.
 
 ### W13 — Időjárás, nedves pálya, részecskék
 - **Cél:** az eső egyszerre hat a képre és a tapadásra, egy közös forrásból.
 - **Kötelező tartalom:** időjárás-szolgáltatás: intenzitás, nedvességmező (száradó ív, nyirkos zóna, tócsamaszk), két kimenettel (render-maszk; fizikai felület-azonosító és tapadásprofil); nedves aszfalt-árnyalás (érdesség/normál moduláció, tócsatükör), nem „mindenhol tükör"; GPU-részecskék: eső, kerékpermet az érintkezési pontról a keréksebesség és vízmélység szerint, köd a mezőny mögött, gumifüst csúszásból, por/kavics, szikra; költségvetés és túlrajzolás-korlát; láthatósági próba 1/2/teljes mezőnnyel; determinisztikus időjárás-átmenetek; éjszaka + eső fényviszonyai.
 - **Kulcstesztek:** nedvességmező egységtesztjei; tapadás–nedvesség tábla; részecske- és túlrajzolás-plafon; legrosszabb eset (teljes mezőny, eső, éjszaka) teljesítménye.
-- **Kapuk:** QG-PERF-01 legrosszabb esetben, QG-HAND-02 nedves változata.
+- **Kapuk:** QG-PERF-01 legrosszabb esetben, QG-HAND-02 nedves változata, QG-STAB-04.
 - **Legacy-tanulság:** hamis nedves tükröződés; a látvány és a tapadás összekeveredése.
 
 ### W14 — Autók és garázs
 - **Cél:** három osztály hős-autója valódi részletességgel, jogtisztán.
 - **Kötelező tartalom:** három fiktív márkájú hős-autó (GT3-, formula-, hypercar-osztály); beszerzési stratégia terjeszthető licenccel; LOD-költségvetés (LOD0 150–300 ezer háromszög, LOD1 ~60 ezer, LOD2 ~15 ezer, LOD3 ~3 ezer), anyaghely ≤ 12, textúra-költségvetés; rig-szerződés (kerekek, kormány, féktárcsa, szárny/DRS); modellezett belső tér élő műszerfallal, kormányanimációval, tükrökkel korlátozott frissítéssel; fényezés- és matricarendszer, mezőny-változatosság; sérülés-vizuál; garázs egyetlen rendererrel (nincs második kontextus), stúdió-HDRI, forgóasztal; távoli mezőny előre gyártott LOD-okkal.
 - **Kulcstesztek:** pipeline-validáció autónként; cockpit-kilátás teszt (a szélvédő-zóna szabad, a sötét fedés a megadott sávban); LOD-váltási hibamérték; draw call és memória autónként.
-- **Kapuk:** QG-VIS-01 (jármű és nézet), QG-PERF-02 20 autóval a rajtrácson, QG-LEGAL-01.
+- **Kapuk:** QG-VIS-01 (jármű és nézet), QG-PERF-02 20 autóval a rajtrácson, QG-LEGAL-01, QG-STAB-04.
 - **Legacy-tanulság:** loft-karosszéria és valódi márkás Sketchfab-modellek; héjban ülő cockpit-kamera; második WebGL-kontextus a garázsban.
 
 ### W15 — Hős-pálya látványlabor
 - **Cél:** egy pálya teljes célminőségben, bizonyítottan a költségvetésen belül.
 - **Kötelező tartalom:** fiktív éjszakai, nedves városi pálya a kézikönyv 9. fejezete szerint: három mélységi szint (közel, közép, távol), kulcsfények az olvasható aszfalthoz, saját márkájú táblák, városi sziluett, korlátok, lelátók példányosított tömeggel, pályabírói posztok, féktávtáblák, működő rajtlámpa; moduláris készlet Blender-forrásból, adatvezérelt elhelyezés zóna-validátorral, ütközési proxyk, kameraállások, fénytérkép/szondák; pályakártya rögzített mérőkamerákkal (rajt, kiemelt kanyar be- és kijárata), nappali kontroll és éjszakai nedves változat; az „Apex Oval" nappali látványa.
 - **Kulcstesztek:** teljes körös körbejárás minden kameramódban; arany-képek a mérőkamerákból; legrosszabb eset teljesítménye D-REF és M-REF gépen.
-- **Kapuk:** QG-VIS-01, QG-VIS-02, QG-PERF-01, QG-PERF-02, QG-STAB-02, QG-STAB-03, QG-MEM-01.
+- **Kapuk:** QG-VIS-01, QG-VIS-02, QG-PERF-01, QG-PERF-02, QG-STAB-02, QG-STAB-03, QG-STAB-04, QG-MEM-01.
 - **Legacy-tanulság:** 31 félkész pálya procedurális dobozokkal; 20–27/60 önpontszám; nem a futó buildből értékelt képek.
 
 ### W16 — További pályák, moduláris környezet-készlet, streaming
 - **Cél:** a hős-pálya minősége átvihető, pályánként egyedi arculattal.
 - **Kötelező tartalom:** a moduláris készlet általánosítása; három további fiktív pálya (aranyórás tengerparti, naplementés nyolcas alakú kereszteződéssel, sivatagi éjszakai látványpálya), mindegyik 2–3 jellegzetes nézettel és pályakártyával; streaming/láthatóság szektoronként, előre gyártott HLOD és távoli helyettesítők; igény szerinti betöltés és ürítés; a 31 legacy pálya sorsa: csak a validátoron átmenő és pályakártyával rendelkező pálya adható ki, megfeleltetési táblával.
 - **Kulcstesztek:** pályánkénti validátor és kártya; streaming-akadás 300 km/h-s áthaladásnál (nincs 50 ms-nál hosszabb); pályaváltási memória-teszt; kereszteződés-teszt.
-- **Kapuk:** QG-VIS-01 pályánként, QG-MEM-02, QG-PERF-01.
+- **Kapuk:** QG-VIS-01 pályánként, QG-MEM-02, QG-PERF-01, QG-STAB-04.
 - **Legacy-tanulság:** egyetlen globális „filter" minden pályára; mega-chunkok, amelyeken a culling nem vágott.
 
 ### W17 — HUD és UI/UX
 - **Cél:** a célképek szerinti, olvasható, magyar broadcast HUD és teljes menüfolyam.
-- **Kötelező tartalom:** HUD-elemek: pozíció/kör, időmérő torony (különbségek, keverék, boxállapot), minimap szektorokkal, sebesség/fokozat/fordulat-LED, delta, gumi- és üzemanyag-widget, ERS/DRS csak valós adattal, zászlók/üzenetek, boxstratégia-képernyő, eredmény, szünet/telemetria; elrendezés biztonsági zónákkal és skálázással 1280×720-tól 4K-ig, ultraszéles és mobil fekvő módban; sűrűség-módok kameránként; menük: fő, pálya, autó, futambeállítás, beállítások (grafika, irányítás-újrakiosztás, hang, akadálymentesség), őszinte betöltőképernyő, hibaképernyők; adatkötés pillanatkép-tárolóból 10–20 Hz-en; i18n (hu/en), tizedesvessző; érintő-vezérlők elrendezése.
+- **Kötelező tartalom:** HUD-elemek: pozíció/kör, időmérő torony (különbségek, keverék, boxállapot), minimap szektorokkal, sebesség/fokozat/fordulat-LED, delta, gumi- és üzemanyag-widget, ERS/DRS csak valós adattal, zászlók/üzenetek, boxstratégia-képernyő, eredmény, szünet/telemetria; elrendezés biztonsági zónákkal és skálázással 1280×720-tól 4K-ig, ultraszéles és mobil fekvő módban; sűrűség-módok kameránként; menük: fő, pálya, autó, futambeállítás, beállítások (grafika, irányítás-újrakiosztás, hang, akadálymentesség), őszinte betöltőképernyő, hibaképernyők; adatkötés pillanatkép-tárolóból (gyors elemek ≤ 30 Hz, a többi 10 Hz); i18n (hu/en), tizedesvessző; érintő-vezérlők elrendezése.
 - **Kulcstesztek:** formázók és tároló egységtesztjei; elrendezés-teszt hat nézetméreten (nincs túlcsordulás/csonkolás); HUD-fedés mérése; HUD-frissítés költsége.
 - **Kapuk:** QG-HUD-01, QG-STAB-01.
 - **Legacy-tanulság:** három egymásra rétegzett HUD-rendszer; csonkolt feliratok; dekorációs értékek.
@@ -137,12 +137,12 @@
 - **Cél:** minden kapu teljesül minden profilon, tartósan.
 - **Kötelező tartalom:** teljes mérési protokoll (hideg/meleg, p50/p95/p99, CPU- és GPU-bontás) minden pálya × időjárás × mezőny kombinációra; minőségi szintek hangolása; memória- és GPU-költségvetés betartatása, mobil textúra-stratégia; szivárgás-mátrix; szemétgyűjtési szünetek auditja; workerek (dekódolás; a szimuláció workerbe helyezése ADR-rel); mobil profil és 30 perces hő-próba; Android-héj újraépítése az új buildre (ADR: megbízható webes tevékenység vagy WebView-héj), offline assetek; teljesítmény-regresszió figyelése GPU-s futtatón vagy a tulaj gépén futtatott szkripttel.
 - **Kulcstesztek:** teljes kapumátrix D-REF, D-MIN, M-REF profilon; 20 perces soak; 10 újraindítás + 10 pályaváltás.
-- **Kapuk:** QG-PERF-01, QG-PERF-02, QG-MEM-01, QG-MEM-02, QG-LOAD-01, QG-LOAD-02, QG-LOAD-03.
+- **Kapuk:** QG-PERF-01, QG-PERF-02, QG-MEM-01, QG-MEM-02, QG-LOAD-01, QG-LOAD-02, QG-LOAD-03, QG-STAB-04.
 - **Legacy-tanulság:** csak mobil/low 640×360 mérés; hővédelmi és FPS-őr foltok; 831 geometria- és 782 anyag-konstruktor 90 felszabadítás mellett.
 
 ### W20 — Kiadás: replay, fotómód, mentés, élesítés, legacy lecserélése
 - **Cél:** az új játék bizonyítottan jobb a réginél, és visszaállítható módon élesedik.
-- **Kötelező tartalom:** visszajátszás (bemeneti napló + pillanatképek, eltérés-ellenőrzéssel), fotómód, verziózott mentés stabil azonosítókkal, offline működés (szolgáltatásmunkás a manifest szerint); kiadási folyamat: előnézet → élesítés a teljes kapumátrix után, kiadási jegyzőkönyv, verziócímke, visszaállási terv (a legacy `/legacy/` útvonalon elérhető marad); „jobb a réginél" összevetés a W01 alapvonallal; ismert hibák listája; a legacy fájlok áthelyezése csak ebben a sprintben, tulajdonosi jóváhagyással.
+- **Kötelező tartalom:** visszajátszás (bemeneti napló + pillanatképek, eltérés-ellenőrzéssel), fotómód, verziózott mentés stabil azonosítókkal, offline működés (szolgáltatásmunkás a manifest szerint); kiadási folyamat: előnézet → élesítés a teljes kapumátrix után, kiadási jegyzőkönyv, verziócímke, visszaállási terv (a legacy külön, nem nyilvános telepítésen elérhető marad; a nyilvános csomagban jogi okból nincs benne); „jobb a réginél" összevetés a W01 alapvonallal; ismert hibák listája; a legacy fájlok áthelyezése csak ebben a sprintben, tulajdonosi jóváhagyással.
 - **Kulcstesztek:** teljes regressziós csomag; visszajátszás-determinizmus; mentés-migráció; visszaállási próba.
 - **Kapuk:** az összes globális kapu, QG-REG-01.
 - **Legacy-tanulság:** kapuk nélküli éles deploy; nem azonosítható buildek.
@@ -166,8 +166,8 @@
 - **Kapuk:** a QG-HAND kapuk UE-beli megfelelői.
 
 ### U03 — Pálya-pipeline, versenybíró, AI
-- **Cél:** a meglévő pályaadatokból vezethető, szabályosan mért futam.
-- **Kötelező tartalom:** a `ue5/Tracks/*_spline.json` és a konverter auditja, javítása, mértékegység-ellenőrzés; három útvonal szétválasztása; kapuk és versenybíró állapotgép; rangsor, rajtlámpa; AI ívhossz szerinti előretekintéssel (a spline-kulcs és az ívhossz keverésének kizárása) és sebességprofillal; rajtrács.
+- **Cél:** a közös pályaadatból vezethető, szabályosan mért futam.
+- **Kötelező tartalom:** a `ue5/Tracks/*_spline.json` és a konverter auditja és kivezetése (ADR-U04), új átváltó a közös sémából, mértékegység-ellenőrzés; három útvonal szétválasztása; kapuk és versenybíró állapotgép; rangsor, rajtlámpa; AI ívhossz szerinti előretekintéssel (a spline-kulcs és az ívhossz keverésének kizárása) és sebességprofillal; rajtrács.
 - **Kulcstesztek:** Labor B (AI féktáv és hibás körök); 12 autós, 3 körös futam; negatív kapu-tesztek.
 - **Kapuk:** QG-AI-01 és QG-RACE-01 UE-beli megfelelői.
 
