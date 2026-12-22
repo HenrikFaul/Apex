@@ -36902,7 +36902,7 @@ function upgradeCarMaterial(mesh,matIndex,m){
       /* three r160: MeshPhysicalMaterial.copy() standard forrásból
          undefined fizikai mezőkre fut (clearcoatNormalScale.copy stb.),
          ezért előbb alapértékekkel töltjük a forrás hiányzó mezőit. */
-      const physDefaults={clearcoat:0,clearcoatRoughness:0,clearcoatNormalMap:null,
+      const physDefaults={anisotropy:0,anisotropyRotation:0,clearcoat:0,clearcoatRoughness:0,clearcoatNormalMap:null,
         ior:1.5,reflectivity:0.5,iridescence:0,iridescenceIOR:1.3,
         sheen:0,sheenRoughness:1,sheenRoughnessMap:null,sheenColorMap:null,
         transmission:0,transmissionMap:null,thickness:0,thicknessMap:null,
