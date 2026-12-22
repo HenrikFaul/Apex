@@ -267,7 +267,7 @@ Cél: 4.8, 4.10 és a kapuk bizonyítékai. Lépések: AI-profil skálázása; s
 - Legrosszabb eset: 20 autó, erős eső, éjszakai preset — lépésenkénti időmérés; túlrajzolás-mérés.
 - Fedett szakasz: híd alatt nincs eső és nincs nedvesedés.
 
-**7. Kézi próba (a tulaj):** öt kör a „záporral érkező front" forgatókönyvvel billentyűvel és kontrollerrel: érezhető-e a tapadás változása ott, ahol a pálya vizesnek látszik; látszik-e és érződik-e a száradó ív; a permetben vezethető-e a játék; megjegyzések az „atmoszféra" tengelyhez.
+**7. Kézi próba (a tulaj):** öt kör a „záporral érkező front" forgatókönyvvel billentyűvel és kontrollerrel: érezhető-e a tapadás változása ott, ahol a pálya vizesnek látszik; látszik-e és érződik-e a száradó ív; a permetben vezethető-e a játék; megjegyzések a „világítás" és a „környezeti identitás" tengelyhez.
 
 ## 8. QA-kapuk
 
