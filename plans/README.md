@@ -20,7 +20,7 @@ Ez a könyvtár csak terveket és kiinduló adatot tartalmaz; a játék kódját
 | [`ue5/START/CLAUDE.md`](ue5/START/CLAUDE.md) | az új Unreal-projekt fő vezérlőfájlja: követelmény, munkamenet, első nap, sorrend | kész |
 | [`ue5/START/KEPI_MERCE.md`](ue5/START/KEPI_MERCE.md) és `ue5/START/jelenetek/` | a tulaj képeinek teljes tárgyjegyzéke, minőségi előírás, U07–U16 sprint | kész |
 | [`ue5/START/ALLITHATOSAG.md`](ue5/START/ALLITHATOSAG.md) | hogyan legyen minden szín, beállítás és tárgy kódolás nélkül változtatható | kész |
-| [`ue5/START/PALYAK.md`](ue5/START/PALYAK.md), `palyak/`, `nyomvonal/` | pályaprogram: 24 naptári, 20 híres és 10 saját pálya adatlapja; 40 valódi nyomvonal szintekkel | az adatlapok folyamatosan készülnek |
+| [`ue5/START/PALYAK.md`](ue5/START/PALYAK.md), `palyak/`, `nyomvonal/` | pályaprogram: 24 naptári, 20 híres és 10 saját pálya adatlapja; 40 valódi nyomvonal szintekkel | kész: 54 adatlap, 3243 egyedi tétel, 50 nyomvonal |
 | [`ue5/START/TUDASTAR.md`](ue5/START/TUDASTAR.md) | a tananyagok és a kézikönyv szabályai, eltérésekkel és hibatáblával | kész |
 | `ue5/START/eszkozok/` | nyomvonal-ellenőrző, pályaépítő, valódi domborzat letöltője | kész |
 | `ue5/START/adat/harbor-night/` | saját tervezésű kikötői pálya adatai, AI-futammal igazolva | kész |

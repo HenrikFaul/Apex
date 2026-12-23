@@ -1,7 +1,7 @@
 # Pályaprogram
 
 > A tulaj kérése (2026-12-23): minden Forma–1-pálya, a többi híres versenypálya részletei, és további tíz ultralátványos saját pálya. Ez a fájl a jegyzék és a sorrend; pályánként egy adatlap van a `palyak\` mappában.
-> Jelenleg: **44 kész adatlap az 54-ből, 2485 egyedi tétel, 763 leírt kanyar, 34 kész nyomvonal.** Hátravan: L01, L02, L03, L04, L05, L06, L07, L08, L09, L10.
+> Jelenleg: **54 kész adatlap az 54-ből, 3243 egyedi tétel, 943 leírt kanyar, 44 kész nyomvonal.**
 
 ## 1. Miből áll egy pálya tételes listája
 
@@ -92,23 +92,33 @@ Az adatlapok leírásokból, nyilvános keresésből és ismert adatokból kész
 | [H19](palyak/H19.json) | Malajzia, Sepang | 5,54 km | 15 | 22 m | kész | 51 |  |
 | [H20](palyak/H20.json) | Olaszország, Mugello | 5,25 km | 15 | 41 m | kész | 53 |  |
 
-Nyomvonal nélkül: H01, H03, H04, H05, H06, H12, H13, H15, H16, H17, L01, L02, L03, L04, L05, L06, L07, L08, L09, L10. Ezeket a gépen, OpenStreetMap-adatból kell előállítani (`highway=raceway`), a kötelező forrásmegjelöléssel. További kész nyomvonalak, adatlap nélkül: X01 Paul Ricard, X02 Magny-Cours, X03 Estoril, X04 Szocsi, X05 Buenos Aires, X06 Jacarepaguá.
+Nyomvonal nélkül: H01, H03, H04, H05, H06, H12, H13, H15, H16, H17. Ezeket a gépen, OpenStreetMap-adatból kell előállítani (`highway=raceway`), a kötelező forrásmegjelöléssel. További kész nyomvonalak, adatlap nélkül: X01 Paul Ricard, X02 Magny-Cours, X03 Estoril, X04 Szocsi, X05 Buenos Aires, X06 Jacarepaguá.
 
 ## 6. Tíz saját látványpálya
 
 | Jel | Pálya | Hossz | Kanyar | Szint | Nyomvonal | Egyedi tétel | Mintakép |
 |---|---|---|---|---|---|---|---|
-| L01 | Budapest, Duna-part | – | – | – | a gépen készül | készül | K01, K02 |
-| L02 | Sivatagi fénygyűrű | – | – | – | a gépen készül | készül | K09, K13, K15 |
-| L03 | Virágzó hágó | – | – | – | a gépen készül | készül |  |
-| L04 | ALPENRING | – | – | – | a gépen készül | készül | K07 |
-| L05 | Trópusi öböl | – | – | – | a gépen készül | készül |  |
-| L06 | Vulkánsziget | – | – | – | a gépen készül | készül |  |
-| L07 | Északi fény | – | – | – | a gépen készül | készül |  |
-| L08 | Toronyváros | – | – | – | a gépen készül | készül | K06 |
-| L09 | Vízesés-kanyon | – | – | – | a gépen készül | készül |  |
-| L10 | Óceángyűrű | – | – | – | a gépen készül | készül |  |
+| [L01](palyak/L01.json) | Budapest, Duna-part | 6,95 km | 24 | 59 m | kész | 79 | K01, K02 |
+| [L02](palyak/L02.json) | Sivatagi fénygyűrű | 5,55 km | 16 | 59 m | kész | 74 | K09, K13, K15 |
+| [L03](palyak/L03.json) | Virágzó hágó | 6,52 km | 17 | 60 m | kész | 74 |  |
+| [L04](palyak/L04.json) | ALPENRING | 6,95 km | 17 | 170 m | kész | 75 | K07 |
+| [L05](palyak/L05.json) | Trópusi öböl | 5,98 km | 18 | 38 m | kész | 76 |  |
+| [L06](palyak/L06.json) | Vulkánsziget | 6,96 km | 18 | 105 m | kész | 77 |  |
+| [L07](palyak/L07.json) | Északi fény | 6,17 km | 17 | 78 m | kész | 76 |  |
+| [L08](palyak/L08.json) | Toronyváros | 6,48 km | 19 | 73 m | kész | 77 | K06 |
+| [L09](palyak/L09.json) | Vízesés-kanyon | 6,47 km | 16 | 69 m | kész | 74 |  |
+| [L10](palyak/L10.json) | Óceángyűrű | 6,84 km | 18 | 30 m | kész | 76 |  |
 
+- **L01 Budapest, Duna-part** ([térkép](palyak/terkep/L01.png)): Sötét, tükröződő városi pálya: a kikötő darui közül indul, kétszer kel át a Dunán, átbújik a Várhegy alatt, majd ki is kapaszkodik a tetejére. A gyors rakpartok és a szűk várbeli fordítók váltása adja a ritmusát, a falak végig közel vannak. Senki más nem mutatja meg ugyanabban a körben a kivilágított Országházat először a folyó túlpartjáról, aztán a saját árkádjai alól.
+- **L02 Sivatagi fénygyűrű** ([térkép](palyak/terkep/L02.png)): Vidámpark, stadion és hegyi pálya egyszerre: LED-del burkolt viadukton repül a csúszdák fölött, élő vetítés alatt kapaszkodik a sziklafalra, majd a peremről 58 métert zuhan egy óriási fénygyűrűn át. A gyors, hosszú ívek után három kőkemény fékezés követi egymást, végig fej fej mellett a hullámvasúttal. A Perem vak bukkanója az a kanyar, amelyről mindenki beszél.
+- **L03 Virágzó hágó** ([térkép](palyak/terkep/L03.png)): Nyolcas alakú hegyi pálya: a célegyenes átfut a saját hídja alatt, aztán négy egymásba fűzött ív visz fel a cseresznyefák közé 57 méter magasra. A tó körüli hosszú ív után a híd egyenesen a lemenő napba és az óriáskerékbe céloz. Aki az első kapaszkodóban elveszti a ritmust, a fél körre elveszti.
+- **L04 ALPENRING** ([térkép](palyak/terkep/L04.png)): Igazi hágóverseny: egy kilométeres völgyi egyenes után négy hajtű viszi fel a mezőnyt 170 méterrel a völgy fölé, egészen a gleccserig. A lefelé vezető út a Csiga nevű spirálviadukton önmaga alatt bújik át, majd vízesés mögötti alagútból zuhan vissza a tóhoz. Nyáron ritmus- és fékpróba, télen hófalak közötti tánc.
+- **L05 Trópusi öböl** ([térkép](palyak/terkep/L05.png)): Meleg, színes és gyors: a pasztell szállodasortól a jachtok között egy vízen futó, 300 méteres íves töltésre repül ki a mezőny. A sziklafokon 40 méter magasan van a fordulópont, onnan sötét alagút zuhan vissza a strandra. A vége a stadion szűk, ordító katlana, ahol egymás mellett lehet fékezni.
+- **L06 Vulkánsziget** ([térkép](palyak/terkep/L06.png)): A kör a fekete homokos partról indul, dzsungelbeli szerpentinen kapaszkodik a működő kráter peremére, üvegpadlós hídon kel át a lávafolyó felett, majd az óceáni sziklafal szélén zúdul vissza a tengerhez. Az első harmad fékezésből és kigyorsításból él, a középső rész csaknem padlógázas ív a tűz fölött, a vége lendületes, lejtős ritmus. Összetéveszthetetlenné a talaj izzása teszi: a pályát éjjel alulról világítja meg a hegy.
+- **L07 Északi fény** ([térkép](palyak/terkep/L07.png)): A kikötő cölöpjein kezdődik, a nyugati fjordparton lendületes kanyarfüzérrel kapaszkodik a gleccserig, átfúrja a jeget, majd a keleti sziklafal gerincén végighullámzik a világítótoronyig. A nehézsége a ritmus: hat gyors, összefüggő ív után hirtelen hajtű jön a szélfútta fokon. Összetéveszthetetlen a kék jégalagút és az, hogy a célegyenes fölött, a víz tükrében is táncol a sarki fény.
+- **L08 Toronyváros** ([térkép](palyak/terkep/L08.png)): A pálmákkal szegett sugárútról indul, neonutcákon át egy másfél fordulatos toronyrámpán tör a háztetőkig, hatvan méter magasan kanyarog a tornyok között, majd spirálban zuhan vissza és átszáguld egy működő metróállomáson. Lent centiméteres falközeli vezetés és kemény fékezések, fönt széles, gyors ívek a mélység fölött. Összetéveszthetetlen, hogy egyetlen körön belül a város alól a felhők aljáig jutunk, miközben az esőben minden fény kétszer látszik.
+- **L09 Vízesés-kanyon** ([térkép](palyak/terkep/L09.png)): Nyolcas alakú pálya egy folyószurdokban: a rajtegyenes a víz mellett fut, majd a kör felkapaszkodik a kanyon peremére, átbújik egy vízesés mögött, és ötven méterrel feljebb, függőhídon szeli át saját magát. A felső hurok gyors és bátor, az alsó hurok a benőtt romok között technikás és árnyékos. Összetéveszthetetlen, hogy a hídról a fejünk alatt elszáguldó célegyenest látjuk, a vízesés mögött pedig pár másodpercre megszűnik a világ.
+- **L10 Óceángyűrű** ([térkép](palyak/terkep/L10.png)): Az erőműgát tetejéről indulva a kör három hatalmas, csaknem padlógázas ívben követi a nyílt óceán felőli hullámtörőt, majd a lagúna mesterséges szigetein és az úszó stadion körül kanyarog. A legmélyebb pontján közel hatszáz méteres üvegalagútban rohan a zátony alatt, végül a viharsarkon szó szerint a hullámok alá fordul. Összetéveszthetetlen a kettőssége: a külső oldalon a tomboló nyílt víz, belül a tükörsima, türkiz lagúna.
 
 ## 7. Nevek és jogok
 

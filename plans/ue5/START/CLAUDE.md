@@ -165,6 +165,19 @@ Nem vehető át: az `index.html` kódja, a letöltött autómodellek, a beágyaz
 
 ## 9. Tartalom és jog
 
+**Helyi gyártósor.** A tulaj gépén erős videokártya, ComfyUI és Blender van; mindhárom használható, a Blender MCP-kapcsolat is. Munkamegosztás:
+
+| Feladat | Eszköz |
+|---|---|
+| csempézhető anyag, matrica, tetoválásminta, reklámgrafika, plakát, háttérkép | ComfyUI; a szöveget utólag, betűtípusból írjuk rá |
+| kis és közepes tárgy első változata képből | ComfyUI képből-3D modell, utána Blender-tisztítás: méret, élek, anyaghelyek, UV |
+| autó, épület, pályaelem, minden közeli tárgy végleges alakja | Blender, kézzel és szkripttel |
+| ember | MetaHuman a motorban; a ruha Blenderből vagy licencelt csomagból |
+| fény, víz, időjárás, jelenet | Unreal |
+
+A képgenerátor kimenete nyersanyag, nem kész elem: ugyanaz a mérce vonatkozik rá (2. pont). Csak olyan modell használható, amelynek a licence kereskedelmi játékot is enged, **az Európai Unióban is**; van olyan ismert képből-3D modell, amelynek a licence az EU-t kizárja. Valódi márka, valódi ember arca és szexualizált tartalom ezekkel sem készül.
+
+
 - Forrás lehet: saját Blender-munka, a motorhoz járó MetaHuman és mintatartalom, valamint olyan Fab- vagy más csomag, amelynek a licence engedi a játékba építést. Más játékból kinyert, „csak szerkesztőségi" vagy ismeretlen licencű anyag tilos.
 - Minden letöltött elem bekerül a `Jatek\Docs\ASSET_REGISTER.csv` fájlba (forrás, licenc, hol használjuk).
 - **Vásárolni csak a tulaj jóváhagyásával szabad.** A képek szintjéhez az autóknál és az embereknél valószínűleg kell: ilyenkor két-három javaslat árral, licenccel és előnézettel.
@@ -174,7 +187,7 @@ Nem vehető át: az `index.html` kódja, a letöltött autómodellek, a beágyaz
 
 - Írni és törölni csak az `F:\ApexUnreal` alatt szabad; kivétel a motor saját gyorsítótára és naplója. A régi projekthez, a motor telepítéséhez és a tulaj más fájljaihoz ne nyúlj.
 - **`git clean` tilos**: a képcsomagot és a mesterfájlokat is törölné. Takarítani csak név szerint megadott gyorsítótár-mappát szabad.
-- Program, Visual Studio-összetevő vagy 5 GB-nál nagyobb letöltés előtt kérdezz.
+- Program, Visual Studio-összetevő vagy 5 GB-nál nagyobb letöltés előtt kérdezz. **Kivétel, a tulaj engedélyével (2026-12-23): a ComfyUI-hoz szükséges modellek letölthetők.** Előtte nézd meg a szabad helyet és a modell licencét, és írd be az `ASSET_REGISTER.csv` fájlba.
 - Jelszót, Epic-fiókot a tulaj ad meg a saját ablakában; ne kérd el, és ne írd fájlba.
 - A hosszú műveletek (fordítás, árnyalók, csomagolás) háttérben fussanak, naplófájllal; ne indítsd újra őket, amíg a napló halad.
 
