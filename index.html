@@ -1848,6 +1848,7 @@ import {loadModels,modelMesh,modelLod,keepModels,osz} from "./lib/modell.js";
 import {wallMaterial,fireworks,lasers,keepShow} from "./lib/show.js";
 import {farokCsik,farokFrissit,keepFeny,DISZFENY,egFrissit} from "./lib/feny.js";
 import {kerekResz,kerekFrissit} from "./lib/kerek.js";
+import {formaTisztit,formaE,formaVeg} from "./lib/forma.js";
 import {vetit,izzoGyuru,ledHid,keepVetites} from "./lib/vetites.js";
 import {fuves,kavicsos,csomoAnyag,csomoForma,lombArnyek,lombFrissit,fustKep,keepNappal} from "./lib/nappal.js";
 import {blockMesh,blockGlow,BLOCKS,shopMesh,signMesh,haloPoints,poolMesh,petalField,fairyLights,keepStreet} from "./lib/street.js";
@@ -33591,7 +33592,7 @@ function _apexTintApply(m,fix,meta,hasPaint){
 function bindGLB(root,label,meta){
   meta=meta||{};
   const fix=MODEL_FIX[meta.modelId]||{},sajat=!!SAJAT[meta.modelId];
-  if(sajat)sajatElo(root);
+  if(sajat)sajatElo(root);formaTisztit(root,meta.modelId);
   const wrap=new THREE.Group();wrap.add(root);
   // explicit orientáció-korrekció audit alapján
   if(fix.rotX)root.rotation.x+=fix.rotX*Math.PI/180;
@@ -34304,7 +34305,7 @@ async function parseLODInner(cat,m,key){
   const buf=await fetchModelBuffer("assets/models/vehicles/"+cat.dir+"-lod/"+m.id+".glb",
     m.id+"-lod",m.name+" LOD",true);
   const bound=await loadGLBFromBuffer(buf,m.name+" (AI LOD)",Object.assign({},cat.meta(m),{aiLod:true}),null);
-  bound._catKey=cat.key;bound._modelId=m.id;
+  bound._catKey=cat.key;bound._modelId=m.id;formaVeg(bound.group);
   _parsedLOD.set(key,bound);
   while(_parsedLOD.size>AI_MODEL_KINDS+1){ /* APEX-P0PERF */
     const oldestKey=_parsedLOD.keys().next().value;
@@ -34515,7 +34516,7 @@ async function parseHigh(cat,m){
     /* aiLod NINCS: kerék-szétválasztás + clearcoat ugyanúgy, mint játékosnál */
     const bound=await loadGLBFromBuffer(buf,m.name+" (AI high)",
       Object.assign({},cat.meta(m),{aiHigh:true}),null);
-    bound._catKey=cat.key;bound._modelId=m.id;
+    bound._catKey=cat.key;bound._modelId=m.id;formaVeg(bound.group);
     _parsedHigh.set(key,bound);
     while(_parsedHigh.size>(P0PERF&&IS_MOBILE?2:CAR_LOD.maxParsedHigh)){ /* APEX-P0PERF */
       const oldestKey=_parsedHigh.keys().next().value;
@@ -34597,7 +34598,7 @@ function requestAIHigh(v){
       const bound=await parseHigh(mm.cat,mm.m);
       if(!v._lod||v._lod!==L)return; /* verseny újraindult közben */
       const g=bound.group.clone(true);
-      if(bound._catKey==="sajat")mezonyFestes(g,v.sorszam);
+      if(bound._catKey==="sajat"||formaE(bound._modelId))mezonyFestes(g,v.sorszam);
       g.visible=false;
       L.highBound=bound;L.highGroup=g;
       L.highPivots=collectWheelPivots(g);
@@ -34696,7 +34697,7 @@ function swapAIVisuals(){
     if(ai.visual&&ai.visual.group&&ai.visual.group.parent){
       const _oldVis=ai.visual.group;_oldVis.parent.remove(_oldVis);
       _heapDisposeOrphanGroup(_oldVis);} /* APEX-HEAP-DISPOSE builtin AI vizual */
-    if(src._catKey==="sajat")mezonyFestes(g,i);
+    if(src._catKey==="sajat"||formaE(src._modelId))mezonyFestes(g,i);
     const _lamps=collectLampMats(g);
     const _gnitro=makeGlbNitro(g,false);
     if(_gnitro)g.add(_gnitro.group);
@@ -36288,7 +36289,7 @@ function buildPlayerVisual(spec){
         window.__apexCockpitP0.overlay=true;
       }else _ckOv=cfg.glb._ckOverlay;
     }
-    applyTeamLivery(cfg.glb.group,cfg.glb.modelId);if(SAJAT[cfg.glb.modelId])kerekResz(cfg.glb.group); // a többi modellnek saját gumifelirata van
+    applyTeamLivery(cfg.glb.group,cfg.glb.modelId);formaVeg(cfg.glb.group);if(SAJAT[cfg.glb.modelId])kerekResz(cfg.glb.group);else if(formaE(cfg.glb.modelId))kerekResz(cfg.glb.group,.875); // a többi modellnek saját gumifelirata van
     const _lamps=collectLampMats(cfg.glb.group);
     const _gnitro=makeGlbNitro(cfg.glb.group,true);
     if(_gnitro){_gnitro.group.userData.apexEphemeral=true;cfg.glb.group.add(_gnitro.group);}
@@ -36348,7 +36349,7 @@ function buildRace(){
         new THREE.MeshBasicMaterial({map:glowTex,color:color,transparent:true,opacity:0,
           blending:THREE.AdditiveBlending,depthWrite:false}));
         m.rotation.x=-Math.PI/2;m.position.set(0,.04,z);g.add(m);return m;};
-      if(src._catKey==="sajat")mezonyFestes(g,i);
+      if(src._catKey==="sajat"||formaE(src._modelId))mezonyFestes(g,i);
       const _lamps=collectLampMats(g);
       const _gnitro=makeGlbNitro(g,false);
       if(_gnitro)g.add(_gnitro.group);
@@ -39361,7 +39362,7 @@ function _p0cockTick() {
   /* APEX-P0COCK2: group-pozíció szinkron tickben is (teleport/QA/headless
      alatt az animate visual-sync nem fut, a rig a régi helyen maradna) */
   try { grp.position.copy(player.pos);
-    grp.position.y += (player._visBob || 0);
+    grp.position.y += (player._visBob || 0) + AUTO_EMEL;
     grp.rotation.y = player.heading; } catch (_) {}
   /* tükör-RT kivétel / stale állapot után is legyen autó */
   if (!override) grp.visible = true;

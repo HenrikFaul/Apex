@@ -1,5 +1,12 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-23 — Kármentés 13: a Forma-autók
+- A Forma-autókról eltűntek a modellek textúráiba égetett valódi márkák: csapatfestésünk, saját gumi, felni és karbon került a helyükre (`lib/forma.js`).
+- A Forma-mezőny a kitalált csapatok (NORDWALD, OKTAN+, SOLYOM…) festését viseli.
+- **Javítva: az egyik Forma-autó félig átlátszó volt, a padlólemeze krómként csillogott.**
+- OKTAN+ feliratú gumi, amely minden autó oldalfalához hozzásimul.
+- Nyitott belső nézet: HENRIS LABS felirat a glórián, fekete-piros orr, varrott fülkeperem, szélterelő. A kijelzőn fordulatszám és helyezés is látszik.
+
 ## 2026-12-23 — Kármentés 12: az autók közelről
 - Mélyebb, élesebb fényezés: az ég, a fasor és az út tükröződik a lakkon, napfényben csillanással (`lib/feny.js`).
 - Saját autók kerekei (`lib/kerek.js`): OKTAN+ feliratú gumi, erős fékezéskor felizzó féktárcsa.
