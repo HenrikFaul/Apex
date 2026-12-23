@@ -1840,6 +1840,7 @@ import {createCockpit} from "./lib/cockpit.js";
 import {loadProps,loadWonder,keepProps,propU,propMesh,propGeo,crowdMesh,buildStand,paintFacade,facade} from "./lib/props.js";
 import {trackLook,SKIES} from "./lib/looks.js";
 import {applyTeamLivery,markPaint,teamTextures,gridCrew,keepTeam} from "./lib/livery.js";
+import {SAJAT,sajatElo,mezonyFestes,mezonyKepek,csapatSzin} from "./lib/mezony.js";
 import {buildDuna,keepDuna} from "./lib/duna.js";
 import {loadModels,modelMesh,modelLod,keepModels,osz} from "./lib/modell.js";
 import {wallMaterial,fireworks,lasers,keepShow} from "./lib/show.js";
@@ -26774,7 +26775,7 @@ function _heapKeepGlobals(keepGeo,keepMat,keepTex){
     ()=>concreteMat,()=>darkMetalMat,()=>lightWallMat,()=>reflMat,
     ()=>_roofMat,()=>_trimMat,()=>_finMat,()=>_apexCityMat,()=>_lod2ContactMat,
     ()=>treeMats[0],()=>treeMats[1],()=>_stoneMat,()=>skidMat,()=>paintMat];
-  keepProps(keepGeo,keepMat,keepTex);keepStreet(keepGeo,keepMat,keepTex);keepShow(keepMat);keepDuna(keepMat,keepTex);keepModels(keepGeo,keepMat,keepTex);teamTextures.forEach(t=>keepTex.add(t));keepTeam(keepMat);for(const k in groundMaps)keepTex.add(groundMaps[k]);
+  keepProps(keepGeo,keepMat,keepTex);keepStreet(keepGeo,keepMat,keepTex);keepShow(keepMat);keepDuna(keepMat,keepTex);keepModels(keepGeo,keepMat,keepTex);[...teamTextures,...mezonyKepek()].forEach(t=>keepTex.add(t));keepTeam(keepMat);for(const k in groundMaps)keepTex.add(groundMaps[k]);
   for(const f of mats){const m=_heapTry(f);
     if(m&&m.isMaterial){keepMat.add(m);_heapTexOfMat(m,keepTex);}}
   const texs=[()=>steelTex,()=>treeAtlas,()=>rockTex,...Object.values(ridgeTex).map(t=>()=>t),()=>_apexRoomAtlas,()=>leafTex,
@@ -33552,7 +33553,8 @@ function _apexTintApply(m,fix,meta,hasPaint){
 }
 function bindGLB(root,label,meta){
   meta=meta||{};
-  const fix=MODEL_FIX[meta.modelId]||{};
+  const fix=MODEL_FIX[meta.modelId]||{},sajat=!!SAJAT[meta.modelId];
+  if(sajat)sajatElo(root);
   const wrap=new THREE.Group();wrap.add(root);
   // explicit orientáció-korrekció audit alapján
   if(fix.rotX)root.rotation.x+=fix.rotX*Math.PI/180;
@@ -33697,7 +33699,7 @@ function bindGLB(root,label,meta){
   }
   let mergeStats=null;
   if(!meta.aiLod&&!meta.aiHigh)markPaint(wrap,meta.modelId); /* a játékos karosszériája ne olvadjon össze mással */
-  if(CAR_MERGE_ENABLED){
+  if(CAR_MERGE_ENABLED&&!sajat){ // a saját modellek eleve kevés részből állnak
     try{mergeStats=mergeCarMeshes(wrap,root,found,pivots,label);}
     catch(e){console.warn("Mesh merge sikertelen ("+label+"):",e);}
   }
@@ -33778,7 +33780,7 @@ function loadGLBFromBuffer(buf,label,meta,onPhase){
         try{
           if(onPhase)onPhase(.85,"Kerekek és kormány bekötése (rig-map)…");
           const bound=bindGLB(gltf.scene,label,meta);
-          shrinkTextures(bound.group||gltf.scene,meta&&meta.aiLod?512:IS_MOBILE?1024:2048).then(()=>{
+          shrinkTextures(bound.group||gltf.scene,meta&&meta.aiLod?(SAJAT[meta.modelId]?1024:512):IS_MOBILE?1024:2048).then(()=>{
             if(onPhase)onPhase(1,"Kész.");resolve(bound);},reject);
         }catch(e){reject(e);}
       },err=>reject(new Error("MISSING_ASSET_ERROR: "+label+" nem tölthető be ("+
@@ -33885,6 +33887,8 @@ async function limitedFetch(url){
   finally{_fetchSlots++;const w=_fetchWaiters.shift();if(w)(w.res||w)();}
 }
 async function fetchModelBuffer(relPath,manifestKey,label,silent){
+  const sajat=/\/(\w+)\.glb$/.exec(relPath),sajatE=!!(sajat&&SAJAT[sajat[1]]); // a saját modellek egyben, darabolás nélkül állnak
+  if(sajatE)relPath="assets/props/uj/"+sajat[1]+(/-lod$/.test(manifestKey)?"_lod1":"")+".glb";
   // 0) perzisztens cache (Cache Storage) — második indításkor nincs újraletöltés
   const cache=await modelCache();
   if(cache){
@@ -33900,7 +33904,7 @@ async function fetchModelBuffer(relPath,manifestKey,label,silent){
   let buf=null;
   const _hosted=/vercel\.app$/.test(location.hostname);
   try{
-    const r=_hosted?{ok:false}:await fetchTimeout(relPath,8000); /* APEX-P0-LOAD hosted: nincs kozvetlen GLB, manifest ut azonnal */
+    const r=_hosted&&!sajatE?{ok:false}:await fetchTimeout(relPath,8000); /* APEX-P0-LOAD hosted: nincs kozvetlen GLB, manifest ut azonnal */
     if(r.ok){const total=+r.headers.get("content-length")||0;
       buf=(!silent&&r.body)?await readWithProgress(r.body,total,label):await r.arrayBuffer();}
   }catch(e){/* chunk út következik */}
@@ -33994,6 +33998,7 @@ function buildF1Cards(){
    assets/models/vehicles/gt3/<id>.glb, vagy chunk-manifest
    ("<id>" és "<id>-lod" kulcsok, gt3/ előtagú chunk-útvonalak). */
 const GT3_MODELS=[
+ ...Object.entries(SAJAT).map(([id,name])=>({id,name,year:2026,author:"HENRIS LABS",license:"saját modell",mb:2.9,tris:80000,cockpit:[0,1.05,.2],sajat:true})),
  {id:"porsche-992-gt3r",name:"Porsche 992 GT3 R",year:2024,author:"Dave Love SketchFab",license:"CC BY",mb:3.18,tris:240609,cockpit:[0,1.12,.18]},
  {id:"toyota-gr-gt3",name:"Toyota GR GT3",year:2025,author:"toddeppe",license:"CC BY",mb:3.53,tris:202291,cockpit:[0,1.12,.18]},
  {id:"bmw-m4-gt3-evo",name:"BMW M4 GT3 EVO",year:2025,author:"MattDoesBlender",license:"CC BY",mb:3.49,tris:221781,cockpit:[0,1.12,.18],axisFix:"y-length"},
@@ -34184,6 +34189,8 @@ const MODEL_CATS=[
  {key:"gt3",label:"GT3",car:"gt3",dir:"gt3",models:GT3_MODELS,
   meta:m=>({author:m.author,gt3id:m.id,modelId:m.id,cockpit:m.cockpit,flip:!!m.flip,axisFix:m.axisFix,
     lengthM:m.len,license:m.license+" — csak nem kereskedelmi célra",allowBaked:true})},
+ {key:"sajat",label:"MEZŐNY",car:"gt3",dir:"sajat",models:GT3_MODELS.filter(m=>m.sajat),
+  meta:m=>({author:m.author,gt3id:m.id,modelId:m.id,cockpit:m.cockpit,license:m.license,allowBaked:true})},
  ...Object.entries(EXTRA_SETS).map(([k,set])=>({key:k,label:set.label,car:set.car,dir:k,
   models:set.models,
   meta:m=>({author:m.author,setKey:k,modelId:m.id,cockpit:set.cockpit,flip:!!m.flip,
@@ -34195,6 +34202,8 @@ const preloadState={started:false,complete:false,total:0,lodTotal:0,lodDone:0,hi
   ready:new Set(),saveData:false};
 const _parsedLOD=new Map();
 let _parseChain=Promise.resolve();
+/* Az ellenfelek készlete: a Formula–1 és a NASCAR a maga autóival indul, minden más futam a saját modellekkel */
+function aiCategory(){const k=currentCategory();return k==="f1"||k==="formula"||k==="nascar"?k:"sajat";}
 function currentCategory(){
   if(cfg.glb){
     if(cfg.glb.f1id)return "f1";
@@ -34270,10 +34279,10 @@ async function parseLODInner(cat,m,key){
   return bound;
 }
 function refreshAIPool(){
-  const catKey=currentCategory();
+  const catKey=aiCategory();
   const playerId=cfg.glb?(cfg.glb.f1id||cfg.glb.gt3id||cfg.glb.modelId):null;
   const pool=[..._parsedLOD.values()]
-    .filter(b=>b._catKey===catKey&&b._modelId!==playerId)
+    .filter(b=>b._catKey===catKey&&(catKey==="sajat"||b._modelId!==playerId))
     .sort((a,b)=>_ref11glbOff()?0:_ref11Score(catKey,a._modelId)-_ref11Score(catKey,b._modelId)).slice(0,11); /* APEX-REF11-GLBHERO */
   if(pool.length){cfg.aiPool=pool;return pool;}
   return cfg.aiPool&&cfg.aiPool.length&&(_ref11glbOff()||(cfg.aiPool[0]&&cfg.aiPool[0]._catKey===catKey))?cfg.aiPool:null; /* APEX-REF11-GLBHERO stale-pool guard */
@@ -34314,6 +34323,7 @@ const CAR_LOD={
 };
 function carLodCfg(){
   if(typeof IS_MOBILE!=="undefined"&&IS_MOBILE)return {enter:0,exit:0,maxHigh:0}; /* P0 mobil AI csak LOD */
+  if(cfg.aiPool&&cfg.aiPool[0]&&cfg.aiPool[0]._catKey==="sajat"&&cfg.quality!=="high")return {enter:26,exit:32,maxHigh:2}; // a két legközelebbi ellenfél részletes
   if(typeof _envDrawMob==="function"&&_envDrawMob()&&cfg.quality==="low")
     return {enter:0,exit:0,maxHigh:0}; /* APEX-ENV-DRAW: low AI csak LOD */
   const base=CAR_LOD.byQuality[cfg.quality]||CAR_LOD.byQuality.auto;
@@ -34547,6 +34557,7 @@ function requestAIHigh(v){
       const bound=await parseHigh(mm.cat,mm.m);
       if(!v._lod||v._lod!==L)return; /* verseny újraindult közben */
       const g=bound.group.clone(true);
+      if(bound._catKey==="sajat")mezonyFestes(g,v.sorszam);
       g.visible=false;
       L.highBound=bound;L.highGroup=g;
       L.highPivots=collectWheelPivots(g);
@@ -34645,6 +34656,7 @@ function swapAIVisuals(){
     if(ai.visual&&ai.visual.group&&ai.visual.group.parent){
       const _oldVis=ai.visual.group;_oldVis.parent.remove(_oldVis);
       _heapDisposeOrphanGroup(_oldVis);} /* APEX-HEAP-DISPOSE builtin AI vizual */
+    if(src._catKey==="sajat")mezonyFestes(g,i);
     const _lamps=collectLampMats(g);
     const _gnitro=makeGlbNitro(g,false);
     if(_gnitro)g.add(_gnitro.group);
@@ -34655,7 +34667,7 @@ function swapAIVisuals(){
       glow:null,drsFlap:null,steerWheel:null,headlight:null,cockpit:null,
       wiper:null,droplets:null,helmet:null,
       tailStreak:mkStreak(0xff2a1a,7),headStreak:mkStreak(0xfff0cd,-7.2)};
-    registerAILod(ai.visual,src);
+    registerAILod(ai.visual,src);ai.visual.sorszam=i;
     ai.visual.group.position.copy(ai.pos);ai.visual.group.rotation.y=ai.heading;
     raceGroup.add(ai.visual.group);
   });
@@ -34668,15 +34680,15 @@ let _ensureQueued=false;
 function ensureCategoryAI(){
   if(_ensureQueued||_raceStarting)return;
   _ensureQueued=true;
-  const catKey=currentCategory();
+  const catKey=aiCategory();
   const cat=MODEL_CATS.find(c=>c.key===catKey);if(!cat)return;
   const playerId=cfg.glb?(cfg.glb.f1id||cfg.glb.gt3id||cfg.glb.modelId):null;
-  const targets=_ref11Order(cat,cat.models.filter(m=>m.id!==playerId)).slice(0,AI_MODEL_KINDS); /* APEX-REF11-GLBHERO */
+  const targets=_ref11Order(cat,cat.models.filter(m=>catKey==="sajat"||m.id!==playerId)).slice(0,AI_MODEL_KINDS); /* APEX-REF11-GLBHERO */
   _parseChain=_parseChain.then(async()=>{
     _ensureQueued=false;
     for(const m of targets){
       await new Promise(r=>setTimeout(r,40));
-      if(currentCategory()!==catKey)break;
+      if(aiCategory()!==catKey)break;
       try{await parseLOD(cat,m);refreshAIPool();
         if(mode==="race"||mode==="countdown")swapAIVisuals();}
       catch(e){console.warn("LOD parse hiba:",m.id,e.message);}
@@ -34733,7 +34745,7 @@ function startPreload(force){
   if(st.started||(!force&&location.search.includes("nopreload")))return;
   if(typeof IS_MOBILE!=="undefined"&&IS_MOBILE)return; /* P0 mobil előtöltés teljesen ki */
   st.started=true;
-  st.currentCat=currentCategory();
+  st.currentCat=aiCategory();
   const conn=navigator.connection;
   st.saveData=!!(conn&&conn.saveData);
   const fullPreload=location.search.includes("preload=full");
@@ -34754,7 +34766,7 @@ function startPreload(force){
   });
 }
 function setPreloadCategory(catKey){
-  preloadState.currentCat=catKey;
+  preloadState.currentCat=aiCategory();
   prioritizePreload();
   ensureCategoryAI();
 }
@@ -34763,7 +34775,7 @@ function setPreloadCategory(catKey){
    Vale követelménye: a Sketchfab high-poly autók legyenek benne
    alapértelmezésben, játékosnál és ellenfeleknél is. A beépített
    low-poly autó csak külön gombbal (vész-tartalék / azonnali rajt). */
-const DEFAULT_GLB_BY_CAT={gt3:["gt3","porsche-992-gt3r"],
+const DEFAULT_GLB_BY_CAT={gt3:["gt3","veltra"],
   f1:["f1","2021-redbull-rb16b"],formula:["f1","2021-redbull-rb16b"],
   hyper:["hyper","ferrari-499p"],nascar:["nascar","nascar-camaro-earnhardt"],
   street:["street","lamborghini-revuelto"]};
@@ -34794,12 +34806,12 @@ async function ensurePlayerGLB(onProgress){
   finally{_playerGLBPromise=null;}
 }
 async function ensureAIField(minModels,onProgress,gateToken){ /* APEX-P0-LOAD2-FAILSAFE */
-  const catKey=currentCategory();
+  const catKey=aiCategory();
   const cat=MODEL_CATS.find(c=>c.key===catKey);
   if(!cat)return 0;
   preloadState.currentCat=catKey;prioritizePreload();
   const pid=playerModelId();
-  const targets=_ref11Order(cat,cat.models.filter(m=>m.id!==pid)).slice(0,11); /* APEX-REF11-GLBHERO */
+  const targets=_ref11Order(cat,cat.models.filter(m=>catKey==="sajat"||m.id!==pid)).slice(0,11); /* APEX-REF11-GLBHERO */
   const need=Math.min(minModels||6,targets.length);
   let pool=refreshAIPool();
   if(pool&&pool.length>=need)return pool.length;
@@ -34823,7 +34835,8 @@ async function ensureAIField(minModels,onProgress,gateToken){ /* APEX-P0-LOAD2-F
       if(pool&&pool.length>=need)return;
     }
   }
-  await Promise.all(_heap82Part("parse")?[worker()]:[worker(),worker(),worker()]); /* APEX-HEAP82 mobil parse-peak /3 */
+  await Promise.all(_heap82Part("parse")?[worker()]:[worker(),worker(),worker()]);
+  if(catKey==="sajat"&&!IS_MOBILE)for(const m of cat.models)try{await parseHigh(cat,m);}catch(e){errors.push(m.id+": "+e.message);} // verseny közben már nem dolgozunk fel modellt /* APEX-HEAP82 mobil parse-peak /3 */
   pool=refreshAIPool();
   const n=pool?pool.length:0;
   if(n<need&&errors.length)
@@ -36292,6 +36305,7 @@ function buildRace(){
         new THREE.MeshBasicMaterial({map:glowTex,color:color,transparent:true,opacity:0,
           blending:THREE.AdditiveBlending,depthWrite:false}));
         m.rotation.x=-Math.PI/2;m.position.set(0,.04,z);g.add(m);return m;};
+      if(src._catKey==="sajat")mezonyFestes(g,i);
       const _lamps=collectLampMats(g);
       const _gnitro=makeGlbNitro(g,false);
       if(_gnitro)g.add(_gnitro.group);
@@ -36302,10 +36316,10 @@ function buildRace(){
          glow:null,drsFlap:null,steerWheel:null,headlight:null,cockpit:null,
          wiper:null,droplets:null,helmet:null,
          tailStreak:mkAiStreak(0xff2a1a,7),headStreak:mkAiStreak(0xfff0cd,-7.2)};
-      registerAILod(v,src);
+      registerAILod(v,src);v.sorszam=i;
     }else v=buildCar(cfg.car,r[1],r[2],3+i*4,false,r[3]);
     raceGroup.add(v.group);
-    const ai={name:r[0],isPlayer:false,color:r[1],compound:["soft","medium","hard"][i%3],visual:v,spec:spec,s:g.s,lat:g.lat,latT:g.lat,
+    const ai={name:r[0],isPlayer:false,color:aiCategory()==="sajat"?csapatSzin(i):r[1],compound:["soft","medium","hard"][i%3],visual:v,spec:spec,s:g.s,lat:g.lat,latT:g.lat,
       speed:0,skill:.918+Math.random()*.052,progress:g.s,lap:1,spin:0,react:.12+Math.random()*.5,
       pos:g.pos.clone(),heading:g.heading,finished:false,aggro:.4+Math.random()*.6};
     aiInit(ai,slot-1,i);
@@ -40823,7 +40837,7 @@ async function startRace(opts){
         const okPlayer=await ensurePlayerGLB((p,l)=>gateUI(p*.4,l));
         if(!okPlayer)return "player-failed";
         const n=await ensureAIField(_needAI,(p,l)=>gateUI(.4+p*.6,l),_gateToken);
-        const _cat=MODEL_CATS.find(c=>c.key===currentCategory()),_max=_cat?_cat.models.filter(m=>m.id!==playerModelId()).length:_needAI;
+        const _cat=MODEL_CATS.find(c=>c.key===aiCategory()),_max=_cat?_cat.models.filter(m=>m.sajat||m.id!==playerModelId()).length:_needAI;
         return n>=Math.max(1,Math.min(_needAI,_max))?"ready":"ai-failed:"+n; /* kis osztályban nincs 3 másik modell */
       })().catch(e=>"gate-error:"+(e&&e.message||e)); /* APEX-P0-LOAD2-FAILSAFE rejection != beragadt menu */
       /* Legfeljebb 15 s várakozás (a menüben már elkezdett letölteni). Ami addig nem ért ide,
@@ -40867,7 +40881,7 @@ async function startRace(opts){
     if(screen.orientation&&screen.orientation.lock)
       screen.orientation.lock("landscape").catch(()=>{});
   }
-  preloadState.currentCat=currentCategory();prioritizePreload();
+  preloadState.currentCat=aiCategory();prioritizePreload();
   raceGateUI(.92,"Pálya építése…",false); /* APEX-P0-LOAD2B */
   await Promise.race([new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))),new Promise(r=>setTimeout(r,120))]); /* APEX-ITER-SKY boot: RAF-allaskor sem ragad be a rajt */
   raceGateUI(null);
