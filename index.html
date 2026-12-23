@@ -9639,8 +9639,8 @@ function bigScreen(label,w,h){
   const scr=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
     new THREE.MeshBasicMaterial({map:tex}));
   scr.material.color.setScalar(1.45);
-  scr.position.set(0,h/2+5,.62);g.add(scr);
-  {const b=scr.clone();b.position.z=-.62;b.rotation.y=Math.PI;g.add(b);} // a hátulja is él, nem csupasz lap
+  scr.position.set(0,h/2+5,.95);scr.userData.noMerge=true;g.add(scr); /* messziről se olvadjon a keretbe */
+  {const b=scr.clone();b.position.z=-.95;b.rotation.y=Math.PI;g.add(b);} // a hátulja is él, nem csupasz lap
   for(const px of[-w/3,w/3]){
     const post=new THREE.Mesh(new THREE.CylinderGeometry(.3,.36,6,14),frame.material);
     post.position.set(px,3,0);g.add(post);}
@@ -26010,8 +26010,8 @@ function buildSignsPolished(kind) {
     const scrMat = new THREE.MeshBasicMaterial({ map: tex });
     _signsMats.led.add(scrMat);
     const scr = new THREE.Mesh(new THREE.PlaneGeometry(W, H), scrMat);
-    scr.position.set(0, H / 2 + 4.6, 0.56); g.add(scr);
-    { const b = scr.clone(); b.position.z = -0.56; b.rotation.y = Math.PI; g.add(b); } // a hátulja is él, nem csupasz lap
+    scr.position.set(0, H / 2 + 4.6, 0.9); scr.userData.noMerge = true; g.add(scr);
+    { const b = scr.clone(); b.position.z = -0.9; b.rotation.y = Math.PI; g.add(b); } // a hátulja is él, nem csupasz lap
     for (const px of [-W / 3, W / 3]) {
       const p = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.38, 5.4, 12),
                                frameMat);
@@ -27569,13 +27569,14 @@ function buildSajat(stands,zones){
   const ok=(p,R)=>trackDist(p.x,p.z)[0]>W+R&&(!envSea||seaDist(p.x,p.z)<-R-4)&&!(duna&&p.x>duna.edge-R)&&offStreet(p,R+7)&&(zones||[]).every(z=>Math.hypot(p.x-z.x,p.z-z.z)>z.r+R*.6)&&(stands||[]).every(z=>Math.hypot(p.x-z.x,p.z-z.z)>z.w/2+R+7);
   const boxes=(s,sgn)=>{const q=s>trackLen/2?s-trackLen:s;return q>-118&&q<150&&(sgn>0||q<44);};
   const put=(n,l,o,range)=>{if(!l.length)return;st[n]=l.length;putCells(l,q=>modelMesh(n,q,o),range);};
-  const fl=[],ko=[],bo=[];
-  for(const sgn of[-1,1])for(let s=-60;s<170;s+=11){const p=sideSpot(s,sgn,W+1.7);if(ok(p,1.1))fl.push({...p,rot:p.rot+Math.PI/2});}
-  for(let i=6;i<N;i++)if(curv[i]<.004&&curv[(i-6+N)%N]>=.004){const sgn=signedCurv[(i-8+N)%N]>0?1:-1;for(let k=0;k<4;k++){const p=sideSpot(i*segLen+k*8,sgn,W+1.7);if(ok(p,1.1))fl.push({...p,rot:p.rot+Math.PI/2});}}
+  const fl=[],ko=[],bo=[],szabad=p=>nagyTablak.every(t=>Math.hypot(t.x-p.x,t.z-p.z)>t.w/2+5)&&fl.every(f=>Math.hypot(f.x-p.x,f.z-p.z)>9); // zászló ne takarjon táblát
+  for(const c of szurkFalu)for(const lx of[-14,14]){const p=local(c,lx,7.5);fl.push({x:p.x,y:groundAt(p.x,p.z),z:p.z,rot:c.rot+Math.PI/2});}
+  for(const sgn of[-1,1])for(let s=-60;s<170;s+=16){const p=sideSpot(s,sgn,W+1.7);if(ok(p,1.1)&&szabad(p))fl.push({...p,rot:p.rot+Math.PI/2});}
+  for(let i=6;i<N;i++)if(curv[i]<.004&&curv[(i-6+N)%N]>=.004){const sgn=signedCurv[(i-8+N)%N]>0?1:-1;for(let k=0;k<3;k++){const p=sideSpot(i*segLen+k*13,sgn,W+1.7);if(ok(p,1.1)&&szabad(p))fl.push({...p,rot:p.rot+Math.PI/2});}}
   for(let i=0;i<14;i++){const s=(i+.5)/14*trackLen,sgn=i%2?1:-1;for(let k=0;k<4;k++){const p=sideSpot(s+4+k*2.55,sgn,W+2.2);if(ok(p,1.4))ko.push({...p,rot:p.rot+Math.PI/2});}for(let k=0;k<3;k++){const p=sideSpot(s-4-k*1.1,sgn,W+1.5+k*.3);if(ok(p,.8))bo.push(p);}}
   const bf=[[],[],[]];if(!L.street){let utol=-1e9,n=0;for(let i=6;i<N&&n<7;i++)if(curv[i]>.012&&i*segLen-utol>240){utol=i*segLen;n++;const sgn=signedCurv[i]>0?-1:1;for(let k=0;k<16;k++){const p=sideSpot(i*segLen-14+k*2.03,sgn,W+1.4);if(ok(p,1))bf[(k*7+n)%3].push({...p,y:p.y-.05,rot:p.rot+Math.PI/2});}}}
   ["betonfal","betonfal_b","betonfal_c"].forEach((n,i)=>put(n,bf[i],{},260));
-  put("zaszlo_toll",fl.slice(0,110),{kozel:4,tav:30},200);put("kordon",ko,{kozel:4,tav:24},170);put("terelokup",bo,{},110);
+  put("zaszlo_toll",fl.slice(0,130),{kozel:4,tav:30},200);put("kordon",ko,{kozel:4,tav:24},170);put("terelokup",bo,{},110);
   if(L.kerti){const A=[],B=[];for(const sgn of[-1,1])for(let s=0;s<trackLen;s+=9+r()*13){if(boxes(s,sgn)||Math.sin(s*.011+sgn*2)+r()*1.1<.1)continue;const p=sideSpot(s,sgn,W+6.5+r()*9);if(!ok(p,5.6))continue;p.y=groundY(p.x,p.z,...trackDist(p.x,p.z))-.12;p.rot=r()*6.28;p.s=.72+r()*.42;(r()<.5?A:B).push(p);}
     put("platan_a",A.slice(0,90),{kozel:3,tav:44},340);put("platan_b",B.slice(0,90),{kozel:3,tav:44},340);for(const p of[...A.slice(0,90),...B.slice(0,90)])kozelFak.push({x:p.x,z:p.z,h:11*p.s,r:4.6*p.s});}
   if(!L.street){const nez=[];for(let i=0;i<26;i++){const s=(i+r()*.7)/26*trackLen,sgn=r()<.5?-1:1;if(boxes(s,sgn))continue;const n=14+r()*30|0,h=18+r()*22; /* álló nézők a kerítés mögött */
@@ -27646,6 +27647,34 @@ function planStands(zones){
   }
   return out;
 }
+/* Szurkolói falvak a kerítés mögött: lépcsős dobogó tele nézővel, mögötte sátrak, büfé, zászlók, sétáló emberek */
+let szurkFalu=[],nagyTablak=[];
+const dobogoMat=new THREE.MeshStandardMaterial({color:0x8d8a84,roughness:.85});dobogoMat.userData.shared=true;
+let dobogoGeo=null;
+function szurkoloiFalvak(zones,put,ground){
+  szurkFalu=[];const L=look();if(L.street)return;
+  const def=currentTrack,r=rng(trackSeed(def.id)^0xfa1b),edge=ROAD_W/2+p0id(def).wall,ppl=[],dob=[],tents=[L.trim[0],L.trim[1],0xf2efe8];
+  const n=Math.max(7,Math.min(12,Math.round(trackLen/330)));
+  for(let i=0;i<n;i++)for(let q=0;q<7;q++){const s=((i+.15+r()*.7)/n)*trackLen;if(s<170||s>trackLen-140)continue;
+    const j=Math.floor(s/segLen)%N,sgn=curv[j]>.003?(signedCurv[j]>0?1:-1):r()<.5?-1:1,c=sideSpot(s,sgn,edge+15);
+    let ok=zones.every(z=>Math.hypot(z.x-c.x,z.z-c.z)>z.r+14);
+    for(const lx of[-15,0,15])for(const lz of[9,-12]){const p=local(c,lx,lz);if(trackDist(p.x,p.z)[0]<edge+3.4||seaDist(p.x,p.z)>-16)ok=false;}
+    if(!ok)continue;
+    zones.push({x:c.x,z:c.z,r:15});szurkFalu.push(c);const y0=groundAt(c.x,c.z);
+    const W=24;dob.push({x:c.x,y:y0,z:c.z,rot:c.rot});
+    for(let sor=0;sor<5;sor++)for(let k=0;k<W/.62;k++){if(r()>.8)continue;const p=local(c,-W/2+.4+k*.62+(r()-.5)*.2,8.1-sor*1.05+(r()-.5)*.2);ppl.push({x:p.x,y:y0+.75+sor*.46,z:p.z,row:r()<.9?2:0});}
+    for(let k=0;k<3;k++)put("pavilon",ground({...local(c,-10+k*6.2,-6.5-(k%2)*1.2),rot:c.rot,c:tents[(k+i)%3],s:1.1}));
+    put("bufe",ground({...local(c,10,-6.5),rot:c.rot,c:L.trim[i%2]}));
+    for(const lx of[-13.4,13.4])put("hangszoro",ground({...local(c,lx,3.4),rot:c.rot}));
+    for(let k=0;k<26;k++){const p=ground(local(c,(r()-.5)*28,-1.6-r()*3.2));ppl.push({x:p.x,y:p.y,z:p.z,row:r()<.8?2:4});}
+    break;}
+  if(dob.length){if(!dobogoGeo){const l=[];for(let k=0;k<5;k++){const h=.75+k*.46+.6,b=new THREE.BoxGeometry(24.4,h,1.06);b.translate(0,h/2-.6,8.1-k*1.05);l.push(b);}dobogoGeo=mergeGeometries(l,false);dobogoGeo.userData.shared=true;}
+    const m=new THREE.InstancedMesh(dobogoGeo,dobogoMat,dob.length),D=new THREE.Object3D();dob.forEach((t,i)=>{D.position.set(t.x,t.y,t.z);D.rotation.set(0,t.rot,0);D.updateMatrix();m.setMatrixAt(i,D.matrix);});
+    m.name="uj-dobogo";m.castShadow=m.receiveShadow=true;m.userData.noMerge=true;m.computeBoundingSphere();envGroup.add(m);
+    const t=bannerTex(def.id.replace(/-(gt|city)$/,"").replace(/-/g," ").toUpperCase(),"#"+new THREE.Color(L.trim[0]).getHexString(),"#ffffff"),bm=new THREE.InstancedMesh(new THREE.PlaneGeometry(9,1.42),new THREE.MeshStandardMaterial({map:t,roughness:.7,side:THREE.DoubleSide}),dob.length);
+    dob.forEach((q,i)=>{const p=local(q,0,2.9);D.position.set(p.x,q.y+5.2,p.z);D.rotation.set(0,q.rot,0);D.updateMatrix();bm.setMatrixAt(i,D.matrix);});bm.name="uj-szurkmolino";bm.userData.noMerge=true;bm.computeBoundingSphere();envGroup.add(bm);}
+  putCrowd(ppl,91);envStats.szurkFalu=szurkFalu.length;
+}
 /* A pálya környéke: kemping, parkolók, falvak, depó mögötti udvar, nézők a kerítésnél */
 function furnishTrack(zones){
   const L=look(),def=currentTrack,r=rng(trackSeed(def.id)^0x51ab),P={},wall=p0id(def).wall,edge=ROAD_W/2+wall;
@@ -27656,6 +27685,7 @@ function furnishTrack(zones){
   const cols=[0xd8dde2,0x2a3138,0xb01c26,0x24508c,0x8a929c,0xc89a30,0x2f6a40,0xf0f0ee,0x14181e,0x6a2028],tents=[0xc84a28,0x2f6ea0,0x3f7f48,0xd8a02c,0xe0dccf,0x6a4a86];
   const car=t=>put(pick(["auto1","auto2","auto2","auto3"]),ground({...t,c:pick(cols)}));
   zones.push({x:sampleAt(-46).pos.x-sampleAt(-46).side.x*(ROAD_W/2+26),z:sampleAt(-46).pos.z-sampleAt(-46).side.z*(ROAD_W/2+26),r:L.main/2+6});
+  szurkoloiFalvak(zones,put,ground);
   /* Depó mögötti udvar: kamionok, vendéglátó házak, konténerek */
   const back=ROAD_W/2+16.5;
   for(let i=0;i<4;i++){const p=sideSpot(-16+i*32,1,back+26);zones.push({x:p.x,z:p.z,r:24});}
@@ -28205,10 +28235,11 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
     const sPos=(i+.5)/nb*trackLen+(br()-.5)*36,sgn=i%2?1:-1;
     const sm=sampleAt(sPos),off=ROAD_W/2+9.4;
     const px=sm.pos.x+sm.side.x*sgn*off,pz=sm.pos.z+sm.side.z*sgn*off;
-    const w=13+(i%3)*3.2;
+    const w=13+(i%3)*3.2;if(szurkFalu.some(c=>Math.hypot(c.x-px,c.z-pz)<w/2+17))continue; // ne takarja a szurkolókat
     placements.push({brand:i%brands.length,x:px,y:sm.pos.y+1.75,z:pz,
       yaw:Math.atan2(sm.pos.x-px,sm.pos.z-pz),w:w,h:w*.158,big:true,gy:sm.pos.y});
   }
+  nagyTablak=placements.map(p=>({x:p.x,z:p.z,w:p.w}));
   // Alacsony szponzor-panelek kanyarokban + rajtzónában, ritmusban; ahol a palánk maga nyomtatott, ott a táblák csak a házakat takarnák
   if(look().wall)placements.length=0;else for(let i=0;i<N;i+=5){
     const sPos=i*segLen,startDist=Math.min(sPos,trackLen-sPos);

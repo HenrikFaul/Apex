@@ -1,5 +1,11 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-23 — Kármentés 11: fekete ablakok vége, szurkolói falvak
+- **Javítva: véletlenszerű, fél képernyőt takaró fekete téglalapok.** Egyetlen hibás (NaN) képpontot a fényragyogás óriási téglalappá terített. A korábbi védelem rossz mezőnevet keresett, ezért sosem kapcsolódott be. Most a ragyogás bemenete, a mozgási elmosás és minden beépített anyag kimenete védett (`lib/epszin.js`); a lézer, a nitró, a féklámpacsík és a kirakatfény képletéből is kikerült a hibalehetőség.
+- Szurkolói falvak a természeti pályákon: lépcsős dobogó nézőkkel, a pálya nevével, sátrakkal, büfével, zászlókkal.
+- A zászlók ritkábban állnak, és nem takarják a reklámtáblákat.
+- A kivetítők messziről is élő képet mutatnak.
+
 ## 2026-12-23 — Kármentés 10: a nappali pályák új környezete
 - Igazi fű az út mellett: eddig zöldre festett kavics volt. Nyírt, száraz és kopott foltok, fűcsomók a korlát tövében (`lib/nappal.js`).
 - Kavics- és homokágyak szemcsével, gereblyenyommal, keréknyommal.
