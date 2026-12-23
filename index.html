@@ -1630,7 +1630,7 @@ body.ref10at.tram06-hud .tbtn[data-k="left"],body.ref10at.tram06-hud .tbtn[data-
   <div class="bgimg" id="bg-cars"></div>
   <div class="wrap" style="max-width:1180px">
     <h2 class="title">AUTÓ<span>VÁLASZTÁS</span></h2>
-    <p style="color:var(--mut)">Válassz bajnokságot, aztán autót. Az ellenfelek ugyanebből az osztályból indulnak.</p>
+    <p style="color:var(--mut)">Válassz bajnokságot, aztán autót. A Formula 1 és a NASCAR ellenfelei azonos osztályúak, minden más futamon a saját mezőnyünk indul.</p>
     <div id="car-tabs"></div>
     <div id="car-grid"></div>
     <div class="row"><button class="btn primary" id="btn-cars-race">VERSENY</button><button class="btn" data-back>VISSZA</button></div>
@@ -27726,7 +27726,7 @@ function buildStreet(anchors){
   for(const h of [...shops,...blocks,...pals]){const w=h.w||B.w,dz=h.w&&h.pal===undefined?4.6:0,n=Math.floor(w/5.8);
     for(let i=0;i<n;i++){const p=local(h,-w/2+3+i*5.8,dz+4.35);if(r()<.55&&free(p.x,p.z,1.25))cars[Math.floor(r()*3)].push({x:p.x,y:h.y+.33,z:p.z,rot:h.rot+Math.PI/2+(r()<.5?Math.PI:0),c:paint[Math.floor(r()*8)]});}
     for(let i=0;i<w/2.6;i++)if(r()<(T.people??.6)){const p=local(h,(r()-.5)*w,dz+.7+r()*1.8);if(free(p.x,p.z,.5))walk.push({x:p.x,y:h.y+.33,z:p.z,row:r()<.8?2:4});}}
-  cars.forEach((l,i)=>{if(l.length)putCells(l,q=>modelMesh(["apexgt","kupe","veltra"][i],q,{tavoli:propMesh("auto"+(i+1),q),kozel:3,tav:48}),240);});cells(walk,l=>crowdMesh(l,r));envStats.parked=cars[0].length+cars[1].length+cars[2].length;envStats.walkers=walk.length;
+  cars.forEach((l,i)=>{if(l.length)putCells(l,q=>modelMesh(["apexgt","kupe","veltra"][i],q,{tavoli:propMesh("auto"+(i+1),q),kozel:3,tav:48}),165);});cells(walk,l=>crowdMesh(l,r));envStats.parked=cars[0].length+cars[1].length+cars[2].length;envStats.walkers=walk.length;
   shops.push(...blocks,...pals);
   if(upper.length)chunkedInst(chamferedPrismGeo(.02,true),[apexCityMat(),_roofMat],upper,(b,j,m)=>{apexWriteBldg(b,j,m);dummy.position.set(b.p.x,b.p.y,b.p.z);dummy.rotation.set(0,b.rot,0);dummy.scale.set(b.wid,b.hgt,b.dep);dummy.updateMatrix();m.setMatrixAt(j,dummy.matrix);m.setColorAt(j,col.setScalar(b.shade));},{shadow:false,pad:40,cell:520,name:"streetUpper"});
   dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);envStats.shops=shops.length;envStats.neonSigns=signs.length;return shops;
