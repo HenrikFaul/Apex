@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 2,
+  "sprint": "W19",
+  "gate": "QG-PERF-01",
+  "status": "NOT RUN",
+  "buildId": "nogit-20261222",
+  "commit": "nogit",
+  "timestampUtc": "2026-12-22T21:55:17.802Z",
+  "profile": "CI",
+  "hardware": "linux/x64, node v24.22.1",
+  "browser": "node",
+  "scenario": {
+    "id": "SC-PERF"
+  },
+  "measurements": {
+    "stepsPassed": 0,
+    "stepsTotal": 0
+  },
+  "thresholds": {},
+  "runs": {
+    "count": 1
+  },
+  "operator": "automata",
+  "attachments": [],
+  "steps": [],
+  "notes": "Teljesitmenykapu csak D-REF/M-REF gepen adhato ki; CI profilon NOT RUN."
+}
