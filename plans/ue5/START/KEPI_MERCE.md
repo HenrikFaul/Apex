@@ -40,7 +40,7 @@
 
 ## 3. Mikor elég jó: előírás tárgytípusonként
 
-A közeli sáv 0–30 m, a középső 30–250 m, a távoli azon túl. Textúrasűrűség: közel legalább 512 képpont/m, középen 128, távol 32 (`U04` 4.6); az ennél közelebbről látható felületen (saját autó, pilótafülke, rajtszemélyzet, műhely) legalább 2048 képpont/m.
+A közeli sáv 0–30 m, a középső 30–250 m, a távoli azon túl. Textúrasűrűség: közel legalább 512 képpont/m, középen 128, távol 32 (`U04` 4.6); ahol a kamera ennél közelebb kerül (saját autó, pilótafülke, rajtszemélyzet, műhely), ott a felirat, a varrás és a csavarfej is éles legyen, részlettextúrával vagy valódi geometriával.
 
 | Típus | Közelről | Távolabb | Mozgás | Ettől bukik |
 |---|---|---|---|---|
@@ -52,7 +52,7 @@ A közeli sáv 0–30 m, a középső 30–250 m, a távoli azon túl. Textúras
 | **Épület** | ablakmélység vagy belső tér, párkány, erkély, ajtó, cégér, csatorna, szennyeződés | égő és sötét ablakok természetes aránya, tetőgépészet, jelzőfény | villogó jelzőfény, kivetítő, mozgó árnyék az ablakban | textúrára festett ablak, éles él, azonos ismétlődő tömbök |
 | **Út** | zúzalékszem, bitumenfolt, repedés, gumicsík, kopott festés, tócsa mikrohullámmal | a nedvesség foltokban változik | gyűrűző cseppek, felverődő víz, száradó ív | egyenletes tükör, ismétlődő minta |
 | **Víz** | hullám, hab a parton, part menti fények megnyúlt tükörképe; medencében kék mélység, csúszdán lefolyó víz | a csillogás távolodva finomodik | hullámzás, szökőkút, hajó ringása | mozdulatlan üveglap |
-| **Terep, hegy** | sziklarepedés, omladék, talajvizes folt, hó a peremeken | valódi domborzat légtávlattal, erdősávval, hósipkával | felhőárnyék, vízesés, hófúvás | egyetlen lapra festett háttér |
+| **Terep, hegy** | sziklarepedés, omladék, nedves folt, hó a peremeken | valódi domborzat légtávlattal, erdősávval, hósipkával | felhőárnyék, vízesés, hófúvás | egyetlen lapra festett háttér |
 | **Égbolt** | – | réteges felhő belső fényességkülönbséggel, a nap körül áttörő sugár | lassú felhővonulás, változó fény | mozdulatlan kép, sávos színátmenet |
 | **Tűzijáték, lézer** | szikraeső, füst a robbanás fényében | felszálló csík, kibomlás, hullás; fénye látszik az épületeken és a vizes úton | valódi időzítés, változatos méret és szín | azonos korongok, fény nélküli matrica |
 | **Kijelző** | éles magyar szöveg, élő adat, egységes betű és rács | 720p-n is olvasható | a gyors érték nem ugrál olvashatatlanul | álló szám, levágott szöveg, két helyen kiírt ugyanaz az adat |

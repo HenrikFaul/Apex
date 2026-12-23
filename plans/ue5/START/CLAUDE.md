@@ -63,18 +63,20 @@ Szabályok:
 
 Az állapotot minden lépés után írd be az `ALLAPOT.md`-be.
 
-**0. Letöltés** (ha még nincs meg). PowerShellben, az `F:\ApexUnreal` mappában:
+**0. Letöltés** (ha még nincs meg). Ha a mappa nem üres, előbb nézd meg, mi van benne, és semmit ne írj felül. PowerShellben:
 
 ```powershell
+Set-Location F:\ApexUnreal
 git clone https://github.com/HenrikFaul/Apex.git RegiForras
 git -C RegiForras remote set-url --push origin LETILTVA
 git -C RegiForras archive --format=zip -o F:\ApexUnreal\plans.zip origin/claude/apex-audit-sprint-plans plans
-Expand-Archive plans.zip -DestinationPath . ; Remove-Item plans.zip
+Expand-Archive plans.zip -DestinationPath .
 Copy-Item plans\ue5\START\CLAUDE.md CLAUDE.md
+New-Item -ItemType Directory -Force Jatek, Eszkozok, Mesterfajlok, Kepek, Referencia
 git init
 ```
 
-A `.gitignore`-ba kerül: `RegiForras/`, `Referencia/`, `Kepek/`, `Mesterfajlok/`, `Jatek/Binaries/`, `Jatek/Intermediate/`, `Jatek/Saved/`, `Jatek/DerivedDataCache/`. Ha a `Referencia\` üres, kérd el a tulajtól a képcsomagot.
+A letöltés után az itteni `CLAUDE.md` az irányadó példány. A `.gitignore`-ba kerül: `plans.zip`, `RegiForras/`, `Referencia/`, `Kepek/`, `Mesterfajlok/`, `Jatek/Binaries/`, `Jatek/Intermediate/`, `Jatek/Saved/`, `Jatek/DerivedDataCache/`. A `Content` csak Git LFS-sel kerülhet a helyi tárba; amíg nincs LFS, maradjon ki. Ha a `Referencia\` üres, kérd el a tulajtól a képcsomagot.
 
 **1. Felmérés, csak olvasással.** Eredmény: `Eszkozok\environment.json` és öt mondat a tulajnak.
 
@@ -83,9 +85,10 @@ A `.gitignore`-ba kerül: `RegiForras/`, `Referencia/`, `Kepek/`, `Mesterfajlok/
 - Videokártya és illesztőprogram, memória, szabad hely az `F:`-en (legalább 150 GB kell), Blender, Git LFS.
 - Mi van már az `F:`-en (régi projekt, letöltött csomagok): csak listázd.
 
-**2. Új projekt.** Üres C++ projekt a `Jatek\` alatt, a telepített motorverzióhoz. Fordítás:
+**2. Új projekt.** Üres C++ projekt a `Jatek\` alatt, a telepített motor üres C++ sablonjából (`Templates\TP_Blank`), `ApexUnreal` néven. Fordítás:
 
 ```powershell
+$UE = (Get-ItemProperty 'HKLM:\SOFTWARE\EpicGames\Unreal Engine\5.9').InstalledDirectory   # vagy az 1. lépésben talált hely
 & "$UE\Engine\Build\BatchFiles\Build.bat" ApexUnrealEditor Win64 Development -Project="F:\ApexUnreal\Jatek\ApexUnreal.uproject" -WaitMutex
 ```
 
