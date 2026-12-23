@@ -1,5 +1,14 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-23 — Kármentés 8: saját versenymezőny, szingapúri szálloda, miami kikötő
+- Az ellenfelek a tulaj három saját autómodelljével indulnak, 11 kitalált csapat festésében, rajtszámmal (`lib/mezony.js`). A Formula–1 és a NASCAR marad a maga autóinál.
+- Az alapautó a VELTRA R a csapatfestéssel; a három saját autó a garázsban, a GT3 fül elején választható.
+- A mezőny könnyebb: a távoli autó 13 ezer háromszög a korábbi 45–90 ezer helyett, a két legközelebbi ellenfél részletes modellt kap.
+- Szingapúr: háromtornyos szálloda égi parkkal a rajtegyenes végében; a fénycsóvák széle lágy (`lib/latvany.js`).
+- Miami: szabad kilátás a kikötőre, fehér jachtok; a stadion, amely eddig a kikötőben állt, máshová került.
+- Budapest, Monaco: a háttérben is kőpaloták állnak a szürke dobozházak helyén.
+- Új rajtkapu minden pályán, betonfalak a természeti pályák szűk kanyarjainál.
+
 ## 2026-12-23 — Kármentés 7: a tulaj saját modelljei, Budapest, élő városok
 - Új pálya: Budapest, Duna-part. Paloták, kandeláberek, díszkorlát, őszi platánok, a túlparton kupolás palota és függőhíd, a házsor fölött a Henris-torony.
 - A közös modellcsomag (`claude/web-modellek`) beépítve (`lib/modell.js`, `assets/props/uj`): új Henris-torony minden pályán; paloták és kandeláberek Monacóban, Bakuban;
