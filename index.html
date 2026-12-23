@@ -1835,6 +1835,7 @@ import {OutputPass} from "three/addons/postprocessing/OutputPass.js";
 import {ShaderPass} from "three/addons/postprocessing/ShaderPass.js";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 import {MeshoptDecoder} from "three/addons/libs/meshopt_decoder.module.js";
+import {createCockpit} from "./lib/cockpit.js";
 import {mergeGeometries} from "three/addons/utils/BufferGeometryUtils.js";
 /* APEX polished60 / 07 — tömeg / lelátó (a polished/19-crowd továbbfejlesztése)
    Drop-in csere a grandstandCine() + addCrowdPersons() + merev zászlók helyett.
@@ -5427,7 +5428,7 @@ const MOTION_CAM = [
   { scale: 0.95, centerY: 0.52, maskIn: 0.26, maskOut: 0.66 },
   { scale: 0.85, centerY: 0.52, maskIn: 0.32, maskOut: 0.74 },
 ];
-const MOTION_TAPS = { high: 12, medium: 10, auto: 8, low: 0 };
+const MOTION_TAPS = { high: 12, medium: 10, auto: 8, low: 6 };
 
 function motionClamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
 function motionSmooth(t) { t = motionClamp(t, 0, 1); return t * t * (3 - 2 * t); }
@@ -41540,8 +41541,8 @@ function updateCamera(dtRaw){
     camYaw+=angDiff(targetYaw,camYaw)*
       dampF(P0STEER?5.2-speed01*1.2:3.4-speed01*1.3,dt); // P0: tau ~190-250 ms
     const _r10s=_ref10StartCam(); /* REF10-START sweep envelope */
-    const dist=(_m30.dist!==null?_m30.dist:5.6+speed01*1.6)+_r10s[0];
-    const height=(_m30.height!==null?_m30.height:1.86-speed01*.34)+THREE.MathUtils.clamp(accelSm*.0012,-.10,.12)+_r10s[1];
+    const dist=((cfg.car==="formula"?4.75:4.35)+speed01*.95)+_r10s[0];
+    const height=(1.62-speed01*.14)+THREE.MathUtils.clamp(accelSm*.0012,-.10,.12)+_r10s[1];
     const latOff=THREE.MathUtils.clamp(-latGS*.28,-.8,.8)+_r10s[2];         // kamera a kanyar külső ívén marad
     // APEX-CAM16: lookback íven fordul (nem az autón át), chase kritikusan
     // csillapított rugó sebesség-előrecsatolással. ?cam16=off: azonnali vágás + régi lerp.
@@ -41617,7 +41618,7 @@ function updateCamera(dtRaw){
       camera.position.y+=Math.sin(raceT*13.7)*shakeAmp+Math.sin(raceT*23.3+1.3)*shakeAmp*.45;
       camera.position.x+=Math.sin(raceT*11.3+1.7)*shakeAmp*.6;
     }
-    camera.position.y=Math.max(camera.position.y,p.pos.y+1.6,sampleAt(p.progress-8,P0PERF?_smCam:undefined).pos.y+1.55 /* APEX-P0PERF */);
+    camera.position.y=Math.max(camera.position.y,p.pos.y+1.36,sampleAt(p.progress-5,P0PERF?_smCam:undefined).pos.y+1.32 /* APEX-P0PERF */);
     { // a kamera oldalirányban is a pálya falain belül marad
       const _ci=nearestIdx(camera.position,p.idx),_cs=sides[_ci],
         _lim=ROAD_W/2+p0id(currentTrack).wall-.7,
@@ -41625,11 +41626,11 @@ function updateCamera(dtRaw){
         _over=Math.abs(_lat)-_lim;
       if(_over>0){const _k=Math.sign(_lat)*_over;camera.position.x-=_cs.x*_k;camera.position.z-=_cs.z*_k;}
     }
-    const lookAhead=_m30.lookAhead!==null?_m30.lookAhead:8.5+speed01*7,lookLat=THREE.MathUtils.clamp(latGS*.45,-1.25,1.25); // apex felé néz
+    const lookAhead=8.5+speed01*3,lookLat=THREE.MathUtils.clamp(latGS*.45,-1.25,1.25); // apex felé néz
     camera.lookAt(p.pos.x+fwd.x*lookAhead*back+right.x*lookLat,
-                  p.pos.y+.95+THREE.MathUtils.clamp(accelSm*.001,-.08,.08),
+                  p.pos.y+.42+THREE.MathUtils.clamp(accelSm*.001,-.08,.08),
                   p.pos.z+fwd.z*lookAhead*back+right.z*lookLat);
-    targetFov=_m30.fov!==null?_m30.fov:61+speed01*16.5; /* APEX-P0NEXT2 */
+    targetFov=57+speed01*11; /* APEX-P0NEXT2 */
   }else{
     const _wetCk=camMode===1&&cfg.weather==="rain"&&!(typeof location!=="undefined"&&/[?&]nowetcockpit=1/.test(location.search));const _f1Ck=cfg.car==="formula";
     /* APEX-COCKPIT-P0: szemmagasság osztály szerint, nyers GLB pont helyett */
@@ -41660,7 +41661,7 @@ function updateCamera(dtRaw){
     const _rightCk=camMode===1&&!_GT30_OFF?new THREE.Vector3(Math.cos(_headCk),0,-Math.sin(_headCk)):right;
     const look=(P0PERF?_cLook.copy(world):world.clone()).addScaledVector(_fwdCk,42).addScaledVector(_rightCk,camMode===1?THREE.MathUtils.clamp(_latCk*.45,-1.3,1.3):0);
     look.y=_CKP0_OFF?p.pos.y+.6+(camMode===1&&cfg.weather==="night"?.88:0)+(_wetCk?(_f1Ck?.26:.37):0)
-      :world.y-1.20+THREE.MathUtils.clamp(_accCk*.0007,-.05,.03); /* APEX-GT30 -1.6deg lenezes */
+      :world.y-(camMode===1?6.9:1.20)+THREE.MathUtils.clamp(_accCk*.0007,-.05,.03); /* APEX-GT30 -1.6deg lenezes */
     if(_REF10DRIVE&&camMode===1&&!_GT30_OFF&&!_CKP0_OFF){try{look.y+=.5*THREE.MathUtils.clamp(sampleAt(p.progress+42).pos.y-p.pos.y,-3.6,3.6);}catch(_){}} /* APEX-REF10DRIVE lejtes-elorecsatolas */
     camera.lookAt(look);
     if(camMode===1&&!_GT30_OFF){const _hr=THREE.MathUtils.clamp((p._visRoll||0)*.35+(p.bank||0)*.20,-.105,.105),_hp=THREE.MathUtils.clamp((p._visPitch||0)*.35,-.035,.035);_gt30.roll+=(_hr-_gt30.roll)*dampF(7,dt);_gt30.pitch+=(_hp-_gt30.pitch)*dampF(7,dt);camera.rotateZ(_gt30.roll);camera.rotateX(_gt30.pitch);window.__apexHorizon.roll=_gt30.roll;window.__apexHorizon.pitch=_gt30.pitch;} /* APEX-UE5NEXT horizon */
@@ -41669,7 +41670,7 @@ function updateCamera(dtRaw){
       _cam16ApplyShake(_rightCk,_fwdCk);
       _cam16Shake.x=_sx;_cam16Shake.y=_sy;_cam16Shake.z=_sz;_cam16Shake.pitch=_sp;_cam16Shake.yaw=_sw;_cam16Shake.roll=_sr;
     }else _cam16ApplyShake(right,fwd); /* APEX-GT30 shake cockpitban 22% */
-    targetFov=camMode===1&&!_CKP0_OFF?(_f1Ck?71:68)+speed01*6 /* APEX-GT30 */
+    targetFov=camMode===1&&!_CKP0_OFF?62+speed01*5 /* APEX-GT30 */
       :_wetCk?(_f1Ck?69+speed01*10:65+speed01*9):(camMode===1?67:camMode===2?64:65)+speed01*(camMode===1?10.5:12); /* APEX-COCKPIT-P0 */
     blurScale=camMode===1?.8:camMode===2?.95:.85;
   }
@@ -41734,161 +41735,10 @@ function updateCamera(dtRaw){
    vista-override stale állapot sem tudja eltüntetni.
    ============================================================ */
 const _P0COCK_OFF = /[?&]nop0cock=1/.test(location.search);
-const _p0cock = { rig: null, kind: null, steer: null, dashCtx: null,
-  dashTex: null, lastDash: 0, stripped: 0, ticks: 0, errors: 0,
+const _p0cock = { rig: null, ck: null, kind: null, hidden: new Set(), lastDash: 0, stripped: 0, ticks: 0, errors: 0,
   strippedFor: new WeakSet() };
 window.__apexP0Cockpit = { enabled: !_P0COCK_OFF, rigVisible: false,
   kind: null, attached: false, strippedMats: 0, ticks: 0, errors: 0 };
-const _P0COCK_EYE = { formula: [0, 1.06, .12], hyper: [0, 1.12, .24],
-  gt3: [0, 1.16, .16], nascar: [0, 1.18, .20], street: [0, 1.16, .18] };
-const _P0COCK_CLIPZ = { formula: -.10, hyper: -.30, gt3: -.34,
-  nascar: -.34, street: -.30 };
-
-function _p0cockBuild(kind) {
-  const eye = (typeof _CK_EYE !== "undefined" && _CK_EYE[kind]) ||
-    _P0COCK_EYE[kind] || _P0COCK_EYE.gt3;
-  const ey = eye[1], ez = eye[2];
-  const formula = kind === "formula";
-  const hyper = kind === "hyper";
-  const accent = (typeof player !== "undefined" && player && player.color) ||
-    0xff2a1a;
-  const dark = new THREE.MeshStandardMaterial({ color: 0x14171c,
-    roughness: .82, metalness: .15, envMapIntensity: .5 });
-  const carbon = new THREE.MeshStandardMaterial({ color: 0x1d2126,
-    roughness: .45, metalness: .45, envMapIntensity: .8 });
-  const pad = new THREE.MeshStandardMaterial({ color: 0x232830,
-    roughness: .95, metalness: 0, envMapIntensity: .35 });
-  const paint = new THREE.MeshStandardMaterial({ color: accent,
-    roughness: .34, metalness: .1, envMapIntensity: 1.1 });
-  const mirrorGlass = new THREE.MeshBasicMaterial({ color: 0x9fc4d8, side: THREE.DoubleSide }); /* APEX-P0COCK7 */
-  const glove = new THREE.MeshStandardMaterial({ color: 0x15171c,
-    roughness: .92, metalness: 0 });
-  const rig = new THREE.Group();
-  rig.name = "p0cockRig";
-  const add = (parent, mesh, x, y, z, rx, ry, rz) => {
-    mesh.position.set(x || 0, y || 0, z || 0);
-    mesh.rotation.set(rx || 0, ry || 0, rz || 0);
-    mesh.castShadow = false; mesh.receiveShadow = false;
-    mesh.frustumCulled = false; mesh.renderOrder = 10;
-    parent.add(mesh); return mesh;
-  };
-  const bx = (parent, w, h, d, mat, x, y, z, rx, ry, rz) =>
-    add(parent, new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat),
-      x, y, z, rx, ry, rz);
-  const cy = (parent, r, len, mat, x, y, z, rx, ry, rz) =>
-    add(parent, new THREE.Mesh(
-      new THREE.CylinderGeometry(r, r, len, 14), mat), x, y, z, rx, ry, rz);
-
-  /* --- kormány kézzel + élő dash (minden osztály) --- */
-  const steer = new THREE.Group();
-  steer.position.set(0, ey - .24, ez - .62);
-  steer.rotation.x = -.42;
-  rig.add(steer);
-  add(steer, new THREE.Mesh(new THREE.TorusGeometry(.19, .032, 10, 30),
-    dark), 0, 0, 0);
-  bx(steer, .35, .055, .045, carbon, 0, 0, .012);
-  bx(steer, .05, .30, .04, carbon, 0, -.10, .01);
-  bx(steer, .028, .052, .064, paint, 0, .19, 0); /* 12 órás jel */
-  const dc = document.createElement("canvas");
-  dc.width = 256; dc.height = 128;
-  _p0cock.dashCtx = dc.getContext("2d");
-  _p0cock.dashTex = new THREE.CanvasTexture(dc);
-  _p0cock.dashTex.colorSpace = THREE.SRGBColorSpace;
-  const dash = add(steer, new THREE.Mesh(new THREE.PlaneGeometry(.26, .13),
-    new THREE.MeshBasicMaterial({ map: _p0cock.dashTex })), 0, .02, .045);
-  dash.renderOrder = 11;
-  for (const sd of [-1, 1]) {
-    const hand = add(steer, new THREE.Mesh(
-      new THREE.SphereGeometry(.062, 20, 14), glove), sd * .185, -.01, .04);
-    hand.scale.set(.95, .68, 1.3);
-    cy(steer, .052, .17, pad, sd * .21, -.10, .14, .9, 0, sd * .35);
-    const dial = cy(steer, .026, .022, new THREE.MeshStandardMaterial({
-      color: 0x1a1e24, roughness: .4, metalness: .6,
-      emissive: sd < 0 ? 0xff3b1f : 0x37c8e0, emissiveIntensity: .8 }),
-      sd * .105, -.085, .04, Math.PI / 2, 0, 0);
-    dial.renderOrder = 11;
-  }
-  _p0cock.steer = steer;
-
-  if (formula) {
-    /* --- halo + középoszlop + orr + tükrök + cockpit-perem --- */
-    add(rig, new THREE.Mesh(
-      new THREE.TorusGeometry(.44, .034, 12, 32, Math.PI), carbon),
-      0, ey + .07, ez - .40, Math.PI / 2, 0, Math.PI);
-    cy(rig, .032, .46, carbon, 0, ey - .12, ez - .84, .5, 0, 0);
-    bx(rig, .09, .05, .16, paint, 0, ey + .07, ez - .84);
-    bx(rig, .34, .10, 1.55, paint, 0, ey - .48, ez - 1.60, .06, 0, 0);
-    bx(rig, .12, .11, 1.55, carbon, 0, ey - .47, ez - 1.60, .06, 0, 0);
-    for (const sd of [-1, 1]) {
-      bx(rig, .20, .13, .04, carbon, sd * .62, ey - .06, ez - .58, 0, sd * .45, 0);
-      add(rig, new THREE.Mesh(new THREE.PlaneGeometry(.17, .10),
-        mirrorGlass), sd * .62, ey - .06, ez - .555, 0, sd * .45, 0);
-      cy(rig, .013, .30, carbon, sd * .47, ey - .08, ez - .55, 0, 0, sd * 1.35);
-      bx(rig, .09, .07, 1.0, pad, sd * .40, ey - .22, ez - .42, 0, 0, sd * -.1);
-      bx(rig, .10, .30, .34, pad, sd * .36, ey - .06, ez + .18, 0, sd * .15, sd * -.12);
-    }
-  } else {
-    /* --- zárt autó: dash, A-oszlop, tetőkeret, tükrök, motorháztető --- */
-    const px = hyper ? .62 : .70;          /* A-oszlop x */
-    const roofY = ey + (hyper ? .22 : .26);
-    bx(rig, 1.55, .16, .40, carbon, 0, ey - .46, ez - 1.25, .3, 0, 0);
-    bx(rig, 1.55, .04, .28, dark, 0, ey - .36, ez - 1.30, .3, 0, 0);
-    bx(rig, .5, .34, .7, dark, 0, ey - .62, ez - .55, .1, 0, 0);
-    for (const sd of [-1, 1]) {
-      cy(rig, .030, 1.25, pad, sd * px, ey - .08, ez - 1.05, .62, 0, sd * .16);
-      bx(rig, .08, .10, 1.25, dark, sd * .82, ey - .38, ez - .35);
-      bx(rig, .21, .14, .045, carbon, sd * .92, ey - .22, ez - .88, 0, sd * .5, 0);
-      add(rig, new THREE.Mesh(new THREE.PlaneGeometry(.18, .11),
-        mirrorGlass), sd * .92, ey - .22, ez - .855, 0, sd * .5, 0);
-      cy(rig, .014, .34, carbon, sd * .79, ey - .18, ez - .88, 0, 0, sd * 1.25);
-    }
-    bx(rig, px * 2 + .12, .06, .16, dark, 0, roofY + .10, ez - 1.05, -.18, 0, 0);
-    bx(rig, .44, .12, .03, dark, 0, ey + .24, ez - 1.15);
-    add(rig, new THREE.Mesh(new THREE.PlaneGeometry(.48, .12),
-      mirrorGlass), 0, ey + .24, ez - 1.13);
-    const hoodW = hyper ? 1.2 : (kind === "nascar" ? 1.55 : 1.45);
-    bx(rig, hoodW, .06, 1.65, paint, 0, ey - .55, ez - 2.05, .10, 0, 0);
-    bx(rig, .30, .065, 1.65, carbon, 0, ey - .545, ez - 2.05, .10, 0, 0);
-  }
-  rig.visible = false;
-  return rig;
-}
-
-function _p0cockDash() {
-  const now = performance.now();
-  if (now - _p0cock.lastDash < 100 || !_p0cock.dashCtx) return;
-  _p0cock.lastDash = now;
-  const x = _p0cock.dashCtx, p = player || {};
-  x.fillStyle = "#0a0e14"; x.fillRect(0, 0, 256, 128);
-  x.fillStyle = "#37e08b";
-  x.fillRect(8, 8, 240 * Math.min(1, Math.max(0, p.rpm || 0)), 14);
-  x.fillStyle = "#ffffff"; x.font = "900 52px Arial"; x.textAlign = "center";
-  x.fillText(String(p.gear === -1 ? "R" : (p.gear || 1)), 58, 88);
-  x.font = "900 44px Arial"; x.textAlign = "right";
-  x.fillText(String(Math.round(Math.abs(p.kmh || 0))), 205, 88);
-  x.font = "700 18px Arial"; x.fillStyle = "#9fd8ff";
-  x.fillText("km/h", 248, 88);
-  x.font = "900 20px Arial"; x.textAlign = "left";
-  x.fillStyle = p.drs ? "#37c8e0" : "#3a4552";
-  x.fillText("DRS", 10, 118);
-  x.fillStyle = "#ffb400";
-  x.fillText("P" + (p.position || "-"), 200, 118);
-  if (_p0cock.dashTex) _p0cock.dashTex.needsUpdate = true;
-}
-
-function _p0cockStripClipping(root) {
-  if (!root || _p0cock.strippedFor.has(root)) return;
-  _p0cock.strippedFor.add(root);
-  root.traverse(o => {
-    if (!o.isMesh || !o.material) return;
-    const ms = Array.isArray(o.material) ? o.material : [o.material];
-    for (const m of ms) if (m && m.clippingPlanes) {
-      m.clippingPlanes = null; m.needsUpdate = true;
-      _p0cock.stripped++;
-    }
-  });
-}
-
 function _p0cockTick() {
   if (_P0COCK_OFF) return;
   _p0cock.ticks++;
@@ -41922,7 +41772,10 @@ function _p0cockTick() {
   if (!_p0cock.rig || _p0cock.kind !== kind) {
     if (_p0cock.rig && _p0cock.rig.parent)
       _p0cock.rig.parent.remove(_p0cock.rig);
-    _p0cock.rig = _p0cockBuild(kind);
+    if (_p0cock.ck) _p0cock.ck.dispose();
+    _p0cock.ck = createCockpit({ kind, accent: player.color || 0xe23a1e, mirrorTexture: _n11Mirror.rt && _n11Mirror.rt.texture });
+    _p0cock.rig = _p0cock.ck.rig;
+    _p0cock.rig.position.set(..._ckEye(kind, false));
     _p0cock.kind = kind;
   }
   if (_p0cock.rig.parent !== grp) grp.add(_p0cock.rig);
@@ -41930,54 +41783,17 @@ function _p0cockTick() {
   const show = camMode === 1 && !override;
   _p0cock.rig.visible = show;
   S.rigVisible = show;
+  /* belülről csak a saját fülke látszik: a külső karosszéria (fény kivételével) rejtve marad */
   if (show) {
-    /* régi overlay: láthatóság + clipping-mentesítés (önjavítás) */
-    if (player.visual.cockpit) { /* APEX-P0COCK4: rig helyettesiti a regi overlayt */
-      player.visual.cockpit.visible = false;
-    }
-    if (player.visual.steerWheel) {
-      player.visual.steerWheel.visible = false;
-    }
-    if (player.visual.cabin) player.visual.cabin.forEach(c => c.visible = false);
-    if (player.visual.helmet) player.visual.helmet.visible = false;
-    if (grp.userData && grp.userData._cemCabin) grp.userData._cemCabin.visible = false;
-    /* APEX-P0COCK5: mobil merge-bake cockpit/steer mesh takarta a kilatast */
-    grp.traverse(o => { if (o.name === "cockpitMerged" ||
-      o.name === "steerLitBaked" || o.name === "steerGlowBaked" ||
-      o.name === "steerBtnBaked" || o.name === "cabinMerged6")
-      o.visible = false; });
-    if (_p0cock.steer)
-      _p0cock.steer.rotation.z = -((player.steer || 0) * 1.15);
-    _p0cockDash();
-    if (camera && Math.abs(camera.near - .12) > .001) {
-      camera.near = .12; camera.updateProjectionMatrix();
-    }
+    for (const c of grp.children) if (c !== _p0cock.rig && !c.isLight && c.visible) { c.visible = false; _p0cock.hidden.add(c); }
+    const now = performance.now();
+    _p0cock.ck.update({ now, dt: Math.min(.1, (now - _p0cock.lastDash) / 1000), steerAngle: player.steer || 0, rpm: player.rpm || 0,
+      gear: player.gear, kmh: player.kmh || 0, position: player.position, rain: cfg.weather === "rain", night: cfg.weather === "night" });
+    _p0cock.lastDash = now;
+  } else if (_p0cock.hidden.size) {
+    _p0cock.hidden.forEach(c => { c.visible = true; }); _p0cock.hidden.clear();
   }
-  /* clipping sík: csak cockpitban és csak GLB karosszériára;
-     vista/replay/photo alatt kikapcsolva, hogy ne vágja az autót */
-  if (typeof _ckPlane !== "undefined") {
-    if (show && !(typeof _CKP0_OFF !== "undefined" && _CKP0_OFF)) { /* APEX-P0COCK6 builtin is */
-      if (!_p0cock.clipDone) _p0cock.clipDone = new WeakSet();
-      if (!_p0cock.clipDone.has(grp)) { _p0cock.clipDone.add(grp);
-        const _cm = new Map();
-        grp.traverse(o => { if (!o.isMesh || !o.material) return;
-          let n = o, inRig = false;
-          while (n) { if (n.name === "p0cockRig") { inRig = true; break; } n = n.parent; }
-          if (inRig) return;
-          const conv = m => { if (!m) return m;
-            if (!_cm.has(m)) { const c = m.clone();
-              c.clippingPlanes = [_ckPlane]; c.clipShadows = true; _cm.set(m, c); }
-            return _cm.get(m); };
-          o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material); });
-      }
-      const cz = _P0COCK_CLIPZ[kind] != null ? _P0COCK_CLIPZ[kind] : -.34;
-      const h = player.heading || 0;
-      _ckPlane.normal.set(-Math.sin(h), 0, -Math.cos(h));
-      const px = player.pos.x + Math.sin(h) * cz;
-      const pz = player.pos.z + Math.cos(h) * cz;
-      _ckPlane.constant = -(_ckPlane.normal.x * px + _ckPlane.normal.z * pz);
-    } else _ckPlane.constant = 1e6;
-  }
+  _ckPlane.constant = 1e6;
 }
 
 if (!_P0COCK_OFF) {
@@ -44427,7 +44243,7 @@ document.addEventListener("visibilitychange",()=>{
   else{clock.getDelta();window.__apexFrameAcc=0;scheduleAnimate();}
 });
 /* APEX-NEXT11WALL elo tukor (render target hatrakamera, csak cockpit) */
-const _n11Mirror={rt:null,cam:null,mat:null,frame:0,meshes:null,owner:null};
+const _n11Mirror={rt:null,cam:null,frame:0,owner:null};
 window.__apexMirror={ready:true,enabled:_n11wPart("mirror"),renders:0,skipped:0,
   missing:0,errors:0,lastMs:0,maxMs:0,draws:0,texW:0,texH:0,lastError:null,
   snapshot(){return{ready:this.ready,enabled:this.enabled,renders:this.renders,
@@ -44440,23 +44256,14 @@ function apexMirror11Tick(){
   const low=IS_MOBILE||cfg.quality==="low";
   if((++_n11Mirror.frame)%(low?4:2)){S.skipped++;return;}
   try{
-    const ck=player.visual.cockpit;if(!ck){S.missing++;return;}
-    if(_n11Mirror.owner!==ck){_n11Mirror.owner=ck;_n11Mirror.meshes=[];
-      ck.traverse(o=>{if(o.isMesh&&/^apexMirror/.test(o.name||""))
-        _n11Mirror.meshes.push(o);});}
-    if(!_n11Mirror.meshes.length){S.missing++;return;}
+    const ck=_p0cock.ck;if(!ck){S.missing++;return;}
     if(!_n11Mirror.rt){
-      const w=low?256:512,h=low?64:128;
+      const w=low?512:1024,h=low?128:256;
       _n11Mirror.rt=new THREE.WebGLRenderTarget(w,h,{depthBuffer:true});
-      _n11Mirror.rt.texture.wrapS=THREE.RepeatWrapping;
-      _n11Mirror.rt.texture.repeat.x=-1; /* tukorforditas */
       _n11Mirror.rt.texture.colorSpace=THREE.SRGBColorSpace;
       S.texW=w;S.texH=h;
-      _n11Mirror.mat=new THREE.MeshBasicMaterial(
-        {map:_n11Mirror.rt.texture,toneMapped:false});
-      _n11Mirror.cam=new THREE.PerspectiveCamera(58,4,.1,180);}
-    for(const m of _n11Mirror.meshes)
-      if(m.material!==_n11Mirror.mat)m.material=_n11Mirror.mat;
+      _n11Mirror.cam=new THREE.PerspectiveCamera(30,4,.1,320);}
+    if(_n11Mirror.owner!==ck){_n11Mirror.owner=ck;ck.setMirror(_n11Mirror.rt.texture);}
     const p=player,
       fwd=new THREE.Vector3(-Math.sin(p.heading),0,-Math.cos(p.heading)),
       cam=_n11Mirror.cam;
