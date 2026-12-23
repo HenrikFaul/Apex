@@ -1,5 +1,16 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-23 — Kármentés 4: irányíthatóság és látvány
+- Irányítás: finomabb billentyűs kormányzás, kiszámíthatóbb tapadás, közelebbi külső kamera.
+- Új belső nézet (`lib/cockpit.js`): Formula halóval és forgó kerekekkel, zárt autó műszerfallal,
+  élő tükrökkel, esőben ablaktörlővel és vízcseppekkel.
+- Fotózott égbolt, aszfalt, fű, fák, szikla és hegylánc minden pályán (Poly Haven, CC0).
+- Festett kifutók a városi pályákon, kopott rázókövek, hosszú fénycsíkok a vizes úton,
+  mozgáselmosás alapbeállításon.
+- Monaco: nyitott kilátás a kikötőre és a tengerre.
+- Javítva: víz, domb vagy lelátó az úton; háttal álló lelátók és féktáblák; tükörírásos cégtáblák;
+  nem a kiválasztott autó indult; esőben kiégetett autók.
+
 ## 2026-12-23 — Kármentés 3: autók, eltűnő verseny, színek, házak, hang
 - A kerékleválasztás a tömörített modelleknél rossz méretet olvasott: sok autó láthatatlan vagy
   szétesett volt. Javítva; a 27 menthetetlen modell kikerült a választékból.
