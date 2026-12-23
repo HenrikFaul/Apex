@@ -1,5 +1,15 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-23 — Kármentés 2: lag, lefagyás, rajt, hang, autóválasztó
+- Alapbeállítás a takarékos pályaépítés: Szingapúr 5015 → kb. 200-320 rajzolás és
+  10,4 → 0,9 millió háromszög képkockánként; asztali gépen nincs 30 fps korlát.
+- Autómodell feldolgozása verseny közben soha nem fut; 5-féle ellenfél-modell a memóriában
+  (eddig 14 + 4 részletes), textúraplafon; a shaderek a háttérben fordulnak.
+- A rajtot töltőképernyő takarja, amíg a pálya ki nem rajzolódott (fekete / víz alatti kép).
+- Új hegyek (mountainRange) a kúpok helyett; az autó alatti piros sáv megszűnt.
+- Új motorhang (gyújtásonként felépített, osztályonként eltérő) és saját zene (N / szünet menü).
+- Autóválasztó: Formula 1, GT3, Hypercar, NASCAR, utcai sportautók.
+
 ## 2026-12-23 — Kármentés a webes játékon
 - Indulás: a rajt legfeljebb 4 s-ot vár az autómodellekre, a többi menet közben cserélődik be;
   a 3-2-1 csak kész kép után indul.
