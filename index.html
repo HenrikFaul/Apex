@@ -34038,7 +34038,7 @@ function makeNitroFx(tips,isPlayer){
       for(const d of discs){d.material.opacity=.25+.65*Math.max(fx.on,fx.heat*.8);
         d.material.color.setRGB(.2+fx.heat*.9*(1-fx.on),
           .45-fx.heat*.15*(1-fx.on),1.6-fx.heat*1.1*(1-fx.on));}
-      if(light)light.intensity=30*fx.on+8*fx.heat;
+      if(light)light.intensity=3*fx.on+.8*fx.heat; /* 30-nál minden fokozatváltás kifehérítette az autót */
     }};
   return fx;
 }
@@ -45030,7 +45030,7 @@ body #ref10-start-plate .t{font-size:24px}
   body #hud .flags{flex-wrap:nowrap;font-size:11px}
   body #hud .flag{white-space:nowrap}
   body #hud #banner{top:88px}
-  body #hud #radio{right:14px;top:172px;width:236px}
+  body #hud #radio{right:14px;top:216px;width:236px}
   body #hud #radio.show ~ #minimap{top:14px}
   body #ref10-start-plate{top:96px!important}
 }
