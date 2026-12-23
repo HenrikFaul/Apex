@@ -1,5 +1,14 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-23 — Kármentés 5: valódi modellek, 31 különböző pálya
+- Új, saját készítésű modellek a dobozok helyett: nézők, lelátók, boxépületek, tornyok, sátrak, lakóautók,
+  parkoló autók, gumifalak, házak, jachtok, óriáskerék, lámpák (`lib/props.js`, `assets/props`, `scripts/props`).
+- Minden pálya saját arculatot kapott: égbolt, fény, talaj, fák, hegyek, színek, házak, lelátók (`lib/looks.js`).
+- Bahrein, Katar, Interlagos, Sanghaj, Mexikóváros, Melbourne már nem felhőkarcolós utcai pályának épül.
+- Folytonos szalagkorlát; tagolt városi homlokzatok; lebegő ablakok és neonoszlopok helyett valódi tornyok.
+- Selymesebb autófény: eltűnt a hullámos krómhatás. Hungaroring: a kartondoboz-városkép törölve.
+- Terv, mezőleírás, mérések és hiányok: `docs/KARMENTES_5_TERV.md`.
+
 ## 2026-12-23 — Kármentés 4: irányíthatóság és látvány
 - Irányítás: finomabb billentyűs kormányzás, kiszámíthatóbb tapadás, közelebbi külső kamera.
 - Új belső nézet (`lib/cockpit.js`): Formula halóval és forgó kerekekkel, zárt autó műszerfallal,

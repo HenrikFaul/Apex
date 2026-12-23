@@ -172,3 +172,15 @@ A játék Kreditek képernyője modellenként mutatja a szerzőt és licencet.
 ## Hangok (2026-12-23)
 - `assets/audio/apex-theme.mp3` és `assets/audio/engine-*.wav`: a tulajdonos saját Suno-fiókjában
   generált zene és motorhangok; a motorhangokból kivágott, hangolt, kevert hurkok készültek.
+
+## Kármentés 5 – kellékek, házak, nézők, égbolt, talaj (2026-12-23)
+- `assets/props/*`, `assets/tex/trees2.webp`: saját modellek és renderek, a `scripts/props/` szkriptjeivel (Blender);
+  felületképeik a Poly Haven gyűjteményéből (CC0, polyhaven.com).
+- `assets/tex/sky-*.webp` (Poly Haven, CC0): syferfontein_18d_clear_puresky, table_mountain_1_puresky,
+  kloofendal_28d_misty_puresky, qwantani_late_afternoon_puresky, kloppenheim_06_puresky, qwantani_dusk_2_puresky,
+  belfast_sunset_puresky, qwantani_night_puresky.
+- `assets/tex/gnd-*.webp`, `stone-wall.webp` (Poly Haven, CC0): sand_01, withered_grass, forrest_ground_01,
+  large_sandstone_blocks_01.
+- Nézők (`assets/props/crowd.webp`): MakeHuman alaptestről és ruhákról készült képek. A felhasznált npm-csomag
+  metaadata AGPL3-at ír, a MakeHuman jogtulajdonosai az alaptestet és a rendszer-kellékeket később CC0 alatt adták ki.
+  A játékba csak a kész kép kerül, modell nem.
