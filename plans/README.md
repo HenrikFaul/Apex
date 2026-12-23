@@ -1,25 +1,31 @@
-# APEX Motorsport — audit és sprintterv
+# APEX Motorsport – audit és tervek
 
-> **Állapot: készülőben.** Ez a könyvtár kizárólag tervdokumentumokat tartalmaz. A játék kódját (`index.html`, `lib/`, `ue5/`, `godot/`, `android/`) ez az ág nem módosítja.
->
-> Auditált commit: `901104b` (`main`, 2026-12-22).
+**Itt kezdd:** a fejlesztés 2026-12-23-tól Unreal Engine 5.9-ben folyik, a tulaj windowsos gépén, új könyvtárban (`F:\ApexUnreal`). A belépési pont az [`ue5/START/CLAUDE.md`](ue5/START/CLAUDE.md).
 
-## Mi lesz itt
+## Indítás a windowsos gépen
 
-| Fájl / könyvtár | Tartalom | Állapot |
+1. Hozd létre az `F:\ApexUnreal` mappát, és indíts benne egy Claude-munkamenetet: a Claude Desktop alkalmazásból, vagy PowerShellben, ebben a mappában a `claude remote-control` paranccsal (ez a telefonos Claude Code alkalmazásban is megjelenik).
+2. Másold be ezt az üzenetet:
+
+   > Ebben az üres mappában (`F:\ApexUnreal`) új Unreal Engine 5.9 projektet kezdünk. Klónozd a https://github.com/HenrikFaul/Apex repót a `RegiForras` almappába, és olvasd el a `claude/apex-audit-sprint-plans` ágán a `plans/ue5/START/CLAUDE.md` fájlt: ez a fő vezérlőfájl. Hajtsd végre a 4. pontját (Az első nap), az elejétől. A régi projekthez ne nyúlj.
+
+3. A referenciaképek csomagját bontsd ki az `F:\ApexUnreal\Referencia` mappába. A képek nem kerülnek a repóba, mert az nyilvános.
+
+## Tartalom
+
+Ez a könyvtár csak terveket és kiinduló adatot tartalmaz; a játék kódját ez az ág nem módosítja. Auditált commit: `901104b`.
+
+| Fájl vagy könyvtár | Tartalom | Állapot |
 |---|---|---|
-| `00_AUDIT_KODMINOSEG.md` | Összevont kódaudit: mérőszámok, megállapítások, a panaszok gyökérokai | készül |
-| `audit/A01…A16_*.md` | Részletes zónajelentések `fájl:sor` bizonyítékkal | készül |
-| `01_AUDIT_FUTASIDEJU.md` | Képernyős / futásidejű mérések (a kódaudit után) | később |
-| `02_NULLA_REGRESSZIO_ES_QA_KAPUK.md` | Globális minőségi kapuk, bizonyíték-formátum, nulla-regresszió protokoll | később |
-| `03_UJRAHASZNOSITASI_LELTAR.md` | Mit viszünk át a meglévő munkából (adat, konstans, terv, asset) | később |
-| `04_CEL_ARCHITEKTURA.md` | A web újraírás és a UE5 ág célarchitektúrája, közös konvenciók | később |
-| `web/W01…W20_*.md` | 20 web sprint (fejlesztői promptok, tesztek, QA-kapuk) | később |
-| `ue5/U01…U06_*.md` | 6 UE5 sprint | később |
-
-## Alapdöntések
-
-- **Platform:** web és UE5 párhuzamosan.
-- **Architektúra:** tiszta újraírás külön gyökérkönyvtárban; a jelenlegi `index.html` érintetlen referencia marad, amíg az új változat ki nem váltja.
-- **Célhardver:** desktop 60 FPS (1080p, dedikált GPU), mobil 30 FPS.
-- **Sorrend:** előbb kód és kódminőség, a képernyős tesztelés csak utána.
+| [`ue5/START/CLAUDE.md`](ue5/START/CLAUDE.md) | az új Unreal-projekt fő vezérlőfájlja: követelmény, munkamenet, első nap, sorrend | kész |
+| [`ue5/START/KEPI_MERCE.md`](ue5/START/KEPI_MERCE.md) és `ue5/START/kepek/` | a tulaj képeinek teljes tárgyjegyzéke, minőségi előírás, U07–U16 sprint | kész |
+| `ue5/START/adat/harbor-night/` | saját tervezésű kikötői pálya adatai, AI-futammal igazolva | kész |
+| `ue5/U01…U06_*.md` | az Unreal-sáv alapsprintjei | kész |
+| `KOZOS_ALAP.md` | kötelező döntések, azonosítók, kapuk, tiltólista | kész |
+| `SPRINT_TERKEP.md` | sprintek, sorrend, függőségek | kész |
+| `00_AUDIT_KODMINOSEG.md`, `audit/` | a webes játék kódauditja, a hibák gyökérokai | kész |
+| `01_AUDIT_FUTASIDEJU.md` | futásidejű mérések | nem készült el; csak az indulási idő mérése futott le |
+| `02_NULLA_REGRESSZIO_ES_QA_KAPUK.md` | minőségi kapuk és bizonyíték-szabályok | kész |
+| `03_UJRAHASZNOSITASI_LELTAR.md` | mi vehető át a régi játékból | kész |
+| `04_CEL_ARCHITEKTURA.md` | célarchitektúra | kész |
+| `web/W01…W20_*.md` | a webes újraírás sprintjei | kész; a W01–W12 második ellenőrzése lezárult, a W13–W20-é nem |

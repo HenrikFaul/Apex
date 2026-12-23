@@ -7,7 +7,8 @@
 
 | Döntés | Tartalom |
 |---|---|
-| Platform | Web és UE5 **párhuzamosan**: 20 web sprint (`web/W01…W20`) és 6 UE5 sprint (`ue5/U01…U06`). |
+| Platform | A tulaj 2026-12-23-i döntése: a fejlesztés **Unreal Engine 5.9**-ben folytatódik, a tulaj windowsos gépén, **új könyvtárban és új projektben** (`F:\ApexUnreal`). Vezérlőfájl: `ue5/START/CLAUDE.md`. A 20 web sprint (`web/W01…W20`) érvényes terv marad, de nem ez a soron következő munka. |
+| Képi mérce | A tulaj 20 képe: a rajtuk látható **minden** tárgy kidolgozva szerepel a játékban. Átvételi lista: `ue5/START/KEPI_MERCE.md` és `ue5/START/kepek/`. |
 | Architektúra | **Tiszta újraírás** új könyvtárban. A jelenlegi játék (gyökér `index.html`, `lib/`) befagyasztott referencia: a W20 kiadási sprintig **senki nem módosítja**. Egyetlen kivétel: a DEF-046 egysoros javítása, a tulaj kérésére (`699b8be`); az összevetések alapvonala ez az állapot. |
 | Célhardver | Desktop 60 FPS, mobil 30 FPS (profilok a 4. pontban). |
 | Sorrend | Előbb kód és kódminőség, csak utána képernyős és kézi tesztelés (6. pont). |
@@ -62,9 +63,9 @@ Függőségi szabály a web kódban: `core` ← `sim` ← `game`; `render`, `aud
 
 ### 3.2. UE5
 
-- UE **5.6** (`ue5/ApexMotorsport.uproject`), Windows 64 + DX12, Chaos Vehicles, Enhanced Input, Niagara, MetaSounds, Lumen, Nanite, Virtual Shadow Maps, World Partition.
+- UE **5.9** az új projektben (`F:\ApexUnreal\Jatek\ApexUnreal.uproject`); a repó `ue5/` váza 5.6-ra készült, soha nem fordult, és csak olvasott forrás. Windows 64 + DX12, Chaos Vehicles, Enhanced Input, Niagara, MetaSounds, Lumen, Nanite, Virtual Shadow Maps, World Partition.
 - C++ a szabályokra, konfigurációra, kormányzásra, telemetriára; Blueprint az összeszerelésre és a tartalomra. Azonosítók angolul (a meglévő vegyes magyar–angol nevek egységesítése az U01 feladata).
-- A fejlesztő ügynök Linuxon nem tud UE-t fordítani: minden U-kapu a tulaj Windows/RTX gépén futtatandó, pontos paranccsal és várt kimenettel megadva. Bizonyíték nélkül a státusz **NOT RUN**, nem PASS.
+- Az U-kapuk a tulaj Windows/RTX gépén futnak. Az ott futó munkamenet maga futtatja őket (`ue5/START/CLAUDE.md` 6. pont); felhőből nem adható ki eredmény. Bizonyíték nélkül a státusz **NOT RUN**, nem PASS.
 
 ## 4. Referencia-hardver és profilok
 
