@@ -20163,7 +20163,7 @@ const _reflBuf=new THREE.Vector2();
    a reflexió az úthoz ragadt/úszott. */
 function updateReflection(rtDue){
   if(!farokCsik.parent)scene.add(farokCsik);farokFrissit(mode==="menu"?[]:[...ais,player],(cfg.weather==="night"?1:cfg.weather==="rain"?.8:0)*(IS_MOBILE?.7:1));
-  const _wetRefl=(typeof asphaltWD!=="undefined"&&asphaltWD&&asphaltWD.state)?asphaltWD.state.wet:0;const on=(cfg.weather==="rain"||cfg.weather==="night"||cfg.weather==="snow"||(_wetRefl>.04&&!(cfg.weather==="golden"&&!_ref10gt3Off())))&&!reflDisabled&&!(typeof IS_MOBILE!=="undefined"&&IS_MOBILE);
+  const _wetRefl=(typeof asphaltWD!=="undefined"&&asphaltWD&&asphaltWD.state)?asphaltWD.state.wet:0;const on=(cfg.weather==="rain"||cfg.weather==="night"||cfg.weather==="snow"||(_wetRefl>.04&&!(cfg.weather==="golden"&&!_ref10gt3Off()&&!look().nyirkos)))&&!reflDisabled&&!(typeof IS_MOBILE!=="undefined"&&IS_MOBILE);
   if(reflMesh)reflMesh.visible=on;
   const wetKey=lightWeather();
   for(const e of cityWetMats){let _o=e[wetKey]??e.golden??0;if(!_ref10hnOff()&&wetKey==="night"&&typeof currentTrack!=="undefined"&&currentTrack&&currentTrack.id==="neon-city")_o=Math.min(1,_o*1.4);e.mat.opacity=_o;}
@@ -20458,8 +20458,8 @@ class AsphaltWetDry{
 
   setWeather(w,immediate){
     const p=PRESETS[w];if(!p)return false;
-    this.weather=w;this.target={...p};
-    if(immediate){this.state={wet:p.wet,dryLine:p.dryLine,puddle:p.puddle};
+    this.weather=w;this.target={...p};if(w==="golden"&&look().nyirkos)Object.assign(this.target,{wet:.62,puddle:.6,dryLine:.55});
+    if(immediate){const q=this.target;this.state={wet:q.wet,dryLine:q.dryLine,puddle:q.puddle};
       this.apply();}
     return true;
   }
@@ -22281,7 +22281,7 @@ let _perf29CullT = 0;
 function perf29ResetChunks() { _perf29Chunks.length = 0; _perf29CullT = 0; /* APEX-SNOW-DRAWFIX */
   if(typeof _snowDrawFixReset==="function")_snowDrawFixReset(); }
 function perf29RegisterChunk(mesh) {
-  for(let q=mesh;q;q=q.parent)if(/^(hotel|curved):/.test(q.name))return; /* a toronyházak adják a városképet: teteje és neonja nélkülük a levegőben lógna */
+  for(let q=mesh;q;q=q.parent)if(/^(hotel|curved):|^signsPost/.test(q.name))return; /* a toronyházak adják a városképet: teteje és neonja nélkülük a levegőben lógna */
   if (PERF29.enabled && mesh.userData.maxDist > 0) _perf29Chunks.push(mesh);
 }
 /* Tiszta döntés (Node-ban tesztelve): látható-e a chunk adott kamera-
@@ -23087,7 +23087,7 @@ function apexLod2UpdateAI() {
   APEX_LOD2.stats.aiImpostor = active;
 }
 /* --- Env kis-mesh culling + épületcsoport-LOD2/impostor --- */
-const _LOD2_PROTECT = /road|track|asphalt|kerb|curb|rail|centerline|lane|sky|cloud|water|terrain|ground|ridge|mountain|sea|river|lake|uj-|rakpart|henris/i;
+const _LOD2_PROTECT = /road|track|asphalt|kerb|curb|rail|centerline|lane|sky|cloud|water|terrain|ground|ridge|mountain|sea|river|lake|uj-|rakpart|henris|signsPost/i;
 let _lod2EnvRef = null, _lod2EnvCount = -1, _lod2EnvEntries = [], _lod2ScanT = 0;
 function apexLod2ScanEnv() {
   _lod2EnvEntries = []; _lod2EnvRef = envGroup;
@@ -25918,7 +25918,7 @@ function buildSignsPolished(kind) {
     const bd = boardMesh(tex, w, h, 0.16); bd.position.y = y; g.add(bd);
     const fr = new THREE.Mesh(new THREE.BoxGeometry(w + 0.18, h + 0.18, 0.1),
                               frameMat);
-    fr.position.set(0, y, -0.07); g.add(fr);
+    fr.position.set(0, y, -0.2); g.add(fr); /* messziről se takarja el a feliratot */
     for (const px of [-w * 0.34, w * 0.34]) {
       const p = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, y, 10),
                                postMat);
@@ -34415,6 +34415,9 @@ function upgradeCarMaterial(mesh,matIndex,m){
     if(!phys.roughnessMap)phys.roughness=Math.min(phys.roughness??0.18,0.22);
   }
   apexPolishCarMaterial(phys,cls,THREE,{quality:cfg.quality,glb:true,maxAniso:maxAniso});
+  /* nappal se fakítsa ki az ég a piros hátsó lámpát */
+  if(/rear_light/i.test(phys.name)){phys.color.set(0x4a0406);phys.opacity=.42;phys.envMapIntensity=.4;phys.clearcoat=0;phys.specularIntensity=.35;}
+  if(cls==="taillamp"){phys.envMapIntensity=.3;phys.clearcoat=.1;}
   phys.anisotropy=0; /* UV nélküli felnin NaN képpontot ad, amit a bloom fekete téglalappá nyújt */
   return phys;
 }

@@ -1,5 +1,12 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-23 — Kármentés 9: éjszakai fények, Qiddiya vetítés, viharos ég
+- Éjszakai utcai pályák: sötét, tükröző aszfalt, hosszú színes fénycsíkok, vörös lámpafény minden autó mögött, viharkék és kékórás égbolt, megvilágított homlokzatok (`lib/feny.js`).
+- Qiddiya: vetítés a sziklafalakon, izzó óriásgyűrűk, LED-oldalú felüljárók (`lib/vetites.js`).
+- Spa, Silverstone, Nürburgring: borús ég áttörő nappal, nyirkos, csillogó aszfalt. Miami: világosabb, melegebb naplemente.
+- Hibajavítás: a távoli toronyházaknak és a boxutca-tábláknak csak a fele látszott, mert a gyorsítás külön rejtette el a részeiket.
+- A csapatautó hátsó lámpája nappal is mélyvörös; az üzletházak sima oldalfala téglát kapott.
+
 ## 2026-12-23 — Kármentés 8: saját versenymezőny, szingapúri szálloda, miami kikötő
 - Az ellenfelek a tulaj három saját autómodelljével indulnak, 11 kitalált csapat festésében, rajtszámmal (`lib/mezony.js`). A Formula–1 és a NASCAR marad a maga autóinál.
 - Az alapautó a VELTRA R a csapatfestéssel; a három saját autó a garázsban, a GT3 fül elején választható.
