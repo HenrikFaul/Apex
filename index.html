@@ -8852,9 +8852,22 @@ function p0bldPushObj(obj,dirX,dirZ){
     obj.position.x+=dx*move;obj.position.z+=dz*move;}
   const foot=p0bldObjFoot(obj);
   return !foot||p0bldCheckFoot(foot).ok;}
+/* Kilátás a vízre: ahol kikötő vagy öböl van a pálya mellett, ott ne álljon elé ház vagy bódé.
+   [körszakasz eleje, vége, oldal, távolság] */
+const SEA_VIEW={monaco:[.66,.945,-1,900,.785],miami:[.5,.6,1,130],singapore:[.04,.115,-1,130]};
+const SEA_VIEW_NAMES=/^(city|bldg|kiosk|planter|hedge|neon|blade|shop|palm)/;
+function blocksSeaView(name,x,z){
+  const v=SEA_VIEW[currentTrack.id];if(!v||!SEA_VIEW_NAMES.test(name))return false;
+  if(v[4]){const c=Math.round(v[4]*N)%N,dx=x-samples[c].x,dz=z-samples[c].z; // maga a tengeröböl
+    if(Math.abs(dx*tangents[c].x+dz*tangents[c].z)<420&&(dx*sides[c].x+dz*sides[c].z)*v[2]>14)return !/^palm/.test(name);}
+  let bd=1e12,b=0;for(let k=0;k<N;k+=2){const d=(samples[k].x-x)**2+(samples[k].z-z)**2;if(d<bd){bd=d;b=k;}}
+  const f=b/N,lat=(x-samples[b].x)*sides[b].x+(z-samples[b].z)*sides[b].z;
+  if(f<v[0]||f>v[1]||lat*v[2]<=0||Math.abs(lat)>v[3])return false;
+  return !(/^palm/.test(name)&&Math.floor(f*trackLen/9)%5===0);} // a pálmasor ritkul, de megmarad
 /* chunkedInst épület-listák: tolás-vagy-eldobás; trim: eldobás. */
 function p0bldFilterChunk(name,list){
   if(P0BLD_OFF||!name||!list||!list.length)return list;
+  if(SEA_VIEW_NAMES.test(name))list=list.filter(it=>{const q=it.p||it;return q.x==null||!blocksSeaView(name,q.x,q.z);});
   const isBldg=/^(cityBuildings|cityInfill|cityStreetWall|cityGapWall|cityFarRow)$/.test(name);
   const isTrim=/^bldgTrim:/.test(name);
   if(!isBldg&&!isTrim)return list;
@@ -10401,12 +10414,12 @@ function monacoHarborV2(flags){
       emissive:0xffd9a0,emissiveIntensity:.55}),
     kioskX.map(x=>({x,y:3.4,z:42.9})),g,"kioskWindows");
   // kikötő-felirat a rakpart fölött, pálya felé (+Z, nem tükrözött)
-  const sign=new THREE.Mesh(new THREE.PlaneGeometry(38,5),
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(22,2.6),
     new THREE.MeshBasicMaterial({map:cineBannerTex("PORT  ·  VELTRA","#0d2a3a","#aef2ec")}));
   sign.material.color.setScalar(1.2);
-  sign.position.set(0,11.5,47);g.add(sign);
-  monacoInst(new THREE.CylinderGeometry(.22,.3,11.5,20),darkMat,
-    [-17,17].map(x=>({x,y:5.75,z:47})),g,"signPoles");
+  sign.position.set(0,6.4,47);g.add(sign);
+  monacoInst(new THREE.CylinderGeometry(.16,.2,6.4,12),darkMat,
+    [-10,10].map(x=>({x,y:3.2,z:47})),g,"signPoles");
   monacoFlushFlagPoles(g);
   g.userData={wTex,lampMat,foamMat,
     stats:{superyachts:yachts.length,sailYachts:sails.length,tenders:6,
@@ -10733,7 +10746,10 @@ function buildMonacoPolished(){
   const flags=[];
   const harbor=monacoHarborV2(flags);
   harbor.userData.yOff=-1.2;
-  placeOnTrack(harbor,.78,118,Math.PI); // +Z (rakpart) a pálya felé
+  /* a pálya külső, szabad oldalán: itt nyitott a látvány a tengerre */
+  {const sea=new THREE.Mesh(new THREE.PlaneGeometry(1500,760),new THREE.MeshStandardMaterial({color:0x1d7f9c,roughness:.16,envMapIntensity:1.5,emissive:0x04303f,emissiveIntensity:.5}));
+   sea.name="harborSea";sea.rotation.x=-Math.PI/2;sea.position.set(0,-.75,-430);harbor.add(sea);}
+  placeOnTrack(harbor,.785,-66,Math.PI); // +Z (rakpart) a pálya felé
   const casino=monacoCasinoSquare(flags);
   placeOnTrack(casino,.30,-36,Math.PI); // régi kaszinó helyén (diff törli)
   const chapel=monacoChapel();
@@ -10789,7 +10805,7 @@ function buildMonacoCinematic(){
   placeOnTrack(hotelTower({w:52,h:52,d:24,seed:249,podium:true,edge:0x37c8e0,glow:.25,
     sign:"LAGUNA",signColor:"#37c8e0",...med(249,"#d4c2a2","#948264")}),.72,56);
   placeOnTrack(hotelTower({w:36,h:80,d:20,seed:261,edge:0xf2ecdc,glow:.22,
-    ...med(261,"#ccba9c","#8e7e64")}),.86,-60);
+    ...med(261,"#ccba9c","#8e7e64")}),.97,-60);
   placeOnTrack(hotelTower({w:46,h:50,d:23,seed:273,edge:0xe8ddc4,glow:.22,
     sign:"NORDWALD",signColor:"#ffd23c",...med(273,"#dccaae","#9c8a6c")}),.94,54);
   // sziklaoldalak az alagút és a hajszálkanyar körül
@@ -10797,7 +10813,7 @@ function buildMonacoCinematic(){
   placeOnTrack(rockCliff(100,38,313),.38,-90);
   placeOnTrack(rockCliff(110,40,327),.05,-94);
   // uszoda-sikán medencékkel + kikötői lelátók
-  placeOnTrack(poolDeck(),.80,34);
+  placeOnTrack(poolDeck(),.50,40);
   placeOnTrack(grandstandCine({w:92,rows:11,seed:31,trim:0xc8102e,
     banner:"MONACO  ·  APEX MOTORSPORT",bannerBg:"#141c2c"}),.24,52);
   placeOnTrack(grandstandCine({w:80,rows:10,seed:37,trim:0xffb400,
@@ -30930,6 +30946,18 @@ try{buildRef11Vista();}catch(e){console.warn("ref11vm",e);} /* APEX-REF11-VISTAM
 try{p0bldSweep();}catch(e){console.warn("p0bld sweep",e);} /* APEX-P0BLD */
   clearRoadway();
 await _envYield(_gen,"pre-merge"); /* APEX-NEXT9 */
+/* Kilátás a vízre: ami nem listából épül (képernyő, hotel, cégtábla), azt itt szedjük ki a tenger elől */
+if(SEA_VIEW[def.id]){const M=new THREE.Matrix4(),Z=new THREE.Matrix4().makeScale(0,0,0),w=new THREE.Vector3(),out=[];
+envGroup.updateMatrixWorld(true);const hb=envGroup.getObjectByName("monacoHarborV2");
+envGroup.traverse(o=>{const nm=o.name||"";
+  if(o.isInstancedMesh){if(!SEA_VIEW_NAMES.test(nm))return;let hit=false;
+    for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);w.setFromMatrixPosition(M).applyMatrix4(o.matrixWorld);
+      if(blocksSeaView(nm,w.x,w.z)){o.setMatrixAt(i,Z);hit=true;}}
+    if(hit)o.instanceMatrix.needsUpdate=true;return;}
+  const sign=o.isMesh&&!nm&&[].concat(o.material)[0].isMeshBasicMaterial;
+  if(!sign&&!/^(hotel|rockCliff|bigScreen)/.test(nm))return;
+  w.setFromMatrixPosition(o.matrixWorld);if(blocksSeaView("city",w.x,w.z)&&!(hb&&hb.getObjectById(o.id)))out.push(o);});
+out.forEach(o=>o.removeFromParent());}
 /* A lelátók közönsége mindig a legközelebbi pályaszakasz felé nézzen, a hátfal kifelé */
 envGroup.updateMatrixWorld(true);
 envStats.turnedStands=0;
