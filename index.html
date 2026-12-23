@@ -1837,8 +1837,10 @@ import {ShaderPass} from "three/addons/postprocessing/ShaderPass.js";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 import {MeshoptDecoder} from "three/addons/libs/meshopt_decoder.module.js";
 import {createCockpit} from "./lib/cockpit.js";
-import {loadProps,keepProps,propU,propMesh,propGeo,crowdMesh,buildStand,paintFacade,facade} from "./lib/props.js";
+import {loadProps,loadWonder,keepProps,propU,propMesh,propGeo,crowdMesh,buildStand,paintFacade,facade} from "./lib/props.js";
 import {trackLook,SKIES} from "./lib/looks.js";
+import {applyTeamLivery,markPaint,teamTextures,gridCrew,keepTeam} from "./lib/livery.js";
+import {shopMesh,signMesh,haloPoints,poolMesh,petalField,keepStreet} from "./lib/street.js";
 import {mergeGeometries} from "three/addons/utils/BufferGeometryUtils.js";
 await loadProps();
 /* APEX polished60 / 07 — tömeg / lelátó (a polished/19-crowd továbbfejlesztése)
@@ -6144,7 +6146,7 @@ addEventListener("resize",()=>{if(innerWidth===_lastRW&&innerHeight===_lastRH)re
   clearTimeout(_resizeT);_resizeT=setTimeout(()=>applyQuality(),120);}); /* P0: nincs traverse-vihar resize-on */
 
 /* Környezeti tükröződés (IBL-helyettesítő gradiens kockatérkép, offline) */
-function makeEnvTexture(top,mid,bottom,sunColor,sunDir){
+function makeEnvTexture(top,mid,bottom,sunColor,sunDir,street){
   const c=document.createElement("canvas");c.width=512;c.height=256;
   const x=c.getContext("2d");
   const g=x.createLinearGradient(0,0,0,256);
@@ -6158,6 +6160,9 @@ function makeEnvTexture(top,mid,bottom,sunColor,sunDir){
   x.fillStyle="rgba(0,0,0,.42)";x.fillRect(0,256*.57,512,256*.43);
   for(const[sx,sw,sa]of[[40,14,.22],[150,26,.36],[262,10,.18],[372,20,.30],[468,12,.20]]){
     x.fillStyle="rgba(255,255,255,"+sa+")";x.fillRect(sx,256*.06,sw,256*.44);}
+  if(street){const r=rng(77),C=["255,60,170","60,220,255","255,170,70","255,70,50","120,90,255","255,225,170"]; // neonutca fényei a fényezésen
+    for(let i=0;i<46;i++){const w=3+r()*13,h=14+r()*52,px=r()*512;x.fillStyle="rgba("+C[Math.floor(r()*6)]+","+(.45+r()*.55)+")";x.fillRect(px,122-h*(.55+r()*.5),w,h);}
+    x.fillStyle="rgba(255,190,120,.5)";x.fillRect(0,116,512,9);for(let i=0;i<9;i++){x.fillStyle="rgba(255,244,225,.95)";x.fillRect(i*57+8,40,20,7);}}
   if(sunDir){ // napfolt a valódi azimut/eleváció helyére (eddig fix +X lap volt)
     const u=(Math.atan2(sunDir.z,sunDir.x)/(Math.PI*2)+.5)*512;
     const v=(.5-Math.asin(THREE.MathUtils.clamp(sunDir.y,-1,1))/Math.PI)*256;
@@ -6267,7 +6272,7 @@ sky.renderOrder=10;
 /* polished60/08-sky: naplemente/felhő preset-alkalmazó (sky60.js-ből generálva) */
 /* Fotó-égbolt nappal és esőben. A kép napja a játék napjának irányába fordul. */
 /* Minden pálya saját égképet kap nappalra és éjszakára (lib/looks.js) */
-const skySpec=w=>{const L=trackLook(currentTrack);return w==="golden"?SKIES[L.sky]:w==="rain"?SKIES.borus:w==="night"?SKIES[L.night]:null;};
+const skySpec=w=>{const L=trackLook(currentTrack);return w==="golden"?SKIES[L.sky]:w==="rain"?SKIES.borus:w==="night"?SKIES[L.night]:w==="snow"?SKIES.havas:null;};
 let skyPhotoKey=null;
 function skyPhoto(w){
   const P=skySpec(w);skyPhotoKey=P;skyUni.uPhotoK.value=0;if(!P)return;
@@ -8120,7 +8125,7 @@ const TREE_LIGHT=r=>{const l=1.75+r()*.6;return[l*1.03,l,l*.92];};
 const treeMats=[[treeAtlas,2],[treeAtlas2,4]].map(([map,rows])=>{const treeMat=new THREE.MeshLambertMaterial({map,alphaTest:.42,side:THREE.DoubleSide});
 treeMat.customProgramCacheKey=()=>"treeCards"+rows;
 treeMat.onBeforeCompile=sh=>{
-  sh.vertexShader=sh.vertexShader.replace("#include <uv_vertex>","#include <uv_vertex>\n#ifdef USE_INSTANCING\n float tv=floor(instanceMatrix[2].z+.5)-1.;vMapUv=vec2((mod(tv,4.)+.004+uv.x*.992)*.25,("+(rows-1)+".-floor(tv/4.)+.004+uv.y*.992)/"+rows+".);\n#endif")
+  sh.vertexShader="varying float vH;\n"+sh.vertexShader.replace("#include <uv_vertex>","#include <uv_vertex>\n vH=0.;\n#ifdef USE_INSTANCING\n vH=position.y*instanceMatrix[1].y; float tv=floor(instanceMatrix[2].z+.5)-1.;vMapUv=vec2((mod(tv,4.)+.004+uv.x*.992)*.25,("+(rows-1)+".-floor(tv/4.)+.004+uv.y*.992)/"+rows+".);\n#endif")
     .replace("#include <defaultnormal_vertex>","vec3 transformedNormal=normalMatrix*vec3(0.,1.,0.);")
     .replace("#include <project_vertex>",`vec4 mvPosition;
 #ifdef USE_INSTANCING
@@ -8138,8 +8143,9 @@ treeMat.onBeforeCompile=sh=>{
 #endif`).replace("#include <map_fragment>","#include <map_fragment>\n diffuseColor.a*=1.+clamp(length(vViewPosition)*.006,0.,1.6);")
     .replace("float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;","float faceDirection=1.;")
     .replace("#include <normal_fragment_begin>","#include <normal_fragment_begin>\n normal=normalize(vNormal);")
-    .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\n totalEmissiveRadiance+=diffuseColor.rgb*mix(.42,.05,uNight);")
-    .replace("#include <common>","#include <common>\nuniform float uNight;");sh.uniforms.uNight=propU.night;};
+    .replace("#include <emissivemap_fragment>","#include <emissivemap_fragment>\n totalEmissiveRadiance+=diffuseColor.rgb*(mix(.42,.05,uNight)+uNight*uCity*vec3(1.,.72,.42)*.62*exp(-vH*.13));")
+    .replace("#include <normal_fragment_maps>","#include <normal_fragment_maps>\n {float sl=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.83,.9)*(.55+sl*3.),uSnow*smoothstep(.012,.11,sl)*.86);}")
+    .replace("#include <common>","#include <common>\nuniform float uNight,uCity,uSnow;varying float vH;");sh.uniforms.uSnow=propU.snow;sh.uniforms.uNight=propU.night;sh.uniforms.uCity=apexIntUni.uCity;};
 return treeMat;});
 const treeInst=(list,name)=>{ // {x,y,z,w,h,v,c:[r,g,b]}; egyetlen rajzolási hívás az egész pályára
   treeMats.forEach((mat,k0)=>{const L=list.filter(c=>(c.v>=8)===(k0===1));if(!L.length)return;
@@ -8242,16 +8248,21 @@ float kN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(kH(i)
    .replace("#include <map_fragment>",`#include <map_fragment>
 {float kr=smoothstep(.25,.7,(diffuseColor.r-diffuseColor.g)/max(diffuseColor.r,.02));
  diffuseColor.rgb=mix(uKB*diffuseColor.g/.83,uKA*diffuseColor.r/.578,kr);
- float chip=kN(vKw.xz*5.)*.55+kN(vKw.xz*17.)*.45,big=kN(vKw.xz*.23);
- float bare=smoothstep(.60,.74,chip+big*.16);
+ float chip=kN(vKw.xz*13.)*.5+kN(vKw.xz*37.)*.5,big=kN(vKw.xz*.23);
+ float bare=smoothstep(.66,.86,chip+big*.14);
  float grey=dot(diffuseColor.rgb,vec3(.3,.59,.11));
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(grey),.14);
- diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.27,.26,.245),bare*.72);
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.27,.26,.245),bare*.5);
  float streak=smoothstep(.50,.80,kN(vec2(vMapUv.x*9.,vMapUv.y*.55+vKw.x*.04)))*smoothstep(.30,.65,kN(vKw.xz*.11+7.));
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.035,.035,.04),streak*.62);}`);};
 kerbMat.customProgramCacheKey=()=>"kerb-worn";
+/* Hótakaró: a felfelé néző felületeket fehéríti, ha havas az idő */
+const snowOn=(m,k)=>{const prev=m.onBeforeCompile,key=m.customProgramCacheKey.call(m);m.onBeforeCompile=(sh,r)=>{prev.call(m,sh,r);sh.uniforms.uSnow=propU.snow;
+  sh.fragmentShader="uniform float uSnow;\n"+sh.fragmentShader.replace("#include <normal_fragment_maps>","#include <normal_fragment_maps>\n {vec3 sn=inverseTransformDirection(normal,viewMatrix);float sl=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.8,.85,.92)*(.8+min(sl,.25)),uSnow*smoothstep(.3,.75,sn.y)*"+k.toFixed(2)+");}");};
+  m.customProgramCacheKey=()=>key+"|ho"+k;return m;};
 const runoffMat=new THREE.MeshStandardMaterial({map:gravelMaps.map,bumpMap:gravelMaps.bump,
   bumpScale:.08,roughness:1,metalness:0});
+snowOn(runoffMat,.9);
 /* Festett kifutó: aszfalt, átlós sávokkal, pályánként saját színpárral */
 const PAINT_RUNOFF={"abu-dhabi":[0x0f98a6,0x0b5f86],miami:[0x14a9ae,0xe0568f],"las-vegas":[0x8c1f3a,0x34343c],singapore:[0x1b8f86,0xe6e4de],
   jeddah:[0x0e8d5e,0xe6e4de],daytona:[0x2b58ad,0xe6e4de],qiddiya:[0x6b4bb0,0x2fb3c0],"neon-city":[0x1f6fd0,0x1ab0a8],monaco:[0xb3261c,0xe6e4de],
@@ -8392,7 +8403,7 @@ const APEX_INTERIOR=!new URLSearchParams(location.search).has("nointerior");
 const APEX_INTERIOR_HOTEL=APEX_INTERIOR&&
   new URLSearchParams(location.search).has("interiorhotel");
 const APEX_CELL_W=3.6,APEX_CELL_H=3.2; // ablakcella méterben (hangolható)
-const apexIntUni={uNight:{value:0},uEmissiveScale:{value:.16},
+const apexIntUni={uCity:{value:0},uNeon:{value:0},uNight:{value:0},uEmissiveScale:{value:.16},
   uRoomDepth:{value:.85}};
 let _apexRoomAtlas=null,_apexCityMat=null;
 function apexRoomAtlas(){
@@ -8445,7 +8456,7 @@ function apexRoomAtlas(){
 const APEX_INT_FRAG=`
 uniform sampler2D uRoomAtlas;uniform sampler2D uTiles;uniform sampler2D uTileMask;
 uniform float uNight;uniform float uEmissiveScale;uniform float uRoomDepth;
-uniform float uGlow;uniform vec3 uWallTint;uniform float uFlipAll;
+uniform float uGlow;uniform float uNeon;uniform vec3 uWallTint;uniform float uFlipAll;
 varying vec2 vApexUv;varying vec3 vApexPosW;
 varying vec3 vApexNormalW;varying vec3 vApexNormalO;
 flat varying vec4 vApexBldg;flat varying vec4 vApexBldg2;
@@ -8475,7 +8486,7 @@ vec4 apexTile(sampler2D T,vec2 grid,vec2 f){
 }
 float apexMask(vec2 grid,vec2 f){return smoothstep(0.35,0.65,apexTile(uTileMask,grid,f).r)*(1.0-apexEdgeMask());}
 vec3 apexWall(vec2 grid,vec2 f){
-  vec3 wall=apexTile(uTiles,grid,f).rgb*mix(vec3(1.0),vec3(0.34,0.40,0.52),uNight);
+  vec3 wall=apexTile(uTiles,grid,f).rgb*mix(vec3(1.0),mix(vec3(0.34,0.40,0.52),vec3(0.17,0.19,0.30),uNeon),uNight);
   wall*=uWallTint*vApexBldg2.w;
   wall*=mix(0.66,1.0,smoothstep(0.0,1.0,vApexUv.y*grid.y));
   if(abs(vApexNormalO.y)>0.5)wall=vec3(0.16,0.165,0.17)*mix(1.0,0.4,uNight);
@@ -8488,7 +8499,8 @@ vec4 apexShade(out vec3 emissive){
   vec4 ww=vec4(0.0,1.0,0.0,1.0);
   float mask=apexMask(grid,f);
   /* éjszaka az utca fénye alulról megfesti a falat, a díszvilágítás a csempén van */
-  vec3 street=wall*uNight*(vec3(1.0,0.80,0.56)*exp(-vApexUv.y*grid.y*0.22)*1.5+vec3(0.10,0.12,0.16))
+  vec3 neon=0.55+0.55*cos(6.2832*(apexHash(vec2(vApexBldg.z,floor(vApexPosW.x*0.03+vApexPosW.z*0.021)))+vec3(0.0,0.42,0.68)));
+  vec3 street=wall*uNight*(mix(vec3(1.0,0.80,0.56),mix(vec3(1.0,0.78,0.55),neon,0.55)*1.25,uNeon)*exp(-vApexUv.y*grid.y*mix(0.22,0.30,uNeon))*1.5+vec3(0.10,0.12,0.16))
     +vec3(1.0,0.80,0.52)*apexTile(uTileMask,grid,f).g*uNight*1.6*(1.0-apexEdgeMask());
   emissive=street*(1.0-mask);
   if(mask<0.003)return vec4(wall,0.0);
@@ -8543,12 +8555,12 @@ vec4 apexShade(out vec3 emissive){
     // súroló szögnél és 480-650 m között lapos színre fade (nincs pop,
     // nincs 41/41 oldalfal-összeomlás)
     float fade=smoothstep(0.06,0.26,cosV)*(1.0-smoothstep(480.0,650.0,dist));
-    fade*=1.0-smoothstep(25.0,70.0,dist)*0.9; // messziről nyugodt, egyszínű ablakfény
+    fade*=1.0-smoothstep(60.0,240.0,dist)*0.75; // messziről nyugodt, egyszínű ablakfény
     room=mix(room*(0.72+0.28*wuv.y),sampled,fade);
   }
   float warm=step(apexHash(cell+seed*13.0+3.0),vApexBldg2.y);
-  room*=mix(vec3(0.78,0.88,1.08),vec3(1.08,0.90,0.68),warm);
-  room*=0.86+0.28*apexHash(cell+seed*53.0+5.0); // per-cella fényerő-jitter
+  room*=mix(vec3(0.62,0.84,1.16),vec3(1.18,0.84,0.50),warm);
+  float hB=apexHash(cell+seed*53.0+5.0);room*=0.30+1.15*hB*hB+0.25*wuv.y; // ablakonként más fényerő
   vec3 darkGlass=mix(vec3(0.40,0.46,0.52),vec3(0.02,0.03,0.045),uNight);
   // fresnel égtükröződés: súroló szögnél nappal világosodik az üveg
   float fres=pow(1.0-cosV,3.0);
@@ -8575,7 +8587,7 @@ function apexInteriorMat(opts){
     sh.uniforms.uNight=apexIntUni.uNight;
     sh.uniforms.uEmissiveScale=apexIntUni.uEmissiveScale;
     sh.uniforms.uRoomDepth=apexIntUni.uRoomDepth;
-    sh.uniforms.uGlow={value:opts.glow??1};
+    sh.uniforms.uGlow={value:opts.glow??1};sh.uniforms.uNeon=apexIntUni.uNeon;
     sh.uniforms.uWallTint={value:opts.wallTint||new THREE.Color(1,1,1)};
     // instanced = chamferedPrismGeo (minden lapon fordított u),
     // uniform = kitBeveledBox (csak oldallapon fordított u)
@@ -10764,49 +10776,6 @@ function esplanadeDomes(){
     cinematicLow?.27:.27+Math.sin(t*.8)*.08;});
   return g;
 }
-function supertreeGrove(){
-  const g=new THREE.Group();g.name="supertreeGrove";
-  const trunkMat=new THREE.MeshStandardMaterial({color:0x4a3a30,roughness:.9,
-    emissive:0x7a2e6e,emissiveIntensity:.38});
-  const canopyMats=[0xff4fa3,0x9a6bff,0x4f7aff].map(c=>
-    new THREE.MeshStandardMaterial({color:0x2a1a30,roughness:.6,
-      emissive:c,emissiveIntensity:1.15,flatShading:true}));
-  const trees=[[-46,4,34,15],[-28,-14,44,19],[-8,10,30,13],[10,-8,50,21],
-    [28,12,36,16],[46,-4,42,18],[0,26,26,12]];
-  const lightSpots=[];
-  trees.forEach(([tx,tz,h,cr],i)=>{
-    const trunk=new THREE.Mesh(
-      new THREE.CylinderGeometry(1.1,2.6,h,20),trunkMat);
-    trunk.position.set(tx,h/2,tz);trunk.castShadow=true;g.add(trunk);
-    for(let b=0;b<6;b++){const a=b/6*Math.PI*2+i;
-      const branch=new THREE.Mesh(
-        new THREE.CylinderGeometry(.22,.4,cr*.95,10),trunkMat);
-      branch.position.set(tx+Math.cos(a)*cr*.34,h+cr*.16,tz+Math.sin(a)*cr*.34);
-      branch.rotation.z=Math.cos(a)*.95;branch.rotation.x=-Math.sin(a)*.95;
-      g.add(branch);}
-    const canopy=new THREE.Mesh(new THREE.ConeGeometry(cr,cr*.42,32),
-      canopyMats[i%3]);
-    canopy.rotation.x=Math.PI;canopy.position.set(tx,h+cr*.3,tz);
-    g.add(canopy);
-    const rim=new THREE.Mesh(new THREE.TorusGeometry(cr,.34,8,36),
-      new THREE.MeshBasicMaterial({color:[0xff4fa3,0xb79aff,0x7aa2ff][i%3]}));
-    rim.material.color.multiplyScalar(2.0);
-    rim.rotation.x=Math.PI/2;rim.position.set(tx,h+cr*.5,tz);g.add(rim);
-    for(let k=0;k<16;k++){const a=k/16*Math.PI*2;
-      lightSpots.push([tx+Math.cos(a)*cr*.92,h+cr*.44,tz+Math.sin(a)*cr*.92]);}
-    lightSpots.push([tx,h+cr*.62,tz]);});
-  const lights=new THREE.InstancedMesh(new THREE.SphereGeometry(.42,16,12),
-    new THREE.MeshBasicMaterial({color:0xffe9bd}),lightSpots.length);
-  lights.material.color.multiplyScalar(2.2);lights.frustumCulled=false;
-  lightSpots.forEach((p,i)=>{dummy.position.set(p[0],p[1],p[2]);
-    dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);dummy.updateMatrix();
-    lights.setMatrixAt(i,dummy.matrix);});
-  g.add(lights);
-  cinematicAnims.push((t)=>{
-    const s=cinematicLow?.95:1.15+Math.sin(t*1.1)*.3;
-    canopyMats.forEach((m,i)=>m.emissiveIntensity=s*(.85+i*.12));});
-  return g;
-}
 function lotusMuseum(){
   const g=new THREE.Group();g.name="lotusMuseum";
   const base=new THREE.Mesh(new THREE.CylinderGeometry(17,20,5,40),
@@ -11595,33 +11564,6 @@ function neonPylons(THREE, ctx) {
   return g;
 }
 
-// --- 5b. Neonreflexió-szalagok az aszfalt szélén (nedves hatás) -------------
-function roadStreaks(THREE, ctx) {
-  if (!ctx.ribbon || !ctx.canvasTex) return 0;
-  const tex = ctx.canvasTex(64, 256, (x, w, h) => {
-    x.clearRect(0, 0, w, h);
-    const r = neonRng(2209);
-    for (let i = 0; i < 46; i++) {
-      x.fillStyle = NEON_CSS[Math.floor(r() * NEON_CSS.length)];
-      x.globalAlpha = 0.25 + r() * 0.6;
-      const sx = r() * w, sy = r() * h;
-      x.fillRect(sx, sy, 2 + r() * 5, 14 + r() * 60);
-    }
-    x.globalAlpha = 1;
-  }, 1, 1);
-  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.5,
-    blending: THREE.AdditiveBlending, depthWrite: false });
-  const off = (ctx.ROAD_W || 11) / 2 - 1.0;
-  for (const sgn of [-1, 1]) {
-    const m = ctx.ribbon(sgn * off, 1.7, 0.045, mat, 26);
-    if (m) m.receiveShadow = false;
-  }
-  if (ctx.cinematicAnims) ctx.cinematicAnims.push((t, dt) => {
-    if (!ctx.low) tex.offset.y = (tex.offset.y - (dt || 0.016) * 0.35) % 1;
-  });
-  return 2;
-}
-
 // --- Fő belépő: a buildSingaporeCinematic() végére hívandó ------------------
 // ctx: { THREE, placeOnTrack, sampleAt, ribbon, canvasTex, neonSignMesh,
 //        cinematicAnims, envGroup, envStats, ROAD_W, trackLen, low, isLow }
@@ -11650,7 +11592,6 @@ function buildSingaporeNeon(ctx) {
     stats.pylons = pylons.userData.count;
     if (ctx.envGroup) ctx.envGroup.add(pylons);
   }
-  stats.roadStreaks = roadStreaks(THREE, { ...ctx, low });
   stats.bayStreaks = bay.userData.streakCount;
 
   if (ctx.cinematicAnims) {
@@ -11953,64 +11894,6 @@ function liftGroundBarriers(ctx) {
   return { lifted: n };
 }
 
-/* ---------- 5. Nedves planar reflection shader -----------------------
-   Cseréli a reflMat fragmentShaderét (uniform-nevek változatlanok +
-   uWetGain). Feltétel: reflRT HalfFloat (INTEGRACIO.md 1. hunk),
-   különben a lineáris HDR tükörkép UnsignedByte-ba clampelődik és
-   a sötét rész elvész — ez önmagában is a gyenge tükröződés oka.
-   Változások a jelenlegihez (index.html 7008-7036) képest:
-   - puddle smoothstep .55-.75 -> .34-.62 (több felület tükröz),
-   - alfa-padló .16 -> .38, fresnel-padló .08 -> .22,
-     lum-kapu .5+.5x -> .62+.38x (sötét tükörkép is látszik),
-   - fade 680 m -> 900 m,
-   - 6 tap függőleges csík, nyúltabb (referencia: hosszú fénycsíkok
-     a néző felé), szín-szorzó 1,35 -> uWetGain (1,9 night),
-   - enyhe kék emelés a tükörképben (ég/városfény színe). */
-const SG_REFL_FRAGMENT = `
-uniform sampler2D tRefl;uniform float uStrength;uniform float uTime;
-uniform float uWetGain;
-varying vec4 vUv;varying vec3 vWorld;
-float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
-  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),
-             mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
-void main(){
-  vec2 puv=vUv.xy/max(vUv.w,0.0001);
-  float n=hash(floor(vWorld.xz*2.6));
-  puv.x+=(n-.5)*.005+sin(vWorld.z*1.7+uTime*2.2)*.0018;
-  puv.y+=(hash(floor(vWorld.xz*3.1)+7.0)-.5)*.008;
-  if(puv.x<0.0||puv.x>1.0||puv.y<0.0||puv.y>1.0)discard;
-  // hosszú függoleges fenycsik: nedves aszfalt a fenyforrast a nezo
-  // fele huzza (referencia: lampak/neon csikjai az autoig ernek)
-  vec3 col=texture2D(tRefl,puv).rgb*.34
-    +texture2D(tRefl,puv+vec2(0.0,.012)).rgb*.22
-    +texture2D(tRefl,puv+vec2(0.0,.028)).rgb*.18
-    +texture2D(tRefl,puv+vec2(0.0,.052)).rgb*.12
-    +texture2D(tRefl,puv+vec2(0.0,.086)).rgb*.08
-    +texture2D(tRefl,puv+vec2(0.0,.130)).rgb*.06;
-  float dist=distance(cameraPosition,vWorld);
-  float fade=clamp(1.0-dist/900.0,0.0,1.0);
-  float lum=dot(col,vec3(.299,.587,.114));
-  float puddle=smoothstep(.34,.62,
-    vnoise(vWorld.xz*.055)*.65+vnoise(vWorld.xz*.31)*.35);
-  vec3 vd=normalize(cameraPosition-vWorld);
-  float fres=.22+.78*pow(1.0-max(vd.y,0.0),3.0);
-  vec3 tinted=col*vec3(.92,1.0,1.14); // varosfeny/eg kek derengese
-  gl_FragColor=vec4(tinted*uWetGain,
-    uStrength*fade*fres*(.38+.62*puddle)*(.62+.38*clamp(lum*2.2,0.0,1.0)));
-}`;
-
-function installWetReflection(ctx) {
-  const m = ctx.reflMat;
-  if (!m) return { installed: false };
-  m.fragmentShader = SG_REFL_FRAGMENT;
-  m.uniforms.uWetGain = { value: 1.6 };
-  m.needsUpdate = true;
-  const rtType = ctx.reflRT && ctx.reflRT.texture ? ctx.reflRT.texture.type : null;
-  return { installed: true,
-           halfFloat: rtType === ctx.THREE.HalfFloatType };
-}
-
 /* ---------- 6. Reflection probe rendszer (Singapore) -----------------
    Sütött CubeCamera-probe szektoronként (v3/09 terve, itt kód):
    - bake(): képkockánként 1 probe a visszaszámlálás/menü alatt,
@@ -12200,7 +12083,6 @@ function applySingaporePolish(ctx, opts) {
   out.facade = liftFacadeEmissive(ctx);
   out.neon = boostNeonSigns(ctx);
   out.ground = liftGroundBarriers(ctx);
-  out.refl = installWetReflection(ctx);
   if (ctx.envStats) ctx.envStats.singaporePolish = out;
   return out;
 }
@@ -12208,8 +12090,8 @@ function applySingaporePolish(ctx, opts) {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { SG, SG_PROBES, sgSectorForFrac, sgReflAlpha,
     sgReflAlphaLegacy, applySingaporeNight, liftFacadeEmissive,
-    boostNeonSigns, liftGroundBarriers, installWetReflection,
-    createProbeSystem, applySingaporePolish, SG_REFL_FRAGMENT };
+    boostNeonSigns, liftGroundBarriers,
+    createProbeSystem, applySingaporePolish };
 }
 
 const SG_CTX=()=>({THREE,scene,camera,renderer,skyUni,sun,hemi,fill,roadMat,kerbMat,runoffMat,apronMat,cityWinMats,envGroup,envStats,reflMat,reflRT,reflMesh,bloomPass,fxaaPass,cfg,sampleAt,trackLen,makeEnvTexture,entries:()=>entries,raceGroup:()=>raceGroup});
@@ -12224,26 +12106,6 @@ function buildRef10Singapore(){
   const low=typeof cinematicLow!=="undefined"&&cinematicLow;
   const at=(f,off,y)=>{const sm=sampleAt(trackLen*f);
     return new THREE.Vector3(sm.pos.x+sm.side.x*off,sm.pos.y+y,sm.pos.z+sm.side.z*off);};
-  // a) landmark beacons: one InstancedMesh, instance colours
-  const spots=[];
-  (_ref11sgOff()?
-   [[.22,-118,156,0xffd23c],[.22,-150,150,0x37c8e0],[.22,-86,150,0x37c8e0],
-    [.38,64,72,0xff4fa3],[.38,40,58,0x9a6bff],[.38,88,62,0x4f7aff],
-    [.55,74,143,0xdfefff],[.55,74,75,0xb79aff],[.74,-54,44,0xffe8c8],
-    [.10,60,34,0xffc46b],[.60,82,26,0xbfe8ff]]
-   :[[.162,-106,158,0xffd23c],[.15,-140,150,0x37c8e0],[.175,-72,150,0x37c8e0],
-    [.135,-52,93,0xb44fff],[.125,-52,80,0x9a6bff],[.145,-52,85,0xff4fa3],
-    [.106,209,153,0xdfefff],[.106,209,79,0xb79aff],[.055,-78,50,0xffe8c8],
-    [.10,60,34,0xffc46b],[.60,82,26,0xbfe8ff]]) /* APEX-REF11-SGVISTA */.forEach(([f,o,y,c])=>spots.push([at(f,o,y),c]));
-  const bc=new THREE.InstancedMesh(new THREE.SphereGeometry(1.6,8,6),
-    new THREE.MeshBasicMaterial({color:0xffffff,fog:false}),spots.length);
-  bc.name="ref10SgBeacons";bc.frustumCulled=false;
-  const _c=new THREE.Color();
-  spots.forEach(([p,c],i)=>{dummy.position.copy(p);dummy.rotation.set(0,0,0);
-    dummy.scale.set(1,1,1);dummy.updateMatrix();bc.setMatrixAt(i,dummy.matrix);
-    bc.setColorAt(i,_c.setHex(c).multiplyScalar(2.2));});
-  if(bc.instanceColor)bc.instanceColor.needsUpdate=true;
-  envGroup.add(bc);
   // b) MBS laser fan: one LineSegments, animated opacity only
   const src=_ref11sgOff()?at(.22,-118,152):at(.162,-106,154),lp=[]; /* APEX-REF11-SGVISTA */
   for(let i=0;i<(low?4:7);i++){const a=-.9+i*.3;
@@ -12254,26 +12116,7 @@ function buildRef10Singapore(){
     blending:THREE.AdditiveBlending,depthWrite:false,fog:false});
   const lasers=new THREE.LineSegments(lg,lm);lasers.name="ref10SgLasers";
   lasers.frustumCulled=false;envGroup.add(lasers);
-  // c) centre wet sheen ribbon (mobile has no planar reflection)
-  const sheenMat=new THREE.MeshBasicMaterial({color:0x10161a,transparent:true,
-    opacity:.05,blending:THREE.AdditiveBlending,depthWrite:false});
-  const sheen=ribbon(0,ROAD_W*.92,.055,sheenMat,18,{sub:1,cols:2});
-  if(sheen){sheen.name="wetStreaks";sheen.receiveShadow=false;}
-  // d) gantry/flood glow dots along start straight: one InstancedMesh
-  const nG=low?10:18;
-  const gg=new THREE.InstancedMesh(new THREE.SphereGeometry(.55,6,5),
-    new THREE.MeshBasicMaterial({color:0xffffff,fog:false}),nG*2);
-  gg.name="ref10SgGantryGlow";gg.frustumCulled=false;
-  let gi=0;
-  for(let i=0;i<nG;i++)for(const sgn of[-1,1]){
-    const p=at(.94+i/nG*.12,sgn*(ROAD_W/2+3.2),9.5);
-    dummy.position.copy(p);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
-    dummy.updateMatrix();gg.setMatrixAt(gi,dummy.matrix);
-    gg.setColorAt(gi++,_c.setHex(sgn<0?0xdfefff:0x37c8e0).multiplyScalar(2.0));}
-  if(gg.instanceColor)gg.instanceColor.needsUpdate=true;
-  envGroup.add(gg);
-  cinematicAnims.push((t)=>{lm.opacity=low?.32:.42+Math.sin(t*1.7)*.16;
-    sheenMat.opacity=(low?.30:.20)+Math.sin(t*.9)*.04;});
+  cinematicAnims.push((t)=>{lm.opacity=low?.32:.42+Math.sin(t*1.7)*.16;});
   // e) Hungarian broadcast chip (DOM, 0 draw), SG scene only via CSS
   if(!document.getElementById("ref10-sg-chip")){
     const st=document.createElement("style");
@@ -12288,7 +12131,7 @@ function buildRef10Singapore(){
     const hud=document.getElementById("hud");if(hud)hud.appendChild(chip);
   }
   if(typeof envStats!=="undefined"&&envStats)
-    envStats.ref10sg={draws:4,beacons:spots.length,gantryGlow:nG*2,low:!!low};
+    envStats.ref10sg={draws:2,low:!!low};
 }
 
 
@@ -12298,48 +12141,6 @@ function buildRef10Singapore(){
    Landmark/occluder/anchor moves above are 0-draw; corridor anchors
    remove generic buildings (negative draw). */
 function _ref11sgOff(){try{return new URLSearchParams(location.search).get("noref11sg")==="1";}catch(e){return false;}}
-function buildRef11SgVista(){
-  if(_ref11sgOff())return;
-  const low=typeof cinematicLow!=="undefined"&&cinematicLow;
-  const at=(f,off,y)=>{const sm=sampleAt(trackLen*f);
-    return new THREE.Vector3(sm.pos.x+sm.side.x*off,sm.pos.y+y,sm.pos.z+sm.side.z*off);};
-  const _c=new THREE.Color();
-  // a) mirror streaks on the precinct water (under MBS/lotus/supertree):
-  // elongated additive quads, deterministic hash jitter, instance colour
-  const nS=low?24:42;
-  const streaks=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),
-    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.22,
-      blending:THREE.AdditiveBlending,depthWrite:false}),nS);
-  streaks.name="ref11SgMirrorStreaks";streaks.frustumCulled=false;
-  const cols=[0xffd23c,0x37c8e0,0xb44fff,0xff4fa3,0xffe8c8];
-  for(let i=0;i<nS;i++){
-    const h1=Math.sin(i*127.1)*43758.5453,h2=Math.sin(i*311.7)*12543.123;
-    const r1=h1-Math.floor(h1),r2=h2-Math.floor(h2);
-    const p=at(.045+r1*.06,-34-r2*44,.45);
-    dummy.position.copy(p);dummy.rotation.set(-Math.PI/2,0,0);
-    dummy.scale.set(1.2+r1*2.2,10+r2*22,1);dummy.updateMatrix();
-    streaks.setMatrixAt(i,dummy.matrix);
-    streaks.setColorAt(i,_c.setHex(cols[i%cols.length]).multiplyScalar(1.5));}
-  if(streaks.instanceColor)streaks.instanceColor.needsUpdate=true;
-  envGroup.add(streaks);
-  // b) supertree purple canopy glow: fog-proof spheres at canopy tops
-  const glowSpots=[[.135,-52,93],[.125,-52,80],[.145,-52,85],[.13,-44,72],
-    [.14,-60,76],[.12,-58,68],[.15,-46,70]];
-  const glow=new THREE.InstancedMesh(new THREE.SphereGeometry(2.4,8,6),
-    new THREE.MeshBasicMaterial({color:0xffffff,fog:false,transparent:true,
-      opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}),
-    glowSpots.length);
-  glow.name="ref11SgSupertreeGlow";glow.frustumCulled=false;
-  glowSpots.forEach(([f,o,y],i)=>{
-    dummy.position.copy(at(f,o,y));dummy.rotation.set(0,0,0);
-    dummy.scale.set(1.6,.55,1.6);dummy.updateMatrix();
-    glow.setMatrixAt(i,dummy.matrix);
-    glow.setColorAt(i,_c.setHex(i%2?0x9a6bff:0xb44fff).multiplyScalar(1.9));});
-  if(glow.instanceColor)glow.instanceColor.needsUpdate=true;
-  envGroup.add(glow);
-  if(typeof envStats!=="undefined"&&envStats)
-    envStats.ref11sgvista={draws:2,streaks:nS,glow:glowSpots.length,low:!!low};
-}
 
 function buildSingaporeCinematic(){ /* APEX-REF11-SGVISTA */
   screenVenue="SINGAPORE · ÉJSZAKA";
@@ -12354,7 +12155,7 @@ function buildSingaporeCinematic(){ /* APEX-REF11-SGVISTA */
   // hero landmarkok
   const _mbs80=bayShipTowers();_mbs80.scale.setScalar(1.22);if(_ref11sgOff())placeOnTrack(_mbs80,.22,-118);else placeOnTrack(_mbs80,.162,-106,-1.35); /* APEX-REF11-SGVISTA */ /* REF10-SG */ /* APEX-POLISHED80-VISTA: MBS +8% sziluett, anchor/probe változatlan (08 P0) */
   placeOnTrack(esplanadeDomes(),.10,60);
-  const _sgTree80=supertreeGrove();if(_ref11sgOff()){_sgTree80.scale.set(1.05,1.32,1.05);placeOnTrack(_sgTree80,.38,64);}else{_sgTree80.scale.set(.85,1.5,.85);placeOnTrack(_sgTree80,.135,-52);_sgTree80.traverse(o=>{const m=o.material;if(m&&m.emissive){const h=m.emissive.getHex();if(h===0xff4fa3)m.emissive.setHex(0xb44fff);else if(h===0x4f7aff)m.emissive.setHex(0x7a3aff);}});} /* APEX-REF11-SGVISTA */ /* REF10-SG */ /* APEX-POLISHED80-VISTA: supertree +12%, anchor .38/62 marad */
+for(const [f,off,z] of[[.135,-46,1],[.142,-66,1.25],[.128,-70,.85],[.15,-44,.8],[.02,46,.9],[.03,62,1.15],[.52,-48,1.05],[.53,-66,.8],[.9,50,1]])placeOnTrack(wonder("szuperfa",z),f,off);
   const _sgFlyer80=ferrisWheel(_ref11sgOff()?68:72); /* APEX-REF11-SGVISTA */ /* REF10-SG *//* APEX-POLISHED80-VISTA: Flyer 56 -> 62 m, fehér-kék gyűrű, egységes kapszula (08 P1-4); generikus ferrisWheel más pályán változatlan */
   _sgFlyer80.traverse(o=>{
     if(o.isInstancedMesh&&o.count===28){const _c80=new THREE.Color(0xeaf2ff);
@@ -12419,7 +12220,6 @@ function buildSingaporeCinematic(){ /* APEX-REF11-SGVISTA */
   try{buildSingaporeNeon({THREE,placeOnTrack,sampleAt,ribbon,canvasTex,neonSignMesh,cinematicAnims,envGroup,envStats,ROAD_W,trackLen,low:cinematicLow,isLow:()=>cinematicLow});}catch(e){console.warn("singaporeNeon",e);}
   try{applySingaporePolish(SG_CTX(),{night:false});}catch(e){console.warn("sgPolish",e);}
   try{buildRef10Singapore();}catch(e){console.warn("ref10sg",e);}
-  try{buildRef11SgVista();}catch(e){console.warn("ref11sgvista",e);} /* APEX-REF11-SGVISTA */ /* REF10-SG */
 }
 
 /* ===== Baku cinematic (2026-12-18 19:39 iteráció) =====
@@ -12694,183 +12494,13 @@ function buildBakuCinematic(){
    cinematicLow, envGroup, sampleAt, trackLen, ROAD_W. */
 
 /* --- Közös: sziklafal-vetítés textúra (rétegzett kő + sólyom + felirat) --- */
-function qiddiyaCliffTex(w,h,haze){
-  return canvasTex(w,h,(x)=>{
-    const r=rng(2024);
-    const gr=x.createLinearGradient(0,0,0,h);
-    gr.addColorStop(0,"#6b4a30");gr.addColorStop(.45,"#86603c");
-    gr.addColorStop(.8,"#54382a");gr.addColorStop(1,"#38261c");
-    x.fillStyle=gr;x.fillRect(0,0,w,h);
-    for(let i=0;i<150;i++){ // rétegzett kőzet sávok
-      const y=r()*h;
-      x.fillStyle=`rgba(${130+r()*95|0},${88+r()*58|0},${52+r()*32|0},${.22+r()*.4})`;
-      x.beginPath();x.moveTo(0,y);
-      for(let px=0;px<=w;px+=64)x.lineTo(px,y+Math.sin(px*.01+i)*7+(r()-.5)*9);
-      x.lineTo(w,y+5+r()*16);x.lineTo(0,y+5+r()*16);x.closePath();x.fill();}
-    for(let i=0;i<11000;i++){ // kőszemcse
-      x.fillStyle=`rgba(${r()<.5?0:255},${r()<.5?10:225},185,${r()*.15})`;
-      x.fillRect(r()*w,r()*h,2.4,2.4);}
-    for(let i=0;i<46;i++){ // függőleges repedések / vízmosások
-      const cx=r()*w;x.strokeStyle=`rgba(20,12,8,${.25+r()*.35})`;
-      x.lineWidth=1+r()*2.4;x.beginPath();x.moveTo(cx,r()*h*.3);
-      x.lineTo(cx+(r()-.5)*36,h*(.55+r()*.45));x.stroke();}
-    // színes fényvetítés-foltok
-    const cols=["rgba(40,220,255,.34)","rgba(55,224,139,.28)",
-      "rgba(255,46,166,.26)","rgba(120,90,255,.30)"];
-    for(let i=0;i<10;i++){const cx=r()*w,cy=h*.2+r()*h*.62,rad=110+r()*220;
-      const rg=x.createRadialGradient(cx,cy,8,cx,cy,rad);
-      rg.addColorStop(0,cols[i%4]);rg.addColorStop(1,"rgba(0,0,0,0)");
-      x.fillStyle=rg;x.fillRect(cx-rad,cy-rad,rad*2,rad*2);}
-    /* Sólyom/sas vonalrajz-vetítés (saját, stilizált): ívelt szárny-
-       tollak cyan fényvonallal, fej jobbra nézve — referencia-motívum. */
-    x.save();x.translate(w*.30,h*.40);x.scale(w/2048,h/768);
-    x.lineCap="round";
-    for(let pass=0;pass<2;pass++){
-      x.strokeStyle=pass?"rgba(225,250,255,.95)":"rgba(40,200,255,.55)";
-      x.lineWidth=pass?5:13;x.shadowColor="#28c8ff";
-      x.shadowBlur=pass?16:34;
-      for(let i=0;i<7;i++){ // szárnytollak: balra-felfelé ívelő vonalak
-        x.beginPath();x.moveTo(60,120-i*16);
-        x.quadraticCurveTo(-190-i*38,-60-i*52,-430-i*30,-330+i*44);
-        x.stroke();}
-      for(let i=0;i<5;i++){ // faroktollak
-        x.beginPath();x.moveTo(40,150);
-        x.quadraticCurveTo(-120-i*30,230+i*26,-300-i*44,300+i*30);
-        x.stroke();}
-      x.beginPath(); // test + fej + csőr
-      x.moveTo(-60,190);x.quadraticCurveTo(90,60,210,-30);
-      x.quadraticCurveTo(300,-95,392,-78);x.lineTo(452,-38);
-      x.lineTo(384,-22);x.quadraticCurveTo(300,42,190,120);
-      x.quadraticCurveTo(60,215,-60,190);x.stroke();
-      x.beginPath();x.arc(330,-52,13,0,6.29);x.stroke(); // szem
-    }
-    x.restore();
-    // hegyvonulat-sziluett cyan/magenta vonallal az alsó harmadban
-    for(const [col,base,amp,seed] of [["#28e0ff",.80,86,11],
-        ["#ff2ea6",.88,64,23],["#7a5aff",.94,44,37]]){
-      const rr=rng(seed);x.strokeStyle=col;x.lineWidth=5;
-      x.shadowColor=col;x.shadowBlur=18;x.beginPath();
-      let px=0,py=h*base;x.moveTo(0,py);
-      while(px<w){px+=70+rr()*130;py=h*base-(rr()*amp);
-        x.lineTo(px,py);px+=50+rr()*90;x.lineTo(px,h*base+rr()*16);}
-      x.stroke();x.shadowBlur=0;
-      x.fillStyle="rgba(16,24,52,.34)";x.lineTo(w,h);x.lineTo(0,h);
-      x.closePath();x.fill();}
-    // saját felirat, vetített fényként
-    x.textAlign="center";
-    x.shadowColor="#28e0ff";x.shadowBlur=30;
-    x.fillStyle="rgba(235,252,255,.96)";
-    x.font=`900 ${h*.155|0}px Arial`;
-    x.fillText("A P E X",w*.68,h*.52);
-    x.shadowColor="#ff2ea6";x.fillStyle="rgba(255,225,245,.94)";
-    x.font=`700 ${h*.072|0}px Arial`;
-    x.fillText("S P E E D   P A R K",w*.68,h*.64);
-    x.shadowBlur=0;
-    if(haze){ // távoli fal: pára a textúrába égetve (fog:false mellé)
-      const hg=x.createLinearGradient(0,0,0,h);
-      hg.addColorStop(0,"rgba(13,22,36,.52)");
-      hg.addColorStop(.6,"rgba(13,22,36,.38)");
-      hg.addColorStop(1,"rgba(13,22,36,.58)");
-      x.fillStyle=hg;x.fillRect(0,0,w,h);}
-  },1,1);
-}
 
-/* --- Távoli háttérfal (javított tuwaiqCliff, azonos név/szignatúra) ---
-   Kihelyezés: placeOnTrack(tuwaiqCliff(), f, offset, Math.PI)
-   (yawExtra=PI => előlap a pálya felé; DoubleSide biztosíték). */
-function tuwaiqCliff(){
-  const g=new THREE.Group();g.name="tuwaiqCliff";
-  const tex=qiddiyaCliffTex(2048,640,true);
-  const mat=new THREE.MeshStandardMaterial({map:tex,emissive:0xffffff,
-    emissiveMap:tex,emissiveIntensity:.62,roughness:1,
-    side:THREE.DoubleSide,fog:false});
-  const geo=new THREE.PlaneGeometry(2400,340,96,16);
-  const pos=geo.attributes.position,r=rng(777);
-  for(let i=0;i<pos.count;i++){
-    const px=pos.getX(i),py=pos.getY(i),t=(py+170)/340;
-    pos.setZ(i,Math.sin(px*.012)*26+Math.sin(px*.037+2)*13+(r()-.5)*7);
-    pos.setY(i,py+(Math.sin(px*.006+1)*40+Math.sin(px*.021)*14)*t*t);}
-  geo.computeVertexNormals();
-  const wall=new THREE.Mesh(geo,mat);wall.position.y=122;g.add(wall);
-  const skirt=new THREE.Mesh(new THREE.CylinderGeometry(760,820,26,64,1,true),
-    new THREE.MeshStandardMaterial({color:0x4a3826,roughness:1,
-      emissive:0x241810,emissiveIntensity:.4,side:THREE.DoubleSide,
-      fog:false}));
-  skirt.position.y=4;g.add(skirt);
-  return g;
-}
 
 /* --- HERO: pályát követő közeli sziklafal bal oldalt (referencia) ---
    f0..f1 pályafrakció, offset negatív = bal oldal (-side = bal).
    Winding: (alsó k, alsó k+1, felső k) normálisa tan x up = +side,
    azaz a pálya felé => előlap + olvasható felirat chase/cockpitból.
    3 sor: talp / kiugró párkány / szabálytalan gerinc. */
-function buildCliffRibbon(f0,f1,offset){
-  const steps=cinematicLow?64:110,repeats=3,r=rng(4242);
-  const heights=[];let hv=66;
-  for(let k=0;k<=steps;k++){ // simított gerincmagasság 52..88 m
-    hv+=(r()-.5)*9;hv=Math.max(52,Math.min(88,hv));
-    heights.push(hv+Math.sin(k*.23)*7);}
-  const rows=[{y:-9,lat:0,v:0},{y:.46,lat:5,v:.46},{y:1,lat:-10,v:1}];
-  const pos=[],uv=[],idx=[];
-  for(let k=0;k<=steps;k++){
-    const f=f0+(f1-f0)*k/steps,sm=sampleAt(trackLen*f),h=heights[k];
-    for(const row of rows){
-      const p=sm.pos.clone().addScaledVector(sm.side,offset+row.lat);
-      const y=row.y<0?sm.pos.y+row.y:sm.pos.y+h*row.y;
-      pos.push(p.x,y,p.z);uv.push(k/steps*repeats,row.v);}}
-  for(let k=0;k<steps;k++)for(let j=0;j<2;j++){
-    const a=k*3+j;idx.push(a,a+3,a+1, a+1,a+3,a+4);}
-  const geo=new THREE.BufferGeometry();
-  geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
-  geo.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
-  geo.setIndex(idx);geo.computeVertexNormals();
-  const tex=qiddiyaCliffTex(2048,768,false);
-  const mat=new THREE.MeshStandardMaterial({map:tex,emissive:0xffffff,
-    emissiveMap:tex,emissiveIntensity:.66,roughness:1,
-    side:THREE.DoubleSide}); // fog marad: 62 m-en áteresztés 0.996
-  const wall=new THREE.Mesh(geo,mat);wall.name="cliffRibbon";
-  envGroup.add(wall);
-  // gerinc-fénycsík (cyan->magenta vertex-gradiens, HDR, bloom)
-  const rp=[],rc=[],ri=[],col=new THREE.Color();
-  for(let k=0;k<=steps;k++){
-    const f=f0+(f1-f0)*k/steps,sm=sampleAt(trackLen*f),h=heights[k];
-    const p=sm.pos.clone().addScaledVector(sm.side,offset-9);
-    rp.push(p.x,sm.pos.y+h+.4,p.z, p.x,sm.pos.y+h+2.0,p.z);
-    col.setHSL(.52+.38*(k/steps),.95,.62).multiplyScalar(1.9);
-    rc.push(col.r,col.g,col.b, col.r,col.g,col.b);
-    if(k<steps){const a=k*2;ri.push(a,a+2,a+1, a+1,a+2,a+3);}}
-  const rgeo=new THREE.BufferGeometry();
-  rgeo.setAttribute("position",new THREE.Float32BufferAttribute(rp,3));
-  rgeo.setAttribute("color",new THREE.Float32BufferAttribute(rc,3));
-  rgeo.setIndex(ri);
-  const rim=new THREE.Mesh(rgeo,new THREE.MeshBasicMaterial({
-    vertexColors:true,side:THREE.DoubleSide,fog:false,
-    transparent:true,opacity:.92,blending:THREE.AdditiveBlending,
-    depthWrite:false}));
-  rim.name="cliffRim";rim.renderOrder=4;envGroup.add(rim);
-  // meleg uplight-foltok a fal tövében (1 instanced draw)
-  const poolTex=canvasTex(128,128,(x,w,h)=>{
-    const gr=x.createRadialGradient(64,64,4,64,64,64);
-    gr.addColorStop(0,"rgba(255,205,140,.95)");
-    gr.addColorStop(.55,"rgba(255,170,90,.34)");
-    gr.addColorStop(1,"rgba(255,170,90,0)");
-    x.fillStyle=gr;x.fillRect(0,0,w,h);},1,1);
-  const nUp=cinematicLow?12:22;
-  const up=new THREE.InstancedMesh(new THREE.PlaneGeometry(30,16),
-    new THREE.MeshBasicMaterial({map:poolTex,transparent:true,opacity:.5,
-      blending:THREE.AdditiveBlending,depthWrite:false,fog:false}),nUp);
-  up.name="cliffUplights";
-  for(let i=0;i<nUp;i++){
-    const f=f0+(f1-f0)*(i+.5)/nUp,sm=sampleAt(trackLen*f);
-    const p=sm.pos.clone().addScaledVector(sm.side,offset+13);
-    dummy.position.set(p.x,sm.pos.y+.15,p.z);
-    dummy.rotation.set(-Math.PI/2,0,Math.atan2(sm.tan.x,sm.tan.z));
-    dummy.scale.set(1,1,1);dummy.updateMatrix();
-    up.setMatrixAt(i,dummy.matrix);}
-  dummy.rotation.set(0,0,0);envGroup.add(up);
-  return wall;
-}
 
 /* --- Blade-gyűrű: ív a pálya fölött (referencia), HDR emissive --- */
 function qiddiyaAnnulus(rIn,rOut,seg){
@@ -12897,204 +12527,11 @@ function qiddiyaRingGradient(geo,hdr,hueShift){
   geo.setAttribute("color",new THREE.Float32BufferAttribute(cols,3));
   return geo;
 }
-function bladeRing(){
-  const g=new THREE.Group();g.name="bladeRing";
-  const R=38,CY=31; // tető 69 m, talppontok x=+-22 m (pálya 14 m széles)
-  const seg=cinematicLow?96:128;
-  const ringMat=new THREE.MeshBasicMaterial({vertexColors:true,fog:false});
-  const ring=new THREE.Mesh(
-    qiddiyaRingGradient(new THREE.TorusGeometry(R,2.6,14,seg),1.9,0),
-    ringMat);
-  ring.position.y=CY;g.add(ring);
-  const ring2Mat=new THREE.MeshBasicMaterial({vertexColors:true,fog:false});
-  const ring2=new THREE.Mesh(
-    qiddiyaRingGradient(new THREE.TorusGeometry(R-3.6,.9,10,seg),1.55,.07),
-    ring2Mat);
-  ring2.position.y=CY;g.add(ring2);
-  // felirat-sáv a gyűrűn kívül, mindkét menetirányból olvashatóan
-  const bandTex=canvasTex(2048,128,(x,w,h)=>{
-    const gr=x.createLinearGradient(0,0,w,0);
-    gr.addColorStop(0,"rgba(10,60,90,.92)");gr.addColorStop(.5,"rgba(40,20,90,.92)");
-    gr.addColorStop(1,"rgba(90,10,60,.92)");
-    x.fillStyle=gr;x.fillRect(0,0,w,h);
-    x.textAlign="center";x.textBaseline="middle";
-    x.shadowColor="#28e0ff";x.shadowBlur=16;x.fillStyle="#eafcff";
-    x.font="900 64px Arial";
-    x.fillText("APEX SPEED PARK  ·  VELTRA  ·  ",w*.25,h/2+2);
-    x.shadowColor="#ff2ea6";
-    x.fillText("APEX SPEED PARK  ·  VELTRA  ·  ",w*.75,h/2+2);
-  },1,1);
-  const bandMat=new THREE.MeshBasicMaterial({map:bandTex,transparent:true,
-    opacity:.96,side:THREE.FrontSide,fog:false,depthWrite:false});
-  bandMat.color.setScalar(1.5);
-  const bandGeo=qiddiyaAnnulus(R+2.8,R+6.8,seg);
-  const bandA=new THREE.Mesh(bandGeo,bandMat);
-  bandA.position.set(0,CY,.9);bandA.renderOrder=5;g.add(bandA);
-  const bandB=new THREE.Mesh(bandGeo,bandMat);
-  bandB.position.set(0,CY,-.9);bandB.rotation.y=Math.PI;
-  bandB.renderOrder=5;g.add(bandB);
-  // LED-pontok a gyűrű mindkét homlokán (oktaéder: 8 tri/db)
-  const nDots=cinematicLow?64:96;
-  const dots=new THREE.InstancedMesh(new THREE.OctahedronGeometry(.72),
-    new THREE.MeshBasicMaterial({fog:false}),nDots*2);
-  dots.name="bladeDots";
-  const col=new THREE.Color();let di=0;
-  for(const zo of[2.9,-2.9])for(let i=0;i<nDots;i++){
-    const a=i/nDots*Math.PI*2;
-    dummy.position.set(Math.cos(a)*R,CY+Math.sin(a)*R,zo);
-    dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);dummy.updateMatrix();
-    dots.setMatrixAt(di,dummy.matrix);
-    const t=(Math.cos(a)+1)/2;
-    dots.setColorAt(di,col.setHSL(.52+.40*(1-t),.95,.68).multiplyScalar(1.9));
-    di++;}
-  g.add(dots);
-  // támasz-pilonok + talapzat a gyűrű talppontjainál
-  const steel=new THREE.MeshStandardMaterial({color:0x39424e,roughness:.35,
-    metalness:.75,emissive:0x28c8e0,emissiveIntensity:.30});
-  for(const sx of[-22,22]){
-    const leg=new THREE.Mesh(new THREE.CylinderGeometry(1.6,2.6,17,14),steel);
-    leg.position.set(sx,8.5,0);leg.rotation.z=sx<0?.30:-.30;g.add(leg);
-    const foot=new THREE.Mesh(kitBox(9,3.2,12),steel);
-    foot.position.set(sx*1.06,1.6,0);g.add(foot);}
-  const sign=neonSignMesh("VELTRA ARENA","#b49aff",30,3.6);
-  sign.position.set(23.4,7,-6.2);sign.rotation.y=Math.PI;g.add(sign);
-  const sign2=neonSignMesh("VELTRA ARENA","#b49aff",30,3.6);
-  sign2.position.set(-23.4,7,6.2);g.add(sign2);
-  // lézerek a gyűrű tetejéről/széléről, pásztázva
-  const beams=new THREE.Group();beams.position.y=CY+R-4;g.add(beams);
-  const beamCols=[0x2a7aff,0x28e0ff,0xff2ea6,0x7a5aff];
-  const holders=[];
-  for(let i=0;i<(cinematicLow?4:8);i++){
-    const bm=new THREE.MeshBasicMaterial({color:beamCols[i%4],
-      transparent:true,opacity:.20,blending:THREE.AdditiveBlending,
-      depthWrite:false,side:THREE.DoubleSide,fog:false});
-    bm.color.multiplyScalar(1.7);
-    const cone=new THREE.Mesh(new THREE.ConeGeometry(2.4,300,12,1,true),bm);
-    cone.position.y=150;
-    const holder=new THREE.Group();
-    holder.rotation.z=(i%2?1:-1)*(.35+.16*(i>>1));
-    holder.rotation.x=((i>>1)%2?1:-1)*.28;
-    holder.add(cone);beams.add(holder);holders.push(holder);}
-  beams.userData.noMerge=true;
-  cinematicAnims.push((t,dt)=>{
-    const pulse=1+Math.sin(t*1.7)*.10; // emissive lüktetés, bloom felett marad
-    ringMat.color.setScalar(pulse);ring2Mat.color.setScalar(2-pulse);
-    if(!cinematicLow)bandTex.offset.x=(bandTex.offset.x+dt*.012)%1;
-    holders.forEach((hd,i)=>{
-      hd.rotation.y=Math.sin(t*.35+i*1.31)*.55;
-      hd.rotation.z=((i%2)?1:-1)*(.42+Math.sin(t*.5+i)*.18);});});
-  return g;
-}
 /* Ív kihelyezése a pálya fölé: local +Z = menetirány, gyűrűsík
    merőleges a tangensre, local +X = bal oldal (cyan), -X = jobb. */
-function placeBladeArch(f){
-  const sm=sampleAt(trackLen*f),g=bladeRing();
-  g.position.copy(sm.pos);
-  g.rotation.y=Math.atan2(sm.tan.x,sm.tan.z);
-  envGroup.add(g);return g;
-}
 
 /* --- Stadion: íves lelátó tömeggel + LED-tető + reflektorok ---
    placeOnTrack-konvenció: pálya felőli oldal local -Z, az ív +Z-n. */
-function ledStadium(){
-  const g=new THREE.Group();g.name="ledStadium";
-  // lelátó-ív: tömegtextúra (pontok) + LED-sávok, emissive
-  const crowdTex=canvasTex(1024,512,(x,w,h)=>{
-    const r=rng(2063);
-    x.fillStyle="#141a2c";x.fillRect(0,0,w,h);
-    for(let i=0;i<15000;i++){ // tömeg: telefonfények + ruhaszínek
-      x.fillStyle=r()<.16?"rgba(255,250,230,.95)":
-        `hsla(${r()*360|0},55%,${42+r()*34|0}%,.9)`;
-      x.fillRect(r()*w,h*.14+r()*h*.72,2.6,3.4);}
-    for(const yy of[0,h*.885]){ // LED-sáv felül és alul (v-irány biztos)
-      const gr=x.createLinearGradient(0,0,w,0);
-      gr.addColorStop(0,"#0a4a8e");gr.addColorStop(.5,"#28c8e0");
-      gr.addColorStop(1,"#ff2ea6");x.fillStyle=gr;
-      x.fillRect(0,yy,w,h*.115);}
-    x.fillStyle="rgba(0,0,0,.35)";
-    for(let y=h*.2;y<h*.86;y+=26)x.fillRect(0,y,w,4); // sorok árnyéka
-  },3,1);
-  const shellMat=new THREE.MeshStandardMaterial({map:crowdTex,
-    emissive:0xffffff,emissiveMap:crowdTex,emissiveIntensity:.85,
-    roughness:.9,side:THREE.DoubleSide});
-  const shell=new THREE.Mesh(
-    new THREE.CylinderGeometry(62,56,32,56,1,true,-1.05,2.1),shellMat);
-  shell.position.y=19;g.add(shell);
-  // pódium homlokzat-skinnal
-  const bowl=new THREE.Mesh(new THREE.CylinderGeometry(58,50,10,48),
-    skinMat(facadeSkin(2063,{lit:.8,rows:4,cols:40,warm:"#ffe2b0",
-      top:"#4a3a5e",bottom:"#241a30"}),1.05));
-  bowl.scale.z=.78;bowl.position.y=5;g.add(bowl);
-  // LED-tetőív: külső FrontSide + belső BackSide tükör-kompenzált
-  // textúrával, hogy a pályáról (konkáv oldal) is olvasható legyen
-  const roofTex=canvasTex(1024,160,(x,w,h)=>{
-    const gr=x.createLinearGradient(0,0,w,0);
-    gr.addColorStop(0,"#123a8e");gr.addColorStop(.35,"#28c8e0");
-    gr.addColorStop(.62,"#ff2ea6");gr.addColorStop(1,"#ffb400");
-    x.fillStyle=gr;x.fillRect(0,0,w,h);
-    x.fillStyle="rgba(6,10,30,.5)";
-    for(let y=8;y<h;y+=17)x.fillRect(0,y,w,5);
-    x.textAlign="center";x.shadowColor="#ffffff";x.shadowBlur=20;
-    x.fillStyle="#ffffff";x.font="900 74px Arial";
-    x.fillText("VELTRA FESTIVAL",w/2,h*.66);
-  },2,1);
-  const roofMat=new THREE.MeshBasicMaterial({map:roofTex,
-    side:THREE.FrontSide,fog:false});
-  roofMat.color.setScalar(1.35);
-  const roof=new THREE.Mesh(
-    new THREE.CylinderGeometry(67,67,10,56,1,true,-1.12,2.24),roofMat);
-  roof.position.y=40;roof.rotation.x=.10;g.add(roof);
-  const roofTexIn=roofTex.clone();roofTexIn.repeat.x=-2;roofTexIn.needsUpdate=true;
-  const roofMatIn=new THREE.MeshBasicMaterial({map:roofTexIn,
-    side:THREE.BackSide,fog:false});
-  roofMatIn.color.setScalar(1.35);
-  const roofIn=new THREE.Mesh(
-    new THREE.CylinderGeometry(66.4,66.4,10,56,1,true,-1.12,2.24),roofMatIn);
-  roofIn.position.y=40;roofIn.rotation.x=.10;g.add(roofIn);
-  // tetőperem fénycsík
-  const rimMat=new THREE.MeshBasicMaterial({color:0x28e0ff,fog:false});
-  rimMat.color.multiplyScalar(1.8);
-  const rim=new THREE.Mesh(
-    new THREE.CylinderGeometry(67.3,67.3,1.3,56,1,true,-1.12,2.24),rimMat);
-  rim.position.y=45.4;g.add(rim);
-  // reflektor-pilonok HDR fejjel + fénykúppal a lelátó/pálya felé
-  const pylonMat=new THREE.MeshStandardMaterial({color:0x8a94a4,roughness:.35,
-    metalness:.75,emissive:0xff2ea6,emissiveIntensity:.25});
-  const headMat=new THREE.MeshBasicMaterial({color:0xfff2d8,fog:false});
-  headMat.color.multiplyScalar(2.6);
-  const coneMat=new THREE.MeshBasicMaterial({color:0xffe9c4,transparent:true,
-    opacity:.09,blending:THREE.AdditiveBlending,depthWrite:false,
-    side:THREE.DoubleSide,fog:false});
-  for(const a of[-.95,-.34,.34,.95]){
-    const px=Math.sin(a)*64,pz=Math.cos(a)*64;
-    const py=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.8,52,12),pylonMat);
-    py.position.set(px,26,pz);g.add(py);
-    const head=new THREE.Mesh(kitBox(7,2.6,.8),headMat);
-    head.position.set(px,53,pz);head.lookAt(0,44,-40);g.add(head);
-    const cone=new THREE.Mesh(new THREE.ConeGeometry(17,64,18,1,true),coneMat);
-    cone.position.set(px*.82,26,pz*.82-8);cone.rotation.x=.32;g.add(cone);}
-  // kivetítő a pálya felé (local -Z, olvasható)
-  const scrTex=canvasTex(512,288,(x,w,h)=>{
-    const gr=x.createLinearGradient(0,0,w,h);
-    gr.addColorStop(0,"#061c4e");gr.addColorStop(.6,"#0e5e8e");
-    gr.addColorStop(1,"#5e1e6e");x.fillStyle=gr;x.fillRect(0,0,w,h);
-    x.textAlign="center";x.shadowColor="#28e0ff";x.shadowBlur=24;
-    x.fillStyle="#ffffff";x.font="900 92px Arial";
-    x.fillText("APEX LIVE",w/2,h*.52);
-    x.shadowColor="#ff2ea6";x.font="700 44px Arial";
-    x.fillText("ÉJSZAKAI NAGYDÍJ",w/2,h*.76);
-  },1,1);
-  const scrMat=new THREE.MeshBasicMaterial({map:scrTex,fog:false});
-  scrMat.color.setScalar(1.4);
-  const scr=new THREE.Mesh(new THREE.PlaneGeometry(34,19),scrMat);
-  scr.position.set(0,26,-34);scr.rotation.y=Math.PI;g.add(scr);
-  const scrBack=new THREE.Mesh(kitBox(35,20,1.2),pylonMat);
-  scrBack.position.set(0,26,-33.2);g.add(scrBack);
-  cinematicAnims.push((t,dt)=>{
-    if(!cinematicLow){roofTex.offset.x=(roofTex.offset.x+dt*.02)%1;
-      roofTexIn.offset.x=(-roofTex.offset.x)%1;}});
-  return g;
-}
 
 /* --- Tűzijáték: vertex-szín, csóva, alakzatok, culling nélkül --- */
 function fireworksShow(anchors){
@@ -13172,32 +12609,6 @@ function fireworksShow(anchors){
 }
 
 /* --- Külön lézershow: sziklafal-gerinc + stadion felől pásztázva --- */
-function qiddiyaLasers(){
-  const emitters=[[.06,-70,74],[.18,-70,80],[.30,-70,72],
-    [.78,118,56],[.84,90,48]];
-  const cols=[0x2a7aff,0x28e0ff,0xff2ea6,0x7a5aff];
-  const holders=[];
-  emitters.forEach(([f,off,h],ei)=>{
-    const sm=sampleAt(trackLen*f);
-    const p=sm.pos.clone().addScaledVector(sm.side,off);
-    const base=new THREE.Group();
-    base.position.set(p.x,sm.pos.y+h,p.z);envGroup.add(base);
-    const n=cinematicLow?1:2;
-    for(let i=0;i<n;i++){
-      const bm=new THREE.MeshBasicMaterial({color:cols[(ei+i)%4],
-        transparent:true,opacity:.17,blending:THREE.AdditiveBlending,
-        depthWrite:false,side:THREE.DoubleSide,fog:false});
-      bm.color.multiplyScalar(1.7);
-      const cone=new THREE.Mesh(new THREE.ConeGeometry(2.0,340,12,1,true),bm);
-      cone.position.y=170;
-      const holder=new THREE.Group();holder.add(cone);base.add(holder);
-      holders.push({holder,seed:ei*1.7+i*2.4});}});
-  cinematicAnims.push((t)=>{
-    for(const {holder,seed} of holders){
-      holder.rotation.y=Math.sin(t*.30+seed)*.9;
-      holder.rotation.z=.55+Math.sin(t*.43+seed*1.3)*.30;
-      holder.rotation.x=Math.cos(t*.37+seed)*.35;}});
-}
 
 
 function elevatedLedFascia(f0,f1){
@@ -13238,54 +12649,6 @@ function elevatedLedFascia(f0,f1){
           metalness:.7,emissive:0x37c8e0,emissiveIntensity:.18}));
       col.position.set(p.x,sm.pos.y-13,p.z);envGroup.add(col);}}
   cinematicAnims.push((t,dt)=>{if(!cinematicLow)tex.offset.x-=dt*.045;});
-}
-function rollerCoaster(){
-  const g=new THREE.Group();g.name="rollerCoaster";
-  const pts=[[-230,8,-40],[-180,64,-24],[-120,96,-6],[-58,44,8],[0,26,14],
-    [58,78,6],[116,108,-8],[172,52,-22],[228,14,-36],[268,44,-70],
-    [210,84,-104],[120,60,-118],[20,92,-108],[-90,58,-116],[-190,80,-96],
-    [-252,36,-70]].map(p=>new THREE.Vector3(p[0],p[1],p[2]));
-  const curve=new THREE.CatmullRomCurve3(pts,true,"catmullrom",.5);
-  const railMat=new THREE.MeshStandardMaterial({color:0x2ee6c8,roughness:.3,
-    metalness:.6,emissive:0x18b898,emissiveIntensity:.85});
-  for(const zo of[-1.1,1.1]){
-    const shifted=pts.map(p=>new THREE.Vector3(p.x,p.y,p.z+zo));
-    const c2=new THREE.CatmullRomCurve3(shifted,true,"catmullrom",.5);
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(c2,220,.34,6,true),railMat));}
-  const tieMat=new THREE.MeshStandardMaterial({color:0xd8dee6,roughness:.4,
-    metalness:.7,emissive:0x8a9ab0,emissiveIntensity:.25});
-  const ties=new THREE.InstancedMesh(kitBox(.5,.4,3.1),tieMat,150);
-  for(let i=0;i<150;i++){const u=i/150,p=curve.getPointAt(u),
-      tan=curve.getTangentAt(u);
-    dummy.position.copy(p);dummy.position.y-=.55;
-    dummy.rotation.set(0,Math.atan2(tan.x,tan.z),0);
-    dummy.scale.set(1,1,1);dummy.updateMatrix();ties.setMatrixAt(i,dummy.matrix);}
-  dummy.rotation.set(0,0,0);g.add(ties);
-  const supMat=new THREE.MeshStandardMaterial({color:0xe8ecf2,roughness:.35,
-    metalness:.65,emissive:0x37c8e0,emissiveIntensity:.16});
-  for(let i=0;i<26;i++){const p=curve.getPointAt(i/26);
-    if(p.y<12)continue;
-    const sup=new THREE.Mesh(new THREE.CylinderGeometry(.8,1.2,p.y,14),supMat);
-    sup.position.set(p.x,p.y/2,p.z);g.add(sup);}
-  // mozgó szerelvény világító kocsikkal
-  const train=new THREE.Group();g.add(train);
-  const carCols=[0xff4fa3,0xffb400,0x37c8e0,0x37e08b,0xb49aff,0xff5a3c];
-  const cars=[];
-  for(let i=0;i<6;i++){
-    const car=new THREE.Mesh(kitBox(3.4,1.7,5.4),
-      new THREE.MeshStandardMaterial({color:carCols[i],roughness:.3,
-        metalness:.4,emissive:carCols[i],emissiveIntensity:.75}));
-    train.add(car);cars.push(car);}
-  let u0=.12;
-  cinematicAnims.push((t,dt)=>{
-    u0=(u0+dt*(cinematicLow?.012:.03))%1;
-    cars.forEach((car,i)=>{
-      const u=((u0-i*.0062)%1+1)%1,p=curve.getPointAt(u),
-        tan=curve.getTangentAt(u);
-      car.position.copy(p);car.position.y+=1.25;
-      car.rotation.set(0,Math.atan2(tan.x,tan.z),0);
-      car.rotateX(-Math.asin(THREE.MathUtils.clamp(tan.y,-1,1))*.8);});});
-  return g;
 }
 
 function waterPark(){
@@ -13430,127 +12793,6 @@ function qiddiyaDistrict(){
    előtt, vetítés-sík (csak desktop), második hullámvasút-sziluett,
    stadion-rácskupola, vízpark fény-instanced, tűzijáték-réteg (desktop).
    Mobil (cinematicLow): 4 env draw. Kill: ?noref10qd=1 */
-function ref10QdEnv(){
-  if(typeof location!=="undefined"&&/[?&]noref10qd=1/.test(location.search))return;
-  const low=!!cinematicLow;
-  const at=(f,off,y)=>{const sm=sampleAt(trackLen*f);
-    const p=sm.pos.clone().addScaledVector(sm.side,off);
-    return{sm,p:new THREE.Vector3(p.x,sm.pos.y+(y||0),p.z)};};
-  const faceTrack=(m,sm)=>{m.rotation.y=Math.atan2(sm.side.x,sm.side.z);};
-
-  /* 1) Óriás Blade-gyűrű a sziklafal előtt (panoráma főmotívum):
-        a meglévő pálya-fölötti ív (R38) mellé távoli, cliff-be ágyazott
-        gyűrű, HDR vertex-gradienssel, fog:false — 1 draw, 1440 tri. */
-  {const{sm,p}=at(.17,-235,88);
-   const mat=new THREE.MeshBasicMaterial({vertexColors:true,fog:false});
-   const ring=new THREE.Mesh(
-     qiddiyaRingGradient(new THREE.TorusGeometry(95,3.0,10,72),2.1,.02),mat);
-   ring.name="ref10qdMegaBlade";ring.position.copy(p);faceTrack(ring,sm);
-   ring.frustumCulled=false;envGroup.add(ring);
-   cinematicAnims.push((t)=>{mat.color.setScalar(1+Math.sin(t*1.4)*.12);});}
-
-  /* 2) Sziklafal-vetítés erősítő sík (csak desktop): kontúrvonalak +
-        sólyom-ív + felirat, additív, a cliff-ribbon elé (-54 m).
-        1 draw, 2 tri. Mobilon kimarad (a ribbon textúrája már hordozza). */
-  if(!low){const{sm,p}=at(.17,-54,34);
-   const tex=canvasTex(1024,384,(x,w,h)=>{
-     x.clearRect(0,0,w,h);x.lineCap="round";
-     for(let i=0;i<9;i++){x.strokeStyle=`rgba(40,220,255,${.75-i*.06})`;
-       x.lineWidth=3;x.shadowColor="#28c8ff";x.shadowBlur=14;
-       x.beginPath();x.moveTo(40,h*.92-i*16);
-       x.bezierCurveTo(w*.3,h*(.55-i*.045),w*.62,h*(.78-i*.03),w-40,h*(.34-i*.02));
-       x.stroke();}
-     x.shadowColor="#ff2ea6";x.shadowBlur=22;x.textAlign="center";
-     x.fillStyle="rgba(255,240,250,.97)";x.font="900 74px Arial";
-     x.fillText("APEX SPEED PARK",w/2,h*.30);
-     x.shadowColor="#28e0ff";x.fillStyle="rgba(220,250,255,.95)";
-     x.font="700 34px Arial";x.fillText("É J S Z A K A I   N A G Y D Í J",w/2,h*.44);
-   },1,1);
-   const m=new THREE.Mesh(new THREE.PlaneGeometry(240,90),
-     new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:.92,
-       blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
-   m.material.color.setScalar(1.45);m.name="ref10qdCliffProjection";
-   m.position.copy(p);faceTrack(m,sm);m.renderOrder=4;envGroup.add(m);}
-
-  /* 3) Hullámvasút-sziluett bal oldalt (a cliff-ribbon vége után):
-        magenta fénycső hurok + toronyív, fog:false — 1 draw, ~1440 tri.
-        A meglévő coaster (.34, +120) jobb oldalt marad. */
-  {const{sm,p}=at(.44,-150,0);
-   const pts=[[-190,10,0],[-130,86,0],[-60,118,0],[10,52,0],[70,96,0],
-     [140,132,0],[205,58,0],[240,16,0],[170,74,-46],[60,104,-58],
-     [-70,66,-52],[-175,92,-40]].map(q=>new THREE.Vector3(q[0],q[1],q[2]));
-   const curve=new THREE.CatmullRomCurve3(pts,true,"catmullrom",.5);
-   const mat=new THREE.MeshBasicMaterial({color:0xff2ea6,fog:false});
-   mat.color.multiplyScalar(1.55);
-   const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,120,1.15,6,true),mat);
-   tube.name="ref10qdCoasterSilhouette";tube.position.copy(p);
-   tube.rotation.y=Math.atan2(sm.tan.x,sm.tan.z);
-   tube.frustumCulled=false;envGroup.add(tube);}
-
-  /* 4) Stadion rácskupola (panoráma íves LED-tető): wireframe félgömb
-        a meglévő ledStadium (.78,+118) fölé — 1 draw, ~728 tri (vonal). */
-  {const{sm,p}=at(.78,118,42);
-   const mat=new THREE.MeshBasicMaterial({color:0x7a5aff,wireframe:true,
-     transparent:true,opacity:.55,fog:false});
-   mat.color.multiplyScalar(1.6);
-   const dome=new THREE.Mesh(
-     new THREE.SphereGeometry(72,28,14,0,Math.PI*2,0,Math.PI/2),mat);
-   dome.name="ref10qdStadiumDome";dome.scale.set(1,.42,.78);
-   dome.position.copy(p);dome.rotation.y=Math.atan2(sm.tan.x,sm.tan.z);
-   envGroup.add(dome);}
-
-  /* 5) Vízpark fény-erősítés: instanced cián korongok + szökőkút-kúpok
-        a meglévő waterPark (.56,-112) fölé/köré — 1 draw, 18 inst, ~864 tri. */
-  {const{sm,p}=at(.56,-112,0);
-   const geo=new THREE.CylinderGeometry(1,.25,1,12);
-   const mat=new THREE.MeshBasicMaterial({fog:false,
-     transparent:true,opacity:.85,blending:THREE.AdditiveBlending,
-     depthWrite:false});
-   const inst=new THREE.InstancedMesh(geo,mat,18);
-   inst.name="ref10qdWaterGlow";
-   const d=new THREE.Object3D(),c=new THREE.Color();
-   const spots=[[-38,-16,44],[30,20,52],[42,-34,34],[-14,42,40],
-     [0,0,20],[-60,30,16],[58,8,18],[12,-58,16],[-30,-52,14]];
-   let n=0;
-   for(const[sx,sz,r]of spots){ /* medence-fénykorong */
-     d.position.set(sx,5.2,sz);d.rotation.set(0,0,0);
-     d.scale.set(r*.46,.7,r*.34);d.updateMatrix();
-     inst.setMatrixAt(n,d.matrix);
-     inst.setColorAt(n,c.set(0x18e0ff).multiplyScalar(1.5));n++;}
-   for(const[sx,sz]of spots){ /* szökőkút-sugár */
-     d.position.set(sx,11,sz);d.rotation.set(0,0,0);
-     d.scale.set(1.6,13,1.6);d.updateMatrix();
-     inst.setMatrixAt(n,d.matrix);
-     inst.setColorAt(n,c.set(0xbdf2ff).multiplyScalar(1.7));n++;}
-   inst.count=n;inst.position.copy(p);
-   inst.rotation.y=Math.atan2(sm.tan.x,sm.tan.z);
-   inst.renderOrder=4;envGroup.add(inst);}
-
-  /* 6) Tűzijáték-réteg (csak desktop): statikus gömb-klaszterek a
-        Blade/stadion fölött, pulzáló additív Points — 1 draw, 0 tri.
-        A meglévő fireworksShowPolished shader-rendszer marad a fő. */
-  if(!low){
-   const pos=[],col=[],c=new THREE.Color();
-   const cols=[0xff2ea6,0xffd23c,0x28e0ff,0xb49aff,0xffffff];
-   [[.10,-150,190],[.78,150,175],[.44,-170,185]].forEach(([f,off,h],bi)=>{
-     const{sm,p}=at(f,off,h);const r=rng(9100+bi*77);
-     for(let i=0;i<260;i++){const th=r()*Math.PI*2,ph=Math.acos(2*r()-1),
-       rad=26+r()*22;
-       pos.push(p.x+Math.sin(ph)*Math.cos(th)*rad,
-                p.y+Math.cos(ph)*rad*.92,
-                p.z+Math.sin(ph)*Math.sin(th)*rad);
-       col.push(...c.set(cols[(bi+i)%cols.length]).multiplyScalar(1.9).toArray());}});
-   const geo=new THREE.BufferGeometry();
-   geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
-   geo.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
-   const mat=new THREE.PointsMaterial({size:3.4,vertexColors:true,
-     transparent:true,opacity:.9,blending:THREE.AdditiveBlending,
-     depthWrite:false,fog:false});
-   const pts=new THREE.Points(geo,mat);pts.name="ref10qdFireworks";
-   pts.frustumCulled=false;pts.renderOrder=6;envGroup.add(pts);
-   cinematicAnims.push((t)=>{mat.opacity=.62+.34*Math.sin(t*2.3);
-     mat.size=3.1+.7*Math.sin(t*3.1);});}
-}
 /* APEX-REF11-QDVISTA — rajt-vista: sziklafal + Blade-gyűrű + stadion +
    hullámvasút együtt a rajtrácsról (chase + cockpit), referencia:
    1000099018 (panoráma) + 1000099014 (cockpit). A ref10 duplikátumokat
@@ -13559,91 +12801,6 @@ function ref10QdEnv(){
    landmarkok (bladeArch f .10, coaster f .34, ledStadium f .78)
    maradnak. Új draw mobil: +3 (szikla-háttér, stadionhéj, arany
    sziklák instanced), ~1 580 tri. Kill: ?noref11qd=1 */
-function ref11QdVista(){
-  if(typeof location!=="undefined"&&/[?&]noref11qd=1/.test(location.search))return;
-  const g0=sampleAt(-54.8); // játékos rajtkocka (slot 9)
-  const fwd=g0.tan.clone();fwd.y=0;fwd.normalize();
-  const side=g0.side.clone();side.y=0;side.normalize(); // +side = képernyő-jobb
-  const at=(dist,lat,y)=>new THREE.Vector3(
-    g0.pos.x+fwd.x*dist+side.x*lat,y,g0.pos.z+fwd.z*dist+side.z*lat);
-  const faceYaw=Math.atan2(-fwd.x,-fwd.z); // local +Z a rajtrács felé
-
-  /* 1) Szikla-háttér (Tuwaiq-mesa) a gyűrű mögé: 640x200 m sík,
-        sziluett-displacement, vetítés-textúra, fog:false — 1 draw, 960 tri.
-        Sík-távolság a középvonaltól min 47,7 m (kódból számolva). */
-  {const tex=qiddiyaCliffTex(cinematicLow?1024:2048,640,true);
-   const geo=new THREE.PlaneGeometry(640,200,48,10);
-   const pos=geo.attributes.position,r=rng(1117);
-   for(let i=0;i<pos.count;i++){
-     const px=pos.getX(i),py=pos.getY(i),t=(py+100)/200;
-     pos.setZ(i,Math.sin(px*.014)*22+Math.sin(px*.041+2)*11+(r()-.5)*6);
-     pos.setY(i,py+(Math.sin(px*.008+1)*34+Math.sin(px*.023)*12)*t*t);}
-   geo.computeVertexNormals();
-   const mat=new THREE.MeshStandardMaterial({map:tex,emissive:0xffffff,
-     emissiveMap:tex,emissiveIntensity:.74,roughness:1,
-     side:THREE.DoubleSide,fog:false});
-   const wall=new THREE.Mesh(geo,mat);wall.name="ref11qdCliffBackdrop";
-   wall.position.copy(at(520,-20,86));wall.rotation.y=faceYaw;
-   wall.frustumCulled=false;envGroup.add(wall);}
-
-  /* 2) Ref10 duplikátumok áthelyezése/skálázása a vistába (0 új draw).
-        Gyűrű R95x1,05=~100 (tető y~192, elev 21,5°), coaster x0,72
-        (tető y~95), kupola R72 -> x1,18/y0,58 (tető y~78). */
-  const move=(name,dist,lat,y,sx,sy,sz)=>{
-    const o=envGroup.getObjectByName(name);if(!o)return;
-    o.position.copy(at(dist,lat,y));o.rotation.set(0,faceYaw,0);
-    o.scale.set(sx,sy,sz);o.frustumCulled=false;};
-  move("ref10qdMegaBlade",470,-45,92,1.05,1.05,1.05);
-  move("ref10qdCoasterSilhouette",410,-170,2,.72,.72,.72);
-  move("ref10qdStadiumDome",540,205,36,1.18,.58,.92);
-
-  /* 3) Stadionhéj a kupola alá: íves lelátó-homlokzat tömeg+LED
-        textúrával, konvex oldal a rajt felé — 1 draw, 96 tri. */
-  {const tex=canvasTex(1024,256,(x,w,h)=>{
-     const r=rng(1123);x.fillStyle="#181126";x.fillRect(0,0,w,h);
-     for(let i=0;i<9000;i++){ // tömeg + telefonfények
-       x.fillStyle=r()<.18?"rgba(255,246,220,.95)":
-         `hsla(${r()*360|0},55%,${40+r()*34|0}%,.9)`;
-       x.fillRect(r()*w,h*.30+r()*h*.62,2.6,3.4);}
-     const gr=x.createLinearGradient(0,0,w,0); // LED-tetősáv
-     gr.addColorStop(0,"#123a8e");gr.addColorStop(.35,"#28c8e0");
-     gr.addColorStop(.62,"#ff2ea6");gr.addColorStop(1,"#ffb400");
-     x.fillStyle=gr;x.fillRect(0,0,w,h*.24);
-     x.fillStyle="rgba(6,10,30,.45)";
-     for(let y=6;y<h*.24;y+=13)x.fillRect(0,y,w,4);
-     x.textAlign="center";x.shadowColor="#fff";x.shadowBlur=16;
-     x.fillStyle="#fff";x.font="900 44px Arial";
-     x.fillText("VELTRA FESTIVAL",w/2,h*.175);x.shadowBlur=0;
-     x.fillStyle="#ffb400";x.fillRect(0,h*.92,w,h*.08); // arany lábazat
-   },2,1);
-   const mat=new THREE.MeshStandardMaterial({map:tex,emissive:0xffffff,
-     emissiveMap:tex,emissiveIntensity:.82,roughness:.9,
-     side:THREE.DoubleSide,fog:false});
-   const shell=new THREE.Mesh(
-     new THREE.CylinderGeometry(84,78,38,48,1,true,-1.05,2.1),mat);
-   shell.name="ref11qdStadiumShell";shell.scale.set(1,1,.82);
-   shell.position.copy(at(540,205,19));shell.rotation.y=faceYaw;
-   shell.frustumCulled=false;envGroup.add(shell);}
-
-  /* 4) Sivatagi arany sziklák a vista előterében (infield) — 1 draw
-        instanced, 26 db x 20 tri = 520 tri. A generikus város helyett
-        ez adja az előtér-mélységet a rajt felől. */
-  {const r=rng(1131),n=cinematicLow?18:26;
-   const inst=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,0),
-     new THREE.MeshStandardMaterial({roughness:1,flatShading:true,
-       emissive:0x3a2408,emissiveIntensity:.5}),n);
-   inst.name="ref11qdGoldRocks";
-   const d=new THREE.Object3D(),c=new THREE.Color();
-   for(let i=0;i<n;i++){
-     const dist=170+r()*230,lat=(r()<.5?-1:1)*(70+r()*230);
-     const sx=7+r()*13,sy=3+r()*6,sz=6+r()*10;
-     const p=at(dist,lat,sy*.32);
-     d.position.copy(p);d.rotation.set(0,r()*6.28,0);
-     d.scale.set(sx,sy,sz);d.updateMatrix();
-     inst.setMatrixAt(i,d.matrix);
-     inst.setColorAt(i,c.setHSL(.085+r()*.03,.62,.30+r()*.16));}
-   inst.frustumCulled=false;envGroup.add(inst);}
-}
 function buildQiddiyaCinematic(){
   screenVenue="APEX SPEED PARK · SIVATAG";
   // fénycsíkok a pálya szélén (türkiz / magenta)
@@ -13654,14 +12811,11 @@ function buildQiddiyaCinematic(){
     const strip=ribbon(sgn*(ROAD_W/2+1.85),.22,.03,stripMat,10);
     strip.receiveShadow=false;}
   // Tuwaiq sziklafal háttérben, több szegmensben
-  buildCliffRibbon(/[?&]noref11qd=1/.test(location.search)?0:-.055,.34,/[?&]noref11qd=1/.test(location.search)?-62:-58); /* APEX-REF11-QDVISTA rajt mögé is */
-  placeOnTrack(tuwaiqCliff(),.72,-840,Math.PI); // előlap a pálya felé
-  placeOnTrack(tuwaiqCliff(),.02,880,Math.PI);
-  // hero landmarkok
-  placeBladeArch(.10); // polished60/17: ív a pálya fölött
-  placeOnTrack(rollerCoaster(),.34,120);
+  cliffLine(-.06,.36,-74,96,1);cliffLine(.40,.95,-250,150,1.7);cliffLine(.02,.9,330,190,2.1);
+  wonderOver("gyuru",.10,-10,1);wonderOver("gyuru",.60,-10,1);
+  placeOnTrack(wonder("hullamvasut",1),.34,96);placeOnTrack(wonder("hullamvasut",.8),.02,112);
   placeOnTrack(waterPark(),.56,-112);
-  placeOnTrack(ledStadium(),.78,118); // polished60/17
+  placeOnTrack(wonder("stadion",1),.78,130);
   placeOnTrack(ferrisWheel(46),.88,168);
   elevatedLedFascia(.045,.20);
   elevatedLedFascia(.62,.74);
@@ -13723,10 +12877,7 @@ function buildQiddiyaCinematic(){
       const p=sm.pos.clone().addScaledVector(sm.side,off);
       p.y=sm.pos.y+h;return p;});
   window.__fwPolished = fireworksShowPolished(fwAnchors);
-  qiddiyaLasers(); // polished60/17
   qiddiyaDistrict();
-  ref10QdEnv(); /* APEX-REF10-QD */
-  ref11QdVista(); /* APEX-REF11-QDVISTA */
 }
 
 /* ===== Daytona cinematic (2026-12-18 iteráció) =====
@@ -18076,7 +17227,7 @@ function buildCityDensityPatch(def,kind,dens,night,landmarkAnchors){
     for(const a of landmarkAnchors){const dx=a.x-p.x,dz=a.z-p.z;
       const rr=(a.userDataRad||54)*(lmScale??.8);
       if(dx*dx+dz*dz<rr*rr)return false;}
-    return true;};
+    return offStreet(p,17);};
   const col=new THREE.Color();
   const emitBuildings=(list,trimOpts,triEach,name)=>{
     if(!list.length)return;
@@ -18115,7 +17266,7 @@ function buildCityDensityPatch(def,kind,dens,night,landmarkAnchors){
     stats.instanceTris+=list.length*triEach;};
   // --- 1a. Street-wall: alacsony üzletsor közvetlenül a pálya mellett ---
   const street=[];
-  for(let i=0;i<N;i+=4)for(const sgn of[-1,1]){
+  if(!look().street)for(let i=0;i<N;i+=4)for(const sgn of[-1,1]){
     if(r()>((def.id==="qiddiya"&&!_r11off?.30:.8)*QS))continue; /* APEX-REF11-QDVISTA street-wall visszavéve */
     if(def.id==="qiddiya"&&!_r11off&&(i/N>.925||i/N<.15))continue;
     const off=ROAD_W/2+9+r()*5;
@@ -18310,7 +17461,7 @@ function buildCityWetPatch2(def,kind,dens,night,landmarkAnchors){
     for(const a of landmarkAnchors){const dx=a.x-p.x,dz=a.z-p.z;
       const rr=(a.userDataRad||54)*(lmScale??.8);
       if(dx*dx+dz*dz<rr*rr)return false;}
-    return true;};
+    return offStreet(p,17);};
   const col=new THREE.Color();
   const neonDefs=[["APEX","#ff3b1f"],["VELTRA","#ffb400"],["NORDWALD","#37c8e0"],
     ["MIRAGE","#ff4fa3"],["ALPENRING","#37e08b"],["LAGUNA","#4fa3ff"],
@@ -18318,7 +17469,7 @@ function buildCityWetPatch2(def,kind,dens,night,landmarkAnchors){
   const streakSrc=[]; // {x,y,z,yaw,w,l,c} — a 4. lépés használja
   // --- 1. Street-wall hézagfázis (i=3, a fix/01 i=0 fázisa közé) ---
   const gap=[];
-  for(let i=3;i<N;i+=6)for(const sgn of[-1,1]){
+  if(!look().street)for(let i=3;i<N;i+=6)for(const sgn of[-1,1]){
     if(r()>.48*QS)continue;
     const off=ROAD_W/2+10+r()*6;
     const p=samples[i].clone().addScaledVector(sides[i],sgn*off);
@@ -18407,7 +17558,7 @@ function buildCityWetPatch2(def,kind,dens,night,landmarkAnchors){
   const bladeBoost=(def.id==="miami"||def.id==="qiddiya"||
                     def.id==="neon-city"||def.id==="las-vegas")?1.18:1;
   const blades=[];
-  for(let i=1;i<N;i+=7)for(const sgn of[-1,1]){
+  if(!look().street)for(let i=1;i<N;i+=7)for(const sgn of[-1,1]){
     if(r()>.75*QS*bladeBoost)continue;
     const off=ROAD_W/2+7.2+r()*2.5;
     const p=samples[i].clone().addScaledVector(sides[i],sgn*off);
@@ -18764,186 +17915,6 @@ function buildNeonCityPolished(def,night){
        renderOrder:3});
     stats.puddles=puddles.length;stats.instanceTris+=puddles.length*20;
     stats.drawCallsEst+=Math.max(1,Math.round(puddles.length/60));
-  }
-
-  /* ===== 3. Hosszú expozíciós forgalmi fénycsík-sávok ===== */
-  const trailTex=(head)=>canvasTex(64,256,(x,w,h)=>{
-    x.clearRect(0,0,w,h);
-    const g=x.createLinearGradient(0,0,0,h);
-    g.addColorStop(0,"rgba(255,255,255,0)");
-    g.addColorStop(.3,"rgba(255,255,255,.95)");
-    g.addColorStop(.62,"rgba(255,255,255,.55)");
-    g.addColorStop(1,"rgba(255,255,255,0)");
-    x.fillStyle=g;x.fillRect(10,0,w-20,h);
-    x.globalCompositeOperation="destination-in";
-    const g2=x.createLinearGradient(0,0,w,0);
-    g2.addColorStop(0,"rgba(0,0,0,0)");g2.addColorStop(.5,"rgba(0,0,0,1)");
-    g2.addColorStop(1,"rgba(0,0,0,0)");
-    x.fillStyle=g2;x.fillRect(0,0,w,h);
-    x.globalCompositeOperation="source-over";
-    x.fillStyle=head;x.fillRect(18,58,w-36,26);},1,1);
-  const trailRed=trailTex("rgba(255,60,40,1)"),
-        trailWhite=trailTex("rgba(255,244,214,1)");
-  const mkTrail=(off,tex,hex,op)=>{
-    const mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,
-      opacity:op,blending:THREE.AdditiveBlending,depthWrite:false,
-      side:THREE.DoubleSide});
-    mat.color.setHex(hex).multiplyScalar(1.5);
-    cityWetMats.push({mat:mat,night:op,rain:Math.min(1,op*1.3),golden:0});
-    const m=ribbon(off,.62,.046,mat,21);
-    m.name="wetStreaks";m.receiveShadow=false;m.renderOrder=3;
-    stats.instanceTris+=2000*2;stats.drawCallsEst++;};
-  mkTrail(-(ROAD_W/2-1.2),trailRed,0xff2a18,.5);    // féklámpa-sáv
-  mkTrail( (ROAD_W/2-1.2),trailWhite,0xfff0cd,.42); // fényszóró-sáv
-  mkTrail(-(ROAD_W/2-2.5),trailRed,0xff5a2a,.26);
-  cinematicAnims.push((t,dt)=>{
-    if(cinematicLow)return;
-    trailRed.offset.y-=dt*.5;trailWhite.offset.y+=dt*.5;});
-
-  /* ===== 4. Kirakat-homlokzatok + üzletfeliratok + neon blade-ek ===== */
-  const shopTex=(seed)=>canvasTex(512,192,(x,w,h)=>{
-    const rr=rng(seed);
-    const g=x.createLinearGradient(0,0,0,h);
-    g.addColorStop(0,"#3a2a18");g.addColorStop(.55,"#7a5326");
-    g.addColorStop(1,"#2a1c10");x.fillStyle=g;x.fillRect(0,0,w,h);
-    for(let s2=0;s2<3;s2++){ // polcsorok áruval
-      const y=42+s2*46;x.fillStyle="rgba(20,12,6,.75)";x.fillRect(14,y+30,w-28,5);
-      for(let px=20;px<w-30;px+=16+rr()*14){
-        x.fillStyle=["#ffd9a0","#ff9d6b","#a8e6ff","#ffb4c8","#c8ffc8"]
-          [Math.floor(rr()*5)];
-        x.globalAlpha=.5+rr()*.5;x.fillRect(px,y+8+rr()*10,9+rr()*8,22-rr()*8);}}
-    x.globalAlpha=1;
-    for(let l2=0;l2<5;l2++){ // függőlámpák
-      const px=50+l2*104,gr=x.createRadialGradient(px,26,2,px,26,44);
-      gr.addColorStop(0,"rgba(255,236,190,.95)");
-      gr.addColorStop(1,"rgba(255,200,110,0)");
-      x.fillStyle=gr;x.fillRect(px-44,0,88,76);
-      x.fillStyle="#fff3d0";x.beginPath();x.arc(px,26,5,0,7);x.fill();}
-    x.fillStyle="rgba(12,8,6,.88)"; // vásárló-sziluettek
-    for(let p2=0;p2<4;p2++){const px=60+rr()*(w-120),ph=62+rr()*26;
-      x.beginPath();x.arc(px,h-ph,9,0,7);x.fill();
-      x.fillRect(px-10,h-ph+8,20,ph-8);}
-    x.fillStyle="#14100c"; // kirakat-keret / osztók
-    for(let px=0;px<=w;px+=86)x.fillRect(px-3,0,6,h);
-    x.fillRect(0,0,w,8);x.fillRect(0,h-10,w,10);},1,1);
-  const shopBrands=[["VELTRA","#ffb400"],["NORDWALD","#37c8e0"],
-    ["MIRAGE","#ff4fa3"],["LAGUNA","#4fa3ff"],["OASIS","#ff7a1a"],
-    ["PALM","#2ee6c8"],["APEX","#ff3b1f"],["SORA","#9a6bff"]];
-  {
-    const fronts=[[],[],[]],backs=[],canopies=[],signLists=shopBrands.map(()=>[]);
-    const shopStreaks=[];
-    for(let i=6;i<N;i+=16)for(const sgn of[-1,1]){
-      if(r()>.82*QS+.04)continue;
-      const off=sgn*(ROAD_W/2+7.1),a=at(i,off,0);
-      const inw={x:-sides[i].x*sgn,z:-sides[i].z*sgn};
-      const faceYaw=yawOf(inw.x,inw.z);
-      fronts[Math.floor(r()*3)].push({x:a.x,y:a.y+1.85,z:a.z,yaw:faceYaw});
-      backs.push({x:a.x-inw.x*.28,y:a.y+2.15,z:a.z-inw.z*.28,yaw:faceYaw});
-      canopies.push({x:a.x+inw.x*.85,y:a.y+3.85,z:a.z+inw.z*.85,yaw:faceYaw,
-        c:new THREE.Color(PALETTE[Math.floor(r()*8)]).multiplyScalar(.32).getHex()});
-      const bi=Math.floor(r()*shopBrands.length);
-      signLists[bi].push({x:a.x+inw.x*.15,y:a.y+4.75,z:a.z+inw.z*.15,yaw:faceYaw});
-      // kirakatfény nedves csíkja a járdán át az útra
-      const s0=at(i,sgn*(ROAD_W/2+5.4),.05);
-      shopStreaks.push({x:s0.x,y:s0.y,z:s0.z,
-        yaw:streakYaw(inw.x,inw.z),w:3.6+r()*2.4,len:6.5+r()*4,
-        c:0xffc98a});
-    }
-    fronts.forEach((list,vi)=>{
-      if(!list.length)return;
-      const mat=new THREE.MeshBasicMaterial({map:shopTex(7100+vi*131)});
-      mat.color.setScalar(night?1.35:1.0);
-      chunkedInst(new THREE.PlaneGeometry(8.2,3.5),mat,list,(t,j,m)=>{
-        dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.yaw,0);
-        dummy.scale.set(1,1,1);dummy.updateMatrix();
-        m.setMatrixAt(j,dummy.matrix);},
-        {shadow:false,pad:12,cell:700,name:"neonShopfronts"});
-      stats.shopfronts+=list.length;stats.instanceTris+=list.length*2;
-      stats.drawCallsEst+=2;});
-    chunkedInst(new THREE.BoxGeometry(8.6,4.4,.5),
-      new THREE.MeshStandardMaterial({color:0x1a2029,roughness:.85}),
-      backs,(t,j,m)=>{dummy.position.set(t.x,t.y,t.z);
-        dummy.rotation.set(0,t.yaw,0);dummy.scale.set(1,1,1);
-        dummy.updateMatrix();m.setMatrixAt(j,dummy.matrix);},
-      {shadow:false,pad:12,cell:700,name:"neonShopBacks"});
-    chunkedInst(new THREE.BoxGeometry(8.6,.16,1.9),
-      new THREE.MeshStandardMaterial({color:0xffffff,roughness:.6,
-        metalness:.25}),canopies,(t,j,m)=>{
-        dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.yaw,0);
-        dummy.scale.set(1,1,1);dummy.updateMatrix();
-        m.setMatrixAt(j,dummy.matrix);m.setColorAt(j,col.setHex(t.c));},
-      {shadow:false,pad:12,cell:700,name:"neonCanopies"});
-    stats.instanceTris+=(backs.length+canopies.length)*12;
-    stats.drawCallsEst+=4;
-    shopBrands.forEach(([txt,cc],bi)=>{
-      const list=signLists[bi];if(!list.length)return;
-      const mat=new THREE.MeshBasicMaterial({map:neonTexture(txt,cc),
-        side:THREE.DoubleSide});
-      mat.color.setScalar(night?1.9:1.0);
-      chunkedInst(new THREE.PlaneGeometry(6.8,1.28),mat,list,(t,j,m)=>{
-        dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.yaw,0);
-        dummy.scale.set(1,1,1);dummy.updateMatrix();
-        m.setMatrixAt(j,dummy.matrix);},
-        {shadow:false,pad:12,cell:700,name:"neonShopSigns"});
-      stats.instanceTris+=list.length*2;stats.drawCallsEst+=2;});
-    emitStreaks(shopStreaks,.3);
-  }
-  { // függőleges blade-táblák a homlokzatra merőlegesen
-    const blades=[["龍","#ff6a00"],["ネオン","#37c8e0"],["ラーメン","#ff4fa3"],
-      ["ホテル","#ffc46b"],["カラオケ","#9a6bff"],["バー","#37e08b"],
-      ["カジノ","#ff3b1f"],["寿司","#4fa3ff"]];
-    const bladeTex=(txt,cc)=>canvasTex(160,768,(x,w,h)=>{
-      x.fillStyle="#06080e";x.fillRect(0,0,w,h);
-      x.strokeStyle=cc;x.lineWidth=7;x.shadowColor=cc;x.shadowBlur=20;
-      x.strokeRect(12,12,w-24,h-24);x.strokeRect(12,12,w-24,h-24);
-      x.font="900 "+(txt.length>2?86:118)+"px Arial";
-      x.textAlign="center";x.textBaseline="middle";x.fillStyle=cc;
-      const step=h/(txt.length+.5);
-      [...txt].forEach((ch,k)=>x.fillText(ch,w/2,step*(k+.75)));
-      x.shadowBlur=7;x.fillStyle="#ffffff";x.globalAlpha=.72;
-      [...txt].forEach((ch,k)=>x.fillText(ch,w/2,step*(k+.75)));},1,1);
-    const lists=blades.map(()=>[]),mounts=[],bladeStreaks=[];
-    for(let i=11;i<N;i+=26)for(const sgn of[-1,1]){
-      if(r()>.74*QS+.05)continue;
-      const off=sgn*(ROAD_W/2+6.9),a=at(i,off,0);
-      const bi=Math.floor(r()*blades.length);
-      const hgt=6.4+r()*3.2;
-      lists[bi].push({x:a.x,y:a.y+hgt,z:a.z,yaw:a.yaw,s:.85+r()*.5});
-      mounts.push({x:a.x,y:a.y+hgt,z:a.z,yaw:a.yaw});
-      const inw={x:-sides[i].x*sgn,z:-sides[i].z*sgn};
-      const s0=at(i,sgn*(ROAD_W/2+4.6),.052);
-      bladeStreaks.push({x:s0.x,y:s0.y,z:s0.z,yaw:streakYaw(inw.x,inw.z),
-        w:1.5+r(),len:8+r()*5,
-        c:new THREE.Color(blades[bi][1]).getHex()});
-    }
-    const bladeMats=[];
-    blades.forEach(([txt,cc],bi)=>{
-      const list=lists[bi];if(!list.length)return;
-      const mat=new THREE.MeshBasicMaterial({map:bladeTex(txt,cc),
-        side:THREE.DoubleSide});
-      mat.color.setScalar(night?1.95:1.05);bladeMats.push(mat);
-      chunkedInst(new THREE.PlaneGeometry(1.75,7.6),mat,list,(t,j,m)=>{
-        dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.yaw,0);
-        dummy.scale.set(t.s,t.s,1);dummy.updateMatrix();
-        m.setMatrixAt(j,dummy.matrix);},
-        {shadow:false,pad:14,cell:700,name:"neonBladeSigns"});
-      stats.bladeSigns+=list.length;stats.instanceTris+=list.length*2;
-      stats.drawCallsEst+=2;});
-    chunkedInst(new THREE.BoxGeometry(1.95,7.9,.22),
-      new THREE.MeshStandardMaterial({color:0x10151e,roughness:.55,
-        metalness:.5}),mounts,(t,j,m)=>{
-        dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.yaw,0);
-        dummy.scale.set(1,1,1);dummy.updateMatrix();
-        m.setMatrixAt(j,dummy.matrix);},
-      {shadow:false,pad:14,cell:700,name:"neonBladeMounts"});
-    stats.instanceTris+=mounts.length*12;stats.drawCallsEst+=3;
-    emitStreaks(bladeStreaks,.42);
-    // egy tábla-csoport időnként villog (neonhiba), low-on nem
-    cinematicAnims.push((t)=>{
-      if(cinematicLow||!bladeMats.length)return;
-      const m=bladeMats[2%bladeMats.length];
-      const flick=(Math.sin(t*43.7)+Math.sin(t*29.3+1.7)>1.62)?.45:1;
-      m.color.setScalar((night?1.95:1.05)*flick);});
   }
 
   /* ===== 5. Hero-pálma boulevard ültetőládával + alulvilágítással ===== */
@@ -19379,24 +18350,6 @@ function buildNeonCityPolished(def,night){
   }
 
   dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
-  if(night&&!_ref10atOff()){ /* REF10-AT lamp pools */
-    const _spots=[];
-    for(let _d=29;_d<trackLen;_d+=58)for(const _sg of[-1,1]){
-      const _sm=sampleAt(_d),_lat=_sg*(ROAD_W/2+3.2);
-      _spots.push({x:_sm.pos.x+_sm.side.x*_lat,
-        y:_sm.pos.y+.06+bankY(_sm.idx,_lat),
-        z:_sm.pos.z+_sm.side.z*_lat});}
-    const _gm=new THREE.MeshBasicMaterial({color:0xffc98a,transparent:true,
-      opacity:.15,blending:THREE.AdditiveBlending,depthWrite:false});
-    const _gi=new THREE.InstancedMesh(new THREE.CircleGeometry(1,20),
-      _gm,Math.max(_spots.length,1));
-    _spots.forEach((t,i)=>{dummy.position.set(t.x,t.y,t.z);
-      dummy.rotation.set(-Math.PI/2,0,0);dummy.scale.set(5.2,7,1);
-      dummy.updateMatrix();_gi.setMatrixAt(i,dummy.matrix);});
-    _gi.count=_spots.length;_gi.frustumCulled=false;
-    _gi.name="ref10LampGlow";_gi.renderOrder=3;envGroup.add(_gi);
-    dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
-    stats.drawCallsEst+=1;}
   envStats.neonCityPolished=stats; /* REF10-AT */
 }
 
@@ -20405,16 +19358,6 @@ function buildNeonCityPolished2(def,night){
       g.addColorStop(0,"rgba(255,255,255,.16)");
       g.addColorStop(1,"rgba(255,255,255,0)");
       x.fillStyle=g;x.beginPath();x.arc(px,py,pr,0,7);x.fill();}},1,1);
-  const petalTex=canvasTex(64,64,(x,w,h)=>{
-    x.clearRect(0,0,w,h);x.translate(32,32);x.rotate(.6);
-    const g=x.createRadialGradient(0,-6,2,0,0,26);
-    g.addColorStop(0,"rgba(255,240,248,1)");
-    g.addColorStop(.7,"rgba(255,183,213,.95)");
-    g.addColorStop(1,"rgba(255,143,180,.0)");
-    x.fillStyle=g;x.beginPath();
-    x.moveTo(0,-26);x.quadraticCurveTo(17,-8,11,16);
-    x.quadraticCurveTo(4,26,0,20);x.quadraticCurveTo(-4,26,-11,16);
-    x.quadraticCurveTo(-17,-8,0,-26);x.fill();},1,1);
   const lanternTex=canvasTex(128,128,(x,w,h)=>{
     const g=x.createLinearGradient(0,0,0,h);
     g.addColorStop(0,"#3a3a3a");g.addColorStop(.14,"#ffffff");
@@ -20619,16 +19562,6 @@ function buildNeonCityPolished2(def,night){
         ringMat);
       ring.rotation.x=Math.PI/2.35;g.add(ring);
       envGroup.add(g);
-      /* projektor + fénykúp a kirakat-tetőről */
-      const dx=hx-base.x,dy=holoY-base.y,dz=hz-base.z;
-      const len=Math.hypot(dx,dy,dz);
-      const coneGeo=new THREE.ConeGeometry(4.6,len,18,1,true);
-      coneGeo.translate(0,-len/2,0);
-      const cone=new THREE.Mesh(coneGeo,glowMat(.10,haloTex));
-      cone.name="lampHalos";
-      cone.position.set(base.x,base.y+.3,base.z);
-      cone.lookAt(hx,holoY,hz);cone.rotateX(-Math.PI/2);
-      envGroup.add(cone);
       anim.holos.push({g,ring,panel,baseYaw:at(i,0,0).yaw,
         phase:bi*1.37,y0:holoY});
       stats.holoAds++;stats.instanceTris+=550;stats.drawCallsEst+=3;
@@ -20826,44 +19759,10 @@ function buildNeonCityPolished2(def,night){
     stats.drones=drones.length;
     stats.instanceTris+=drones.length*260;stats.drawCallsEst+=3;
 
-    /* keresőfények: tetőkről pásztázó additív kúpok */
-    [[.13,1],[.38,-1],[.63,1],[.9,-1]].forEach(([f,sgn],bi)=>{
-      const i=Math.floor(f*N)%N;
-      const src=at(i,sgn*(ROAD_W/2+27),40+(bi%2)*13);
-      const len=95;
-      const coneGeo=new THREE.ConeGeometry(7.5,len,18,1,true);
-      coneGeo.translate(0,-len/2,0);
-      const cone=new THREE.Mesh(coneGeo,glowMat(.075,haloTex));
-      cone.name="lampHalos";
-      const g=new THREE.Group();g.name="neonSearchlight";
-      g.position.set(src.x,src.y,src.z);
-      g.rotation.order="YXZ";
-      g.add(cone);envGroup.add(g);
-      anim.searchlights.push({g,baseYaw:src.yaw+(sgn>0?Math.PI:0),
-        phase:bi*1.71});
-      stats.searchlights++;stats.instanceTris+=40;stats.drawCallsEst+=1;
-    });
   }
 
   /* ===== 8. Sakura-sziromeső + sziromtorlaszok ===== */
   {
-    const count=Math.round(900*QS);
-    const pos=new Float32Array(count*3),parts=[];
-    for(let k=0;k<count;k++){
-      const i=Math.floor(r()*N),lat=(r()*2-1)*(ROAD_W/2+8);
-      const a=at(i,lat,0);
-      parts.push({x:a.x,y:a.y,z:a.z,phase:r(),sway:r()*6.28,
-        fall:.5+r()*.45});
-      pos[k*3]=a.x;pos[k*3+1]=a.y+6;pos[k*3+2]=a.z;}
-    const pg=new THREE.BufferGeometry();
-    pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
-    const petals=new THREE.Points(pg,new THREE.PointsMaterial({
-      map:petalTex,size:.44,sizeAttenuation:true,transparent:true,
-      opacity:.92,depthWrite:false,color:0xffc2da}));
-    petals.name="wetStreaks";petals.frustumCulled=false;
-    petals.renderOrder=5;envGroup.add(petals);
-    anim.petals={pos,parts,geo:pg};
-    stats.petals=count;stats.drawCallsEst++;
 
     const drifts=[];
     const step=Math.max(10,Math.round(26/segLen));
@@ -20917,14 +19816,6 @@ function buildNeonCityPolished2(def,night){
         pos[idx*3]=p.v.x+Math.sin(t*.9+p.sway+life*3)*.55*life;
         pos[idx*3+1]=p.v.y+.25+life*3.4;
         pos[idx*3+2]=p.v.z+Math.cos(t*.7+p.sway)*.4*life;});
-      geo.attributes.position.needsUpdate=true;}
-    if(anim.petals){
-      const{pos,parts,geo}=anim.petals;
-      parts.forEach((p,idx)=>{
-        const life=(p.phase+t*p.fall*.085*damp)%1;
-        pos[idx*3]=p.x+Math.sin(t*1.15+p.sway+life*9)*1.5;
-        pos[idx*3+1]=p.y+.25+(1-life)*11;
-        pos[idx*3+2]=p.z+Math.cos(t*.9+p.sway+life*7)*1.2;});
       geo.attributes.position.needsUpdate=true;}
     if(anim.drones){
       const{drones,bodyMesh,ringMesh,lightMesh}=anim.drones;
@@ -21079,6 +19970,7 @@ function buildCityEnv(def,kind){
      [.70,-96,72],[.775,-56,60],[.845,-52,60],[.905,-44,64],[.955,54,56]]
     .map(([f,off,rad])=>{const sm=sampleAt(trackLen*f);
       const pt=sm.pos.clone().addScaledVector(sm.side,off);pt.userDataRad=rad;return pt;}):[];
+  streetShops=buildStreet(landmarkAnchors);
   for(let i=0;i<N;i+=3){
     for(const sgn of[-1,1]){
       if(r()<dens.skip*.8)continue;
@@ -21091,7 +19983,7 @@ function buildCityEnv(def,kind){
       if(clear)for(const a of landmarkAnchors){
         const dx=a.x-p.x,dz=a.z-p.z;
         const rr=a.userDataRad||54;if(dx*dx+dz*dz<rr*rr){clear=false;break;}}
-      if(!clear)continue;
+      if(!clear||!offStreet(p,19))continue;
       const hgt=kind==="city"?dens.hBase+r()*r()*dens.hVar:(desert?8+r()*20:14+r()*40);
       const wid=13+r()*17;
       placements[Math.floor(r()*3)*3+hClass(hgt)].push({p,hgt,wid,rot:Math.atan2(tangents[i].x,tangents[i].z),
@@ -21179,8 +20071,8 @@ function buildCityEnv(def,kind){
   const lampList=[];
   for(let i=0;i<N;i+=6)for(const sgn of[-1,1]){
     lampList.push({x:samples[i].x+sides[i].x*sgn*(ROAD_W/2+2.6),y:samples[i].y,
-      z:samples[i].z+sides[i].z*sgn*(ROAD_W/2+2.6),rot:Math.atan2(-sides[i].x*sgn,-sides[i].z*sgn)});}
-  putProps("lampaoszlop",lampList);
+      z:samples[i].z+sides[i].z*sgn*(ROAD_W/2+2.6),rot:Math.atan2(-sides[i].x*sgn,-sides[i].z*sgn),idx:i});}
+  putProps("lampaoszlop",lampList);streetLamps.push(...lampList);
   envStats.lamps=lampList.length;
   // pálmafák
   if(desert||harbor||kind==="city"){
@@ -21188,6 +20080,7 @@ function buildCityEnv(def,kind){
     for(let i=0;i<N;i+=6)for(const sgn of[-1,1]){
       if(r()<.2)continue;
       const p=samples[i].clone().addScaledVector(sides[i],sgn*(ROAD_W/2+6.5+r()*7));
+      if(!offStreet(p,9.5))p.copy(samples[i]).addScaledVector(sides[i],sgn*(ROAD_W/2+p0id(def).wall+2.6));
       palmSpots.push({p,y:samples[i].y,s:.8+r()*.55,rot:r()*6.28});}
     const palmList=palmSpots.map(q=>({x:q.p.x,y:q.y,z:q.p.z,s:q.s}));palmCards(palmList);
     envStats.palms=palmList.length;
@@ -21339,8 +20232,8 @@ const reflMat=new THREE.ShaderMaterial({
 /* polished/11-planar: felbontás a drawing bufferhez skálázva (pixelRatio/
    FPS-őr lépcső így automatikusan átmegy), cap a retina/4K robbanás ellen.
    low: kikapcsolva, mint eddig. Éjjel 0,85x szélesség (strength csak .38). */
-const REFL={scale:{high:.36,medium:.32,auto:.30,low:0},
-  cap:{high:1024,medium:832,auto:768,low:0},min:320,nightScale:.85,clipBias:.001};
+const REFL={scale:{high:.42,medium:.36,auto:.34,low:.32},
+  cap:{high:1024,medium:832,auto:768,low:640},min:320,nightScale:.85,clipBias:.001};
 const _reflDir=new THREE.Vector3(),_reflTarget=new THREE.Vector3();
 const _reflBias=new THREE.Matrix4().set(.5,0,0,.5, 0,.5,0,.5, 0,0,.5,.5, 0,0,0,1);
 const _reflPlane=new THREE.Plane(),_reflClip=new THREE.Vector4(),_reflQ=new THREE.Vector4();
@@ -21353,16 +20246,16 @@ const _reflBuf=new THREE.Vector2();
    Régen a mátrix is 3-4 frame-et késett (2,78-3,70 m 200 km/h-nál, 60 fps-en),
    a reflexió az úthoz ragadt/úszott. */
 function updateReflection(rtDue){
-  const _wetRefl=(typeof asphaltWD!=="undefined"&&asphaltWD&&asphaltWD.state)?asphaltWD.state.wet:0;const on=(cfg.weather==="rain"||cfg.weather==="night"||cfg.weather==="snow"||(_wetRefl>.04&&!(cfg.weather==="golden"&&!_ref10gt3Off())))&&cfg.quality /* APEX-REF10-GT3 */!=="low"&&!reflDisabled&&!(typeof IS_MOBILE!=="undefined"&&IS_MOBILE);
+  const _wetRefl=(typeof asphaltWD!=="undefined"&&asphaltWD&&asphaltWD.state)?asphaltWD.state.wet:0;const on=(cfg.weather==="rain"||cfg.weather==="night"||cfg.weather==="snow"||(_wetRefl>.04&&!(cfg.weather==="golden"&&!_ref10gt3Off())))&&!reflDisabled&&!(typeof IS_MOBILE!=="undefined"&&IS_MOBILE);
   if(reflMesh)reflMesh.visible=on;
-  const wetKey=cfg.weather==="rain"?"rain":cfg.weather==="night"?"night":"golden";
-  for(const e of cityWetMats){let _o=e[wetKey]??0;if(!_ref10hnOff()&&wetKey==="night"&&typeof currentTrack!=="undefined"&&currentTrack&&currentTrack.id==="neon-city")_o=Math.min(1,_o*1.4);e.mat.opacity=_o;}
+  const wetKey=lightWeather();
+  for(const e of cityWetMats){let _o=e[wetKey]??e.golden??0;if(!_ref10hnOff()&&wetKey==="night"&&typeof currentTrack!=="undefined"&&currentTrack&&currentTrack.id==="neon-city")_o=Math.min(1,_o*1.4);e.mat.opacity=_o;}
   if(!on||!reflMesh)return;
   // -0,02: a tükörsík hajszállal az útfelület alatt, hogy a gumi
   // érintkezési foltja ne clipelődjön ki a saját reflexiójából.
   const planeY=(player?player.pos.y:(camera.position.y-3))-.02;
   if(camera.position.y-planeY<.08){reflMesh.visible=false;return;} // kamera a síkon: oblique szinguláris
-  reflMat.uniforms.uStrength.value=Math.min(.92,((typeof currentTrack!=="undefined"&&currentTrack&&currentTrack.id==="singapore")?(cfg.weather==="rain"?.85:.62) /* APEX-GT30 SG nedves ej */:cfg.weather==="rain"?.80:cfg.weather==="snow"?.52:cfg.weather==="night"?(typeof currentTrack!=="undefined"&&currentTrack&&currentTrack.id==="qiddiya"?.46:(typeof currentTrack!=="undefined"&&currentTrack&&currentTrack.id==="neon-city"&&!_ref10hnOff()?.70:.44)): /* APEX-GT30 */ /* APEX-ITER-GROUND3 szaraz ej */ /* APEX-POLISHED80-REFSCENES nedves fénycsík chase+cockpit */(asphaltWD?asphaltWD.reflStrength():0))*(camMode===1?1.18:1));
+  reflMat.uniforms.uStrength.value=Math.min(1,cfg.weather==="rain"?1:cfg.weather==="snow"?.5:cfg.weather==="night"?(look().flood?.42:.86):(asphaltWD?asphaltWD.reflStrength():0)*.8);
   reflMat.uniforms.uTime.value=performance.now()*.001;
   camera.getWorldDirection(_reflDir);
   _reflTarget.copy(camera.position).addScaledVector(_reflDir,60);
@@ -21610,38 +20503,37 @@ class AsphaltWetDry{
       void main(){vec4 wp=modelMatrix*vec4(position,1.0);vWorld=wp.xyz;
         vUv=uTexMatrix*wp;vRoadUv=uv;
         gl_Position=projectionMatrix*viewMatrix*wp;}`;
+    mat.blending=THREE.CustomBlending;mat.blendSrc=THREE.OneFactor;mat.blendDst=THREE.OneMinusSrcAlphaFactor;
     mat.fragmentShader=`
       uniform sampler2D tRefl;uniform float uStrength;uniform float uTime;
       uniform float uRoadFrac;
       varying vec4 vUv;varying vec3 vWorld;varying vec2 vRoadUv;
       ${WET_GLSL}
+      vec3 tap(vec2 p){vec3 c=texture2D(tRefl,clamp(p,vec2(.002),vec2(.998))).rgb;return min(c,vec3(6.));}
       void main(){
         vec2 puv=vUv.xy/max(vUv.w,0.0001);
-        float n=awHash(floor(vWorld.xz*2.6));
-        puv.x+=(n-.5)*.006+sin(vWorld.z*1.7+uTime*2.2)*.0022;
-        puv.y+=(awHash(floor(vWorld.xz*3.1)+7.0)-.5)*.01;
-        if(puv.x<0.0||puv.x>1.0||puv.y<0.0||puv.y>1.0)discard;
-        vec3 col=texture2D(tRefl,puv).rgb*.46
-          +texture2D(tRefl,puv+vec2(0.0,.014)).rgb*.24
-          +texture2D(tRefl,puv+vec2(0.0,.032)).rgb*.17
-          +texture2D(tRefl,puv+vec2(0.0,.058)).rgb*.13;
-        float dist=distance(cameraPosition,vWorld);
-        float fade=clamp(1.0-dist/680.0,0.0,1.0);
-        float lum=dot(col,vec3(.299,.587,.114));
-        // nedvességmező útszélességre képezve (padkán elhal)
+        if(puv.x<-.02||puv.x>1.02||puv.y<-.02||puv.y>1.02)discard;
         float roadU=(vRoadUv.x-(1.0-uRoadFrac)*0.5)/max(uRoadFrac,0.001);
         float onRoad=smoothstep(-0.06,0.02,roadU)*smoothstep(1.06,0.98,roadU);
         vec3 wf=asphaltWetField(vec2(clamp(roadU,0.0,1.0),vRoadUv.y));
-        float puddle=max(wf.y,
-          smoothstep(.55,.75,awNoise(vWorld.xz*.055)*.65
-                            +awNoise(vWorld.xz*.31)*.35)*wf.x);
-        vec3 vd=normalize(cameraPosition-vWorld);
-        float fres=.08+.92*pow(1.0-max(vd.y,0.0),3.0);
-        // száradó sávon elhal, pocsolyában erősödik a tükrözés
-        float blend=onRoad*(0.18+0.82*wf.x)*(0.30+0.70*puddle)
-                    *(1.0-0.75*uAsphaltDryLine*wf.z);
-        gl_FragColor=vec4(col*1.50,
-          uStrength*fade*fres*blend*(.5+.5*clamp(lum*2.2,0.0,1.0)));
+        float pud=max(wf.y,smoothstep(.50,.72,awNoise(vWorld.xz*.07)*.62+awNoise(vWorld.xz*.33)*.38)*wf.x);
+        vec3 vd=cameraPosition-vWorld;float dist=length(vd);vd/=dist;
+        // aprószemcsés aszfalt: közel látszik a szemcse, távol összemosódik
+        float near=1./(1.+dist*.05);
+        vec2 gr=vec2(awNoise(vWorld.xz*9.)-.5,awNoise(vWorld.xz*9.+31.)-.5)+(vec2(awHash(floor(vWorld.xz*34.)),awHash(floor(vWorld.xz*34.)+9.))-.5)*.8;
+        puv+=gr*vec2(.010,.034)*mix(1.,.22,pud)*(.35+near);
+        // a víz a fényt függőleges csíkká húzza; tócsában éles, vizes aszfalton hosszú
+        float len=mix(.30,.05,pud),j=awHash(gl_FragCoord.xy*.37+fract(uTime));
+        vec3 col=vec3(0.),hi=vec3(0.);float ws=0.;
+        for(int i=0;i<7;i++){float t=(float(i)+j)/7.,q=1.-t*.75;vec2 o=vec2((awHash(vec2(float(i),j))-.5)*.012*(1.-pud),t*t*len);
+          vec3 c=tap(puv+o);col+=c*q;hi=max(hi,c*q);ws+=q;}
+        col/=ws;float hl=dot(hi,vec3(.3,.5,.2));
+        col+=hi*smoothstep(.45,1.8,hl)*.55;
+        float fres=.10+.90*pow(1.0-clamp(vd.y,0.0,1.0),4.0);
+        float k=clamp(uStrength*fres*onRoad*(.20+.80*wf.x)*mix(.62,1.,pud)*(1.0-0.45*uAsphaltDryLine*wf.z),0.,1.)*clamp(1.-dist/900.,0.,1.);
+        // rejtett sáv: a tükörkép szélén elhalkul
+        k*=smoothstep(-.02,.03,puv.x)*smoothstep(1.02,.97,puv.x);
+        gl_FragColor=vec4(col*k*1.25,k*.72);
       }`;
     mat.needsUpdate=true;
     return true;
@@ -21720,7 +20612,7 @@ class AsphaltWetDry{
      (régi .38), száraz 0. A száradás alatt fokozatosan hal el. */
   reflStrength(){return .84*Math.pow(clamp01(this.state.wet),.8);}
   reflectionOn(quality,reflDisabled){
-    return this.state.wet>.04&&quality!=="low"&&!reflDisabled;}
+    return this.state.wet>.04&&!reflDisabled;}
 
   /* Opcionális fizika-hook: tapadás keresztirány szerint.
      FIGYELEM: a WEATHERS.grip esőben már .8 — ezt csak keresztirányú
@@ -23629,7 +22521,6 @@ function perf29ShadowDue(frame, quality) {
   return every <= 1 || (frame % every) === 0;
 }
 function perf29ReflDue(frame, weather, quality) {
-  if (quality === "low") return false;
   const every = PERF29.reflEvery[weather];
   if (!every) return false;
   return (frame % every) === 0;
@@ -25435,8 +24326,8 @@ function buildSakuraDense(){
     }
   }
   const col=new THREE.Color();
-  treeInst(spots.map(t=>{const v=[3,5,6,4][Math.floor(r()*4)],h=6.6*t.s+1,k=.85+r()*.3;
-    return{x:t.x,y:t.y-h*.05,z:t.z,v,h,w:h*TREE_ASPECT[v]*1.12,c:[1.0*k,.62*k,.74*k]};}),"photoSakura");
+  treeInst(spots.map(t=>{const v=16,h=6.4*t.s+1,k=.95+r()*.2;
+    return{x:t.x,y:t.y-h*.05,z:t.z,v,h,w:h*TREE_ASPECT[v]*1.12,c:[k,k,k]};}),"photoSakura");
   /* sziromszőnyeg a fák alatt */
   chunkedInst(new THREE.CircleGeometry(1,14),
     new THREE.MeshBasicMaterial({color:0xf3c6d8,transparent:true,opacity:.42, /* APEX-POLISHED80-BIOMES2: sziromszőnyeg erősebb a pálya szélén */
@@ -26338,7 +25229,7 @@ function ensureSnowfall() {
     const fgGeo = new THREE.BufferGeometry();
     fgGeo.setAttribute("position", new THREE.BufferAttribute(fgPos, 3));
     fg = new THREE.Points(fgGeo, new THREE.PointsMaterial({
-      map: tex, color: 0xffffff, size: 1.15, sizeAttenuation: true,
+      map: tex, color: 0xffffff, size: .16, sizeAttenuation: true,
       transparent: true, opacity: 0.5, depthWrite: false }));
     fg.frustumCulled = false; fg.visible = false; fg.renderOrder = 6;
     fg.name = "ref10SnowFg"; scene.add(fg);
@@ -27917,7 +26808,7 @@ function _heapKeepGlobals(keepGeo,keepMat,keepTex){
     ()=>concreteMat,()=>darkMetalMat,()=>lightWallMat,()=>reflMat,
     ()=>_roofMat,()=>_trimMat,()=>_finMat,()=>_apexCityMat,()=>_lod2ContactMat,
     ()=>treeMats[0],()=>treeMats[1],()=>_stoneMat,()=>skidMat,()=>paintMat];
-  keepProps(keepGeo,keepMat,keepTex);for(const k in groundMaps)keepTex.add(groundMaps[k]);
+  keepProps(keepGeo,keepMat,keepTex);keepStreet(keepGeo,keepMat,keepTex);teamTextures.forEach(t=>keepTex.add(t));keepTeam(keepMat);for(const k in groundMaps)keepTex.add(groundMaps[k]);
   for(const f of mats){const m=_heapTry(f);
     if(m&&m.isMaterial){keepMat.add(m);_heapTexOfMat(m,keepTex);}}
   const texs=[()=>steelTex,()=>treeAtlas,()=>rockTex,...Object.values(ridgeTex).map(t=>()=>t),()=>_apexRoomAtlas,()=>leafTex,
@@ -28919,6 +27810,40 @@ function buildTown(){
   chunkedInst(chamferedPrismGeo(.02,true),[apexCityMat(),_roofMat],list,(b,j,m)=>{apexWriteBldg(b,j,m);dummy.position.set(b.p.x,b.p.y,b.p.z);dummy.rotation.set(0,b.rot,0);dummy.scale.set(b.wid,b.hgt,b.dep);dummy.updateMatrix();m.setMatrixAt(j,dummy.matrix);m.setColorAt(j,col.setScalar(b.shade));},{shadow:false,pad:90,cell:700,name:"town"});
   dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);envStats.town=list.length;
 }
+/* Nagy látványelem (lib/props.js, wonder készlet) a pálya mellé vagy fölé */
+function wonder(name,s){const g=new THREE.Group();g.name="wonder-"+name;g.add(propMesh(name,[{x:0,y:0,z:0,s:s||1}]));return g;}
+function wonderOver(name,f,y,s,flip){const m=sampleAt(trackLen*f),g=wonder(name,s);g.position.copy(m.pos);g.position.y+=y;g.rotation.y=Math.atan2(-m.tan.x,-m.tan.z)+(flip?Math.PI:0);envGroup.add(g);return g;}
+function cliffLine(f0,f1,off,step,sc){const list=[[],[]],r=rng(trackSeed(currentTrack.id)^0xc11f);
+  for(let q=trackLen*f0,k=0;q<trackLen*f1;q+=step,k++){const s=(q+trackLen)%trackLen,p=sideSpot(s,Math.sign(off),Math.abs(off)+r()*8),z=sc*(.85+r()*.35),e=local(p,60*z,0),w=local(p,-60*z,0);
+    if([p,e,w,local(p,0,16)].some(c=>trackDist(c.x,c.z)[0]<ROAD_W/2+12))continue;list[k%2].push({x:p.x,y:p.y-3,z:p.z,rot:p.rot,s:z,sy:.75+r()*.45});}
+  list.forEach((l,i)=>{if(l.length)envGroup.add(propMesh("szikla"+(i+1),l));});}
+/* Éjszakai utca a városi pályák mentén: üzletsor, fölötte emeletek, neontáblák (lib/street.js) */
+const streetLamps=[];
+let streetShops=[];const offStreet=(p,R)=>streetShops.every(b=>(b.x-p.x)**2+(b.z-p.z)**2>R*R);
+function buildStreet(anchors){
+  const def=currentTrack,T=look().street;if(!T)return[];
+  const r=rng(trackSeed(def.id)^0x5709),wall=p0id(def).wall,front=ROAD_W/2+wall+6.2,shops=[],signs=[],upper=[],jp=T.jp||0,col=new THREE.Color();
+  const free=(x,z,R)=>trackDist(x,z)[0]>ROAD_W/2+wall+R;
+  const vert=()=>r()<jp?Math.floor(r()*8):8+Math.floor(r()*8),wide=()=>{const A=jp>.5?[0,3,4,5,7,10,13,17,18]:[0,1,2,3,5,6,7,8,9,11,12,14,15,16,17,19];return 16+A[Math.floor(r()*A.length)];};
+  for(const sgn of[-1,1])for(let s=sgn<0?66:130;s<trackLen-150;){
+    if(r()<T.gap){s+=14+r()*34;continue;}
+    const run=2+Math.floor(r()*5);let n=0;
+    for(;n<run&&s<trackLen-150;n++,s+=12.6*(1+Math.abs(curv[Math.floor(s/segLen)%N])*front)){
+      const f=sideSpot(s,sgn,front),c=local(f,0,-4.6);if(curv[f.idx]>.022||!free(c.x,c.z,7.2)||!free(local(f,6,0).x,local(f,6,0).z,4.6)||!free(local(f,-6,0).x,local(f,-6,0).z,4.6)||!free(local(f,6,-9).x,local(f,6,-9).z,5)||!free(local(f,-6,-9).x,local(f,-6,-9).z,5))break;
+      const y=f.y-.35,near=anchors.some(a=>Math.hypot(a.x-c.x,a.z-c.z)<(a.userDataRad||54)*.8),fl=near?0:T.floors[0]+Math.floor(r()*(T.floors[1]-T.floors[0]+1)),h=fl*3.4;
+      shops.push({x:c.x,y,z:c.z,rot:f.rot,w:12.4,h:5.2,d:9,c:Math.floor(r()*8)});
+      if(fl)upper.push({p:{x:c.x,y:y+5.1,z:c.z},rot:f.rot,wid:12.3,dep:8.6,hgt:h+.6,shade:.7+r()*.4,apex:{lit:.4,warm:.75,variant:0,retail:0,cols:4}});
+      if(r()<.8){const t=local(f,(r()-.5)*2,.35),hh=1.9+r()*1.1;signs.push({x:t.x,y:y+5.4+(fl?.2:.1),z:t.z,rot:f.rot,w:hh*2,h:hh,d:.25,c:wide()});}
+      if(fl>1&&r()<.85){const t=local(f,6.1,1.25),hh=Math.min(h*.85,7+r()*7);signs.push({x:t.x,y:y+5.6+r()*Math.max(0,h-hh),z:t.z,rot:f.rot+Math.PI/2,w:hh/6,h:hh,d:.32,c:vert()});}
+      if(fl>3&&r()<.4){const t=local(f,0,-.1),hh=4+r()*2;signs.push({x:t.x,y:y+5.4+h-hh*.6,z:t.z,rot:f.rot,w:hh*2,h:hh,d:.4,c:wide()});}
+    }
+    s+=n===run?8+r()*16:12.6;
+  }
+  const cells=(l,make)=>{const m=new Map();for(const t of l){const k=Math.floor(t.x/340)+","+Math.floor(t.z/340);if(!m.has(k))m.set(k,[]);m.get(k).push(t);}for(const q of m.values())rangedAdd(make(q),620);};
+  cells(shops,shopMesh);cells(signs,signMesh);
+  if(upper.length)chunkedInst(chamferedPrismGeo(.02,true),[apexCityMat(),_roofMat],upper,(b,j,m)=>{apexWriteBldg(b,j,m);dummy.position.set(b.p.x,b.p.y,b.p.z);dummy.rotation.set(0,b.rot,0);dummy.scale.set(b.wid,b.hgt,b.dep);dummy.updateMatrix();m.setMatrixAt(j,dummy.matrix);m.setColorAt(j,col.setScalar(b.shade));},{shadow:false,pad:40,cell:520,name:"streetUpper"});
+  dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);envStats.shops=shops.length;envStats.neonSigns=signs.length;return shops;
+}
 /* Tenger vagy tó hajókkal */
 function buildShore(night){
   if(!envSea)return;const e=envSea,r=rng(trackSeed(currentTrack.id)^0x5ea),w=new THREE.Mesh(new THREE.PlaneGeometry(3400,3400),new THREE.MeshStandardMaterial({color:0x14425e,roughness:.07,metalness:.55}));
@@ -28952,7 +27877,9 @@ async function buildEnvironment(){ /* APEX-NEXT9 async */ /* REF10-START */
   const nature=(kind==="alpen"||kind==="nature"||kind==="park"||look().env==="desert");
   let standPlan=[];const clearZones=[]; // kemping/épület zónák, ahová fa nem kerül
   envStats={track:def.id,kind:kind};window.__apexEnvStats=envStats;
-  p0bldReset(def.id); /* APEX-P0BLD */
+  if(look().wonder)await loadWonder();
+  if(_gen!==_envBuildGen)return;
+  p0bldReset(def.id);apexIntUni.uNeon.value=look().neon;apexIntUni.uCity.value=look().street?1:.25; /* APEX-P0BLD */
   propCulling();planSea();{const L=look();kerbA.value.set(L.kerb[0]);kerbB.value.set(L.kerb[1]);}
   buildHenrisTower(_gen,def.id); /* APEX-HENRIS-TOWER streaming csak pályával */
 /* tri4x/03: keresztprofilok — útkorona +3,5 cm középen (a tükör-réteg
@@ -29009,32 +27936,8 @@ flatQuad(-1.1,1.1,-ROAD_W/2,ROAD_W/2,.02,new THREE.MeshStandardMaterial({map:che
     const trees=[];
     for(let i=0;i<N;i+=26)for(const sgn of[-1,1]){if(rd()<.3)continue;const p=sideSpot(i*segLen,sgn,ROAD_W/2+4.6+rd()*3),h=6+rd()*2.5;trees.push({x:p.x,y:p.y-.1,z:p.z,v:16,h,w:h*TREE_ASPECT[16],c:[1.5,1.25,1.4]});}
     treeInst(trees,"sakura");
-    // sárkány-kapu a célegyenes fölött (stiliszált, neon gerinccel)
-    const sm=sampleAt(60),gate=new THREE.Group();
-    const dark=new THREE.MeshStandardMaterial({color:0x1c2430,roughness:.4,metalness:.6});
-    const neonO=new THREE.MeshStandardMaterial({color:0x201005,emissive:0xff6a00,emissiveIntensity:2.6});
-    const neonC=new THREE.MeshStandardMaterial({color:0x04202a,emissive:0x00d8e8,emissiveIntensity:2.2});
-    for(const sgn of[-1,1]){
-      const leg=new THREE.Mesh(new THREE.BoxGeometry(1.1,15,1.1),dark);
-      leg.position.set(sgn*(ROAD_W/2+2.2),7.5,0);gate.add(leg);
-      const strip=new THREE.Mesh(new THREE.BoxGeometry(.28,15,.28),sgn<0?neonO:neonC);
-      strip.position.set(sgn*(ROAD_W/2+1.55),7.5,0);gate.add(strip);
-    }
-    const beam=new THREE.Mesh(new THREE.BoxGeometry(ROAD_W+7,1.3,1.6),dark);
-    beam.position.y=15.4;gate.add(beam);
-    for(let i=0;i<9;i++){ // gerinctüskék
-      const spike=new THREE.Mesh(new THREE.ConeGeometry(.55,2.6-Math.abs(i-4)*.32,10),
-        i%2?neonO:dark);
-      spike.position.set(-ROAD_W/2+i*(ROAD_W/8),17.2,0);gate.add(spike);
-    }
-    for(const sgn of[-1,1]){ // sárkányfej-szerű vég + világító szem
-      const head=new THREE.Mesh(new THREE.ConeGeometry(1.15,3.6,12),dark);
-      head.rotation.z=sgn*Math.PI/2.3;head.position.set(sgn*(ROAD_W/2+4.6),16.2,0);gate.add(head);
-      const eye=new THREE.Mesh(new THREE.SphereGeometry(.34,18,12),neonO);
-      eye.position.set(sgn*(ROAD_W/2+3.4),16.9,.7);gate.add(eye);
-    }
-    gate.position.copy(sm.pos);gate.rotation.y=Math.atan2(sm.tan.x,sm.tan.z);
-    envGroup.add(gate);
+    // robotsárkány kígyózik az utca fölött
+    wonderOver("sarkany",120/trackLen,3.2,.68);wonderOver("sarkany",.47,3.2,.68);wonderOver("sarkany",.8,3.2,.68);
   }
 }
 
@@ -29101,7 +28004,7 @@ flatQuad(-1.1,1.1,-ROAD_W/2,ROAD_W/2,.02,new THREE.MeshStandardMaterial({map:che
        const l=Math.hypot(vx,vy,vz)||1;na[o]=vx/l;na[o+1]=vy/l;na[o+2]=vz/l;}}
    g.attributes.normal.needsUpdate=true;}
   envStats.terrainTri=seg*seg*2;
-  const ground=new THREE.Mesh(g,patchTerrainMaterial(new THREE.MeshStandardMaterial({map:groundMap(look().ground),normalMap:grassPBR.normal,normalScale:new THREE.Vector2(.7,.7),roughnessMap:grassPBR.rough,vertexColors:true,roughness:1,metalness:0}),THREE,kind==="alpen"?"alpen":look().ground==="sand"?"desert":"nature"));
+  const ground=new THREE.Mesh(g,snowOn(patchTerrainMaterial(new THREE.MeshStandardMaterial({map:groundMap(look().ground),normalMap:grassPBR.normal,normalScale:new THREE.Vector2(.7,.7),roughnessMap:grassPBR.rough,vertexColors:true,roughness:1,metalness:0}),THREE,kind==="alpen"?"alpen":look().ground==="sand"?"desert":"nature"),.94));
   ground.receiveShadow=true;ground.name="terrain";envGroup.add(ground);
 }
 /* Hegygerincek a horizonton: zajos sziluett-sávok, két réteg haze-zel */
@@ -29579,27 +28482,24 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
      Most 3 InstancedMesh kozos anyaggal; az applyWeather a
      userData.floodKind alapjan allitja az opacityt, a fejek
      emissiveIntensity-je egy anyagrol megy. Kill: ?nofloodinst=1. */
-  const _floodSpots=[],_fn=Math.max(16,look().flood),masts=[];
+  const _fn=Math.max(16,look().flood),masts=[];
   for(let i=0;i<_fn;i++){const p=sideSpot(i/_fn*trackLen,i%2?1:-1,ROAD_W/2+Math.max(9.5,p0id(def).wall+4)),idx=p.idx;
     if(trackDist(p.x,p.z)[0]>ROAD_W/2+2&&(look().flood||trackWeather(def)==="night"||i%4===0))masts.push(p);
-    const pp=samples[idx].clone().addScaledVector(sides[idx],(i%2?1:-1)*(ROAD_W/2+3));pp.y=samples[idx].y+.06;_floodSpots.push({pp});}
+    }
   putProps("reflektor",masts);
-  {
-    const _fw=cfg.weather,_fd=new THREE.Object3D();
-    const _pools=new THREE.InstancedMesh(new THREE.CircleGeometry(10.5,40),
-      new THREE.MeshBasicMaterial({color:0xcfe0f2,transparent:true,
-        opacity:_fw==="night"?.045:_fw==="rain"?.03:0,
-        blending:THREE.AdditiveBlending,depthWrite:false}),_fn);
-    _pools.name="floodPoolsInst";_pools.frustumCulled=false;
-    _pools.userData.floodKind="pool";_pools.visible=_fw==="night"||_fw==="rain";
-    _floodSpots.forEach((sp,i)=>{
-      _fd.rotation.set(-Math.PI/2,0,0);_fd.position.copy(sp.pp);
-      _fd.updateMatrix();_pools.setMatrixAt(i,_fd.matrix);});
-    envGroup.add(_pools);floodCones.push(_pools);
-  }
+  {const warm=[1,.80,.52],cold=[.80,.90,1.05],pools=[],halos=masts.map(p=>({x:p.x,y:p.y+24.2,z:p.z,s:9,c:cold}));
+   const pool=(d,off,r,c)=>{const p=[];for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){const m=sampleAt(d+a*r/2),o=off+b*r/2;p.push(m.pos.x+m.side.x*o,m.pos.y+bankY(m.idx,o)+.052-Math.max(0,Math.abs(o)-ROAD_W/2)*.012,m.pos.z+m.side.z*o);}pools.push({p,c});};
+   for(let i=0;i<_fn;i++)pool(i/_fn*trackLen,(i%2?1:-1)*(ROAD_W/2-1),15,cold.map(v=>v*.05));
+   streetLamps.forEach((p,i)=>{halos.push({x:p.x+Math.sin(p.rot)*1.95,y:p.y+8.8,z:p.z+Math.cos(p.rot)*1.95,s:3.6,c:warm});if(i%4<2)pool(p.idx*segLen,(i%2?1:-1)*(ROAD_W/2-.8),7.5,warm.map(v=>v*.085));});
+   if(halos.length)envGroup.add(haloPoints(halos));if(pools.length)envGroup.add(poolMesh(pools));streetLamps.length=0;
+   if(look().petals)envGroup.add(petalField(look().petals));}
 }
   if(cfg.weather==="snow")buildSnowPolished(kind);
   if(typeof buildSignsPolished==="function")buildSignsPolished(kind);
+  if(!IS_MOBILE){ /* valódi tükröződés mellett a felfestett fénycsíkok és tócsafoltok hamisak: ki velük */
+    const fake=[];envGroup.traverse(o=>{if(o.isMesh&&/^(wetStreaks2?|wetSheen)$/.test(o.name))fake.push(o);});
+    for(const o of fake){o.parent.remove(o);if(o.dispose)o.dispose();o.geometry.dispose();}
+  }
   if(IS_MOBILE||cfg.quality==="low"){ /* P0 mobil KPI: apro propok ki, arnyek ki */
     let hidden=0,scanned2=0;
     envGroup.traverse(o=>{
@@ -34857,6 +33757,7 @@ function bindGLB(root,label,meta){
     }
   }
   let mergeStats=null;
+  if(!meta.aiLod&&!meta.aiHigh)markPaint(wrap,meta.modelId); /* a játékos karosszériája ne olvadjon össze mással */
   if(CAR_MERGE_ENABLED){
     try{mergeStats=mergeCarMeshes(wrap,root,found,pivots,label);}
     catch(e){console.warn("Mesh merge sikertelen ("+label+"):",e);}
@@ -36188,10 +35089,11 @@ void main(){ vA=aAlpha; vC=aColor;
   vec4 mv=modelViewMatrix*vec4(position,1.0);
   gl_PointSize=clamp(aSize*uScale/max(1.0,-mv.z),0.0,240.0);
   gl_Position=projectionMatrix*mv; }`;
+const sprayDim = { value: 1 };
 const SPRAY27_FRAG = `
 uniform sampler2D uTex; varying float vA; varying vec3 vC;
-void main(){ vec4 t=texture2D(uTex,gl_PointCoord);
-  gl_FragColor=vec4(vC,t.a*vA); if(gl_FragColor.a<0.003) discard; }`;
+uniform float uDim;void main(){ vec4 t=texture2D(uTex,gl_PointCoord);
+  gl_FragColor=vec4(vC*uDim,t.a*vA*(.55+.45*uDim)); if(gl_FragColor.a<0.003) discard; }`;
 
 class Particles27 {
   /* opts: {tex, additive, grav, drag, grow:[s0,s1], alpha, color:[r,g,b],
@@ -36217,7 +35119,7 @@ class Particles27 {
     g.setAttribute("aColor", new THREE.BufferAttribute(this.aColor, 3));
     this.material = new THREE.ShaderMaterial({
       vertexShader: SPRAY27_VERT, fragmentShader: SPRAY27_FRAG,
-      uniforms: { uTex: { value: opts.tex || glowTex }, uScale: { value: 700 } },
+      uniforms: { uTex: { value: opts.tex || glowTex }, uScale: { value: 700 }, uDim: opts.additive ? { value: 1 } : sprayDim },
       transparent: true, depthWrite: false,
       blending: opts.additive ? THREE.AdditiveBlending : THREE.NormalBlending,
     });
@@ -36862,7 +35764,8 @@ function apexNatural(P, weather) {
   for (const k in S) o[k] = apexLerpPreset(P[k], S[k], .86);
   if (key === "day") {
     const d = P.sunDir, l = Math.hypot(d[0], d[2]) || 1; o.sunDir = [d[0] / l * .84, .52, d[2] / l * .84];
-    const Y = trackLook(currentTrack), K = SKIES[Y.sky], az = (trackSeed(currentTrack.id) % 628) / 100, h = Math.sqrt(1 - K.elev * K.elev);
+    const Y = trackLook(currentTrack), K = SKIES[Y.sky], ahead = sampleAt(trackLen * .02).tan, /* alacsony nap: a rajtegyenes végén, kissé oldalt */
+      az = K.elev < .35 ? Math.atan2(ahead.z, ahead.x) + .34 : (trackSeed(currentTrack.id) % 628) / 100, h = Math.sqrt(1 - K.elev * K.elev);
     o.sunDir = [Math.cos(az) * h, K.elev, Math.sin(az) * h]; o.sunColor = o.sunCol = _C(K.sun); o.sunI = K.sunI; o.fogCol = _C(K.fog); o.fogDensity = K.dens; o.hemiI = K.hemi;
     o.env = Object.assign({}, o.env, { zenith: _C(0x3f7cc4), horizon: _C(0xcfe0ec), ground: _C(0x54534c), sunGlow: 1.6, horizonGlow: .3 });
   } else if (key === "night") { const f = Math.min(1, trackLook(currentTrack).flood / 30); o.sunI *= 1.25 + f * .8; o.hemiI *= 1.35 + f * 1.3; o.env = Object.assign({}, o.env, { zenith: _C(0x0a1420), horizon: _C(0x2a4256), ground: _C(0x15191d), lobes: o.env.lobes.map((l, i) => Object.assign({}, l, { col: _C(i % 2 ? 0x9fdcd8 : 0xffe9cc), i: Math.min(l.i, 4) })) }); }
@@ -37165,9 +36068,11 @@ const apexLightGI=createApexLightGI({THREE,renderer,scene,sun,hemi,fill,skyUni,
   getStars:()=>stars,getQuality:()=>cfg.quality,setExposure:v=>{baseExposure=v;}});
 /* ================= Időjárás / napszak ================= */
 let envTex=null;
+/* Éjszakai városban az eső is éjszaka: a fény az éjszakáé, a víz az esőé */
+function lightWeather(){return cfg.weather==="rain"&&typeof currentTrack!=="undefined"&&currentTrack&&trackWeather(currentTrack)==="night"?"night":cfg.weather;}
 function applyWeather(){
-  const w=cfg.weather;
-  if(w!=="snow")asphaltWD.setWeather(w);
+  const w=lightWeather(),wetNight=w!==cfg.weather;
+  if(w!=="snow")asphaltWD.setWeather(cfg.weather,true);
   if(envTex)envTex.dispose();
   if(w==="golden"){
     skyUni.top.value.set(0x2e5c92);skyUni.mid.value.set(0xf09a5c);skyUni.bot.value.set(0xffd9a3);
@@ -37205,10 +36110,10 @@ function applyWeather(){
     sun.color.set(0x9fb8e8);sun.intensity=.58;hemi.color.set(0x4a6c9e);hemi.groundColor.set(0x243248);hemi.intensity=.66; /* Qiddiya fekete-kapu javitas */
     scene.fog.color.set(0x16263f);scene.fog.density=0.00068;
     baseExposure=1.30;roadMat.roughness=.42 /* APEX-ITER-NIGHTCLIP volt 1.52 */;roadMat.metalness=0;roadMat.envMapIntensity=.78;roadMat.color.set(0x7d8fa3);kerbMat.roughness=.34;fill.intensity=.10;fill.color.set(0xcfe0f2); /* APEX-ITER-FLOOD2 legacy ej = preset hidegfeher */
-    rain.visible=false;stars.material.opacity=.75;stars.visible=true; /* APEX-ENV-SHADOW7 */
+    rain.visible=wetNight;stars.material.opacity=wetNight?0:.75;stars.visible=!wetNight; /* APEX-ENV-SHADOW7 */
     if(bloomPass){bloomPass.strength=.52;bloomPass.radius=.52;bloomPass.threshold=1.06;if(bloomPass.luminosityHighPassMaterial)bloomPass.luminosityHighPassMaterial.uniforms.smoothWidth.value=.28;}
     if(fxaaPass){fxaaPass.uniforms.uSat.value=1.10;fxaaPass.uniforms.uContrast.value=1.02;fxaaPass.uniforms.uLift.value=.008;fxaaPass.uniforms.uVig.value=.14;}
-    envTex=makeEnvTexture("#0a1626","#1c3050","#0a0e14","rgba(190,215,255,.8)",skyUni.sunDir.value);
+    envTex=makeEnvTexture("#0a1626","#1c3050","#0a0e14","rgba(190,215,255,.8)",skyUni.sunDir.value,look().street);
     const b=$("banner");b.style.display="block";
     b.innerHTML="ÉJSZAKAI ENDURANCE — <b>REFLEKTOROK BE</b>";
     clearTimeout(window._bannerT);window._bannerT=setTimeout(()=>{b.style.display="none"},6000);
@@ -37216,6 +36121,7 @@ function applyWeather(){
   skyUni.uCloudCover.value=cfg.quality==="low"?skyUni.uCloudBase*.7:skyUni.uCloudBase; // polished60/08-sky
   scene.environment=envTex;
   // régi cloudMat.opacity/color sorok törölhetők (sprite-felhő kikapcsolva)
+  sprayDim.value=w==="night"?.32:1;
   if(apexSSAO)apexSSAO.setWeather(w);
   const cOp=apexSSAO?apexSSAO.contactOpacity(w):(w==="golden"?.42:w==="rain"?.26:.36); /* APEX-ITER-CONTACT */
   contactOff=w==="golden"?.5:w==="rain"?.12:.2;contactStretch=w==="golden"?1.14:w==="rain"?1.04:1.06;
@@ -37241,7 +36147,7 @@ function applyWeather(){
    concreteMat.color.set(gt[2]);lightWallMat.color.set(gt[3]);}
   applySky60(w,typeof currentTrack!=="undefined"&&currentTrack?currentTrack.id:null,cfg.quality); // polished60/08-sky
   apexIntUni.uNight.value=w==="night"?1:w==="rain"?.45:0;
-  propU.night.value=w==="night"?1:w==="rain"?.3:.03;propU.rain.value=w==="rain"?1:0;
+  propU.night.value=w==="night"?1:w==="rain"?.3:.03;propU.rain.value=cfg.weather==="rain"?1:0;propU.snow.value=w==="snow"?1:0;
   if(_crowd60){_crowd60.setWeather(w); // polished60/07 poncsó/esernyő/telefonfény
     if(/ÉJSZAKA/.test(screenVenue)&&w!=="rain")_crowd60.setNight(.85);}
   apexIntUni.uEmissiveScale.value=w==="night"?1.28 /* APEX-ITER-NIGHTCLIP volt 1.55 */:w==="rain"?1.05:.30; /* APEX-POLISHED80-REFSCENES műszerfal/kormánygomb-glow cockpitban */
@@ -37254,10 +36160,10 @@ function applyWeather(){
   if(typeof applySnowPolishedWeather==="function")applySnowPolishedWeather(w);
   if(typeof applySignsWeather==="function")applySignsWeather(w);
   if(w!=="snow"&&currentTrack.id!=="desert-highway")apexLightGI.apply(w,currentTrack.id,{instant:true}); /* azonnal a pálya saját fénye: a rajt ne nappali ködből ússzon át éjszakába */
-  apexSetPaintWetness(_ref10gt3Off()?(w==="rain"?1:0):(w==="rain"?1:w==="golden"?.1:w==="snow"?.65:(_ref11glbOff()?.55:.62))); /* APEX-REF11-GLBHERO */ /* APEX-REF10-GT3 */apexSetFlakeSun(THREE,skyUni.sunDir.value,skyUni.sunCol.value.getHex());
+  apexSetPaintWetness(_ref10gt3Off()?(w==="rain"?1:0):(cfg.weather==="rain"?1:w==="golden"?.1:w==="snow"?.65:(_ref11glbOff()?.55:.62))); /* APEX-REF11-GLBHERO */ /* APEX-REF10-GT3 */apexSetFlakeSun(THREE,skyUni.sunDir.value,skyUni.sunCol.value.getHex());
   if(currentTrack&&currentTrack.id==="miami"&&w==="golden")cityWinMats.forEach(m=>{m.emissiveIntensity=.38;}); /* APEX-POLISHED80-SCENE: Miami fényt a GI-preset adja, LDR env-override nincs (02 P0-2) */
   if(typeof applyMiamiRound2Weather==="function")try{applyMiamiRound2Weather(w);}catch(e){}
-  if(currentTrack&&currentTrack.id==="singapore"&&w==="rain"){
+  if(currentTrack&&currentTrack.id==="singapore"&&wetNight){
     const r=applySingaporeNight(SG_CTX());if(r&&r.exposure)baseExposure=r.exposure;} /* APEX-POLISHED80-SCENE: SG éjjel a GI-presetben (volt halott else-if, 02 P0-1); eső = nedves éjszaka (08 P1-1) */
   {const _id=p0id(currentTrack); /* APEX-P0IDENTITY: anyag-tint (nem GI-vezérelt,
      végig megmarad). Köd/expozíció külön hunkban, a GI-blend végén. */
@@ -37387,6 +36293,7 @@ function buildPlayerVisual(spec){
         window.__apexCockpitP0.overlay=true;
       }else _ckOv=cfg.glb._ckOverlay;
     }
+    applyTeamLivery(cfg.glb.group,cfg.glb.modelId);
     const _lamps=collectLampMats(cfg.glb.group);
     const _gnitro=makeGlbNitro(cfg.glb.group,true);
     if(_gnitro){_gnitro.group.userData.apexEphemeral=true;cfg.glb.group.add(_gnitro.group);}
@@ -38503,20 +37410,20 @@ function stepPlayer(dt){
   if(v.blurMat){const _bo=THREE.MathUtils.clamp((speed-16)/34,0,1)*.6;
     v.blurMat.opacity=_bo;
     for(const b of v.blurDiscs)b.visible=_bo>.02;}
-  if(v.headMat)v.headMat.emissiveIntensity=cfg.weather==="night"?6.2:cfg.weather==="rain"?3.9:1.3; /* APEX-POLISHED80-REFSCENES */
-  if(v.drlMat)v.drlMat.emissiveIntensity=cfg.weather==="night"?3.2:cfg.weather==="rain"?2.6:2.2;
+  if(v.headMat)v.headMat.emissiveIntensity=lightWeather()==="night"?6.2:cfg.weather==="rain"?3.9:1.3; /* APEX-POLISHED80-REFSCENES */
+  if(v.drlMat)v.drlMat.emissiveIntensity=lightWeather()==="night"?3.2:cfg.weather==="rain"?2.6:2.2;
   if(v.drsFlap&&!v.nodes)v.drsFlap.rotation.x=p.drs?.02:.3;
   if(v.glow){v.glow.material.opacity=(cfg.weather==="night"?.45:cfg.weather==="rain"?.35:.14)+(boosting?.3:0);v.glow.visible=!_apexCarDrawMob()||(camMode!==1&&v.glow.material.opacity>.2);}
   if(v.rainMat)v.rainMat.emissiveIntensity=
     cfg.weather==="rain"?(Math.sin(raceT*9)>0?6.5:.5):1.8; /* APEX-POLISHED80-REFSCENES esőlámpa nedves cockpit/chase */
   if(v.headlight){ // közvetlenül előttünk álló autót ne égesse ki: közelre tompítunk
     let near=40;for(const o of ais){const dx=o.pos.x-p.pos.x,dz=o.pos.z-p.pos.z,d=Math.hypot(dx,dz);if(d<near&&dx*p.vel.x+dz*p.vel.z>=0)near=d;}
-    v.headlight.intensity=(cfg.weather==="night"?130:cfg.weather==="rain"?70:0)*THREE.MathUtils.clamp((near-3)/20,.1,1);} /* 400-nál fehérre égett az autó előtti út és fal */
+    v.headlight.intensity=(lightWeather()==="night"?130:cfg.weather==="rain"?70:0)*THREE.MathUtils.clamp((near-3)/20,.1,1);} /* 400-nál fehérre égett az autó előtti út és fal */
   if(v.wiper){const _wp=(raceT*.55)%1;v.wiper.rotation.z=cfg.weather==="rain"?-.95+(_wp<.72?Math.sin(_wp/.72*Math.PI):0)*1.75:-.95;}
   if(v.droplets){v.droplets.visible=cfg.weather==="rain";v.droplets.material.opacity=.92-.35*Math.min(1,speed/55);}
-  if(v.tailStreak){v.tailStreak.material.opacity=
+  if(v.tailStreak){v.tailStreak.material.opacity=reflMesh&&reflMesh.visible?0:
     cfg.weather==="rain"?(input.brake>.1?(_ref10gt3Off()?.50:(_ref11glbOff()?.58:.4)):(_ref10gt3Off()?.28:(_ref11glbOff()?.38:.2))):cfg.weather==="night"?.12:0; /* APEX-REF11-GLBHERO */ /* APEX-REF10-GT3 */v.tailStreak.visible=v.tailStreak.material.opacity>.01;} /* APEX-DRAW-RANK fx */
-  if(v.headStreak){v.headStreak.material.opacity=
+  if(v.headStreak){v.headStreak.material.opacity=reflMesh&&reflMesh.visible?0:
     cfg.weather==="rain"?(_ref10gt3Off()?.36:(_ref11glbOff()?.44:.50)):cfg.weather==="night"?.30:0; /* APEX-REF11-GLBHERO */ /* APEX-REF10-GT3 */v.headStreak.visible=v.headStreak.material.opacity>.01;}
   if(v.steerWheel&&v.steerWheel.userData.ledBar)
     v.steerWheel.userData.ledBar.material.emissive.setHSL(.36-p.rpm*.36,1,.55);
@@ -38798,12 +37705,12 @@ function stepAIInner(ai, dt) {
   if (v.rainMat) v.rainMat.emissiveIntensity =
     cfg.weather === "rain" ? (Math.sin(raceT * 9 + ai.s) > 0.1 ? 5.5 : 0.5) : 1.8;
   if (v.headMat) v.headMat.emissiveIntensity =
-    cfg.weather === "night" ? 5.5 : cfg.weather === "rain" ? 3.4 : 1.3;
+    lightWeather() === "night" ? 5.5 : cfg.weather === "rain" ? 3.4 : 1.3;
   if (v.drlMat) v.drlMat.emissiveIntensity =
-    cfg.weather === "night" ? 3.2 : cfg.weather === "rain" ? 2.6 : 2.2;
-  if (v.tailStreak) { v.tailStreak.material.opacity =
+    lightWeather() === "night" ? 3.2 : cfg.weather === "rain" ? 2.6 : 2.2;
+  if (v.tailStreak) { v.tailStreak.material.opacity = reflMesh&&reflMesh.visible ? 0 :
     cfg.weather === "rain" ? (acc < -4 ? (_ref10gt3Off()?0.5:(_ref11glbOff()?0.58:0.4)) : (_ref10gt3Off()?0.3:(_ref11glbOff()?0.38:0.2))) : cfg.weather === "night" ? 0.12 : 0; /* APEX-REF11-GLBHERO */ /* APEX-REF10-GT3 */ v.tailStreak.visible = v.tailStreak.material.opacity > .01 && !_n11StreakOff(v) && (_ref11glbOff()||ai.pos.distanceTo(camera.position)<95); /* APEX-REF11-GLBHERO draw-kapu */ } /* APEX-NEXT11-SGDRAW */
-  if (v.headStreak) { v.headStreak.material.opacity =
+  if (v.headStreak) { v.headStreak.material.opacity = reflMesh&&reflMesh.visible ? 0 :
     cfg.weather === "rain" ? (_ref10gt3Off()?0.28:(_ref11glbOff()?0.36:0.42)) : cfg.weather === "night" ? 0.25 : 0; /* APEX-REF11-GLBHERO */ /* APEX-REF10-GT3 */ v.headStreak.visible = v.headStreak.material.opacity > .01 && !_n11StreakOff(v) && (_ref11glbOff()||ai.pos.distanceTo(camera.position)<95); /* APEX-REF11-GLBHERO draw-kapu */ } /* APEX-NEXT11-SGDRAW */
   /* 03-car: AI simított fékfény + glow */
   v._brakeFx=((v._brakeFx||0)+(((acc<-4)?1:0)-(v._brakeFx||0))*
@@ -40466,7 +39373,7 @@ function _p0cockTick() {
     if (_p0cock.rig && _p0cock.rig.parent)
       _p0cock.rig.parent.remove(_p0cock.rig);
     if (_p0cock.ck) _p0cock.ck.dispose();
-    _p0cock.ck = createCockpit({ kind, accent: player.color || 0xe23a1e, mirrorTexture: _n11Mirror.rt && _n11Mirror.rt.texture });
+    _p0cock.ck = createCockpit({ kind, accent: player.color || 0xe23a1e, livery: cfg.glb && cfg.glb.group.userData.teamLivery ? 0x08080a : null, mirrorTexture: _n11Mirror.rt && _n11Mirror.rt.texture });
     _p0cock.rig = _p0cock.ck.rig;
     _p0cock.rig.position.set(..._ckEye(kind, false));
     _p0cock.kind = kind;
@@ -41953,6 +40860,14 @@ function apexFallbackNote(reason){
     el._apexT=setTimeout(()=>{el.style.display="none";},4500);
   }catch(e){}
 }
+/* Rajttáblás csapattagok: a játékos előtt, a pálya két szélén állnak, rajtkor hátralépnek, 6 mp után eltűnnek. */
+let crew=null;const CREW=[[8,-1,.1],[9,1,.1],[14,-1,.5]];
+function placeCrew(){if(!crew)crew=gridCrew();scene.add(crew);crew.visible=true;moveCrew();}
+function moveCrew(){if(!crew.visible)return;
+  if(!player||(mode!=="countdown"&&mode!=="race")||raceT>6||!crew.parent){crew.visible=false;return;}
+  if(mode==="countdown")crew.userData.s=player.progress;const step=mode==="race"?Math.min(1,raceT/1.4)*2:0;
+  CREW.forEach(([d,sgn,o],i)=>{const m=sampleAt(crew.userData.s+d),lat=sgn*(ROAD_W/2-.7+o+step),c=crew.children[i];
+    c.position.copy(m.pos).addScaledVector(m.side,lat);c.position.y=m.pos.y+bankY(m.idx,lat);c.rotation.y=Math.atan2(camera.position.x-c.position.x,camera.position.z-c.position.z);});}
 async function startRace(opts){
   if(_raceStarting)return;
   const instant=!!(opts&&opts.instant);
@@ -42046,6 +40961,7 @@ async function startRace(opts){
   try{const compiled=renderer.compileAsync(scene,camera);renderer.setRenderTarget(null);
     await Promise.race([compiled,new Promise(z=>setTimeout(z,12000))]);}finally{_raceStarting=false;}
   if(window.__apexSkipCount){window.__apexSkipCount=false;mode="race";countdownT=0;raceT=0;syncTouch();$("count").classList.remove("on");}else{mode="countdown";countdownT=3.6;_cdFrames=2;syncTouch(); /* APEX-P0DESK */
+  placeCrew();
   try{raceGateUI(null);}catch(e){}
   try{if(composer&&!_P0DESK_OFF){composer.setPixelRatio(currentPR);composer.setSize(innerWidth,innerHeight);} /* APEX-P0DESK RT=canvas kényszer */
       camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}catch(e){}
@@ -42537,7 +41453,7 @@ function createWindLines(THREE, scene, opts = {}) {
      { THREE, scene, renderer, cfg, sampleAt, trackLen (szám|getter),
        roadMat, envGroup, envStats, reflMesh, makeEnvTexture,
        entries:()=>entries, raceGroup:()=>raceGroup,
-       trackId:()=>currentTrack.id, weather:()=>cfg.weather,
+       trackId:()=>currentTrack.id, weather:()=>lightWeather(),
        quality:()=>cfg.quality, player:()=>player }
    Hiányos ctx -> a factory null-t ad vissza, nem dob.
    ========================================================================== */
@@ -42933,7 +41849,7 @@ function createSingaporeProbeController(ctx, opts) {
 const sgProbe2=createSingaporeProbeController({THREE,scene,renderer,cfg,sampleAt,
   trackLen:()=>trackLen,roadMat,envGroup:()=>envGroup,envStats:()=>envStats,
   reflMesh:()=>reflMesh,makeEnvTexture,entries:()=>entries,raceGroup:()=>raceGroup,
-  trackId:()=>currentTrack.id,weather:()=>cfg.weather,quality:()=>cfg.quality,
+  trackId:()=>currentTrack.id,weather:()=>lightWeather(),quality:()=>cfg.quality,
   player:()=>player});
 window.__sgProbe2=sgProbe2;
 const windLines=createWindLines(THREE,scene,{quality:cfg.quality,weather:cfg.weather});
@@ -43090,6 +42006,7 @@ function animate(){
    for(let i=0;i<trackFlags.length;i++){const f=trackFlags[i];
     if(f&&f.wheel){f.mesh.rotation.z+=dt*.05;continue;}
     if(f&&f.rotation)f.rotation.y=Math.sin(_nowMs*.0022+i*1.3)*.38;}}
+  if(crew)moveCrew();
   if(mode==="countdown"){
     /* APEX-P0DESK: faliora, nem clampelt dt — lassu frame (1-3 s) eseten
        a regi countdownT-=dt (max 0,05/frame) perceken at tartott. */

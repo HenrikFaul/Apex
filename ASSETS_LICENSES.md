@@ -184,3 +184,9 @@ A játék Kreditek képernyője modellenként mutatja a szerzőt és licencet.
 - Nézők (`assets/props/crowd.webp`): MakeHuman alaptestről és ruhákról készült képek. A felhasznált npm-csomag
   metaadata AGPL3-at ír, a MakeHuman jogtulajdonosai az alaptestet és a rendszer-kellékeket később CC0 alatt adták ki.
   A játékba csak a kész kép kerül, modell nem.
+
+## Kármentés 6 – csapatfestés, neonutca, nagy látványelemek (2026-12-23)
+- `assets/team/csapat.webp`, `kos.webp`: a tulajdonos saját csapatlogója (kos) és az abból készült festés; betű: Inter (OFL).
+- `assets/team/neon.webp`: saját neontáblák; betűk: Noto Sans JP, Pacifico, Zen Dots (mind OFL).
+- `assets/team/shops.webp`, `assets/props/wonder*`: saját modellek és renderek (`scripts/props/`); sziklakép: Poly Haven cliff_side (CC0).
+- `assets/team/rajt.webp`: MakeHuman alaptestről, ruhákról és hajakról készült kép, a nézőkkel azonos feltételekkel (lásd fent). Nem valódi személyek.
