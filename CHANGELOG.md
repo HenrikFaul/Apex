@@ -1,5 +1,12 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-23 — Kármentés 12: az autók közelről
+- Mélyebb, élesebb fényezés: az ég, a fasor és az út tükröződik a lakkon, napfényben csillanással (`lib/feny.js`).
+- Saját autók kerekei (`lib/kerek.js`): OKTAN+ feliratú gumi, erős fékezéskor felizzó féktárcsa.
+- **Javítva: az autók alatti árnyék az aszfalt alá került, a kerekek pedig 3–5 cm-re az útba süllyedtek.** Az autók most az úton állnak.
+- Új belső nézet zárt autókban (`lib/cockpit.js`): szénszálas műszerfal, dupla varrás, kapcsolósor, indítópult, párnázott bukócső, napellenző csík. Éjjel és esőben világosabb.
+- A saját autók műanyag idomai nem csillognak krómként.
+
 ## 2026-12-23 — Kármentés 11: fekete ablakok vége, szurkolói falvak
 - **Javítva: véletlenszerű, fél képernyőt takaró fekete téglalapok.** Egyetlen hibás (NaN) képpontot a fényragyogás óriási téglalappá terített. A korábbi védelem rossz mezőnevet keresett, ezért sosem kapcsolódott be. Most a ragyogás bemenete, a mozgási elmosás és minden beépített anyag kimenete védett (`lib/epszin.js`); a lézer, a nitró, a féklámpacsík és a kirakatfény képletéből is kikerült a hibalehetőség.
 - Szurkolói falvak a természeti pályákon: lépcsős dobogó nézőkkel, a pálya nevével, sátrakkal, büfével, zászlókkal.

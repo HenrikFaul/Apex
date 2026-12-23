@@ -1846,7 +1846,8 @@ import {SAJAT,sajatElo,mezonyFestes,mezonyKepek,csapatSzin} from "./lib/mezony.j
 import {buildDuna,keepDuna} from "./lib/duna.js";
 import {loadModels,modelMesh,modelLod,keepModels,osz} from "./lib/modell.js";
 import {wallMaterial,fireworks,lasers,keepShow} from "./lib/show.js";
-import {farokCsik,farokFrissit,keepFeny,DISZFENY} from "./lib/feny.js";
+import {farokCsik,farokFrissit,keepFeny,DISZFENY,egFrissit} from "./lib/feny.js";
+import {kerekResz,kerekFrissit} from "./lib/kerek.js";
 import {vetit,izzoGyuru,ledHid,keepVetites} from "./lib/vetites.js";
 import {fuves,kavicsos,csomoAnyag,csomoForma,lombArnyek,lombFrissit,fustKep,keepNappal} from "./lib/nappal.js";
 import {blockMesh,blockGlow,BLOCKS,shopMesh,signMesh,haloPoints,poolMesh,petalField,fairyLights,keepStreet} from "./lib/street.js";
@@ -5660,7 +5661,7 @@ const APEX_SSAO_PARAMS = {
   },
   contact: {
     // A jelenlegi applyWeather() értékei (blob-opacitás SSAO nélkül):
-    baseOpacity: { golden: 0.42, rain: 0.26, night: 0.36 } /* APEX-ITER-CONTACT2e */, /* APEX-ITER-CONTACT */
+    baseOpacity: { golden: 0.72, rain: 0.44, night: 0.60 } /* APEX-ITER-CONTACT2e */, /* APEX-ITER-CONTACT */
     // Bekapcsolt SSAO mellett ennyivel szorzódik: az AO már földeli az
     // autót, a blob csak a kerékfoltot és az alvázmagot adja hozzá.
     ssaoFactor: { golden: 0.82, rain: 0.88, night: 0.86 } /* APEX-ITER-CONTACT */
@@ -20172,6 +20173,7 @@ const _reflBuf=new THREE.Vector2();
    a reflexió az úthoz ragadt/úszott. */
 function updateReflection(rtDue){
   lombFrissit(skyUni.sunDir.value,cfg.weather==="golden"?(look().nyirkos?.38:.8):0);
+  egFrissit(scene.fog.color,skyUni.sunDir.value,sun.color,/rain|snow|night/.test(cfg.weather)?0:1);
   if(!farokCsik.parent)scene.add(farokCsik);farokFrissit(mode==="menu"?[]:[...ais,player],(cfg.weather==="night"?1:cfg.weather==="rain"?.8:0)*(IS_MOBILE?.7:1));
   const _wetRefl=(typeof asphaltWD!=="undefined"&&asphaltWD&&asphaltWD.state)?asphaltWD.state.wet:0;const on=(cfg.weather==="rain"||cfg.weather==="night"||cfg.weather==="snow"||(_wetRefl>.04&&!(cfg.weather==="golden"&&!_ref10gt3Off()&&!look().nyirkos)))&&!reflDisabled&&!(typeof IS_MOBILE!=="undefined"&&IS_MOBILE);
   if(reflMesh)reflMesh.visible=on;
@@ -30842,6 +30844,7 @@ function rimTex(accent,rimColor,size){const S=size||256;return canvasTex(S,S,(x,
   gr.addColorStop(0,"rgba(5,6,8,0)");gr.addColorStop(.35,"#0b0d10");gr.addColorStop(1,"#1c2026");
   x.fillStyle=gr;x.beginPath();x.arc(c,c,w*.72,0,7);x.arc(c,c,w*.60,0,7,true);x.fill();
 },1,1,false,S>256?"rimP":"rimAI");}
+const AUTO_EMEL=.035; /* az út felszíne ennyivel a pályavonal fölött van: a kerék ne süllyedjen bele, az árnyék ne kerüljön alá */
 const shadowTex=(()=>{const c=document.createElement("canvas");c.width=256;c.height=512;const x=c.getContext("2d");
   const blob=(cx,cy,rx,ry,a)=>{x.save();x.translate(cx,cy);x.scale(rx,ry);
     const g=x.createRadialGradient(0,0,.1,0,0,1);
@@ -30853,13 +30856,15 @@ const shadowTex=(()=>{const c=document.createElement("canvas");c.width=256;c.hei
   blob(128,256,72,170,.32);            // mag az autó alatt (volt .60: .31 effektiv, lebegett)
   for(const sx of[46,210])blob(sx,256,15,176,.14); // sill-AO sávok (volt .42)
   for(const wx of[54,202])for(const wy of[120,392])blob(wx,wy,30,52,.45); // kerékfoltok (volt .78)
+  /* az autó sziluettjéhez simuló, sötét talajárnyék: ettől ül az aszfalton */
+  for(let i=0;i<14;i++){x.fillStyle="rgba(0,0,0,.115)";x.beginPath();x.roundRect(128-84+i*1.5,256-196+i*2.2,168-i*3,392-i*4.4,34);x.fill();}
   return new THREE.CanvasTexture(c);})();
 const contactMats=[];
 let contactOff=.5,contactStretch=1.22; // competitor2/05: nap-azimut szerinti eltolás/nyújtás
 function placeContact(v,heading){const c=v&&v.contact;if(!c)return;
-  c.material.opacity=(typeof apexSSAO!=="undefined"&&apexSSAO)?apexSSAO.contactOpacity(cfg.weather):(cfg.weather==="golden"?.42:cfg.weather==="rain"?.26:.36); /* APEX-ITER-CONTACT2c */
+  c.material.opacity=(typeof apexSSAO!=="undefined"&&apexSSAO)?apexSSAO.contactOpacity(cfg.weather):(cfg.weather==="golden"?.72:cfg.weather==="rain"?.44:.60); /* APEX-ITER-CONTACT2c */
   const d=skyUni.sunDir.value,il=1/Math.max(Math.hypot(d.x,d.z),.001);
-  const wx=-d.x*il*contactOff,wz=-d.z*il*contactOff;
+  const wx=-d.x*il*contactOff*.25,wz=-d.z*il*contactOff*.25;
   const fx=-Math.sin(heading),fz=-Math.cos(heading),rx=Math.cos(heading),rz=-Math.sin(heading);
   const lx=wx*rx+wz*rz,lz=-(wx*fx+wz*fz);
   c.position.x=lx;c.position.z=lz;                       // y=.03 marad
@@ -30879,11 +30884,11 @@ function apexAiContactUpdate(ai){
   if(v.group&&v.group.visible===false){d.position.set(0,-999,0);d.rotation.set(0,0,0);d.scale.setScalar(.0001);}
   else{
     const sd=skyUni.sunDir.value,il=1/Math.max(Math.hypot(sd.x,sd.z),.001);
-    const wx=-sd.x*il*contactOff,wz=-sd.z*il*contactOff;
+    const wx=-sd.x*il*contactOff*.25,wz=-sd.z*il*contactOff*.25;
     const fx=-Math.sin(ai.heading),fz=-Math.cos(ai.heading),rx=Math.cos(ai.heading),rz=-Math.sin(ai.heading);
     const lx=wx*rx+wz*rz,lz=-(wx*fx+wz*fz);
     const ch=Math.cos(ai.heading),sh=Math.sin(ai.heading);
-    d.position.set(ai.pos.x+lx*ch+lz*sh,ai.pos.y+.03,ai.pos.z-lx*sh+lz*ch);
+    d.position.set(ai.pos.x+lx*ch+lz*sh,ai.pos.y+.08,ai.pos.z-lx*sh+lz*ch);
     d.rotation.set(-Math.PI/2,ai.heading,0,"YXZ");
     d.scale.set(1,contactStretch,1);
   }
@@ -30899,7 +30904,7 @@ function apexAiContactEnsure(){
     depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});}
   if(!contactMats.includes(_aiContactMat))contactMats.push(_aiContactMat);
   _aiContactMat.opacity=(typeof apexSSAO!=="undefined"&&apexSSAO)?apexSSAO.contactOpacity(cfg.weather)
-    :(cfg.weather==="golden"?.42:cfg.weather==="rain"?.26:.36);
+    :(cfg.weather==="golden"?.72:cfg.weather==="rain"?.44:.60);
   _aiContactIM=new THREE.InstancedMesh(new THREE.PlaneGeometry(3.3,6.2),_aiContactMat,ais.length);
   _aiContactIM.name="aiContactShadows";_aiContactIM.renderOrder=1;
   _aiContactIM.frustumCulled=false;_aiContactIM.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -32230,7 +32235,7 @@ function buildCar(kind,color,accent,num,isPlayer,sponsor){
   contactMats.push(contactMat);
   const _cs={gt3:[3.3,6.2],hyper:[3.4,6.6],formula:[3.1,7.2],street:[3.0,5.8],nascar:[3.4,6.4]}[kind]||[3.3,6.4];
   const contact=new THREE.Mesh(_geo("contact-"+kind,()=>new THREE.PlaneGeometry(_cs[0],_cs[1])),contactMat);
-  contact.rotation.x=-Math.PI/2;contact.position.y=.03;contact.renderOrder=1;g.add(contact);
+  contact.rotation.x=-Math.PI/2;contact.position.y=.08-AUTO_EMEL;contact.renderOrder=1;g.add(contact);
   let headlight=null;
   if(isPlayer){headlight=new THREE.SpotLight(0xf2f6ff,0,110,.54,.65,1.05) /* APEX-ITER-FLOOD */;
     headlight.position.set(0,.85,-1.7);g.add(headlight);g.add(headlight.target);
@@ -34703,7 +34708,7 @@ function swapAIVisuals(){
       wiper:null,droplets:null,helmet:null,
       tailStreak:mkStreak(0xff2a1a,7),headStreak:mkStreak(0xfff0cd,-7.2)};
     registerAILod(ai.visual,src);ai.visual.sorszam=i;
-    ai.visual.group.position.copy(ai.pos);ai.visual.group.rotation.y=ai.heading;
+    ai.visual.group.position.copy(ai.pos);ai.visual.group.position.y+=AUTO_EMEL;ai.visual.group.rotation.y=ai.heading;
     raceGroup.add(ai.visual.group);
   });
   apexAiContactEnsure(); /* APEX-ITER-AICONTACT */
@@ -36113,7 +36118,7 @@ function applyWeather(){
   // régi cloudMat.opacity/color sorok törölhetők (sprite-felhő kikapcsolva)
   sprayDim.value=w==="night"?.32:1;
   if(apexSSAO)apexSSAO.setWeather(w);
-  const cOp=apexSSAO?apexSSAO.contactOpacity(w):(w==="golden"?.42:w==="rain"?.26:.36); /* APEX-ITER-CONTACT */
+  const cOp=apexSSAO?apexSSAO.contactOpacity(w):(w==="golden"?.72:w==="rain"?.44:.60); /* APEX-ITER-CONTACT */
   contactOff=w==="golden"?.5:w==="rain"?.12:.2;contactStretch=w==="golden"?1.14:w==="rain"?1.04:1.06;
   contactMats.forEach(m=>m.opacity=cOp);
   floodHeads.forEach((h,i)=>{const _fm=h&&h.material?h.material:h; /* APEX-P0DESK: floodHeads mesh+anyag vegyes lista, h.material anyag-elemnel undefined -> boot/start kivetel desktopon */
@@ -36250,10 +36255,10 @@ function buildPlayerVisual(spec){
         blending:THREE.AdditiveBlending,depthWrite:false}));
       m.rotation.x=-Math.PI/2;m.position.set(0,.04,z);m.userData.apexEphemeral=true;cfg.glb.group.add(m);return m;};
     if(!cfg.glb._contact){const cm=new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,
-        depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+        depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-30});
       contactMats.push(cm);
       cfg.glb._contact=new THREE.Mesh(_geo("contact",()=>new THREE.PlaneGeometry(3.3,6.2)),cm);
-      cfg.glb._contact.rotation.x=-Math.PI/2;cfg.glb._contact.position.y=.03;
+      cfg.glb._contact.rotation.x=-Math.PI/2;cfg.glb._contact.position.y=.08-AUTO_EMEL;
       cfg.glb._contact.renderOrder=1;cfg.glb.group.add(cfg.glb._contact);}
     const glbHead=new THREE.SpotLight(0xf2f6ff,0,90,.62,.55,1.2) /* APEX-ITER-FLOOD */;
     glbHead.position.set(0,1,-2.4);glbHead.userData.apexEphemeral=true;cfg.glb.group.add(glbHead);
@@ -36283,7 +36288,7 @@ function buildPlayerVisual(spec){
         window.__apexCockpitP0.overlay=true;
       }else _ckOv=cfg.glb._ckOverlay;
     }
-    applyTeamLivery(cfg.glb.group,cfg.glb.modelId);
+    applyTeamLivery(cfg.glb.group,cfg.glb.modelId);if(SAJAT[cfg.glb.modelId])kerekResz(cfg.glb.group); // a többi modellnek saját gumifelirata van
     const _lamps=collectLampMats(cfg.glb.group);
     const _gnitro=makeGlbNitro(cfg.glb.group,true);
     if(_gnitro){_gnitro.group.userData.apexEphemeral=true;cfg.glb.group.add(_gnitro.group);}
@@ -36361,7 +36366,7 @@ function buildRace(){
       speed:0,skill:.918+Math.random()*.052,progress:g.s,lap:1,spin:0,react:.12+Math.random()*.5,
       pos:g.pos.clone(),heading:g.heading,finished:false,aggro:.4+Math.random()*.6};
     aiInit(ai,slot-1,i);
-    v.group.position.copy(ai.pos);v.group.rotation.y=ai.heading;v.group.rotation.z=ai.bank||0;
+    v.group.position.copy(ai.pos);v.group.position.y+=AUTO_EMEL;v.group.rotation.y=ai.heading;v.group.rotation.z=ai.bank||0;
     ais.push(ai);entries.push(ai);
   });
   apexAiContactEnsure(); /* APEX-ITER-AICONTACT */
@@ -37370,7 +37375,7 @@ function stepPlayer(dt){
   const v=p.visual;
   v.group.position.copy(p.pos);
   p._visBob=(Math.sin(raceT*31)*Math.min(speed/300,.012)+(p.offtrack?Math.sin(raceT*47)*.02:0))*(0.4+p0id(currentTrack).bump); /* APEX-GT30+APEX-P0IDENTITY legacy bump=.6 -> x1.0 */
-  v.group.position.y+=p._visBob;
+  v.group.position.y+=p._visBob+AUTO_EMEL;
   v.group.rotation.y=p.heading;placeContact(v,p.heading);
   p._visRoll=(p.bank||0)+THREE.MathUtils.clamp(-yawRate*speed*.0016*(190/Math.max(cfg.spring,90)),-.06,.06);
   p._visPitch=THREE.MathUtils.clamp(-acc*.0016,-.03,.03); /* APEX-GT30 */
@@ -37384,6 +37389,7 @@ function stepPlayer(dt){
       pv.rotation.x-=vf/.37*dt;
       if(k[6]==="F")pv.rotation.y=p.steer*.46;}}
   if(v.nodes&&v.nodes.SteeringWheel)v.nodes.SteeringWheel.rotation.z=-p.steer*2.4;
+  if(v.glb)kerekFrissit(v.group,p.brakeTemp);
   if(v.steerWheel)v.steerWheel.rotation.z=-p.steer*1.15; /* APEX-GT30 kez-kap */
   if(v.discMat){v.discMat.emissiveIntensity=THREE.MathUtils.clamp((p.brakeTemp-430)/300,0,_ref10gt3Off()?2.4:2.8); /* APEX-REF10-GT3 */_apexDiscLampSync(v);} /* APEX-DISC-LAMP */
   /* 03-car: simított (30 ms fel / 90 ms le) fékfény + glow + nitro.
@@ -37683,7 +37689,7 @@ function stepAIInner(ai, dt) {
   const yawOff = clamp(-ai.latVel * 0.022, -0.14, 0.14) + (ai.spinYaw || 0); /* APEX-UE5TAN22 Delta Rotator relatív yaw */
   ai.heading = Math.atan2(-sm.tan.x, -sm.tan.z) + yawOff;
   const v = ai.visual;
-  v.group.position.copy(ai.pos); v.group.rotation.y = ai.heading; placeContact(v,ai.heading); apexAiContactUpdate(ai); /* APEX-ITER-AICONTACT */
+  v.group.position.copy(ai.pos); v.group.position.y += AUTO_EMEL; v.group.rotation.y = ai.heading; placeContact(v,ai.heading); apexAiContactUpdate(ai); /* APEX-ITER-AICONTACT */
   v.group.rotation.z = ai.bank || 0;
   ai.spin += ai.speed / 0.37 * dt;
   if (v.wheels) for (const k in v.wheels) { const w = v.wheels[k]; w.spin.rotation.x = ai.spin;
@@ -37815,7 +37821,7 @@ function _p0SyncAI(ai){
   const sm=sampleAt(ai.s);
   ai.pos.copy(sm.pos).addScaledVector(sm.side,ai.lat);
   ai.pos.y=sm.pos.y+bankY(sm.idx,ai.lat);
-  if(ai.visual&&ai.visual.group)ai.visual.group.position.copy(ai.pos);
+  if(ai.visual&&ai.visual.group){ai.visual.group.position.copy(ai.pos);ai.visual.group.position.y+=AUTO_EMEL;}
 }
 function aiCollisionStep(dt) {
   if(!_P0COLL)return aiCollisionStepLegacy(dt);
