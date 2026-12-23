@@ -1,5 +1,13 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-23 — Kármentés 10: a nappali pályák új környezete
+- Igazi fű az út mellett: eddig zöldre festett kavics volt. Nyírt, száraz és kopott foltok, fűcsomók a korlát tövében (`lib/nappal.js`).
+- Kavics- és homokágyak szemcsével, gereblyenyommal, keréknyommal.
+- Színes reklámfal a természeti pályák egyenesein, pályánként saját színekkel; álló nézők a kerítés mögött; fák lombárnyéka az úton.
+- Foszló, gomolygó gumifüst és por a kerek pamacsok helyett; az alja nem vágódik el az úton.
+- Barcelona délutáni, COTA felhős eget kapott. A kivetítők hátulja is él, és nem lógnak a szomszédos pályaszakasz fölé.
+- Suzuka: a felüljáróról eltűnt a lebegő növényzet.
+
 ## 2026-12-23 — Kármentés 9: éjszakai fények, Qiddiya vetítés, viharos ég
 - Éjszakai utcai pályák: sötét, tükröző aszfalt, hosszú színes fénycsíkok, vörös lámpafény minden autó mögött, viharkék és kékórás égbolt, megvilágított homlokzatok (`lib/feny.js`).
 - Qiddiya: vetítés a sziklafalakon, izzó óriásgyűrűk, LED-oldalú felüljárók (`lib/vetites.js`).

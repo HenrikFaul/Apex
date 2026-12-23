@@ -9638,6 +9638,7 @@ function bigScreen(label,w,h){
     new THREE.MeshBasicMaterial({map:tex}));
   scr.material.color.setScalar(1.45);
   scr.position.set(0,h/2+5,.62);g.add(scr);
+  {const b=scr.clone();b.position.z=-.62;b.rotation.y=Math.PI;g.add(b);} // a hátulja is él, nem csupasz lap
   for(const px of[-w/3,w/3]){
     const post=new THREE.Mesh(new THREE.CylinderGeometry(.3,.36,6,14),frame.material);
     post.position.set(px,3,0);g.add(post);}
@@ -22289,7 +22290,7 @@ let _perf29CullT = 0;
 function perf29ResetChunks() { _perf29Chunks.length = 0; _perf29CullT = 0; /* APEX-SNOW-DRAWFIX */
   if(typeof _snowDrawFixReset==="function")_snowDrawFixReset(); }
 function perf29RegisterChunk(mesh) {
-  for(let q=mesh;q;q=q.parent)if(/^(hotel|curved):|^signsPost/.test(q.name))return; /* a toronyházak adják a városképet: teteje és neonja nélkülük a levegőben lógna */
+  for(let q=mesh;q;q=q.parent)if(/^(hotel|curved):|^(signsPost|signsLed|bigScreen|pedBridge)/.test(q.name))return; /* a toronyházak adják a városképet: teteje és neonja nélkülük a levegőben lógna */
   if (PERF29.enabled && mesh.userData.maxDist > 0) _perf29Chunks.push(mesh);
 }
 /* Tiszta döntés (Node-ban tesztelve): látható-e a chunk adott kamera-
@@ -23095,7 +23096,7 @@ function apexLod2UpdateAI() {
   APEX_LOD2.stats.aiImpostor = active;
 }
 /* --- Env kis-mesh culling + épületcsoport-LOD2/impostor --- */
-const _LOD2_PROTECT = /road|track|asphalt|kerb|curb|rail|centerline|lane|sky|cloud|water|terrain|ground|ridge|mountain|sea|river|lake|uj-|rakpart|henris|signsPost/i;
+const _LOD2_PROTECT = /road|track|asphalt|kerb|curb|rail|centerline|lane|sky|cloud|water|terrain|ground|ridge|mountain|sea|river|lake|uj-|rakpart|henris|signsPost|signsLed|bigScreen|pedBridge/i;
 let _lod2EnvRef = null, _lod2EnvCount = -1, _lod2EnvEntries = [], _lod2ScanT = 0;
 function apexLod2ScanEnv() {
   _lod2EnvEntries = []; _lod2EnvRef = envGroup;
@@ -26008,10 +26009,13 @@ function buildSignsPolished(kind) {
     _signsMats.led.add(scrMat);
     const scr = new THREE.Mesh(new THREE.PlaneGeometry(W, H), scrMat);
     scr.position.set(0, H / 2 + 4.6, 0.56); g.add(scr);
+    { const b = scr.clone(); b.position.z = -0.56; b.rotation.y = Math.PI; g.add(b); } // a hátulja is él, nem csupasz lap
     for (const px of [-W / 3, W / 3]) {
       const p = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.38, 5.4, 12),
                                frameMat);
       p.position.set(px, 2.7, 0); g.add(p); }
+    { const jo = q => { const m = sampleAt(trackLen * f), o = q * (ROAD_W / 2 + 20); return trackDist(m.pos.x + m.side.x * o, m.pos.z + m.side.z * o)[0]; };
+      if (jo(sgn) < ROAD_W / 2 + 17 && jo(-sgn) > jo(sgn)) sgn = -sgn; } // ne lógjon a szomszédos pályaszakasz fölé
     place(g, trackLen * f, sgn * (ROAD_W / 2 + 20));
     ledCanvases.push({ c, x, tex, si });
     stats.ledScreens++;
@@ -27763,9 +27767,10 @@ function buildShow(){
 /* Fűcsomók a füves kifutón és a korlát tövében */
 function buildFucsomok(r){
   const id=p0id(currentTrack),L=look();if(L.ground==="sand"||L.street)return;
+  const hid=samples.map(p=>samples.some(q=>p.y-q.y>2.6&&(p.x-q.x)**2+(p.z-q.z)**2<676)); /* a felüljárón nem nő fű */
   const k=id.kerbW+.75,l=[],g=id.runoff==="grass",lep=Math.max(.5,trackLen*2/(IS_MOBILE?9000:19000));
   for(const sgn of[-1,1])for(let s=0;s<trackLen;s+=lep){
-    const m=sampleAt(s+r()*lep),be=g&&r()<.62,o=ROAD_W/2+(be?k+Math.pow(r(),.6)*Math.max(.2,id.wall-k-.3):id.wall+(r()<.5?-.25:.35+r()*2.2));
+    const m=sampleAt(s+r()*lep);if(hid[m.idx])continue;const be=g&&r()<.62,o=ROAD_W/2+(be?k+Math.pow(r(),.6)*Math.max(.2,id.wall-k-.3):id.wall+(r()<.5?-.25:.35+r()*2.2));
     const x=m.pos.x+m.side.x*sgn*o,z=m.pos.z+m.side.z*sgn*o;if(trackDist(x,z)[0]<ROAD_W/2+id.kerbW+.3)continue;
     const q=.75+r()*.5;l.push({x,z,y:m.pos.y+bankY(m.idx,sgn*Math.min(o,ROAD_W/2+4))-(be?.03:o>ROAD_W/2+id.wall+.3?.34:.06),w:be?.5+r()*.5:.7+r()*.7,h:be?.09+r()*.13:.32+r()*.42,rot:r()*6.28,c:[q*L.tint[0]*(1+r()*.25),q*L.tint[1],q*L.tint[2]*.9]});}
   const c=new THREE.Color();
@@ -28030,7 +28035,7 @@ photoRidges(kind);
     const idx=Math.floor(tr()*N),sgn=tr()<.5?-1:1;
     const off=ROAD_W/2+9+tr()*24;
     const px=samples[idx].x+sides[idx].x*sgn*off,pz=samples[idx].z+sides[idx].z*sgn*off;
-    const [d]=distTrack(px,pz);if(d<ROAD_W/2+7.5)continue;
+    const [d,by]=distTrack(px,pz);if(d<ROAD_W/2+7.5||samples[idx].y-by>2)continue;
     const b={x:px,y:samples[idx].y+.42,z:pz,sx:.9+tr()*1.2,rot:tr()*6.28};bushes.push(b);
     if(seaDist(px,pz)>-30)continue;const v=Lk.bushes[Math.floor(tr()*Lk.bushes.length)],h=(v===7?1.3+tr()*1.7:v===21?3+tr()*3:TREE_H[v]*(.6+tr()*.6)),l=1.2+tr()*.5;
     cards.push({x:px,y:b.y-.8,z:pz,v,h,w:h*TREE_ASPECT[v],c:[l,l,l*.95]});
@@ -28054,7 +28059,7 @@ photoRidges(kind);
       const idx=Math.floor(tr()*N),sgn=tr()<.5?-1:1;
       const off=ROAD_W/2+7.5+Math.pow(tr(),1.4)*22;
       const px=samples[idx].x+sides[idx].x*sgn*off,pz=samples[idx].z+sides[idx].z*sgn*off;
-      const [d]=distTrack(px,pz);if(d<ROAD_W/2+6.5)continue;
+      const [d,by]=distTrack(px,pz);if(d<ROAD_W/2+6.5||samples[idx].y-by>2)continue;
       let clear=true;
       for(const c of clearZones){const dx=px-c.x,dz=pz-c.z;
         if(dx*dx+dz*dz<c.r*c.r){clear=false;break;}}
@@ -35037,7 +35042,9 @@ varying float vA; varying vec3 vC; uniform float uScale;
 void main(){ vA=aAlpha; vC=aColor;
   vec4 mv=modelViewMatrix*vec4(position,1.0);
   gl_PointSize=clamp(aSize*uScale/max(1.0,-mv.z),0.0,240.0);
-  gl_Position=projectionMatrix*mv; }`;
+  gl_Position=projectionMatrix*mv;
+  /* a felhő alja ne vágódjon el az úton: mélységben egy kicsit közelebb */
+  vec4 q=projectionMatrix*vec4(mv.xy,min(-.3,mv.z+aSize*.9),1.0); gl_Position.z=q.z/q.w*gl_Position.w; }`;
 const sprayDim = { value: 1 };
 const SPRAY27_FRAG = `
 uniform sampler2D uTex; varying float vA; varying vec3 vC;
