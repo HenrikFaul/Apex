@@ -1,0 +1,189 @@
+{
+ "id": "N12",
+ "csoport": "naptar-2027",
+ "nev_valodi": "Circuit de Spa-Francorchamps",
+ "nev_munka": "Ardenneki erdei pálya",
+ "orszag": "Belgium",
+ "hely": "Francorchamps, Stavelot és Malmedy között, Liège tartomány",
+ "adatok": {
+  "hossz_m": 7004,
+  "kanyarok": 19,
+  "irany": "óramutató szerint",
+  "szintkulonbseg_m": 102,
+  "szelesseg_m": [
+   9,
+   15
+  ],
+  "tipus": "állandó",
+  "felulet": "sima, szakaszonként eltérő korú aszfalt; az egykori közutak nyomvonalán, erős keresztirányú vízelvezetéssel",
+  "leghosszabb_egyenes_m": 2000
+ },
+ "karakter": "A naptár leghosszabb köre, száz méternél nagyobb szintkülönbséggel, mély völgyből erdős tetőkre és vissza. Legendás összenyomódás, hosszú teljes gázas szakaszok és nagy ívű, bátorságot kérő kanyarok váltják egymást. Az időjárás kiszámíthatatlan: egyik végén eshet, miközben a másikon süt a nap.",
+ "kornyezet": {
+  "taj": "Mélyzöld ardenneki dombvidék, meredek patakvölgyek, lucfenyvesek és legelők, falusi kőházakkal",
+  "eghajlat": "Csapadékos hegyvidéki; nyáron 14–22 °C, gyors köd, szitálás és helyi zápor",
+  "novenyzet": [
+   "lucfenyő",
+   "duglászfenyő",
+   "európai bükk",
+   "közönséges nyír",
+   "vörös berkenye",
+   "saspáfrány",
+   "erdei deréce",
+   "fekete áfonya"
+  ],
+  "talaj": "Palás, köves erdei talaj, sötétbarna tűlevélréteggel; a kavicságyak szürkésbézsek",
+  "hatter": [
+   "északnyugat: Francorchamps falu a La Source fölött",
+   "dél: Stavelot völgye és legelői",
+   "kelet: Malmedy felé hullámzó erdőhátak",
+   "minden irányban: egymás mögé rétegzett, párás fenyőgerincek"
+  ],
+  "napszak_alap": "Július végi délután, 15 óra, változó felhőzet, nedves erdők",
+  "valtozatok": [
+   "Fél pálya zápor, fél pálya napfény",
+   "Sűrű hajnali köd a patakvölgyben",
+   "Éjszakai hosszútávú verseny reflektorokkal és tábortüzekkel",
+   "Májusi hózápor friss zöld bükkök között"
+  ]
+ },
+ "szinek": {
+  "rabokovek": [
+   "#C7212A",
+   "#F1F0EA",
+   "#E8C530"
+  ],
+  "kifutok": [
+   "#45484B",
+   "#2F67A8",
+   "#B7AB90",
+   "#4C7A36"
+  ],
+  "falak": [
+   "#A7AAAC",
+   "#D7D9D8",
+   "#2C3E2E"
+  ],
+  "szekek": [
+   "#D0242C",
+   "#F0C21C",
+   "#2A2D31",
+   "#8F9599"
+  ],
+  "hangsuly": [
+   "#E7BE1C",
+   "#B71F27",
+   "#1E1F22",
+   "#6B4A32"
+  ]
+ },
+ "forrasok": [
+  "https://www.formula1.com/en/latest/article/explained-how-every-corner-at-the-circuit-de-spa-francorchamps-got-its-name.1o6cyXf5F6q9VFFcgMqTqs",
+  "https://oversteer48.com/spa-francorchamps-track-layout/",
+  "https://racingnews365.com/the-extensive-changes-made-to-spa-ahead-of-the-2022-f1-belgian-gp",
+  "https://www.autosport.com/f1/news/spa-reveals-eau-rouge-and-raidillon-run-off-changes-in-latest-update/7087562/",
+  "https://www.motorsportmagazine.com/articles/motorcycles/new-grandstands-gravel-traps-in-e80m-spa-francorchamps-revamp",
+  "https://racer.com/2022/05/05/insight-circuit-changes-fans-return-for-wec-at-spa/",
+  "https://racingnews365.com/spa-francorchamps-unrecognisable-as-track-alterations-continue",
+  "https://www.brusselstimes.com/2026111/belgian-grand-prix-racecourse-reopens-amid-ongoing-renovation-works"
+ ],
+ "bizonytalan": [
+  "A 102 m-es szintkülönbség ismert adat, a keresés nem erősítette meg.",
+  "A 9-es kanyar neve forrásonként eltér, és a kanyarszámozás is változott az évek során.",
+  "A 2025–2026-os átépítések (La Source és Eau Rouge közti lelátók, VIP-terek) végleges formáját nem sikerült ellenőrizni.",
+  "A leghosszabb teljes gázas szakasz hossza (kb. 2 km a La Source-tól Les Combes-ig) nem geometriai egyenes, kanyarokat is tartalmaz.",
+  "A sárga rázókőszín, a székszínek és a pályaszélesség határai becslések.",
+  "A Raidillon lelátójának férőhelyét a források 4500–4600 közé teszik."
+ ],
+ "kanyarok": [
+  {"sz": 1, "nev": "La Source", "jelleg": "nagyon lassú jobbos hajtű a körkezdet után, enyhén lejt, széles, több ívet enged", "latvany": "Jobbra sziklás, füves belső ív, elöl a boxok fölött nyíló völgy"},
+  {"sz": 2, "nev": "Eau Rouge", "jelleg": "lejtő alján vett gyors balos törés teljes gázon, hirtelen összenyomódással", "latvany": "A pálya mintha falnak futna, a völgy alján patakhíd szürke korlátja"},
+  {"sz": 3, "nev": "Raidillon", "jelleg": "nagyon meredek, gyors jobbos emelkedő, 15 százalék fölötti meredekség", "latvany": "Az autó orra az égnek mutat, balra magas lelátó sötét tömege"},
+  {"sz": 4, "nev": "Raidillon tető", "jelleg": "vak, gyors balos a dombtetőn, a súly hirtelen elemelkedik", "latvany": "Csak a rázókő széle és felhők, majd kinyílik a Kemmel-egyenes"},
+  {"sz": 5, "nev": "Les Combes belépő", "jelleg": "a leghosszabb gyorsulás utáni erős fékezés, közepes jobbos, sík", "latvany": "Sárga féktáblák, széles kavicsmező, sűrű fenyves"},
+  {"sz": 6, "nev": "Les Combes kijárat", "jelleg": "gyors irányváltás balra, kifelé enyhén dől", "latvany": "Balról rázókő, jobbról közeli erdő, elöl újra jobbos"},
+  {"sz": 7, "nev": "Malmedy", "jelleg": "közepes jobbos, lefelé induló kijárattal", "latvany": "A távolban több erdős gerinc egymás mögött, a pálya lebukik"},
+  {"sz": 8, "nev": "Bruxelles (Rivage)", "jelleg": "hosszú, lassú, lejtős jobbos hajtű, kifelé dőlő aszfalt, csúszik", "latvany": "Bal oldalt kavicságy és zöld domboldal, a kanyar végén mélyülő völgy"},
+  {"sz": 9, "nev": "Névtelen balos", "jelleg": "gyors balos törés lejtmenetben, rövid", "latvany": "Egyik oldalán korlátfal, másikon meredek erdőszél"},
+  {"sz": 10, "nev": "Pouhon első", "jelleg": "nagyon gyors, lejtős balos, bátor bemenettel", "latvany": "A völgy fölé lógó széles pálya, kinn hosszú kavicsszalag és füves nézőtöltés"},
+  {"sz": 11, "nev": "Pouhon második", "jelleg": "hosszan tartott gyors balos, nagy oldalterheléssel", "latvany": "Az ellenlejtőn piros-fehér rázókő íve, mögötte távoli Stavelot"},
+  {"sz": 12, "nev": "Fagnes jobbos", "jelleg": "gyors jobbos, sikánszerű irányváltás első tagja, enyhe emelkedő", "latvany": "Gyepen álló kis fák, alacsony korlátok, széles kifutó"},
+  {"sz": 13, "nev": "Fagnes balos", "jelleg": "balos folytatás, gyors tempó, rövid gázelvétel", "latvany": "Jobbra kavicsöböl, a háttérben erdőfal"},
+  {"sz": 14, "nev": "Campus", "jelleg": "közepes jobbos, kavicsággyal a külső oldalon", "latvany": "A völgy alján nyirkos rétek és lucsoport"},
+  {"sz": 15, "nev": "Paul Frère-kanyar", "jelleg": "gyorsuló jobbos, a visszafelé vezető hosszú teljes gázas szakasz kezdete", "latvany": "Elmarad a déli völgy, balra korlát, jobbra magas fenyves"},
+  {"sz": 16, "nev": "Blanchimont belépő", "jelleg": "rendkívül gyors balos, teljes gázon", "latvany": "Szürke korlát és sűrű erdő mindkét oldalon, elöl enyhén eltűnő ív"},
+  {"sz": 17, "nev": "Blanchimont kijárat", "jelleg": "teljes gázas balos, a kijáratnál szélesedik", "latvany": "Jobbra kinyílik a kavics- és aszfaltkifutó, majd feltűnik a boxsor"},
+  {"sz": 18, "nev": "Buszmegálló-sikán jobbos", "jelleg": "erős fékezés, lassú jobbos, magas rázókő", "latvany": "Lelátó az autó orra előtt, elöl a felfelé menő boxbejárat"},
+  {"sz": 19, "nev": "Buszmegálló-sikán balos", "jelleg": "lassú balos, kigyorsítás a rövid rajtegyenesre", "latvany": "A célvonal és a hosszú boxépület, a végében a hajtű füves háta"}
+ ],
+ "latvanypillanatok": [
+  {"hol": "Eau Rouge alja", "mit": "Szemből, a patakhíd magasságából: az autó összenyomódik, szikrázik, majd az égnek fordul"},
+  {"hol": "Raidillon tető", "mit": "Belső nézetben eltűnik a pálya, aztán hirtelen a hosszú egyenes tűnik elő"},
+  {"hol": "Kemmel-egyenes", "mit": "Három autó egymás mellett vízpermetben, piros lámpákkal"},
+  {"hol": "Bruxelles", "mit": "A mezőny lefelé kanyarog a völgybe, mögötte hat hegygerinc"},
+  {"hol": "Pouhon", "mit": "Széles, magas felvétel a zászlós domboldalról és az oldalcsúszás határán futó autóról"},
+  {"hol": "Buszmegálló-sikán", "mit": "Rajtközeli tömegfékezés, felugró kerekek a magas rázókövön"},
+  {"hol": "Éjszakai változat", "mit": "Fényszórók vágnak át a ködön, tábortüzek a fák közt"}
+ ],
+ "tetelek": [
+  {"azonosito": "N12-001", "kat": "Pálya és útfelület", "nev": "Összenyomódás a völgy alján", "reszlet": "Meredek lejtő végén élesen felfelé törő aszfaltpálya, a legalsó ponton fekete karcolások és szikranyomok. Az aszfalt éjjel-nappal kissé nedves színű.", "hol": "2-es kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-002", "kat": "Pálya és útfelület", "nev": "Raidillon meredek ívfala", "reszlet": "Széles, felszaladó pálya, amelynek felső pereme alulról egy zászló szegélyeként látszik. Kétoldalt széles, világosabb aszfaltkifutó húzódik.", "hol": "3–4. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-003", "kat": "Pálya és útfelület", "nev": "Hosszú Kemmel-egyenes", "reszlet": "Enyhén emelkedő, fák közé vágott egyenes, a közepén alig észrevehető törésekkel. A végén fekete fékcsíkok kötege kezdődik.", "hol": "4–5. kanyar között", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-004", "kat": "Pálya és útfelület", "nev": "Lejtős, kifelé dőlő hajtű", "reszlet": "A kanyar külső pereme alacsonyabb, a szalag a völgy felé billen, ezért a rázókő szélén gyakori a sodródásnyom.", "hol": "8-as kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-005", "kat": "Pálya és útfelület", "nev": "Vízzáró, foltozott erdei aszfalt", "reszlet": "A fák alatti részeken sötétebb, matt foltok és keskeny bitumencsíkok jelzik a javításokat. Eső után itt marad legtovább vízfólia.", "hol": "15–17. kanyar között", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-006", "kat": "Pálya és útfelület", "nev": "Régi országút lefutó ágai", "reszlet": "A hajdani 14 kilométeres közúti pálya nyomvonala keskeny helyi útként folytatódik, burkolata foltos, padkája füves.", "hol": "Les Combes és Stavelot felé", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N12-007", "kat": "Pálya és útfelület", "nev": "Rövid, emelkedő rajtegyenes", "reszlet": "A rajtrács enyhe hajlatban áll, a hajtű előtt alig 250–300 méter jut a gyorsulásra. A festett kockák a dőlés miatt trapéznak látszanak.", "hol": "rajtegyenes", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-008", "kat": "Pályaszegély és berendezés", "nev": "Új kavicságy a hajtű külső oldalán", "reszlet": "Széles, bézsszürke kavicsöböl váltotta fel az aszfaltkifutó egy részét, éles aszfaltszegéllyel.", "hol": "1-es kanyar külső oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-009", "kat": "Pályaszegély és berendezés", "nev": "Lejtős kavicsmezők az erdőszélen", "reszlet": "A lejtővel együtt futó, gereblyézett kavics, a legalsó sarkában felgyűlt kövekkel és tűlevelekkel.", "hol": "5–8., 10. és 14. kanyar külső oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-010", "kat": "Pályaszegély és berendezés", "nev": "Hátrahúzott fal a teljes gázas balosnál", "reszlet": "A korlát a hegyoldalba vágva messzebb került, előtte aszfaltsáv és kavics. Friss, világos földrézsű látszik mögötte.", "hol": "16–17. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-011", "kat": "Pályaszegély és berendezés", "nev": "Piros-fehér rázókő sárga végekkel", "reszlet": "Alacsony, kopott piros-fehér mezők, egyes kijáratoknál élénksárga kiegészítő szegéllyel. A lerakódott por barna árnyalatot ad.", "hol": "sikán, Les Combes, Pouhon", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-012", "kat": "Pályaszegély és berendezés", "nev": "Hullámos horganyzott korlát", "reszlet": "Háromsoros, hosszában hullámos acélkorlát, zöldes algaréteggel az erdei oldalon, itt-ott új, fényes lemezzel.", "hol": "Kemmel és Blanchimont mellett", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-013", "kat": "Pályaszegély és berendezés", "nev": "Kék kifutóvonalak és feliratmentes zöld mező", "reszlet": "Széles aszfaltfelületen kék és zöld sávok, köztük fehér határvonal. A festés az esőtől matt foltos.", "hol": "2–4. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-014", "kat": "Box és műhely", "nev": "Új, alacsony boxépület a célegyenesen", "reszlet": "Szürke üveg- és fémhomlokzatú, háromszintes garázssor széles kiugró terasszal. A hajtű felőli végén csapatlogisztikai udvar nyílik.", "hol": "rajtegyenes jobb oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-015", "kat": "Box és műhely", "nev": "Régi boxok a lejtőn", "reszlet": "Alacsony, öreg betongarázsok hosszú sora a lejtős régi célegyenes mellett, vastag kopott korláttal. A hosszútávú versenyen ma is használják.", "hol": "1–2. kanyar között, jobbra", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-016", "kat": "Box és műhely", "nev": "Üvegfalú versenyirányító torony", "reszlet": "Keskeny, magas torony lapos tetővel, a hajtűt és a völgyet is belátja.", "hol": "a rajtegyenes végénél", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-017", "kat": "Box és műhely", "nev": "Lejtős paddock teraszai", "reszlet": "A hegyoldalra lépcsőzetesen épített, támfalakkal tagolt paddock, meredek lépcsőkkel és rámpákkal.", "hol": "1-es kanyar belső oldala mögött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-018", "kat": "Épület és építmény", "nev": "Üveghomlokzatú vendégépület a hajtűnél", "reszlet": "A kanyar fölé nyúló, szögletes, több szintes vendéglátóépület nagy ablakokkal és korlátos teraszokkal.", "hol": "1-es kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-019", "kat": "Épület és építmény", "nev": "Patakot átívelő kis híd", "reszlet": "Zömök, moha szegélyezte betonhíd, alatta vöröses, vastartalmú vizű patak folyik. Az autók fölötte századmásodpercek alatt átvágnak.", "hol": "2-es kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-020", "kat": "Épület és építmény", "nev": "Gyaloghíd a Kemmel-egyenesen", "reszlet": "Egyszerű rácsos acélhíd dróthálóval, fák között; alatta hosszú, sötét árnyékalagút.", "hol": "Kemmel-egyenes eleje", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-021", "kat": "Épület és építmény", "nev": "Szűk aluljárók a patak völgyében", "reszlet": "Alacsony, betonfalú gyalogos- és szervizalagutak sárga lámpákkal, vizesen csillogó padlóval.", "hol": "2-es és 8-as kanyar környéke", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-022", "kat": "Épület és építmény", "nev": "Francorchamps falu kőházai", "reszlet": "Szürke mészkő és téglaházak meredek, sötét palatetővel, fehér ablakkerettel, virágládákkal.", "hol": "1-es kanyar fölötti dombtető", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N12-023", "kat": "Épület és építmény", "nev": "Benzinkutas falusi főút", "reszlet": "A pályakapuhoz futó, széles út kis vendéglőkkel, ideiglenes árusítóbódékkal és parkoló motorokkal.", "hol": "főkapu környéke", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N12-024", "kat": "Épület és építmény", "nev": "Kis falusi templom hegyes tornyával", "reszlet": "Szürke kőtorony palasisakkal emelkedik a tető fölé, harangja csendes időszakban a boxutcában is hallható.", "hol": "Francorchamps faluban", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N12-025", "kat": "Épület és építmény", "nev": "Kis versenypályás oktatóépület", "reszlet": "Fenyőfa burkolatú, kétszintes épület parkolóval és oktatótáblákkal, mellette szervizút.", "hol": "14-es kanyar belső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-026", "kat": "Látványosság", "nev": "Emléktábla a tragikus baleseteknél", "reszlet": "Fekete és sötétszürke emlékkő, előtte friss virág, sálak és kis autómodellek.", "hol": "a Raidillon felső végénél, szervizút mellett", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-027", "kat": "Látványosság", "nev": "Erődszerű Raidillon-tribün", "reszlet": "Zárt tetejű, meredek, sötét színű óriáslelátó négyezer-ötszáz körüli hellyel, felső szintjén üvegezett páholyokkal. A pálya teljes felfutása alatta terül el.", "hol": "2–4. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-028", "kat": "Látványosság", "nev": "Völgybe leszálló mentőhelikopter", "reszlet": "Sárga-piros mentőhelikopter fák közti gyepes négyzetben, kék villogóval és szélzsákkal.", "hol": "belső terület", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-029", "kat": "Látványosság", "nev": "Óriási belga zászló az erdő előtt", "reszlet": "Fekete-sárga-piros zászlóvászon lepi be a domboldal egy részét, sarkait önkéntesek tartják.", "hol": "Pouhon nézőtöltése", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-030", "kat": "Nézőtér és tömeg", "nev": "Hajtűre néző meredek lelátó", "reszlet": "A La Source fölé hajló állványtribün piros-sárga székekkel, alatta torlódó mezőny.", "hol": "1-es kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-031", "kat": "Nézőtér és tömeg", "nev": "Új lelátósor a lejtő mentén", "reszlet": "Fedett, modern vendégtribünök kiépülő sora a hajtű és a völgy között, betonlépcsőkkel és acélpillérekkel.", "hol": "1–2. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-032", "kat": "Nézőtér és tömeg", "nev": "Kemmel-egyenes állványtribünje", "reszlet": "Hosszú, közepes magasságú, fedetlen lelátó az egyenes végén; hátul rögtön a fenyves törzsei állnak.", "hol": "5-ös kanyar előtt", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-033", "kat": "Nézőtér és tömeg", "nev": "Pouhon füves völgyoldala", "reszlet": "Széles, meredek legelőszerű nézőtér, sárból kitaposott lépcsőkkel, napernyőkkel és ponyvákkal.", "hol": "10–11. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-034", "kat": "Nézőtér és tömeg", "nev": "Buszmegálló-lelátó", "reszlet": "Zömök, tömör lelátó a lassú sikánnál, ahonnan a boxutca bejárata és a cél is látszik.", "hol": "18–19. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-035", "kat": "Nézőtér és tömeg", "nev": "Erdei nézőösvények", "reszlet": "Fák közt kanyargó, tűlevelekkel borított ösvény, ahol a nézők a korlátok közti résekből figyelik a mezőnyt.", "hol": "Les Combes és Blanchimont között", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-036", "kat": "Karakter", "nev": "Narancssárga tábor", "reszlet": "Holland szurkolócsoport narancs kabátban, hangszórós kocsival, egymásba karoló táncsorral.", "hol": "Kemmel-lelátó és Pouhon", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-037", "kat": "Karakter", "nev": "Vízhatlan kapucnis néző", "reszlet": "Fekete vagy zöld esőköpenyes alak hátizsákkal, sárfoltos bakancsban, termoszból teát tölt.", "hol": "erdei nézőösvény", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-038", "kat": "Karakter", "nev": "Belga sültkrumpliárus", "reszlet": "Fehér kötényes árus gőzölgő olajkád mögött, papírtölcsérbe méri a vastag krumplit.", "hol": "La Source feletti tér", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-039", "kat": "Karakter", "nev": "Hosszútávú csapat fáradt szerelői", "reszlet": "Overallos szerelők egymás vállán alszanak gumikötegek közt, térdvédőben és fülvédővel a nyakukban.", "hol": "régi boxok, éjszakai változat", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-040", "kat": "Forgalom és egyéb jármű", "nev": "Áthaladó zöld erdészteherautó", "reszlet": "Rönkökkel rakott sáros teherautó csikorogva halad a pályát kísérő úton.", "hol": "külső erdei út, 15-ös kanyar mögött", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N12-041", "kat": "Forgalom és egyéb jármű", "nev": "Mezei parkolótenger", "reszlet": "Több ezer autó a lejtős legelőkön, kijáratuknál szalmaszórás és traktor segít.", "hol": "a pálya külső legelői", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N12-042", "kat": "Forgalom és egyéb jármű", "nev": "Éjszakai versenyautó-karaván", "reszlet": "Sárga és fehér fényszórójú prototípusok és túraautók eltérő tempóban, összekent orral.", "hol": "teljes pálya, hosszútávú változat", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-043", "kat": "Növényzet", "nev": "Sűrű lucerdő", "reszlet": "Oszlopszerűen magas fák, sötétkék-zöld koronákkal, alattuk félhomály és barna avar.", "hol": "Kemmel, Blanchimont, belső terület", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-044", "kat": "Növényzet", "nev": "Páfrányos erdőszél", "reszlet": "Derékig érő világoszöld saspáfrány és lila deréce sávja a korlát mögött.", "hol": "6–8. és 15–17. kanyar mellett", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-045", "kat": "Növényzet", "nev": "Magányos bükk a domboldalon", "reszlet": "Kerek, sima, szürke törzsű bükkfa árnyékában pokrócos nézők.", "hol": "Pouhon külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-046", "kat": "Növényzet", "nev": "Vörös berkenye fürtjei", "reszlet": "Kis fák élénk narancspiros bogyóval ősz elején, a zöld háttérből pontokként kiválva.", "hol": "Stavelot felé eső erdőszél", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N12-047", "kat": "Terep és víz", "nev": "Vastartalmú, rozsdás patak", "reszlet": "Keskeny patak vörösesbarna kövekkel és habos vízzel, partján nedves moha.", "hol": "2-es kanyar alatt, a völgy alján", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-048", "kat": "Terep és víz", "nev": "Rétegzett erdőgerincek", "reszlet": "Öt-hat egyre halványabb kékeszöld hegyvonulat, völgyeikben fehér párával.", "hol": "déli és keleti horizont", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N12-049", "kat": "Terep és víz", "nev": "Zöld, hullámos legelők", "reszlet": "Sövényekkel osztott lejtők fehér-fekete tehenekkel és fa itatóval.", "hol": "Stavelot völgye", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N12-050", "kat": "Terep és víz", "nev": "Szivárgó palás rézsű", "reszlet": "Sötét, lemezes kőzet bukkan elő a bevágásban, repedéseiből vízcsík szivárog.", "hol": "Raidillon és Les Combes bevágása", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-051", "kat": "Kis tárgy", "nev": "Tábortűz fémhordóban", "reszlet": "Lyukacsos hordóban parázsló hasábfa, körülötte kempingszékek és söröskorsók.", "hol": "Les Combes melletti erdei tábor", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-052", "kat": "Kis tárgy", "nev": "Kézzel festett szurkolói lepedő", "reszlet": "Fakeretre szögezett fehér lepedő ecsettel festett rajszámokkal, csepegő festékkel.", "hol": "Pouhon kerítése", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-053", "kat": "Kis tárgy", "nev": "Papírtölcséres sült krumpli", "reszlet": "Vastagra vágott krumpli bézs szószkupaccal, kis kétágú favillával.", "hol": "árusok körül", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-054", "kat": "Égbolt és időjárás", "nev": "Fák közé ülő köd", "reszlet": "A völgyben fehér ködtó áll, fölötte kiállnak a lucok csúcsai és a lelátó teteje.", "hol": "2-es és 8-as kanyar völgye", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N12-055", "kat": "Égbolt és időjárás", "nev": "Kettészakadt ég", "reszlet": "Egyik oldalon kék ég és napfény, a másikon ólomszürke zápor; köztük éles határ.", "hol": "Kemmel–Pouhon fölött", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N12-056", "kat": "Effekt", "nev": "Vakító vízpermetfal", "reszlet": "Teljes sebességnél a hátsó autók csak piros esőlámpák pontjaiként látszanak a fehér ködben.", "hol": "Kemmel-egyenes", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-057", "kat": "Effekt", "nev": "Szikraeső az összenyomódásnál", "reszlet": "Sárga-fehér szikracsóva csap fel az autó padlólemeze alól, és a felfutó aszfalton pattog tovább.", "hol": "2-es kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N12-058", "kat": "Fény", "nev": "Fák közti fénycsíkok", "reszlet": "Alacsony nap világos-sötét sávokat vet a pályára, az autó villogva halad át rajtuk.", "hol": "Blanchimont", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N12-059", "kat": "Fény", "nev": "Esti lámpafüzérek a táborokban", "reszlet": "Meleg izzósorok és tábortüzek narancs pontjai húzódnak végig a fekete erdő alján.", "hol": "a pálya körüli erdők, éjszakai változat", "sav": "távoli", "allapot": "nincs"}
+ ]
+}

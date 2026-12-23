@@ -2,6 +2,7 @@
 
 > A `CLAUDE.md` 2. pontjának részletezése. A tulaj 2026-12-23-án átadott 20 képe adja az elvárt színvonalat; a rajtuk látható **minden** tárgynak kidolgozva kell megjelennie a játékban.
 > A jegyzéket a képek nagyításával, két független átnézéssel készítettük: **17 jelenet, 1040 tétel**. Ha a képen olyasmit látsz, ami nincs a listán, vedd fel.
+> **Ez a 17 jelenet csak minta.** Ugyanez a részletesség érvényes a `PALYAK.md` mind az 54 pályájára; ott pályánként külön adatlap és tétellista van.
 
 ## 1. Használat
 
@@ -75,6 +76,8 @@ Az U01–U06 a motor, a vezetés, a versenyszabály, a látványalap és a kiad�
 | **U14** Tengerparti és éjszakai városok | pálmás sugárút, art deco szállodasor, toronyházak, óriáskerék, világító szuperfák, szökőkút, kikötő jachtokkal | K06, K08, K11, K14 | két város, nappal vagy naplementében és éjszaka |
 | **U15** Égbolt, időjárás, effektek | felhők, eső, száradás, hó, permet, szikra, füst, kipufogóláng, tűzijáték, lézer, szirom | mind | az effektek az időjáráshoz és az eseményhez kötve, a képkockaidő-kereten belül |
 | **U16** Kijelzők és menük | versenykijelző-változatok, térkép, körülmények, mérnöki üzenet, rajtképernyő, box- és műhelyképernyő | K02, K07, K11–K14, K16–K18, K20 | minden érték mögött élő adat; 720p és 4K is olvasható |
+
+A jelenetek pályákhoz tartoznak: a K01 és a K02 az L01, a K08 és a K11 az N18, a K14 az N06, a K10 és a K12 az N04, a K09, a K13 és a K15 az L02, a K07 az L04, a K06 az L08, a K16 a H04, a K17 az N10 pályán épül meg. A készlet így egyszer készül el, és rögtön egy vezethető pályára kerül.
 
 Az U06 (teljesítmény, csomagolás, kiadás) a tartalmi sprintek után zárul, de a képkockaidőt jelenetenként már munka közben mérni kell.
 

@@ -151,7 +151,7 @@
 
 ## UE5 SÁV
 
-> **2026-12-23-tól ez a fő irány.** A munka új könyvtárban, új projektben folyik (`F:\ApexUnreal`), nem a repó `ue5/` vázában. A belépési pont az `ue5/START/CLAUDE.md`; a sorrendet annak 5. pontja adja meg. Az U01–U06 mellé a képek tartalma szerint az **U07–U16** sprint lépett (`ue5/START/KEPI_MERCE.md`, 4. pont).
+> **2026-12-23-tól ez a fő irány.** A munka új könyvtárban, új projektben folyik (`F:\ApexUnreal`), nem a repó `ue5/` vázában. A belépési pont az `ue5/START/CLAUDE.md`; a sorrendet annak „Sorrend” része adja meg. Az U01–U06 mellé a képek tartalma szerint az **U07–U16** sprint lépett (`ue5/START/KEPI_MERCE.md`, 4. pont).
 
 > Minden U-sprint kapuja a tulaj Windows + RTX gépén futtatandó; a sprintfájl pontos parancsokat, várt kimenetet és visszaküldendő bizonyítékot ad. Bizonyíték nélkül a státusz NOT RUN.
 

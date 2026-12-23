@@ -11,8 +11,10 @@
 | Képi mérce | A tulaj 20 képe: a rajtuk látható **minden** tárgy kidolgozva szerepel a játékban. Átvételi lista: `ue5/START/KEPI_MERCE.md` és `ue5/START/jelenetek/`. |
 | Architektúra | **Tiszta újraírás** új könyvtárban. A jelenlegi játék (gyökér `index.html`, `lib/`) befagyasztott referencia: a W20 kiadási sprintig **senki nem módosítja**. Egyetlen kivétel: a DEF-046 egysoros javítása, a tulaj kérésére (`699b8be`); az összevetések alapvonala ez az állapot. |
 | Célhardver | Desktop 60 FPS, mobil 30 FPS (profilok a 4. pontban). |
-| Sorrend | A web sávban előbb kód és kódminőség, csak utána képernyős és kézi tesztelés (6. pont). Az új Unreal-projektben a kód és a látvány együtt halad (`ue5/START/CLAUDE.md`, 5. pont). |
+| Sorrend | A web sávban előbb kód és kódminőség, csak utána képernyős és kézi tesztelés (6. pont). Az új Unreal-projektben a kód és a látvány együtt halad (`ue5/START/CLAUDE.md`, „A munka hurokja”). |
 | Regresszió | Nulla tolerancia: egy sprint csak akkor zárható, ha minden korábban PASS állapotú kapu újrafuttatva is PASS. |
+| Állíthatóság | A tulaj követelménye: bármely szín, beállítás vagy tárgy kódolás nélkül változtatható. Szabályok: `ue5/START/ALLITHATOSAG.md`. |
+| Pályák | A 2027-es naptár mind a 24 pályája, 20 további híres pálya és 10 saját tervezésű látványpálya: `ue5/START/PALYAK.md`. |
 | Jog | Kiadott buildben csak terjeszthető licencű asset lehet; valódi márka, logó, csapat- és pályanév csak írásos licenccel. Alapértelmezés: fiktív márkák és „ihletett" pályák. |
 
 ## 2. Könyvtárszerkezet és határok
@@ -65,7 +67,7 @@ Függőségi szabály a web kódban: `core` ← `sim` ← `game`; `render`, `aud
 
 - UE **5.9** az új projektben (`F:\ApexUnreal\Jatek\ApexUnreal.uproject`); a repó `ue5/` váza 5.6-ra készült, soha nem fordult, és csak olvasott forrás. Windows 64 + DX12, Chaos Vehicles, Enhanced Input, Niagara, MetaSounds, Lumen, Nanite, Virtual Shadow Maps, World Partition.
 - C++ a szabályokra, konfigurációra, kormányzásra, telemetriára; Blueprint az összeszerelésre és a tartalomra. Azonosítók angolul (a meglévő vegyes magyar–angol nevek egységesítése az U01 feladata).
-- Az U-kapuk a tulaj Windows/RTX gépén futnak. Az ott futó munkamenet maga futtatja őket (`ue5/START/CLAUDE.md` 6. pont); felhőből nem adható ki eredmény. Bizonyíték nélkül a státusz **NOT RUN**, nem PASS.
+- Az U-kapuk a tulaj Windows/RTX gépén futnak. Az ott futó munkamenet maga futtatja őket (`ue5/START/CLAUDE.md`, „A tervek használata”); felhőből nem adható ki eredmény. Bizonyíték nélkül a státusz **NOT RUN**, nem PASS.
 
 ## 4. Referencia-hardver és profilok
 
