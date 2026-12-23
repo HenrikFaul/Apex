@@ -1,0 +1,188 @@
+{
+ "id": "N18",
+ "csoport": "naptar-2027",
+ "nev_valodi": "Marina Bay Street Circuit",
+ "nev_munka": "Trópusi öbölparti éjszakai városi pálya",
+ "orszag": "Szingapúr",
+ "hely": "Szingapúr, Marina Bay és a történelmi városközpont",
+ "adatok": {
+  "hossz_m": 4927,
+  "kanyarok": 19,
+  "irany": "ellentétes",
+  "szintkulonbseg_m": 5,
+  "szelesseg_m": [
+   10,
+   15
+  ],
+  "tipus": "utcai",
+  "felulet": "Közúti aszfalt foltonként újraterítve, festett sávokkal; a boxegyenes állandó pályaszakasz",
+  "leghosszabb_egyenes_m": 830
+ },
+ "karakter": "Fülledt, kimerítő éjszakai verseny betonfalak között, nappali erejű mesterséges fényben, buckás városi utakon. A 2023-as átalakítás óta gyorsabb és folyékonyabb, de a sok derékszögű kanyar és a falak közelsége megmaradt. A víz fölött lebegő hajótetős szállodahármas, az óriáskerék és a gyarmati negyed keveréke csak itt létezik.",
+ "kornyezet": {
+  "taj": "Feltöltött öbölpart felhőkarcolókkal, parkokkal és gyarmati középületekkel",
+  "eghajlat": "Egyenlítői: este is 28–30 fok, 80% körüli páratartalom, hirtelen zivatarokkal",
+  "novenyzet": [
+   "esőfa",
+   "angszanafa",
+   "mahagóni",
+   "királypálma",
+   "utazók fája",
+   "murvafürt",
+   "heliconia",
+   "páfrány és orchidea a fák törzsén"
+  ],
+  "talaj": "Városi kőburkolat, nyírt vastag levelű gyep, díszágyások",
+  "hatter": [
+   "dél és délkelet: az öböl és a hajótetős szállodahármas",
+   "délnyugat: a pénzügyi negyed 200–300 m-es tornyai",
+   "kelet: a Kallang-medence és a magasított autópályahíd",
+   "észak: szállodák és bevásárlótömbök, távolabb lakótornyok"
+  ],
+  "napszak_alap": "éjszaka, 20 óra után, teljes mesterséges fényben",
+  "valtozatok": [
+   "alkonyi kék óra edzéshez, még világító nyugati éggel",
+   "trópusi zivatar villámokkal, tükröző pályával",
+   "eső utáni párolgó aszfalt",
+   "nappali közút forgalommal, falépítés közben"
+  ]
+ },
+ "szinek": {
+  "rabokovek": [
+   "#D3222B",
+   "#F6F6F2"
+  ],
+  "kifutok": [
+   "#3E4345",
+   "#2467A6",
+   "#2D7D55"
+  ],
+  "falak": [
+   "#E4E6E6",
+   "#BFC4C6",
+   "#1D2B49"
+  ],
+  "szekek": [
+   "#2E5FA8",
+   "#C92F34",
+   "#D7DADC"
+  ],
+  "hangsuly": [
+   "#C93FA0",
+   "#35B8D6",
+   "#F1B441"
+  ]
+ },
+ "forrasok": [
+  "https://en.wikipedia.org/wiki/Marina_Bay_Street_Circuit",
+  "https://racingcircuits.info/asia/singapore/marina-bay-singapore.html",
+  "https://www.formula1.com/en/latest/article/need-to-know-the-most-important-facts-stats-and-trivia-ahead-of-the-2026-singapore-grand-prix.2yF5JZuQTWUoUmbDH4niHv",
+  "https://www.mercedesamgf1.com/news/explained-the-singapore-grand-prix-circuit-changes",
+  "https://www.gpblog.com/en/news/singapore-set-for-2027-layout-change-but-not-the-one-hamilton-asked-for",
+  "https://www.thepeakmagazine.com.sg/lifestyle/f1-lights-signify",
+  "https://signify.com/global/our-company/blog/innovation/track-lighting",
+  "https://singaporegp.sg/news/2008/live-demonstration-of-the-2008-formula-1a-singtel-singapore-grand-prix-lighting-system/",
+  "https://singaporegp.sg/en/tickets/general-tickets/grandstands/pit-exit-grandstand",
+  "https://www.fia.com/race-preview-12"
+ ],
+ "bizonytalan": [
+  "A források kivonatát láttuk a keresőben, az oldalakat és videókat nem nyitottuk meg.",
+  "A 2027-es nyomvonal nem végleges: az építkezés befejezésétől függően visszatérhet az út az egykori úszó színpad felé, talán módosított, gyorsabb kanyarokkal. A leírás a 2023 óta használt, 19 kanyaros változat.",
+  "A pályatérkép-fájl (f1-circuits.geojson) pontjai ennél a pályánál a menetiránnyal ellentétes sorrendben futnak; a valós irány az óramutatóval ellentétes, beépítéskor meg kell fordítani.",
+  "A szintkülönbség, az egyenes hossza és a kanyarszámok pontos utcai helye általános ismeret, nem mérés.",
+  "A varánusz valós, ismert esemény, de forrása itt nem lett ellenőrizve; a régi színpad helyén épülő tér 2027-es kinézete ismeretlen.",
+  "A tételekben megadott méretek és darabszámok, ha más nincs jelezve, becsült tervezési értékek, nem felmért adatok.",
+  "A színkódok hihető kiinduló értékek, nem mért színminták."
+ ],
+ "kanyarok": [
+  {"sz": 1, "nev": "Első kanyar", "jelleg": "erős fékezés, közepes balos, sík", "latvany": "a rajtegyenes fényfolyosója után kiszélesedő kifutó és lelátó, balra boxkijárat"},
+  {"sz": 2, "nev": "Második kanyar", "jelleg": "azonnali jobbos váltás", "latvany": "a falak között tolongó mezőny, közeli rázókő"},
+  {"sz": 3, "nev": "Harmadik kanyar", "jelleg": "szűk, lassú balos hajtű", "latvany": "íves lelátó, háttérben a magas autópályahíd pillérei"},
+  {"sz": 4, "nev": "Negyedik kanyar", "jelleg": "enyhe balos-jobbos vonalvezetés, gyorsítva", "latvany": "fák zöld alagútja a lámpatestek alatt"},
+  {"sz": 5, "nev": "Ötödik kanyar", "jelleg": "derékszögű jobbos a széles sugárútra, fontos kigyorsítás", "latvany": "szállodai homlokzatok, előttük hosszú fényfolyosó"},
+  {"sz": 6, "nev": "Hatos törés", "jelleg": "alig kormányzott jobbos ív teljes gázzal", "latvany": "buckás úthenger, kétoldalt esőfák és szálloda-előtetők"},
+  {"sz": 7, "nev": "Emlékmű-kanyar", "jelleg": "nagy fékezés a leghosszabb egyenes végén, balos, fő előzőhely", "latvany": "jobbra-szemben négy magas fehér oszlop, széles menekülőút"},
+  {"sz": 8, "nev": "Nyolcas", "jelleg": "derékszögű jobbos szűk falak között", "latvany": "alacsony lelátó, gyarmati negyed fái"},
+  {"sz": 9, "nev": "Kilences", "jelleg": "derékszögű balos a tér felé", "latvany": "kivilágított katedrális a lombok között és nagy füves tér"},
+  {"sz": 10, "nev": "Tízes", "jelleg": "gyors balos, egykor hírhedt sikán, 2013 óta egyszerű ív", "latvany": "oszlopos középületek zöldes kupolával, közeli fal"},
+  {"sz": 11, "nev": "Tizenegyes", "jelleg": "jobbos törés a bal-jobb-bal sor elején", "latvany": "színházi óratorony és folyópart, szűkülő út"},
+  {"sz": 12, "nev": "Tizenkettes", "jelleg": "balos ráfordulás a fehér acélhídra", "latvany": "a hídívek kapuja, a pálya hirtelen két sávra szűkül"},
+  {"sz": 13, "nev": "Tizenhármas hajtű", "jelleg": "legszűkebb balos, a híd után nagy fékezéssel", "latvany": "oszlopos egykori postapalota fényben, pénzügyi tornyok"},
+  {"sz": 14, "nev": "Tizennégyes", "jelleg": "féktávos jobbos a parti útra", "latvany": "a tüskés kupolák közvetlenül mellettünk"},
+  {"sz": 15, "nev": "Tizenötös", "jelleg": "enyhe balos törés teljes gázzal a parti egyenesen", "latvany": "jobbra építkezési paravánok, mögötte öböl és világító szállodahármas"},
+  {"sz": 16, "nev": "Tizenhatos", "jelleg": "2023 óta nagy fékezés a kb. 400 m-es új egyenes végén, jobbos", "latvany": "magas ideiglenes lelátó és kifutó"},
+  {"sz": 17, "nev": "Tizenhetes", "jelleg": "azonnali balos irányváltás", "latvany": "a fal egész közel a kijáratnál, szemben óriáskerék"},
+  {"sz": 18, "nev": "Tizennyolcas", "jelleg": "gyors-közepes balos, a célegyenes bevezetése", "latvany": "az óriáskerék lábai és kabinjai fölöttünk"},
+  {"sz": 19, "nev": "Utolsó kanyar", "jelleg": "folyamatos balos ív a célegyenesre", "latvany": "a boxépület és a pit-lelátó fényfala, jobbra a víz sötétje"}
+ ],
+ "latvanypillanatok": [
+  {"hol": "Rajtegyenes", "mit": "Éjszakai rajt alacsony kamerával, a teljes fényhíd-sor és az óriáskerék a háttérben"},
+  {"hol": "14–16. kanyar", "mit": "Oldalkövetés a parti egyenesen: elmosódott fal, mögötte a szállodahármas és tükörképe"},
+  {"hol": "12–13. kanyar", "mit": "A fehér acélív alól kilépő autó, szikrák és oszlopos palota"},
+  {"hol": "9–10. kanyar", "mit": "Magas kamera a füves tér, a kupola és a pénzügyi tornyok fölött"},
+  {"hol": "7. kanyar", "mit": "Négyoszlopos emlékmű alatt, kerék a kerék mellett fékező párharc"},
+  {"hol": "Célkor", "mit": "Tűzijáték az öböl fölött, a tornyok üvegében megkettőzve"},
+  {"hol": "Zivatar után", "mit": "Tükröző pálya, párafoszlányok és színes uplightok a sugárúton"},
+  {"hol": "18. kanyar", "mit": "Alsó szög az óriáskerék kabinjai alól"}
+ ],
+ "tetelek": [
+  {"azonosito": "N18-001", "kat": "Látványosság", "nev": "Hajótetős szállodahármas", "reszlet": "Három ívelt, 55 emeletes torony, tetejükön 340 m hosszú, hajótest alakú teraszpark; oldalán színváltó fényfüggöny.", "hol": "Az öböl túlpartján, dél felé, 14–17. kanyarból", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N18-002", "kat": "Látványosság", "nev": "Óriáskerék", "reszlet": "165 m magas kerék 28 busznyi, hengeres kabinnal; lassan forog, küllőin kék-lila fényhullámok futnak.", "hol": "18–19. kanyar mellett, a pálya bal és külső terében", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-003", "kat": "Látványosság", "nev": "Tüskés művészeti kupolák", "reszlet": "Két gömbölyded üvegkupola ezernyi háromszög alakú alumínium árnyékolóval, belülről borostyánsárgán derengve.", "hol": "14. kanyar jobb oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-004", "kat": "Látványosság", "nev": "Lótuszvirág múzeum", "reszlet": "Fehér, tíz ujjra emlékeztető szirmokból álló épület, tavirózsás medence fölött; alulról hideg fehér fénnyel.", "hol": "Az öböl túlpartján, a szállodahármas előtt", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N18-005", "kat": "Látványosság", "nev": "Vizet köpő oroszlánhal-szobor", "reszlet": "Kb. 8,6 m-es fehér szobor a parton, folyamatos vízsugárral az öböl felé, körülötte telefonozó tömeg.", "hol": "A 13–14. kanyar közti híd déli oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-006", "kat": "Látványosság", "nev": "Szuperfák a kertekben", "reszlet": "25–50 m magas acélvázas mesterséges fák tölcséres koronával, növényfallal és ütemesen váltó lila-zöld fénnyel.", "hol": "A szállodahármas mögött, távolban", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N18-007", "kat": "Épület és építmény", "nev": "Fehér acél ívhíd", "reszlet": "1910 körüli, három acélívű közúti híd szegecselt gerendákkal, kapuzattal és ólomszürke pillérekkel; keskeny, keményen zötyög.", "hol": "12. és 13. kanyar között", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-008", "kat": "Épület és építmény", "nev": "Oszlopos postapalota-szálloda", "reszlet": "Szürke gránit neoklasszicista tömb magas dór oszlopsorral, meleg sárga homlokzatfénnyel.", "hol": "13. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-009", "kat": "Épület és építmény", "nev": "Fehér óratornyos színház", "reszlet": "Szimmetrikus viktoriánus épület 54 m-es toronnyal, cserépfedéssel és árkádos bejárattal.", "hol": "11. kanyar környéke, a folyó felől", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-010", "kat": "Épület és építmény", "nev": "Kupolás bíróság és városháza", "reszlet": "Összekapcsolt oszlopos épületek zöldes rézkupolával és köztük faágszerű üvegtetővel; ma művészeti múzeum.", "hol": "9–10. kanyar jobb oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-011", "kat": "Épület és építmény", "nev": "Új bíróság korongteteje", "reszlet": "Repülő csészealjra emlékeztető kerek acél-üveg emelet a tető fölött, halvány kék élfényben.", "hol": "A régi bírósági kupola mögött", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N18-012", "kat": "Épület és építmény", "nev": "Fehér neogótikus katedrális", "reszlet": "Magas, hófehér torony és támpillérek nyírt gyepen, óriási esőfák között; hideg-meleg vegyes fény.", "hol": "8–9. kanyar jobb oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-013", "kat": "Látványosság", "nev": "Négyoszlopos háborús emlékmű", "reszlet": "Közel 70 m magas, négy karcsú, egymás felé hajló fehér oszlop vízmedencével és nyílt parkkal.", "hol": "7. kanyar mellett", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-014", "kat": "Épület és építmény", "nev": "Hengeres ikerszálloda", "reszlet": "Kerek, magas világos torony és lapos tömbök sűrű ablakhálóval, tetején pirosas jelzőfény.", "hol": "7–8. kanyar északi háttere", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N18-015", "kat": "Épület és építmény", "nev": "Lépcsős belső udvarú szállodák", "reszlet": "Terebélyes, barna-krém hetvenes-nyolcvanas évekbeli tömbök benőtt erkélyekkel és autós előtetőkkel.", "hol": "5–7. kanyar közötti sugárút két oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-016", "kat": "Épület és építmény", "nev": "Pénzügyi negyed toronyfala", "reszlet": "Egymás mögé rétegzett 200–280 m-es üveg- és kőtornyok; ablakraszter, cégjelek helyett semleges fénysávok.", "hol": "Délnyugat, 10–14. kanyar fölött", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N18-017", "kat": "Épület és építmény", "nev": "Magas autópályahíd", "reszlet": "A víz fölött 29 m magasan ívelő, hosszú betonhíd narancs lámpasorral és vastag, páros pillérekkel.", "hol": "A rajtegyenes és 3. kanyar mögött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-018", "kat": "Terep és víz", "nev": "Marina-öböl", "reszlet": "Zárt, tükörsima víz, amelyen a tornyok színes függőleges csíkokká nyúlnak; éjjel fekete alaptónus.", "hol": "14–17. kanyar jobb oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-019", "kat": "Terep és víz", "nev": "Szingapúr-folyó torkolata", "reszlet": "Lassú, zöldesbarna víz kőfalak között, benne lampionos, lapos sétahajók; a híd alatt mély árnyék.", "hol": "12. kanyar alatt", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-020", "kat": "Épület és építmény", "nev": "Épülő parti emléktér", "reszlet": "Darukkal, fehér paravánokkal és félkész lelátóteraszokkal körülvett építési terület; kész és építés alatti változat egy kapcsolón.", "hol": "15–17. kanyar jobb oldala, a régi úszószínpad helye", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-021", "kat": "Box és műhely", "nev": "Háromszintes állandó boxépület", "reszlet": "Kb. 350 m hosszú, üvegsávos fehér épület lapos tetővel; versenyen kívül rendezvénycsarnok.", "hol": "Rajtegyenes", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-022", "kat": "Box és műhely", "nev": "Mozgatható csapatirodák", "reszlet": "Tömör konténersorok fehér panelburkolattal és erős klímagépekkel, padlón vastag kábelhidakkal.", "hol": "A boxépület mögötti terület", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-023", "kat": "Box és műhely", "nev": "Esti hűtőventilátorok", "reszlet": "Embermagas, vízpermetes ventilátorok a garázsok bejáratánál, a fényben jól látszó finom köddel.", "hol": "Boxutca", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-024", "kat": "Box és műhely", "nev": "Kivilágított éjszakai rajtrács", "reszlet": "Szinte árnyék nélküli, négy irányból világított rajtkockák, csillogó karosszériákkal és izzadt szerelőkkel.", "hol": "Rajtegyenes", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-025", "kat": "Nézőtér és tömeg", "nev": "Boxegyenes lelátója", "reszlet": "Hosszú, fedetlen, meredek acéllelátó közvetlenül a kerítés mögött, a boxokkal szemben.", "hol": "Rajtegyenes külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-026", "kat": "Nézőtér és tömeg", "nev": "Első kanyari lelátó", "reszlet": "Nagy, sarokban törő állványlelátó, amelyről az első három kanyar látszik; hátulján lépcsőtornyok.", "hol": "1–3. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-027", "kat": "Nézőtér és tömeg", "nev": "Füves téri lelátópár", "reszlet": "Két hosszú, alacsony állvány a gyarmati épületekkel szemben, köztük óriási koncertszínpad.", "hol": "9–10. kanyar bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-028", "kat": "Nézőtér és tömeg", "nev": "Hídvégi kis lelátó", "reszlet": "Keskeny, kompakt nézőtér a folyó és a pálya között, különösen közel a lassú hajtűhöz.", "hol": "12–13. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-029", "kat": "Nézőtér és tömeg", "nev": "Szállodai erkélynézők", "reszlet": "Kivilágított ablakok és teraszok sora, a korlátnál koktélozó alakokkal és vakuzó telefonokkal.", "hol": "5–8. kanyar szállodái", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-030", "kat": "Nézőtér és tömeg", "nev": "Koncertre váró tömeg", "reszlet": "A futam után a füves térre özönlő, világító karszalagos tízezrek; hosszú sorok és lerakott esőkabátok.", "hol": "9–10. kanyar közti tér", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-031", "kat": "Fény", "nev": "Alumínium fényhíd-rendszer", "reszlet": "Kb. 10 m magas ezüst rácstartó, acéltornyokra támasztva, végig a pálya mentén, 1500–1600 sűrű vetítővel.", "hol": "Teljes pálya", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-032", "kat": "Fény", "nev": "Négyezer kelvines fényszőnyeg", "reszlet": "Egyenletes, kb. 3000 luxos fehér világítás kevés árnyékkal; az aszfalt nappalihoz hasonló, a város mögötte sötét.", "hol": "Teljes pálya", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-033", "kat": "Fény", "nev": "Lézer az öböl fölött", "reszlet": "Zöld és kék párhuzamos nyalábok a hajótetőről, a párában jól kirajzolódva; rövid műsorokban.", "hol": "Az öböl fölött", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N18-034", "kat": "Fény", "nev": "Fára szerelt színes uplight", "reszlet": "Lila, zöld és meleg fehér lámpák az esőfák törzsénél; a lombok alját világítják, fölül sötétek.", "hol": "Sugárút és füves tér", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-035", "kat": "Pálya és útfelület", "nev": "Közúti nyilak és sávmaradványok", "reszlet": "Kanyarodónyilak, buszsáv- és gyalogátkelő-nyomok, részben fekete festékkel fedve, a fényben átderengve.", "hol": "5–14. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-036", "kat": "Pálya és útfelület", "nev": "Lehegesztett aknafedelek", "reszlet": "Kerek és négyzetes fedelek sarkaiknál hegesztve, kis aszfaltgyűrűvel; áthajtáskor rövid koppanás.", "hol": "A sugárút és parti út", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-037", "kat": "Pálya és útfelület", "nev": "Foltonkénti új aszfalt", "reszlet": "Hosszú, sötétebb téglalapok a világosabb régi felületen, látható varratokkal és apró szintlépéssel.", "hol": "5–7., 13–17. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-038", "kat": "Pályaszegély és berendezés", "nev": "Csavarozott acél rázókő", "reszlet": "Moduláris, piros-fehérre festett acélelemek vastag csavarokkal az úton; élükön lekopott fém csillan.", "hol": "Városi kanyarok", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-039", "kat": "Pályaszegély és berendezés", "nev": "Fehér betonfal gumicsókokkal", "reszlet": "Félkör alakú fekete gumi- és festéknyomok a kijáratoknál, frissen áthengerelt fehér foltokkal.", "hol": "7., 10., 13., 17. kanyar kijárata", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-040", "kat": "Pályaszegély és berendezés", "nev": "Falba épített daruhézag", "reszlet": "Rövid nyílás ferde betonvéggel, mögötte várakozó mentődaruval és sárga-fekete kapuval.", "hol": "7., 14. és 16. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-041", "kat": "Pályaszegély és berendezés", "nev": "Kék festett menekülőút", "reszlet": "Széles, kékes felület fehér nyilakkal és habtömb-szlalommal, ott, ahol az út eredetileg továbbmenne.", "hol": "7. és 14. kanyar vége", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-042", "kat": "Növényzet", "nev": "Esőfa-boltozat", "reszlet": "20–25 m-es, ernyőszerű korona vastag, páfrányos ágakkal; lombja a fényhidak fölé hajlik.", "hol": "4–7. kanyar és a füves tér", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-043", "kat": "Növényzet", "nev": "Királypálmák sora", "reszlet": "Sima, szürke törzsű, egyforma magas pálmák a sávelválasztóban, lentről megvilágított koronával.", "hol": "5–7. és 14–16. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-044", "kat": "Növényzet", "nev": "Murvafürtös felüljárókorlát", "reszlet": "Rikító magenta virágfüzérek betonvályúkban, esőben a pályára hulló papírszerű szirmokkal.", "hol": "Gyaloghidak és utcaszegély", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-045", "kat": "Növényzet", "nev": "Vízi varánusz a pályaszélen", "reszlet": "Másfél-két méteres, sötét, foltos vízi varánusz lassan vonul a csatornapartról a pálya széléig; ritka esemény.", "hol": "A vízhez közeli szakaszok, edzésváltozat", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-046", "kat": "Forgalom és egyéb jármű", "nev": "Lampionos fa sétahajó", "reszlet": "Lapos, piros orrú, szemekkel festett hajó sárga lámpafüzérrel; lassan húz fénycsíkot a vízen.", "hol": "Folyótorkolat és öböl", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N18-047", "kat": "Forgalom és egyéb jármű", "nev": "Leszálló utasszállítók fénysora", "reszlet": "Kelet felé egymás után közelgő fénypontok az égen, felhőkben néha elhalványulva.", "hol": "Keleti égbolt, a repülőtér irányában", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N18-048", "kat": "Forgalom és egyéb jármű", "nev": "Nappali piros emeletes busz", "reszlet": "Az utcák hétköznapi változatában kétszintes, zöld-piros városi buszok és taxik, a már álló falak között.", "hol": "5–14. kanyar, nappali változat", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-049", "kat": "Égbolt és időjárás", "nev": "Trópusi hőzivatar", "reszlet": "Rózsaszínre világított gomolyfelhő a tornyok mögött, távoli villámlással, majd függőleges, sűrű esőfüggönnyel.", "hol": "Délnyugati égbolt", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N18-050", "kat": "Égbolt és időjárás", "nev": "Városfényes narancs felhőalap", "reszlet": "Alacsony felhőréteg, amelyet alulról a város sárgás-lilás fénye fest; csillag szinte nem látszik.", "hol": "Az egész égbolt", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N18-051", "kat": "Effekt", "nev": "Párolgó aszfalt eső után", "reszlet": "Combmagas, lassan úszó pára, a fényhidak alatt fehér réteggel; a mezőny örvényekre szaggatja.", "hol": "7–14. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-052", "kat": "Effekt", "nev": "Hőtől remegő fékfény", "reszlet": "Izzó narancs féktárcsák és szikraeső az alacsony autók alól a buckáknál, erős éjszakai kontraszttal.", "hol": "7. és 16. kanyar féktávja", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-053", "kat": "Effekt", "nev": "Öböl fölötti tűzijáték", "reszlet": "Célkor színes gömbök és aranyeső a víz fölött, a tornyok üvegén tükröződve, füstjük lassan a pálya fölé úszik.", "hol": "Öböl, 14–19. kanyar mögött", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N18-054", "kat": "Karakter", "nev": "Pályabíró vizes törölközővel", "reszlet": "Narancs overallos önkéntes kipirult arccal, nyakában jeges kendővel, kis kézi ventilátorral.", "hol": "Pályabírói állások", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-055", "kat": "Karakter", "nev": "Utazó éjszakai közönség", "reszlet": "Könnyű inges, papírlegyezős, esőponchós nézők sokféle nemzeti zászlóval; csapatjelek nélkül.", "hol": "Sétányok és lelátók", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-056", "kat": "Kis tárgy", "nev": "Összehajtott esőponchó-halmok", "reszlet": "Áttetsző, színes ponchók vizes gyűrődésekkel a padok alatt és korlátokon.", "hol": "Lelátók eső után", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-057", "kat": "Kis tárgy", "nev": "Utcai ételudvar tálcái", "reszlet": "Színes műanyag tálcák, bambuszpálcikás nyársak, jégkása és műanyag székek füstös grill mellett.", "hol": "Füves téri nézőfalu", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N18-058", "kat": "Épület és építmény", "nev": "Csavart acél gyalogoshíd", "reszlet": "Spirális, rozsdamentes acélcsöves gyalogoshíd kék-lila pontfényekkel, szerkezete DNS-csavarra emlékeztet.", "hol": "A múzeum és az óriáskerék között", "sav": "közép", "allapot": "nincs"}
+ ]
+}

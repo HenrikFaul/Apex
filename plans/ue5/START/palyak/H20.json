@@ -1,0 +1,180 @@
+{
+ "id": "H20",
+ "csoport": "hires",
+ "nev_valodi": "Autodromo Internazionale del Mugello",
+ "nev_munka": "Toszkán völgyi hullámpálya",
+ "orszag": "Olaszország",
+ "hely": "Scarperia e San Piero, Firenzétől északra, Toszkána",
+ "adatok": {
+  "hossz_m": 5245,
+  "kanyarok": 15,
+  "irany": "óramutató szerint",
+  "szintkulonbseg_m": 41,
+  "szelesseg_m": [
+   13,
+   15
+  ],
+  "tipus": "állandó",
+  "felulet": "sima, jól karbantartott versenyaszfalt, dőlésváltásokkal",
+  "leghosszabb_egyenes_m": 1141
+ },
+ "karakter": "Gyors, folyamatos és széles pálya két zöld domboldal között: páronként összefűzött irányváltásokból áll, szinte minden ív emelkedik vagy zuhan. Két egymást követő, hatalmas tempójú jobbosa a világ legszebb kanyarpárjai közé tartozik, a dombokon pedig füst és sátor lakik.",
+ "kornyezet": {
+  "taj": "Toszkán hegyközi medence, erdős dombok közti völgy, természetes nézőtérrel",
+  "eghajlat": "mérsékelt, késő tavasszal 18–27 °C, nyáron forró, délutáni zivatarokkal",
+  "novenyzet": [
+   "molyhos tölgy",
+   "csertölgy",
+   "ciprus",
+   "olajfa",
+   "szelídgesztenye",
+   "mandulafenyő",
+   "seprőzanót",
+   "pipacs",
+   "boróka"
+  ],
+  "talaj": "agyagos, okkerbarna föld, murvás utak",
+  "hatter": [
+   "észak és északkelet: az Appenninek magas, erdős gerince",
+   "dél: lankás toszkán dombok, Firenze iránya",
+   "nyugat: Scarperia tornya és középkori városa",
+   "kelet: a Sieve-medence mezői és erdőfoltjai"
+  ],
+  "napszak_alap": "kora nyári délelőtt, tiszta fény és hosszú dombárnyék",
+  "valtozatok": [
+   "párás pirkadat ébredő táborral",
+   "délutáni zivatar a hegyek felől",
+   "aranyóra a két gyors jobbosnál",
+   "őszi, vöröslő tölgyes"
+  ]
+ },
+ "szinek": {
+  "rabokovek": [
+   "#1F7F45",
+   "#F5F5F1",
+   "#CB242C"
+  ],
+  "kifutok": [
+   "#C2B391",
+   "#4B4D4F",
+   "#1F7F45",
+   "#CB242C"
+  ],
+  "falak": [
+   "#B0B3B4",
+   "#E1E0DA",
+   "#C62A2E"
+  ],
+  "szekek": [
+   "#C8CCCE",
+   "#C42B2F",
+   "#E5BE39"
+  ],
+  "hangsuly": [
+   "#E0C04A",
+   "#B66B3C",
+   "#4F6B34",
+   "#CB242C"
+  ]
+ },
+ "forrasok": [
+  "https://www.mclaren.com/racing/formula-1/2020/tuscan-grand-prix/mugello-track-guide/",
+  "https://ferrari.com/en-CN/formula1/articles/gp-della-toscana-ferrari-1000-mugello-circuit",
+  "https://www.lapmeta.com/en/track/variation/196/track_map",
+  "https://en.wikipedia.com/wiki/Mugello_Circuit",
+  "https://motogpmugello.com/en/map-of-the-grandstands-43",
+  "https://krdo.com/entertainment/cnn-style/2025/09/10/wild-racing-wild-parties-and-wild-boar-why-no-one-sleeps-in-italys-mugello/",
+  "https://speedcafe.com/new-run-off-areas-at-mugello/",
+  "https://www.moto.it/MotoGP/motogp-2024-pista-del-mugello-sempre-piu-sicura-lavori-alla-via-di-fuga-della-san-donato-e-all-arrabbiata.html",
+  "https://www.racingcircuits.info/europe/italy/mugello.html"
+ ],
+ "bizonytalan": [
+  "A szintkülönbségre 41 és 43 m körüli érték is előfordul; a 41 általánosan használt adat, a legmagasabb és legmélyebb pont forrásonként eltér.",
+  "A kavics- és aszfaltkifutók aktuális aránya egyes kanyaroknál nem igazolt.",
+  "A székszínek és a boxépület átfestésének részletei becsültek.",
+  "A kanyarok fokozat- és sebességadatai autótípustól függő közelítések.",
+  "A távoli épületek iránya durva tájolás, térképen ellenőrizendő.",
+  "Képet, videót nem néztem meg, csak keresési kivonatokat használtam."
+ ],
+ "kanyarok": [
+  {"sz": 1, "nev": "San Donato", "jelleg": "kemény fékezés kb. 320 km/h-ról, lassú, széles jobbos, a csúcsnál már emelkedik", "latvany": "az egyenes bukkanója után felkapaszkodó domb és nagy kavicságy"},
+  {"sz": 2, "nev": "Luco", "jelleg": "közepes-gyors balos emelkedőn, vak bejárattal", "latvany": "a domb pereme mögül fák bukkannak elő"},
+  {"sz": 3, "nev": "Poggio Secco", "jelleg": "jobbos ellenív, szinte szünet nélkül", "latvany": "domboldali lelátó és sátras gerinc"},
+  {"sz": 4, "nev": "Materassi", "jelleg": "balos, a kör magas pontja közelében", "latvany": "kinyíló kilátás a völgyre, balra tribün"},
+  {"sz": 5, "nev": "Borgo San Lorenzo", "jelleg": "jobbos, rövid egyenes előtt", "latvany": "széles rázókő, legelő és fasor"},
+  {"sz": 6, "nev": "Casanova", "jelleg": "gyors jobbos, meredeken lejt a völgybe", "latvany": "az út eltűnik, szemben erdős hegyoldal"},
+  {"sz": 7, "nev": "Savelli", "jelleg": "balos a lejtő alján, összenyomódással", "latvany": "kavics a külső oldalon, jobbra feltűnik a következő emelkedő"},
+  {"sz": 8, "nev": "Első Arrabbiata", "jelleg": "nagyon gyors, padlógázközeli jobbos emelkedőn", "latvany": "domboldal emberekkel, fölötte csak ég"},
+  {"sz": 9, "nev": "Második Arrabbiata", "jelleg": "gyors, vak jobbos a domb tetején, magas oldalterheléssel", "latvany": "az él mögül toszkán gerincek sora"},
+  {"sz": 10, "nev": "Scarperia", "jelleg": "jobbos fékezés lejtőn", "latvany": "kisváros tornya távol, tágas kavicságy"},
+  {"sz": 11, "nev": "Palagio", "jelleg": "balos, a völgy alján", "latvany": "fák közé simuló pálya, bal oldalt patakvölgy"},
+  {"sz": 12, "nev": "Correntaio", "jelleg": "hosszú, lejtős jobbos visszafordító, könnyű első keréktapadás-vesztéssel", "latvany": "teraszos lelátó az ív körül"},
+  {"sz": 13, "nev": "Biondetti, első", "jelleg": "gyors balos irányváltás", "latvany": "alacsony rázókő, zöld rét"},
+  {"sz": 14, "nev": "Biondetti, második", "jelleg": "gyors jobbos irányváltás", "latvany": "a boxépület teteje feltűnik a domb mögül"},
+  {"sz": 15, "nev": "Bucine", "jelleg": "hosszú, 180 fokos, lejtős balos, nyíló kijárattal", "latvany": "a célegyenes és a dombok füstje egyszerre tárul fel"}
+ ],
+ "latvanypillanatok": [
+  {"hol": "1. kanyar", "mit": "A púpon megkönnyülő autó, majd hatalmas fékezés a domb tövében"},
+  {"hol": "6–7. kanyar", "mit": "Hátulról követett zuhanás a völgybe, szemben a túlsó emelkedő"},
+  {"hol": "8–9. kanyar", "mit": "Két vak, gyors jobbos egyetlen kameramozdulattal, emberfallal a dombon"},
+  {"hol": "12. kanyar", "mit": "A teraszos lelátó előtt hosszan csúszó mezőny"},
+  {"hol": "15. kanyar", "mit": "Színes füstön áttörő autó a célegyenes elején"},
+  {"hol": "Hajnali tábor", "mit": "Pára, sátrak és ébredő zászlók, lent az üres pálya"},
+  {"hol": "Leintés után", "mit": "Dombokról a pályára ömlő tömeg felülről"}
+ ],
+ "tetelek": [
+  {"azonosito": "H20-001", "kat": "Pálya és útfelület", "nev": "Emelkedő-bukkanós célegyenes", "reszlet": "Több mint 1100 méteres egyenes, a vége előtt púppal; az autó megkönnyül, mielőtt a legkeményebb fékezés jön.", "hol": "célegyenes, San Donato előtt", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-002", "kat": "Pálya és útfelület", "nev": "Völgybe zuhanó aszfaltszalag", "reszlet": "A pálya oldalra is lejt, közepén sima guminyom fut; a Savelli alján sötét összenyomódási folt látszik.", "hol": "6–7. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-003", "kat": "Pálya és útfelület", "nev": "Felfelé csavarodó gyors ív", "reszlet": "Széles, enyhén döntött jobbos emelkedő, amelynek felső pereme az ég elé rajzolódik.", "hol": "8. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-004", "kat": "Pálya és útfelület", "nev": "Vak dombtető", "reszlet": "Az aszfalt a legnagyobb oldalterhelésnél fordul át az élen; a belső fehér vonal hirtelen eltűnik.", "hol": "9. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-005", "kat": "Pálya és útfelület", "nev": "Lejtős 180 fokos záróív", "reszlet": "Hosszú balos, kívül lejjebb lévő peremmel, több párhuzamos íven vastag gumiréteggel.", "hol": "15. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-006", "kat": "Pályaszegély és berendezés", "nev": "Háromszínű rázókövek", "reszlet": "Zöld-fehér-piros tömbök szabályos ismétlődéssel, a széleken széles, lapos kifutó peremmel; távolról is olasz zászló hatású.", "hol": "minden kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-007", "kat": "Pályaszegély és berendezés", "nev": "Hosszabbított Savelli-rázókő", "reszlet": "Meghosszabbított kijárati perem kis kiegészítő aszfalttal; az új rész festése élénkebb és tisztább.", "hol": "7. kanyar kijárata", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-008", "kat": "Pályaszegély és berendezés", "nev": "Nagy világos kavicságyak", "reszlet": "Mély, gondosan barázdált, homokszínű kavics félkörben, szélén fűcsomókkal és behordott földdel.", "hol": "1., 4., 7., 10., 12. és 15. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-009", "kat": "Pályaszegély és berendezés", "nev": "Arrabbiata aszfaltperem", "reszlet": "Sötét, újabb aszfaltmező a pálya és a védelmi vonal között, mögötte légpárnás és gumifalas védelem.", "hol": "8–9. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-010", "kat": "Pályaszegély és berendezés", "nev": "Felfújható védőfalak", "reszlet": "Piros-fehér vagy sötét, többkamrás légpárnák hevederrel rögzítve; motoros változatban minden gyors kanyarnál állnak.", "hol": "1., 8., 9., 12. és 15. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-011", "kat": "Pályaszegély és berendezés", "nev": "Zöld műgyep sáv", "reszlet": "Keskeny, erős zöld csík a rázókő mögött, helyenként felgyűrt és kopott széllel.", "hol": "3., 6., 9. és 13. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-012", "kat": "Pályaszegély és berendezés", "nev": "Domblábi vízárok", "reszlet": "Füves teknő és betonrács fogja a dombról jövő vizet; zápor után agyagos csíkok maradnak.", "hol": "6–7. és 11. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-013", "kat": "Nézőtér és tömeg", "nev": "Fedett központi tribün", "reszlet": "Kb. háromezer férőhelyes lelátó előreugró tetővel, alatta lépcsőházak és magas hátfal, szemben a boxokkal.", "hol": "célegyenes bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-014", "kat": "Nézőtér és tömeg", "nev": "Poggio Secco lelátója", "reszlet": "Domboldalba ágyazott, kb. négyezer helyes tribün, amelyről az első hegyi irányváltások egymás után látszanak.", "hol": "3. kanyar külső domboldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-015", "kat": "Nézőtér és tömeg", "nev": "Materassi lelátója", "reszlet": "Kb. 3500 helyes, ívelt acéltribün a magas ponton, kilátással a völgybe zuhanó pályára.", "hol": "4. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-016", "kat": "Nézőtér és tömeg", "nev": "Correntaio lelátója", "reszlet": "Kb. háromezer helyes, teraszos tribün a hosszú jobbos körül; közelről hallani a gumicsikorgást.", "hol": "12. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-017", "kat": "Nézőtér és tömeg", "nev": "Emberrel borított füves dombok", "reszlet": "A korlátok fölött meredek rét, több tízezer nézővel, létrából épített saját állványokkal, sárga és vörös foltokban.", "hol": "7–9., 12. és 15. kanyar külső dombjai", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-018", "kat": "Effekt", "nev": "Sárga és vörös tömegfüst", "reszlet": "Vastag, lassan úszó színes füst a dombgerincen, amely a völgybe ereszkedik és elhalványítja a napot.", "hol": "15. kanyar és a Correntaio domb", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-019", "kat": "Nézőtér és tömeg", "nev": "Éjszakai sátorváros", "reszlet": "Sűrű sátorsor, kis dízelgenerátorok, fényfüzérek és hangfalak a fák között; reggel füstölgő tűzhelyek.", "hol": "a dombgerincek és külső rétek", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-020", "kat": "Effekt", "nev": "Bőgetett öreg motorok", "reszlet": "Állványra rögzített, kipufogó nélküli motorok durrognak éjszaka, kék füsttel, körülöttük nevető emberkörrel.", "hol": "kempingek, a külső domb", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-021", "kat": "Karakter", "nev": "Fáradt, vidám táborozók", "reszlet": "Hálózsákos nézők, kerekes hűtőláda, kalap, festett arc, sárga vagy vörös póló, számfelirat nélkül.", "hol": "domboldali ösvények", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-022", "kat": "Kis tárgy", "nev": "Kézzel ácsolt nézőállvány", "reszlet": "Raklapokból, létrából és kötélből összerakott emelvény napernyővel, kilógó zászlóval, ferde lábakkal.", "hol": "7–9. kanyar külső domboldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-023", "kat": "Kis tárgy", "nev": "Grillezett húsos vacsora", "reszlet": "Vastag marhaszelet és vaddisznókolbász rácson, demizsonos bor, papírasztal és faszénfüst.", "hol": "kempingek és büfésor", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-024", "kat": "Box és műhely", "nev": "Fehér-vörös boxépület", "reszlet": "Hosszú, modern, vízszintes sávos garázsépület teraszokkal, sima vörös hangsúlyokkal, márkajel nélkül.", "hol": "célegyenes jobb oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-025", "kat": "Box és műhely", "nev": "Magas irányítótorony", "reszlet": "Karcsú, üveges fejű torony a boxsor végén, amely a völgy sok pontjáról tájékozódási jel.", "hol": "a célvonal közelében, jobbra", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-026", "kat": "Box és műhely", "nev": "Széles, rendezett boxutca", "reszlet": "Tiszta betonburkolat, sötétvörös garázsháttér, pontos kerékbeálló jelekkel.", "hol": "célegyenes jobb oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-027", "kat": "Box és műhely", "nev": "Lépcsős paddock", "reszlet": "Két szintre vágott aszfaltudvar kamionokkal, füves rézsűvel és fiatal fákkal a parkolósorok között.", "hol": "a boxépület mögött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-028", "kat": "Box és műhely", "nev": "Teszt- és mérőépület", "reszlet": "Alacsony, zárt ajtós műhely antennákkal, letakart autóval és kerekekkel; magánedzés változathoz.", "hol": "a paddock széle", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-029", "kat": "Épület és építmény", "nev": "Pályát átszelő dombi alagút", "reszlet": "Beton járműátjáró a pálya alatt, ívelt támfallal és közlekedő kisbuszokkal, rajta fű nő.", "hol": "célegyenes és belső terület", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-030", "kat": "Épület és építmény", "nev": "Gyaloghíd a völgy fölött", "reszlet": "Egyszerű acélhíd hálós korláttal, sima színezett oldallal, árnyéka a gyors szakaszra esik.", "hol": "a belső és külső nézőtér között", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-031", "kat": "Épület és építmény", "nev": "Scarperia városháza", "reszlet": "Szögletes, szürke kőből épült középkori palota magas, csipkézett toronnyal és címerekkel a homlokzaton.", "hol": "nyugat, kb. 2 km", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H20-032", "kat": "Épület és építmény", "nev": "Dombi parasztházak", "reszlet": "Mézszínű kő, lapos hajlású terrakotta tető, barna zsalugáter és magányos ciprussor a felhajtón.", "hol": "a pályát övező dombok", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H20-033", "kat": "Épület és építmény", "nev": "Erődített villa őrtoronnyal", "reszlet": "Régi vadászkastély vaskos toronnyal, fallal, sötét erdő szélén; magas kameraállásból látható.", "hol": "nyugat-délnyugat, több kilométer", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H20-034", "kat": "Épület és építmény", "nev": "Régi templom campanilével", "reszlet": "Kis kőtemplom keskeny haranglábbal, sárga cserepes tetővel, környékén olajfákkal.", "hol": "dél és kelet, a falvak fölött", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H20-035", "kat": "Terep és víz", "nev": "Appennini erdőgerinc", "reszlet": "Sötétzöld, ezer méter körüli gerinc, amely mögött gyorsan épülnek a gomolyfelhők; hajnalban kék párarétegek.", "hol": "észak és északkelet, 8–15 km", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H20-036", "kat": "Terep és víz", "nev": "Víztározó kék tükre", "reszlet": "Hosszú, kanyargó mesterséges tó erdős partokkal, csak magas légi képen látszik a medencében.", "hol": "délnyugat, kb. 8–10 km", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H20-037", "kat": "Terep és víz", "nev": "Patak a völgy mélyén", "reszlet": "Keskeny, fűzfás, köves meder, amelyet a pálya áthidal; tavasszal gyors, nyáron pocsolyás.", "hol": "7. és 11. kanyar környéke", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-038", "kat": "Terep és víz", "nev": "Agyagos, kitaposott ösvények", "reszlet": "Okkerbarna, meredek csapások a tribünök között, esőben síkosak, száraz időben finoman porolnak.", "hol": "a külső domboldalak", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-039", "kat": "Növényzet", "nev": "Molyhos tölgyes foltok", "reszlet": "Alacsony, tömör koronájú fák, sötétzöld lombbal és mohás törzzsel, a pálya hajlatait követve.", "hol": "2–12. kanyar környezete", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-040", "kat": "Növényzet", "nev": "Karcsú cipruspárok", "reszlet": "Tornyosuló, sötét fák a felhajtók és a bejárat mellett, éles árnyékkal.", "hol": "főbejárat és déli dombok", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-041", "kat": "Növényzet", "nev": "Ezüstös olajfaliget", "reszlet": "Göcsörtös, kettévált törzsű fák szürkészöld, széltől villogó lombbal, alattuk nyírt fűvel.", "hol": "déli domboldal, 12–15. kanyar mögött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-042", "kat": "Növényzet", "nev": "Seprőzanót aranysárgája", "reszlet": "Májusban sárgán virágzó bokorsávok a rézsűkön, illatos virágfüzérekkel.", "hol": "3–9. kanyar rézsűi", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-043", "kat": "Növényzet", "nev": "Pipacsos fűszegély", "reszlet": "Magas fű piros pipaccsal, margarétával és zabbal, a korlát alatt rövidre nyírt sávval.", "hol": "10–14. kanyar, tavasz", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-044", "kat": "Kis tárgy", "nev": "Vaddisznónyomok a dombon", "reszlet": "Feltúrt gyep, sárgödör és patanyom az erdőszélen; hajnalban messziről kis konda is látszhat.", "hol": "a külső tölgyesek széle", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-045", "kat": "Kis tárgy", "nev": "Vércse a völgy fölött", "reszlet": "Egy helyben lebegő, rozsdabarna ragadozómadár, amely a rétek fölött vadászik.", "hol": "8–11. kanyar fölött", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "H20-046", "kat": "Égbolt és időjárás", "nev": "Appennini zivatar", "reszlet": "Szürke üllőfelhő a gerinc felett, még napsütötte sárgászöld dombokkal és közeledő esőfüggönnyel.", "hol": "északkelet", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "H20-047", "kat": "Égbolt és időjárás", "nev": "Reggeli völgypára", "reszlet": "Fehér, lapos ködréteg, amelyből csak a torony, a ciprusok és a tribüntető emelkedik ki.", "hol": "célegyenes és völgyalj, hajnal", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H20-048", "kat": "Fény", "nev": "Tábortüzek és telefonfények", "reszlet": "Éjszaka sárga tűzpontok, színes füzérek és ezernyi apró fény rajzolja ki a dombok vonalát.", "hol": "külső gerincek, éjjel", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-049", "kat": "Effekt", "nev": "Repülő bukkanó az egyenes végén", "reszlet": "A motorok első kereke elemelkedik, az autók padlója visszaérkezéskor szikrázik; rövid hőremegés.", "hol": "célegyenes vége", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-050", "kat": "Forgalom és egyéb jármű", "nev": "Motoros karaván az országúton", "reszlet": "Kanyargó, ciprusos bekötőút sorban álló motorokkal, dobozos túragépekkel és lakóautókkal.", "hol": "nyugati és déli bekötőút", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-051", "kat": "Kis tárgy", "nev": "Késműves pult", "reszlet": "Helyi kovácsolt bicskák fa- és szarunyéllel, bársonytálcán; Scarperia híres mesterségére utaló kis részlet.", "hol": "a látogatói tér árusai között", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H20-052", "kat": "Látványosság", "nev": "Óriás vörös zászlólepel", "reszlet": "Több tucat ember által tartott, egyszínű vörös lepel hullámzik végig a tribünön a futam előtt.", "hol": "központi lelátó", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H20-053", "kat": "Látványosság", "nev": "Verseny utáni pályára vonulás", "reszlet": "A nézők a dombokról lefutnak, átlépik a kinyitott kerítést, és megtöltik a célegyenest füsttel és énekkel.", "hol": "Bucine és célegyenes", "sav": "közép", "allapot": "nincs"}
+ ]
+}

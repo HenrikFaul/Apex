@@ -1,7 +1,7 @@
 # Pályaprogram
 
 > A tulaj kérése (2026-12-23): minden Forma–1-pálya, a többi híres versenypálya részletei, és további tíz ultralátványos saját pálya. Ez a fájl a jegyzék és a sorrend; pályánként egy adatlap van a `palyak\` mappában.
-> Jelenleg: **16 kész adatlap az 54-ből, 904 egyedi tétel, 303 leírt kanyar, 34 kész nyomvonal.** Hátravan: N03, N04, N05, N13, N16, N18, N20, N21, N22, N23, N24, H03, H05, H06, H07, H08, H09, H10, H11, H12, H13, H14, H15, H16, H17, H18, H19, H20, L01, L02, L03, L04, L05, L06, L07, L08, L09, L10.
+> Jelenleg: **44 kész adatlap az 54-ből, 2485 egyedi tétel, 763 leírt kanyar, 34 kész nyomvonal.** Hátravan: L01, L02, L03, L04, L05, L06, L07, L08, L09, L10.
 
 ## 1. Miből áll egy pálya tételes listája
 
@@ -44,9 +44,9 @@ Az adatlapok leírásokból, nyilvános keresésből és ismert adatokból kész
 |---|---|---|---|---|---|---|---|
 | [N01](palyak/N01.json) | Bahrein, Sakhir | 5,41 km | 15 | 17 m | kész | 58 |  |
 | [N02](palyak/N02.json) | Szaúd-Arábia, Dzsidda | 6,17 km | 27 | 5 m | kész | 51 |  |
-| N03 | Ausztrália, Melbourne | – | – | – | kész | készül |  |
-| N04 | Japán, Suzuka | – | – | – | kész | készül | K10, K12 |
-| N05 | Kína, Sanghaj | – | – | – | kész | készül |  |
+| [N03](palyak/N03.json) | Ausztrália, Melbourne | 5,28 km | 14 | 3 m | kész | 53 |  |
+| [N04](palyak/N04.json) | Japán, Suzuka | 5,81 km | 18 | 40 m | kész | 62 | K10, K12 |
+| [N05](palyak/N05.json) | Kína, Sanghaj | 5,45 km | 16 | 7 m | kész | 48 |  |
 | [N06](palyak/N06.json) | USA, Miami | 5,41 km | 19 | 5 m | kész | 53 | K14 |
 | [N07](palyak/N07.json) | Kanada, Montréal | 4,36 km | 14 | 5 m | kész | 56 |  |
 | [N08](palyak/N08.json) | Monaco | 3,34 km | 19 | 42 m | kész | 62 |  |
@@ -54,18 +54,18 @@ Az adatlapok leírásokból, nyilvános keresésből és ismert adatokból kész
 | [N10](palyak/N10.json) | Nagy-Britannia, Silverstone | 5,89 km | 18 | 11 m | kész | 64 | K17 |
 | [N11](palyak/N11.json) | Ausztria, Spielberg | 4,32 km | 10 | 65 m | kész | 55 |  |
 | [N12](palyak/N12.json) | Belgium, Spa | 7,00 km | 19 | 102 m | kész | 59 |  |
-| N13 | Magyarország, Budapest | – | – | – | kész | készül | K18, K20 |
+| [N13](palyak/N13.json) | Magyarország, Budapest | 4,38 km | 14 | 36 m | kész | 65 | K18, K20 |
 | [N14](palyak/N14.json) | Olaszország, Monza | 5,79 km | 11 | 13 m | kész | 57 | K19 |
 | [N15](palyak/N15.json) | Spanyolország, Madrid | 5,42 km | 22 | 23 m | kész | 58 |  |
-| N16 | Azerbajdzsán, Baku | – | – | – | kész | készül |  |
+| [N16](palyak/N16.json) | Azerbajdzsán, Baku | 6,00 km | 20 | 27 m | kész | 63 |  |
 | [N17](palyak/N17.json) | Törökország, Isztambul | 5,34 km | 14 | 46 m | kész | 56 |  |
-| N18 | Szingapúr | – | – | – | kész | készül | K08, K11 |
+| [N18](palyak/N18.json) | Szingapúr | 4,93 km | 19 | 5 m | kész | 58 | K08, K11 |
 | [N19](palyak/N19.json) | USA, Austin | 5,51 km | 20 | 41 m | kész | 55 |  |
-| N20 | Mexikó, Mexikóváros | – | – | – | kész | készül |  |
-| N21 | Brazília, São Paulo | – | – | – | kész | készül |  |
-| N22 | USA, Las Vegas | – | – | – | kész | készül |  |
-| N23 | Katar, Luszail | – | – | – | kész | készül |  |
-| N24 | Abu-Dzabi, Yas-sziget | – | – | – | kész | készül |  |
+| [N20](palyak/N20.json) | Mexikó, Mexikóváros | 4,30 km | 17 | 3 m | kész | 51 |  |
+| [N21](palyak/N21.json) | Brazília, São Paulo | 4,31 km | 15 | 43 m | kész | 54 |  |
+| [N22](palyak/N22.json) | USA, Las Vegas | 6,20 km | 17 | 10 m | kész | 56 |  |
+| [N23](palyak/N23.json) | Katar, Luszail | 5,42 km | 16 | 5 m | kész | 55 |  |
+| [N24](palyak/N24.json) | Abu-Dzabi, Yas-sziget | 5,28 km | 16 | 11 m | kész | 52 |  |
 
 ## 5. A többi híres pálya
 
@@ -73,24 +73,24 @@ Az adatlapok leírásokból, nyilvános keresésből és ismert adatokból kész
 |---|---|---|---|---|---|---|---|
 | [H01](palyak/H01.json) | Németország, Nürburg: Nordschleife | 20,83 km | 73 | 300 m | a gépen készül | 63 |  |
 | [H02](palyak/H02.json) | Németország, Nürburg: nagydíjpálya | 5,15 km | 15 | 56 m | kész | 51 |  |
-| H03 | Franciaország, Le Mans | – | – | – | a gépen készül | készül |  |
+| [H03](palyak/H03.json) | Franciaország, Le Mans | 13,63 km | 38 | 40 m | a gépen készül | 62 |  |
 | [H04](palyak/H04.json) | Ausztrália, Bathurst | 6,21 km | 23 | 174 m | a gépen készül | 59 | K16 |
-| H05 | USA, Monterey: Laguna Seca | – | – | – | a gépen készül | készül |  |
-| H06 | USA, Daytona Beach | – | – | – | a gépen készül | készül |  |
-| H07 | USA, Indianapolis | – | – | – | kész | készül |  |
-| H08 | Olaszország, Imola | – | – | – | kész | készül |  |
-| H09 | Hollandia, Zandvoort | – | – | – | kész | készül |  |
-| H10 | Spanyolország, Barcelona | – | – | – | kész | készül |  |
-| H11 | Németország, Hockenheim | – | – | – | kész | készül |  |
-| H12 | Nagy-Britannia, Brands Hatch | – | – | – | a gépen készül | készül |  |
-| H13 | Makaó | – | – | – | a gépen készül | készül |  |
-| H14 | USA, Watkins Glen | – | – | – | kész | készül |  |
-| H15 | USA, Elkhart Lake: Road America | – | – | – | a gépen készül | készül |  |
-| H16 | USA, Sebring | – | – | – | a gépen készül | készül |  |
-| H17 | Japán, Fudzsi | – | – | – | a gépen készül | készül |  |
-| H18 | Dél-Afrika, Kyalami | – | – | – | kész | készül |  |
-| H19 | Malajzia, Sepang | – | – | – | kész | készül |  |
-| H20 | Olaszország, Mugello | – | – | – | kész | készül |  |
+| [H05](palyak/H05.json) | USA, Monterey: Laguna Seca | 3,60 km | 11 | 55 m | a gépen készül | 54 |  |
+| [H06](palyak/H06.json) | USA, Daytona Beach | 5,73 km | 12 | 10 m | a gépen készül | 56 |  |
+| [H07](palyak/H07.json) | USA, Indianapolis | 4,02 km | 18 | 5 m | kész | 60 |  |
+| [H08](palyak/H08.json) | Olaszország, Imola | 4,91 km | 19 | 32 m | kész | 57 |  |
+| [H09](palyak/H09.json) | Hollandia, Zandvoort | 4,26 km | 14 | 9 m | kész | 62 |  |
+| [H10](palyak/H10.json) | Spanyolország, Barcelona | 4,66 km | 14 | 30 m | kész | 57 |  |
+| [H11](palyak/H11.json) | Németország, Hockenheim | 4,57 km | 17 | 5 m | kész | 61 |  |
+| [H12](palyak/H12.json) | Nagy-Britannia, Brands Hatch | 3,92 km | 9 | 35 m | a gépen készül | 63 |  |
+| [H13](palyak/H13.json) | Makaó | 6,12 km | 22 | 30 m | a gépen készül | 59 |  |
+| [H14](palyak/H14.json) | USA, Watkins Glen | 5,43 km | 11 | 54 m | kész | 54 |  |
+| [H15](palyak/H15.json) | USA, Elkhart Lake: Road America | 6,51 km | 14 | 49 m | a gépen készül | 55 |  |
+| [H16](palyak/H16.json) | USA, Sebring | 6,02 km | 17 | 3 m | a gépen készül | 56 |  |
+| [H17](palyak/H17.json) | Japán, Fudzsi | 4,56 km | 16 | 35 m | a gépen készül | 48 |  |
+| [H18](palyak/H18.json) | Dél-Afrika, Kyalami | 4,52 km | 16 | 71 m | kész | 56 |  |
+| [H19](palyak/H19.json) | Malajzia, Sepang | 5,54 km | 15 | 22 m | kész | 51 |  |
+| [H20](palyak/H20.json) | Olaszország, Mugello | 5,25 km | 15 | 41 m | kész | 53 |  |
 
 Nyomvonal nélkül: H01, H03, H04, H05, H06, H12, H13, H15, H16, H17, L01, L02, L03, L04, L05, L06, L07, L08, L09, L10. Ezeket a gépen, OpenStreetMap-adatból kell előállítani (`highway=raceway`), a kötelező forrásmegjelöléssel. További kész nyomvonalak, adatlap nélkül: X01 Paul Ricard, X02 Magny-Cours, X03 Estoril, X04 Szocsi, X05 Buenos Aires, X06 Jacarepaguá.
 

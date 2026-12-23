@@ -18,7 +18,7 @@
   "felulet": "sima, 2023-ban újraterített, sötétszürke aszfalt; a hosszú egyenes egy része és a parkolói csatlakozások más árnyalatúak",
   "leghosszabb_egyenes_m": 1230
  },
- "karakter": "Két pálya egyben: a lendületes, nyitott 1–8. kanyar és a két hosszú gázos szakasz közé egy szűk, lassú, falak közti autópálya-felüljárós rész ékelődik. Összetéveszthetetlen a közepén álló, négy árbócos stadion, a festett vizű álkikötő a szárazra állított jachtokkal és a türkiz–rózsaszín pasztellvilág.",
+ "karakter": "Két pálya egyben: a lendületes, nyitott 1–8. kanyar és a két hosszú gázos szakasz közé egy szűk, lassú, falak közti autópálya-felüljárós rész ékelődik. Összetéveszthetetlen a pálya által körbefogott, négy árbócos stadion, a festett vizű álkikötő a szárazra állított jachtokkal és a türkiz–rózsaszín pasztellvilág.",
  "kornyezet": {
   "taj": "Teljesen sík, elővárosi parkolóvidék egy óriási stadion körül, autópálya-csomóponttal az északkeleti sarokban",
   "eghajlat": "Trópusi, párás meleg; májusban 28–32 °C, délutáni zivatarokkal",
@@ -34,7 +34,7 @@
   ],
   "talaj": "homokos, meszes talaj vékony gyeppel, köztük nagy fakó parkolóaszfalt-felületek",
   "hatter": [
-   "a stadion a pálya közepén, szinte minden kanyarból",
+   "a stadion a pálya ölelésében, szinte minden kanyarból",
    "felüljárók és autópálya-rámpák északkeleten",
    "alacsony családi házas negyed keleten és délen",
    "Miami belvárosának halvány toronysora délkeleten, körülbelül 20 km-re"
@@ -92,10 +92,11 @@
   "A jachtok száma és a medence mérete évről évre más, a leírt darabszám becslés.",
   "A függővasutas fülkés átkelő korábbi években volt a területen, jelenlegi állapota nem ellenőrzött.",
   "2026-ban a szervezők városnegyedekre emlékeztető zónákat jelentettek be; pontos elrendezésük nem ismert.",
+  "A boxépület oldala (jobb) a stadion és a paddock helyzetéből következtetett adat.",
   "A lelátók kanyarszámozása forrásonként eltér."
  ],
  "kanyarok": [
-  {"sz": 1, "nev": "Első jobbos", "jelleg": "Közepes sebességű, kb. 110 fokos jobbos kemény fékezéssel a rajtegyenes végén; sík, a kijárat szándékosan elrontva a 2. kanyar kedvéért", "latvany": "Széles festett kifutó, mögötte magas lelátófal és pálmasor, balra a boxutca kijárata"},
+  {"sz": 1, "nev": "Első jobbos", "jelleg": "Közepes sebességű, kb. 110 fokos jobbos kemény fékezéssel a rajtegyenes végén; sík, a kijárat szándékosan elrontva a 2. kanyar kedvéért", "latvany": "Széles festett kifutó, mögötte magas lelátófal és pálmasor, jobbra a boxutca kijárata"},
   {"sz": 2, "nev": "Visszafordító balos", "jelleg": "Rövid, közepesen gyors balos azonnal a jobbos után, enyhe irányváltás", "latvany": "Alacsony betonfal türkiz csíkkal, közvetlenül mögötte vendégteraszok"},
   {"sz": 3, "nev": "Hosszú jobbos", "jelleg": "Tartott, táguló jobb ív, gyorsuló autóval", "latvany": "A stadion fehér tetőárbócai megjelennek a fal fölött"},
   {"sz": 4, "nev": "Gyors balos", "jelleg": "Nagy sebességű irányváltás balra, a pálya leggyorsabb igazi kanyarja", "latvany": "Keskeny festett kifutó és fal; a hibahatár láthatóan kicsi"},
@@ -113,7 +114,7 @@
   {"sz": 16, "nev": "Híd alatti balos", "jelleg": "Lassú, kb. 100 fokos balos, a kigyorsítás dönti el a hátsó egyenes sebességét", "latvany": "Betonpillérek, zöld útjelző táblák hátoldala, majd vakító napfény"},
   {"sz": 17, "nev": "Hátsó egyenes hajtűje", "jelleg": "A legnagyobb fékezés, 320 km/h körüliről lassú, kb. 145 fokos balosra; sík, széles bejárat", "latvany": "Kétoldali lelátók, óriáskijelző, a stadion szemből"},
   {"sz": 18, "nev": "Boxbejárati balos", "jelleg": "Közepes balos, mellette jobbra–balra tördelt boxbejárat rövid oszlopokkal", "latvany": "A boxutca fala és a célegyenes tornyai"},
-  {"sz": 19, "nev": "Utolsó jobbos", "jelleg": "Hosszú, enyhe, gyorsuló jobbos a célegyenesre", "latvany": "Boxépület bal felől, rajtportál és zászlósor"}
+  {"sz": 19, "nev": "Utolsó jobbos", "jelleg": "Hosszú, enyhe, gyorsuló jobbos a célegyenesre", "latvany": "Boxépület jobb felől, rajtportál és zászlósor"}
  ],
  "latvanypillanatok": [
   {"hol": "6–8. kanyar", "mit": "Alacsony kamera az álvíz fölött: jachtorrok között villannak el az autók, háttérben a stadion árbócai"},
@@ -125,7 +126,7 @@
   {"hol": "Zivatar után", "mit": "Gőzölgő pálya, szivárvány a fehér árbócok mögött"}
  ],
  "tetelek": [
-  {"azonosito": "N06-001", "kat": "Látványosság", "nev": "Négyárbócos stadion", "reszlet": "Hatalmas, 65 ezer fős stadion világos beton lelátógyűrűvel; négy sarkán karcsú fehér árbóc tartja kábelekkel a középen nyitott, fehér napvédő tetőt.", "hol": "a pálya közepén, minden kanyarból látszik", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N06-001", "kat": "Látványosság", "nev": "Négyárbócos stadion", "reszlet": "Hatalmas, 65 ezer fős stadion világos beton lelátógyűrűvel; négy sarkán karcsú fehér árbóc tartja kábelekkel a középen nyitott, fehér napvédő tetőt.", "hol": "a pálya patkó alakú ölelésében, a haladási irány jobb oldalán, szinte minden kanyarból látszik", "sav": "közép", "allapot": "nincs"},
   {"azonosito": "N06-002", "kat": "Épület és építmény", "nev": "Stadion spirálrámpái", "reszlet": "Csigavonalban tekeredő fehér beton gyalográmpák a stadion sarkain, vékony korláttal, a szintek között mozgó embersorral.", "hol": "a stadion négy külső sarka", "sav": "közép", "allapot": "nincs"},
   {"azonosito": "N06-003", "kat": "Látványosság", "nev": "Festett vizű álkikötő", "reszlet": "Sík medenceszerű tér fényes kék-türkiz, hullámmintás felülettel, amely víznek látszik, de száraz; széle fehér mólódeszkázat.", "hol": "6–8. kanyar belső oldala", "sav": "közeli", "allapot": "nincs"},
   {"azonosito": "N06-004", "kat": "Forgalom és egyéb jármű", "nev": "Szárazra állított jachtok", "reszlet": "Nagyjából tíz valódi, 10–25 m-es fehér motoros jacht acélbakokon, krómkorláttal, napozófedélzeten vendégekkel; a hajótest alja az álvíz síkja alatt eltűnik.", "hol": "6–8. kanyar, álkikötő", "sav": "közeli", "allapot": "nincs"},
@@ -136,14 +137,14 @@
   {"azonosito": "N06-009", "kat": "Kis tárgy", "nev": "Színes mentőtorony", "reszlet": "Kis, cölöplábas faépítmény sárga–rózsaszín–türkiz festéssel, ferde rámpával, a floridai partok mentőházainak mintájára.", "hol": "strandklub széle", "sav": "közeli", "allapot": "nincs"},
   {"azonosito": "N06-010", "kat": "Nézőtér és tömeg", "nev": "Kikötői lelátók", "reszlet": "Három egymás melletti, fémvázas átmeneti lelátó türkiz oldalponyvával, a hosszú balos teljes külső ívén.", "hol": "6–8. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
   {"azonosito": "N06-011", "kat": "Nézőtér és tömeg", "nev": "Strandoldali lelátópár", "reszlet": "Északi és déli tömbből álló, meredek csővázas lelátó, felső sorából egyszerre látszik a strandklub és a kikötő.", "hol": "4–7. kanyar között", "sav": "közép", "allapot": "nincs"},
-  {"azonosito": "N06-012", "kat": "Nézőtér és tömeg", "nev": "Rajtegyenes lelátója", "reszlet": "Hosszú, fedetlen, narancs és türkiz üléssávos lelátó közvetlenül a boxokkal szemben, hátul fehér ponyvafallal.", "hol": "célegyenes jobb oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N06-012", "kat": "Nézőtér és tömeg", "nev": "Rajtegyenes lelátója", "reszlet": "Hosszú, fedetlen, narancs és türkiz üléssávos lelátó közvetlenül a boxokkal szemben, hátul fehér ponyvafallal.", "hol": "célegyenes bal oldala, a boxokkal szemben", "sav": "közép", "allapot": "nincs"},
   {"azonosito": "N06-013", "kat": "Nézőtér és tömeg", "nev": "Első kanyari lelátó", "reszlet": "Íves, három tömbre bontott csővázas lelátó, előtte magas háló és festett aszfaltkifutó.", "hol": "1. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
   {"azonosito": "N06-014", "kat": "Nézőtér és tömeg", "nev": "Hajtűs lelátóhármas", "reszlet": "Három külön, L alakban álló lelátó, amely körbefogja a nagy fékezést; a rajtnál és előzésnél egyszerre emelkedő zászlókkal.", "hol": "17. kanyar", "sav": "közép", "allapot": "nincs"},
   {"azonosito": "N06-015", "kat": "Nézőtér és tömeg", "nev": "Íves lelátó a visszakanyarnál", "reszlet": "Közepes magasságú átmeneti lelátó, a lassú jobbost követő poligonos ívben, alul nyitott csővázzal.", "hol": "11–12. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
-  {"azonosito": "N06-016", "kat": "Box és műhely", "nev": "Háromszintes boxépület", "reszlet": "Hosszú, fehér-üveges, tartós épület garázssorral a földszinten és mélyen beugró, árnyékolt teraszokkal a felső két szinten.", "hol": "célegyenes bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N06-016", "kat": "Box és műhely", "nev": "Háromszintes boxépület", "reszlet": "Hosszú, fehér-üveges, tartós épület garázssorral a földszinten és mélyen beugró, árnyékolt teraszokkal a felső két szinten.", "hol": "célegyenes jobb oldala, a stadion felől", "sav": "közép", "allapot": "nincs"},
   {"azonosito": "N06-017", "kat": "Box és műhely", "nev": "Csapatfalu a stadiongyepen", "reszlet": "A stadion belső játékterén körben felállított ideiglenes csapatházak, köztük műgyep, padok és nagy cserepes pálmák.", "hol": "a stadion belsejében", "sav": "közép", "allapot": "nincs"},
   {"azonosito": "N06-018", "kat": "Box és műhely", "nev": "Tördelt boxbejárat", "reszlet": "Szűk bal–jobb sikán a boxutca bejáratánál, rázókő helyett rövid, hajlékony jelzőoszlopokkal.", "hol": "18. kanyar után", "sav": "közeli", "allapot": "nincs"},
-  {"azonosito": "N06-019", "kat": "Épület és építmény", "nev": "Teniszközpont pályái", "reszlet": "Kék burkolatú teniszpályák sora alacsony lelátókkal és világítóoszlopokkal, versenyhétvégén vendégkertekké alakítva.", "hol": "a stadion nyugati oldala, pályán belül", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N06-019", "kat": "Épület és építmény", "nev": "Teniszközpont pályái", "reszlet": "Kék burkolatú teniszpályák sora alacsony lelátókkal és világítóoszlopokkal, versenyhétvégén vendégkertekké alakítva.", "hol": "a stadion északnyugati oldala, a hátsó egyenes végénél", "sav": "közép", "allapot": "nincs"},
   {"azonosito": "N06-020", "kat": "Épület és építmény", "nev": "Kettős autópálya-felüljáró", "reszlet": "Két párhuzamos, széles betonhíd hengeres pillérekkel, vízfoltos aljjal, dilatációs hézagokkal; alatta hirtelen mély árnyék.", "hol": "15–16. kanyar fölött", "sav": "közép", "allapot": "nincs"},
   {"azonosito": "N06-021", "kat": "Forgalom és egyéb jármű", "nev": "Zajló autópálya-forgalom", "reszlet": "Személyautók, sárga iskolabuszok, hosszú kamionok gördülnek a verseny fölött; a betonkorlát fölött csak a felső részük látszik.", "hol": "15–16. kanyar, felüljáró", "sav": "közép", "allapot": "nincs"},
   {"azonosito": "N06-022", "kat": "Épület és építmény", "nev": "Autópálya-fel- és lehajtórámpák", "reszlet": "Kanyargó egysávos rámpák acél szalagkorláttal és tájékoztató zöld táblákkal, versenyen lezárva és hálóval takarva.", "hol": "13–16. kanyar körül", "sav": "közép", "allapot": "nincs"},

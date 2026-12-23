@@ -90,6 +90,7 @@
   "A torony magassága 251 láb, a kilátószint 230 láb; a két számot a források keverik.",
   "A 2026 októberére tervezett első kanyari kilátóterasz és a 20. kanyari étterem végleges alakja nem ismert.",
   "A kifutók csillag- és sávmintájának pontos elhelyezése fényképről ellenőrzendő.",
+  "A box (jobb) és a főlelátó (bal) oldala a központi tér helyzetéből következtetett, térképen ellenőrzendő.",
   "2026-ban a versenyzők további felújítást kértek; 2027-re elképzelhető újabb aszfaltozás."
  ],
  "kanyarok": [
@@ -112,7 +113,7 @@
   {"sz": 17, "nev": "Hosszú hármas jobbos közepe", "jelleg": "Folyamatos, nagy oldalterhelésű jobb ív", "latvany": "Vörös acélcsövek legyezője, mögötte színpad"},
   {"sz": 18, "nev": "Hosszú hármas jobbos vége", "jelleg": "Az ív lezárása teljes gázon", "latvany": "A vidámpark hullámvasútja a kanyar végén"},
   {"sz": 19, "nev": "Vak balos", "jelleg": "Közepes–gyors balos enyhén lejtő, elvesző csúcsponttal; csábító kifutó", "latvany": "Fedett lelátó, óriáskerék és játéktornyok a háttérben"},
-  {"sz": 20, "nev": "Utolsó balos", "jelleg": "Lassú, kb. 115 fokos balos a célegyenesre", "latvany": "Boxbejárat balról, a főlelátó hosszú teteje és mögötte az emelkedő"}
+  {"sz": 20, "nev": "Utolsó balos", "jelleg": "Lassú, kb. 115 fokos balos a célegyenesre", "latvany": "Boxbejárat jobbról, a főlelátó hosszú teteje és mögötte az emelkedő"}
  ],
  "latvanypillanatok": [
   {"hol": "1. kanyar", "mit": "A rajtrács aljából felfelé nézve húsz autó tör az ég felé"},
@@ -136,10 +137,10 @@
   {"azonosito": "N19-009", "kat": "Pályaszegély és berendezés", "nev": "Ragasztott kavicssáv", "reszlet": "Gyantával megkötött, sárgásszürke zúzottkő-sáv a rázókő mögött, amely nem szóródik ki a pályára.", "hol": "11. kanyar kijárata", "sav": "közeli", "allapot": "nincs"},
   {"azonosito": "N19-010", "kat": "Pályaszegély és berendezés", "nev": "Keskenyített műfűszegély", "reszlet": "Másfél méterrel befelé hozott, élénkzöld műfűcsík fehér vonal mellett, több helyen feltépett szélekkel.", "hol": "6., 13., 14. és 15. kanyar", "sav": "közeli", "allapot": "nincs"},
   {"azonosito": "N19-011", "kat": "Pályaszegély és berendezés", "nev": "Áthelyezett betonfal", "reszlet": "Friss, világos betonelemek törésszögben igazított sora, régi fal lenyomatával a gyepen.", "hol": "11–12. kanyar között", "sav": "közeli", "allapot": "nincs"},
-  {"azonosito": "N19-012", "kat": "Box és műhely", "nev": "Hosszú boxépület", "reszlet": "Háromszintes, szürke–fehér, vízszintes sávozású épület messze kinyúló lapos tetővel, két végén üvegezett vendégtermekkel.", "hol": "célegyenes bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-012", "kat": "Box és műhely", "nev": "Hosszú boxépület", "reszlet": "Háromszintes, szürke–fehér, vízszintes sávozású épület messze kinyúló lapos tetővel, két végén üvegezett vendégtermekkel.", "hol": "célegyenes jobb (külső) oldala", "sav": "közép", "allapot": "nincs"},
   {"azonosito": "N19-013", "kat": "Box és műhely", "nev": "Dombtetőre néző dobogó", "reszlet": "A boxépület középső erkélye, alatta a célban megtelő pályával; háttere egyszerű, nagy csillagos kék fal.", "hol": "célegyenes, boxépület", "sav": "közép", "allapot": "nincs"},
   {"azonosito": "N19-014", "kat": "Box és műhely", "nev": "Csapatok telepe a völgyben", "reszlet": "Fehér sátortetejű vendégházak két sora a boxépület mögötti enyhe lejtőn, aszfaltsétánnyal.", "hol": "boxépület mögött", "sav": "közép", "allapot": "nincs"},
-  {"azonosito": "N19-015", "kat": "Nézőtér és tömeg", "nev": "Fedett főlelátó", "reszlet": "Hosszú, kétszintes, acéloszlopos lelátó sötétvörös székekkel, mögötte teraszos sétánnyal és üvegezett páholysorral.", "hol": "célegyenes jobb oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-015", "kat": "Nézőtér és tömeg", "nev": "Fedett főlelátó", "reszlet": "Hosszú, kétszintes, acéloszlopos lelátó sötétvörös székekkel, mögötte teraszos sétánnyal és üvegezett páholysorral.", "hol": "célegyenes bal (belső) oldala", "sav": "közép", "allapot": "nincs"},
   {"azonosito": "N19-016", "kat": "Nézőtér és tömeg", "nev": "Dombtetői első kanyari lelátó", "reszlet": "Meredek tömb a legmagasabb ponton, tetejéről a pálya nagyobb része és távolban a város is látszik.", "hol": "1. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
   {"azonosito": "N19-017", "kat": "Nézőtér és tömeg", "nev": "Hátsó egyenes végi lelátó", "reszlet": "Széles, enyhén ívelt ezüst padsoros tömb a legnagyobb fékezőpontnál.", "hol": "12. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
   {"azonosito": "N19-018", "kat": "Nézőtér és tömeg", "nev": "Stadionrész lelátója", "reszlet": "Magas, félkörívű lelátó, szemből és oldalról is rálát a dupla balosra; nagy kivetítő áll előtte.", "hol": "15. kanyar", "sav": "közép", "allapot": "nincs"},
