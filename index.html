@@ -1683,6 +1683,7 @@ body.ref10at.tram06-hud .tbtn[data-k="left"],body.ref10at.tram06-hud .tbtn[data-
  #rh-map{left:2vw;bottom:2vw;display:grid;justify-items:start}#rh-map canvas{width:13.5vw;height:9.4vw;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
  #rh-map span{font-size:1.25em;letter-spacing:.04em}#rh-map span::before{content:"///";color:#ff5a1f;margin-right:.35em;letter-spacing:-.08em}
  #rh-g{right:1.6vw;bottom:1.2vw}#rh-g canvas{display:block;width:17vw;height:17vw}
+ #hud[data-density=cockpit] #rh-ty{right:2vw;bottom:13.6vw}
  #rh-g p{margin:-1.1em 0 0;text-align:center;font-size:1.15em;word-spacing:.12em}
  #rh-ty{right:20vw;bottom:2vw;background:rgba(14,18,22,.72);padding:.7em 1em;min-width:14em}#rh-ty b{color:#35e0a8}
  #rh-ty div{display:grid;grid-template-columns:1fr 1fr;gap:.25em 1.2em;font-size:1.2em;margin-top:.35em}
@@ -25995,8 +25996,8 @@ function photoRidges(kind){
     :kind==="nature"?["ridge-hills","ridge-rock",.20,0xfff0d8,0xffffff]
     :["ridge-hills","ridge-hills",.15,0xfff0d8,0xfff0d8];
   const t=(trackSeed(currentTrack.id)%97)/97;
-  photoRidge(b,ext+1500,(ext+1500)*h*1.12,t+.37,1.7,tb);
-  photoRidge(a,ext+1050,(ext+1050)*h,t,.9,ta);
+  photoRidge(b,ext+1500,(ext+1500)*h*1.12,t+.37,1.05,tb);
+  photoRidge(a,ext+1050,(ext+1050)*h,t,.5,ta);
 }
 
 /* Hósapka-sávok + hófoltok a terepen (csak alpen/nature):
@@ -28714,6 +28715,7 @@ function _heapCollectExtra(root,geo,mat,tex){
 /* Globalis, palyak kozott ujrahasznalt anyag/textura: keep, kulonben
    minden valtaskor dispose+ujra-upload (es canvas-shrink tonkretenne). */
 function _heapKeepGlobals(keepGeo,keepMat,keepTex){
+  if(_p0cock.rig)_p0cock.rig.traverse(o=>{if(o.geometry)keepGeo.add(o.geometry);if(o.material){keepMat.add(o.material);_heapTexOfMat(o.material,keepTex);}});
   const mats=[()=>roadMat,()=>kerbMat,()=>runoffMat,()=>apronMat,
     ()=>concreteMat,()=>darkMetalMat,()=>lightWallMat,()=>reflMat,
     ()=>_roofMat,()=>_trimMat,()=>_finMat,()=>_apexCityMat,()=>_lod2ContactMat,
@@ -30902,6 +30904,14 @@ try{buildRef11Vista();}catch(e){console.warn("ref11vm",e);} /* APEX-REF11-VISTAM
 try{p0bldSweep();}catch(e){console.warn("p0bld sweep",e);} /* APEX-P0BLD */
   clearRoadway();
 await _envYield(_gen,"pre-merge"); /* APEX-NEXT9 */
+/* A lelátók közönsége mindig a legközelebbi pályaszakasz felé nézzen, a hátfal kifelé */
+envGroup.updateMatrixWorld(true);
+envStats.turnedStands=0;
+{const w=new THREE.Vector3(),f=new THREE.Vector3();
+envGroup.traverse(o=>{if(!o.userData.crowd)return;o.getWorldPosition(w);o.getWorldDirection(f);
+  let bd=1e12,b=null;for(let k=0;k<N;k+=2){const d=(samples[k].x-w.x)**2+(samples[k].z-w.z)**2;if(d<bd){bd=d;b=samples[k];}}
+  if((b.x-w.x)*f.x+(b.z-w.z)*f.z<0){o.rotateY(Math.PI);envStats.turnedStands++;}});
+envGroup.updateMatrixWorld(true);}
 mergeStaticEnv();
 await _envYield(_gen,"post-merge"); /* APEX-NEXT9 */
 if(typeof apexMiamiDrawEnv==="function")try{apexMiamiDrawEnv();}catch(e){console.warn("miamiDraw env",e);}
@@ -37178,15 +37188,17 @@ const DEFAULT_GLB_BY_CAT={gt3:["gt3","porsche-992-gt3r"],
 const DEFAULT_GLB_BY_CAR={gt3:DEFAULT_GLB_BY_CAT.gt3,
   formula:DEFAULT_GLB_BY_CAT.f1,hyper:DEFAULT_GLB_BY_CAT.hyper};
 let _playerGLBPromise=null,_raceGateCancel=null,_raceStarting=false,_raceGateToken=0; /* APEX-P0-LOAD2-FAILSAFE */
+let _modelLoad=null; // a garázsban épp választott autó töltése
 function loadModelByCat(catKey,id){
-  if(catKey==="f1")return loadF1Model(id);
-  if(catKey==="gt3")return loadGT3Model(id);
-  return loadExtraModel(catKey,id);
+  const job=catKey==="f1"?loadF1Model(id):catKey==="gt3"?loadGT3Model(id):loadExtraModel(catKey,id);
+  _modelLoad=job;
+  return job.finally(()=>{if(_modelLoad===job)_modelLoad=null;});
 }
 function playerModelId(){
   return cfg.glb?(cfg.glb.f1id||cfg.glb.gt3id||cfg.glb.modelId):null;
 }
 async function ensurePlayerGLB(onProgress){
+  if(_modelLoad&&!_playerGLBPromise){if(onProgress)onProgress(.05,"A kiválasztott autó betöltése…");await _modelLoad;} // ne az előző autóval induljon
   if(cfg.glb)return true;
   if(cfg.builtinExplicit)return false;
   if(_playerGLBPromise)return _playerGLBPromise;
@@ -37618,7 +37630,7 @@ const _rainLines = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({
   depthWrite: false }));
 _rainLines.frustumCulled = false; _rainLines.renderOrder = 18;
 const splash27 = new Particles27(_n27(SPRAY27_TUNE.rain.splashPool), {
-  tex: spray27RingTex, grav: 0, drag: 0, grow: [0.12, 0.85], alpha: 0.4,
+  tex: spray27RingTex, grav: 0, drag: 0, grow: [0.03, 0.2], alpha: 0.3,
   color: [0.78, 0.86, 0.92] });
 splash27.points.renderOrder = 17;
 const rain = new THREE.Group();
@@ -37754,7 +37766,7 @@ function updateSpray27(dt, opts = {}) {
   spray27State.splashAcc += T.splashRate * inten * dt;
   while (spray27State.splashAcc >= 1) {
     spray27State.splashAcc -= 1;
-    const a = Math.random() * Math.PI * 2, r = 3 + Math.random() * 26;
+    const a = Math.random() * Math.PI * 2, r = 6 + Math.random() * 22;
     splash27.emit(cam.x + Math.cos(a) * r, groundY + 0.06, cam.z + Math.sin(a) * r,
       0, 0, 0, 0.38 + Math.random() * 0.25, groundY);
   }
@@ -42531,7 +42543,9 @@ const raceHud={
     return this.cs;},
   gauge(p){
     const c=$("rh-gc"),x=c.getContext("2d"),R=176,m=p.spec.drs?15:9,a0=Math.PI*.78,a1=Math.PI*2.22,an=v=>a0+(a1-a0)*v/m;
-    x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,420,420);x.translate(210,206);
+    x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,420,420);
+    if(camMode===1)return this.panel(x,p); // belül a kormány kijelzője mutatja a fordulatot
+    x.translate(210,206);
     const f="italic 800 ",F='px "Barlow Condensed","Arial Narrow",Arial';x.textAlign="center";x.textBaseline="middle";
     x.fillStyle="rgba(12,15,19,.42)";x.beginPath();x.arc(0,0,R+22,0,7);x.fill();
     const arc=(a,b,w,col)=>{x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.arc(0,0,R,a,b);x.stroke();};
@@ -42546,6 +42560,19 @@ const raceHud={
     for(const [px,val,col,t] of [[-104,Math.max(input.brake,p._autoBrake||0),"#ff3b1f","FÉK"],[104,input.gas,"#35e0a8","GÁZ"]]){
       x.fillStyle="rgba(255,255,255,.28)";x.fillRect(px-6,-34,12,84);
       x.fillStyle=col;x.fillRect(px-6,50-84*val,12,84*val);x.fillStyle="#fff";x.font=f+18+F;x.fillText(t,px,68);}},
+  panel(x,p){ // belső nézet: energia, pedálok, oldalgyorsulás
+    const f="italic 800 ",F='px "Barlow Condensed","Arial Narrow",Arial',bar=(y,v,col,t,val)=>{
+      x.fillStyle="#cfd6dc";x.font=f+24+F;x.textAlign="left";x.fillText(t,26,y);x.textAlign="right";x.fillStyle="#fff";x.fillText(val,292,y);
+      x.fillStyle="rgba(255,255,255,.2)";x.fillRect(26,y+10,266,12);x.fillStyle=col;x.fillRect(26,y+10,266*Math.min(1,Math.max(0,v)),12);};
+    x.textBaseline="alphabetic";x.fillStyle="rgba(12,15,19,.72)";x.beginPath();x.moveTo(12,170);x.lineTo(420,170);x.lineTo(420,372);x.lineTo(0,372);x.lineTo(0,182);x.fill();
+    x.fillStyle="#ff5a1f";x.fillRect(0,182,6,190);
+    bar(210,p.ers,"#35e0a8",p.spec.ers?"ENERGIA / ERS":"NITRO",Math.round(p.ers*100)+" %");
+    const b=Math.max(input.brake,p._autoBrake||0);bar(268,input.gas,"#35e0a8","GÁZ",Math.round(input.gas*100)+" %");bar(326,b,"#ff3b1f","FÉK",Math.round(b*100)+" %");
+    this.gx=(this.gx||0)*.85+.15*Math.max(-1,Math.min(1,(p.steer||0)*Math.min(1,p.kmh/140)*1.6));this.gy=(this.gy||0)*.85+.15*(b-input.gas*.5);
+    x.strokeStyle="rgba(255,255,255,.45)";x.lineWidth=2;for(const r of[46,24]){x.beginPath();x.arc(358,266,r,0,7);x.stroke();}
+    x.beginPath();x.moveTo(312,266);x.lineTo(404,266);x.moveTo(358,220);x.lineTo(358,312);x.stroke();
+    x.fillStyle="#ff5a1f";x.beginPath();x.arc(358+this.gx*40,266+this.gy*40,8,0,7);x.fill();
+    x.fillStyle="#cfd6dc";x.font=f+22+F;x.textAlign="center";x.fillText("G-ERŐ",358,346);},
   map(p){
     const c=$("rh-mc"),x=c.getContext("2d");let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
     for(const q of samples){x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);z0=Math.min(z0,q.z);z1=Math.max(z1,q.z);}
@@ -42571,7 +42598,7 @@ const raceHud={
     _hudSet("rh-n",currentTrack.name.toUpperCase()+(n?" / T"+String(n).padStart(2,"0"):""));
     _hudSet("rh-i",hu(p.fuel,1)+" L &nbsp;|&nbsp; "+(p.spec.ers?"ERS ":"NITRO ")+Math.round(p.ers*100)+" % &nbsp;|&nbsp; "+
       (p.spec.drs?"BB "+cfg.brakeBias+" %":"TC "+cfg.assist*3)+(p.damage>.2?" &nbsp;|&nbsp; SÉRÜLÉS "+Math.round(p.damage*100)+" %":""),true);
-    const ty=$("rh-ty"),show=cfg.weather==="rain"||p.wear>.6;if(ty.hidden===show)ty.hidden=!show;
+    const ty=$("rh-ty"),show=cfg.weather==="rain"||p.wear>.6||camMode===1;if(ty.hidden===show)ty.hidden=!show;
     if(show){_hudSet("rh-tn",(p.compound==="inter"?"ESŐGUMI":"SLICK GUMI")+" · KOPÁS <b>"+Math.round(p.wear*100)+" %</b>",true);
       _hudSet("rh-tt",p.tyreTemp.map((t,i)=>"<span>"+["BE","JE","BH","JH"][i]+" "+Math.round(t)+" °C</span>").join(""),true);}
     this.map(p);},
@@ -44281,173 +44308,6 @@ window.__apexVista11=function(){
   return out;};
 
 
-/* REF10-RAIN Singapore eso-cockpit reteg. Kill: ?noref10rain=1.
-   Canvas overlay (z9, HUD z10 alatt): 0 WebGL draw, 1 DOM reteg csak
-   cockpit+nedves allapotban. 3D: halo APEX tabla +1, tukor cseppfeny
-   +2 (csak nedves), dash glow-keret +1 -- mind cockpit-only.
-   Aktiv: camMode 1 es (weather rain = 1.0 intenzitas, vagy Singapore
-   ejjel nedves-look _ref10SgWet = 0.55). Formula autonal eddig
-   droplets=null volt (csak zart autoknak volt szelvedo-csepp), ez a
-   reteg visor-cseppkent minden cockpitban mukodik. */
-const _r10rOff=(()=>{try{return new URLSearchParams(location.search)
-  .get("noref10rain")==="1";}catch(e){return false;}})();
-const _r10r={cv:null,cx:null,drops:[],owner:null,sheen:[],plate:null,
-  dashFrame:null,t:0,frame:0,active:false,intensity:0,
-  reduced:(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)")
-    .matches;}catch(e){return false;}})()};
-window.__apexRef10Rain={off:_r10rOff,active:false,intensity:0,drops:0,
-  attached:false,kind:null,frames:0,errors:0};
-function _r10rWet(){
-  if(_r10rOff||typeof cfg==="undefined")return 0;
-  if(cfg.weather==="rain")return 1;
-  if(typeof _ref10SgWet==="function"&&_ref10SgWet())return .55;
-  return 0;}
-function _r10rCanvas(){
-  if(_r10r.cv)return;
-  const cv=document.createElement("canvas");
-  cv.id="ref10-rain-overlay";
-  cv.style.cssText="position:fixed;inset:0;z-index:9;pointer-events:none;"+
-    "display:none;width:100%;height:100%";
-  document.body.appendChild(cv);
-  _r10r.cv=cv;_r10r.cx=cv.getContext("2d");
-  const n=(typeof IS_MOBILE!=="undefined"&&IS_MOBILE)?55:110;
-  for(let i=0;i<n;i++)_r10r.drops.push({x:Math.random(),y:Math.random(),
-    r:.8+Math.random()*2.6,v:.02+Math.random()*.09,
-    ph:Math.random()*6.28,slide:0});
-  window.__apexRef10Rain.drops=n;}
-function _r10rTex(w,h,draw){
-  const c=document.createElement("canvas");c.width=w;c.height=h;
-  draw(c.getContext("2d"),w,h);
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
-  t.anisotropy=4;return t;}
-function _r10rAttach(){
-  const v=player&&player.visual,ck=v&&v.cockpit;
-  if(!ck||_r10r.owner===ck)return;
-  _r10r.owner=ck;_r10r.sheen=[];_r10r.plate=null;_r10r.dashFrame=null;
-  const kind=v.kind||"gt3",formula=kind==="formula";
-  window.__apexRef10Rain.kind=kind;
-  /* a) halo APEX tabla (formula): referencia-kozeppont a halo-iven,
-        a kozeposzlop felett; nedves csikok a texturaban */
-  if(formula){
-    const tex=_r10rTex(512,128,(x,w,h)=>{
-      x.fillStyle="#0a0e14";x.fillRect(0,0,w,h);
-      x.strokeStyle="rgba(120,200,235,.55)";x.lineWidth=4;
-      x.strokeRect(6,6,w-12,h-12);
-      x.fillStyle="#e8f2fa";x.font="900 76px Arial";x.textAlign="center";
-      x.fillText("A P E X",w/2,92);
-      x.strokeStyle="rgba(190,225,250,.35)";x.lineWidth=2;
-      for(let i=0;i<26;i++){const px=Math.random()*w,py=Math.random()*h*.5;
-        x.beginPath();x.moveTo(px,py);x.lineTo(px,py+14+Math.random()*30);
-        x.stroke();}});
-    const plate=new THREE.Mesh(new THREE.PlaneGeometry(.36,.09),
-      new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));
-    plate.name="ref10RainHaloPlate";
-    plate.position.set(0,1.175,-.70);plate.rotation.x=-.14;
-    ck.add(plate);_r10r.plate=plate;}
-  /* b) tukor cseppfeny: kulon lap a tukorlap elott (nev NEM apexMirror,
-        igy a mirror-RT nem veszi at), csak nedvesben lathato */
-  const dropTex=_r10rTex(256,128,(x,w,h)=>{
-    x.clearRect(0,0,w,h);
-    for(let i=0;i<130;i++){const px=Math.random()*w,py=Math.random()*h,
-      r=.8+Math.random()*3;
-      const g=x.createRadialGradient(px-r*.3,py-r*.3,.2,px,py,r);
-      g.addColorStop(0,"rgba(255,255,255,.9)");
-      g.addColorStop(.6,"rgba(180,215,240,.30)");
-      g.addColorStop(1,"rgba(180,215,240,0)");
-      x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill();}});
-  const sheenMat=new THREE.MeshBasicMaterial({map:dropTex,transparent:true,
-    opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
-  for(const sd of[-1,1]){
-    const m=new THREE.Mesh(new THREE.PlaneGeometry(.20,.12),sheenMat);
-    m.name="ref10RainMirrorSheen";
-    if(formula)m.position.set(sd*.7,.98,-.452);
-    else m.position.set(sd*1.1,.88,-.688);
-    m.rotation.y=sd*(formula?.45:.5);m.visible=false;ck.add(m);
-    _r10r.sheen.push(m);}
-  /* c) dash glow-keret a kormany-kijelzo moge (koveti a kormanyt) */
-  if(v.steerWheel){
-    const ftex=_r10rTex(256,128,(x,w,h)=>{
-      x.clearRect(0,0,w,h);
-      x.strokeStyle="rgba(55,200,224,.95)";x.lineWidth=7;
-      x.strokeRect(5,5,w-10,h-10);
-      x.fillStyle="rgba(55,200,224,.20)";x.fillRect(0,0,w,16);});
-    const fr=new THREE.Mesh(new THREE.PlaneGeometry(.285,.155),
-      new THREE.MeshBasicMaterial({map:ftex,transparent:true,opacity:.55,
-        depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));
-    fr.name="ref10RainDashFrame";fr.position.set(0,.02,.034);
-    v.steerWheel.add(fr);_r10r.dashFrame=fr;}
-  window.__apexRef10Rain.attached=true;}
-function _r10rDraw(dt,wet,kmh){
-  const cv=_r10r.cv,cx=_r10r.cx;
-  const dpr=Math.min(1,window.devicePixelRatio||1);
-  const W=Math.round(innerWidth*dpr),H=Math.round(innerHeight*dpr);
-  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
-  cx.clearRect(0,0,W,H);
-  const spd=Math.min(1,kmh/260);           /* legaramlas-faktor */
-  /* spray-kod: also sav + ket oldalso roostertail, kozep szabad */
-  const mist=wet*(.10+.30*spd);
-  let g=cx.createLinearGradient(0,H*.62,0,H);
-  g.addColorStop(0,"rgba(190,220,240,0)");
-  g.addColorStop(1,"rgba(190,220,240,"+mist.toFixed(3)+")");
-  cx.fillStyle=g;cx.fillRect(0,H*.62,W,H*.38);
-  for(const sd of[0,1]){
-    const gx=sd?W:0;
-    g=cx.createRadialGradient(gx,H,0,gx,H,W*.42);
-    g.addColorStop(0,"rgba(205,232,250,"+(mist*.8).toFixed(3)+")");
-    g.addColorStop(1,"rgba(205,232,250,0)");
-    cx.fillStyle=g;cx.fillRect(0,H*.45,W,H*.55);}
-  /* cseppek: alacsony sebessegnel lecsorognak, nagy sebessegnel a
-     legaramlas kifelé/felfelé viszi oket, a kozep tisztul */
-  const n=Math.round(_r10r.drops.length*wet);
-  for(let i=0;i<n;i++){
-    const d=_r10r.drops[i];
-    if(!_r10r.reduced){
-      d.slide+=dt*(.25+spd*1.6);
-      const out=(d.x-.5)*(0.10+spd*.55)*dt;
-      d.x+=out;
-      d.y+=dt*(d.v*(1-spd*1.7)-spd*.05)*Math.max(0,Math.sin(d.slide+d.ph));
-      if(d.y>1.02||d.y<-.02||d.x<-.02||d.x>1.02){
-        d.x=Math.random();d.y=spd>.4?Math.random():-.01;
-        d.r=.8+Math.random()*2.6;}}
-    const px=d.x*W,py=d.y*H,r=d.r*dpr*(1+spd*.4);
-    const dc=Math.hypot(d.x-.5,(d.y-.45)*1.2);
-    const a=wet*(.28+.62*Math.min(1,dc*1.9))*(1-spd*.35);
-    if(spd>.25&&!_r10r.reduced){            /* csuszasi csik */
-      cx.strokeStyle="rgba(200,228,248,"+(a*.5).toFixed(3)+")";
-      cx.lineWidth=Math.max(1,r*.7);cx.beginPath();
-      cx.moveTo(px-(d.x-.5)*46*spd*dpr,py+30*spd*dpr);
-      cx.lineTo(px,py);cx.stroke();}
-    cx.fillStyle="rgba(185,218,240,"+a.toFixed(3)+")";
-    cx.beginPath();cx.arc(px,py,r,0,7);cx.fill();
-    cx.fillStyle="rgba(255,255,255,"+Math.min(1,a*1.5).toFixed(3)+")";
-    cx.beginPath();cx.arc(px-r*.35,py-r*.35,Math.max(.6,r*.38),0,7);
-    cx.fill();}}
-function ref10RainTick(dt){
-  if(_r10rOff)return;
-  try{
-    _r10r.frame++;
-    const wet=_r10rWet();
-    const on=wet>0&&typeof camMode!=="undefined"&&camMode===1&&
-      (mode==="race"||mode==="countdown"||mode==="pit")&&!!player;
-    const S=window.__apexRef10Rain;
-    S.active=on;S.intensity=on?wet:0;
-    if(on){
-      _r10rCanvas();_r10rAttach();
-      _r10r.cv.style.display="block";
-      _r10rDraw(Math.min(dt||.016,.05),wet,player.kmh||0);
-      S.frames++;
-    }else if(_r10r.cv)_r10r.cv.style.display="none";
-    /* 3D reteg allapota: tabla mindig cockpitban (csoport kapuzza),
-       cseppfeny csak nedvesben, dash-keret nedves/ejszaka erosebb */
-    if(_r10r.owner){
-      const show=wet>0&&camMode===1;
-      for(const m of _r10r.sheen){
-        m.visible=show;
-        if(show)m.material.opacity=.85*wet;}
-      if(_r10r.dashFrame)
-        _r10r.dashFrame.material.opacity=
-          (wet>0||cfg.weather==="night")?.95:.45;}
-  }catch(e){window.__apexRef10Rain.errors++;}}
 
 function animate(){
   _rafId=0;
@@ -44566,7 +44426,6 @@ function animate(){
     :{traffic:mode==="race"?1:.35}); /* APEX-P0PERF */
   if(sgProbe2)sgProbe2.tick(dt);
   apexMirror11Tick(); /* APEX-NEXT11WALL */
-  ref10RainTick(dt); /* REF10-RAIN */
   updateReflection(perf29FrameTick()); // polished/11: mátrix minden frame, render előtt
   perf29NoteReflection();
   if(apexSSAO&&composer)apexSSAO.update(composer,camera);
