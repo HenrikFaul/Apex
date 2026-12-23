@@ -10609,23 +10609,6 @@ function monacoPolishedBudget(){
 
 function buildMonacoCinematic(){
   screenVenue="MONACO · NAPPAL";
-  const med=(seed,top,bottom)=>({skin:{top,bottom,warm:"#fff0d0",lit:.16,
-    cols:24,rows:38,darkWin:"#5d6d7c",vertical:"rgba(240,230,210,.9)"}});
-  // teraszos lakótornyok a domboldalon (világos mediterrán homlokzat)
-  placeOnTrack(hotelTower({w:44,h:58,d:22,seed:201,edge:0xe8ddc4,glow:.22,
-    sign:"VELTRA MONTE",signColor:"#ffb400",...med(201,"#c9b896","#8a7a5e")}),.10,-52);
-  placeOnTrack(hotelTower({w:38,h:72,d:20,seed:213,edge:0xf2ecdc,glow:.22,
-    ...med(213,"#d8c8a8","#9a8a6e")}),.18,-58);
-  placeOnTrack(hotelTower({w:48,h:46,d:24,seed:225,podium:true,edge:0xc8102e,glow:.25,
-    sign:"APEX HARBOUR",signColor:"#ff5a3c",...med(225,"#e0d0b0","#a89474")}),.30,54);
-  placeOnTrack(hotelTower({w:40,h:64,d:21,seed:237,edge:0xe8ddc4,glow:.22,
-    ...med(237,"#c4b090","#86765c")}),.52,-56);
-  placeOnTrack(hotelTower({w:52,h:52,d:24,seed:249,podium:true,edge:0x37c8e0,glow:.25,
-    sign:"LAGUNA",signColor:"#37c8e0",...med(249,"#d4c2a2","#948264")}),.72,56);
-  placeOnTrack(hotelTower({w:36,h:80,d:20,seed:261,edge:0xf2ecdc,glow:.22,
-    ...med(261,"#ccba9c","#8e7e64")}),.97,-60);
-  placeOnTrack(hotelTower({w:46,h:50,d:23,seed:273,edge:0xe8ddc4,glow:.22,
-    sign:"NORDWALD",signColor:"#ffd23c",...med(273,"#dccaae","#9c8a6c")}),.94,54);
   // sziklaoldalak az alagút és a hajszálkanyar körül
   placeOnTrack(rockCliff(120,44,301),.62,-88);
   placeOnTrack(rockCliff(100,38,313),.38,-90);
@@ -20052,7 +20035,10 @@ function buildCityEnv(def,kind){
   for(let i=0;i<N;i+=6)for(const sgn of[-1,1]){
     lampList.push({x:samples[i].x+sides[i].x*sgn*(ROAD_W/2+2.6),y:samples[i].y,
       z:samples[i].z+sides[i].z*sgn*(ROAD_W/2+2.6),rot:Math.atan2(-sides[i].x*sgn,-sides[i].z*sgn),idx:i});}
-  if(duna)envStats.dunaLamps=lampList.map(t=>local(t,0,-(p0id(def).wall-1.4))).map((p,i)=>({x:p.x,y:lampList[i].y,z:p.z,rot:lampList[i].rot})).filter(p=>p.x<duna.edge-2);
+  if(duna)envStats.dunaLamps=lampList.map(t=>local(t,0,-(p0id(def).wall-1.4))).map((p,i)=>({x:p.x,y:lampList[i].y,z:p.z,rot:lampList[i].rot})).filter((p,i)=>i%4<2&&p.x<duna.edge-2);
+  else if((look().street||{}).block==="pal"){ // öntöttvas kandeláber kőtalapzaton
+    const l=lampList.map(t=>{const p=local(t,0,-(p0id(def).wall-1.4));return{x:p.x,y:t.y-.08,z:p.z,rot:t.rot,idx:t.idx};}).filter((p,i)=>i%4<2&&trackDist(p.x,p.z)[0]>ROAD_W/2+p0id(def).wall+.6);
+    putCells(l,q=>modelMesh("kotalapzat",q),330);putCells(l.map(p=>({...p,y:p.y+1.36})),q=>modelMesh("kandelaber",q,{kozel:4,tav:38}),330);envGroup.add(haloPoints(l.map(p=>({x:p.x,y:p.y+6.4,z:p.z,s:6.5,c:[1,.70,.36]}))));}
   else{putProps("lampaoszlop",lampList);streetLamps.push(...lampList);}
   envStats.lamps=lampList.length;
   // pálmafák
@@ -26757,7 +26743,8 @@ function _heapPart(part){
 const _heapEvicted=new Set();
 function _heapTry(f){try{return f();}catch(e){return undefined;}}
 function _heapTexOfMat(m,tex){
-  for(const k in m){const v=m[k];if(v&&v.isTexture){tex.add(v);
+  // a renderelt környezetkép közös: a gazdája üríti, nem a pálya- vagy autótakarító
+  for(const k in m){const v=m[k];if(v&&v.isTexture&&!v.isRenderTargetTexture){tex.add(v);
     const u=v.userData||{};
     for(const ak of["bump","emissive","rough"])
       if(u[ak]&&u[ak].isTexture)tex.add(u[ak]);}}
@@ -26816,6 +26803,7 @@ function _heapShrinkTex(t){
   /* Canvas backing felszabaditasa: texture.dispose() csak GPU-t torol,
      a canvas JS heapben marad, amig referencia tartja. Csak nem-keep,
      mar dispose-olt texturara hivjuk. */
+  if(t&&t.isRenderTargetTexture)return;
   try{const im=t&&t.image;
     if(im&&typeof HTMLCanvasElement!=="undefined"&&im instanceof HTMLCanvasElement){
       im.width=0;im.height=0;}
@@ -26936,7 +26924,7 @@ function disposeEnvGroupP0(oldGroup){ /* P0: referencia-szamolt dispose palyaval
       if(o.geometry)geo.add(o.geometry);
       const ms=Array.isArray(o.material)?o.material:(o.material?[o.material]:[]);
       for(const m of ms){mat.add(m);
-        for(const k in m){const v=m[k];if(v&&v.isTexture){tex.add(v);
+        for(const k in m){const v=m[k];if(v&&v.isTexture&&!v.isRenderTargetTexture){tex.add(v);
           /* p0-texture: facade-aux (bump/emissive/rough) csak userData-ban
              él, anyagmezőként nem látszik — enélkül szivárogna. */
           const u=v.userData||{};
@@ -27599,10 +27587,33 @@ let duna=null;
 /* A pályán használt saját modellek (assets/props/uj) */
 function trackModels(){
   const L=look(),T=L.street,n=["torony_lod1","emblema_aries_lod1"];
-  if(T)n.push("apexgt_lod1","kupe_lod1","veltra_lod1");if(T&&T.block==="pal"||L.duna)n.push("palota_a_lod1","palota_b_lod1","palota_c_lod1");
+  n.push("zaszlo_toll_lod1","zaszlo_toll","kordon_lod1","kordon","terelokup_lod1");
+  if(L.kerti)n.push("platan_a_lod1","platan_b_lod1","platan_a","platan_b");if(!T&&!L.nincsIpar)n.push("teglaraktar_lod1","csarnok_lod1","kemeny_lod1","viztorony_lod1","kontener_40_lod1","kontener_40_b_lod1","daru_lod1");
+  if(T)n.push("apexgt_lod1","kupe_lod1","veltra_lod1");if(T&&T.block==="pal"||L.duna)n.push("kandelaber_lod1","kandelaber","kotalapzat_lod1","palota_a_lod1","palota_b_lod1","palota_c_lod1");
   if(L.platan)n.push("platan_a_lod1","platan_b_lod1","platan_a","platan_b");
   if(L.duna)n.push("kupolas_palota_lod1","fuggohid_lod1","kandelaber_lod1","korlat_lod1","kotalapzat_lod1","kandelaber","korlat");
   return n;
+}
+/* A tulaj modelljei minden pályán: tollzászlók a rajtnál és a kanyarkijáratoknál, kordonok, bóják; a természeti pályákon
+   valódi 3D-fák az első sorban, és egy-egy ipari udvar (téglaraktár, kémény, csarnok, víztorony, konténerek) a háttérben */
+function buildSajat(stands,zones){
+  const L=look(),r=rng(trackSeed(currentTrack.id)^0x5a7a),W=ROAD_W/2+p0id(currentTrack).wall,st=envStats.sajat={};
+  const ok=(p,R)=>trackDist(p.x,p.z)[0]>W+R&&(!envSea||seaDist(p.x,p.z)<-R-4)&&!(duna&&p.x>duna.edge-R)&&offStreet(p,R+7)&&(zones||[]).every(z=>Math.hypot(p.x-z.x,p.z-z.z)>z.r+R*.6)&&(stands||[]).every(z=>Math.hypot(p.x-z.x,p.z-z.z)>z.w/2+R+7);
+  const boxes=(s,sgn)=>{const q=s>trackLen/2?s-trackLen:s;return q>-118&&q<150&&(sgn>0||q<44);};
+  const put=(n,l,o,range)=>{if(!l.length)return;st[n]=l.length;putCells(l,q=>modelMesh(n,q,o),range);};
+  const fl=[],ko=[],bo=[];
+  for(const sgn of[-1,1])for(let s=-60;s<170;s+=11){const p=sideSpot(s,sgn,W+1.7);if(ok(p,1.1))fl.push({...p,rot:p.rot+Math.PI/2});}
+  for(let i=6;i<N;i++)if(curv[i]<.004&&curv[(i-6+N)%N]>=.004){const sgn=signedCurv[(i-8+N)%N]>0?1:-1;for(let k=0;k<4;k++){const p=sideSpot(i*segLen+k*8,sgn,W+1.7);if(ok(p,1.1))fl.push({...p,rot:p.rot+Math.PI/2});}}
+  for(let i=0;i<14;i++){const s=(i+.5)/14*trackLen,sgn=i%2?1:-1;for(let k=0;k<4;k++){const p=sideSpot(s+4+k*2.55,sgn,W+2.2);if(ok(p,1.4))ko.push({...p,rot:p.rot+Math.PI/2});}for(let k=0;k<3;k++){const p=sideSpot(s-4-k*1.1,sgn,W+1.5+k*.3);if(ok(p,.8))bo.push(p);}}
+  put("zaszlo_toll",fl.slice(0,110),{kozel:4,tav:30},200);put("kordon",ko,{kozel:4,tav:24},170);put("terelokup",bo,{},110);
+  if(L.kerti){const A=[],B=[];for(const sgn of[-1,1])for(let s=0;s<trackLen;s+=9+r()*13){if(boxes(s,sgn)||Math.sin(s*.011+sgn*2)+r()*1.1<.1)continue;const p=sideSpot(s,sgn,W+6.5+r()*9);if(!ok(p,5.6))continue;p.y=groundY(p.x,p.z,...trackDist(p.x,p.z))-.12;p.rot=r()*6.28;p.s=.72+r()*.42;(r()<.5?A:B).push(p);}
+    put("platan_a",A.slice(0,90),{kozel:3,tav:44},340);put("platan_b",B.slice(0,90),{kozel:3,tav:44},340);}
+  if(!L.street&&!L.nincsIpar){const at=(n,o,dx,dz,rot,s=1)=>{const q=local(o,dx,dz);return{x:q.x,y:groundY(q.x,q.z,...trackDist(q.x,q.z))-.3,z:q.z,rot:o.rot-Math.PI/2+rot,s};};
+    let n=0;for(let t=0;t<60&&n<2;t++){const s=(.16+n*.44+t*.013)%1*trackLen,o=sideSpot(s,t%2?1:-1,W+44+r()*26);if(boxes(s,1)||!ok(o,40))continue;n++;
+      if(n===1){put("teglaraktar",[at(0,o,0,0,0)],{},900);put("kemeny",[at(0,o,24,-16,0)],{},1500);}
+      else{put("csarnok",[at(0,o,0,-8,0)],{},900);put("viztorony",[at(0,o,-34,-6,0)],{},1100);if(L.coast)put("daru",[at(0,o,40,-14,.6)],{},1300);}
+      const k=[[],[]];for(let i=0;i<9;i++){const c=at(0,o,(n===1?-26:28)+(i%3)*2.7,-2,0);c.rot+=0;c.y+=(i/3|0)*2.59;k[(i*7+n)%2].push(c);}
+      k.forEach((l,i)=>{if(l.length)putCells(l,q=>modelMesh(i?"kontener_40_b":"kontener_40",q),500);});st["udvar"+n]=[Math.round(o.x),Math.round(o.z),+(s/trackLen).toFixed(3)];}}
 }
 /* Lista cellákra bontva: ami messze van, azt nem rajzoljuk */
 function putCells(l,make,range){const m=new Map();for(const t of l){const k=Math.floor(t.x/170)+","+Math.floor(t.z/170);if(!m.has(k))m.set(k,[]);m.get(k).push(t);}for(const q of m.values())rangedAdd(make(q),range);}
@@ -27640,7 +27651,7 @@ function palmCards(spots,name){
   const P=look().palm,r=rng(trackSeed(currentTrack.id)^spots.length);
   const L=spots.map(t=>{const v=P[Math.floor(r()*P.length)],h=TREE_H[v]*(t.s||1)*.82;return{x:t.x,y:t.y-.1,z:t.z,v,h,w:h*TREE_ASPECT[v],c:TREE_LIGHT(r)};});
   if(look().platan&&!name){ // valódi térfák az út mellett: közel részletes, messzebb egyszerűbb modell
-    for(const k of["a","b"])putCells(L.filter((t,i)=>i%2===(k==="a"?0:1)).map(t=>({x:t.x,y:t.y,z:t.z,rot:t.x*7%6.28,s:.85+(t.z*3%1+1)%1*.3})),l=>modelMesh("platan_"+k,l,{kozel:3,tav:42}),460);return;}
+    for(const k of["a","b"])putCells(L.filter((t,i)=>i%2===(k==="a"?0:1)).map(t=>({x:t.x,y:t.y,z:t.z,rot:t.x*7%6.28,s:.85+(t.z*3%1+1)%1*.3})),l=>modelMesh("platan_"+k,l,{kozel:3,tav:42}),340);return;}
   treeInst(L,name||"palmCards");if(look().fairy)envGroup.add(fairyLights(L.filter(t=>t.v>=8&&t.v<=10).map(t=>({x:t.x,y:t.y,z:t.z,h:t.h*.6}))));
 }
 /* A pálya széle -> világ; a yaw a pálya felé néző irány */
@@ -28342,8 +28353,7 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
       post.position.copy(bd.position);post.position.y=sm.pos.y+.55;envGroup.add(post);
     });
   });
-  // Pályabírói posztok narancs tetővel
-  putProps("biroi",Array.from({length:14},(_,i)=>({...sideSpot((i+.5)/14*trackLen,i%2?1:-1,ROAD_W/2+Math.max(5.6,p0id(def).wall+2.6)),c:look().trim[0]})));
+  buildSajat(standPlan,clearZones);
   // Lelátó a célegyenesnél (polished60/07: zárt hátoldal, animált tömeg)
   const st=sampleAt(-46);
   const stand=grandstandCine({w:look().main,seed:1234});

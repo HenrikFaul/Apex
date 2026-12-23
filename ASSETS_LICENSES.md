@@ -192,7 +192,8 @@ A játék Kreditek képernyője modellenként mutatja a szerzőt és licencet.
 - `assets/team/rajt.webp`: MakeHuman alaptestről, ruhákról és hajakról készült kép, a nézőkkel azonos feltételekkel (lásd fent). Nem valódi személyek.
 
 ## Kármentés 7 – kirakatok, szállodák, paloták (2026-12-23)
-- `assets/team/shops.webp`, `deco*.webp`, `pal*.webp`, `duna*.webp`: saját jelenetek és renderek (`scripts/props/shops.py`, `deco.py`, `palota.py`, `duna.py`).
+- `assets/team/shops.webp`, `deco*.webp`, `pal*.webp`: saját jelenetek és renderek (`scripts/props/shops.py`, `deco.py`, `palota.py`).
   A bútorok, növények és felületképek a Poly Haven gyűjteményéből valók (CC0, polyhaven.com), pontos nevük a szkriptekben;
   az emberek a MakeHuman alaptestéről és ruháiról készültek, a nézőkkel azonos feltételekkel (lásd fent). A cégnevek kitaláltak.
+- `assets/props/uj/*.glb`: a projekt tulajdonosának saját modelljei (Henris-torony és embléma, paloták, kupolás palota, függőhíd, kandeláber, korlát, platánok, autók, ipari épületek, zászló, kordon, bója) a `claude/web-modellek` átadó ágról; az ág leírása szerint a tulajdonos engedélyezte a nyilvános játékban való használatot, szerzőt feltüntetni nem kell.
 - Tűzijáték, lézerek, palánkok (`lib/show.js`): saját kód, kép nélkül.

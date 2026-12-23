@@ -1,9 +1,17 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
-## Kármentés 7 (folyamatban)
-- Kirakatok: 12 új üzletbelső valódi (CC0) bútormodellekkel és emberekkel a játékdobozszerű rajzok helyett; parkoló autók és járókelők a járdán.
-- Városi pályák: nyomtatott vagy LED-es palánk a csupasz szalagkorlát helyett, végig drótháló; tűzijáték és lézerek az egész pálya fölött.
-- Hibajavítás: a vizes út tükröződésének kódja egy hiányzó szorzásjel miatt a 3. kör óta el sem indult. Most működik, hosszú függőleges fénycsíkokkal.
+## 2026-12-23 — Kármentés 7: a tulaj saját modelljei, Budapest, élő városok
+- Új pálya: Budapest, Duna-part. Paloták, kandeláberek, díszkorlát, őszi platánok, a túlparton kupolás palota és függőhíd, a házsor fölött a Henris-torony.
+- A közös modellcsomag (`claude/web-modellek`) beépítve (`lib/modell.js`, `assets/props/uj`): új Henris-torony minden pályán; paloták és kandeláberek Monacóban, Bakuban;
+  valódi 3D-fák, téglaraktár, kémény, víztorony, konténerek a természeti pályákon; tollzászlók, kordonok, bóják mindenhol; a parkoló autók közelről az új autómodellek.
+- Hibajavítás: a távoli épületeket a gyorsítás egyszínű szürke dobozra cserélte, a nevezetességeket elrejtette. A magas épületek most végig láthatók.
+- Hibajavítás: a vizes út tükröződésének kódja egy hiányzó szorzásjel miatt a 3. kör óta el sem indult. Most működik.
+- Hibajavítás: a fák egyedi színe sosem jutott el a képernyőre.
+- Hibajavítás: 3-4 pályaváltás után a játék leállhatott, mert a memóriatakarító a közös tükröződés-képet is kiürítette.
+- Miami: rózsaszín naplemente, art deco szállodasor. Kirakatok: 12 berendezett üzletbelső emberekkel.
+- Városi pályák: nyomtatott vagy LED-es palánk, tűzijáték, lézerek, fényfüzéres pálmák, parkoló autók, járókelők.
+- Törölve: régi Henris-torony kódja, szürke monacói toronyházak, narancssárga pályabírói bódék, a szállodák elé lógó reklámtáblák a palánkos városokban.
+- Mérések és hiányok: `docs/KARMENTES_7.md`.
 
 ## 2026-12-23 — Kármentés 6: csapatautó, éjszakai városok, naplemente, hó
 - A saját csapat autója: fekete-piros festés a kosos logóval (`lib/livery.js`); az egyetlen anyagból álló modellek eredeti festése marad.
