@@ -6670,15 +6670,7 @@ function buildDesertHighway(def){
   const col=new THREE.Color();
   desertSandMesh(def);
   /* távoli hegyvonulatok (kékesszürke pára a daylight-hookban) */
-  ridgeMats.length=0;
-  let maxExt=0;
-  for(let k=0;k<N;k+=8){
-    const dx=samples[k].x-envCenter.x,dz=samples[k].z-envCenter.z;
-    maxExt=Math.max(maxExt,Math.hypot(dx,dz));
-  }
-  ridgeRing2(maxExt+1450,120,150,3.7,{snowAmt:0,warm:false,rock:0x7d7468});
-  ridgeRing2(maxExt+1000,74,96,6.1,{snowAmt:0,warm:false,rock:0x8a6f56});
-  ridgeRing2(maxExt+640,42,58,9.3,{snowAmt:0,warm:true,rock:0x96755a});
+  photoRidges("desert");
 
   /* közeli sziklafalak mindkét oldalt, hézagokkal (kilátás-völgyek) */
   const cliffRanges=[[-1,.015,.30],[-1,.38,.63],[-1,.70,.975],
@@ -21645,10 +21637,7 @@ function buildCityEnv(def,kind){
       for(let i=0;i<=2;i++){x.beginPath();x.moveTo(i*w/2+3,0);x.lineTo(i*w/2+3,h);x.stroke();}}
   },180,180,false,"terrain");
   if(desert){envGroup.add(desertGroundMesh(def));
-    ridgeMats.length=0;let maxExt=0;
-    for(let k=0;k<N;k+=8){const dx=samples[k].x-envCenter.x,dz=samples[k].z-envCenter.z;maxExt=Math.max(maxExt,Math.hypot(dx,dz));}
-    ridgeRing2(maxExt+1500,95,120,3.1,{snowAmt:0,warm:true,rock:0x8a6242});
-    ridgeRing2(maxExt+1050,52,66,6.4,{snowAmt:0,warm:true,rock:0x7a5638});
+    photoRidges("desert");
   } else {
   /* tri4x/03: városi/sivatagi talaj 1x1 (2 tri!) -> 128x128 seg
      (32 768 tri, 20,3 m cella): pályától távol enyhe domborzat +
@@ -25970,54 +25959,44 @@ function natureRockTex(seed,warm){
    kisebb sugarat ad (lásd patch-nature.md Hunk B). */
 /* Hegylánc: többrétegű gerinczajból formált domborzat a látóhatáron (a korábbi sávos
    gyűrűk piramissornak látszottak). A szín magasságból, meredekségből és zajból jön. */
-function mountainRange(radius,baseH,varH,seed,o){
-  const seg=o.seg||(cfg.quality==="low"?420:560),rows=15;
-  const r=rng(seed*1000|0),P=new Uint8Array(512);
-  for(let i=0;i<256;i++)P[i]=P[i+256]=r()*256;
-  const vn=(x,y,wrap)=>{const xi=Math.floor(x),yi=Math.floor(y),u=x-xi,v=y-yi,
-      a=u*u*(3-2*u),b=v*v*(3-2*v),h=(i,j)=>P[(P[((i%wrap)+wrap)%wrap&255]+j)&255]/255;
-    return (h(xi,yi)*(1-a)+h(xi+1,yi)*a)*(1-b)+(h(xi,yi+1)*(1-a)+h(xi+1,yi+1)*a)*b;};
-  const ridged=(x,y,w)=>{let sum=0,amp=.5,f=1,prev=1;
-    for(let k=0;k<5;k++){const n=1-Math.abs(2*vn(x*f,y*f+k*17,w*f)-1);const m=n*n*prev;sum+=m*amp;prev=.35+.65*n;amp*=.52;f*=2;}
-    return sum;};
-  const W=Math.round(radius/170),pos=[],idx=[],base=[];
-  for(let i=0;i<=seg;i++){const a=i/seg*Math.PI*2,u=i/seg*W;
-    const mass=.55+.75*vn(u*.5+3,1.7,Math.max(2,Math.round(W*.5)));      /* nagy tömbök: hegycsoport, nyereg */
-    for(let j=0;j<rows;j++){const t=j/(rows-1);
-      const jit=(vn(u*4,j*.9+9,W*4)-.5)*radius*.02;
-      const rad=radius+(1-t)*radius*.24+jit;
-      const n=ridged(u,t*2.1+seed,W);
-      const slope=Math.pow(t,1.15);
-      const y=-26+(baseH*.55+26)*slope+varH*1.55*mass*n*(.12+.88*slope);
-      pos.push(envCenter.x+Math.cos(a)*rad,y,envCenter.z+Math.sin(a)*rad);base.push(n);
-      if(i<seg&&j<rows-1){const q=i*rows+j,q2=q+rows;idx.push(q,q2,q+1,q+1,q2,q2+1);}}}
-  const g=new THREE.BufferGeometry();
-  g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
-  const N3=g.attributes.normal,col=[],c=new THREE.Color(),rock=new THREE.Color(o.rock),dark=rock.clone().multiplyScalar(.55),
-    snow=new THREE.Color(0xeef4fa),low=new THREE.Color(o.foot??0x3f5a3c),top=baseH*.55+varH*.8;
-  for(let i=0;i<N3.count;i++){const y=pos[i*3+1],flat=Math.abs(N3.getY(i)),h=y/top,n=base[i];
-    c.copy(dark).lerp(rock,Math.min(1,.25+n*1.1));
-    c.lerp(low,(1-THREE.MathUtils.smoothstep(h+n*.15,.12,.42))*.85);
-    c.lerp(snow,o.snowAmt*THREE.MathUtils.smoothstep(h+(n-.4)*.35,o.snowLine,o.snowLine+.22)*THREE.MathUtils.smoothstep(flat,.22,.5));
-    col.push(c.r,c.g,c.b);}
-  g.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
-  const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96,metalness:0,side:THREE.DoubleSide,fog:true,envMapIntensity:.3});
-  mat.onBeforeCompile=sh=>{sh.uniforms.uRock={value:rockTex};
-    sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nvarying vec3 vRk;varying vec3 vRn;").replace("#include <begin_vertex>","#include <begin_vertex>\nvRk=position;vRn=normal;");
-    sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying vec3 vRk;varying vec3 vRn;uniform sampler2D uRock;")
-      .replace("#include <color_fragment>",`#include <color_fragment>
-{vec3 an=abs(vRn);vec2 q=an.x>an.z?vRk.zy:vRk.xy;
- vec3 rk=mix(texture2D(uRock,q*.0045).rgb,texture2D(uRock,q*.019).rgb,.45);
- float snowy=smoothstep(.45,.75,min(vColor.r,vColor.b));
- diffuseColor.rgb*=mix(clamp(rk*vec3(7.4,8.6,12.5),.25,2.2),vec3(1.),snowy*.82);}`);};
-  mat.customProgramCacheKey=()=>"ridgeRock";
+/* Fotózott hegylánc a láthatáron: körbefutó sáv, távolsági párával */
+const ridgeTex={};
+function ridgeMap(name){
+  if(!ridgeTex[name]){const c=document.createElement("canvas");c.width=c.height=2;
+    const t=ridgeTex[name]=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.anisotropy=4;
+    photoLoad(name,im=>{const k=IS_MOBILE?.5:1;const n=document.createElement("canvas");n.width=im.width*k;n.height=im.height*k;
+      n.getContext("2d").drawImage(im,0,0,n.width,n.height);t.dispose();t.image=n;t.needsUpdate=true;});}
+  return ridgeTex[name];}
+function photoRidge(name,radius,height,turn,haze,tint){
+  const seg=96,pos=[],uv=[],idx=[];
+  for(let i=0;i<=seg;i++){const a=i/seg*Math.PI*2,x=envCenter.x+Math.cos(a)*radius,z=envCenter.z+Math.sin(a)*radius;
+    pos.push(x,-40,z,x,-6,z,x,height,z);uv.push(i/seg+turn,.004,i/seg+turn,.004,i/seg+turn,.998);
+    if(i<seg){const q=i*3;idx.push(q,q+3,q+1,q+1,q+3,q+4,q+1,q+4,q+2,q+2,q+4,q+5);}}
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);
+  const mat=new THREE.MeshBasicMaterial({map:ridgeMap(name),alphaTest:.5,side:THREE.DoubleSide,fog:true});
+  const uT={value:new THREE.Color(tint)},uH={value:haze};
+  mat.onBeforeCompile=sh=>{sh.uniforms.uTint=uT;sh.uniforms.uHaze=uH;
+    sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nuniform vec3 uTint;uniform float uHaze;")
+      .replace("#include <map_fragment>","#include <map_fragment>\ndiffuseColor.rgb*=uTint;")
+      .replace("#include <fog_fragment>",`#ifdef USE_FOG
+float hz=clamp(fogDensity*430.*uHaze*mix(1.55,.75,smoothstep(0.,.6,vMapUv.y)),0.,.88);
+gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,hz);
+#endif`);};
+  mat.customProgramCacheKey=()=>"photoRidge";
   ridgeMats.push(mat);
   const m=new THREE.Mesh(g,mat);m.name="ridge";m.frustumCulled=false;envGroup.add(m);return m;
 }
-function ridgeRing2(radius,baseH,varH,seed,opts){
-  opts=opts||{};
-  return mountainRange(radius,baseH,varH,seed,{rock:opts.rock??0x8a7a66,snowLine:opts.snowLine??.62,
-    snowAmt:opts.snowAmt??1,foot:opts.warm?0x8a6a48:0x4a6040});
+function photoRidges(kind){
+  ridgeMats.length=0;let ext=0;
+  for(let k=0;k<N;k+=8)ext=Math.max(ext,Math.hypot(samples[k].x-envCenter.x,samples[k].z-envCenter.z));
+  const [a,b,h,ta,tb]=kind==="desert"?["ridge-desert","ridge-desert",.27,0xffffff,0xffffff]
+    :kind==="alpen"?["ridge-alps","ridge-rock",.34,0xfff6ea,0xffffff]
+    :kind==="nature"?["ridge-hills","ridge-rock",.20,0xfff0d8,0xffffff]
+    :["ridge-hills","ridge-hills",.15,0xfff0d8,0xfff0d8];
+  const t=(trackSeed(currentTrack.id)%97)/97;
+  photoRidge(b,ext+1500,(ext+1500)*h*1.12,t+.37,1.7,tb);
+  photoRidge(a,ext+1050,(ext+1050)*h,t,.9,ta);
 }
 
 /* Hósapka-sávok + hófoltok a terepen (csak alpen/nature):
@@ -27304,9 +27283,6 @@ function updateSnowMarkers() {
    4) TÁJÉPÍTÉS — buildEnvironment() végén hívandó (hunk 5),
    mergeStaticEnv() ELÉ, csak snow + természeti pályán.
    ------------------------------------------------------------------ */
-function snowRidgeRing(radius, baseH, varH, seed, snowLine, seg) {
-  return mountainRange(radius, baseH, varH, seed, { rock: 0x66727e, snowLine, snowAmt: 1, foot: 0x24493a });
-}
 
 function buildSnowPolished(kind) {
   if (kind !== "alpen" && kind !== "nature" && kind !== "park") return null;
@@ -27317,16 +27293,6 @@ function buildSnowPolished(kind) {
                   ridgeRings: 0, snowRibbons: 0, laneRibbons: 0 };
 
   /* --- közeli havas gerinc (a meglévő távoli gyűrűk elé) --- */
-  let maxExt = 0;
-  for (let k = 0; k < N; k += 8) {
-    const dx = samples[k].x - envCenter.x, dz = samples[k].z - envCenter.z;
-    maxExt = Math.max(maxExt, Math.hypot(dx, dz));
-  }
-  T.ridge.forEach((rg, i) => {
-    snowRidgeRing(maxExt + rg.extra, rg.baseH, rg.varH, 3.1 + i * 2.7,
-      rg.snowLine, rg.seg);
-    stats.ridgeRings++;
-  });
 
   /* --- terep hófehérre keverése (vertex-szín, építéskor egyszer) --- */
   envGroup.traverse(o => { /* REF10-AT snow ground */
@@ -28754,7 +28720,7 @@ function _heapKeepGlobals(keepGeo,keepMat,keepTex){
     ()=>treeMat,()=>skidMat];
   for(const f of mats){const m=_heapTry(f);
     if(m&&m.isMaterial){keepMat.add(m);_heapTexOfMat(m,keepTex);}}
-  const texs=[()=>steelTex,()=>treeAtlas,()=>rockTex,()=>_apexRoomAtlas,()=>_apexFacadeAtlas,()=>leafTex,
+  const texs=[()=>steelTex,()=>treeAtlas,()=>rockTex,...Object.values(ridgeTex).map(t=>()=>t),()=>_apexRoomAtlas,()=>_apexFacadeAtlas,()=>leafTex,
     ()=>needleTex,()=>blossomTex,()=>hedgeTex,()=>leafCardTex,
     ()=>needleCardTex,()=>tuftTex,()=>checkerTex,()=>tireWallTex,
     ()=>carbonTex,()=>grilleTex,()=>treeShadowTex,()=>shadowTex,()=>glowTex,
@@ -30207,18 +30173,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
   ridgeMats.push(mat);
   const m=new THREE.Mesh(g,mat);m.name="ridge";envGroup.add(m);return m;
 }
-{
-  let maxExt=0;
-  for(let k=0;k<N;k+=8){
-    const dx=samples[k].x-envCenter.x,dz=samples[k].z-envCenter.z;
-    maxExt=Math.max(maxExt,Math.hypot(dx,dz));
-  }
-  const snowAmt=kind==="alpen"?1:kind==="nature"?.55:.25;
-  const tall=kind==="alpen"?1.9:kind==="nature"?1.35:1;
-  ridgeRing2(maxExt+1750,150*tall,170*tall,1.7,{snowLine:.58,snowAmt:snowAmt,rock:0x7d7468});
-  ridgeRing2(maxExt+1350,105*tall,125*tall,4.2,{snowLine:.62,snowAmt:snowAmt,rock:0x6f6a5c});
-  ridgeRing2(maxExt+950,58*tall,72*tall,8.9,{snowLine:kind==="alpen"?.6:.70,snowAmt:snowAmt*.7,rock:0x5f7057});
-}
+photoRidges(kind);
 
   }else if(def.id==="desert-highway"){
     buildDesertHighway(def); // polished60/22
