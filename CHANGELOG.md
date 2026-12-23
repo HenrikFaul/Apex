@@ -1,5 +1,15 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-23 — Kármentés 6: csapatautó, éjszakai városok, naplemente, hó
+- A saját csapat autója: fekete-piros festés a kosos logóval (`lib/livery.js`); az egyetlen anyagból álló modellek eredeti festése marad.
+- Rajttáblás csapattagok a rajtnál, kosos táblával; a rajt után hátralépnek és eltűnnek.
+- Éjszakai városok: kivilágított üzletsor, neontáblák, lámpaudvarok, fénytócsák (`lib/street.js`), valódi tükröződés a vizes úton.
+- Nagy látványelemek: Neon City robotsárkányai, Qiddiya fénygyűrűi, sziklafala, hullámvasútja és stadionja, Szingapúr szuperfái.
+- Suzuka: naplemente, cseresznyefasor, hulló szirmok. Alacsony napállásnál a nap a rajtegyenes végén áll.
+- Havas idő: behavazott fák, talaj és kellékek. Tisztább, csíkos rázókövek.
+- Törölve: hamis festett fénycsíkok, kemény szélű fénykorongok, régi kirakatok, táblák és sziklák.
+- Mérések és hiányok: `docs/KARMENTES_6.md`.
+
 ## 2026-12-23 — Kármentés 5: valódi modellek, 31 különböző pálya
 - Új, saját készítésű modellek a dobozok helyett: nézők, lelátók, boxépületek, tornyok, sátrak, lakóautók,
   parkoló autók, gumifalak, házak, jachtok, óriáskerék, lámpák (`lib/props.js`, `assets/props`, `scripts/props`).
