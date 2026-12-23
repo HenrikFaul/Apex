@@ -24,7 +24,7 @@ def parliament():
                 if b < zt: [lancet(x + q * 1.05, y, a, b, 1.35, ko, rw()) for q in (-1, 1)]
             box((x, y - .35, zt + .9), (step - 1, .3, .16), ko, 0); [box((x - 1.8 + q * .6, y - .35, zt + .45), (.16, .2, .9), ko, 0) for q in range(7)]
     for s in (-1, 1):
-        a, b = sorted((s * 38, s * 116)); bays(a, b, 0, 25); roof(a, b, 0, 15, 25, 38, dk); [spire(a + (b - a) * (i + .5) / 9, 5.5, 31, 9, .8, ko, dk) for i in range(9)]; box(((a + b) / 2, 7.5, 38.1), (b - a, .3, .5), ko, 0)
+        a, b = sorted((s * 29.5, s * 116)); bays(a, b, 0, 25); roof(a, b, 0, 15, 25, 38, dk); [spire(a + (b - a) * (i + .5) / 9, 5.5, 31, 9, .8, ko, dk) for i in range(9)]; box(((a + b) / 2, 7.5, 38.1), (b - a, .3, .5), ko, 0)
         for c in (47, 125): x = s * c; bays(x - 9, x + 9, -2.5, 31, 4.5, ((5, 9.6), (11.6, 18.6), (21, 28))); roof(x - 9, x + 9, -2.5, 15, 31, 50, dk, 6); [spire(x + q * 9, -2.2, 29, 20, 1.35, ko, dk) for q in (-1, 1)]
         x = s * 25; bays(x - 5, x + 5, -4, 44, 5, ((5, 9.6), (11.6, 18.6), (21, 29), (32, 41))); spire(x, 1, 44, 28, 3.6, ko, dk); [spire(x + q * 5, -3.8, 42, 13, .9, ko, ko) for q in (-1, 1)]
     bays(-20, 20, -3, 34, 5, ((5, 9.6), (11.6, 18.6), (21, 31))); roof(-20, 20, -3, 14, 34, 45, dk, 4)
@@ -40,7 +40,7 @@ def parliament():
     for x in range(-132, 133, 6): NIGHT.append((spot(x, -13, 0, x, 0, 17, 30000, (1, .62, .27), 70), 1))
     for x in (-125, -47, 47, 125): NIGHT.append((spot(x, -26, 20, x, 2, 40, 60000, (1, .66, .32), 45), 1))
     for x in range(-114, 115, 9): NIGHT.append((spot(x, -8, 26, x, 6, 34, 5000, (1, .55, .28), 80), 1))
-    for x in (-40, -14, 14, 40): NIGHT.append((spot(x, -45, 34, x * .1, 8, 62, 330000, (1, .68, .35), 36), 1))
+    for x in (-40, -14, 14, 40): NIGHT.append((spot(x, -45, 34, x * .1, 8, 62, 200000, (1, .68, .35), 36), 1))
     for s in (-1, 1): NIGHT.append((spot(s * 25, -24, 32, s * 25, 0, 54, 90000, (1, .66, .32), 40), 1))
 def lamp(x, y, z, h=5): cone(x, y, z, z + h, .14, .09, IR, 8); g = GL; [bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=.34, location=(x + q * .7, y, z + h + (.5 if q == 0 else 0))) or (bpy.context.object.data.materials.append(g), bpy.context.object.__setitem__('k', shops.CUR)) for q in (-1, 0, 1)]
 def chain(p0, p1, sag, r, m, y, n=26, hang=None):
@@ -52,7 +52,7 @@ def tower(x, side):
     if side: box((x, 0, 14), (w, 14, 60), ru, .3)
     else:
         for s in (-1, 1): box((x + s * 7.2, 0, 14), (5.6, 10, 60), ru, .3)
-        box((x, 0, 37), (20, 10, 14), ru, .3); [setattr(o := box((0, 0, 0), (1.5, 10.4, 1.8), ko, .05), 'location', (x + math.cos(a) * 5.1, 0, 27 + math.sin(a) * 5.1)) or setattr(o, 'rotation_euler', (0, -a, 0)) for a in np.linspace(.12, math.pi - .12, 11)]; box((x, 0, 33.6), (2.4, 11, 4.2), ko, .15)
+        box((x, 0, 37), (19.8, 10.3, 14), ru, .3); [setattr(o := box((0, 0, 0), (1.5, 10.4, 1.8), ko, .05), 'location', (x + math.cos(a) * 5.1, 0, 27 + math.sin(a) * 5.1)) or setattr(o, 'rotation_euler', (0, -a, 0)) for a in np.linspace(.12, math.pi - .12, 11)]; box((x, 0, 33.6), (2.4, 11, 4.2), ko, .15)
     for z, d, h in ((14, 1.4, 1.0), (26 if side else 36.4, .9, .7), (41.6, 1.6, .9), (42.8, 2.6, .8), (44.6, 1.2, 1.6)): box((x, 0, z), (w + d, (14 if side else 10) + d, h), ko, .12)
     for s in (-1, 1): box((x + s * (w / 2 - .9), -(7 if side else 5) - .1, 27), (1.6, .5, 26), ko, .1)
     if side: arch_ = box((x, -7.1, 24), (3.4, .4, 9), mat('mely', (.3, .27, .22), .9), .1)
@@ -70,7 +70,7 @@ NIGHT_M = []
 FRAME = [(268, 100, 46, 1), (300, 50, 21, 2), (24, 48, 22, 0)]                          # szélesség, magasság, középmagasság
 def build(k):
     NIGHT_M.clear(); W_, H_, zc, _ = FRAME[k]; cam.data.ortho_scale = W_; cam.data.sensor_fit = 'HORIZONTAL'; cam.location = (0, -200, zc); cam.data.clip_end = 600; sc.render.resolution_x = 2048 if k < 2 else 512; sc.render.resolution_y = round(sc.render.resolution_x * H_ / W_)
-    parliament() if k == 0 else bridge(k); [m.__setitem__('neon', 1) for m in NIGHT_M]; a = bpy.data.lights.new('nap', 'SUN'); a.energy = 1.6; a.angle = .6; o = bpy.data.objects.new('nap', a); o.rotation_euler = (.9, .25, .3); link(o); DAY.append(o)
+    parliament() if k == 0 else bridge(k); [(m.__setitem__('neon', 1), m.__setitem__('este', 1.6 if k == 0 else 6)) for m in NIGHT_M]; a = bpy.data.lights.new('nap', 'SUN'); a.energy = 1.6; a.angle = .6; o = bpy.data.objects.new('nap', a); o.rotation_euler = (.9, .25, .3); link(o); DAY.append(o)
 DAY = deco.DAY
 if __name__ == '__main__':
     BASE = shops.OUT; sc.cycles.samples = int(os.environ.get('SPP', 40)); sc.view_settings.look = 'High Contrast'; sc.view_settings.exposure = .1; cam.rotation_euler = (math.pi / 2, 0, 0); cam.data.type = 'ORTHO'

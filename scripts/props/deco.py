@@ -62,14 +62,14 @@ DAY = []                                                                        
 def shoot(BASE, build):
     for k in map(int, sys.argv[5].split(',')):
         shops.CUR = k; NIGHT.clear(); DAY.clear(); rnd.seed(k + 11); build(k); bg = w.node_tree.nodes['Background']
-        sky = [area(0, -14, 24, 28, 12, 6000, (1, .97, .93), math.radians(38)), area(0, -22, 5, 28, 12, 2300, (.95, .97, 1), math.pi / 2)]
+        sky = [] if DAY else [area(0, -14, 24, 28, 12, 6000, (1, .97, .93), math.radians(38)), area(0, -22, 5, 28, 12, 2300, (.95, .97, 1), math.pi / 2)]
         em = [m for m in bpy.data.materials if m.get('neon')]; bg.inputs[0].default_value = (.5, .52, .55, 1)
         for l, _ in NIGHT: l.hide_render = True
         for m in em: m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 0
         sc.render.film_transparent = True; sc.render.image_settings.color_mode = 'RGBA'; shot(f'{BASE}_{k}.png'); sc.render.film_transparent = False
         for l in sky + DAY: l.hide_render = True
         for l, _ in NIGHT: l.hide_render = False
-        for m in em: m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 7; m['neon'] = 0
+        for m in em: m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = m.get('este', 7); m['neon'] = 0
         bg.inputs[0].default_value = (.0, .0, .0, 1); shot(f'{BASE}-n_{k}.png'); print('KESZ', k, flush=True)
         for o in list(COLL.objects):
             if o is not cam: bpy.data.objects.remove(o)

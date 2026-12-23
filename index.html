@@ -1840,8 +1840,9 @@ import {createCockpit} from "./lib/cockpit.js";
 import {loadProps,loadWonder,keepProps,propU,propMesh,propGeo,crowdMesh,buildStand,paintFacade,facade} from "./lib/props.js";
 import {trackLook,SKIES} from "./lib/looks.js";
 import {applyTeamLivery,markPaint,teamTextures,gridCrew,keepTeam} from "./lib/livery.js";
+import {buildDuna,keepDuna} from "./lib/duna.js";
 import {wallMaterial,fireworks,lasers,keepShow} from "./lib/show.js";
-import {blockMesh,blockGlow,BLOCKS,shopMesh,signMesh,haloPoints,poolMesh,petalField,keepStreet} from "./lib/street.js";
+import {blockMesh,blockGlow,BLOCKS,shopMesh,signMesh,haloPoints,poolMesh,petalField,fairyLights,keepStreet} from "./lib/street.js";
 import {mergeGeometries} from "three/addons/utils/BufferGeometryUtils.js";
 await loadProps();
 /* APEX polished60 / 07 — tömeg / lelátó (a polished/19-crowd továbbfejlesztése)
@@ -6984,7 +6985,10 @@ function buildDesertHighway(def){
 /* APEX-LAYOUT-V2-EXTRA BEGIN */
 if(!_apexLayoutOld){const _x={"apex-alpen":[{"x":0.05,"y":0.7523,"e":2},{"x":0.2425,"y":0.7263,"e":4},{"x":0.4246,"y":0.6691,"e":8},{"x":0.5702,"y":0.5546,"e":13},{"x":0.6483,"y":0.4142,"e":18},{"x":0.5754,"y":0.2997,"e":22},{"x":0.4558,"y":0.3413,"e":24},{"x":0.3465,"y":0.2529,"e":27},{"x":0.3777,"y":0.1332,"e":30},{"x":0.5078,"y":0.0708,"e":31},{"x":0.6587,"y":0.1176,"e":29},{"x":0.7991,"y":0.2269,"e":25},{"x":0.898,"y":0.3673,"e":20},{"x":0.95,"y":0.5286,"e":15},{"x":0.9084,"y":0.6951,"e":10},{"x":0.7991,"y":0.8147,"e":6},{"x":0.6535,"y":0.8876,"e":4},{"x":0.4922,"y":0.924,"e":3},{"x":0.3309,"y":0.9292,"e":2},{"x":0.1801,"y":0.898,"e":2}],"neon-city":[{"x":0.6286,"y":0.0629,"e":2},{"x":0.3714,"y":0.05,"e":2},{"x":0.17,"y":0.0843,"e":2},{"x":0.1357,"y":0.2471,"e":2},{"x":0.2129,"y":0.3843,"e":2},{"x":0.1014,"y":0.5043,"e":2},{"x":0.1957,"y":0.6329,"e":2},{"x":0.0843,"y":0.7614,"e":2},{"x":0.1614,"y":0.9071,"e":2},{"x":0.3757,"y":0.95,"e":2},{"x":0.5986,"y":0.9329,"e":2},{"x":0.7186,"y":0.83,"e":2},{"x":0.6929,"y":0.6843,"e":2},{"x":0.7871,"y":0.5643,"e":2},{"x":0.89,"y":0.4443,"e":2},{"x":0.8386,"y":0.3071,"e":2},{"x":0.9157,"y":0.1871,"e":2},{"x":0.83,"y":0.0843,"e":2}],"desert-highway":[{"x":0.05,"y":0.7865,"e":4},{"x":0.2593,"y":0.7629,"e":6},{"x":0.4686,"y":0.7368,"e":9},{"x":0.6517,"y":0.6844,"e":13},{"x":0.8035,"y":0.5955,"e":18},{"x":0.9134,"y":0.4804,"e":24},{"x":0.95,"y":0.36,"e":28},{"x":0.8924,"y":0.2554,"e":27},{"x":0.7721,"y":0.2135,"e":24},{"x":0.636,"y":0.2344,"e":20},{"x":0.5157,"y":0.3025,"e":16},{"x":0.411,"y":0.3914,"e":12},{"x":0.3326,"y":0.5013,"e":9},{"x":0.2331,"y":0.5955,"e":7},{"x":0.1285,"y":0.6792,"e":5},{"x":0.0762,"y":0.7368,"e":4}]};for(const _t of [APEX_ALPEN,NEON_CITY,DESERT_HIGHWAY]){const _p=_x[_t.id];if(_p)_t.control_points=_p;}}
 /* APEX-LAYOUT-V2-EXTRA END */
-const ALL_TRACKS=[APEX_ALPEN,NEON_CITY,DESERT_HIGHWAY].concat(TRACK_DB.tracks);
+const BUDAPEST={id:"budapest",name:"Budapest — Duna-parti esti pálya",country:"Magyarország",city:"Budapest",length_km:4.4,corners:14,type:"utcai",
+  environment:"város, folyópart",time_of_day:"éjszaka",priority:1,series:"APEX Budapest",landmarks:["Henris Labs torony","Országház","Lánchíd","kivilágított paloták"],track_width_m:13,elevation:"sík",
+  control_points:[{x:.90,y:.70},{x:.905,y:.52},{x:.90,y:.34},{x:.89,y:.20},{x:.82,y:.10},{x:.69,y:.09},{x:.60,y:.17},{x:.62,y:.31},{x:.52,y:.41},{x:.36,y:.35},{x:.20,y:.40},{x:.13,y:.56},{x:.22,y:.70},{x:.38,y:.66},{x:.51,y:.73},{x:.59,y:.88},{x:.74,y:.92},{x:.86,y:.85}]};
+const ALL_TRACKS=[BUDAPEST,APEX_ALPEN,NEON_CITY,DESERT_HIGHWAY].concat(TRACK_DB.tracks);
 /* ===== APEX-P0IDENTITY: pálya-karakter rendszer (P0 sáv 5/5) =====
    Minden pálya saját: szélesség, kerb-típus/szélesség/profil, kifutó-anyag/
    szélesség/tint, fal-közelség (sín+kerítés+fizikai limit együtt mozog),
@@ -7007,6 +7011,7 @@ const P0_IDENTITY={
  "monza":{"label":"Sebesség temploma — királyi park","arch":"allando-gyors","w":12.0,"kerb":"sausage","kerbW":1.1,"kerbH":0.09,"kerbTint":"ffffff","runoff":"gravel","runoffW":5.6,"runoffTint":"e8e2d4","wall":6.5,"elev":3,"f1":1,"f2":2,"grip":1.03,"offGrip":0.42,"bump":0.5,"fog":0.95,"expo":0.01,"dens":1.2,"lm":"régi beton ovál"},
  "qiddiya":{"label":"Emelt éjszakai — sziklafal","arch":"emelt-ej","w":13.5,"kerb":"flat","kerbW":1.2,"kerbH":0.03,"kerbTint":"e6dcff","runoff":"concrete","runoffW":2.4,"runoffTint":"9a93b8","wall":3.4,"elev":30,"f1":1,"f2":3,"grip":0.99,"offGrip":0.6,"bump":0.3,"fog":0.8,"expo":0.03,"dens":1.0,"lm":"Blade, Tuwaiq sziklafal"},
  "apex-alpen":{"label":"Alpesi havas — széles","arch":"alpesi","w":15.0,"kerb":"flat","kerbW":1.3,"kerbH":0.03,"kerbTint":"ffffff","runoff":"grass","runoffW":5.0,"runoffTint":"dfe8ee","wall":6.5,"elev":25,"f1":2,"f2":3,"grip":1.0,"offGrip":0.38,"bump":0.5,"fog":1.3,"expo":0.02,"dens":0.9,"lm":"havas csúcsok"},
+ "budapest":{"label":"Utcai — Duna-parti este","arch":"utcai-ej","w":12.5,"kerb":"painted","kerbW":0.9,"kerbH":0.02,"kerbTint":"ffffff","runoff":"concrete","runoffW":1.2,"runoffTint":"8a8078","wall":2.4,"elev":3,"f1":2,"f2":3,"grip":0.97,"offGrip":0.6,"bump":0.5,"fog":0.8,"expo":0.04,"dens":0.5,"lm":"Henris Labs torony"},
  "neon-city":{"label":"Neon utcai — nedves éjszaka","arch":"utcai-ej","w":12.0,"kerb":"painted","kerbW":0.8,"kerbH":0.015,"kerbTint":"cfe8ff","runoff":"concrete","runoffW":1.0,"runoffTint":"6a7a96","wall":2.1,"elev":4,"f1":2,"f2":3,"grip":0.95,"offGrip":0.58,"bump":0.6,"fog":0.85,"expo":0.04,"dens":1.15,"lm":"sárkány-kapu"},
  "daytona":{"label":"Ovális — döntött kanyarok","arch":"oval","w":18.0,"kerb":"none","kerbW":0.0,"kerbH":0.0,"kerbTint":"ffffff","runoff":"asphalt","runoffW":3.0,"runoffTint":"777d84","wall":3.2,"elev":2,"f1":1,"f2":1,"grip":1.04,"offGrip":0.7,"bump":0.25,"fog":0.8,"expo":0.01,"dens":0.7,"lm":"tri-ovál lelátó"},
  "le-mans":{"label":"Endurance — közút és erdő","arch":"endurance","w":12.0,"kerb":"flat","kerbW":1.2,"kerbH":0.035,"kerbTint":"ffffff","runoff":"grass","runoffW":3.2,"runoffTint":"7fae5a","wall":4.5,"elev":12,"f1":1,"f2":3,"grip":1.0,"offGrip":0.45,"bump":0.7,"fog":1.2,"expo":-0.02,"dens":1.1,"lm":"Dunlop-híd"},
@@ -8122,7 +8127,7 @@ const treeAtlas2=new THREE.TextureLoader().load("./assets/tex/trees2.webp",undef
 treeAtlas2.colorSpace=THREE.SRGBColorSpace;treeAtlas2.anisotropy=4;
 const TREE_ASPECT=[.605,.592,.605,.969,.946,.969,.969,.767, .568,.278,.796,.225,.94,.908,.355,.592,1.154,.797,1.619,3.423,4.792,.891,.807,3.263];
 const TREE_H=[16,16,15,12,11,12,11,2.4, 11.4,15,14,14,12.9,13,16.6,15.7,7.5,14.2,7.6,1.7,1.2,14.6,10.7,1.9];
-const TREE_LIGHT=r=>{const l=1.75+r()*.6;return[l*1.03,l,l*.92];};
+const TREE_LIGHT=r=>{const l=1.75+r()*.6;if(look().autumn){const q=r();return[l*(2.1+q*.9),l*(.62+q*.34),l*.22];}return[l*1.03,l,l*.92];};
 const treeMats=[[treeAtlas,2],[treeAtlas2,4]].map(([map,rows])=>{const treeMat=new THREE.MeshLambertMaterial({map,alphaTest:.42,side:THREE.DoubleSide});
 treeMat.customProgramCacheKey=()=>"treeCards"+rows;
 treeMat.onBeforeCompile=sh=>{
@@ -14459,18 +14464,6 @@ function buildMiamiCinematic(){
   placeOnTrack(miamiStadium(),.10,-128);
   const marina=miamiMarinaV2();
   marina.userData.yOff=1.1;placeOnTrack(marina,.55,76); /* APEX-POLISHED80-VISTA: marina 88 -> 76 m, vízél ~38 m, jacht ~58 m (07: háttérelem volt) */
-  // pasztell art-deco hotelsor
-  const deco=[[.30,-60,"LAGUNA","#4fe8dc","#eebd93","#d99e6b"],
-    [.36,62,"CORAL BAY","#ff9d7a","#f0b3b8","#d98a94"],
-    [.42,-60,"VELTRA PALMS","#ffd23c","#a9d3ae","#7fb287"],
-    [.66,62,"APEX SHORES","#4fa3ff","#a5c6e4","#7ea6cc"],
-    [.72,-62,"NORDWALD","#ff7ab0","#ecd29a","#d4ae68"],
-    [.90,64,"MIRAGE","#7ae0c8","#d3aede","#b183bd"]];
-  deco.forEach(([f,off,sign,signColor,top,bottom],i)=>{
-    placeOnTrack(hotelTower({w:44,h:34+(i%3)*9,d:24,seed:4200+i*31,podium:true,
-      edge:i%2?0xff7a59:0x12b5c4,sign:sign,signColor:signColor,glow:.2,
-      skin:{top:top,bottom:bottom,warm:"#fff6e0",lit:.16,cols:11,rows:16,
-        darkWin:"#1d4a56"}}),f,off,Math.PI);});
   [[.02,52,120,14,"MIAMI  ·  APEX","#07333d",0x12b5c4],
    [.80,-54,110,13,"VELTRA  ·  MIAMI","#3d1a10",0xff7a59],
    [.96,-52,100,12,"APEX MOTORSPORT","#10202e",0xffd23c]].forEach(
@@ -14494,13 +14487,10 @@ function buildMiamiCinematic(){
     {f0:.82,f1:.98,off:(ROAD_W/2+15),step:.009},
     {f0:.40,f1:.70,off:(ROAD_W/2+20.5),step:.011},
     {f0:.86,f1:.99,off:-(ROAD_W/2+20.5),step:.011}]);
-  buildMiamiPolished();
-  buildMiamiRound2();
   miami30FlushPalms(); /* APEX-P0NEXT2 */
   paintedAsphalt("MIAMI",.04,42,"#ffffff","VELTRA STADIUM");
   paintedAsphalt("MARINA",.565,36,"#aef2ec",null);
-  envStats.miami={stadium:1,yachts:marina.userData.yachts,decoHotels:deco.length,
-    grandstands:3,lifeguardTowers:3};
+  envStats.miami={stadium:1,yachts:marina.userData.yachts,grandstands:3};
 }
 
 /* ===== Suzuka cinematic (2026-12-18 iteracio) =====
@@ -18393,20 +18383,19 @@ function buildHighwayPanoramaPolished(def, night) {
       boards: [[.205, 1], [.71, -1]], panorama: true,
       signs: [["MARINA BAY", "→"], ["APEX NIGHT GP", "↑"], ["EXIT 23 · VELTRA", "↗"]] },
     "las-vegas": { over: [.30, .72], gantry: [.265, .685],
-      walls: [[.08, .18, 1], [.36, .46, -1], [.52, .62, 1], [.76, .86, -1], [.90, .98, 1]],
+      walls: [],
       boards: [[.22, -1]], panorama: false,
       signs: [["THE STRIP", "→"], ["APEX GP", "↑"], ["EXIT 7 · NEON", "↗"]] },
     "miami": { over: [.24, .66], gantry: [.205, .625, .88],
-      walls: [[.05, .15, 1], [.27, .37, -1], [.42, .52, 1], [.55, .64, -1],
-              [.69, .79, 1], [.83, .93, -1]],
+      walls: [],
       boards: [[.18, 1], [.58, -1]], panorama: false,
       signs: [["DOWNTOWN", "→"], ["APEX GP", "↑"], ["EXIT 4 · BEACH", "↗"]] },
     "baku": { over: [.38, .80], gantry: [.345, .765],
-      walls: [[.10, .20, 1], [.24, .34, -1], [.46, .56, 1], [.62, .72, -1], [.84, .94, 1]],
+      walls: [],
       boards: [[.58, 1]], panorama: false,
       signs: [["BULVAR", "→"], ["APEX GP", "↑"], ["EXIT 9 · OLD TOWN", "↗"]] },
     "jeddah": { over: [.30, .70], gantry: [.265, .665],
-      walls: [[.08, .18, 1], [.38, .48, -1], [.54, .64, 1], [.78, .88, -1]],
+      walls: [],
       boards: [[.50, 1]], panorama: false,
       signs: [["CORNICHE", "→"], ["APEX GP", "↑"], ["EXIT 12 · PORT", "↗"]] },
   };
@@ -19880,6 +19869,9 @@ function buildCityEnv(def,kind){
   const ground=new THREE.Mesh(groundGeo,
     new THREE.MeshStandardMaterial({map:groundTex,color:look().pave,vertexColors:true,roughness:1}));
   ground.position.y=-.55;ground.receiveShadow=true;ground.name="terrain";
+  if(duna){const X=new THREE.Vector2(duna.x0,duna.x1),m=ground.material;m.onBeforeCompile=sh=>{sh.uniforms.uDuna={value:X}; // a meder helyén nincs talaj
+    sh.vertexShader="varying float vDx;\n"+sh.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\n vDx=position.x;");
+    sh.fragmentShader="uniform vec2 uDuna;varying float vDx;\n"+sh.fragmentShader.replace("void main() {","void main() {\n if(vDx>uDuna.x&&vDx<uDuna.y)discard;");};m.customProgramCacheKey=()=>"dunatalaj";}
   envGroup.add(ground);envStats.terrainTri=128*128*2;
   }
   // kikötő vízfelület + jachtok
@@ -19909,10 +19901,11 @@ function buildCityEnv(def,kind){
     "las-vegas":{skip:.55,off:46,offR:58,hBase:24,hVar:78,neon:.45},
     "baku":{skip:.76,off:24,offR:52,hBase:20,hVar:54,neon:.08},
     "daytona":{skip:.99,off:90,offR:60,hBase:8,hVar:16,neon:.05},
-    "monaco":{skip:.46,off:20,offR:40,hBase:17,hVar:52,neon:.08},
+    "monaco":{skip:.8,off:46,offR:60,hBase:15,hVar:22,neon:0},
     "abu-dhabi":{skip:.62,off:24,offR:52,hBase:24,hVar:88,neon:.3},
     "qiddiya":_r11off?{skip:.64,off:34,offR:52,hBase:16,hVar:44,neon:.48}:{skip:.88,off:52,offR:70,hBase:9,hVar:24,neon:.22}, /* APEX-REF11-QDVISTA generic visszavéve */
-    "miami":{skip:.52,off:30,offR:50,hBase:22,hVar:78,neon:.34},
+    "miami":{skip:.84,off:62,offR:70,hBase:20,hVar:60,neon:.0},
+    "budapest":{skip:.9,off:58,offR:60,hBase:15,hVar:9,neon:0},
     "neon-city":{skip:.08,off:12,offR:38,hBase:30,hVar:120,neon:.55}}[def.id]
     ||{skip:.34,off:17,offR:46,hBase:26,hVar:105,neon:.16};
   {const _dm=cfg.quality==="low"?Math.min(p0id(def).dens,1):p0id(def).dens; /* APEX-P0IDENTITY mobil: csak csökkent */
@@ -19924,11 +19917,7 @@ function buildCityEnv(def,kind){
       [.18,74,60],[.26,-76,60],[.44,-92,72],[.66,-78,62],[.84,-74,60],[.96,76,60],
       [.02,48,64],[.14,-50,60],[.50,50,60],[.70,-50,62]]
      :def.id==="miami"?
-     [[.10,-128,112],[.55,102,96],[.30,-60,50],[.36,62,50],[.42,-60,50],
-      [.66,62,50],[.72,-62,50],[.90,64,50],[.02,52,58],[.80,-54,54],[.96,-52,52],
-      [.27,-32,42],[.315,-32,42],[.36,-32,42],[.405,-32,42],
-      [.63,32,42],[.675,32,42],[.72,32,42],[.765,32,42],
-      [.505,0,30],[.845,44,52]]
+     [[.10,-128,112],[.55,102,96],[.02,52,58],[.80,-54,54],[.96,-52,52]]
      :def.id==="baku"?
      [[.16,-110,96],[.60,58,40],[.72,-52,52],[.34,-66,52],[.86,66,54],
       [.96,84,64],[.48,76,60],[.06,56,54],[.26,-54,54],[.44,-86,66],
@@ -19959,6 +19948,7 @@ function buildCityEnv(def,kind){
      [.70,-96,72],[.775,-56,60],[.845,-52,60],[.905,-44,64],[.955,54,56]]
     .map(([f,off,rad])=>{const sm=sampleAt(trackLen*f);
       const pt=sm.pos.clone().addScaledVector(sm.side,off);pt.userDataRad=rad;return pt;}):[];
+  if(duna){const h=_henrisPlacement();landmarkAnchors.push({x:h.x,z:h.z,y:h.y,userDataRad:78,clone(){return new THREE.Vector3(h.x,h.y,h.z);}});}
   streetShops=buildStreet(landmarkAnchors);
   for(let i=0;i<N;i+=3){
     for(const sgn of[-1,1]){
@@ -20061,7 +20051,8 @@ function buildCityEnv(def,kind){
   for(let i=0;i<N;i+=6)for(const sgn of[-1,1]){
     lampList.push({x:samples[i].x+sides[i].x*sgn*(ROAD_W/2+2.6),y:samples[i].y,
       z:samples[i].z+sides[i].z*sgn*(ROAD_W/2+2.6),rot:Math.atan2(-sides[i].x*sgn,-sides[i].z*sgn),idx:i});}
-  putProps("lampaoszlop",lampList);streetLamps.push(...lampList);
+  if(duna)envStats.dunaLamps=lampList.map(t=>local(t,0,-(p0id(def).wall-1.4))).map((p,i)=>({x:p.x,y:lampList[i].y,z:p.z,rot:lampList[i].rot})).filter(p=>p.x<duna.edge-2);
+  else{putProps("lampaoszlop",lampList);streetLamps.push(...lampList);}
   envStats.lamps=lampList.length;
   // pálmafák
   if(desert||harbor||kind==="city"){
@@ -20076,7 +20067,7 @@ function buildCityEnv(def,kind){
     dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
   }
   if(desert)buildDesertRocks(def);
-  buildCityDensityPatch(def,kind,dens,night,landmarkAnchors);
+  if(!(look().street||{}).block)buildCityDensityPatch(def,kind,dens,night,landmarkAnchors); // a díszes háztömbök mellé nem kellenek dobozházak
   buildCityWetPatch2(def,kind,dens,night,landmarkAnchors);
   buildHighwayPanoramaPolished(def,night); // polished 23
   if(def.id==="neon-city")buildNeonCityPolished(def,night); // polished 06
@@ -20091,6 +20082,7 @@ function buildCityEnv(def,kind){
   if(id==="daytona")buildDaytonaCinematic();
   if(id==="qiddiya")buildQiddiyaCinematic();
   if(id==="miami")buildMiamiCinematic();
+  finishDuna(night);
   if(id==="monaco"){
 
     // alagút íves tetővel + belső fények
@@ -26251,7 +26243,7 @@ function buildSignsPolished(kind) {
     if (Math.sin(yaw) * sm.side.x + Math.cos(yaw) * sm.side.z < 0)
       yaw += Math.PI;
     ticker.rotation.y = yaw;
-    envGroup.add(ticker); stats.ticker = 1; }
+    if (!look().wall) { envGroup.add(ticker); stats.ticker = 1; } }
 
   /* animáció: meglévő cinematicAnims (15870), throttlinggal */
   let ledAcc = 9, flagAcc = 0;
@@ -26793,7 +26785,7 @@ function _heapKeepGlobals(keepGeo,keepMat,keepTex){
     ()=>concreteMat,()=>darkMetalMat,()=>lightWallMat,()=>reflMat,
     ()=>_roofMat,()=>_trimMat,()=>_finMat,()=>_apexCityMat,()=>_lod2ContactMat,
     ()=>treeMats[0],()=>treeMats[1],()=>_stoneMat,()=>skidMat,()=>paintMat];
-  keepProps(keepGeo,keepMat,keepTex);keepStreet(keepGeo,keepMat,keepTex);keepShow(keepMat);teamTextures.forEach(t=>keepTex.add(t));keepTeam(keepMat);for(const k in groundMaps)keepTex.add(groundMaps[k]);
+  keepProps(keepGeo,keepMat,keepTex);keepStreet(keepGeo,keepMat,keepTex);keepShow(keepMat);keepDuna(keepMat,keepTex);teamTextures.forEach(t=>keepTex.add(t));keepTeam(keepMat);for(const k in groundMaps)keepTex.add(groundMaps[k]);
   for(const f of mats){const m=_heapTry(f);
     if(m&&m.isMaterial){keepMat.add(m);_heapTexOfMat(m,keepTex);}}
   const texs=[()=>steelTex,()=>treeAtlas,()=>rockTex,...Object.values(ridgeTex).map(t=>()=>t),()=>_apexRoomAtlas,()=>leafTex,
@@ -27266,6 +27258,8 @@ async function _envYield(gen,label){
 const _henrisOff=()=>{try{return /[?&]nohenris=1/.test(location.search);}catch(e){return false;}};
 let _henrisCache={};
 function _henrisPlacement(){
+  if(duna){ // Budapest: a torony a rakpart házsora fölé magasodik, balra előre
+    const p=samples[0],z=p.z+duna.dir*360,x=duna.edge-118;return{x,z,y:p.y,s:360,off:110,sideSign:-1,minD:100,yaw:Math.atan2(-(duna.edge-x),-(p.z-z))};}
   const _r11p=_ref11TowerPlace(); /* APEX-REF11-VISTAMULTI */
   if(_r11p)return _r11p;
   let best=null;
@@ -27709,6 +27703,26 @@ function planSea(){
   for(const p of samples){d=Math.max(d,(p.x-envCenter.x)*cx+(p.z-envCenter.z)*cz);y=Math.min(y,p.y);}
   envSea={cx,cz,d:d+c[1],y:y-2.4};
 }
+/* Budapest: a folyó a pálya keleti (+x) oldalán; edge = pályakorlát, x0 = rakpart széle, x1 = túlpart */
+let duna=null;
+function planDuna(){
+  duna=null;if(!look().duna)return;let m=-1e9;for(const p of samples)m=Math.max(m,p.x);
+  const run=samples.filter(p=>p.x>m-24),z=run.map(p=>p.z),s0=samples[0],dir=Math.sign(tangents[0].z)||1,edge=m+ROAD_W/2+p0id(currentTrack).wall;
+  duna={edge,x0:edge+9,x1:edge+309,z0:Math.min(...z),z1:Math.max(...z),y:Math.min(...run.map(p=>p.y)),dir,hazZ:s0.z+dir*500,hidZ:s0.z+dir*760};
+}
+function finishDuna(night){
+  if(!duna)return;
+  envStats.duna=buildDuna(envGroup,{...duna,cityLamps:envStats.dunaLamps||[],mkWater:(x,y,z,w,l)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,l));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);envGroup.add(m);upgradeWaterMaterial(m,night);}});
+}
+/* Ami a városi szórásból a folyóra vagy a rakpartra esne, eltűnik */
+function clearDuna(){
+  if(!duna)return;const M=new THREE.Matrix4(),Z=new THREE.Matrix4().makeScale(0,0,0),w=new THREE.Vector3(),out=[];envGroup.updateMatrixWorld(true);
+  const bad=nm=>w.x>duna.x0-(/crowd|palm|tree/i.test(nm)?1.5:9)&&w.x<duna.x1+34;
+  envGroup.traverse(o=>{const nm=o.name||"";if(/^(duna|blocks|halos|lanchid|orszaghaz|harborWater|rakpart|tuzijatek|HenrisTower)/.test(nm))return;
+    if(o.isInstancedMesh){let hit=false;for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);w.setFromMatrixPosition(M).applyMatrix4(o.matrixWorld);if(bad(nm)){o.setMatrixAt(i,Z);hit=true;}}if(hit)o.instanceMatrix.needsUpdate=true;return;}
+    if(o.isMesh){w.setFromMatrixPosition(o.matrixWorld);if(bad(nm))out.push(o);}});
+  out.forEach(o=>o.removeFromParent());envStats.dunaCleared=out.length;
+}
 const seaDist=(x,z)=>envSea?(x-envCenter.x)*envSea.cx+(z-envCenter.z)*envSea.cz-envSea.d+13*Math.sin((x*envSea.cz-z*envSea.cx)*.011):-1e9;
 function trackDist(x,z){let bd=1e12,by=0;for(let k=0;k<N;k+=4){const dx=samples[k].x-x,dz=samples[k].z-z,d=dx*dx+dz*dz;if(d<bd){bd=d;by=samples[k].y;}}return[Math.sqrt(bd),by];}
 function groundY(x,z,d,by){
@@ -27723,7 +27737,8 @@ const groundAt=(x,z)=>groundY(x,z,...trackDist(x,z));
 /* Pálmák és más fák képkártyái: {x,y,z,s}, s=1 kb. 9,5 m */
 function palmCards(spots,name){
   const P=look().palm,r=rng(trackSeed(currentTrack.id)^spots.length);
-  treeInst(spots.map(t=>{const v=P[Math.floor(r()*P.length)],h=TREE_H[v]*(t.s||1)*.82;return{x:t.x,y:t.y-.1,z:t.z,v,h,w:h*TREE_ASPECT[v],c:TREE_LIGHT(r)};}),name||"palmCards");
+  const L=spots.map(t=>{const v=P[Math.floor(r()*P.length)],h=TREE_H[v]*(t.s||1)*.82;return{x:t.x,y:t.y-.1,z:t.z,v,h,w:h*TREE_ASPECT[v],c:TREE_LIGHT(r)};});
+  treeInst(L,name||"palmCards");if(look().fairy)envGroup.add(fairyLights(L.filter(t=>t.v>=8&&t.v<=10).map(t=>({x:t.x,y:t.y,z:t.z,h:t.h*.6}))));
 }
 /* A pálya széle -> világ; a yaw a pálya felé néző irány */
 function sideSpot(s,sgn,off){const m=sampleAt(s),x=m.pos.x+m.side.x*sgn*off,z=m.pos.z+m.side.z*sgn*off;return{x,z,y:m.pos.y+bankY(m.idx,sgn*Math.min(off,ROAD_W/2+4)),rot:Math.atan2(-m.side.x*sgn,-m.side.z*sgn),idx:m.idx};}
@@ -27809,7 +27824,7 @@ function buildStreet(anchors){
   const def=currentTrack,T=look().street;if(!T)return[];
   const r=rng(trackSeed(def.id)^0x5709),wall=p0id(def).wall,front=ROAD_W/2+wall+6.2,shops=[],signs=[],upper=[],jp=T.jp||0,col=new THREE.Color();
   let deck=[];const shopNo=()=>{if(!deck.length)deck=[0,1,2,3,4,5,6,7,8,9,10,11].filter(c=>c!==5||jp||r()<.5).map(c=>[r(),c]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);return deck.pop();};
-  const free=(x,z,R)=>trackDist(x,z)[0]>ROAD_W/2+wall+R;
+  const free=(x,z,R)=>trackDist(x,z)[0]>ROAD_W/2+wall+R&&!(duna&&x>duna.edge-1);
   const blocks=[],B=T.block&&BLOCKS[T.block];blockGlow.value=T.glow??.2;
   const vert=()=>r()<jp?Math.floor(r()*8):8+Math.floor(r()*8),wide=()=>{const A=jp>.5?[0,3,4,5,7,10,13,17,18]:[0,1,2,3,5,6,7,8,9,11,12,14,15,16,17,19];return 16+A[Math.floor(r()*A.length)];};
   for(const sgn of[-1,1])for(let s=sgn<0?66:130;s<trackLen-150;){
@@ -27887,7 +27902,7 @@ async function buildEnvironment(){ /* APEX-NEXT9 async */ /* REF10-START */
   if(look().wonder)await loadWonder();
   if(_gen!==_envBuildGen)return;
   p0bldReset(def.id);apexIntUni.uNeon.value=look().neon;apexIntUni.uCity.value=look().street?1:.25; /* APEX-P0BLD */
-  propCulling();planSea();{const L=look();kerbA.value.set(L.kerb[0]);kerbB.value.set(L.kerb[1]);}
+  propCulling();planSea();planDuna();{const L=look();kerbA.value.set(L.kerb[0]);kerbB.value.set(L.kerb[1]);}
   buildHenrisTower(_gen,def.id); /* APEX-HENRIS-TOWER streaming csak pályával */
 /* tri4x/03: keresztprofilok — útkorona +3,5 cm középen (a tükör-réteg
    ugyanezt kapja, különben átütne), lekerekített kerb, enyhe runoff-tál. */
@@ -28277,8 +28292,8 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
     placements.push({brand:i%brands.length,x:px,y:sm.pos.y+1.75,z:pz,
       yaw:Math.atan2(sm.pos.x-px,sm.pos.z-pz),w:w,h:w*.158,big:true,gy:sm.pos.y});
   }
-  // Alacsony szponzor-panelek kanyarokban + rajtzónában, ritmusban
-  for(let i=0;i<N;i+=5){
+  // Alacsony szponzor-panelek kanyarokban + rajtzónában, ritmusban; ahol a palánk maga nyomtatott, ott a táblák csak a házakat takarnák
+  if(look().wall)placements.length=0;else for(let i=0;i<N;i+=5){
     const sPos=i*segLen,startDist=Math.min(sPos,trackLen-sPos);
     const inStart=startDist<240,hard=curv[i]>.0048;
     if(!inStart&&!hard)continue;
@@ -28491,7 +28506,7 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
      emissiveIntensity-je egy anyagrol megy. Kill: ?nofloodinst=1. */
   const _fn=Math.max(16,look().flood),masts=[];
   for(let i=0;i<_fn;i++){const p=sideSpot(i/_fn*trackLen,i%2?1:-1,ROAD_W/2+Math.max(9.5,p0id(def).wall+4)),idx=p.idx;
-    if(trackDist(p.x,p.z)[0]>ROAD_W/2+2&&(look().flood||trackWeather(def)==="night"||i%4===0))masts.push(p);
+    if(!(duna&&p.x>duna.edge-3)&&trackDist(p.x,p.z)[0]>ROAD_W/2+2&&(look().flood||trackWeather(def)==="night"||i%4===0))masts.push(p);
     }
   putProps("reflektor",masts);
   {const warm=[1,.80,.52],cold=[.80,.90,1.05],pools=[],halos=masts.map(p=>({x:p.x,y:p.y+24.2,z:p.z,s:9,c:cold}));
@@ -28530,6 +28545,7 @@ try{p0bldSweep();}catch(e){console.warn("p0bld sweep",e);} /* APEX-P0BLD */
   clearRoadway();
 await _envYield(_gen,"pre-merge"); /* APEX-NEXT9 */
 /* Kilátás a vízre: ami nem listából épül (képernyő, hotel, cégtábla), azt itt szedjük ki a tenger elől */
+clearDuna();
 if(SEA_VIEW[def.id]){const M=new THREE.Matrix4(),Z=new THREE.Matrix4().makeScale(0,0,0),w=new THREE.Vector3(),out=[];
 envGroup.updateMatrixWorld(true);const hb=envGroup.getObjectByName("monacoHarborV2");
 envGroup.traverse(o=>{const nm=o.name||"";
