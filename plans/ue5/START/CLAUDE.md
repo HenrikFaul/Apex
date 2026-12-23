@@ -15,9 +15,9 @@
 | `F:\ApexUnreal\plans\` | az összes tervfájl, a GitHubról letöltve | igen |
 | `F:\ApexUnreal\Jatek\` | az **új** Unreal-projekt: `ApexUnreal.uproject` | igen |
 | `F:\ApexUnreal\Eszkozok\` | parancsfájlok: fordítás, képkészítés, ellenőrzés | igen |
-| `F:\ApexUnreal\Mesterfajlok\` | Blender- és textúraforrások | külön mentés |
+| `F:\ApexUnreal\Mesterfajlok\` | Blender- és textúraforrások | nem; a biztonsági mentés helyét az első napon kérdezd meg a tulajtól |
 | `F:\ApexUnreal\Kepek\` | a futó játékból készült képek, jelenetenként | nem |
-| `F:\ApexUnreal\Referencia\` | a tulaj képei (`K01…K20`) | **soha** |
+| `F:\ApexUnreal\Referencia\` | a tulaj képei (17 kép; a K03–K05-öt a `KEPI_MERCE.md` írja le) | **soha** |
 | `F:\ApexUnreal\RegiForras\` | a GitHub-repó másolata, csak olvasásra | nem |
 
 Az útvonalakban ne legyen szóköz és ékezet: a motor és a fordító érzékeny rá.
@@ -30,10 +30,10 @@ A tulaj szavai (az ékezeteket pótoltuk):
 
 Ebből következik:
 
-1. **A képeken látható minden tárgy feladat.** A teljes lista a `KEPI_MERCE.md` és a `kepek\K*.md` fájlokban van. Új tárgyat felvenni szabad, törölni csak a tulaj szavára.
+1. **A képeken látható minden tárgy feladat.** A teljes lista a `KEPI_MERCE.md` és a `jelenetek\K*.md` fájlokban van. Új tárgyat felvenni szabad, törölni csak a tulaj szavára.
 2. **Váz, doboz, helykitöltő soha nem „kész".** Szürke doboz csak a méretek és a kamera próbájához használható, és a listán `vázlat` állapotú.
-3. Egy elem akkor `kész`, ha mind megvan: végleges alak és anyag; kopás, kosz, víz a jelenet szerint; fényben és árnyékban is jó; mozog, ha a valóságban mozogna (levél, zászló, víz, tömeg); a legközelebbi játékkamerából sem esik szét; és **mindez egy futó játékból készült képen látszik**, a referenciakép mellett.
-4. **Autó:** panelhézag, tömítés, csavar, féktárcsa, futómű, utastér; és a törés is: karc, horpadás, repedt üveg, leváló és lelógó elem.
+3. Egy elem akkor `bemutatható`, ha mind megvan: végleges alak és anyag; kopás, kosz, víz a jelenet szerint; fényben és árnyékban is jó; mozog, ha a valóságban mozogna (levél, zászló, víz, tömeg); a legközelebbi játékkamerából sem esik szét; és **mindez egy futó játékból készült képen látszik**, a referenciakép mellett. `Kész` csak attól lesz, hogy a tulaj elfogadta.
+4. **Autó:** panelhézag, tömítés, csavar, féktárcsa, futómű, utastér; és a törés is: karc, horpadás, repedt üveg, leváló és lelógó elem. (A törésmodell az U08 sprintben készül, a hős-jelenethez még nem kell.)
 5. **Növény:** egyedi levelek és fűszálak a közeli sávban, széllel mozgatva, lehullott levéllel és szirommal; távolabb egyszerűbb, de nem látszik az átmenet.
 6. **Távol:** a hegygerinc, a városkép és a látványosság valódi tömeg és fény, nem egyetlen lapra festett kép.
 
@@ -46,11 +46,11 @@ Ebből következik:
 
 Minden látványfeladat ugyanígy halad:
 
-1. Válassz elemet a jelenet listájából (`kepek\K*.md`), és írd át az állapotát.
+1. Válassz elemet a jelenet listájából (`jelenetek\K*.md`), és írd át az állapotát.
 2. Készítsd el, tedd a jelenetbe.
 3. Készíts képet a **futó játékból**, a referenciakép kamerájából (`Eszkozok\Kep.ps1`).
 4. Nyisd meg a saját képedet és a referenciát, és nézd meg őket egymás mellett. Írd le az öt legnagyobb eltérést.
-5. Javítsd, és ismételd, amíg az eltérés már nem az első pillantásra látszik.
+5. Javítsd, és ismételd. Elemenként legfeljebb három kör, utána mutasd meg a képet a tulajnak, és haladj tovább.
 6. Tedd a képet a `Kepek\` alá, és frissítsd a listát.
 
 Szabályok:
@@ -67,7 +67,8 @@ Az állapotot minden lépés után írd be az `ALLAPOT.md`-be.
 
 ```powershell
 Set-Location F:\ApexUnreal
-git clone https://github.com/HenrikFaul/Apex.git RegiForras
+if (!(Test-Path RegiForras)) { git clone https://github.com/HenrikFaul/Apex.git RegiForras }
+git -C RegiForras switch main
 git -C RegiForras remote set-url --push origin LETILTVA
 git -C RegiForras archive --format=zip -o F:\ApexUnreal\plans.zip origin/claude/apex-audit-sprint-plans plans
 Expand-Archive plans.zip -DestinationPath .
@@ -76,7 +77,7 @@ New-Item -ItemType Directory -Force Jatek, Eszkozok, Mesterfajlok, Kepek, Refere
 git init
 ```
 
-A letöltés után az itteni `CLAUDE.md` az irányadó példány. A `.gitignore`-ba kerül: `plans.zip`, `RegiForras/`, `Referencia/`, `Kepek/`, `Mesterfajlok/`, `Jatek/Binaries/`, `Jatek/Intermediate/`, `Jatek/Saved/`, `Jatek/DerivedDataCache/`. A `Content` csak Git LFS-sel kerülhet a helyi tárba; amíg nincs LFS, maradjon ki. Ha a `Referencia\` üres, kérd el a tulajtól a képcsomagot.
+A letöltés után az itteni `CLAUDE.md` az irányadó példány. A `.gitignore` sorai, kezdő perjellel (Windowson a git nem különbözteti meg a kis- és nagybetűt): `/plans.zip`, `/RegiForras/`, `/Referencia/`, `/Kepek/`, `/Mesterfajlok/`, `/Jatek/Binaries/`, `/Jatek/Intermediate/`, `/Jatek/Saved/`, `/Jatek/DerivedDataCache/`. A `Content` csak Git LFS-sel kerülhet a helyi tárba; amíg nincs LFS, maradjon ki. Ha a `Referencia\` üres, kérd el a tulajtól a képcsomagot.
 
 **1. Felmérés, csak olvasással.** Eredmény: `Eszkozok\environment.json` és öt mondat a tulajnak.
 
@@ -92,49 +93,51 @@ $UE = (Get-ItemProperty 'HKLM:\SOFTWARE\EpicGames\Unreal Engine\5.9').InstalledD
 & "$UE\Engine\Build\BatchFiles\Build.bat" ApexUnrealEditor Win64 Development -Project="F:\ApexUnreal\Jatek\ApexUnreal.uproject" -WaitMutex
 ```
 
-Kész, ha a fordítás 0 hibával zárul, és a szerkesztő megnyitja a projektet.
+Kész, ha a fordítás 0 hibával zárul, és a szerkesztő megnyitja a projektet. Ha nincs fordító, C++ nélküli projekttel menj tovább, és kérd a tulaj engedélyét a telepítéshez.
 
-**3. Kapcsolat a szerkesztővel.** A motor hivatalos, kísérleti **Unreal MCP** bővítménye engedi, hogy a szerkesztőben közvetlenül dolgozz. Az Epic leírása szerint: a bővítménylistában az *Unreal MCP* és az *All Toolsets* bekapcsolása, újraindítás, majd az *Agentic Workflows › Model Context Protocol* beállításnál a kliensbeállítás legyártása (Claude Code az alapértelmezett; a cím `http://127.0.0.1:8000/mcp`). Utána új munkamenet kell, hogy az eszközök betöltődjenek. A neveket a telepített verzióban ellenőrizd. Tartalék: Python-szkriptek a szerkesztőben (`UnrealEditor-Cmd.exe … -run=pythonscript -script=…`).
+**3. Kapcsolat a szerkesztővel.** A motor hivatalos, kísérleti **Unreal MCP** bővítménye engedi, hogy a szerkesztőben közvetlenül dolgozz. Az Epic leírása szerint: a bővítménylistában az *Unreal MCP* és az *All Toolsets* bekapcsolása, újraindítás, majd az *Agentic Workflows › Model Context Protocol* beállításnál a kliensbeállítás legyártása (Claude Code az alapértelmezett; a cím `http://127.0.0.1:8000/mcp`). A kiszolgáló induljon a szerkesztővel együtt (*Auto Start Server*). A legyártott `.mcp.json` a projekt gyökerébe kerül: másold fel az `F:\ApexUnreal` mappába, és indíts új munkamenetet, hogy az eszközök betöltődjenek. A neveket a telepített verzióban ellenőrizd. Tartalék: Python-szkriptek a szerkesztőben (`UnrealEditor-Cmd.exe … -run=pythonscript -script=…`).
 
-**4. Képkészítő.** `Eszkozok\Kep.ps1 -Palya <szint> -Kamera <K02>`: elindítja a játékot, megvárja az árnyalók és a betöltés végét, képkockákat futtat a fény beállásáig, PNG-t ment a `Kepek\` alá, és kilép. Kész, ha két futás ugyanazt a képet adja, és nincs rajta szürke vagy kockás tartalék anyag. **E nélkül ne kezdj látványmunkába.**
+**4. Képkészítő.** `powershell -ExecutionPolicy Bypass -File Eszkozok\Kep.ps1 -Palya <szint> -Kamera <K02>`: elindítja a játékot, megvárja az árnyalók és a betöltés végét, képkockákat futtat a fény beállásáig, PNG-t ment a `Kepek\` alá, és kilép. Kész, ha két futás képe rögzített játékidővel legfeljebb 2%-ban tér el, és nincs rajta szürke vagy kockás tartalék anyag. **E nélkül ne kezdj látványmunkába.**
 
-**5. Az első jelenet váza:** K02, méretarányos dobozokkal, a referencia kamerájából. Ettől kezdve a 3. pont hurokja megy.
+**5. Az első jelenet váza:** K02, méretarányos dobozokkal, a referencia kamerájából. Ettől kezdve a 3. pont hurokja megy, ebben a sorrendben: ég, fény és út; épületek; autók; emberek; kijelző. Mindegyik szakasz után kép a tulajnak.
 
 ## 5. Sorrend
 
 | Lépés | Mit | Mikor kész |
 |---|---|---|
 | U00 | első nap (4. pont) | a képkészítő működik |
-| **U07 — hős-jelenet: rajt a kikötőben, éjszaka, nedves úton (K02)** | egyetlen jelenet teljes, végleges minőségben: út, lámpák, két autó, rajtkapu, konténerek, daruk, tömeg, rajtszemélyzet, kijelző | a K02 minden sora `kész`, és a tulaj elfogadta a képet |
+| **U07 — hős-jelenet: rajt a kikötőben, éjszaka, nedves úton (K02)** | egyetlen jelenet teljes, végleges minőségben: út, lámpák, két autó, rajtkapu, konténerek, daruk, tömeg, rajtszemélyzet, kijelző. Műszaki leírás: `U04` 4.5–4.11 (anyag, nedvesség, fény, eső, mérés) és `U05` 4.10 (rajt) | a K02 minden sora `bemutatható`, és a tulaj elfogadta a képet |
 | U01, U02 | build-lánc, majd vezethető autó; a hős-jelenettel felváltva, hogy a jelenetben mielőbb vezetni lehessen | a sprintfájl kapui |
 | U03 | pálya, versenybíró, ellenfelek | a sprintfájl kapui |
-| U08 – U16 | a többi kép tartalma készletenként (`KEPI_MERCE.md`, 4. pont) | a képek sorai `kész` |
+| U04, U05 | a látványalap és a tartalmi rendszerek lezárása: grafikai szintek, autó- és pályabehozatal, hang, menük | a sprintfájl kapui |
+| U08 – U16 | a többi kép tartalma készletenként (`KEPI_MERCE.md`, 4. pont) | a képek sorait a tulaj elfogadta |
 | U06 | teljesítmény, csomagolás, kiadás | a sprintfájl kapui |
 
 Azért a K02 az első, mert egyetlen képben benne van szinte minden nehéz feladat: közeli autó, ember, nedves éjszakai út, tömeg, ipari környezet, távoli városkép és kijelző. Amit itt megoldunk, a többi jelenetben újrahasznosul. Egyszerre egy jelenet készül végleges minőségre; félkész jelenetekből ne legyen több.
 
 ## 6. A tervek használata
 
-Olvasási sorrend: `plans\KOZOS_ALAP.md`, a soron lévő `plans\ue5\U*.md`, majd a jelenet `kepek\K*.md` fájlja. A tervek még arra készültek, hogy az ügynök nem látja a gépet; ebben a projektben ezek változnak:
+Olvasási sorrend: `plans\KOZOS_ALAP.md`, a soron lévő `plans\ue5\U*.md`, majd a jelenet `jelenetek\K*.md` fájlja. A tervek még arra készültek, hogy az ügynök nem látja a gépet; ebben a projektben ezek változnak:
 
 - a `ue5/…` útvonal helyett `Jatek/…`, a motorverzió 5.6 helyett a telepített;
-- a kapukat **te futtatod** ezen a gépen, nem a tulajra vár; a bizonyíték a `Jatek\Evidence\` alá kerül;
+- a kapukat **te futtatod** ezen a gépen; ahol a terv CI-t ír, ott helyi parancsfájl fut. A bizonyíték a `Jatek\Evidence\` alá kerül és **helyben marad**, akkor is, ha a terv külön ágat vagy PR-t említ;
+- az „előbb kód, csak utána kép” sorrend itt nem érvényes: a kód és a látvány együtt halad;
 - az U01 4.3 és 4.4 pontja (a régi váz fordíthatóvá tétele) elmarad: új projekt készül, a régi kódból csak részletek jönnek át;
 - motor- és bővítménynevet mindig a telepített motor forrásából vagy leírásából ellenőrizz.
 
-Változatlanul érvényes: a kapuk küszöbei, a tiltólista (`KOZOS_ALAP.md` 8. pont) és a cél: 1920×1080, 60 képkocka másodpercenként ezen a gépen (p95 ≤ 16,7 ms). Ha a részletesség és a sebesség ütközik, mérj, írd le a két lehetőséget a tulajnak, és ne vegyél el csendben a látványból.
+Változatlanul érvényes: az U-sprintek saját kapuküszöbei (a `KOZOS_ALAP.md` 7. pontjának webes számai nem), a tiltólista (8. pont) és a cél: 1920×1080, 60 képkocka másodpercenként ezen a gépen (p95 ≤ 16,7 ms). Ha a részletesség és a sebesség ütközik, mérj, írd le a két lehetőséget a tulajnak, és ne vegyél el csendben a látványból.
 
 ## 7. Mit érdemes átvenni a régiből
 
-A teljes leltár: `plans\03_UJRAHASZNOSITASI_LELTAR.md`.
+A teljes leltár: `plans\03_UJRAHASZNOSITASI_LELTAR.md`. Az útvonalak a `RegiForras\` alatt értendők, kivéve, ahol más áll.
 
-| Forrás a `RegiForras\` alatt | Mire jó |
+| Forrás | Mire jó |
 |---|---|
 | `game\src\sim\**`, `game\tests\**` | kipróbált fizika-, gumi-, ellenfél- és versenylogika TypeScriptben: az algoritmus és a tesztek várt értékei C++-ba átírhatók |
 | `game\data\cars\gt3.json`, `tires\slick-gt3.json` | kiinduló autó- és gumiadatok |
-| `plans\ue5\START\adat\harbor-night\` | saját tervezésű, validált kikötői pálya (2,6 km) falakkal, rázókövekkel, tereptárgyakkal; AI-futammal kipróbálva |
+| `F:\ApexUnreal\plans\ue5\START\adat\harbor-night\` | saját tervezésű, validált kikötői pálya (2,6 km) falakkal, rázókövekkel, tereptárgyakkal; AI-futammal kipróbálva |
 | `ue5\Source\**` | az osztályok felosztása mint ötlet; a kód soha nem fordult le, ezért egészben ne másold |
-| `ue5\Docs\WINDOWS_BUILD_UTMUTATO.md` | telepítési lépések és hibatábla |
+| `ue5\Docs\WINDOWS_BUILD_UTMUTATO.md` | csak az 1., 2. és 12. fejezet: telepítés és hibatábla; a többi a régi mappába írna |
 
 Nem vehető át: az `index.html` kódja, a letöltött autómodellek, a valódi pályák nyomvonala és neve, a beágyazott képek.
 
@@ -147,7 +150,8 @@ Nem vehető át: az `index.html` kódja, a letöltött autómodellek, a valódi 
 
 ## 9. A gép biztonsága
 
-- Írni és törölni csak az `F:\ApexUnreal` alatt szabad. A régi projekthez, a motor telepítéséhez és a tulaj más fájljaihoz ne nyúlj.
+- Írni és törölni csak az `F:\ApexUnreal` alatt szabad; kivétel a motor saját gyorsítótára és naplója. A régi projekthez, a motor telepítéséhez és a tulaj más fájljaihoz ne nyúlj.
+- **`git clean` tilos**: a képcsomagot és a mesterfájlokat is törölné. Takarítani csak név szerint megadott gyorsítótár-mappát szabad.
 - Program, Visual Studio-összetevő vagy 5 GB-nál nagyobb letöltés előtt kérdezz.
 - Jelszót, Epic-fiókot a tulaj ad meg a saját ablakában; ne kérd el, és ne írd fájlba.
 - A hosszú műveletek (fordítás, árnyalók, csomagolás) háttérben fussanak, naplófájllal; ne indítsd újra őket, amíg a napló halad.

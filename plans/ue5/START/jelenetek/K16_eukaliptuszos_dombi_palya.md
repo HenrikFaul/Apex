@@ -2,7 +2,7 @@
 
 Referenciakép: `Referencia\K16_eukaliptuszos_dombi_palya.jpg` · Tételek: 50 · Sprint: U08, U09, U12, U15, U16
 
-Állapotok: `nincs`, `vázlat`, `folyamatban`, `kész` (a `CLAUDE.md` 2.3 pontja szerint); `nem kell`: a kép mellékterméke, nem játékelem.
+Állapotok: `nincs`, `vázlat`, `folyamatban`, `bemutatható` (a `CLAUDE.md` 2.3 pontja szerint), `kész` (a tulaj elfogadta); `nem kell`: a kép mellékterméke, nem játékelem.
 
 ## A jelenet
 

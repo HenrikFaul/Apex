@@ -2,7 +2,7 @@
 
 Referenciakép: `Referencia\K11_esos_ejszaka_kovetokamera.jpg` · Tételek: 54 · Sprint: U08, U12, U14, U15, U16
 
-Állapotok: `nincs`, `vázlat`, `folyamatban`, `kész` (a `CLAUDE.md` 2.3 pontja szerint); `nem kell`: a kép mellékterméke, nem játékelem.
+Állapotok: `nincs`, `vázlat`, `folyamatban`, `bemutatható` (a `CLAUDE.md` 2.3 pontja szerint), `kész` (a tulaj elfogadta); `nem kell`: a kép mellékterméke, nem játékelem.
 
 ## A jelenet
 

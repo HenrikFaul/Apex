@@ -2,7 +2,7 @@
 
 Referenciakép: `Referencia\K12_naplemente_pilotafulke_gt.jpg` · Tételek: 66 · Sprint: U08, U09, U12, U15, U16
 
-Állapotok: `nincs`, `vázlat`, `folyamatban`, `kész` (a `CLAUDE.md` 2.3 pontja szerint); `nem kell`: a kép mellékterméke, nem játékelem.
+Állapotok: `nincs`, `vázlat`, `folyamatban`, `bemutatható` (a `CLAUDE.md` 2.3 pontja szerint), `kész` (a tulaj elfogadta); `nem kell`: a kép mellékterméke, nem játékelem.
 
 ## A jelenet
 

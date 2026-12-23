@@ -7,7 +7,7 @@
 1. Hozd létre az `F:\ApexUnreal` mappát, és indíts benne egy Claude-munkamenetet: a Claude Desktop alkalmazásból, vagy PowerShellben, ebben a mappában a `claude remote-control` paranccsal (ez a telefonos Claude Code alkalmazásban is megjelenik).
 2. Másold be ezt az üzenetet:
 
-   > Ebben az üres mappában (`F:\ApexUnreal`) új Unreal Engine 5.9 projektet kezdünk. Klónozd a https://github.com/HenrikFaul/Apex repót a `RegiForras` almappába, és olvasd el a `claude/apex-audit-sprint-plans` ágán a `plans/ue5/START/CLAUDE.md` fájlt: ez a fő vezérlőfájl. Hajtsd végre a 4. pontját (Az első nap), az elejétől. A régi projekthez ne nyúlj.
+   > Ebben az üres mappában (`F:\ApexUnreal`) új Unreal Engine 5.9 projektet kezdünk. Klónozd a https://github.com/HenrikFaul/Apex repót a `RegiForras` almappába. Az `origin/claude/apex-audit-sprint-plans` ágról olvasd el a `plans/ue5/START/CLAUDE.md` fájlt: ez a fő vezérlőfájl. Hajtsd végre a 4. pontját (Az első nap), az elejétől. A régi projekthez ne nyúlj.
 
 3. A referenciaképek csomagját bontsd ki az `F:\ApexUnreal\Referencia` mappába. A képek nem kerülnek a repóba, mert az nyilvános.
 
@@ -18,7 +18,7 @@ Ez a könyvtár csak terveket és kiinduló adatot tartalmaz; a játék kódját
 | Fájl vagy könyvtár | Tartalom | Állapot |
 |---|---|---|
 | [`ue5/START/CLAUDE.md`](ue5/START/CLAUDE.md) | az új Unreal-projekt fő vezérlőfájlja: követelmény, munkamenet, első nap, sorrend | kész |
-| [`ue5/START/KEPI_MERCE.md`](ue5/START/KEPI_MERCE.md) és `ue5/START/kepek/` | a tulaj képeinek teljes tárgyjegyzéke, minőségi előírás, U07–U16 sprint | kész |
+| [`ue5/START/KEPI_MERCE.md`](ue5/START/KEPI_MERCE.md) és `ue5/START/jelenetek/` | a tulaj képeinek teljes tárgyjegyzéke, minőségi előírás, U07–U16 sprint | kész |
 | `ue5/START/adat/harbor-night/` | saját tervezésű kikötői pálya adatai, AI-futammal igazolva | kész |
 | `ue5/U01…U06_*.md` | az Unreal-sáv alapsprintjei | kész |
 | `KOZOS_ALAP.md` | kötelező döntések, azonosítók, kapuk, tiltólista | kész |

@@ -8,10 +8,10 @@
 | Döntés | Tartalom |
 |---|---|
 | Platform | A tulaj 2026-12-23-i döntése: a fejlesztés **Unreal Engine 5.9**-ben folytatódik, a tulaj windowsos gépén, **új könyvtárban és új projektben** (`F:\ApexUnreal`). Vezérlőfájl: `ue5/START/CLAUDE.md`. A 20 web sprint (`web/W01…W20`) érvényes terv marad, de nem ez a soron következő munka. |
-| Képi mérce | A tulaj 20 képe: a rajtuk látható **minden** tárgy kidolgozva szerepel a játékban. Átvételi lista: `ue5/START/KEPI_MERCE.md` és `ue5/START/kepek/`. |
+| Képi mérce | A tulaj 20 képe: a rajtuk látható **minden** tárgy kidolgozva szerepel a játékban. Átvételi lista: `ue5/START/KEPI_MERCE.md` és `ue5/START/jelenetek/`. |
 | Architektúra | **Tiszta újraírás** új könyvtárban. A jelenlegi játék (gyökér `index.html`, `lib/`) befagyasztott referencia: a W20 kiadási sprintig **senki nem módosítja**. Egyetlen kivétel: a DEF-046 egysoros javítása, a tulaj kérésére (`699b8be`); az összevetések alapvonala ez az állapot. |
 | Célhardver | Desktop 60 FPS, mobil 30 FPS (profilok a 4. pontban). |
-| Sorrend | Előbb kód és kódminőség, csak utána képernyős és kézi tesztelés (6. pont). |
+| Sorrend | A web sávban előbb kód és kódminőség, csak utána képernyős és kézi tesztelés (6. pont). Az új Unreal-projektben a kód és a látvány együtt halad (`ue5/START/CLAUDE.md`, 5. pont). |
 | Regresszió | Nulla tolerancia: egy sprint csak akkor zárható, ha minden korábban PASS állapotú kapu újrafuttatva is PASS. |
 | Jog | Kiadott buildben csak terjeszthető licencű asset lehet; valódi márka, logó, csapat- és pályanév csak írásos licenccel. Alapértelmezés: fiktív márkák és „ihletett" pályák. |
 
@@ -36,7 +36,7 @@ game/                  ÚJ web kódbázis (W01 hozza létre)
   tests/unit/  tests/sim/  tests/e2e/  tests/visual/  tests/perf/
   tools/               offline asset-pipeline, pálya-validátor, telemetria-elemző
   evidence/            kapu-bizonyítékok sprintenként (JSON, képek, trace-ek)
-ue5/                   UE5 projekt (meglévő váz, az U-sprintek fejlesztik)
+ue5/                   régi UE5-váz — CSAK OLVASOTT FORRÁS; az új projekt helye: F:\ApexUnreal\Jatek
 plans/                 ez a tervkönyvtár
 godot/, android/       befagyasztva; az Android-csomagolást a W19 az új kódbázisra építi újra
 ```
@@ -171,12 +171,13 @@ Egy szint csak akkor futtatható, ha az összes előző zöld. Kódteszt PASS ne
 | W18 | Hang: motor, gumi, szél, eső, ütközés, rádió | W04, W06, W09 |
 | W19 | Teljesítmény, memória, mobil profil, Android-csomagolás | W01–W18 |
 | W20 | Kiadás: replay, fotómód, mentés, élesítés, legacy lecserélése, visszaállási terv | W01–W19 |
-| U01 | UE5 projekt-alap és build-lánc, a meglévő C++ váz fordíthatóvá tétele | — |
+| U01 | UE5 projekt-alap és build-lánc az új projektben (`F:\ApexUnreal\Jatek`); a régi C++ vázból csak részletek jönnek át | — |
 | U02 | Jármű (Chaos), bemenet, telemetria, tesztpálya | U01 |
 | U03 | Pálya-pipeline a közös pályaadatból (a meglévő spline-fájlok kivezetve, ADR-U04), versenybíró, AI | U02 |
 | U04 | Látvány: Lumen, Nanite, VSM, nedves éjszakai látványlabor | U03 |
 | U05 | Tartalom: pályák, autók, HUD (UMG), hang (MetaSounds) | U04 |
-| U06 | Teljesítmény, csomagolás, kiadási mátrix | U05 |
+| U06 | Teljesítmény, csomagolás, kiadási mátrix | U05, U07–U16 |
+| U07–U16 | A tulaj képeinek tartalma: hős-jelenet, autók és törés, szereplők, box és műhely, négy környezet, effektek, kijelzők (`ue5/START/KEPI_MERCE.md`, 4. pont) | U00 (első nap); a vezethető jelenethez U01–U03 |
 
 A két sáv közös adatszerződése: a pályaadat-séma (W05 ↔ U03) és a járműparaméter-séma (W06 ↔ U02).
 

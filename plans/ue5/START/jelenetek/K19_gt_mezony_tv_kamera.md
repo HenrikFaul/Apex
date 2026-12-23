@@ -2,7 +2,7 @@
 
 Referenciakép: `Referencia\K19_gt_mezony_tv_kamera.jpg` · Tételek: 46 · Sprint: U08, U09, U12, U15
 
-Állapotok: `nincs`, `vázlat`, `folyamatban`, `kész` (a `CLAUDE.md` 2.3 pontja szerint); `nem kell`: a kép mellékterméke, nem játékelem.
+Állapotok: `nincs`, `vázlat`, `folyamatban`, `bemutatható` (a `CLAUDE.md` 2.3 pontja szerint), `kész` (a tulaj elfogadta); `nem kell`: a kép mellékterméke, nem játékelem.
 
 ## A jelenet
 
