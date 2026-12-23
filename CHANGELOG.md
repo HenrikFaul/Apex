@@ -1,5 +1,10 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## Kármentés 7 (folyamatban)
+- Kirakatok: 12 új üzletbelső valódi (CC0) bútormodellekkel és emberekkel a játékdobozszerű rajzok helyett; parkoló autók és járókelők a járdán.
+- Városi pályák: nyomtatott vagy LED-es palánk a csupasz szalagkorlát helyett, végig drótháló; tűzijáték és lézerek az egész pálya fölött.
+- Hibajavítás: a vizes út tükröződésének kódja egy hiányzó szorzásjel miatt a 3. kör óta el sem indult. Most működik, hosszú függőleges fénycsíkokkal.
+
 ## 2026-12-23 — Kármentés 6: csapatautó, éjszakai városok, naplemente, hó
 - A saját csapat autója: fekete-piros festés a kosos logóval (`lib/livery.js`); az egyetlen anyagból álló modellek eredeti festése marad.
 - Rajttáblás csapattagok a rajtnál, kosos táblával; a rajt után hátralépnek és eltűnnek.
