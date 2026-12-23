@@ -1488,9 +1488,9 @@ body.ref10at.tram06-hud .tbtn[data-k="left"],body.ref10at.tram06-hud .tbtn[data-
         <input type="range" id="rng-brake" min="48" max="64" step="1" value="56">
         <label class="lab">TC / ABS</label>
         <select id="sel-assist">
-          <option value="0">Ki — nyers autó</option>
-          <option value="1">TC3 / ABS3 — versenymód</option>
-          <option value="2" selected>TC6 / ABS6 — biztonságos</option>
+          <option value="0">Ki — nyers autó, segéd nélkül</option>
+          <option value="1">TC3 / ABS3 — versenymód, kis kormánysegéd</option>
+          <option value="2" selected>TC6 / ABS6 — biztonságos, kormány- és féksegéd</option>
         </select>
       </div>
       <div class="card">
@@ -4546,8 +4546,8 @@ const WEATHERS={golden:{label:"Aranyóra, száraz",grip:1.0,wet:0},rain:{label:"
 const APEX_PHYS = (() => {
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const G = 9.81;
-  const LAT_FACTOR = 1.28;    // arcade tapadási tartalék oldalirányban
-  const BRAKE_FACTOR = 1.32;  // slick csúcs-tapadás fékezésben
+  const LAT_FACTOR = 1.55;    // arcade tapadási tartalék oldalirányban
+  const BRAKE_FACTOR = 1.55;  // slick csúcs-tapadás fékezésben
 
   /* --- Gumi hőmérséklet: optimum-görbe (a régi monoton tempF helyett) --- */
   // Régi: tempF = clamp(.82+(T-55)/90,.8,1.05) -> 76°C felett örökre max,
@@ -39494,6 +39494,29 @@ function _n11wPost(p,side){
     wallCool:+(p._wallCool||0).toFixed(3)};}
 
 /* ================= Fizika (játékos) ================= */
+/* Vezetéssegéd (assist 1-2): az út íve szerint előre kormányoz, elengedett kormánynál a pályával
+   párhuzamosba állít, és a biztonságos fokozatban a túl gyors kanyar előtt magától fékez. */
+const _asA=_mkSm(),_asB=_mkSm();
+function roadHeading(s,out){const t=sampleAt(s,out).tan;return Math.atan2(-t.x,-t.z);}
+const wrapPi=a=>Math.atan2(Math.sin(a),Math.cos(a));
+function driveAssist(p,vf,capAcc,steerIn,u){
+  const lead=2+vf*.16,h0=roadHeading(p.progress+lead,_asA),h1=roadHeading(p.progress+lead+10,_asB);
+  const road=wrapPi(h1-h0)/10*vf;let yaw,w=0;
+  if(cfg.assist===2){ // a gomb az úthoz mért irányt ad, nem fordulási sebességet: elengedve párhuzamosba áll
+    const into=u*road>0?Math.abs(u):0,side=Math.asin(Math.min(.5,(6+vf*.07)/vf))*u;
+    yaw=road*(.62+.38*into)+wrapPi(h0+side-p.heading)*2.8;
+    w=THREE.MathUtils.clamp((vf-3)/5,0,1); // lassan (visszafordulás) marad a közvetlen kormány
+  }else{const against=steerIn*road<0;
+    yaw=road*.55*(against?.45:.92)+(steerIn===0?wrapPi(h0-p.heading)*.9:0);}
+  let brake=0;
+  if(cfg.assist===2&&vf>14){
+    const aLat=capAcc*.74,dec=9;let vm=1e3,prev=roadHeading(p.progress+4,_asA);
+    for(let d=4;d<vf*vf/(2*dec)+20;d+=8){
+      const h=roadHeading(p.progress+d+8,_asA),c=Math.abs(wrapPi(h-prev))/8;prev=h;
+      if(c>.002)vm=Math.min(vm,Math.sqrt(aLat/c+2*dec*d));}
+    brake=THREE.MathUtils.clamp((vf-vm)/3,0,1);}
+  return{yaw,brake,w};
+}
 function stepPlayer(dt){
   if(!player||!player.spec)return;
   const p=player,spec=p.spec,comp=COMPOUNDS[p.compound],wet=WEATHERS[cfg.weather].wet;
@@ -39552,13 +39575,18 @@ function stepPlayer(dt){
     const rate=(_P0DRIVE?(reversing?8.0*limit+1.6:shrinking||target===0?7.0*limit+1.2:5.6*limit+1.0):(reversing?4.2*limit+.9:shrinking||target===0?4.5*limit+.8:2.3*limit+.25))*cfg.steerSens; /* APEX-P0DRIVE */ /* APEX-P0-LOAD2B */
     p.steer+=THREE.MathUtils.clamp(target-p.steer,-rate*dt,rate*dt);
   }
+  const _as=cfg.assist>0&&!input.hand&&vf>3&&!(_p0d&&(_p0d.active||_p0d.recovering))&&
+    Math.abs(wrapPi(roadHeading(p.progress,_asA)-p.heading))<.9
+    ?driveAssist(p,vf,APEX_PHYS.latCap(mu,down),steerIn,THREE.MathUtils.clamp(p.steer/Math.max(p._steerLimit||1,.06),-1,1)):null;
+  p._autoBrake=_as?_as.brake:0;
+  const brakeIn=Math.max(input.brake,p._autoBrake),gasIn=input.gas*(1-Math.min(1,p._autoBrake*2));
   // hosszirányú erők először (súrlódási körhöz)
   const topMS=APEX_PHYS.topMS(spec,cfg.wing,p.drs,p.dmgAero);
   let acc=0;
-  const boosting=input.boost&&p.ers>.02&&vf>2&&input.gas>.02;
-  if(input.gas>.02&&p.fuel>0){
-    const spin=(speed<14&&input.gas>.85&&cfg.assist===0)?.78:1;
-    acc=APEX_PHYS.engineAcc(spec,vf,topMS,input.gas*spin,cfg.assist);
+  const boosting=input.boost&&p.ers>.02&&vf>2&&gasIn>.02;
+  if(gasIn>.02&&p.fuel>0){
+    const spin=(speed<14&&gasIn>.85&&cfg.assist===0)?.78:1;
+    acc=APEX_PHYS.engineAcc(spec,vf,topMS,gasIn*spin,cfg.assist);
     if(boosting){acc+=APEX_PHYS.ersAcc(spec,vf,topMS);
       p.ers=Math.max(0,p.ers-dt*APEX_PHYS.ERS.drain);}
     if(p.shockT>0){p.shockT-=dt;acc+=APEX_PHYS.ERS.shockAcc*
@@ -39567,12 +39595,12 @@ function stepPlayer(dt){
     if(input.hand)acc*=(_p0d?_p0d.engineKeep:APEX_PHYS.DRIFT.engineKeep); /* APEX-P0DRIFT */
   }
   p.locked=false;
-  if(input.brake>.02){
+  if(brakeIn>.02){
     if(vf>.6){const bd=APEX_PHYS.brakeDecel({spec,mu,down,bias:cfg.brakeBias,
-        brakeTemp:p.brakeTemp,assist:cfg.assist,brakeInput:input.brake,
+        brakeTemp:p.brakeTemp,assist:cfg.assist,brakeInput:brakeIn,
         speed,dmgBrake:p.dmgBrake});
       acc-=bd.decel*(_P0DRIVE&&cfg.assist>=1?1-.22*Math.min(1,Math.abs(p.steer)/Math.max(p._steerLimit||1,.01)):1);p.locked=bd.locked; /* APEX-P0DRIVE trail-brake */
-      p.brakeTemp=Math.min(980,p.brakeTemp+dt*APEX_PHYS.brakeHeatRate(speed,input.brake,cfg.brakeBias));}
+      p.brakeTemp=Math.min(980,p.brakeTemp+dt*APEX_PHYS.brakeHeatRate(speed,brakeIn,cfg.brakeBias));}
     else acc=Math.max(acc-6.5,-(vf+11)*2); // tolatás
   }
   /* APEX-U17-PHYS: tengelyterhelés (előző al-lépés acc/latG, stabil)
@@ -39589,6 +39617,9 @@ function stepPlayer(dt){
   let yawDemand=p.steer*maxSteer*
     THREE.MathUtils.clamp(speed,P0STEER?0:3.2,46)/2.9;
   if(_u17&&!input.hand)yawDemand*=_u17.yawGain; /* APEX-U17-PHYS */
+  if(_as){ // a segéd legfeljebb a tapadási határig fordít, így nem csúsztatja meg az autót
+    const _cy=APEX_PHYS.latCap(mu,down)/speed*.97;
+    yawDemand=THREE.MathUtils.clamp(cfg.assist===2?yawDemand*(1-_as.w)+_as.yaw*_as.w:yawDemand*.8+_as.yaw,-_cy,_cy);}
   if(input.hand&&speed>7)yawDemand*=(_p0d?_p0d.yawScale:APEX_PHYS.DRIFT.yawBoost); /* APEX-P0DRIFT */
   if(Math.abs(vr)>speed*.55&&speed>16)yawDemand*=.82;
   if(cfg.assist>0&&speed>18&&!(_p0d&&_p0d.active))yawDemand-=_P0DRIVE?THREE.MathUtils.clamp(vr*.030,-.30,.30)*(cfg.assist===2?1:.65):THREE.MathUtils.clamp(vr*.012,-.16,.16)*cfg.assist*.5; /* APEX-P0DRIVE APEX-P0DRIFT */
@@ -39596,7 +39627,7 @@ function stepPlayer(dt){
   if(vf<-.5)yawDemand*=-1;
   const longUtil=Math.abs(acc)/Math.max(APEX_PHYS.latCap(mu,down),1);
   const yawTarget=APEX_PHYS.yawCapped(yawDemand,vf,_u17?mu*_u17.grip:mu,down,longUtil*(_P0DRIVE?.6:1),!!input.hand) /* APEX-P0DRIVE */ /* APEX-U17-PHYS */
-    + (p.dmgSusp>.15?Math.sign(p._dmgSide||1)*p.dmgSusp*.05*Math.min(speed/30,1):0);
+    + (p.dmgSusp>.15&&cfg.assist===0?Math.sign(p._dmgSide||1)*p.dmgSusp*.05*Math.min(speed/30,1):0);
   const _yawT=(_p0d&&(_p0d.active||_p0d.recovering))
     ?THREE.MathUtils.clamp(yawTarget+_p0d.yawAdd,-_p0d.yawCap,_p0d.yawCap):yawTarget; /* APEX-P0DRIFT */
   let yawRate=_yawT;
@@ -39657,7 +39688,7 @@ function stepPlayer(dt){
     const r=APEX_P0COLL.wallVel(vn,vtLen,sgn,p._wallCool||0);
     if(r.hit){
       if(_U17PHYS&&r.impact>3){ /* APEX-U17-PHYS szögimpulzus+FFB */
-        p._yawSm=(p._yawSm||0)+APEX_U17.wallYawKick(r.impact,sgn,vf,vr);
+        p._yawSm=(p._yawSm||0)+APEX_U17.wallYawKick(r.impact,sgn,vf,vr)*(cfg.assist===2?0:cfg.assist?.5:1);
         p._ffbImpact=Math.max(p._ffbImpact||0,r.impact);}
       p.vel.copy(vtVec.multiplyScalar(vtLen>1e-9?r.vt/vtLen:0))
            .addScaledVector(side,r.vn);
@@ -39694,6 +39725,9 @@ function stepPlayer(dt){
    }
   }
   if(p._wallCool>0)p._wallCool-=dt;
+  if(cfg.assist>0&&Math.abs(lat)>lim-.6&&!input.hand){ // a fal mentén az orr visszafordul az út irányába, nem ragad be
+    const e=wrapPi(roadHeading(p.progress,_asA)-p.heading);
+    if(Math.abs(e)<2.2&&vf>-1)p.heading+=e*(1-Math.exp(-dt*(cfg.assist===2?4:2)));}
   p.lat=lat;p.offtrack=Math.abs(lat)>ROAD_W/2+Math.max(p0id(currentTrack).kerbW,.25)*.96; /* APEX-P0IDENTITY legacy 1.3*.96=1.25 */
   _n11wPost(p,side); /* APEX-NEXT11WALL */
   // magasság + progresszió
@@ -40174,7 +40208,7 @@ function aiCollisionStepLegacy(dt) {
       player.dmgSusp = Math.min(1, player.dmgSusp + sp.susp);
       player.dmgBrake = Math.min(1, player.dmgBrake + sp.brake);
       player._dmgSide = player.lat >= ai.lat ? 1 : -1;
-      player.damage = Math.min(1, player.damage + dd);
+      player.damage = Math.min(1, player.damage + dd * (cfg.assist === 2 ? .35 : 1));
       for (let i = 0; i < 16; i++) sparks.emit(player.pos.x, player.pos.y + 0.4,
         player.pos.z, (Math.random() - 0.5) * 8, Math.random() * 4,
         (Math.random() - 0.5) * 8, 0.5);
@@ -40291,7 +40325,7 @@ function aiCollisionStep(dt) {
     const _eff=_U17PHYS?APEX_U17.effImpact(rel,relN):rel;
     if(_U17PHYS&&relN>0.5){
       player._yawSm=(player._yawSm||0)+
-        APEX_U17.contactYawKick(relN,bx.axis,ds,dl);
+        APEX_U17.contactYawKick(relN,bx.axis,ds,dl)*(cfg.assist===2?.25:cfg.assist?.6:1);
       player._ffbImpact=Math.max(player._ffbImpact||0,relN);}
     if (_eff > 5 && player.hitCool <= 0) {
       player.shake = Math.min(0.5, _eff * 0.014); player.hitCool = 1.2;
@@ -40305,7 +40339,7 @@ function aiCollisionStep(dt) {
       player.dmgSusp = Math.min(1, player.dmgSusp + sp.susp);
       player.dmgBrake = Math.min(1, player.dmgBrake + sp.brake);
       player._dmgSide = player.lat >= ai.lat ? 1 : -1;
-      player.damage = Math.min(1, player.damage + dd);
+      player.damage = Math.min(1, player.damage + dd * (cfg.assist === 2 ? .35 : 1));
       for (let i = 0; i < 16; i++) sparks.emit(player.pos.x, player.pos.y + 0.4,
         player.pos.z, (Math.random() - 0.5) * 8, Math.random() * 4,
         (Math.random() - 0.5) * 8, 0.5);
