@@ -1,0 +1,5264 @@
+{
+ "keszult": "2026-12-23",
+ "egyseg": "méter",
+ "tengelyek": "+Y fel, −Z előre (haladási irány), +X jobbra; origó a talajon, középen (épületnél az alaprajz közepén, moduláris elemnél a modul közepén)",
+ "megjegyzes": [
+  "EXT_meshopt_compression: MeshoptDecoder kell hozzá; a képek WebP-ek (EXT_texture_webp). A webes játék GLTFLoader r160 + MeshoptDecoder párosa mindet beolvassa.",
+  "emissive kép: éjjeli fény (ablak, lámpa, megvilágított homlokzat); nappal emissiveIntensity = 0",
+  "ORM: R = takarás, G = érdesség, B = fém; a normáltérkép tangens nélküli (three.js) keretre készült",
+  "fenyek: a tárgy eredeti lámpái (glTF-irányok, lumen), legfeljebb a 16 legerősebb"
+ ],
+ "osszesen": {
+  "fajl": 86,
+  "haromszog": 867900,
+  "mb": 59.6
+ },
+ "elemek": [
+  {
+   "nev": "apexgt",
+   "csoport": "auto",
+   "fajl": "auto/apexgt.glb",
+   "haromszog": 78395,
+   "mb": 3.05,
+   "meret_m": [
+    2.24,
+    1.32,
+    4.69
+   ],
+   "doboz_m": {
+    "min": [
+     -1.12,
+     -0.0,
+     -2.3
+    ],
+    "max": [
+     1.12,
+     1.32,
+     2.4
+    ]
+   },
+   "anyagok": {
+    "paint": 9236,
+    "plastic_body": 35781,
+    "light_rear": 764,
+    "light_indicator": 112,
+    "light_front": 325,
+    "glass": 856,
+    "glass_rear_light": 747,
+    "glass_front_light": 976,
+    "interior": 9768,
+    "wheel": 16202,
+    "brake": 3628
+   },
+   "texturak": [
+    "2048x2048"
+   ],
+   "kepek": 4,
+   "mire_valo": "APEX GT kupé, ugyanaz a felépítés; paint = fő lakk",
+   "hatlap_szazalek": 0.58,
+   "csomopontok": {
+    "body": [
+     0,
+     0,
+     0
+    ],
+    "glass": [
+     0,
+     0,
+     0
+    ],
+    "interior": [
+     0,
+     0,
+     0
+    ],
+    "SteeringWheel": [
+     -0.37,
+     0.805,
+     -0.135
+    ],
+    "Wheel_FL": [
+     -0.8,
+     0.35,
+     -1.36
+    ],
+    "Caliper_FL": [
+     -0.8,
+     0.35,
+     -1.36
+    ],
+    "Wheel_FR": [
+     0.8,
+     0.35,
+     -1.36
+    ],
+    "Caliper_FR": [
+     0.8,
+     0.35,
+     -1.36
+    ],
+    "Wheel_RL": [
+     -0.807,
+     0.361,
+     1.36
+    ],
+    "Caliper_RL": [
+     -0.807,
+     0.361,
+     1.36
+    ],
+    "Wheel_RR": [
+     0.807,
+     0.361,
+     1.36
+    ],
+    "Caliper_RR": [
+     0.807,
+     0.361,
+     1.36
+    ],
+    "Cam_Cockpit": [
+     -0.37,
+     1.115,
+     0.4
+    ]
+   }
+  },
+  {
+   "nev": "apexgt_lod1",
+   "csoport": "auto",
+   "fajl": "auto/apexgt_lod1.glb",
+   "haromszog": 12746,
+   "mb": 0.84,
+   "meret_m": [
+    2.24,
+    1.32,
+    4.69
+   ],
+   "doboz_m": {
+    "min": [
+     -1.11,
+     -0.0,
+     -2.29
+    ],
+    "max": [
+     1.12,
+     1.32,
+     2.39
+    ]
+   },
+   "anyagok": {
+    "paint": 1912,
+    "plastic_body": 6407,
+    "light_rear": 176,
+    "light_indicator": 20,
+    "light_front": 16,
+    "glass": 212,
+    "glass_rear_light": 99,
+    "glass_front_light": 94,
+    "interior": 680,
+    "wheel": 3130
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: APEX GT kupé, ugyanaz a felépítés; paint = fő lakk",
+   "hatlap_szazalek": 1.25,
+   "csomopontok": {
+    "body": [
+     0,
+     0,
+     0
+    ],
+    "glass": [
+     0,
+     0,
+     0
+    ],
+    "interior": [
+     0,
+     0,
+     0
+    ],
+    "Wheel_FL": [
+     -0.8,
+     0.35,
+     -1.36
+    ],
+    "Wheel_FR": [
+     0.8,
+     0.35,
+     -1.36
+    ],
+    "Wheel_RL": [
+     -0.807,
+     0.361,
+     1.36
+    ],
+    "Wheel_RR": [
+     0.807,
+     0.361,
+     1.36
+    ],
+    "Cam_Cockpit": [
+     -0.37,
+     1.115,
+     0.4
+    ]
+   }
+  },
+  {
+   "nev": "kupe",
+   "csoport": "auto",
+   "fajl": "auto/kupe.glb",
+   "haromszog": 79097,
+   "mb": 2.82,
+   "meret_m": [
+    2.09,
+    1.32,
+    4.64
+   ],
+   "doboz_m": {
+    "min": [
+     -1.05,
+     -0.0,
+     -2.29
+    ],
+    "max": [
+     1.05,
+     1.32,
+     2.35
+    ]
+   },
+   "anyagok": {
+    "paint": 10708,
+    "paint_2": 996,
+    "plastic_body": 33464,
+    "light_rear": 681,
+    "light_front": 342,
+    "light_indicator": 29,
+    "decal": 259,
+    "glass": 657,
+    "glass_rear_light": 433,
+    "glass_front_light": 1435,
+    "interior": 9925,
+    "wheel": 16652,
+    "brake": 3516
+   },
+   "texturak": [
+    "2048x2048"
+   ],
+   "kepek": 4,
+   "mire_valo": "ALPENRING GT kupé, ugyanaz a felépítés; paint = fő lakk, paint_2 = tető és csíkok",
+   "hatlap_szazalek": 0.52,
+   "csomopontok": {
+    "body": [
+     0,
+     0,
+     0
+    ],
+    "glass": [
+     0,
+     0,
+     0
+    ],
+    "interior": [
+     0,
+     0,
+     0
+    ],
+    "SteeringWheel": [
+     -0.365,
+     0.79,
+     -0.295
+    ],
+    "Wheel_FL": [
+     -0.805,
+     0.345,
+     -1.31
+    ],
+    "Caliper_FL": [
+     -0.805,
+     0.345,
+     -1.31
+    ],
+    "Wheel_FR": [
+     0.805,
+     0.345,
+     -1.31
+    ],
+    "Caliper_FR": [
+     0.805,
+     0.345,
+     -1.31
+    ],
+    "Wheel_RL": [
+     -0.825,
+     0.362,
+     1.31
+    ],
+    "Caliper_RL": [
+     -0.825,
+     0.362,
+     1.31
+    ],
+    "Wheel_RR": [
+     0.825,
+     0.362,
+     1.31
+    ],
+    "Caliper_RR": [
+     0.825,
+     0.362,
+     1.31
+    ],
+    "Cam_Cockpit": [
+     -0.365,
+     1.06,
+     0.33
+    ]
+   }
+  },
+  {
+   "nev": "kupe_lod1",
+   "csoport": "auto",
+   "fajl": "auto/kupe_lod1.glb",
+   "haromszog": 13213,
+   "mb": 0.85,
+   "meret_m": [
+    2.09,
+    1.32,
+    4.63
+   ],
+   "doboz_m": {
+    "min": [
+     -1.04,
+     -0.0,
+     -2.28
+    ],
+    "max": [
+     1.04,
+     1.32,
+     2.34
+    ]
+   },
+   "anyagok": {
+    "paint": 2268,
+    "paint_2": 352,
+    "plastic_body": 6171,
+    "light_rear": 137,
+    "light_front": 22,
+    "decal": 60,
+    "glass": 195,
+    "glass_rear_light": 99,
+    "glass_front_light": 119,
+    "interior": 682,
+    "wheel": 3108
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: ALPENRING GT kupé, ugyanaz a felépítés; paint = fő lakk, paint_2 = tető és csíkok",
+   "hatlap_szazalek": 1.51,
+   "csomopontok": {
+    "body": [
+     0,
+     0,
+     0
+    ],
+    "glass": [
+     0,
+     0,
+     0
+    ],
+    "interior": [
+     0,
+     0,
+     0
+    ],
+    "Wheel_FL": [
+     -0.805,
+     0.345,
+     -1.31
+    ],
+    "Wheel_FR": [
+     0.805,
+     0.345,
+     -1.31
+    ],
+    "Wheel_RL": [
+     -0.825,
+     0.362,
+     1.31
+    ],
+    "Wheel_RR": [
+     0.825,
+     0.362,
+     1.31
+    ],
+    "Cam_Cockpit": [
+     -0.365,
+     1.06,
+     0.33
+    ]
+   }
+  },
+  {
+   "nev": "veltra",
+   "csoport": "auto",
+   "fajl": "auto/veltra.glb",
+   "haromszog": 80637,
+   "mb": 2.91,
+   "meret_m": [
+    2.28,
+    1.19,
+    4.58
+   ],
+   "doboz_m": {
+    "min": [
+     -1.14,
+     -0.0,
+     -2.35
+    ],
+    "max": [
+     1.14,
+     1.19,
+     2.23
+    ]
+   },
+   "anyagok": {
+    "paint": 6030,
+    "paint_3": 1528,
+    "plastic_body": 34596,
+    "paint_2": 1444,
+    "light_rear": 2044,
+    "light_front": 446,
+    "decal": 260,
+    "glass": 2078,
+    "glass_rear_light": 337,
+    "glass_front_light": 192,
+    "interior": 10137,
+    "wheel": 18018,
+    "brake": 3527
+   },
+   "texturak": [
+    "2048x2048"
+   ],
+   "kepek": 4,
+   "mire_valo": "VELTRA R versenyautó (csomópontok: body, glass, interior, SteeringWheel, Wheel_FL/FR/RL/RR, Caliper_*, Cam_Cockpit); paint = fő lakk, paint_2 és paint_3 = díszcsíkok, light_rear, light_front",
+   "hatlap_szazalek": 0.11,
+   "csomopontok": {
+    "body": [
+     0,
+     0,
+     0
+    ],
+    "glass": [
+     0,
+     0,
+     0
+    ],
+    "interior": [
+     0,
+     0,
+     0
+    ],
+    "SteeringWheel": [
+     -0.355,
+     0.655,
+     -0.335
+    ],
+    "Wheel_FL": [
+     -0.84,
+     0.34,
+     -1.34
+    ],
+    "Caliper_FL": [
+     -0.84,
+     0.34,
+     -1.34
+    ],
+    "Wheel_FR": [
+     0.84,
+     0.34,
+     -1.34
+    ],
+    "Caliper_FR": [
+     0.84,
+     0.34,
+     -1.34
+    ],
+    "Wheel_RL": [
+     -0.86,
+     0.355,
+     1.34
+    ],
+    "Caliper_RL": [
+     -0.86,
+     0.355,
+     1.34
+    ],
+    "Wheel_RR": [
+     0.86,
+     0.355,
+     1.34
+    ],
+    "Caliper_RR": [
+     0.86,
+     0.355,
+     1.34
+    ],
+    "Cam_Cockpit": [
+     -0.355,
+     0.985,
+     0.2
+    ]
+   }
+  },
+  {
+   "nev": "veltra_lod1",
+   "csoport": "auto",
+   "fajl": "auto/veltra_lod1.glb",
+   "haromszog": 13593,
+   "mb": 0.87,
+   "meret_m": [
+    2.28,
+    1.19,
+    4.57
+   ],
+   "doboz_m": {
+    "min": [
+     -1.14,
+     -0.0,
+     -2.34
+    ],
+    "max": [
+     1.14,
+     1.19,
+     2.23
+    ]
+   },
+   "anyagok": {
+    "paint": 1483,
+    "paint_3": 417,
+    "plastic_body": 6306,
+    "paint_2": 268,
+    "light_rear": 280,
+    "light_front": 42,
+    "decal": 60,
+    "glass": 285,
+    "glass_rear_light": 130,
+    "glass_front_light": 13,
+    "interior": 693,
+    "wheel": 3616
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: VELTRA R versenyautó (csomópontok: body, glass, interior, SteeringWheel, Wheel_FL/FR/RL/RR, Caliper_*, Cam_Cockpit); paint = fő lakk, paint_2 és paint_3 = díszcsíkok, light_rear, light_front",
+   "hatlap_szazalek": 1.21,
+   "csomopontok": {
+    "body": [
+     0,
+     0,
+     0
+    ],
+    "glass": [
+     0,
+     0,
+     0
+    ],
+    "interior": [
+     0,
+     0,
+     0
+    ],
+    "Wheel_FL": [
+     -0.84,
+     0.34,
+     -1.34
+    ],
+    "Wheel_FR": [
+     0.84,
+     0.34,
+     -1.34
+    ],
+    "Wheel_RL": [
+     -0.86,
+     0.355,
+     1.34
+    ],
+    "Wheel_RR": [
+     0.86,
+     0.355,
+     1.34
+    ],
+    "Cam_Cockpit": [
+     -0.355,
+     0.985,
+     0.2
+    ]
+   }
+  },
+  {
+   "nev": "emblema_aries",
+   "csoport": "henris",
+   "fajl": "henris/emblema_aries.glb",
+   "haromszog": 11017,
+   "mb": 1.32,
+   "meret_m": [
+    7.64,
+    19.04,
+    28.43
+   ],
+   "doboz_m": {
+    "min": [
+     11.4,
+     160.86,
+     -22.61
+    ],
+    "max": [
+     19.04,
+     179.9,
+     5.82
+    ]
+   },
+   "anyagok": {
+    "emblema_aries": 11017
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "a HENRIS LABS torony kos-emblémája és felirata; ugyanabban a keretben van, mint a henris/torony: azonos helyre kell tenni; az emissive kép az éjjeli ablak- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 39.92,
+   "fenyek_szama": 3,
+   "fenyek": [
+    {
+     "tipus": "szpot",
+     "hely": [
+      18.69,
+      160.2,
+      5.81
+     ],
+     "szin": "#CFE2FF",
+     "lumen": 15000,
+     "irany": [
+      -0.23,
+      0.84,
+      -0.49
+     ],
+     "nyilas_fok": 95
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      22.62,
+      160.2,
+      -7.32
+     ],
+     "szin": "#CFE2FF",
+     "lumen": 15000,
+     "irany": [
+      -0.41,
+      0.91,
+      -0.08
+     ],
+     "nyilas_fok": 95
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      24.4,
+      160.2,
+      -19.14
+     ],
+     "szin": "#CFE2FF",
+     "lumen": 15000,
+     "irany": [
+      -0.43,
+      0.86,
+      0.27
+     ],
+     "nyilas_fok": 95
+    }
+   ]
+  },
+  {
+   "nev": "emblema_aries_lod1",
+   "csoport": "henris",
+   "fajl": "henris/emblema_aries_lod1.glb",
+   "haromszog": 2178,
+   "mb": 0.42,
+   "meret_m": [
+    7.59,
+    18.92,
+    28.35
+   ],
+   "doboz_m": {
+    "min": [
+     11.4,
+     161.01,
+     -22.59
+    ],
+    "max": [
+     19.0,
+     179.92,
+     5.77
+    ]
+   },
+   "anyagok": {
+    "emblema_aries": 2178
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: a HENRIS LABS torony kos-emblémája és felirata; ugyanabban a keretben van, mint a henris/torony: azonos helyre kell tenni; az emissive kép az éjjeli ablak- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 35.77
+  },
+  {
+   "nev": "torony",
+   "csoport": "henris",
+   "fajl": "henris/torony.glb",
+   "haromszog": 58170,
+   "mb": 4.28,
+   "meret_m": [
+    64.8,
+    233.43,
+    91.52
+   ],
+   "doboz_m": {
+    "min": [
+     -32.36,
+     -0.02,
+     -53.21
+    ],
+    "max": [
+     32.43,
+     233.41,
+     38.31
+    ]
+   },
+   "anyagok": {
+    "torony": 58170
+   },
+   "texturak": [
+    "2048x2048"
+   ],
+   "kepek": 4,
+   "mire_valo": "234 m-es HENRIS LABS torony; az embléma külön fájl (henris/emblema_aries), azonos origóval; az emissive kép az éjjeli ablak- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 0.37,
+   "fenyek_szama": 36,
+   "fenyek": [
+    {
+     "tipus": "szpot",
+     "hely": [
+      28.96,
+      21.7,
+      22.22
+     ],
+     "szin": "#FFF1E0",
+     "lumen": 60000.0,
+     "irany": [
+      -0.17,
+      0.97,
+      -0.18
+     ],
+     "nyilas_fok": 17
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      31.74,
+      21.7,
+      -13.35
+     ],
+     "szin": "#FFF1E0",
+     "lumen": 36000.0,
+     "irany": [
+      -0.22,
+      0.97,
+      0.06
+     ],
+     "nyilas_fok": 15
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      28.31,
+      21.7,
+      23.0
+     ],
+     "szin": "#FFF1E0",
+     "lumen": 30000.0,
+     "irany": [
+      -0.35,
+      0.92,
+      -0.19
+     ],
+     "nyilas_fok": 44
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      18.97,
+      21.7,
+      -34.97
+     ],
+     "szin": "#FFF1E0",
+     "lumen": 30000.0,
+     "irany": [
+      -0.17,
+      0.95,
+      0.27
+     ],
+     "nyilas_fok": 17
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      18.97,
+      21.7,
+      -34.27
+     ],
+     "szin": "#FFF1E0",
+     "lumen": 26000.0,
+     "irany": [
+      -0.33,
+      0.87,
+      0.38
+     ],
+     "nyilas_fok": 42
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      14.2,
+      16.25,
+      -3.0
+     ],
+     "szin": "#FFC27C",
+     "lumen": 19000.0,
+     "irany": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      31.89,
+      21.7,
+      -12.77
+     ],
+     "szin": "#FFF1E0",
+     "lumen": 18000.0,
+     "irany": [
+      -0.42,
+      0.9,
+      0.1
+     ],
+     "nyilas_fok": 40
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      5.0,
+      21.7,
+      40.31
+     ],
+     "szin": "#FFF1E0",
+     "lumen": 18000.0,
+     "irany": [
+      -0.16,
+      0.9,
+      -0.4
+     ],
+     "nyilas_fok": 36
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      8.0,
+      16.25,
+      14.0
+     ],
+     "szin": "#FFC27C",
+     "lumen": 16000.0,
+     "irany": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      8.0,
+      16.25,
+      -20.0
+     ],
+     "szin": "#FFC27C",
+     "lumen": 16000.0,
+     "irany": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      -13.5,
+      16.25,
+      -3.0
+     ],
+     "szin": "#FFC27C",
+     "lumen": 14000.0,
+     "irany": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      7.0,
+      151.1,
+      -40.0
+     ],
+     "szin": "#FFBE7A",
+     "lumen": 9000.0,
+     "irany": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      6.0,
+      138.7,
+      -36.0
+     ],
+     "szin": "#FFBE7A",
+     "lumen": 9000.0,
+     "irany": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      14.0,
+      151.1,
+      -28.0
+     ],
+     "szin": "#FFBE7A",
+     "lumen": 7000.0,
+     "irany": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      14.0,
+      138.7,
+      -28.0
+     ],
+     "szin": "#FFBE7A",
+     "lumen": 7000.0,
+     "irany": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      22.0,
+      4.45,
+      -3.0
+     ],
+     "szin": "#FFC27C",
+     "lumen": 5200.0,
+     "irany": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "nev": "torony_lod1",
+   "csoport": "henris",
+   "fajl": "henris/torony_lod1.glb",
+   "haromszog": 10022,
+   "mb": 0.9,
+   "meret_m": [
+    64.79,
+    233.17,
+    91.47
+   ],
+   "doboz_m": {
+    "min": [
+     -32.36,
+     -0.0,
+     -53.21
+    ],
+    "max": [
+     32.42,
+     233.17,
+     38.27
+    ]
+   },
+   "anyagok": {
+    "torony": 10022
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: 234 m-es HENRIS LABS torony; az embléma külön fájl (henris/emblema_aries), azonos origóval; az emissive kép az éjjeli ablak- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 0.16
+  },
+  {
+   "nev": "bokorsor",
+   "csoport": "noveny",
+   "fajl": "noveny/bokorsor.glb",
+   "haromszog": 3537,
+   "mb": 0.49,
+   "meret_m": [
+    1.96,
+    2.14,
+    5.43
+   ],
+   "doboz_m": {
+    "min": [
+     -1.02,
+     -0.41,
+     -2.73
+    ],
+    "max": [
+     0.94,
+     1.73,
+     2.69
+    ]
+   },
+   "anyagok": {
+    "kereg": 393,
+    "level": 3144
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 3,
+   "mire_valo": "5,2 m-es bokorsor a pálya mögé",
+   "hatlap_szazalek": 0.01
+  },
+  {
+   "nev": "bokorsor_lod1",
+   "csoport": "noveny",
+   "fajl": "noveny/bokorsor_lod1.glb",
+   "haromszog": 924,
+   "mb": 0.21,
+   "meret_m": [
+    1.86,
+    2.05,
+    5.42
+   ],
+   "doboz_m": {
+    "min": [
+     -0.93,
+     -0.41,
+     -2.67
+    ],
+    "max": [
+     0.94,
+     1.64,
+     2.74
+    ]
+   },
+   "anyagok": {
+    "kereg": 44,
+    "level": 880
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: 5,2 m-es bokorsor a pálya mögé",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "dezsa_nagy",
+   "csoport": "noveny",
+   "fajl": "noveny/dezsa_nagy.glb",
+   "haromszog": 1342,
+   "mb": 0.06,
+   "meret_m": [
+    1.22,
+    0.62,
+    1.22
+   ],
+   "doboz_m": {
+    "min": [
+     -0.61,
+     0,
+     -0.61
+    ],
+    "max": [
+     0.61,
+     0.62,
+     0.61
+    ]
+   },
+   "anyagok": {
+    "dezsa_nagy": 1342
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "betondézsa földdel, növény nélkül",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "dezsa_nagy_lod1",
+   "csoport": "noveny",
+   "fajl": "noveny/dezsa_nagy_lod1.glb",
+   "haromszog": 297,
+   "mb": 0.02,
+   "meret_m": [
+    1.21,
+    0.62,
+    1.22
+   ],
+   "doboz_m": {
+    "min": [
+     -0.61,
+     0,
+     -0.61
+    ],
+    "max": [
+     0.6,
+     0.62,
+     0.61
+    ]
+   },
+   "anyagok": {
+    "dezsa_nagy": 297
+   },
+   "texturak": [
+    "256x256"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: betondézsa földdel, növény nélkül",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "diszfa_karcsu",
+   "csoport": "noveny",
+   "fajl": "noveny/diszfa_karcsu.glb",
+   "haromszog": 8600,
+   "mb": 0.5,
+   "meret_m": [
+    3.26,
+    7.75,
+    3.17
+   ],
+   "doboz_m": {
+    "min": [
+     -1.58,
+     -0.1,
+     -1.62
+    ],
+    "max": [
+     1.68,
+     7.64,
+     1.55
+    ]
+   },
+   "anyagok": {
+    "kereg": 3400,
+    "level": 5200
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 3,
+   "mire_valo": "karcsú díszfa karózva, 7,7 m",
+   "hatlap_szazalek": 0.02
+  },
+  {
+   "nev": "diszfa_karcsu_lod1",
+   "csoport": "noveny",
+   "fajl": "noveny/diszfa_karcsu_lod1.glb",
+   "haromszog": 1771,
+   "mb": 0.21,
+   "meret_m": [
+    3.39,
+    7.91,
+    3.22
+   ],
+   "doboz_m": {
+    "min": [
+     -1.67,
+     -0.1,
+     -1.64
+    ],
+    "max": [
+     1.72,
+     7.81,
+     1.58
+    ]
+   },
+   "anyagok": {
+    "kereg": 571,
+    "level": 1200
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: karcsú díszfa karózva, 7,7 m",
+   "hatlap_szazalek": 0.02
+  },
+  {
+   "nev": "diszfa_voros",
+   "csoport": "noveny",
+   "fajl": "noveny/diszfa_voros.glb",
+   "haromszog": 8746,
+   "mb": 0.53,
+   "meret_m": [
+    4.04,
+    5.9,
+    4.25
+   ],
+   "doboz_m": {
+    "min": [
+     -2.01,
+     -0.06,
+     -2.13
+    ],
+    "max": [
+     2.03,
+     5.83,
+     2.13
+    ]
+   },
+   "anyagok": {
+    "kereg": 2346,
+    "level": 6400
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 3,
+   "mire_valo": "vörös lombú díszfa, 6 m",
+   "hatlap_szazalek": 0.05
+  },
+  {
+   "nev": "diszfa_voros_lod1",
+   "csoport": "noveny",
+   "fajl": "noveny/diszfa_voros_lod1.glb",
+   "haromszog": 1734,
+   "mb": 0.24,
+   "meret_m": [
+    4.03,
+    5.87,
+    4.45
+   ],
+   "doboz_m": {
+    "min": [
+     -1.94,
+     -0.06,
+     -2.27
+    ],
+    "max": [
+     2.08,
+     5.81,
+     2.19
+    ]
+   },
+   "anyagok": {
+    "kereg": 374,
+    "level": 1360
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: vörös lombú díszfa, 6 m",
+   "hatlap_szazalek": 0.02
+  },
+  {
+   "nev": "fa_tavoli_a",
+   "csoport": "noveny",
+   "fajl": "noveny/fa_tavoli_a.glb",
+   "haromszog": 4535,
+   "mb": 0.53,
+   "meret_m": [
+    9.36,
+    10.03,
+    9.53
+   ],
+   "doboz_m": {
+    "min": [
+     -4.64,
+     -0.12,
+     -4.93
+    ],
+    "max": [
+     4.71,
+     9.91,
+     4.6
+    ]
+   },
+   "anyagok": {
+    "kereg": 991,
+    "level": 3544
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 3,
+   "mire_valo": "háttérfa, széles, 9,6 m",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "fa_tavoli_a_lod1",
+   "csoport": "noveny",
+   "fajl": "noveny/fa_tavoli_a_lod1.glb",
+   "haromszog": 1178,
+   "mb": 0.23,
+   "meret_m": [
+    9.22,
+    9.48,
+    9.5
+   ],
+   "doboz_m": {
+    "min": [
+     -4.8,
+     -0.12,
+     -5.14
+    ],
+    "max": [
+     4.43,
+     9.36,
+     4.37
+    ]
+   },
+   "anyagok": {
+    "kereg": 218,
+    "level": 960
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: háttérfa, széles, 9,6 m",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "fa_tavoli_b",
+   "csoport": "noveny",
+   "fajl": "noveny/fa_tavoli_b.glb",
+   "haromszog": 4236,
+   "mb": 0.46,
+   "meret_m": [
+    7.71,
+    11.17,
+    6.32
+   ],
+   "doboz_m": {
+    "min": [
+     -3.93,
+     -0.11,
+     -3.15
+    ],
+    "max": [
+     3.78,
+     11.07,
+     3.17
+    ]
+   },
+   "anyagok": {
+    "kereg": 900,
+    "level": 3336
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 3,
+   "mire_valo": "háttérfa, magas, 11,4 m",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "fa_tavoli_b_lod1",
+   "csoport": "noveny",
+   "fajl": "noveny/fa_tavoli_b_lod1.glb",
+   "haromszog": 1119,
+   "mb": 0.23,
+   "meret_m": [
+    7.74,
+    11.29,
+    6.13
+   ],
+   "doboz_m": {
+    "min": [
+     -3.87,
+     -0.11,
+     -3.04
+    ],
+    "max": [
+     3.88,
+     11.19,
+     3.09
+    ]
+   },
+   "anyagok": {
+    "kereg": 239,
+    "level": 880
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: háttérfa, magas, 11,4 m",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "platan_a",
+   "csoport": "noveny",
+   "fajl": "noveny/platan_a.glb",
+   "haromszog": 13930,
+   "mb": 0.66,
+   "meret_m": [
+    9.8,
+    13.21,
+    11.45
+   ],
+   "doboz_m": {
+    "min": [
+     -4.68,
+     -0.11,
+     -6.13
+    ],
+    "max": [
+     5.13,
+     13.1,
+     5.32
+    ]
+   },
+   "anyagok": {
+    "kereg": 5530,
+    "level": 8400
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 3,
+   "mire_valo": "nagy platán, 13 m",
+   "hatlap_szazalek": 0.06
+  },
+  {
+   "nev": "platan_a_lod1",
+   "csoport": "noveny",
+   "fajl": "noveny/platan_a_lod1.glb",
+   "haromszog": 2441,
+   "mb": 0.26,
+   "meret_m": [
+    10.27,
+    13.29,
+    12.08
+   ],
+   "doboz_m": {
+    "min": [
+     -4.83,
+     -0.11,
+     -6.34
+    ],
+    "max": [
+     5.43,
+     13.18,
+     5.74
+    ]
+   },
+   "anyagok": {
+    "kereg": 601,
+    "level": 1840
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: nagy platán, 13 m",
+   "hatlap_szazalek": 0.02
+  },
+  {
+   "nev": "platan_b",
+   "csoport": "noveny",
+   "fajl": "noveny/platan_b.glb",
+   "haromszog": 10223,
+   "mb": 0.58,
+   "meret_m": [
+    7.87,
+    10.89,
+    7.43
+   ],
+   "doboz_m": {
+    "min": [
+     -4.09,
+     -0.1,
+     -3.99
+    ],
+    "max": [
+     3.78,
+     10.79,
+     3.44
+    ]
+   },
+   "anyagok": {
+    "kereg": 3423,
+    "level": 6800
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 3,
+   "mire_valo": "karcsúbb platán, 11 m",
+   "hatlap_szazalek": 0.07
+  },
+  {
+   "nev": "platan_b_lod1",
+   "csoport": "noveny",
+   "fajl": "noveny/platan_b_lod1.glb",
+   "haromszog": 2049,
+   "mb": 0.24,
+   "meret_m": [
+    7.82,
+    11.26,
+    7.42
+   ],
+   "doboz_m": {
+    "min": [
+     -4.07,
+     -0.1,
+     -3.93
+    ],
+    "max": [
+     3.75,
+     11.15,
+     3.49
+    ]
+   },
+   "anyagok": {
+    "kereg": 529,
+    "level": 1520
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: karcsúbb platán, 11 m",
+   "hatlap_szazalek": 0.04
+  },
+  {
+   "nev": "soveny_kocka",
+   "csoport": "noveny",
+   "fajl": "noveny/soveny_kocka.glb",
+   "haromszog": 892,
+   "mb": 0.61,
+   "meret_m": [
+    1.01,
+    0.64,
+    1.27
+   ],
+   "doboz_m": {
+    "min": [
+     -0.5,
+     0,
+     -0.64
+    ],
+    "max": [
+     0.51,
+     0.64,
+     0.64
+    ]
+   },
+   "anyagok": {
+    "soveny": 446,
+    "soveny_belso": 446
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 3,
+   "mire_valo": "nyírt kockasövény, 1,3 × 1 m (betondézsába vagy sorba)",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "soveny_kocka_lod1",
+   "csoport": "noveny",
+   "fajl": "noveny/soveny_kocka_lod1.glb",
+   "haromszog": 160,
+   "mb": 0.06,
+   "meret_m": [
+    1.01,
+    0.64,
+    1.27
+   ],
+   "doboz_m": {
+    "min": [
+     -0.5,
+     0,
+     -0.64
+    ],
+    "max": [
+     0.51,
+     0.64,
+     0.64
+    ]
+   },
+   "anyagok": {
+    "soveny": 80,
+    "soveny_belso": 80
+   },
+   "texturak": [
+    "256x256"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: nyírt kockasövény, 1,3 × 1 m (betondézsába vagy sorba)",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "betonfal",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/betonfal.glb",
+   "haromszog": 3188,
+   "mb": 0.3,
+   "meret_m": [
+    0.62,
+    1.13,
+    2.01
+   ],
+   "doboz_m": {
+    "min": [
+     -0.31,
+     0,
+     -1.0
+    ],
+    "max": [
+     0.31,
+     1.13,
+     1.0
+    ]
+   },
+   "anyagok": {
+    "betonfal": 3188
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 3,
+   "mire_valo": "2 m-es betonterelő fal, hosszában (Z) egymás után rakható, 180°-kal is fordítható",
+   "hatlap_szazalek": 0.01
+  },
+  {
+   "nev": "betonfal_b",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/betonfal_b.glb",
+   "haromszog": 3193,
+   "mb": 0.28,
+   "meret_m": [
+    0.62,
+    1.14,
+    2.01
+   ],
+   "doboz_m": {
+    "min": [
+     -0.31,
+     0,
+     -1.0
+    ],
+    "max": [
+     0.31,
+     1.14,
+     1.0
+    ]
+   },
+   "anyagok": {
+    "betonfal_b": 3193
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 3,
+   "mire_valo": "2 m-es betonterelő fal, hosszában (Z) egymás után rakható, 180°-kal is fordítható",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "betonfal_b_lod1",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/betonfal_b_lod1.glb",
+   "haromszog": 417,
+   "mb": 0.1,
+   "meret_m": [
+    0.62,
+    1.11,
+    1.99
+   ],
+   "doboz_m": {
+    "min": [
+     -0.31,
+     0,
+     -0.99
+    ],
+    "max": [
+     0.31,
+     1.11,
+     0.99
+    ]
+   },
+   "anyagok": {
+    "betonfal_b": 417
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: 2 m-es betonterelő fal, hosszában (Z) egymás után rakható, 180°-kal is fordítható",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "betonfal_c",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/betonfal_c.glb",
+   "haromszog": 3192,
+   "mb": 0.29,
+   "meret_m": [
+    0.62,
+    1.14,
+    2.01
+   ],
+   "doboz_m": {
+    "min": [
+     -0.31,
+     0,
+     -1.0
+    ],
+    "max": [
+     0.31,
+     1.14,
+     1.0
+    ]
+   },
+   "anyagok": {
+    "betonfal_c": 3192
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 3,
+   "mire_valo": "2 m-es betonterelő fal, hosszában (Z) egymás után rakható, 180°-kal is fordítható",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "betonfal_c_lod1",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/betonfal_c_lod1.glb",
+   "haromszog": 421,
+   "mb": 0.09,
+   "meret_m": [
+    0.62,
+    1.11,
+    1.99
+   ],
+   "doboz_m": {
+    "min": [
+     -0.31,
+     0,
+     -0.99
+    ],
+    "max": [
+     0.31,
+     1.11,
+     0.99
+    ]
+   },
+   "anyagok": {
+    "betonfal_c": 421
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: 2 m-es betonterelő fal, hosszában (Z) egymás után rakható, 180°-kal is fordítható",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "betonfal_lod1",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/betonfal_lod1.glb",
+   "haromszog": 423,
+   "mb": 0.1,
+   "meret_m": [
+    0.62,
+    1.11,
+    1.99
+   ],
+   "doboz_m": {
+    "min": [
+     -0.31,
+     0,
+     -0.99
+    ],
+    "max": [
+     0.31,
+     1.11,
+     0.99
+    ]
+   },
+   "anyagok": {
+    "betonfal": 423
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: 2 m-es betonterelő fal, hosszában (Z) egymás után rakható, 180°-kal is fordítható",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "csokorlat",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/csokorlat.glb",
+   "haromszog": 2426,
+   "mb": 0.17,
+   "meret_m": [
+    0.18,
+    1.8,
+    3.05
+   ],
+   "doboz_m": {
+    "min": [
+     -0.09,
+     0.0,
+     -1.55
+    ],
+    "max": [
+     0.09,
+     1.8,
+     1.5
+    ]
+   },
+   "anyagok": {
+    "csokorlat": 2426
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "3 m-es csőkorlát",
+   "hatlap_szazalek": 0.24
+  },
+  {
+   "nev": "csokorlat_lod1",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/csokorlat_lod1.glb",
+   "haromszog": 498,
+   "mb": 0.05,
+   "meret_m": [
+    0.18,
+    1.8,
+    3.05
+   ],
+   "doboz_m": {
+    "min": [
+     -0.09,
+     0.0,
+     -1.55
+    ],
+    "max": [
+     0.09,
+     1.8,
+     1.5
+    ]
+   },
+   "anyagok": {
+    "csokorlat": 498
+   },
+   "texturak": [
+    "256x256"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: 3 m-es csőkorlát",
+   "hatlap_szazalek": 0.52
+  },
+  {
+   "nev": "daru",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/daru.glb",
+   "haromszog": 15100,
+   "mb": 0.52,
+   "meret_m": [
+    18.31,
+    31.82,
+    13.89
+   ],
+   "doboz_m": {
+    "min": [
+     -5.71,
+     -0.02,
+     -7.39
+    ],
+    "max": [
+     12.59,
+     31.81,
+     6.5
+    ]
+   },
+   "anyagok": {
+    "daru": 15100
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "32 m-es portáldaru; az emissive kép csak éjjel kell: emissiveIntensity 0 nappal",
+   "hatlap_szazalek": 0.1,
+   "fenyek_szama": 8,
+   "fenyek": [
+    {
+     "tipus": "pont",
+     "hely": [
+      11.1,
+      31.95,
+      -6.41
+     ],
+     "szin": "#FF2014",
+     "lumen": 160
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      -1.02,
+      17.52,
+      1.23
+     ],
+     "szin": "#FF2014",
+     "lumen": 160
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      2.31,
+      9.76,
+      2.13
+     ],
+     "szin": "#FFD4AE",
+     "lumen": 4200,
+     "irany": [
+      0.46,
+      -0.41,
+      0.79
+     ],
+     "nyilas_fok": 95
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      3.38,
+      9.76,
+      1.51
+     ],
+     "szin": "#FFD4AE",
+     "lumen": 4200,
+     "irany": [
+      0.46,
+      -0.41,
+      0.79
+     ],
+     "nyilas_fok": 95
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      2.45,
+      11.4,
+      0.95
+     ],
+     "szin": "#FFC27A",
+     "lumen": 1100
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      -2.77,
+      1.63,
+      3.53
+     ],
+     "szin": "#FFD4AE",
+     "lumen": 3400,
+     "irany": [
+      0.25,
+      0.9,
+      -0.35
+     ],
+     "nyilas_fok": 80
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      2.77,
+      1.63,
+      3.53
+     ],
+     "szin": "#FFD4AE",
+     "lumen": 3400,
+     "irany": [
+      -0.25,
+      0.9,
+      -0.35
+     ],
+     "nyilas_fok": 80
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      -0.26,
+      9.41,
+      2.75
+     ],
+     "szin": "#FFD4AE",
+     "lumen": 1500,
+     "irany": [
+      -0.11,
+      0.82,
+      -0.56
+     ],
+     "nyilas_fok": 125
+    }
+   ]
+  },
+  {
+   "nev": "daru_lod1",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/daru_lod1.glb",
+   "haromszog": 4954,
+   "mb": 0.2,
+   "meret_m": [
+    18.29,
+    31.79,
+    13.87
+   ],
+   "doboz_m": {
+    "min": [
+     -5.69,
+     -0.02,
+     -7.37
+    ],
+    "max": [
+     12.59,
+     31.78,
+     6.5
+    ]
+   },
+   "anyagok": {
+    "daru": 4954
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: 32 m-es portáldaru; az emissive kép csak éjjel kell: emissiveIntensity 0 nappal",
+   "hatlap_szazalek": 0.66
+  },
+  {
+   "nev": "kontener_40",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/kontener_40.glb",
+   "haromszog": 11984,
+   "mb": 0.36,
+   "meret_m": [
+    2.44,
+    2.59,
+    12.26
+   ],
+   "doboz_m": {
+    "min": [
+     -1.22,
+     0,
+     -6.1
+    ],
+    "max": [
+     1.22,
+     2.59,
+     6.16
+    ]
+   },
+   "anyagok": {
+    "kontener_40": 11984
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 3,
+   "mire_valo": "40 lábas konténer (vörös), rakatokhoz",
+   "hatlap_szazalek": 0.01
+  },
+  {
+   "nev": "kontener_40_b",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/kontener_40_b.glb",
+   "haromszog": 12007,
+   "mb": 0.38,
+   "meret_m": [
+    2.44,
+    2.59,
+    12.26
+   ],
+   "doboz_m": {
+    "min": [
+     -1.22,
+     0,
+     -6.1
+    ],
+    "max": [
+     1.22,
+     2.59,
+     6.16
+    ]
+   },
+   "anyagok": {
+    "kontener_40_b": 12007
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 3,
+   "mire_valo": "40 lábas konténer (kék), más kopás és horpadás",
+   "hatlap_szazalek": 0.01
+  },
+  {
+   "nev": "kontener_40_b_lod1",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/kontener_40_b_lod1.glb",
+   "haromszog": 1771,
+   "mb": 0.15,
+   "meret_m": [
+    2.44,
+    2.59,
+    12.25
+   ],
+   "doboz_m": {
+    "min": [
+     -1.22,
+     0,
+     -6.1
+    ],
+    "max": [
+     1.22,
+     2.59,
+     6.15
+    ]
+   },
+   "anyagok": {
+    "kontener_40_b": 1771
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: 40 lábas konténer (kék), más kopás és horpadás",
+   "hatlap_szazalek": 0.06
+  },
+  {
+   "nev": "kontener_40_lod1",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/kontener_40_lod1.glb",
+   "haromszog": 1786,
+   "mb": 0.14,
+   "meret_m": [
+    2.44,
+    2.59,
+    12.25
+   ],
+   "doboz_m": {
+    "min": [
+     -1.22,
+     0,
+     -6.1
+    ],
+    "max": [
+     1.22,
+     2.59,
+     6.15
+    ]
+   },
+   "anyagok": {
+    "kontener_40": 1786
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: 40 lábas konténer (vörös), rakatokhoz",
+   "hatlap_szazalek": 0.06
+  },
+  {
+   "nev": "kordon",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/kordon.glb",
+   "haromszog": 2966,
+   "mb": 0.15,
+   "meret_m": [
+    0.6,
+    1.1,
+    2.52
+   ],
+   "doboz_m": {
+    "min": [
+     -0.3,
+     0,
+     -1.26
+    ],
+    "max": [
+     0.3,
+     1.1,
+     1.26
+    ]
+   },
+   "anyagok": {
+    "kordon": 2966
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "2,5 m-es acél tömegkordon",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "kordon_lod1",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/kordon_lod1.glb",
+   "haromszog": 704,
+   "mb": 0.06,
+   "meret_m": [
+    0.6,
+    1.1,
+    2.52
+   ],
+   "doboz_m": {
+    "min": [
+     -0.3,
+     0,
+     -1.26
+    ],
+    "max": [
+     0.3,
+     1.1,
+     1.26
+    ]
+   },
+   "anyagok": {
+    "kordon": 704
+   },
+   "texturak": [
+    "256x256"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: 2,5 m-es acél tömegkordon",
+   "hatlap_szazalek": 0.01
+  },
+  {
+   "nev": "rajtkapu",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/rajtkapu.glb",
+   "haromszog": 14985,
+   "mb": 0.51,
+   "meret_m": [
+    17.86,
+    10.94,
+    2.15
+   ],
+   "doboz_m": {
+    "min": [
+     -9.54,
+     0,
+     -1.08
+    ],
+    "max": [
+     8.32,
+     10.94,
+     1.08
+    ]
+   },
+   "anyagok": {
+    "rajtkapu": 14985
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "rajtkapu rácsos tartóval, önálló lábakkal; az emissive kép csak éjjel kell: emissiveIntensity 0 nappal",
+   "hatlap_szazalek": 0.77,
+   "fenyek_szama": 1,
+   "fenyek": [
+    {
+     "tipus": "pont",
+     "hely": [
+      6.33,
+      10.91,
+      1.05
+     ],
+     "szin": "#FF2014",
+     "lumen": 60
+    }
+   ]
+  },
+  {
+   "nev": "rajtkapu_fali",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/rajtkapu_fali.glb",
+   "haromszog": 14963,
+   "mb": 0.47,
+   "meret_m": [
+    21.53,
+    10.94,
+    2.15
+   ],
+   "doboz_m": {
+    "min": [
+     -13.2,
+     0,
+     -1.08
+    ],
+    "max": [
+     8.32,
+     10.94,
+     1.08
+    ]
+   },
+   "anyagok": {
+    "rajtkapu_fali": 14963
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "rajtkapu rácsos tartóval, a bal vége a raktár falán ül; az emissive kép csak éjjel kell: emissiveIntensity 0 nappal",
+   "hatlap_szazalek": 0.56,
+   "fenyek_szama": 1,
+   "fenyek": [
+    {
+     "tipus": "pont",
+     "hely": [
+      6.33,
+      10.91,
+      1.05
+     ],
+     "szin": "#FF2014",
+     "lumen": 60
+    }
+   ]
+  },
+  {
+   "nev": "rajtkapu_fali_lod1",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/rajtkapu_fali_lod1.glb",
+   "haromszog": 3400,
+   "mb": 0.14,
+   "meret_m": [
+    21.53,
+    10.4,
+    2.15
+   ],
+   "doboz_m": {
+    "min": [
+     -13.2,
+     0.01,
+     -1.08
+    ],
+    "max": [
+     8.32,
+     10.41,
+     1.08
+    ]
+   },
+   "anyagok": {
+    "rajtkapu_fali": 3400
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: rajtkapu rácsos tartóval, a bal vége a raktár falán ül; az emissive kép csak éjjel kell: emissiveIntensity 0 nappal",
+   "hatlap_szazalek": 1.55
+  },
+  {
+   "nev": "rajtkapu_lod1",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/rajtkapu_lod1.glb",
+   "haromszog": 3398,
+   "mb": 0.14,
+   "meret_m": [
+    17.86,
+    10.41,
+    2.15
+   ],
+   "doboz_m": {
+    "min": [
+     -9.53,
+     0,
+     -1.08
+    ],
+    "max": [
+     8.32,
+     10.41,
+     1.08
+    ]
+   },
+   "anyagok": {
+    "rajtkapu": 3398
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: rajtkapu rácsos tartóval, önálló lábakkal; az emissive kép csak éjjel kell: emissiveIntensity 0 nappal",
+   "hatlap_szazalek": 1.34
+  },
+  {
+   "nev": "terelo_oszlop",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/terelo_oszlop.glb",
+   "haromszog": 1587,
+   "mb": 0.18,
+   "meret_m": [
+    0.35,
+    1.3,
+    0.35
+   ],
+   "doboz_m": {
+    "min": [
+     -0.17,
+     0,
+     -0.17
+    ],
+    "max": [
+     0.17,
+     1.3,
+     0.17
+    ]
+   },
+   "anyagok": {
+    "terelo_oszlop": 1587
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 4,
+   "mire_valo": "lámpás terelőoszlop; az emissive kép csak éjjel kell: emissiveIntensity 0 nappal",
+   "hatlap_szazalek": 0.03,
+   "fenyek_szama": 2,
+   "fenyek": [
+    {
+     "tipus": "pont",
+     "hely": [
+      0.0,
+      1.18,
+      0.16
+     ],
+     "szin": "#FFD4AE",
+     "lumen": 700
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      0.0,
+      1.18,
+      -0.16
+     ],
+     "szin": "#FFD4AE",
+     "lumen": 700
+    }
+   ]
+  },
+  {
+   "nev": "terelo_oszlop_lod1",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/terelo_oszlop_lod1.glb",
+   "haromszog": 317,
+   "mb": 0.06,
+   "meret_m": [
+    0.35,
+    1.28,
+    0.35
+   ],
+   "doboz_m": {
+    "min": [
+     -0.17,
+     0,
+     -0.17
+    ],
+    "max": [
+     0.17,
+     1.28,
+     0.17
+    ]
+   },
+   "anyagok": {
+    "terelo_oszlop": 317
+   },
+   "texturak": [
+    "256x256"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: lámpás terelőoszlop; az emissive kép csak éjjel kell: emissiveIntensity 0 nappal",
+   "hatlap_szazalek": 0.14
+  },
+  {
+   "nev": "terelokup",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/terelokup.glb",
+   "haromszog": 1395,
+   "mb": 0.11,
+   "meret_m": [
+    0.41,
+    0.75,
+    0.41
+   ],
+   "doboz_m": {
+    "min": [
+     -0.2,
+     0,
+     -0.2
+    ],
+    "max": [
+     0.2,
+     0.75,
+     0.2
+    ]
+   },
+   "anyagok": {
+    "terelokup": 1395
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "terelőkúp fényvisszaverő gallérral",
+   "hatlap_szazalek": 0.11
+  },
+  {
+   "nev": "terelokup_lod1",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/terelokup_lod1.glb",
+   "haromszog": 259,
+   "mb": 0.04,
+   "meret_m": [
+    0.41,
+    0.75,
+    0.41
+   ],
+   "doboz_m": {
+    "min": [
+     -0.2,
+     0,
+     -0.2
+    ],
+    "max": [
+     0.2,
+     0.75,
+     0.2
+    ]
+   },
+   "anyagok": {
+    "terelokup": 259
+   },
+   "texturak": [
+    "256x256"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: terelőkúp fényvisszaverő gallérral",
+   "hatlap_szazalek": 0.13
+  },
+  {
+   "nev": "terlampa",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/terlampa.glb",
+   "haromszog": 3029,
+   "mb": 0.21,
+   "meret_m": [
+    0.96,
+    8.04,
+    0.6
+   ],
+   "doboz_m": {
+    "min": [
+     -0.38,
+     0,
+     -0.3
+    ],
+    "max": [
+     0.58,
+     8.04,
+     0.3
+    ]
+   },
+   "anyagok": {
+    "terlampa": 3029
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "8 m-es térvilágító lámpa; a fényvető −X (Blender) = hátrafelé (+Z) néz; az emissive kép csak éjjel kell: emissiveIntensity 0 nappal",
+   "hatlap_szazalek": 0.03,
+   "fenyek_szama": 1,
+   "fenyek": [
+    {
+     "tipus": "szpot",
+     "hely": [
+      0.09,
+      7.74,
+      0.27
+     ],
+     "szin": "#FFD4AE",
+     "lumen": 17000,
+     "irany": [
+      -0.07,
+      -0.83,
+      0.56
+     ],
+     "nyilas_fok": 150
+    }
+   ]
+  },
+  {
+   "nev": "terlampa_lod1",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/terlampa_lod1.glb",
+   "haromszog": 500,
+   "mb": 0.05,
+   "meret_m": [
+    0.91,
+    8.04,
+    0.59
+   ],
+   "doboz_m": {
+    "min": [
+     -0.36,
+     0,
+     -0.3
+    ],
+    "max": [
+     0.56,
+     8.04,
+     0.3
+    ]
+   },
+   "anyagok": {
+    "terlampa": 500
+   },
+   "texturak": [
+    "256x256"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: 8 m-es térvilágító lámpa; a fényvető −X (Blender) = hátrafelé (+Z) néz; az emissive kép csak éjjel kell: emissiveIntensity 0 nappal",
+   "hatlap_szazalek": 1.5
+  },
+  {
+   "nev": "zaszlo_toll",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/zaszlo_toll.glb",
+   "haromszog": 3013,
+   "mb": 0.22,
+   "meret_m": [
+    1.17,
+    4.21,
+    0.72
+   ],
+   "doboz_m": {
+    "min": [
+     -0.36,
+     0,
+     -0.36
+    ],
+    "max": [
+     0.81,
+     4.21,
+     0.36
+    ]
+   },
+   "anyagok": {
+    "zaszlo_toll": 3013
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 3,
+   "mire_valo": "4,2 m-es tollzászló",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "zaszlo_toll_lod1",
+   "csoport": "palyaelem",
+   "fajl": "palyaelem/zaszlo_toll_lod1.glb",
+   "haromszog": 517,
+   "mb": 0.11,
+   "meret_m": [
+    1.17,
+    4.21,
+    0.72
+   ],
+   "doboz_m": {
+    "min": [
+     -0.36,
+     0,
+     -0.36
+    ],
+    "max": [
+     0.81,
+     4.21,
+     0.36
+    ]
+   },
+   "anyagok": {
+    "zaszlo_toll": 517
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: 4,2 m-es tollzászló",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "fuggohid",
+   "csoport": "rakpart",
+   "fajl": "rakpart/fuggohid.glb",
+   "haromszog": 38071,
+   "mb": 1.68,
+   "meret_m": [
+    33.93,
+    40.33,
+    376.24
+   ],
+   "doboz_m": {
+    "min": [
+     -16.96,
+     -5.0,
+     -188.15
+    ],
+    "max": [
+     16.96,
+     35.33,
+     188.1
+    ]
+   },
+   "anyagok": {
+    "fuggohid": 38071
+   },
+   "texturak": [
+    "2048x2048"
+   ],
+   "kepek": 4,
+   "mire_valo": "376 m-es lánchíd jellegű függőhíd (a hossza a Z tengely mentén); a víz szintje y = 0; az emissive kép az éjjeli ablak-, lámpa- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 1.21,
+   "fenyek_szama": 16,
+   "fenyek": [
+    {
+     "tipus": "szpot",
+     "hely": [
+      -8.5,
+      10.2,
+      110.5
+     ],
+     "szin": "#FFD9A0",
+     "lumen": 34000,
+     "irany": [
+      0.1,
+      0.93,
+      -0.36
+     ],
+     "nyilas_fok": 74
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      8.5,
+      10.2,
+      110.5
+     ],
+     "szin": "#FFD9A0",
+     "lumen": 34000,
+     "irany": [
+      -0.1,
+      0.93,
+      -0.36
+     ],
+     "nyilas_fok": 74
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      0.0,
+      9.4,
+      115.0
+     ],
+     "szin": "#FFD9A0",
+     "lumen": 15000,
+     "irany": [
+      0.0,
+      -0.65,
+      -0.76
+     ],
+     "nyilas_fok": 95
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      -8.5,
+      10.2,
+      91.5
+     ],
+     "szin": "#FFD9A0",
+     "lumen": 34000,
+     "irany": [
+      0.1,
+      0.93,
+      0.36
+     ],
+     "nyilas_fok": 74
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      8.5,
+      10.2,
+      91.5
+     ],
+     "szin": "#FFD9A0",
+     "lumen": 34000,
+     "irany": [
+      -0.1,
+      0.93,
+      0.36
+     ],
+     "nyilas_fok": 74
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      0.0,
+      9.4,
+      87.0
+     ],
+     "szin": "#FFD9A0",
+     "lumen": 15000,
+     "irany": [
+      0.0,
+      -0.65,
+      0.76
+     ],
+     "nyilas_fok": 95
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      -15.6,
+      11.6,
+      101.0
+     ],
+     "szin": "#FFD9A0",
+     "lumen": 24000,
+     "irany": [
+      0.42,
+      0.91,
+      0.0
+     ],
+     "nyilas_fok": 70
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      15.6,
+      11.6,
+      101.0
+     ],
+     "szin": "#FFD9A0",
+     "lumen": 24000,
+     "irany": [
+      -0.42,
+      0.91,
+      0.0
+     ],
+     "nyilas_fok": 70
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      -8.5,
+      10.2,
+      -91.5
+     ],
+     "szin": "#FFD9A0",
+     "lumen": 34000,
+     "irany": [
+      0.1,
+      0.93,
+      -0.36
+     ],
+     "nyilas_fok": 74
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      8.5,
+      10.2,
+      -91.5
+     ],
+     "szin": "#FFD9A0",
+     "lumen": 34000,
+     "irany": [
+      -0.1,
+      0.93,
+      -0.36
+     ],
+     "nyilas_fok": 74
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      0.0,
+      9.4,
+      -87.0
+     ],
+     "szin": "#FFD9A0",
+     "lumen": 15000,
+     "irany": [
+      0.0,
+      -0.65,
+      -0.76
+     ],
+     "nyilas_fok": 95
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      -8.5,
+      10.2,
+      -110.5
+     ],
+     "szin": "#FFD9A0",
+     "lumen": 34000,
+     "irany": [
+      0.1,
+      0.93,
+      0.36
+     ],
+     "nyilas_fok": 74
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      8.5,
+      10.2,
+      -110.5
+     ],
+     "szin": "#FFD9A0",
+     "lumen": 34000,
+     "irany": [
+      -0.1,
+      0.93,
+      0.36
+     ],
+     "nyilas_fok": 74
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      0.0,
+      9.4,
+      -115.0
+     ],
+     "szin": "#FFD9A0",
+     "lumen": 15000,
+     "irany": [
+      0.0,
+      -0.65,
+      0.76
+     ],
+     "nyilas_fok": 95
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      -15.6,
+      11.6,
+      -101.0
+     ],
+     "szin": "#FFD9A0",
+     "lumen": 24000,
+     "irany": [
+      0.42,
+      0.91,
+      0.0
+     ],
+     "nyilas_fok": 70
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      15.6,
+      11.6,
+      -101.0
+     ],
+     "szin": "#FFD9A0",
+     "lumen": 24000,
+     "irany": [
+      -0.42,
+      0.91,
+      0.0
+     ],
+     "nyilas_fok": 70
+    }
+   ]
+  },
+  {
+   "nev": "fuggohid_lod1",
+   "csoport": "rakpart",
+   "fajl": "rakpart/fuggohid_lod1.glb",
+   "haromszog": 23552,
+   "mb": 0.69,
+   "meret_m": [
+    33.88,
+    40.33,
+    376.28
+   ],
+   "doboz_m": {
+    "min": [
+     -16.92,
+     -5.0,
+     -188.14
+    ],
+    "max": [
+     16.95,
+     35.33,
+     188.14
+    ]
+   },
+   "anyagok": {
+    "fuggohid": 23552
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: 376 m-es lánchíd jellegű függőhíd (a hossza a Z tengely mentén); a víz szintje y = 0; az emissive kép az éjjeli ablak-, lámpa- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 2.64
+  },
+  {
+   "nev": "kandelaber",
+   "csoport": "rakpart",
+   "fajl": "rakpart/kandelaber.glb",
+   "haromszog": 9462,
+   "mb": 0.52,
+   "meret_m": [
+    0.73,
+    5.54,
+    0.82
+   ],
+   "doboz_m": {
+    "min": [
+     -0.36,
+     0,
+     -0.41
+    ],
+    "max": [
+     0.36,
+     5.54,
+     0.41
+    ]
+   },
+   "anyagok": {
+    "kandelaber": 9462
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "5,5 m-es öntöttvas kandeláber; a fény a lámpafejben (lásd fenyek); az emissive kép csak éjjel kell: emissiveIntensity 0 nappal",
+   "hatlap_szazalek": 0.08,
+   "fenyek_szama": 1,
+   "fenyek": [
+    {
+     "tipus": "pont",
+     "hely": [
+      0.0,
+      4.76,
+      0.0
+     ],
+     "szin": "#FFBC72",
+     "lumen": 20000,
+     "irany": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "nev": "kandelaber_kis",
+   "csoport": "rakpart",
+   "fajl": "rakpart/kandelaber_kis.glb",
+   "haromszog": 5023,
+   "mb": 0.41,
+   "meret_m": [
+    0.53,
+    3.74,
+    0.61
+   ],
+   "doboz_m": {
+    "min": [
+     -0.26,
+     0.0,
+     -0.3
+    ],
+    "max": [
+     0.26,
+     3.74,
+     0.3
+    ]
+   },
+   "anyagok": {
+    "kandelaber_kis": 5023
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "3,7 m-es öntöttvas kandeláber; a fény a lámpafejben (lásd fenyek); az emissive kép csak éjjel kell: emissiveIntensity 0 nappal",
+   "hatlap_szazalek": 0.03,
+   "fenyek_szama": 1,
+   "fenyek": [
+    {
+     "tipus": "pont",
+     "hely": [
+      0.0,
+      3.16,
+      0.0
+     ],
+     "szin": "#FFBC72",
+     "lumen": 10000,
+     "irany": [
+      0.0,
+      -1.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "nev": "kandelaber_kis_lod1",
+   "csoport": "rakpart",
+   "fajl": "rakpart/kandelaber_kis_lod1.glb",
+   "haromszog": 901,
+   "mb": 0.14,
+   "meret_m": [
+    0.52,
+    3.74,
+    0.59
+   ],
+   "doboz_m": {
+    "min": [
+     -0.26,
+     0.0,
+     -0.3
+    ],
+    "max": [
+     0.26,
+     3.74,
+     0.29
+    ]
+   },
+   "anyagok": {
+    "kandelaber_kis": 901
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: 3,7 m-es öntöttvas kandeláber; a fény a lámpafejben (lásd fenyek); az emissive kép csak éjjel kell: emissiveIntensity 0 nappal",
+   "hatlap_szazalek": 0.34
+  },
+  {
+   "nev": "kandelaber_lod1",
+   "csoport": "rakpart",
+   "fajl": "rakpart/kandelaber_lod1.glb",
+   "haromszog": 1587,
+   "mb": 0.17,
+   "meret_m": [
+    0.73,
+    5.54,
+    0.77
+   ],
+   "doboz_m": {
+    "min": [
+     -0.36,
+     0,
+     -0.39
+    ],
+    "max": [
+     0.36,
+     5.54,
+     0.39
+    ]
+   },
+   "anyagok": {
+    "kandelaber": 1587
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: 5,5 m-es öntöttvas kandeláber; a fény a lámpafejben (lásd fenyek); az emissive kép csak éjjel kell: emissiveIntensity 0 nappal",
+   "hatlap_szazalek": 0.76
+  },
+  {
+   "nev": "korlat",
+   "csoport": "rakpart",
+   "fajl": "rakpart/korlat.glb",
+   "haromszog": 2591,
+   "mb": 0.32,
+   "meret_m": [
+    0.34,
+    1.24,
+    3.09
+   ],
+   "doboz_m": {
+    "min": [
+     -0.17,
+     -0.1,
+     -1.51
+    ],
+    "max": [
+     0.17,
+     1.14,
+     1.59
+    ]
+   },
+   "anyagok": {
+    "korlat": 2589,
+    "korlat_racs": 2
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 3,
+   "mire_valo": "3 m-es díszes öntöttvas korlát; a rács alfa-lap; 3 m-enként egymás után",
+   "hatlap_szazalek": 0.03
+  },
+  {
+   "nev": "korlat_ko",
+   "csoport": "rakpart",
+   "fajl": "rakpart/korlat_ko.glb",
+   "haromszog": 2184,
+   "mb": 0.26,
+   "meret_m": [
+    0.5,
+    1.24,
+    3.06
+   ],
+   "doboz_m": {
+    "min": [
+     -0.25,
+     -0.1,
+     -1.31
+    ],
+    "max": [
+     0.25,
+     1.14,
+     1.75
+    ]
+   },
+   "anyagok": {
+    "korlat_ko": 2182,
+    "korlat_ko_racs": 2
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 3,
+   "mire_valo": "3 m-es kőoszlopos korlát; a rács alfa-lap; 3 m-enként egymás után",
+   "hatlap_szazalek": 0.04
+  },
+  {
+   "nev": "korlat_ko_lod1",
+   "csoport": "rakpart",
+   "fajl": "rakpart/korlat_ko_lod1.glb",
+   "haromszog": 455,
+   "mb": 0.1,
+   "meret_m": [
+    0.5,
+    1.24,
+    3.06
+   ],
+   "doboz_m": {
+    "min": [
+     -0.25,
+     -0.1,
+     -1.31
+    ],
+    "max": [
+     0.25,
+     1.14,
+     1.75
+    ]
+   },
+   "anyagok": {
+    "korlat_ko": 453,
+    "korlat_ko_racs": 2
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: 3 m-es kőoszlopos korlát; a rács alfa-lap; 3 m-enként egymás után",
+   "hatlap_szazalek": 0.02
+  },
+  {
+   "nev": "korlat_lod1",
+   "csoport": "rakpart",
+   "fajl": "rakpart/korlat_lod1.glb",
+   "haromszog": 487,
+   "mb": 0.12,
+   "meret_m": [
+    0.33,
+    1.23,
+    3.09
+   ],
+   "doboz_m": {
+    "min": [
+     -0.17,
+     -0.1,
+     -1.5
+    ],
+    "max": [
+     0.17,
+     1.13,
+     1.59
+    ]
+   },
+   "anyagok": {
+    "korlat": 485,
+    "korlat_racs": 2
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: 3 m-es díszes öntöttvas korlát; a rács alfa-lap; 3 m-enként egymás után",
+   "hatlap_szazalek": 0.01
+  },
+  {
+   "nev": "kotalapzat",
+   "csoport": "rakpart",
+   "fajl": "rakpart/kotalapzat.glb",
+   "haromszog": 2185,
+   "mb": 0.09,
+   "meret_m": [
+    1.04,
+    1.38,
+    1.04
+   ],
+   "doboz_m": {
+    "min": [
+     -0.52,
+     -0.0,
+     -0.52
+    ],
+    "max": [
+     0.52,
+     1.38,
+     0.52
+    ]
+   },
+   "anyagok": {
+    "kotalapzat": 2185
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "kandeláber kőtalapzata, 1,38 m magas",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "kotalapzat_lod1",
+   "csoport": "rakpart",
+   "fajl": "rakpart/kotalapzat_lod1.glb",
+   "haromszog": 353,
+   "mb": 0.03,
+   "meret_m": [
+    1.04,
+    1.38,
+    1.04
+   ],
+   "doboz_m": {
+    "min": [
+     -0.52,
+     -0.0,
+     -0.52
+    ],
+    "max": [
+     0.52,
+     1.38,
+     0.52
+    ]
+   },
+   "anyagok": {
+    "kotalapzat": 353
+   },
+   "texturak": [
+    "256x256"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: kandeláber kőtalapzata, 1,38 m magas",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "palota_a",
+   "csoport": "rakpart",
+   "fajl": "rakpart/palota_a.glb",
+   "haromszog": 36194,
+   "mb": 3.75,
+   "meret_m": [
+    19.49,
+    23.8,
+    35.12
+   ],
+   "doboz_m": {
+    "min": [
+     -9.56,
+     -0.01,
+     -17.56
+    ],
+    "max": [
+     9.93,
+     23.79,
+     17.56
+    ]
+   },
+   "anyagok": {
+    "palota_a": 36194
+   },
+   "texturak": [
+    "2048x2048"
+   ],
+   "kepek": 4,
+   "mire_valo": "33 m széles kőpalota; a főhomlokzat +X felé néz (glTF); az emissive kép az éjjeli ablak- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 1.04,
+   "fenyek_szama": 71,
+   "fenyek": [
+    {
+     "tipus": "terulet",
+     "hely": [
+      4.9,
+      5.8,
+      9.6
+     ],
+     "szin": "#FFCB88",
+     "lumen": 21060,
+     "irany": [
+      0.33,
+      -0.94,
+      0.0
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      4.9,
+      5.8,
+      -9.6
+     ],
+     "szin": "#FFCB88",
+     "lumen": 21060,
+     "irany": [
+      0.33,
+      -0.94,
+      0.0
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      4.9,
+      5.8,
+      0.0
+     ],
+     "szin": "#FFCB88",
+     "lumen": 18720,
+     "irany": [
+      0.33,
+      -0.94,
+      0.0
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      -2.7,
+      5.8,
+      12.8
+     ],
+     "szin": "#FFCB88",
+     "lumen": 18360,
+     "irany": [
+      0.0,
+      -0.94,
+      0.33
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      -2.7,
+      5.8,
+      -12.8
+     ],
+     "szin": "#FFCB88",
+     "lumen": 18360,
+     "irany": [
+      0.0,
+      -0.94,
+      -0.33
+     ]
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      8.2,
+      1.17,
+      13.2
+     ],
+     "szin": "#FFA548",
+     "lumen": 9000,
+     "irany": [
+      -0.02,
+      1.0,
+      0.0
+     ],
+     "nyilas_fok": 165
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      8.2,
+      1.17,
+      8.8
+     ],
+     "szin": "#FFA548",
+     "lumen": 9000,
+     "irany": [
+      -0.02,
+      1.0,
+      0.0
+     ],
+     "nyilas_fok": 165
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      8.2,
+      1.17,
+      4.4
+     ],
+     "szin": "#FFA548",
+     "lumen": 9000,
+     "irany": [
+      -0.02,
+      1.0,
+      0.0
+     ],
+     "nyilas_fok": 165
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      8.2,
+      1.17,
+      -4.4
+     ],
+     "szin": "#FFA548",
+     "lumen": 9000,
+     "irany": [
+      -0.02,
+      1.0,
+      0.0
+     ],
+     "nyilas_fok": 165
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      8.2,
+      1.17,
+      -8.8
+     ],
+     "szin": "#FFA548",
+     "lumen": 9000,
+     "irany": [
+      -0.02,
+      1.0,
+      0.0
+     ],
+     "nyilas_fok": 165
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      8.2,
+      1.17,
+      -13.2
+     ],
+     "szin": "#FFA548",
+     "lumen": 9000,
+     "irany": [
+      -0.02,
+      1.0,
+      0.0
+     ],
+     "nyilas_fok": 165
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      4.4,
+      1.17,
+      -16.2
+     ],
+     "szin": "#FFA548",
+     "lumen": 9000,
+     "irany": [
+      0.0,
+      1.0,
+      0.02
+     ],
+     "nyilas_fok": 165
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      0.0,
+      1.17,
+      -16.2
+     ],
+     "szin": "#FFA548",
+     "lumen": 9000,
+     "irany": [
+      0.0,
+      1.0,
+      0.02
+     ],
+     "nyilas_fok": 165
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      -4.4,
+      1.17,
+      -16.2
+     ],
+     "szin": "#FFA548",
+     "lumen": 9000,
+     "irany": [
+      0.0,
+      1.0,
+      0.02
+     ],
+     "nyilas_fok": 165
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      -4.4,
+      1.17,
+      16.2
+     ],
+     "szin": "#FFA548",
+     "lumen": 9000,
+     "irany": [
+      0.0,
+      1.0,
+      -0.02
+     ],
+     "nyilas_fok": 165
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      0.0,
+      1.17,
+      16.2
+     ],
+     "szin": "#FFA548",
+     "lumen": 9000,
+     "irany": [
+      0.0,
+      1.0,
+      -0.02
+     ],
+     "nyilas_fok": 165
+    }
+   ]
+  },
+  {
+   "nev": "palota_a_lod1",
+   "csoport": "rakpart",
+   "fajl": "rakpart/palota_a_lod1.glb",
+   "haromszog": 6468,
+   "mb": 0.91,
+   "meret_m": [
+    19.46,
+    23.78,
+    35.12
+   ],
+   "doboz_m": {
+    "min": [
+     -9.54,
+     -0.0,
+     -17.56
+    ],
+    "max": [
+     9.93,
+     23.78,
+     17.56
+    ]
+   },
+   "anyagok": {
+    "palota_a": 6468
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: 33 m széles kőpalota; a főhomlokzat +X felé néz (glTF); az emissive kép az éjjeli ablak- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 2.07
+  },
+  {
+   "nev": "palota_b",
+   "csoport": "rakpart",
+   "fajl": "rakpart/palota_b.glb",
+   "haromszog": 34045,
+   "mb": 3.28,
+   "meret_m": [
+    17.36,
+    26.06,
+    28.58
+   ],
+   "doboz_m": {
+    "min": [
+     -8.68,
+     -0.02,
+     -14.94
+    ],
+    "max": [
+     8.68,
+     26.03,
+     13.63
+    ]
+   },
+   "anyagok": {
+    "palota_b": 34045
+   },
+   "texturak": [
+    "2048x2048"
+   ],
+   "kepek": 4,
+   "mire_valo": "sarokpalota kerek saroktoronnyal; a főhomlokzat +X felé néz (glTF); az emissive kép az éjjeli ablak- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 0.24,
+   "fenyek_szama": 41,
+   "fenyek": [
+    {
+     "tipus": "terulet",
+     "hely": [
+      4.4,
+      4.3,
+      8.23
+     ],
+     "szin": "#FFCB88",
+     "lumen": 15428,
+     "irany": [
+      0.29,
+      -0.96,
+      0.0
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      -2.08,
+      4.3,
+      -10.9
+     ],
+     "szin": "#FFCB88",
+     "lumen": 10800,
+     "irany": [
+      0.0,
+      -0.96,
+      -0.29
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      4.4,
+      4.3,
+      0.21
+     ],
+     "szin": "#FFCB88",
+     "lumen": 9662,
+     "irany": [
+      0.29,
+      -0.96,
+      0.0
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      4.4,
+      4.3,
+      -5.96
+     ],
+     "szin": "#FFCB88",
+     "lumen": 9583,
+     "irany": [
+      0.29,
+      -0.96,
+      0.0
+     ]
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      5.2,
+      3.4,
+      -11.5
+     ],
+     "szin": "#FFCB88",
+     "lumen": 2600
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      5.2,
+      8.8,
+      -11.5
+     ],
+     "szin": "#FFCB88",
+     "lumen": 2600
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      10.8,
+      0.15,
+      8.0
+     ],
+     "szin": "#FFD3A2",
+     "lumen": 330,
+     "irany": [
+      -0.53,
+      0.85,
+      0.0
+     ],
+     "nyilas_fok": 150
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      10.8,
+      0.15,
+      -3.5
+     ],
+     "szin": "#FFD3A2",
+     "lumen": 330,
+     "irany": [
+      -0.53,
+      0.85,
+      0.0
+     ],
+     "nyilas_fok": 150
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      -1.3,
+      0.15,
+      -17.1
+     ],
+     "szin": "#FFD3A2",
+     "lumen": 330,
+     "irany": [
+      0.0,
+      0.85,
+      0.53
+     ],
+     "nyilas_fok": 150
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      9.02,
+      0.15,
+      -15.32
+     ],
+     "szin": "#FFD3A2",
+     "lumen": 330,
+     "irany": [
+      -0.37,
+      0.85,
+      0.37
+     ],
+     "nyilas_fok": 150
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      7.54,
+      3.12,
+      9.56
+     ],
+     "szin": "#FFD49A",
+     "lumen": 260
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      7.54,
+      3.12,
+      3.36
+     ],
+     "szin": "#FFD49A",
+     "lumen": 260
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      7.54,
+      3.12,
+      -2.84
+     ],
+     "szin": "#FFD49A",
+     "lumen": 260
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      -0.58,
+      3.12,
+      -13.84
+     ],
+     "szin": "#FFD49A",
+     "lumen": 260
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      7.8,
+      0.1,
+      13.08
+     ],
+     "szin": "#FFD3A2",
+     "lumen": 130,
+     "irany": [
+      -0.34,
+      0.94,
+      0.0
+     ],
+     "nyilas_fok": 160
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      7.8,
+      0.1,
+      9.56
+     ],
+     "szin": "#FFD3A2",
+     "lumen": 130,
+     "irany": [
+      -0.34,
+      0.94,
+      0.0
+     ],
+     "nyilas_fok": 160
+    }
+   ]
+  },
+  {
+   "nev": "palota_b_lod1",
+   "csoport": "rakpart",
+   "fajl": "rakpart/palota_b_lod1.glb",
+   "haromszog": 5988,
+   "mb": 0.81,
+   "meret_m": [
+    17.28,
+    25.01,
+    28.49
+   ],
+   "doboz_m": {
+    "min": [
+     -8.68,
+     -0.01,
+     -14.94
+    ],
+    "max": [
+     8.6,
+     25.0,
+     13.55
+    ]
+   },
+   "anyagok": {
+    "palota_b": 5988
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: sarokpalota kerek saroktoronnyal; a főhomlokzat +X felé néz (glTF); az emissive kép az éjjeli ablak- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 1.7
+  },
+  {
+   "nev": "palota_c",
+   "csoport": "rakpart",
+   "fajl": "rakpart/palota_c.glb",
+   "haromszog": 34034,
+   "mb": 3.25,
+   "meret_m": [
+    16.97,
+    22.05,
+    26.23
+   ],
+   "doboz_m": {
+    "min": [
+     -8.51,
+     -0.01,
+     -13.66
+    ],
+    "max": [
+     8.46,
+     22.04,
+     12.57
+    ]
+   },
+   "anyagok": {
+    "palota_c": 34034
+   },
+   "texturak": [
+    "2048x2048"
+   ],
+   "kepek": 4,
+   "mire_valo": "sarokpalota erkélyekkel; a főhomlokzat +X felé néz (glTF); az emissive kép az éjjeli ablak- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 0.89,
+   "fenyek_szama": 38,
+   "fenyek": [
+    {
+     "tipus": "terulet",
+     "hely": [
+      4.5,
+      4.0,
+      -1.07
+     ],
+     "szin": "#FFCB88",
+     "lumen": 16870,
+     "irany": [
+      0.29,
+      -0.96,
+      0.0
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      4.5,
+      4.0,
+      8.22
+     ],
+     "szin": "#FFCB88",
+     "lumen": 12276,
+     "irany": [
+      0.29,
+      -0.96,
+      0.0
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      -2.6,
+      4.0,
+      -9.9
+     ],
+     "szin": "#FFCB88",
+     "lumen": 10800,
+     "irany": [
+      0.0,
+      -0.96,
+      -0.29
+     ]
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      4.67,
+      3.5,
+      -9.57
+     ],
+     "szin": "#FFCB88",
+     "lumen": 2600
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      4.67,
+      8.2,
+      -9.57
+     ],
+     "szin": "#FFCB88",
+     "lumen": 2600
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      4.67,
+      12.0,
+      -9.57
+     ],
+     "szin": "#FFCB88",
+     "lumen": 2600
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      10.9,
+      0.15,
+      8.0
+     ],
+     "szin": "#FFD3A2",
+     "lumen": 330,
+     "irany": [
+      -0.53,
+      0.85,
+      0.0
+     ],
+     "nyilas_fok": 150
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      10.9,
+      0.15,
+      -1.5
+     ],
+     "szin": "#FFD3A2",
+     "lumen": 330,
+     "irany": [
+      -0.53,
+      0.85,
+      0.0
+     ],
+     "nyilas_fok": 150
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      -3.2,
+      0.15,
+      -16.1
+     ],
+     "szin": "#FFD3A2",
+     "lumen": 330,
+     "irany": [
+      0.0,
+      0.85,
+      0.53
+     ],
+     "nyilas_fok": 150
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      11.25,
+      0.15,
+      -9.88
+     ],
+     "szin": "#FFD3A2",
+     "lumen": 330,
+     "irany": [
+      -0.53,
+      0.85,
+      0.0
+     ],
+     "nyilas_fok": 150
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      4.67,
+      0.15,
+      -16.45
+     ],
+     "szin": "#FFD3A2",
+     "lumen": 330,
+     "irany": [
+      0.0,
+      0.85,
+      0.53
+     ],
+     "nyilas_fok": 150
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      4.67,
+      22.28,
+      -9.88
+     ],
+     "szin": "#FF2014",
+     "lumen": 260
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      7.64,
+      2.92,
+      7.95
+     ],
+     "szin": "#FFD49A",
+     "lumen": 260
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      7.64,
+      2.92,
+      0.75
+     ],
+     "szin": "#FFD49A",
+     "lumen": 260
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      7.99,
+      3.02,
+      -8.12
+     ],
+     "szin": "#FFD49A",
+     "lumen": 260
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      7.99,
+      3.02,
+      -11.62
+     ],
+     "szin": "#FFD49A",
+     "lumen": 260
+    }
+   ]
+  },
+  {
+   "nev": "palota_c_lod1",
+   "csoport": "rakpart",
+   "fajl": "rakpart/palota_c_lod1.glb",
+   "haromszog": 6005,
+   "mb": 0.79,
+   "meret_m": [
+    16.97,
+    22.03,
+    26.21
+   ],
+   "doboz_m": {
+    "min": [
+     -8.51,
+     -0.0,
+     -13.66
+    ],
+    "max": [
+     8.46,
+     22.02,
+     12.55
+    ]
+   },
+   "anyagok": {
+    "palota_c": 6005
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: sarokpalota erkélyekkel; a főhomlokzat +X felé néz (glTF); az emissive kép az éjjeli ablak- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 0.64
+  },
+  {
+   "nev": "terelooszlop",
+   "csoport": "rakpart",
+   "fajl": "rakpart/terelooszlop.glb",
+   "haromszog": 1444,
+   "mb": 0.09,
+   "meret_m": [
+    0.25,
+    1.05,
+    0.25
+   ],
+   "doboz_m": {
+    "min": [
+     -0.13,
+     -0.05,
+     -0.13
+    ],
+    "max": [
+     0.13,
+     1.0,
+     0.13
+    ]
+   },
+   "anyagok": {
+    "terelooszlop": 1444
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 3,
+   "mire_valo": "öntöttvas terelőoszlop (poller)",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "terelooszlop_lod1",
+   "csoport": "rakpart",
+   "fajl": "rakpart/terelooszlop_lod1.glb",
+   "haromszog": 352,
+   "mb": 0.03,
+   "meret_m": [
+    0.25,
+    1.05,
+    0.25
+   ],
+   "doboz_m": {
+    "min": [
+     -0.13,
+     -0.05,
+     -0.13
+    ],
+    "max": [
+     0.13,
+     1.0,
+     0.12
+    ]
+   },
+   "anyagok": {
+    "terelooszlop": 352
+   },
+   "texturak": [
+    "256x256"
+   ],
+   "kepek": 3,
+   "mire_valo": "távoli változat: öntöttvas terelőoszlop (poller)",
+   "hatlap_szazalek": 0.0
+  },
+  {
+   "nev": "csarnok",
+   "csoport": "varos",
+   "fajl": "varos/csarnok.glb",
+   "haromszog": 13136,
+   "mb": 1.53,
+   "meret_m": [
+    25.9,
+    12.35,
+    49.53
+   ],
+   "doboz_m": {
+    "min": [
+     -12.95,
+     -0.1,
+     -24.6
+    ],
+    "max": [
+     12.95,
+     12.25,
+     24.93
+    ]
+   },
+   "anyagok": {
+    "csarnok": 13136
+   },
+   "texturak": [
+    "2048x2048"
+   ],
+   "kepek": 4,
+   "mire_valo": "50 × 26 m-es ipari csarnok; az emissive kép az éjjeli ablak-, lámpa- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 0.1,
+   "fenyek_szama": 2,
+   "fenyek": [
+    {
+     "tipus": "szpot",
+     "hely": [
+      -12.78,
+      5.66,
+      -15.0
+     ],
+     "szin": "#FFD4AE",
+     "lumen": 2200,
+     "irany": [
+      0.24,
+      -0.97,
+      0.0
+     ],
+     "nyilas_fok": 125
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      3.0,
+      5.66,
+      24.78
+     ],
+     "szin": "#FFD4AE",
+     "lumen": 2200,
+     "irany": [
+      0.0,
+      -0.97,
+      -0.24
+     ],
+     "nyilas_fok": 125
+    }
+   ]
+  },
+  {
+   "nev": "csarnok_lod1",
+   "csoport": "varos",
+   "fajl": "varos/csarnok_lod1.glb",
+   "haromszog": 3589,
+   "mb": 0.47,
+   "meret_m": [
+    25.9,
+    12.35,
+    49.53
+   ],
+   "doboz_m": {
+    "min": [
+     -12.95,
+     -0.1,
+     -24.6
+    ],
+    "max": [
+     12.95,
+     12.25,
+     24.93
+    ]
+   },
+   "anyagok": {
+    "csarnok": 3589
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: 50 × 26 m-es ipari csarnok; az emissive kép az éjjeli ablak-, lámpa- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 0.97
+  },
+  {
+   "nev": "kemeny",
+   "csoport": "varos",
+   "fajl": "varos/kemeny.glb",
+   "haromszog": 11061,
+   "mb": 0.49,
+   "meret_m": [
+    6.6,
+    43.76,
+    9.18
+   ],
+   "doboz_m": {
+    "min": [
+     -3.3,
+     -0.2,
+     -5.88
+    ],
+    "max": [
+     3.3,
+     43.56,
+     3.3
+    ]
+   },
+   "anyagok": {
+    "kemeny": 11061
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "44 m-es gyárkémény; az emissive kép az éjjeli ablak-, lámpa- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 0.7,
+   "fenyek_szama": 8,
+   "fenyek": [
+    {
+     "tipus": "pont",
+     "hely": [
+      -0.93,
+      24.2,
+      -3.01
+     ],
+     "szin": "#FF2014",
+     "lumen": 35
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      -3.01,
+      24.2,
+      0.93
+     ],
+     "szin": "#FF2014",
+     "lumen": 35
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      0.93,
+      24.2,
+      3.01
+     ],
+     "szin": "#FF2014",
+     "lumen": 35
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      3.01,
+      24.2,
+      -0.93
+     ],
+     "szin": "#FF2014",
+     "lumen": 35
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      -0.66,
+      38.2,
+      -2.15
+     ],
+     "szin": "#FF2014",
+     "lumen": 35
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      -2.15,
+      38.2,
+      0.66
+     ],
+     "szin": "#FF2014",
+     "lumen": 35
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      0.66,
+      38.2,
+      2.15
+     ],
+     "szin": "#FF2014",
+     "lumen": 35
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      2.15,
+      38.2,
+      -0.66
+     ],
+     "szin": "#FF2014",
+     "lumen": 35
+    }
+   ]
+  },
+  {
+   "nev": "kemeny_lod1",
+   "csoport": "varos",
+   "fajl": "varos/kemeny_lod1.glb",
+   "haromszog": 2744,
+   "mb": 0.19,
+   "meret_m": [
+    6.6,
+    43.2,
+    9.18
+   ],
+   "doboz_m": {
+    "min": [
+     -3.3,
+     -0.2,
+     -5.88
+    ],
+    "max": [
+     3.3,
+     43,
+     3.3
+    ]
+   },
+   "anyagok": {
+    "kemeny": 2744
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: 44 m-es gyárkémény; az emissive kép az éjjeli ablak-, lámpa- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 1.2
+  },
+  {
+   "nev": "kupolas_palota",
+   "csoport": "varos",
+   "fajl": "varos/kupolas_palota.glb",
+   "haromszog": 40073,
+   "mb": 4.4,
+   "meret_m": [
+    294.93,
+    93.68,
+    100.52
+   ],
+   "doboz_m": {
+    "min": [
+     -158.62,
+     -0.0,
+     -58.21
+    ],
+    "max": [
+     136.31,
+     93.68,
+     42.31
+    ]
+   },
+   "anyagok": {
+    "kupolas_palota": 40073
+   },
+   "texturak": [
+    "2048x2048"
+   ],
+   "kepek": 4,
+   "mire_valo": "317 m hosszú kupolás palota a folyóparton, távoli látvány; a hossza a glTF X tengelye mentén; az emissive kép az éjjeli ablak- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 0.52,
+   "fenyek_szama": 34,
+   "fenyek": [
+    {
+     "tipus": "terulet",
+     "hely": [
+      -31.0,
+      39.5,
+      24.0
+     ],
+     "szin": "#FFB25C",
+     "lumen": 170000,
+     "irany": [
+      0.46,
+      0.79,
+      -0.4
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      -31.0,
+      39.5,
+      -27.0
+     ],
+     "szin": "#FFB25C",
+     "lumen": 170000,
+     "irany": [
+      0.46,
+      0.79,
+      0.4
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      31.0,
+      39.5,
+      24.0
+     ],
+     "szin": "#FFB25C",
+     "lumen": 170000,
+     "irany": [
+      -0.46,
+      0.79,
+      -0.4
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      31.0,
+      39.5,
+      -27.0
+     ],
+     "szin": "#FFB25C",
+     "lumen": 170000,
+     "irany": [
+      -0.46,
+      0.79,
+      0.4
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      118.0,
+      7.0,
+      -57.0
+     ],
+     "szin": "#FFB25C",
+     "lumen": 72000,
+     "irany": [
+      0.0,
+      0.54,
+      0.84
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      72.0,
+      7.0,
+      -57.0
+     ],
+     "szin": "#FFB25C",
+     "lumen": 72000,
+     "irany": [
+      0.0,
+      0.54,
+      0.84
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      28.0,
+      7.0,
+      -57.0
+     ],
+     "szin": "#FFB25C",
+     "lumen": 72000,
+     "irany": [
+      0.0,
+      0.54,
+      0.84
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      -28.0,
+      7.0,
+      -57.0
+     ],
+     "szin": "#FFB25C",
+     "lumen": 72000,
+     "irany": [
+      0.0,
+      0.54,
+      0.84
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      -72.0,
+      7.0,
+      -57.0
+     ],
+     "szin": "#FFB25C",
+     "lumen": 72000,
+     "irany": [
+      0.0,
+      0.54,
+      0.84
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      -118.0,
+      7.0,
+      -57.0
+     ],
+     "szin": "#FFB25C",
+     "lumen": 72000,
+     "irany": [
+      0.0,
+      0.54,
+      0.84
+     ]
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      -30.0,
+      2.5,
+      -80.0
+     ],
+     "szin": "#FFB25C",
+     "lumen": 62000,
+     "irany": [
+      0.18,
+      0.76,
+      0.62
+     ],
+     "nyilas_fok": 62
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      30.0,
+      2.5,
+      -80.0
+     ],
+     "szin": "#FFB25C",
+     "lumen": 62000,
+     "irany": [
+      -0.18,
+      0.76,
+      0.62
+     ],
+     "nyilas_fok": 62
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      -158.0,
+      7.5,
+      -4.0
+     ],
+     "szin": "#FFB25C",
+     "lumen": 46000,
+     "irany": [
+      0.86,
+      0.51,
+      0.0
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      158.0,
+      7.5,
+      -4.0
+     ],
+     "szin": "#FFB25C",
+     "lumen": 46000,
+     "irany": [
+      -0.86,
+      0.51,
+      0.0
+     ]
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      -60.0,
+      53.0,
+      -25.0
+     ],
+     "szin": "#FFB25C",
+     "lumen": 34000,
+     "irany": [
+      0.89,
+      0.27,
+      0.37
+     ],
+     "nyilas_fok": 42
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      -60.0,
+      53.0,
+      19.0
+     ],
+     "szin": "#FFB25C",
+     "lumen": 34000,
+     "irany": [
+      0.92,
+      0.27,
+      -0.29
+     ],
+     "nyilas_fok": 42
+    }
+   ]
+  },
+  {
+   "nev": "kupolas_palota_lod1",
+   "csoport": "varos",
+   "fajl": "varos/kupolas_palota_lod1.glb",
+   "haromszog": 8156,
+   "mb": 1.12,
+   "meret_m": [
+    272.29,
+    91.9,
+    91.43
+   ],
+   "doboz_m": {
+    "min": [
+     -136.08,
+     -0.0,
+     -49.25
+    ],
+    "max": [
+     136.21,
+     91.9,
+     42.18
+    ]
+   },
+   "anyagok": {
+    "kupolas_palota": 8156
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: 317 m hosszú kupolás palota a folyóparton, távoli látvány; a hossza a glTF X tengelye mentén; az emissive kép az éjjeli ablak- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 1.44
+  },
+  {
+   "nev": "teglaraktar",
+   "csoport": "varos",
+   "fajl": "varos/teglaraktar.glb",
+   "haromszog": 25779,
+   "mb": 2.78,
+   "meret_m": [
+    15.59,
+    11.84,
+    28.54
+   ],
+   "doboz_m": {
+    "min": [
+     -7.78,
+     -0.06,
+     -14.27
+    ],
+    "max": [
+     7.81,
+     11.78,
+     14.27
+    ]
+   },
+   "anyagok": {
+    "teglaraktar": 25779
+   },
+   "texturak": [
+    "2048x2048"
+   ],
+   "kepek": 4,
+   "mire_valo": "kétszintes téglaraktár, rajt melletti épület; a főhomlokzat +X felé néz (glTF); az emissive kép az éjjeli ablak- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 0.37,
+   "fenyek_szama": 12,
+   "fenyek": [
+    {
+     "tipus": "szpot",
+     "hely": [
+      7.68,
+      4.02,
+      4.55
+     ],
+     "szin": "#FFD4AE",
+     "lumen": 3400,
+     "irany": [
+      -0.32,
+      -0.95,
+      0.0
+     ],
+     "nyilas_fok": 128
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      7.68,
+      4.02,
+      -0.0
+     ],
+     "szin": "#FFD4AE",
+     "lumen": 3400,
+     "irany": [
+      -0.32,
+      -0.95,
+      0.0
+     ],
+     "nyilas_fok": 128
+    },
+    {
+     "tipus": "szpot",
+     "hely": [
+      7.68,
+      4.02,
+      -9.1
+     ],
+     "szin": "#FFD4AE",
+     "lumen": 3400,
+     "irany": [
+      -0.32,
+      -0.95,
+      0.0
+     ],
+     "nyilas_fok": 128
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      1.2,
+      4.1,
+      6.8
+     ],
+     "szin": "#FFC183",
+     "lumen": 3200,
+     "irany": [
+      -0.67,
+      -0.74,
+      0.0
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      1.2,
+      7.95,
+      6.8
+     ],
+     "szin": "#FFC183",
+     "lumen": 3000,
+     "irany": [
+      -0.67,
+      -0.74,
+      0.0
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      1.2,
+      4.1,
+      -6.8
+     ],
+     "szin": "#FFC183",
+     "lumen": 3200,
+     "irany": [
+      -0.67,
+      -0.74,
+      0.0
+     ]
+    },
+    {
+     "tipus": "terulet",
+     "hely": [
+      1.2,
+      7.95,
+      -6.8
+     ],
+     "szin": "#FFC183",
+     "lumen": 3000,
+     "irany": [
+      -0.67,
+      -0.74,
+      0.0
+     ]
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      -1.0,
+      3.6,
+      7.2
+     ],
+     "szin": "#FFC183",
+     "lumen": 2600
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      -1.0,
+      7.2,
+      7.2
+     ],
+     "szin": "#FFC183",
+     "lumen": 2200
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      -1.0,
+      3.6,
+      -7.2
+     ],
+     "szin": "#FFC183",
+     "lumen": 2600
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      -1.0,
+      7.2,
+      -7.2
+     ],
+     "szin": "#FFC183",
+     "lumen": 2200
+    },
+    {
+     "tipus": "pont",
+     "hely": [
+      4.3,
+      3.1,
+      -10.92
+     ],
+     "szin": "#FFC183",
+     "lumen": 420
+    }
+   ]
+  },
+  {
+   "nev": "teglaraktar_lod1",
+   "csoport": "varos",
+   "fajl": "varos/teglaraktar_lod1.glb",
+   "haromszog": 4069,
+   "mb": 0.69,
+   "meret_m": [
+    15.6,
+    11.84,
+    28.53
+   ],
+   "doboz_m": {
+    "min": [
+     -7.79,
+     -0.06,
+     -14.27
+    ],
+    "max": [
+     7.81,
+     11.78,
+     14.26
+    ]
+   },
+   "anyagok": {
+    "teglaraktar": 4069
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: kétszintes téglaraktár, rajt melletti épület; a főhomlokzat +X felé néz (glTF); az emissive kép az éjjeli ablak- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 0.35
+  },
+  {
+   "nev": "viztorony",
+   "csoport": "varos",
+   "fajl": "varos/viztorony.glb",
+   "haromszog": 6943,
+   "mb": 0.4,
+   "meret_m": [
+    6.25,
+    22.24,
+    6.0
+   ],
+   "doboz_m": {
+    "min": [
+     -3,
+     -0.2,
+     -3
+    ],
+    "max": [
+     3.25,
+     22.04,
+     3
+    ]
+   },
+   "anyagok": {
+    "viztorony": 6943
+   },
+   "texturak": [
+    "1024x1024"
+   ],
+   "kepek": 4,
+   "mire_valo": "22 m-es víztorony; az emissive kép az éjjeli ablak-, lámpa- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 0.39,
+   "fenyek_szama": 1,
+   "fenyek": [
+    {
+     "tipus": "pont",
+     "hely": [
+      0.0,
+      17.2,
+      -1.1
+     ],
+     "szin": "#FF2014",
+     "lumen": 30
+    }
+   ]
+  },
+  {
+   "nev": "viztorony_lod1",
+   "csoport": "varos",
+   "fajl": "varos/viztorony_lod1.glb",
+   "haromszog": 1794,
+   "mb": 0.14,
+   "meret_m": [
+    6.25,
+    21.9,
+    6.0
+   ],
+   "doboz_m": {
+    "min": [
+     -3,
+     -0.2,
+     -3
+    ],
+    "max": [
+     3.25,
+     21.7,
+     3
+    ]
+   },
+   "anyagok": {
+    "viztorony": 1794
+   },
+   "texturak": [
+    "512x512"
+   ],
+   "kepek": 4,
+   "mire_valo": "távoli változat: 22 m-es víztorony; az emissive kép az éjjeli ablak-, lámpa- és homlokzatfény: nappal emissiveIntensity = 0",
+   "hatlap_szazalek": 0.57
+  }
+ ]
+}
