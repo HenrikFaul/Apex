@@ -1,5 +1,16 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-23 — Kármentés a webes játékon
+- Indulás: a rajt legfeljebb 4 s-ot vár az autómodellekre, a többi menet közben cserélődik be;
+  a 3-2-1 csak kész kép után indul.
+- Kamera: a követő rugó előreszaladt (gyenge gépen az autóba); javítva, a pálya falain belül marad.
+- Irányítás: kormányválasz 90 km/h-nál 183 → 100 ms, 180-nál 133 → 83 ms (szimulált mérés);
+  gyenge gépen 8 kép/mp-ig nem lassul le a játékidő.
+- Úttest: az aszfaltra lógó tárgyak kikerülnek (clearRoadway); az eldobott épületeket az
+  összevonás már nem teszi vissza.
+- Fény: a pálya a saját fényével indul; gyengébb éjszakai fényszóró; a szélcsíkok látszanak.
+- Kijelző és menü: egy tiszta elrendezés, nagy VERSENY gomb, fejlesztői feliratok nélkül.
+
 ## 2026-12-22 — W05 pályarendszer v2 + W11 világítás/anyagok (plans)
 - game/src/sim/track: pályaadat, geometria, lekérdezések,
   zóna-validátor; kontrollpályák apex-oval/apex-test;
