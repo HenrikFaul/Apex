@@ -1,5 +1,15 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-23 — Kármentés 3: autók, eltűnő verseny, színek, házak, hang
+- A kerékleválasztás a tömörített modelleknél rossz méretet olvasott: sok autó láthatatlan vagy
+  szétesett volt. Javítva; a 27 menthetetlen modell kikerült a választékból.
+- Asztali gépen az ellenfél már nem vált fehér dobozra, és nem tűnnek el az alkatrészei.
+- A menü késleltetett autóbemutatója letörölhette a már felépített versenyt (autó nélküli pálya).
+- Hibás képpontok (NaN) a felniken: ettől lett fekete a kép. Szingapúrban eltűnő út: javítva.
+- Az utat fedő kék fólia és a lila/arany színezés visszavéve, utófeldolgozás alapbeállításon is.
+- Az épületek alját takaró sima szürke doboz helyett látszik a kész földszint.
+- Motorhang felvétel-hurkokból, valódi zenefájl (assets/audio); a szintetizált változat törölve.
+
 ## 2026-12-23 — Kármentés 2: lag, lefagyás, rajt, hang, autóválasztó
 - Alapbeállítás a takarékos pályaépítés: Szingapúr 5015 → kb. 200-320 rajzolás és
   10,4 → 0,9 millió háromszög képkockánként; asztali gépen nincs 30 fps korlát.
