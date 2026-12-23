@@ -1836,6 +1836,7 @@ import {OutputPass} from "three/addons/postprocessing/OutputPass.js";
 import {ShaderPass} from "three/addons/postprocessing/ShaderPass.js";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 import {MeshoptDecoder} from "three/addons/libs/meshopt_decoder.module.js";
+import {epBloom,EPSZIN} from "./lib/epszin.js";
 import {createCockpit} from "./lib/cockpit.js";
 import {loadProps,loadWonder,keepProps,propU,propMesh,propGeo,crowdMesh,buildStand,paintFacade,facade} from "./lib/props.js";
 import {trackLook,SKIES} from "./lib/looks.js";
@@ -5521,7 +5522,8 @@ const APEX_MOTION_VERTEX =
   "varying vec2 vUv;void main(){vUv=uv;" +
   "gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}";
 const APEX_MOTION_FRAGMENT = [
-  "uniform sampler2D tDiffuse;",
+  "uniform sampler2D tDiffuse;",EPSZIN,
+  "vec3 kep(vec2 u){return epSzin(texture2D(tDiffuse,u).rgb);}",
   "uniform float uStrength,uChroma,uAspect,uTime,uTaps;",
   "uniform vec2 uCenter,uMask;varying vec2 vUv;",
   "float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(0.06711056,0.00583715))));}",
@@ -5529,7 +5531,7 @@ const APEX_MOTION_FRAGMENT = [
   " vec2 c=vUv-uCenter;",
   " float r=length(c*vec2(uAspect,1.0));",
   " float mask=smoothstep(uMask.x,uMask.y,r);",
-  " vec3 sharp=texture2D(tDiffuse,vUv).rgb;",
+  " vec3 sharp=kep(vUv);",
   " if(mask<0.01||uStrength<0.0001){gl_FragColor=vec4(sharp,1.0);return;}",
   " vec2 blurVec=c*uStrength*mask;",
   // Animált jitter: IGN + aranymetszés frame-fázis, nincs rögzített minta.
@@ -5539,13 +5541,13 @@ const APEX_MOTION_FRAGMENT = [
   "   if(float(i)>=uTaps)break;",
   "   float t=(float(i)+0.5+jit*0.9)/uTaps;",
   "   float w=1.0-0.55*t;wsum+=w;",       // közeli minták dominálnak
-  "   col+=texture2D(tDiffuse,vUv-blurVec*t).rgb*w;}",
+  "   col+=kep(vUv-blurVec*t)*w;}",
   " col/=wsum;",
   " col=mix(sharp,col,clamp(mask*1.15,0.0,1.0));", // maszk-szélen éles vissza
   " if(uChroma>0.0001){",
   "   vec2 ch=normalize(c+vec2(1e-5))*uChroma*mask*mask;",
-  "   col.r=mix(col.r,texture2D(tDiffuse,vUv+ch).r,0.65);",
-  "   col.b=mix(col.b,texture2D(tDiffuse,vUv-ch).b,0.65);}",
+  "   col.r=mix(col.r,kep(vUv+ch).r,0.65);",
+  "   col.b=mix(col.b,kep(vUv-ch).b,0.65);}",
   " gl_FragColor=vec4(col,1.0);",
   "}",
 ].join("\n");
@@ -6036,7 +6038,7 @@ function setupComposer(){
       debug:new URLSearchParams(location.search).get("ssao")==="debug"});
     composer.addPass(apexSSAO.aoPass);composer.addPass(apexSSAO.blurPass);ssaoPass=apexSSAO.aoPass;}
   bloomPass=new UnrealBloomPass(new THREE.Vector2(_tiny?4:Math.min(innerWidth,1920),_tiny?4:Math.min(innerHeight,1080)),.32,.40,1.35); /* APEX-P0PERF */
-  if(bloomPass.luminosityHighPassMaterial){bloomPass.luminosityHighPassMaterial.uniforms.smoothWidth.value=.22;const _lh=bloomPass.luminosityHighPassMaterial;if(_lh.fragmentShader.includes("dot( texel.xyz, luma )")){_lh.fragmentShader=_lh.fragmentShader.replace("float v = dot( texel.xyz, luma );","if(any(isnan(texel))||any(isinf(texel)))texel=vec4(0.0,0.0,0.0,1.0);\n"+"float v = max(dot( texel.xyz, luma ), 0.58*max(texel.r,max(texel.g,texel.b)));");_lh.needsUpdate=true;}} // polished60/10: szines emissive is bloomol, feher valtozatlan
+  epBloom(bloomPass); // hibás képpontból ne legyen fekete téglalap
   composer.addPass(bloomPass);
   speedPass=new ShaderPass(APEXSpeedShader);   // bloom UTÁN: a fények is csíkozódnak
   speedPass.enabled=false;                     // csak 115+ km/h-nál kapcsol be (P9)
@@ -11219,7 +11221,7 @@ function fireworksShowPolished(anchors, opts) {
               p.y -= (${T.gravity.toFixed(2)} / dk) * (age - e);
               p.xz += uWind * age * age * 0.5;
               float fadeIn = smoothstep(0.0, 0.045, age);
-              float fadeOut = pow(1.0 - k, 1.35);
+              float fadeOut = pow(max(1.0 - k, 0.0), 1.35);
               // pislákolás az élet második felében
               float tw = 0.78 + 0.22 * sin(uTime * (14.0 + seed * 22.0)
                                             + seed * 91.0);
@@ -11385,7 +11387,7 @@ function laserShowPolished(THREE_, opts) {
         float t = vBeam.x;                    // 0 emitter .. 1 vég
         // lágy sziluett: a kúp élén (normal ⟂ view) elhalványul
         float edge = pow(abs(dot(normalize(vNormal), normalize(vView))), 1.6);
-        float axial = pow(1.0 - t, 1.55) * smoothstep(0.0, 0.05, t);
+        float axial = pow(max(1.0 - t, 0.0), 1.55) * smoothstep(0.0, 0.05, t);
         // futó energia-pulzálás, sugáronként fáziseltolva
         float pulse = 0.80 + 0.30 * sin(uTime * 3.1 - t * 15.0
                                          + vBeam.y * 6.2831);
@@ -31378,7 +31380,7 @@ function _nitroMat(core){
       " vec3 col=mix(vec3(1.5,1.9,2.8),vec3(0.15,0.45,2.2),smoothstep(0.0,0.45,vT));",
       " col=mix(col,vec3(0.05,0.10,0.9),smoothstep(0.45,1.0,vT));",
       " col*=mix(1.0,1.9,uCore)*diam;",
-      " float a=pow(1.0-vT,1.7)*edge*flick*uOn*mix(0.85,0.95,uCore);",
+      " float a=pow(max(1.0-vT,0.0),1.7)*edge*flick*uOn*mix(0.85,0.95,uCore);",
       " gl_FragColor=vec4(col,a);}"].join("\n")});
 }
 let _blurTexCache=null;
