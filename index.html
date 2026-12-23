@@ -5143,7 +5143,7 @@ const AA_POLICY={ /* P0 2026-12-19: biztonsagos alapertelmezes, fekete kepernyo/
   high:  {prCap:1.75,ssFloor:1.25, msaa:4, maxPixels:4665600, shadow:2048, bloom:true},
   auto:  {prCap:1.25,ssFloor:1.0,  msaa:2, maxPixels:2073600, shadow:1024, bloom:true},
   medium:{prCap:1.25,ssFloor:1.0,  msaa:2, maxPixels:2073600, shadow:1024, bloom:true},
-  low:   {prCap:1.0, ssFloor:1.0,  msaa:0, maxPixels:IS_MOBILE?921600:2073600, shadow:IS_MOBILE?512:1024, bloom:false},
+  low:   {prCap:1.0, ssFloor:1.0,  msaa:0, maxPixels:IS_MOBILE?921600:2073600, shadow:IS_MOBILE?512:2048, bloom:!IS_MOBILE},
 };
 const FPS_GUARD={windowSec:2,downFps:50,hardFps:32,upFps:57,upWindows:3,
   upMinPredicted:52,prStep:0.85,prFloor:0.6,featureStages:3};
@@ -5982,7 +5982,7 @@ function setupComposer(){
       debug:new URLSearchParams(location.search).get("ssao")==="debug"});
     composer.addPass(apexSSAO.aoPass);composer.addPass(apexSSAO.blurPass);ssaoPass=apexSSAO.aoPass;}
   bloomPass=new UnrealBloomPass(new THREE.Vector2(_tiny?4:Math.min(innerWidth,1920),_tiny?4:Math.min(innerHeight,1080)),.32,.40,1.35); /* APEX-P0PERF */
-  if(bloomPass.luminosityHighPassMaterial){bloomPass.luminosityHighPassMaterial.uniforms.smoothWidth.value=.22;const _lh=bloomPass.luminosityHighPassMaterial;if(_lh.fragmentShader.includes("dot( texel.xyz, luma )")){_lh.fragmentShader=_lh.fragmentShader.replace("float v = dot( texel.xyz, luma );","float v = max(dot( texel.xyz, luma ), 0.58*max(texel.r,max(texel.g,texel.b)));");_lh.needsUpdate=true;}} // polished60/10: szines emissive is bloomol, feher valtozatlan
+  if(bloomPass.luminosityHighPassMaterial){bloomPass.luminosityHighPassMaterial.uniforms.smoothWidth.value=.22;const _lh=bloomPass.luminosityHighPassMaterial;if(_lh.fragmentShader.includes("dot( texel.xyz, luma )")){_lh.fragmentShader=_lh.fragmentShader.replace("float v = dot( texel.xyz, luma );","if(any(isnan(texel))||any(isinf(texel)))texel=vec4(0.0,0.0,0.0,1.0);\n"+"float v = max(dot( texel.xyz, luma ), 0.58*max(texel.r,max(texel.g,texel.b)));");_lh.needsUpdate=true;}} // polished60/10: szines emissive is bloomol, feher valtozatlan
   composer.addPass(bloomPass);
   speedPass=new ShaderPass(APEXSpeedShader);   // bloom UTÁN: a fények is csíkozódnak
   speedPass.enabled=false;                     // csak 115+ km/h-nál kapcsol be (P9)
@@ -6054,7 +6054,7 @@ function applyQuality(){
   sun.shadow.normalBias=THREE.MathUtils.clamp(2*ext/sm*0.8,.025,.06);
   if(bloomPass)bloomPass.enabled=bloomOn;
   if(apexSSAO){apexSSAO.setQuality(q,guardSsaoOff);apexSSAO.setSize(innerWidth,innerHeight,pr);}
-  if(skyUni){skyUni.uCloudCover.value=q==="low"?skyUni.uCloudBase*.7:skyUni.uCloudBase;if(skyUni.uCloudQuality)skyUni.uCloudQuality.value=q==="low"?.3:q==="medium"?.65:q==="high"?1:.85;} // polished60/08-sky // low: nincs fbm-felhő
+  if(skyUni){skyUni.uCloudCover.value=q==="low"?skyUni.uCloudBase*.7:skyUni.uCloudBase;if(skyUni.uCloudQuality)skyUni.uCloudQuality.value=IS_MOBILE?.3:q==="medium"?.65:q==="high"?1:.85;} // polished60/08-sky // low: nincs fbm-felhő
   const _travKey=q+"|"+(typeof envGroup!=="undefined"&&envGroup?envGroup.uuid:"")
     +"|"+(typeof raceGroup!=="undefined"&&raceGroup?raceGroup.uuid:"");
   if(!P0PERF||window.__apexAqTrav!==_travKey){window.__apexAqTrav=_travKey;
@@ -6228,7 +6228,7 @@ function applySky60(w,trackId,quality){
  if(p.cloudShadow)skyUni.uCloudShadow.value.set(p.cloudShadow);
  skyUni.uWind.value.set(p.wind[0],p.wind[1]);
  const low=quality==="low";
- skyUni.uCloudQuality.value=low?.3:quality==="medium"?.65:quality==="high"?1:.85;
+ skyUni.uCloudQuality.value=IS_MOBILE?.3:quality==="medium"?.65:quality==="high"?1:.85;
  if(typeof skyUni.uCloudBase==="number")
    skyUni.uCloudCover.value=low?skyUni.uCloudBase*.7:skyUni.uCloudBase;
  return p;} // opaque-ok között utoljára: depth-test eldobja a takart ég-pixeleket (fbm-megtakarítás)
@@ -9133,7 +9133,7 @@ function addBuildingTrim(list,opts,parent){
     if(opts.cornice!==false){
       put(cornice,b,0,top-.55,0,0,b.wid+.8,.9,b.dep+.8);
       put(cornice,b,0,top-2.1,0,0,b.wid+.45,.5,b.dep+.45);
-      put(cornice,b,0,1.6,0,0,b.wid+.5,3.2,b.dep+.5);}
+      put(cornice,b,0,.45,0,0,b.wid+.3,.9,b.dep+.3);}
     if(opts.parapet!==false){
       const ins=Math.max(.4,cham+.25),pw=b.wid-2*ins,pd=b.dep-2*ins;
       put(parapet,b,0,top+.55, pd/2,0,pw,1.1,.28);
@@ -12296,8 +12296,8 @@ function buildRef10Singapore(){
   const lasers=new THREE.LineSegments(lg,lm);lasers.name="ref10SgLasers";
   lasers.frustumCulled=false;envGroup.add(lasers);
   // c) centre wet sheen ribbon (mobile has no planar reflection)
-  const sheenMat=new THREE.MeshBasicMaterial({color:0x2a6a8a,transparent:true,
-    opacity:low?.30:.20,blending:THREE.AdditiveBlending,depthWrite:false});
+  const sheenMat=new THREE.MeshBasicMaterial({color:0x10161a,transparent:true,
+    opacity:.05,blending:THREE.AdditiveBlending,depthWrite:false});
   const sheen=ribbon(0,ROAD_W*.92,.055,sheenMat,18,{sub:1,cols:2});
   if(sheen){sheen.name="wetStreaks";sheen.receiveShadow=false;}
   // d) gantry/flood glow dots along start straight: one InstancedMesh
@@ -12349,7 +12349,7 @@ function buildRef11SgVista(){
   // elongated additive quads, deterministic hash jitter, instance colour
   const nS=low?24:42;
   const streaks=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),
-    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5,
+    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.22,
       blending:THREE.AdditiveBlending,depthWrite:false}),nS);
   streaks.name="ref11SgMirrorStreaks";streaks.frustumCulled=false;
   const cols=[0xffd23c,0x37c8e0,0xb44fff,0xff4fa3,0xffe8c8];
@@ -22154,8 +22154,8 @@ vec3 asphaltWetField(vec2 uv){
    kezeli (roughness .38, tükör .38), ezért damp állapotot kap. */
 const PRESETS={
   golden:{wet:_ref10gt3Off()?0:.20,dryLine:_ref10gt3Off()?0:.30,puddle:_ref10gt3Off()?0:.18,rain:0}, /* APEX-REF10-GT3 damp golden */
-  rain:  {wet:1,  dryLine:.80, puddle:1,   rain:1},
-  night: {wet:.68,dryLine:.22, puddle:.72, rain:0}, /* APEX-POLISHED80-NEON-TRAM: éjjel nedves város, nem csak damp */
+  rain:  {wet:1,  dryLine:.80, puddle:.55, rain:1},
+  night: {wet:.68,dryLine:.22, puddle:.30, rain:0}, /* APEX-POLISHED80-NEON-TRAM: éjjel nedves város, nem csak damp */
 };
 
 class AsphaltWetDry{
@@ -22196,9 +22196,9 @@ class AsphaltWetDry{
             diffuseColor.rgb*=mix(1.0,0.82,awPud); }`)
         .replace("#include <roughnessmap_fragment>",
           `#include <roughnessmap_fragment>
-          // film: 0.34 körüli roughness; állóvíz: tükörsima 0.07
-          roughnessFactor=mix(roughnessFactor,0.34,gAsphaltWet.x*0.88);
-          roughnessFactor=mix(roughnessFactor,0.07,gAsphaltWet.y);`)
+          // film: 0.40 körüli roughness; állóvíz: 0.24
+          roughnessFactor=mix(roughnessFactor,0.40,gAsphaltWet.x*0.88);
+          roughnessFactor=mix(roughnessFactor,0.24,gAsphaltWet.y); // 0.07-nél az út vízfelületnek látszott`)
         .replace("#include <normal_fragment_maps>",
           `#include <normal_fragment_maps>
           // a víz kitölti az adalékanyagot: pocsolyában lapul a normál
@@ -22465,8 +22465,7 @@ if(typeof window!=="undefined")window.__apexMiamiDraw=__apexMiamiDraw;
    Allapot: window.__apexCarDraw. */
 const _apexCarDrawOff=(typeof location!=="undefined"&&/[?&]nocardraw=1/.test(location.search));
 const _apexCarDrawMob=()=>!_apexCarDrawOff&&
-  ((typeof IS_MOBILE!=="undefined"&&IS_MOBILE)||
-   (typeof cfg!=="undefined"&&cfg.quality==="low"));
+  typeof IS_MOBILE!=="undefined"&&IS_MOBILE; /* asztali gépen az ellenfelek mindig teljesek */
 const __apexCarDraw={cars:0,aiStripped:0,steerBaked:0,cockpitBaked:0,
   rearMerged:0,meshBefore:0,meshAfter:0};
 if(typeof window!=="undefined")window.__apexCarDraw=__apexCarDraw;
@@ -24009,7 +24008,10 @@ function apexEnvDrawRegister(live){
         center={x:c.x,y:c.y,z:c.z};radius=bs.radius*sc;
       }
     }catch(e){continue;}
-    if(!center||radius>420&&!o.isInstancedMesh)continue;
+    /* a pálya felülete soha nem "távoli tárgy": Szingapúrban eltűnt az út, és a tenger látszott alatta */
+    const surf=[].concat(o.material);
+    if(surf.some(m=>m===roadMat||m===kerbMat||m===runoffMat||m===apronMat||m===concreteMat||m===lightWallMat||(m&&m.uniforms)))continue;
+    if(!center||radius>160&&!o.isInstancedMesh)continue;
     let maxDist;
     if(o.isInstancedMesh){
       maxDist=(typeof apexLod2ChunkMaxDist==="function")
@@ -24357,8 +24359,7 @@ const _apexAiDetailKill=(()=>{try{
 }catch(e){return new Set();}})();
 const _apexAiDetailOff=k=>_apexAiDetailKill.has("1")||
   _apexAiDetailKill.has("all")||_apexAiDetailKill.has(k);
-const _apexAiDetailMob=()=>(typeof IS_MOBILE!=="undefined"&&IS_MOBILE)||
-  (typeof cfg!=="undefined"&&cfg.quality==="low");
+const _apexAiDetailMob=()=>typeof IS_MOBILE!=="undefined"&&IS_MOBILE;
 const _apexAiDetailCache=new WeakMap();
 const __apexAiDetailV2={tierCars:[0,0,0],hiddenT1:0,hiddenT2:0,
   hiddenFar:0,classifiedCars:0};
@@ -24878,7 +24879,8 @@ function apexLod2UpdateAI() {
       _hl.cars=[{rank:rank,dist:+dist.toFixed(1),
         lodTris:L.lodTris,on:dist>(was?40:48)}];
       _hl.active=_hl.cars[0].on?1:0;}
-    const on = _heavy ? dist > (was ? 40 : 48)
+    const on = !IS_MOBILE ? false /* a dobozautó csak mobilon marad */
+             : _heavy ? dist > (was ? 40 : 48)
              : was ? dist > (_imp85 ? (_apexCarDrawMob()?_n11ImpExit():72) : _ed ? 110 : APEX_LOD2.aiImpostorExit) /* APEX-NEXT11-SGDRAW */
                    : dist > (_imp85 ? (_apexCarDrawMob()?_n11ImpEnter():85) : _ed ? 125 : APEX_LOD2.aiImpostorEnter); /* APEX-NEXT11-SGDRAW */
     if (on && !L._lod2Group) L._lod2Group = apexLod2MakeAIImpostor(v);
@@ -34938,7 +34940,7 @@ function splitBakedWheels(root,wrap){
           for(let c=0;c<3;c++){
             const vi=it.idx?it.idx[t*3+c]:t*3+c;
             for(let comp=0;comp<sz;comp++)
-              out[(ti*3+c)*sz+comp]=attr.array[vi*sz+comp];
+              out[(ti*3+c)*sz+comp]=attr[["getX","getY","getZ","getW"][comp]](vi); /* nem a nyers tömb: a tömörített (normalizált) pozíció 32767-szeres kereket adott */
           }});
         if(name==="position"){
           const v=new THREE.Vector3();
@@ -35006,6 +35008,7 @@ const MODEL_FIX={
   "mercedes-amg-gt3-evo":{flip:false},                    // gt3, pont -4.8
   "mercedes-amg-gt3-redbull":{flip:false},                // gt3, pont -4.8
   "alpine-a424":{flip:true},                              // hyper, pont +6.2, prune
+  "bmw-m-hybrid-v8":{flip:true},
   "alpine-a480":{flip:true},                              // hyper, pont +4.4
   "isotta-tipo6":{flip:true},                             // hyper, pont +4.7, prune
   "lamborghini-sc63":{flip:true},                         // hyper, pont +6.2, prune
@@ -36689,6 +36692,16 @@ function buildExtraCards(){
    aktuális kategória high-poly -> többi high-poly.
    Bufferek Cache Storage-ban (apex-models-v1); parsed LOD csak
    LRU-ban (max 14), high-poly parse csak választáskor. */
+/* Hibás forrásmodellek (hiányzó karosszéria, festetlen, alátétlapon álló apró autó): sem választhatók,
+   sem ellenfélként nem indulnak. Mind a 78 modell lefényképezése alapján, 2026-12-23. */
+const BROKEN_MODELS=new Set(["bmw-m4-gt3-evo","huracan-gt3-evo2","ferrari-488-gt3","corvette-z06-gt3r",
+  "bentley-continental-gt3","porsche-911-gt3r-991","2018-ferrari-sf71h","indycar","williams-2024",
+  "toyota-gr010","porsche-963","alpine-a424","acura-arx06","lamborghini-sc63","isotta-tipo6",
+  "nascar-camry","nascar-camaro-nextgen","bugatti-chiron-pursport","huracan-sto","hyundai-i20-wrc",
+  "toyota-gr-yaris-wrc","toyota-gr-yaris","bmw-m8-gte","mclaren-p1",
+  "nascar-camry-18","nascar-mustang-2025","formula-e-gen4"]);
+for(const list of [F1_MODELS,GT3_MODELS,...Object.values(EXTRA_SETS).map(x=>x.models)])
+  for(let i=list.length-1;i>=0;i--)if(BROKEN_MODELS.has(list[i].id))list.splice(i,1);
 const MODEL_CATS=[
  {key:"f1",label:"FORMULA 1",car:"formula",dir:"f1",models:F1_MODELS,
   meta:m=>({author:"ismeretlen szerző (Vale gyűjteménye)",f1id:m.id,modelId:m.id,cockpit:m.cockpit,
@@ -36958,6 +36971,7 @@ function upgradeCarMaterial(mesh,matIndex,m){
     if(!phys.roughnessMap)phys.roughness=Math.min(phys.roughness??0.18,0.22);
   }
   apexPolishCarMaterial(phys,cls,THREE,{quality:cfg.quality,glb:true,maxAniso:maxAniso});
+  phys.anisotropy=0; /* UV nélküli felnin NaN képpontot ad, amit a bloom fekete téglalappá nyújt */
   return phys;
 }
 /* ---- High-poly parse cache (a parseLOD tükre, high mappára) ---- */
@@ -37098,7 +37112,7 @@ function updateCarLOD(dt){
       requestAIHigh(v); /* előmelegítés: váltáskor már kész legyen */
     setAIHigh(v,want);
     /* P0 mobil: árnyék-caster csak 3 legközelebbi AI, távoli AI részletei rejtve */
-    const _mobCar=IS_MOBILE||(typeof _envDrawMob==="function"&&_envDrawMob());
+    const _mobCar=IS_MOBILE;
     const shadowOn=r.dist<=(_mobCar?(_apexCarDrawMob()?(_next8Part("shadow")?38:45):60) /* APEX-NEXT8 caster-kapu */:CAR_LOD.shadowOffDist)&&(!_mobCar||rank<(_apexCarDrawMob()?(_next8Part("shadow")?1:2):3)); /* caster-vágás */
     if(L.shadowOn!==shadowOn){
       L.shadowOn=shadowOn;
@@ -37174,7 +37188,7 @@ function swapAIVisuals(){
   apexShadowGateInit(); /* APEX-ITER-SHADOWGATE */
   apexDetailGateInit(); /* APEX-ITER-DETAILGATE */
 }
-const AI_MODEL_KINDS=5; /* ennyiféle ellenfél-modell van egyszerre memóriában, a 11 autó ezeken osztozik */
+const AI_MODEL_KINDS=6; /* ennyiféle ellenfél-modell van egyszerre memóriában, a 11 autó ezeken osztozik */
 let _ensureQueued=false;
 function ensureCategoryAI(){
   if(_ensureQueued||_raceStarting)return;
@@ -38350,7 +38364,10 @@ function createApexLightGI(ctx) {
   const bounce = mk("giBounce"), rim = mk("giRim"),
         neonA = mk("giNeonA"), neonB = mk("giNeonB");
   const _col = new THREE.Color();
-  const setCol = (target, c) => target.setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace);
+  /* k: mennyire húzzuk semlegesre a színt. A presetek lilás/barnás fénye egyszínűre festette
+     a pályákat; a megvilágítás közel semleges, a hangulat az égen és a neonokon marad. */
+  const setCol = (target, c, k = 0) => { const m = (c[0] + c[1] + c[2]) / 3;
+    target.setRGB(c[0] + (m - c[0]) * k, c[1] + (m - c[1]) * k, c[2] + (m - c[2]) * k, THREE.SRGBColorSpace); };
 
   function buildEnv(P, W, H) {
     if (!pmrem) pmrem = new THREE.PMREMGenerator(ctx.renderer);
@@ -38373,20 +38390,20 @@ function createApexLightGI(ctx) {
     const u = ctx.skyUni;
     setCol(u.top.value, P.skyTop); setCol(u.mid.value, P.skyMid);
     setCol(u.bot.value, P.skyBot); setCol(u.sunCol.value, P.sunCol);
-    setCol(u.uCloudLit.value, P.cloudLit); setCol(u.uCloudShadow.value, P.cloudShadow);
-    setCol(u.uFogCol.value, P.fogCol);
+    setCol(u.uCloudLit.value, P.cloudLit); setCol(u.uCloudShadow.value, P.cloudShadow, .3); if (P.starOpacity < .05) u.uCloudShadow.value.lerp(u.uCloudLit.value, .45); /* nappal világos, nem barna felhő */
+    setCol(u.uFogCol.value, P.fogCol, 0.35);
     u.sunDir.value.set(P.sunDir[0], P.sunDir[1], P.sunDir[2]).normalize();
     u.uCloudBase = P.cloudBase;
     u.uCloudCover.value = (ctx.getQuality && ctx.getQuality() === "low") ? P.cloudBase*.7 : P.cloudBase; /* APEX-ITER-SKY3: low-on sem 0 a felho */
-    setCol(ctx.sun.color, P.sunColor); ctx.sun.intensity = P.sunI;
+    setCol(ctx.sun.color, P.sunColor, 0.4); ctx.sun.intensity = P.sunI;
     ctx.sun.shadow.normalBias = P.shadowBias;
-    setCol(ctx.hemi.color, P.hemiSky); setCol(ctx.hemi.groundColor, P.hemiGround);
+    setCol(ctx.hemi.color, P.hemiSky, 0.38); setCol(ctx.hemi.groundColor, P.hemiGround, 0.5);
     ctx.hemi.intensity = P.hemiI;
-    setCol(ctx.fill.color, P.fillColor); ctx.fill.intensity = P.fillI;
-    setCol(ctx.scene.fog.color, P.fogCol); ctx.scene.fog.density = P.fogDensity;
+    setCol(ctx.fill.color, P.fillColor, 0.5); ctx.fill.intensity = P.fillI;
+    setCol(ctx.scene.fog.color, P.fogCol, 0.35); ctx.scene.fog.density = P.fogDensity;
     if (ctx.setExposure) ctx.setExposure(P.exposure);
     const bloom = ctx.getBloom && ctx.getBloom();
-    if (bloom) { bloom.strength = P.bloomS; bloom.radius = P.bloomR; bloom.threshold = P.bloomT; }
+    if (bloom) { bloom.strength = P.bloomS * (P.starOpacity < .05 ? .55 : .8); bloom.radius = P.bloomR; bloom.threshold = P.bloomT; }
     const fxaa = ctx.getFxaa && ctx.getFxaa();
     if (fxaa) {
       fxaa.uniforms.uSat.value = P.sat; fxaa.uniforms.uContrast.value = P.contrast;
@@ -38402,10 +38419,10 @@ function createApexLightGI(ctx) {
     if (kerb) kerb.roughness = P.kerbRough;
     const stars = ctx.getStars && ctx.getStars();
     if (stars){stars.material.opacity = P.starOpacity;stars.visible=P.starOpacity>0.01;} /* APEX-ENV-SHADOW7 */
-    setCol(bounce.color, P.bounceColor); bounce.intensity = P.bounceI;
-    setCol(rim.color, P.rimColor); rim.intensity = P.rimI;
-    setCol(neonA.color, P.neonAColor); neonA.intensity = P.neonAI;
-    setCol(neonB.color, P.neonBColor); neonB.intensity = P.neonBI;
+    setCol(bounce.color, P.bounceColor, 0.75); bounce.intensity = P.bounceI;
+    setCol(rim.color, P.rimColor, 0.65); rim.intensity = P.rimI;
+    setCol(neonA.color, P.neonAColor, 0.6); neonA.intensity = P.neonAI;
+    setCol(neonB.color, P.neonBColor, 0.6); neonB.intensity = P.neonBI;
     const low = ctx.getQuality && ctx.getQuality() === "low";
     neonA.visible = neonB.visible = !low;
   }
@@ -38836,7 +38853,7 @@ function buildShowcase(){ /* APEX-SHOWCASE-GUARD: késleltetett showcase nem tö
      update(..., {gear,brake,boost,kerb,offtrack,rain})   // 6. paraméter
      shift(dir) scrape(v) kerbHit(v) pitGun() radioBeep() uiClick()
      setOpponent(distM, relKmh, pan, rpm01)  dispose()
-   Nincs külső asset, nincs hálózati kérés: minden hang szintetizált.
+   A motorhang és a zene az assets/audio mappából jön, a többi hang szintetizált.
    Képkockánként nem allokál (a crackle/SFX ritka, eseményvezérelt).
    ========================================================================== */
 
@@ -38848,14 +38865,14 @@ const AudioSys = (() => {
      leszabályozásnál (rpm01=0.30 / 1.00). harm = [sub .5x, 1x, 1x detune,
      2x, 3x] relatív erősítés. turbo/hybrid = sípoló réteg szorzója+ereje. */
   const PRESETS = {
-    /* cyl = hengerszám, idle/red = főtengely-fordulat (1/perc), uneven = egyenlőtlen gyújtásköz
-       (V8-morgás), body = a kipufogó rezonanciái Hz-ben, bright = éles felhangok aránya */
-    gt3:     { cyl: 6,  idle: 2200, red: 9000,  uneven: 0.10, body: [95, 210, 460, 980],  bright: 0.55, turbo: 0.00, hybrid: 0.00, crackle: 1.0, drive: 1.15 },
-    f1:      { cyl: 10, idle: 4200, red: 15500, uneven: 0.03, body: [130, 330, 760, 1650], bright: 0.80, turbo: 0.00, hybrid: 0.00, crackle: 0.6, drive: 1.00 },
-    hyper:   { cyl: 8,  idle: 2400, red: 9200,  uneven: 0.08, body: [90, 220, 520, 1150],  bright: 0.55, turbo: 0.02, hybrid: 0.015, crackle: 0.7, drive: 1.05 },
-    nascar:  { cyl: 8,  idle: 1500, red: 8800,  uneven: 0.34, body: [70, 150, 330, 720],   bright: 0.45, turbo: 0.00, hybrid: 0.00, crackle: 1.0, drive: 1.35 },
-    formula: { cyl: 10, idle: 4200, red: 15500, uneven: 0.03, body: [130, 330, 760, 1650], bright: 0.80, turbo: 0.00, hybrid: 0.00, crackle: 0.6, drive: 1.00 },
-    street:  { cyl: 8,  idle: 1400, red: 8200,  uneven: 0.26, body: [75, 165, 370, 820],   bright: 0.42, turbo: 0.02, hybrid: 0.00, crackle: 0.7, drive: 1.05 },
+    /* low/high = felvétel-hurok (assets/audio/engine-*.wav), lr/hr = lejátszási sebesség alap- és
+       csúcsfordulaton, bright = szűrő teteje Hz-ben, gain = hangerő */
+    gt3:     { low: "low", high: "gt",    lr: [0.90, 2.2], hr: [0.62, 1.22], bright: 5200, gain: 1.00, crackle: 1.0, drive: 1.1 },
+    f1:      { low: "low", high: "gt",    lr: [1.30, 2.8], hr: [0.88, 1.75], bright: 6500, gain: 0.95, crackle: 0.6, drive: 1.2 },
+    hyper:   { low: "low", high: "hyper", lr: [1.05, 2.4], hr: [0.70, 1.38], bright: 5000, gain: 1.00, crackle: 0.7, drive: 1.1 },
+    nascar:  { low: "low", high: "v8",    lr: [0.85, 2.0], hr: [0.66, 1.34], bright: 4200, gain: 1.05, crackle: 1.2, drive: 1.3 },
+    formula: { low: "low", high: "gt",    lr: [1.30, 2.8], hr: [0.88, 1.75], bright: 6500, gain: 0.95, crackle: 0.6, drive: 1.2 },
+    street:  { low: "low", high: "v8",    lr: [0.95, 2.2], hr: [0.76, 1.56], bright: 4800, gain: 0.95, crackle: 0.9, drive: 1.1 },
   };
   /* Kamera: [motor lowpass Hz, szél-szorzó, motor-szorzó] — cockpitban
      tompább és halkabb a szél, T-camnél fordítva. */
@@ -38871,54 +38888,25 @@ const AudioSys = (() => {
     a19: !(typeof location !== "undefined" && /[?&]noaudio19=1/.test(location.search)),
   };
 
-  /* Motorhang-hurok: egyenként megformált robbanások a kipufogó rezonanciáival, hengerenként
-     kicsit eltérő erővel és időzítéssel. Négy fordulatszámra készül, köztük átúszunk, így a
-     rezonanciák a helyükön maradnak, és nem "vinnyog fel" az egész hang. */
-  const ENG_LAYERS = [0.0, 0.33, 0.66, 1.0];
-  const rpmAt = (p, x) => p.idle * Math.pow(p.red / p.idle, x);
-  function engineLoop(C, p, rpm) {
-    const sr = C.sampleRate, fire = rpm / 60 * p.cyl / 2, cycles = Math.max(6, Math.round(rpm / 120 * 0.7));
-    const n = cycles * p.cyl, len = Math.round(n / fire * sr), out = new Float32Array(len);
-    let sd = 7 + p.cyl * 31 + (rpm | 0);
-    const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
-    const cylAmp = [], cylOff = [];
-    for (let c = 0; c < p.cyl; c++) { cylAmp.push(0.82 + rnd() * 0.36); cylOff.push((rnd() - 0.5) * p.uneven * 2 * (c % 2 ? 1 : -1)); }
-    const tail = Math.min(len, Math.round(sr * 0.045));
-    for (let k = 0; k < n; k++) {
-      const c = k % p.cyl, t0 = (k + 0.5 + cylOff[c] + (rnd() - 0.5) * 0.03) / fire * sr, a = cylAmp[c] * (0.93 + rnd() * 0.14);
-      const s0 = Math.ceil(t0), ph = rnd() * 0.4;
-      for (let i = 0; i < tail; i++) {
-        const x = (s0 + i - t0) / sr, at = 1 - Math.exp(-x * 5200);
-        let v = 0.9 * Math.exp(-x * 210) * Math.sin(6.2832 * p.body[0] * x + 0.5);
-        v += 0.85 * Math.exp(-x * 260) * Math.sin(6.2832 * p.body[1] * x + ph);
-        v += 0.60 * Math.exp(-x * 380) * Math.sin(6.2832 * p.body[2] * x + ph);
-        v += p.bright * 0.55 * Math.exp(-x * 620) * Math.sin(6.2832 * p.body[3] * x);
-        v += p.bright * 0.35 * Math.exp(-x * 1500) * (rnd() * 2 - 1);
-        out[(s0 + i) % len] += a * at * v;
-      }
-    }
-    let dc = 0, e = 0;
-    for (let i = 0; i < len; i++) dc += out[i]; dc /= len;
-    for (let i = 0; i < len; i++) { out[i] -= dc; e += out[i] * out[i]; }
-    const g = 0.22 / Math.sqrt(e / len || 1);
-    const buf = C.createBuffer(1, len, sr), d = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) d[i] = Math.tanh(out[i] * g * 1.3);
-    return buf;
+  /* Motorhang: két felvétel-hurok (alacsony és magas fordulat) átúsztatva, fordulattal hangolva. */
+  const _samples = {};
+  function sample(C, name) {
+    return _samples[name] || (_samples[name] = fetch("assets/audio/engine-" + name + ".wav").then(r => {
+      if (!r.ok) throw new Error("motorhang hiányzik: " + name + " HTTP " + r.status);
+      return r.arrayBuffer(); }).then(b => C.decodeAudioData(b)));
   }
-  const _loops = {};
-  function loopsFor(C, name) {
-    return _loops[name] || (_loops[name] = ENG_LAYERS.map(x => engineLoop(C, PRESETS[name], rpmAt(PRESETS[name], x))));
-  }
-  function setLayers() {
-    const C = S.ctx, bufs = loopsFor(C, S.presetName);
+  async function setLayers() {
+    const C = S.ctx, p = S.preset, name = S.presetName;
+    const [low, high] = await Promise.all([sample(C, p.low), sample(C, p.high)]);
+    if (S.ctx !== C || S.presetName !== name) return;            // közben másik autót választottak
     if (S.layers) for (const l of S.layers) { l.src.stop(); l.src.disconnect(); l.g.disconnect(); }
-    S.layers = bufs.map((b, i) => {
+    S.layers = [[low, p.lr], [high, p.hr]].map(([b, rate]) => {
       const src = loopNoise(C, b), g = C.createGain(); g.gain.value = 0;
-      src.connect(g); g.connect(S.preGain); src.start();
-      return { src, g, rpm: rpmAt(S.preset, ENG_LAYERS[i]) };
+      src.connect(g); g.connect(S.preGain); src.start(0, Math.random() * b.duration);
+      return { src, g, rate };
     });
     if (S.opp) { S.opp.stop(); S.opp.disconnect(); }
-    S.opp = loopNoise(C, bufs[2]); S.opp.connect(S.oppFilt); S.opp.start();
+    S.opp = loopNoise(C, high); S.opp.connect(S.oppFilt); S.opp.start(0, Math.random() * high.duration);
   }
 
   function noiseBuffer(C, pinkish) {
@@ -38971,7 +38959,7 @@ const AudioSys = (() => {
       const pink = noiseBuffer(C, true), white = noiseBuffer(C, false);
       S.whiteBuf = white;
 
-      /* --- motor: négy fordulat-réteg -> drive -> kamera-szűrő --- */
+      /* --- motor: két felvétel-réteg -> drive -> kamera-szűrő --- */
       S.camFilt = C.createBiquadFilter(); S.camFilt.type = "lowpass";
       S.camFilt.frequency.value = CAMS[S.cam][0]; S.camFilt.Q.value = 0.4;
       S.engGain = C.createGain(); S.engGain.gain.value = 0;
@@ -38979,7 +38967,7 @@ const AudioSys = (() => {
       S.engVerb = C.createGain(); S.engVerb.gain.value = 0.35;
       S.engGain.connect(S.engVerb); S.engVerb.connect(S.verb);
 
-      S.shaper = C.createWaveShaper(); S.shaper.curve = driveCurve(1.6);
+      S.shaper = C.createWaveShaper(); S.shaper.curve = driveCurve(1.25);
       S.shaper.oversample = "2x";
       S.engFilt = C.createBiquadFilter(); S.engFilt.type = "lowpass";
       S.engFilt.frequency.value = 900; S.engFilt.Q.value = 1.1;
@@ -38993,12 +38981,6 @@ const AudioSys = (() => {
       S.exhGain = C.createGain(); S.exhGain.gain.value = 0;
       S.exh.connect(S.exhFilt); S.exhFilt.connect(S.exhGain); S.exhGain.connect(S.camFilt);
       S.exh.start(t);
-
-      /* turbó / hibrid sípolás */
-      S.whistle = C.createOscillator(); S.whistle.type = "sine"; S.whistle.frequency.value = 900;
-      S.whistleGain = C.createGain(); S.whistleGain.gain.value = 0;
-      S.whistle.connect(S.whistleGain); S.whistleGain.connect(S.camFilt);
-      S.whistle.start(t);
 
       /* --- gumi (csúszás) --- */
       S.tyre = loopNoise(C, white);
@@ -39037,7 +39019,7 @@ const AudioSys = (() => {
       S.oppFilt.connect(S.oppGain);
       if (S.oppPan) { S.oppGain.connect(S.oppPan); S.oppPan.connect(S.master); }
       else S.oppGain.connect(S.master);
-      setLayers();
+      setLayers().catch(e => console.warn(e.message));
 
       applyPreset(0);
       music(S.musicOn);
@@ -39056,7 +39038,7 @@ const AudioSys = (() => {
   function applyPreset(ramp) {
     if (!S.ctx) return;
     const t = S.ctx.currentTime, p = S.preset;
-    S.preGain.gain.setTargetAtTime(1.1 * p.drive, t, 0.05);
+    S.preGain.gain.setTargetAtTime(2.2 * p.drive, t, 0.05);
   }
 
   /* Rövid zajrobanás (crackle / ütés) — eseményenként, nem képkockánként. */
@@ -39113,12 +39095,12 @@ const AudioSys = (() => {
 
     /* alaphang: exponenciális rpm->Hz, enyhe terhelés-modulációval */
     const rev = clamp((rpm01 - 0.28) / 0.72, 0, 1);
-    const rpm = rpmAt(p, rev) * (1 + (thr - 0.5) * 0.012 + Math.sin(t * 31) * 0.0015), f = rpm / 60 * p.cyl / 2;
-    const at = rev * (S.layers.length - 1);
-    for (let i = 0; i < S.layers.length; i++) {
-      const l = S.layers[i], w = Math.max(0, 1 - Math.abs(at - i));
-      l.src.playbackRate.setTargetAtTime(rpm / l.rpm, t, 0.028);
-      l.g.gain.setTargetAtTime(Math.sqrt(w), t, 0.03);
+    if (S.layers) {
+      const mix = clamp((rev - 0.08) / 0.34, 0, 1), wob = 1 + Math.sin(t * 31) * 0.0012 + (thr - 0.5) * 0.01;
+      S.layers.forEach((l, i) => {
+        l.src.playbackRate.setTargetAtTime(l.rate[0] * Math.pow(l.rate[1] / l.rate[0], rev) * wob, t, 0.03);
+        l.g.gain.setTargetAtTime(Math.sqrt(i ? mix : 1 - mix), t, 0.04);
+      });
     }
 
     const cut = t < S.cutUntil ? 0.12 : 1;
@@ -39127,17 +39109,12 @@ const AudioSys = (() => {
       ? (Math.sin(t * Math.PI * 2 * 17) > 0 ? 1 : 0.25) : 1;               // leszabályozás-pattogás
     const boost = o.boost ? 1.12 : 1;
     S.engFilt.frequency.setTargetAtTime(
-      clamp(500 + rev * 1900 + thr * (1500 + rev * 2600), 400, 7000), t, 0.045);
+      clamp(p.bright * (0.16 + 0.24 * rev + thr * (0.25 + 0.35 * rev)), 500, 7000), t, 0.045);
     S.engGain.gain.setTargetAtTime(
-      on ? (0.20 + rev * 0.16 + thr * 0.30) * cam[2] * cut * limiter * boost * duck : 0, t, 0.05); /* APEX-AUDIO19 */
+      on ? p.gain * (0.12 + rev * 0.09 + thr * 0.19) * cam[2] * cut * limiter * boost * duck : 0, t, 0.05); /* APEX-AUDIO19 */
 
     S.exhFilt.frequency.setTargetAtTime(clamp(260 + rev * 700, 180, 1100), t, 0.05);
-    S.exhGain.gain.setTargetAtTime(on ? (0.05 + thr * 0.20 + rev * 0.06) * cut : 0, t, 0.06);
-
-    const whine = Math.max(p.turbo, p.hybrid);
-    S.whistle.frequency.setTargetAtTime(clamp(900 + rev * 2100, 500, 3000), t, 0.06);
-    S.whistleGain.gain.setTargetAtTime(
-      on ? whine * rev * (0.25 + thr * 0.75) * (o.boost ? 1.5 : 1) : 0, t, 0.08);
+    S.exhGain.gain.setTargetAtTime(on ? (0.02 + thr * 0.07 + rev * 0.03) * cut : 0, t, 0.06);
 
     /* gumi: frekvencia a sebességgel, erő a csúszással; esőben tompább */
     const rainAmt = clamp((S.a19 && o.wet !== undefined) ? o.wet
@@ -39166,51 +39143,17 @@ const AudioSys = (() => {
     S.kerbGain.gain.setTargetAtTime(on ? kerbAmt * rumble * 0.30 : 0, t, 0.03);
   }
 
-  /* Háttérzene: saját, a játékban kiszámolt rockos-elektronikus téma (142 BPM, 16 ütem, körbejár).
-     Egyszer, a háttérben készül el; nincs hozzá hangfájl, így jogdíj sem. */
-  async function renderMusic() {
-    const bpm = 142, beat = 60 / bpm, bars = 16, dur = bars * 4 * beat, sr = 32000;
-    const C = new OfflineAudioContext(2, Math.ceil(dur * sr), sr);
-    const out = C.createDynamicsCompressor(); out.threshold.value = -12; out.ratio.value = 5; out.connect(C.destination);
-    const noise = noiseBuffer(C, false), hz = m => 440 * Math.pow(2, (m - 69) / 12);
-    const gtr = C.createWaveShaper(); gtr.curve = driveCurve(9);
-    const cab = C.createBiquadFilter(); cab.type = "lowpass"; cab.frequency.value = 3400;
-    const cabLo = C.createBiquadFilter(); cabLo.type = "highpass"; cabLo.frequency.value = 95;
-    const gtrG = C.createGain(); gtrG.gain.value = 0.55;
-    gtr.connect(cab); cab.connect(cabLo); cabLo.connect(gtrG); gtrG.connect(out);
-    const env = (g, t, a, v, d) => { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(0.0008, t + d); };
-    const osc = (type, f, t, d, v, dst, det) => { if (t >= dur) return; const o = C.createOscillator(), g = C.createGain(); o.type = type; o.frequency.value = f; o.detune.value = det || 0;
-      env(g, t, 0.004, v, d); o.connect(g); g.connect(dst); o.start(t); o.stop(Math.min(dur, t + d + 0.02)); return o; };
-    const hit = (t, d, v, type, f, q) => { if (t >= dur) return; const b = C.createBufferSource(), fl = C.createBiquadFilter(), g = C.createGain(); b.buffer = noise; fl.type = type; fl.frequency.value = f; fl.Q.value = q || 0.7;
-      env(g, t, 0.001, v, d); b.connect(fl); fl.connect(g); g.connect(out); b.start(t, (t * 7.3) % 1.5); b.stop(t + d + 0.02); };
-    const kick = t => { const o = osc("sine", 150, t, 0.20, 0.55, out); if (o) { o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(43, t + 0.11); } hit(t, 0.02, 0.25, "highpass", 2500); };
-    const snare = (t, v) => { osc("triangle", 190, t, 0.13, 0.4 * v, out); hit(t, 0.19, 0.62 * v, "bandpass", 1900, 0.6); };
-    const roots = [40, 40, 43, 38, 40, 40, 36, 38, 40, 43, 45, 43, 36, 38, 40, 38];
-    const lead = [76, 0, 79, 0, 81, 79, 76, 0, 74, 0, 76, 0, 71, 74, 76, 0];
-    for (let b = 0; b < bars; b++) {
-      const T = b * 4 * beat, R = roots[b], B = b >= 8, last = b % 8 === 7;
-      for (let q = 0; q < 4; q++) { kick(T + q * beat); if (q % 2) snare(T + q * beat, 1); }
-      kick(T + 2.5 * beat); if (B) kick(T + 1.5 * beat);
-      for (let e = 0; e < 8; e++) hit(T + e * beat / 2, e % 2 ? 0.05 : 0.09, e % 2 ? 0.16 : 0.11, "highpass", 7500);
-      if (last) for (let k = 0; k < 6; k++) snare(T + (2.5 + k * 0.25) * beat, 0.5 + k * 0.09);
-      if (b % 8 === 0) hit(T, 1.3, 0.34, "highpass", 5200);
-      for (let e = 0; e < 16; e++) {                                     // hajtó basszus
-        const t = T + e * beat / 4, n = R - 12 + (e % 8 === 6 ? 12 : 0);
-        osc("sawtooth", hz(n + 12), t, 0.12, e % 4 === 0 ? 0.17 : 0.12, out); osc("sine", hz(n + 12), t, 0.11, 0.08, out); }
-      const chug = B ? [0, 1.5, 3, 4, 5.5, 6, 7] : [0, 1, 1.5, 3, 4, 5, 5.5, 7];
-      for (const e of chug) {                                            // torzított kvintakkordok
-        const t = T + e * beat / 2, d = (B && (e === 0 || e === 4)) ? 0.62 : 0.17;
-        for (const n of [R + 12, R + 19, R + 24]) { osc("sawtooth", hz(n), t, d, 0.17, gtr, -7); osc("sawtooth", hz(n), t, d, 0.17, gtr, 7); } }
-      if (B) for (let e = 0; e < 16; e++) { const n = lead[(e + (b % 2) * 5) % 16]; if (n) { const t = T + e * beat / 4; osc("square", hz(n), t, 0.24, 0.085, out, 5); osc("sawtooth", hz(n), t + beat * 0.75, 0.2, 0.035, out, -5); } }
-    }
-    return C.startRendering();
-  }
+  /* Háttérzene: assets/audio/apex-theme.mp3, folyamatosan olvasva (nem a memóriába kibontva). */
   function music(on) {
     S.musicOn = !!on; localStorage.setItem("apex-music", on ? "1" : "0");
     if (!S.ctx) return;
-    if (!S.musicGain) { S.musicGain = S.ctx.createGain(); S.musicGain.gain.value = 0; S.musicGain.connect(S.master); }
-    S.musicGain.gain.setTargetAtTime(on ? 0.30 : 0, S.ctx.currentTime, 0.25);
-    if (on && !S.musicJob) S.musicJob = renderMusic().then(buf => { S.musicBuf = buf; S.musicSrc = loopNoise(S.ctx, buf); S.musicSrc.connect(S.musicGain); S.musicSrc.start(); });
+    if (!S.musicEl) {
+      S.musicEl = new Audio("assets/audio/apex-theme.mp3"); S.musicEl.loop = true;
+      S.musicGain = S.ctx.createGain(); S.musicGain.gain.value = 0; S.musicGain.connect(S.master);
+      S.ctx.createMediaElementSource(S.musicEl).connect(S.musicGain);
+    }
+    S.musicGain.gain.setTargetAtTime(on ? 0.4 : 0, S.ctx.currentTime, 0.25);
+    if (on) S.musicEl.play().catch(e => { if (e.name !== "AbortError") console.warn("Zene nem indult:", e.message); }); else S.musicEl.pause();
   }
 
   /* Legközelebbi ellenfél: distM méter, relKmh előjeles relatív sebesség
@@ -39222,10 +39165,10 @@ const AudioSys = (() => {
       S.oppGain.gain.setTargetAtTime(0, t, 0.12); return;
     }
     const doppler = clamp(1 + (relKmh || 0) / 340, 0.72, 1.35);
-    const x = clamp(rpm01 || 0.5, 0, 1);
-    S.opp.playbackRate.setTargetAtTime(rpmAt(S.preset, x) / rpmAt(S.preset, ENG_LAYERS[2]) * doppler, t, 0.06);
+    if (S.opp) { const [a, b] = S.preset.hr, x = clamp(rpm01 || 0.5, 0, 1);
+      S.opp.playbackRate.setTargetAtTime(a * Math.pow(b / a, x) * doppler, t, 0.06); }
     S.oppFilt.frequency.setTargetAtTime(clamp(9000 / Math.max(distM, 4), 350, 1800), t, 0.08);
-    S.oppGain.gain.setTargetAtTime(clamp(7 / Math.max(distM, 4), 0, 0.5) * 0.30, t, 0.09);
+    S.oppGain.gain.setTargetAtTime(clamp(7 / Math.max(distM, 4), 0, 0.5) * 0.9, t, 0.09);
     if (S.oppPan) S.oppPan.pan.setTargetAtTime(clamp(pan || 0, -1, 1), t, 0.08);
   }
 
@@ -39277,7 +39220,7 @@ const AudioSys = (() => {
 
   function setClass(name) {
     if (!PRESETS[name] || (S.a19 && S.ctx && S.presetName === name)) return; /* APEX-AUDIO19 A1 */
-    S.preset = PRESETS[name]; S.presetName = name; if (S.ctx) setLayers(); applyPreset(0.08);
+    S.preset = PRESETS[name]; S.presetName = name; if (S.ctx) setLayers().catch(e => console.warn(e.message)); applyPreset(0.08);
   }
   function setCamera(i) {
     if (S.a19 && S.ctx && S.cam === clamp(i | 0, 0, 3)) return; /* APEX-AUDIO19 A1 */
@@ -39295,13 +39238,14 @@ const AudioSys = (() => {
   }
   function dispose() {
     if (!S.ctx) return;
-    const C = S.ctx; S.ctx = null; S.started = false;
+    const C = S.ctx; S.ctx = null; S.started = false; S.layers = S.opp = null;
+    if (S.musicEl) { S.musicEl.pause(); S.musicEl = null; }
     if (C.close) C.close();
   }
 
   return {
     init, update, thud, beep, shift, scrape, kerbHit, pitGun, radioBeep, uiClick,
-    music, get musicOn() { return S.musicOn; }, renderMusic, engineLoop, rpmAt,
+    music, get musicOn() { return S.musicOn; },
     setClass, setCamera, setWeather, setVolume, setMuted, setOpponent, dispose,
     PRESETS,
     get ctx() { return S.ctx; },
@@ -43451,7 +43395,8 @@ async function startRace(opts){
         const okPlayer=await ensurePlayerGLB((p,l)=>gateUI(p*.4,l));
         if(!okPlayer)return "player-failed";
         const n=await ensureAIField(_needAI,(p,l)=>gateUI(.4+p*.6,l),_gateToken);
-        return n>=_needAI?"ready":"ai-failed:"+n;
+        const _cat=MODEL_CATS.find(c=>c.key===currentCategory()),_max=_cat?_cat.models.filter(m=>m.id!==playerModelId()).length:_needAI;
+        return n>=Math.max(1,Math.min(_needAI,_max))?"ready":"ai-failed:"+n; /* kis osztályban nincs 3 másik modell */
       })().catch(e=>"gate-error:"+(e&&e.message||e)); /* APEX-P0-LOAD2-FAILSAFE rejection != beragadt menu */
       /* Legfeljebb 15 s várakozás (a menüben már elkezdett letölteni). Ami addig nem ért ide,
          az a futam után kerül feldolgozásra, hogy verseny közben semmi ne akassza meg a gépet. */
@@ -43522,7 +43467,10 @@ async function startRace(opts){
   raceCover(true);
   /* A grafikai programok fordítása a háttérben fut: egyszerre végezve 5-10 s-ra megállt a lap
      ("Az oldal nem válaszol"). Legfeljebb 12 s-ot várunk rá. */
-  await Promise.race([renderer.compileAsync(scene,camera),new Promise(z=>setTimeout(z,12000))]);
+  if(composer&&!IS_MOBILE)renderer.setRenderTarget(composer.renderTarget1); /* ugyanarra a célra fordítson, amire a verseny rajzol */
+  _raceStarting=true; /* a menü késleltetett autóbemutatója eddig itt letörölhette a már felépített versenyt */
+  try{const compiled=renderer.compileAsync(scene,camera);renderer.setRenderTarget(null);
+    await Promise.race([compiled,new Promise(z=>setTimeout(z,12000))]);}finally{_raceStarting=false;}
   if(window.__apexSkipCount){window.__apexSkipCount=false;mode="race";countdownT=0;raceT=0;syncTouch();$("count").classList.remove("on");}else{mode="countdown";countdownT=3.6;_cdFrames=2;syncTouch(); /* APEX-P0DESK */
   try{raceGateUI(null);}catch(e){}
   try{if(composer&&!_P0DESK_OFF){composer.setPixelRatio(currentPR);composer.setSize(innerWidth,innerHeight);} /* APEX-P0DESK RT=canvas kényszer */
@@ -43545,7 +43493,8 @@ function raceCoverTick(){
   if(!_coverFrames)return;
   if(_coverFrames===4){ /* minden anyag és textúra most kerül a videokártyára, nem a verseny közben */
     const off=[];scene.traverse(o=>{if(o.frustumCulled&&(o.isMesh||o.isPoints)){o.frustumCulled=false;off.push(o);}});
-    renderer.render(scene,camera);for(const o of off)o.frustumCulled=true;}
+    if(composer&&!IS_MOBILE)composer.render();else renderer.render(scene,camera);
+    for(const o of off)o.frustumCulled=true;}
   if(--_coverFrames===0)raceCover(false);
 }
 const clock=new THREE.Clock();
@@ -44701,7 +44650,7 @@ function animate(){
     updateCamera(_mdt);renderer.info.reset();
     if(!PERF29.enabled)renderer.shadowMap.needsUpdate=true;
     updateReflection(perf29FrameTick());perf29NoteReflection();
-    if(composer&&cfg.quality!=="low"&&!IS_MOBILE)composer.render();
+    if(composer&&!IS_MOBILE)composer.render();
     else renderer.render(scene,camera);
     perf29NoteFrame();return;}
   if(mode==="pause"){const _r11dt=clock.getDelta(); /* APEX-REF11-VISTACAM */
@@ -44809,7 +44758,7 @@ function animate(){
   updateReflection(perf29FrameTick()); // polished/11: mátrix minden frame, render előtt
   perf29NoteReflection();
   if(apexSSAO&&composer)apexSSAO.update(composer,camera);
-  if(composer&&cfg.quality!=="low"&&!IS_MOBILE)composer.render();else renderer.render(scene,camera); /* P0 low: nincs composer */
+  if(composer&&!IS_MOBILE)composer.render();else renderer.render(scene,camera); /* mobil: nincs composer */
   raceCoverTick();
   perf29NoteFrame();
 }

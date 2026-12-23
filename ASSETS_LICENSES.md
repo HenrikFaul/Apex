@@ -168,3 +168,7 @@ A játék Kreditek képernyője modellenként mutatja a szerzőt és licencet.
   Suzuka, Zandvoort), játék-méretre skálázva, ~55 m-enként
   mintavételezve. Catalunya és YasMarina CSV régi vonalvezetés,
   ezért ott kézi közelítés maradt.
+
+## Hangok (2026-12-23)
+- `assets/audio/apex-theme.mp3` és `assets/audio/engine-*.wav`: a tulajdonos saját Suno-fiókjában
+  generált zene és motorhangok; a motorhangokból kivágott, hangolt, kevert hurkok készültek.
