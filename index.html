@@ -5012,7 +5012,7 @@ function _ref11Badge(reason){
     return st;
   }catch(e){return null;}
 }
-const RIVALS=[["K. Piastri",0x2a6df4,0xffd400,"NORDWALD"],["L. Moretti",0xd40000,0xffffff,"ROSSO CORSA"],["M. Costa",0x00a651,0x10141a,"VERDE"],["T. Keller",0xff8a00,0x14202e,"ALPENRING"],["A. Beinder",0x7a3cff,0x37c8e0,"MIRAGE"],["J. Terama",0xffd400,0xc8102e,"SOLARIS"],["R. Gork",0x00b8c8,0xffffff,"LAGUNA"],["C. Jeffen",0xe8e4da,0x2a6df4,"ARGENT"],["J. Martin",0x222831,0xffb400,"NOIR GT"],["G. Judge",0x8a5a2b,0xf2e4c8,"HERITAGE"],["S. Nionza",0xff4fa3,0x10141a,"SAKURA"]];
+const RIVALS=[["K. Pasteri",0x2a6df4,0xffd400,"NORDWALD"],["L. Moretti",0xd40000,0xffffff,"ROSSO CORSA"],["M. Costa",0x00a651,0x10141a,"VERDE"],["T. Keller",0xff8a00,0x14202e,"ALPENRING"],["A. Beinder",0x7a3cff,0x37c8e0,"MIRAGE"],["J. Terama",0xffd400,0xc8102e,"SOLARIS"],["R. Gork",0x00b8c8,0xffffff,"LAGUNA"],["C. Jeffen",0xe8e4da,0x2a6df4,"ARGENT"],["J. Martin",0x222831,0xffb400,"NOIR GT"],["G. Judge",0x8a5a2b,0xf2e4c8,"HERITAGE"],["S. Nionza",0xff4fa3,0x10141a,"SAKURA"]];
 
 /* ================= Renderer / jelenet ================= */
 const _next9Part=k=>{try{const q=new URLSearchParams(location.search).get("nonext9");if(!q)return true;if(q==="1"||q==="all")return false;return q.split(",").indexOf(k)<0;}catch(e){return true;}};const _next9Low=()=>_next9Part("tri")&&(IS_MOBILE||(typeof cfg!=="undefined"&&cfg.quality==="low")); /* APEX-NEXT9 */
@@ -8101,6 +8101,9 @@ photoLoad("asphalt",im=>{
     g.addColorStop(.2,"rgba(150,150,150,0)");g.addColorStop(.36,"rgba(150,150,150,.55)");g.addColorStop(.5,"rgba(150,150,150,.3)");g.addColorStop(.64,"rgba(150,150,150,.55)");g.addColorStop(.8,"rgba(150,150,150,0)");
     x.fillStyle=g;x.fillRect(0,0,w,h);});});
 photoLoad("grass",im=>repaint(grassPBR.map,(x,w,h)=>tileInto(x,im,w,h,2)));
+const leafCrop=(im,x,w,h)=>{x.globalCompositeOperation="source-atop"; // sűrű lomb a fakép koronájából
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++)x.drawImage(im,1690+(i%2)*40,60+(j%2)*30,190,150,i*w/3,j*h/3,w/3+1,h/3+1);x.globalCompositeOperation="source-over";};
+photoLoad("trees",im=>[leafTex,hedgeTex,leafCardTex].forEach(t=>repaint(t,(x,w,h)=>leafCrop(im,x,w,h))));
 photoLoad("grass-n",im=>repaint(grassPBR.normal,(x,w,h)=>tileInto(x,im,w,h,2)));
 /* Fák: valódi 3D-s fákról készült képek, mindig a kamera felé fordulva (8 változat egy képen) */
 const treeAtlas=new THREE.TextureLoader().load("./assets/tex/trees.webp",undefined,undefined,()=>console.error("Hiányzó kép: trees"));
@@ -8118,15 +8121,27 @@ treeMat.onBeforeCompile=sh=>{
  mvPosition=modelViewMatrix*vec4(transformed,1.);
 #endif
  gl_Position=projectionMatrix*mvPosition;`);
-  sh.fragmentShader=sh.fragmentShader.replace("#include <map_fragment>","#include <map_fragment>\n diffuseColor.a*=1.+clamp(length(vViewPosition)*.006,0.,1.6);")
+  sh.fragmentShader=sh.fragmentShader.replace("#include <color_fragment>",`#ifdef USE_INSTANCING_COLOR
+ if(vColor.r>vColor.g*1.2){ // virágzó fa: a zöld lomb a példány színét kapja, a törzs nem
+  float leaf=smoothstep(.92,1.06,diffuseColor.g/max(diffuseColor.r,.001));
+  diffuseColor.rgb=mix(diffuseColor.rgb,vColor*pow(dot(diffuseColor.rgb,vec3(.33)),.6)*1.7,leaf);
+ }else diffuseColor.rgb*=vColor;
+#endif`).replace("#include <map_fragment>","#include <map_fragment>\n diffuseColor.a*=1.+clamp(length(vViewPosition)*.006,0.,1.6);")
     .replace("float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;","float faceDirection=1.;")
     .replace("#include <normal_fragment_begin>","#include <normal_fragment_begin>\n normal=normalize(vNormal);");};
+const treeInst=(list,name)=>{ // {x,y,z,w,h,v,c:[r,g,b]}; egyetlen rajzolási hívás az egész pályára
+  if(!list.length)return;
+  const m=new THREE.InstancedMesh(treeGeo,treeMat,list.length),k=new THREE.Color();
+  list.forEach((c,i)=>{dummy.position.set(c.x,c.y,c.z);dummy.rotation.set(0,0,0);dummy.scale.set(c.w,c.h,c.v+1);
+    dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);m.setColorAt(i,k.setRGB(...c.c));});
+  dummy.scale.set(1,1,1);m.frustumCulled=false;m.name=name;m.userData.noMerge=true;envGroup.add(m);
+};
 const treeGeo=(()=>{const g=new THREE.PlaneGeometry(1,1);g.translate(0,.5,0);return g;})();
 /* Keréknyomok az úton: hosszú, ismétlődő, áttetsző sáv */
 const skidMat=new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,
   map:canvasTex(512,2048,(x,w,h)=>{const r=rng(0x5c1d);x.clearRect(0,0,w,h);x.lineCap="round";
     for(let i=0;i<46;i++){const cx=w*(.5+(r()<.5?-1:1)*(.08+r()*.24)),y=r()*h,l=h*(.08+r()*.34),b=(r()-.5)*w*.16,a=.05+r()*.17,lw=3+r()*5;
-      for(const o of [0,w*.125])for(const dy of [0,-h]){x.strokeStyle="rgba(8,8,10,"+a+")";x.lineWidth=lw;x.beginPath();x.moveTo(cx+o,y+dy);x.quadraticCurveTo(cx+o+b*.2,y+l*.5+dy,cx+o+b,y+l+dy);x.stroke();}}},1,1,false,"roadPaint")});
+      for(const o of [0,w*.125])for(const dy of [0,-h]){x.strokeStyle="rgba(8,8,10,"+a*2.1+")";x.lineWidth=lw;x.beginPath();x.moveTo(cx+o,y+dy);x.quadraticCurveTo(cx+o+b*.2,y+l*.5+dy,cx+o+b,y+l+dy);x.stroke();}}},1,1,false,"roadPaint")});
 const gravelMaps=(()=>{const r=rng(0x6a17e1),S=512;
   const alb=document.createElement("canvas");alb.width=alb.height=S;
   const bmp=document.createElement("canvas");bmp.width=bmp.height=S;
@@ -8453,6 +8468,7 @@ function apexFacadeAtlas(){
   }
   const t=new THREE.CanvasTexture(cv);
   t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=MAX_ANISO;
+  photoLoad("concrete",im=>repaint(t,(x,w,h)=>{x.globalAlpha=.6;x.drawImage(im,0,0,w,h);x.globalAlpha=1;}));
   return _apexFacadeAtlas=t;
 }
 const APEX_INT_FRAG=`
@@ -8461,7 +8477,7 @@ uniform float uNight;uniform float uEmissiveScale;uniform float uRoomDepth;
 uniform float uGlow;uniform vec3 uWallTint;uniform float uFlipAll;
 varying vec2 vApexUv;varying vec3 vApexPosW;
 varying vec3 vApexNormalW;varying vec3 vApexNormalO;
-varying vec4 vApexBldg;varying vec4 vApexBldg2;
+flat varying vec4 vApexBldg;flat varying vec4 vApexBldg2;
 float apexHash(vec2 p){
   vec3 p3=fract(vec3(p.xyx)*0.1031);
   p3+=dot(p3,p3.yzx+33.33);
@@ -8475,12 +8491,15 @@ float apexEdgeMask(){ // 1 = chamfer-él vagy tetőlap (ott nincs ablak)
   float chamfer=step(abs(abs(vApexNormalO.x)-abs(vApexNormalO.z)),0.08);
   return max(chamfer,step(0.5,abs(vApexNormalO.y)));
 }
+vec4 apexWin(){ // ablaknyílás a cellában (x0,x1,y0,y1): szalagablak, kőház, függönyfal, kőház erkélyajtóval
+  float v=mod(vApexBldg2.z,4.0);
+  return v<0.5?vec4(0.02,0.98,0.30,0.84):v<1.5?vec4(0.29,0.71,0.22,0.80):v<2.5?vec4(0.02,0.98,0.05,0.95):vec4(0.27,0.73,0.12,0.80);
+}
 float apexMask(vec2 grid,vec2 f){
-  vec2 win=smoothstep(vec2(0.205,0.220),vec2(0.220,0.235),f)
-          *(1.0-smoothstep(vec2(0.780,0.745),vec2(0.795,0.760),f));
-  float m=win.x*win.y;
-  float crossBar=max(step(abs(f.x-0.5),0.026),step(abs(f.y-0.487),0.026));
-  return m*mix(1.0,0.12,crossBar)*(1.0-apexEdgeMask());
+  vec4 w=apexWin();vec2 aa=fwidth(vApexUv*grid)+0.004;
+  vec2 win=smoothstep(w.xz-aa,w.xz+aa,f)*(1.0-smoothstep(w.yw-aa,w.yw+aa,f));
+  float bar=1.0-smoothstep(0.010,0.010+aa.x,abs(f.x-0.5));
+  return win.x*win.y*(1.0-bar*0.8)*(1.0-apexEdgeMask());
 }
 vec3 apexWall(vec2 grid,vec2 f){
   float variant=mod(vApexBldg2.z,4.0);
@@ -8506,18 +8525,20 @@ vec4 apexShade(out vec3 emissive){
   vec2 grid=apexGrid();
   vec2 cell=floor(vApexUv*grid),f=fract(vApexUv*grid);
   vec3 wall=apexWall(grid,f);
-  vec2 fr=smoothstep(vec2(0.145,0.165),vec2(0.160,0.180),f)
-         *(1.0-smoothstep(vec2(0.840,0.795),vec2(0.855,0.810),f));
-  wall=mix(wall,vec3(0.04,0.05,0.07),fr.x*fr.y*(1.0-apexEdgeMask())*0.85);
+  vec4 ww=apexWin();
+  vec2 fr=smoothstep(ww.xz-0.055,ww.xz-0.04,f)*(1.0-smoothstep(ww.yw+0.04,ww.yw+0.055,f));
+  wall*=mix(1.0,1.18,fr.x*fr.y); // világos kőkeret
+  wall*=1.0-0.45*smoothstep(ww.w+0.012,ww.w,f.y)*smoothstep(ww.w-0.03,ww.w,f.y); // áthidaló árnyéka
+  wall*=1.0-0.4*smoothstep(ww.z-0.09,ww.z-0.045,f.y)*step(f.y,ww.z-0.045)*fr.x;
   float mask=apexMask(grid,f);
   emissive=vec3(0.0);
   if(mask<0.003)return vec4(wall,0.0);
   float seed=vApexBldg.z;
-  float litRatio=vApexBldg.w;
+  float litRatio=vApexBldg.w*mix(0.12,0.62,uNight);
   if(vApexBldg2.z>3.5&&cell.y<0.5)litRatio=max(litRatio,0.78); // retail földszint
   float tech=step(apexHash(vec2(cell.y,seed*3.1)),0.07)*step(8.0,grid.y);
   float lit=step(apexHash(cell+seed*17.0),litRatio)*(1.0-tech);
-  vec2 wuv=clamp((f-vec2(0.213,0.228))/vec2(0.574,0.524),0.0,1.0);
+  vec2 wuv=clamp((f-ww.xz)/(ww.yw-ww.xz),0.0,1.0);
   float hBlind=apexHash(cell+seed*29.0+31.0);
   float blind=step(hBlind,0.30)
              *step(1.0-(0.25+0.45*fract(hBlind*7.0)),wuv.y);
@@ -8563,17 +8584,18 @@ vec4 apexShade(out vec3 emissive){
     // súroló szögnél és 480-650 m között lapos színre fade (nincs pop,
     // nincs 41/41 oldalfal-összeomlás)
     float fade=smoothstep(0.06,0.26,cosV)*(1.0-smoothstep(480.0,650.0,dist));
-    room=mix(room*faceShade,sampled,fade);
+    fade*=1.0-smoothstep(25.0,70.0,dist)*0.9; // messziről nyugodt, egyszínű ablakfény
+    room=mix(room*(0.72+0.28*wuv.y),sampled,fade);
   }
   float warm=step(apexHash(cell+seed*13.0+3.0),vApexBldg2.y);
   room*=mix(vec3(0.78,0.88,1.08),vec3(1.08,0.90,0.68),warm);
   room*=0.86+0.28*apexHash(cell+seed*53.0+5.0); // per-cella fényerő-jitter
-  vec3 darkGlass=mix(vec3(0.16,0.24,0.34),vec3(0.03,0.05,0.09),uNight);
+  vec3 darkGlass=mix(vec3(0.40,0.46,0.52),vec3(0.02,0.03,0.045),uNight);
   // fresnel égtükröződés: súroló szögnél nappal világosodik az üveg
   float fres=pow(1.0-cosV,3.0);
   darkGlass+=fres*mix(vec3(0.30,0.38,0.48),vec3(0.02,0.03,0.05),uNight);
   vec3 glass=mix(darkGlass,room*(0.35+0.65*uNight),lit);
-  glass=mix(glass,vec3(0.20,0.20,0.22)*mix(1.0,0.45,uNight),blind*0.9);
+  glass=mix(glass,vec3(0.42,0.41,0.38)*mix(1.0,0.45,uNight),blind*0.9);
   glass=mix(glass,vec3(0.13,0.12,0.14)*mix(1.0,0.5,uNight),curtain*0.85);
   glass=mix(glass,vec3(0.05,0.06,0.08),tech*0.7);
   emissive=mix(vec3(0.0),room*(0.18+0.82*uNight),lit)
@@ -8586,7 +8608,7 @@ function apexInteriorMat(opts){
   opts=opts||{};
   const instanced=opts.instanced!==false;
   const m=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.85,
-    metalness:.06,envMapIntensity:.55,emissive:0x000000});
+    metalness:.02,envMapIntensity:.95,emissive:0x000000});
   m.defines={USE_UV:""};
   m.onBeforeCompile=(sh)=>{
     sh.uniforms.uRoomAtlas={value:apexRoomAtlas()};
@@ -8608,7 +8630,7 @@ function apexInteriorMat(opts){
       "uniform vec4 uBldg;uniform vec4 uBldg2;\n")+
       "varying vec2 vApexUv;varying vec3 vApexPosW;\n"+
       "varying vec3 vApexNormalW;varying vec3 vApexNormalO;\n"+
-      "varying vec4 vApexBldg;varying vec4 vApexBldg2;\n"+
+      "flat varying vec4 vApexBldg;flat varying vec4 vApexBldg2;\n"+
       sh.vertexShader.replace("#include <begin_vertex>",
       `#include <begin_vertex>
        vApexUv=uv;vApexNormalO=normal;
@@ -8629,8 +8651,10 @@ function apexInteriorMat(opts){
       .replace("#include <roughnessmap_fragment>",
         `#include <roughnessmap_fragment>
          {vec2 ag=apexGrid();
-          roughnessFactor=mix(roughnessFactor,0.22,
+          roughnessFactor=mix(roughnessFactor,0.09,
             apexMask(ag,fract(vApexUv*ag)));}`)
+      .replace("#include <metalnessmap_fragment>",`#include <metalnessmap_fragment>
+         {vec2 ag=apexGrid();metalnessFactor=mix(metalnessFactor,0.82-0.5*uNight,apexMask(ag,fract(vApexUv*ag)));}`)
       .replace("#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
          {vec3 apexEm;vec4 apexCol=apexShade(apexEm);
@@ -26164,62 +26188,8 @@ function buildSakuraDense(){
     }
   }
   const col=new THREE.Color();
-  /* törzs + 3 ág, instanced */
-  chunkedInst(new THREE.CylinderGeometry(.15,.30,3.9,9),
-    new THREE.MeshStandardMaterial({color:0x3a2a20,roughness:1}),spots,
-    (t,i,m)=>{dummy.position.set(t.x,t.y+1.95*t.s,t.z);
-      dummy.rotation.set(.05,t.rot,.04);dummy.scale.setScalar(t.s);
-      dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);},
-    {pad:12,cell:430,name:"sakuraTrunks"});
-  const branches=[];
-  spots.forEach(t=>{for(let k=0;k<3;k++)branches.push(
-    {x:t.x,y:t.y+3.7*t.s,z:t.z,s:t.s,rot:t.rot+k*2.1,tilt:.55+k*.14});});
-  chunkedInst(new THREE.CylinderGeometry(.05,.11,2.3,7),
-    new THREE.MeshStandardMaterial({color:0x443226,roughness:1}),branches,
-    (t,i,m)=>{dummy.position.set(t.x+Math.sin(t.rot)*.8*t.s,
-        t.y+.75*t.s,t.z+Math.cos(t.rot)*.8*t.s);
-      dummy.rotation.set(Math.cos(t.rot)*t.tilt,t.rot,-Math.sin(t.rot)*t.tilt);
-      dummy.scale.setScalar(t.s);dummy.updateMatrix();
-      m.setMatrixAt(i,dummy.matrix);},
-    {shadow:false,pad:12,cell:430,name:"sakuraBranches"});
-  /* lomb: 5 blob/fa detail 1, jitterelve, HSL-variációval */
-  const blobs=[];
-  spots.forEach(t=>{
-    for(let k=0;k<5;k++){
-      const a=r()*6.28,rr=k===0?0:(.8+r()*1.15)*t.s;
-      blobs.push({x:t.x+Math.cos(a)*rr,
-        y:t.y+(4.35+(k===0?.85:r()*1.5))*t.s,
-        z:t.z+Math.sin(a)*rr,
-        sx:(k===0?2.35:1.35+r()*.8)*t.s,rot:r()*6.28,
-        h:.925+r()*.035,sat:.52+r()*.24,li:.58+r()*.17});
-    }});
-  const blobMat=VB.blendify(new THREE.MeshStandardMaterial({color:0xffffff,map:blossomTex,
-    side:THREE.DoubleSide,roughness:.92,flatShading:false,emissive:0x8a3a5c,emissiveIntensity:.22}),
-    {kind:"blossom",fadeDist:VEG11_OFF?0:700}); /* APEX-U30-VEG11 */ /* APEX-POLISHED80-BIOMES2: sakura-lomb alkonyban sem szürkül el */
-  chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,1) /* APEX-U30-VEG11 sakura */, .30,0x5a41), /* APEX-ITER-BLOB sakura */
-    blobMat,blobs,
-    (t,i,m)=>{dummy.position.set(t.x,t.y,t.z);
-      dummy.rotation.set(0,t.rot,0);
-      dummy.scale.set(t.sx,t.sx*.78,t.sx);
-      dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
-      m.setColorAt(i,col.setHSL(t.h,t.sat,t.li));},
-    {pad:14,cell:430,name:"sakuraBlobs"});
-  /* lombkártyák a blobok felületén: sziluett-törés, olcsón */
-  const cards=[];
-  blobs.forEach(b=>{for(let k=0;k<2;k++){
-    const a=r()*6.28,ph=Math.acos(2*r()-1),rr=.86+r()*.28;
-    cards.push({x:b.x+Math.sin(ph)*Math.cos(a)*b.sx*rr,
-      y:b.y+Math.cos(ph)*b.sx*.78*rr,
-      z:b.z+Math.sin(ph)*Math.sin(a)*b.sx*rr,
-      s:b.sx*(.8+r()*.5),rot:r()*6.28,tilt:(r()-.5)*1.1,
-      h:b.h,sat:b.sat,li:Math.min(.80,b.li+.06)});}});
-  chunkedInst(new THREE.PlaneGeometry(1,1),foliageMat(blossomCardTex,.95,340,"card"),cards,
-    (t,i,m)=>{dummy.position.set(t.x,t.y,t.z);
-      dummy.rotation.set(t.tilt,t.rot,t.tilt*.6);
-      dummy.scale.set(t.s,t.s*.82,1);
-      dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
-      m.setColorAt(i,col.setHSL(t.h,t.sat,t.li));},
-    {shadow:false,pad:10,cell:430,name:"sakuraCards"});
+  treeInst(spots.map(t=>{const v=[3,5,6,4][Math.floor(r()*4)],h=6.6*t.s+1,k=.85+r()*.3;
+    return{x:t.x,y:t.y-h*.05,z:t.z,v,h,w:h*TREE_ASPECT[v]*1.12,c:[1.0*k,.62*k,.74*k]};}),"photoSakura");
   /* sziromszőnyeg a fák alatt */
   chunkedInst(new THREE.CircleGeometry(1,14),
     new THREE.MeshBasicMaterial({color:0xf3c6d8,transparent:true,opacity:.42, /* APEX-POLISHED80-BIOMES2: sziromszőnyeg erősebb a pálya szélén */
@@ -26265,8 +26235,7 @@ function buildSakuraDense(){
     a.needsUpdate=true;
   });
   dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);
-  envStats.sakura={trees:spots.length,blobs:blobs.length,cards:cards.length,
-    petals:pn};
+  envStats.sakura={trees:spots.length,petals:pn};
   return envStats.sakura;
 }
 
@@ -30324,7 +30293,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
      quality:cfg.quality,isLow:()=>cinematicLow},{quality:cfg.quality}));
 /* Korlátok + gumifal (instanced) */
 {
-  const railMat=new THREE.MeshStandardMaterial({color:0xa9b0b5,map:steelTex,roughness:.46,metalness:.72,envMapIntensity:1.15,side:THREE.DoubleSide});
+  const railMat=new THREE.MeshStandardMaterial({color:0xa9b0b5,map:steelTex,roughness:.5,metalness:.3,envMapIntensity:1.1,side:THREE.DoubleSide});
   const col=new THREE.Color();
   const railList=[],postList2=[],tireList=[];
   for(let i=0;i<N;i+=4){for(const sgn of[-1,1]){
@@ -30350,9 +30319,9 @@ function ridgeRing(radius,baseH,varH,color,seed){
       const off=sgn*(ROAD_W/2+Math.min(4.35,p0id(def).wall-1.25)+row*.82); /* APEX-P0IDENTITY */
       tireList.push({x:samples[i].x+sides[i].x*off,
         y:samples[i].y+.19+hgt*.37+bankY(i,off),z:samples[i].z+sides[i].z*off,
-        c:(i/8+hgt+row)%2?0xe8ecee:0xc8102e});}}
+        c:row===0&&hgt===3?(Math.floor(i/40)%2?0xd8dadb:0xc0202c):0x1b1c1e});}}
   chunkedInst(new THREE.CylinderGeometry(.38,.38,.34,_next9Low()?14:32), /* APEX-NEXT9 tireStack */
-    new THREE.MeshStandardMaterial({map:tireWallTex,roughness:.92}),tireList,(t,i,m)=>{
+    new THREE.MeshStandardMaterial({roughness:.9}),tireList,(t,i,m)=>{
       dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
       dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);m.setColorAt(i,col.setHex(t.c));},
     {pad:8,cell:430,name:"tireStacks"});
@@ -30428,7 +30397,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
     if(d<150)continue;
     if(addSpot(x,z,2))farAdded++;
   }
-  const cards=[],card=(x,y,z,v,h,li)=>cards.push({x,y,z,v,h,w:h*TREE_ASPECT[v]*(.9+tr()*.25),li});
+  const cards=[],card=(x,y,z,v,h,li)=>cards.push({x,y,z,v,h,w:h*TREE_ASPECT[v]*(.9+tr()*.25),c:[li*1.02,li,li*.95]});
   for(const sp of spots){
     const pine=sp.type==="pine",v=pine?Math.floor(tr()*3):sp.type==="poplar"?3+Math.floor(tr()*2)*3:3+Math.floor(tr()*4);
     const h=(pine?9.5:7.6)*sp.s+(pine?3:2.4);
@@ -30444,10 +30413,7 @@ function ridgeRing(radius,baseH,varH,color,seed){
     const b={x:px,y:samples[idx].y+.42,z:pz,sx:.9+tr()*1.2,rot:tr()*6.28};bushes.push(b);
     card(px,b.y-.75,pz,7,1.3+tr()*2.1,.75+tr()*.35);
   }
-  chunkedInst(treeGeo,treeMat,cards,(c,i,m)=>{dummy.position.set(c.x,c.y,c.z);dummy.rotation.set(0,0,0);
-    dummy.scale.set(c.w,c.h,c.v+1);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
-    m.setColorAt(i,col.setRGB(c.li*1.02,c.li,c.li*.95));},
-    {shadow:false,receive:false,pad:26,cell:430,name:"photoTrees"});
+  treeInst(cards,"photoTrees");
   {
     // Aljnövényzet: 3 keresztkártyás fű/bozótcsomó, csak pályaközelben (LOD)
     const tuftPos=[],tuftUv=[],tuftIdx=[];
@@ -38228,13 +38194,16 @@ const APEX_NATURAL = {
   day: { skyTop: _C(0x2a63ad), skyMid: _C(0x86b2dc), skyBot: _C(0xdce6ea), sunCol: _C(0xfff0d8), sunColor: _C(0xffe6c6), sunI: 3.5,
     cloudLit: _C(0xffffff), cloudShadow: _C(0x9aa8b6), fogCol: _C(0xb9cbd9), fogDensity: .00055,
     hemiSky: _C(0xb6d0ee), hemiGround: _C(0x6e6b5c), hemiI: .52, fillColor: _C(0xdfe8f2), fillI: .1, exposure: 1.05,
-    bloomS: .2, bloomT: 1.5, sat: 1.04, contrast: 1.1, lift: 0, vig: .26, roadRough: .94, roadEnv: .3, roadColor: _C(0xa9abae),
+    bloomS: .2, bloomT: 1.5, sat: 1.04, contrast: 1.1, lift: 0, vig: .26, roadRough: .95, roadEnv: .22, roadColor: _C(0x9f9b95),
     bounceColor: _C(0xc9bfae), bounceI: .2, rimColor: _C(0xc3d8ee), rimI: .12 },
   rain: { skyTop: _C(0x1b2937), skyMid: _C(0x40566b), skyBot: _C(0x8193a1), sunCol: _C(0xb9c9d6), sunColor: _C(0xb4c6d6), sunI: .75,
     cloudLit: _C(0x73879a), cloudShadow: _C(0x243240), fogCol: _C(0x6a7f90), fogDensity: .0021,
     hemiSky: _C(0x8ea9c2), hemiGround: _C(0x2f3533), hemiI: .62, fillColor: _C(0x9fb6c8), fillI: .1, exposure: 1.04,
     bloomS: .5, bloomT: .95, sat: 1.02, contrast: 1.12, lift: 0, vig: .32, roadColor: _C(0x3f464d), bounceI: .12, rimI: .1 },
-  night: { fogDensity: .0008, contrast: 1.1, lift: 0, vig: .32, roadColor: _C(0x5d6268), bloomT: 1.15 },
+  night: { skyTop: _C(0x050b16), skyMid: _C(0x0b1a2c), skyBot: _C(0x1b3044), cloudLit: _C(0x26384a), cloudShadow: _C(0x0a121c),
+    fogCol: _C(0x101e2c), fogDensity: .0008, sunColor: _C(0xeaf1ff), sunI: 1.15, hemiSky: _C(0x9fb6d2), hemiGround: _C(0x3b4046), hemiI: .62,
+    fillColor: _C(0xdce8f6), bounceColor: _C(0x8c949c), bounceI: .2, rimColor: _C(0xbfe6ee), rimI: .3, exposure: 1.12,
+    bloomS: .42, sat: 1.04, contrast: 1.1, lift: 0, vig: .32, roadRough: .55, roadEnv: .55, roadColor: _C(0x6f7276), bloomT: 1.15 },
 };
 function apexNatural(P, weather) {
   const key = P.starOpacity > .05 || weather === "night" ? "night" : weather === "rain" ? "rain" : weather === "golden" ? "day" : null;
@@ -38244,7 +38213,8 @@ function apexNatural(P, weather) {
   if (key === "day") {
     const d = P.sunDir, l = Math.hypot(d[0], d[2]) || 1; o.sunDir = [d[0] / l * .84, .52, d[2] / l * .84];
     o.env = Object.assign({}, o.env, { zenith: _C(0x3f7cc4), horizon: _C(0xcfe0ec), ground: _C(0x54534c), sunGlow: 1.6, horizonGlow: .3 });
-  } else if (key === "rain") o.env = Object.assign({}, o.env, { zenith: _C(0x2a3b4c), horizon: _C(0x7990a4), ground: _C(0x23282b) });
+  } else if (key === "night") o.env = Object.assign({}, o.env, { zenith: _C(0x0a1420), horizon: _C(0x2a4256), ground: _C(0x15191d), lobes: o.env.lobes.map((l, i) => Object.assign({}, l, { col: _C(i % 2 ? 0x2fd8c8 : 0xe6efff), i: Math.min(l.i, 5) })) });
+  else if (key === "rain") o.env = Object.assign({}, o.env, { zenith: _C(0x2a3b4c), horizon: _C(0x7990a4), ground: _C(0x23282b) });
   return o;
 }
 
@@ -42540,7 +42510,7 @@ function apexTowerBroadcast(sorted,pos,opts={}){
     const v=isFinite(own)&&own>3?Math.min(Math.max(own,12),95):spd;
     return "+"+bc2Hu(dm/v);
   };
-  /* broadcast névforma: "K. Piastri" -> "PIASTRI", "V. Márk" -> "MÁRK"
+  /* broadcast névforma: "K. Pasteri" -> "PASTERI", "V. Márk" -> "MÁRK"
      (opts.fullNames=true esetén az eredeti név marad) */
   const dispName=e=>opts.fullNames?e.name
     :String(e.name??"").replace(/^\p{L}\.\s+/u,"").toUpperCase();
