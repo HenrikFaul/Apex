@@ -43395,7 +43395,8 @@ async function startRace(opts){
         const okPlayer=await ensurePlayerGLB((p,l)=>gateUI(p*.4,l));
         if(!okPlayer)return "player-failed";
         const n=await ensureAIField(_needAI,(p,l)=>gateUI(.4+p*.6,l),_gateToken);
-        return n>=_needAI?"ready":"ai-failed:"+n;
+        const _cat=MODEL_CATS.find(c=>c.key===currentCategory()),_max=_cat?_cat.models.filter(m=>m.id!==playerModelId()).length:_needAI;
+        return n>=Math.max(1,Math.min(_needAI,_max))?"ready":"ai-failed:"+n; /* kis osztályban nincs 3 másik modell */
       })().catch(e=>"gate-error:"+(e&&e.message||e)); /* APEX-P0-LOAD2-FAILSAFE rejection != beragadt menu */
       /* Legfeljebb 15 s várakozás (a menüben már elkezdett letölteni). Ami addig nem ért ide,
          az a futam után kerül feldolgozásra, hogy verseny közben semmi ne akassza meg a gépet. */
