@@ -47,6 +47,15 @@ def villa_chalet_a():
 def villa_chalet_b():
     w,dd=10.5,10;chalet(w,dd,1,1,PIROS(),FEH(),erk=((1,-.97,.97),),n=4,tul=2.0,tm=2.7);disz(w,dd,1,1);futo(-4.8,4.8,-dd/2-1.45,4.32,.5);[lada(x,-dd/2-.6,1.2) for x in(-3.6,3.6)]
     for i in range(8):[henger((w/2+.35+.0*j,-3+i*.36,.2+j*.3),(w/2+1.2,-3+i*.36,.2+j*.3),.14,.14,anyag("tuzifa",(.42,.29,.17),fe=.4),6) for j in range(4)]
+def villa_bern(): # berni parasztház: kontyolt óriástető, ívelt, festett homlokdeszkázat (Ründi)
+    w,dd=15,16;chalet(w,dd,1,2,ZOLD(),FEH(),erk=((1,-.97,.97),(2,-.80,.80)),n=6,tul=2.7,tm=5.2);disz(w,dd,1,2);y=-dd/2;H=3*SOR+.35;l=5.2/(w/2);kr=lambda:anyag("rundi",(.80,.70,.50),fa=7,fe=.2)
+    for k,e in((1,.97),(2,.80)):futo(-e*w/2+.2,e*w/2-.2,y-1.45,k*SOR+1.32,.5)
+    a=w/2+2.3;z0=H-l*2.3-.05;pa,qa=a*.80,(5.2+l*2.3)*.55;iv_=[(math.cos(pi*i/28)*pa,z0+math.sin(pi*i/28)*qa) for i in range(29)];lap([(-a,z0),(0,H+5.2-.12),(a,z0)]+iv_,[],.10,kr(),T_((0,y-2.75,0)))
+    for r_,mt in((.0,SOTET()),(.32,PIROS())): # az ív szegélye
+        for i in range(28):
+            p,q=[Vector((math.cos(pi*j/28)*(pa+r_*.5),y-2.90,z0+math.sin(pi*j/28)*(qa+r_*.7))) for j in(i,i+1)];henger(p,q,.07 if r_<.1 else .035,.07 if r_<.1 else .035,mt,5)
+    for x in(-5.9,-3.4,3.4,5.9):lada(x,y-.7,1.3)
+    kereszt(0,y-2.98,H+3.75,.62);irat("1768",.34,0,H+2.98,SOTET(),Matrix(),y-2.88,.04);[lampas(x,y,2.1) for x in(-1.3,1.3)]
 def villa_chalet_c():
     w,dd=19,14;chalet(w,dd,1,3,ZOLD(),FEH(),erk=((1,-.97,.97),(2,-.97,.97),(3,-.7,.7)),n=6,tul=2.4,tm=4.4,bolt=1);disz(w,dd,1,3);y=-dd/2
     for k,e in((1,.97),(2,.97),(3,.7)):futo(-e*w/2+.2,e*w/2-.2,y-1.45,k*SOR+1.32,.5)
@@ -224,12 +233,58 @@ def kapu(felirat="ZIEL"): # rajt-cél: gránitpillérek, sötét fa rácstartó,
     for S in(1,-1): # névtábla és pajzs
         M=T_((0,-S*1.25,8.75))@(Matrix() if S>0 else RZ(pi));lap(tegla(0,-1.05,12.2,2.1),[],.24,ar,M,.03);lap(tegla(0,-.97,12.0,1.94),[],.08,fk,M@T_((0,-.06,0)));irat("GRAND PRIX HELVETIA",.98,0,-.06,fh,M,-.09,.06,koz=1.03);irat("GRINDELWALD  -  LUZERN",.50,0,-.76,ar,M,-.09,.05,koz=1.1)
         p=lambda e:[(x*e,z*e) for x,z in((-1.05,1.15),(1.05,1.15),(1.05,-.1),(.8,-.75),(0,-1.35),(-.8,-.75),(-1.05,-.1))];N=M@T_((0,-1.15,2.55));lap(p(1.12),[],.26,ar,N);lap(p(1),[],.08,pr,N@T_((0,-.07,0)));a,b=.62,.19;lap([(-a,-b),(-a,b),(-b,b),(-b,a),(b,a),(b,b),(a,b),(a,-b),(b,-b),(b,-a),(-b,-a),(-b,-b)],[],.08,fh,N@T_((0,-.13,.08)))
+# ---------- hegyi vasút: piros, krémcsíkos motorvonat (saját festés, felirat nélkül) ----------
+VP=lambda:anyag("vonatpiros",(.56,.020,.022),folt=0,fe=.12);VK=lambda:anyag("vonatkrem",(.84,.80,.68),folt=0,fe=.08);VS=lambda:anyag("vonatszurke",(.30,.31,.32),fe=.3);VT=lambda:anyag("vonatteto",(.52,.53,.54),fe=.35,csorgas=.3);VU=lambda:anyag("vonatuveg",(.018,.026,.034),folt=0)
+def kocsi(orr):
+    w,dd=2.65,17.;y0,y1=-dd/2+(1.3 if orr else 0),dd/2;c,L=(y0+y1)/2,y1-y0
+    pr=[(-w/2,.72),(w/2,.72),(w/2+.03,1.5),(w/2,2.95),(w/2-.22,3.42),(w/2-.75,3.66),(-w/2+.75,3.66),(-w/2+.22,3.42),(-w/2,2.95),(-w/2-.03,1.5)];n=len(pr)
+    v=[(x,y,z) for y in(y0,y1) for x,z in pr];halo(v,[(1,n+1,n+2,2),(2,n+2,n+3,3),(8,n+8,n+9,9),(9,n+9,n,0)],VP(),False);halo(v,[(3,n+3,n+4,4),(4,n+4,n+5,5),(5,n+5,n+6,6),(6,n+6,n+7,7),(7,n+7,n+8,8)],VT(),False);halo(v,[tuple(range(n,2*n))[::-1],(0,n,n+1,1)],VS(),False)
+    if orr: # döntött homlokfal
+        o=[(x*.86,-dd/2+(.0 if z<1.6 else (z-1.6)*.62),z if z<3.4 else 3.38) for x,z in pr];halo(v[:n]+o,[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)],VP(),False);halo(o,[tuple(range(n))],VP(),False)
+        m=T_((0,-dd/2+.40,2.30))@Matrix.Rotation(-.555,4,"X");lap(tegla(0,-.62,1.98,1.22),[],.05,VU(),m);doboz(0,-dd/2-.02,1.18,2.3,.06,.20,VK());kereszt(0,-dd/2-.05,1.02+.0,.34)
+        for x in(-.86,.86):henger((x,-dd/2-.07,.98),(x,-dd/2+.02,.98),.12,.12,FH(),12)
+        doboz(0,-dd/2+.25,.30,2.2,.5,.45,VS())
+    else:halo(v[:n],[tuple(range(n))],VS(),False);doboz(0,y0-.35,.9,1.5,.7,2.4,VS())
+    doboz(0,y1+.35,.9,1.5,.7,2.4,VS())
+    for sg in(-1,1):
+        x=sg*(w/2+.035);doboz(x,c,1.36,.05,L-.1,.16,VK());doboz(x,c,2.90,.05,L-.1,.09,VK());N=8
+        for i in range(N):
+            yy=y0+.9+(L-1.8)*(i+.5)/N
+            if i in(2,5):doboz(x,yy,.82,.05,1.36,2.0,VK());doboz(x+sg*.02,yy,1.62,.05,1.02,1.05,VU())
+            else:doboz(x+sg*.01,yy,1.68,.05,(L-1.8)/N-.18,1.08,VU())
+    for yy in(-5.4,5.4): # forgóvázak
+        doboz(0,yy,.28,2.1,3.0,.42,VS())
+        for d_ in(-.95,.95):
+            for sg in(-1,1):henger((sg*.62,yy+d_,.42),(sg*.78,yy+d_,.42),.42,.42,VAS(),14)
+    doboz(0,0,.42,2.2,5.5,.35,VS())
+    for yy in(-3.6,0,3.8):doboz(0,yy,3.62,1.5,2.0,.24,VT())
+    if orr: # áramszedő
+        for sg in(-1,1):henger((sg*.5,2.0,3.8),(sg*.4,3.1,4.5),.03,.03,VS(),5);henger((sg*.4,3.1,4.5),(sg*.5,2.3,5.15),.025,.025,VS(),5)
+        henger((-.8,2.3,5.17),(.8,2.3,5.17),.035,.035,VS(),6)
+def vonat_m():kocsi(1)
+def vonat_k():kocsi(0)
+def kurtos(): # havasi kürtös: berni viseletes zenész ülő kürttel; a kürt előre, -Y felé fut
+    fk=lambda:anyag("kurtfa",(.62,.42,.20),fa=9,fe=.2);p=[(0,-.22,1.48),(0,-.9,1.05),(0,-1.8,.58),(0,-2.7,.22),(0,-3.1,.15),(0,-3.38,.30),(0,-3.52,.58)];r=[.018,.026,.036,.050,.062,.090,.155]
+    for i in range(6):henger(p[i],p[i+1],r[i],r[i+1],fk(),10)
+    doboz(0,-3.0,0,.30,.16,.12,fk());nd=lambda:anyag("nadrag",(.020,.022,.030),folt=0);ing=lambda:anyag("ing",(.86,.85,.82),folt=0);me=lambda:anyag("melleny",(.34,.018,.022),folt=0);bo=lambda:anyag("bor",(.62,.37,.25),folt=0)
+    for x in(-.10,.10):henger((x,0,.05),(x*.9,0,.86),.075,.10,nd(),10);doboz(x,-.07,0,.10,.27,.09,nd())
+    forgas(0,0,[(.155,.84),(.185,1.02),(.20,1.28),(.175,1.42),(.07,1.49)],me(),14);henger((0,0,1.44),(0,-.01,1.56),.055,.055,bo(),10);gomb(0,-.015,1.66,.108,bo(),1.18,14);forgas(0,0,[(.19,1.735),(.185,1.75),(.115,1.755),(.108,1.83),(.06,1.86),(.0,1.862)],nd(),16)
+    for sg in(-1,1):henger((sg*.20,0,1.38),(sg*.25,-.12,1.12),.055,.05,ing(),8);henger((sg*.25,-.12,1.12),(sg*.05,-.38,1.36),.048,.036,ing(),8);gomb(sg*.05,-.40,1.37,.045,bo(),1,8)
 def allomas(): # libegőállomás Grindelwaldban
     q=d.irat;d.irat=lambda tx,*a,**k:q("EIGERBAHN",*a,**k);d.allomas();d.irat=q
-TAV=dict(villa_chalet_a=(14,12,9.35,3.3,2.2),villa_chalet_b=(10.5,10,6.35,2.7,2.0),villa_chalet_c=(19,14,12.35,4.4,2.4),villa_belle=(32,17,17.5,4.9,.5,8.5),villa_ovaros_a=(9,12,15.65,4.4,.75),villa_ovaros_b=(8,12,15.65,4.8,.4),villa_ovaros_c=(10.5,12,12.6,4.6,.75))
-g.tavtest=lambda n:d.nagyol(TAV[n])(n)
-g.KETREC.update(villa_belle=2.4,villa_ovaros_b=2.2,villa_chalet_a=2.2,villa_chalet_b=2.2,villa_chalet_c=2.2)
-MERET=dict(allomas=1024,villa_chalet_a=1536,villa_chalet_b=1536,villa_chalet_c=2048,villa_belle=2048,villa_ovaros_a=1536,villa_ovaros_b=1536,villa_ovaros_c=1536,mtorony=1024,zyt=1536,mfal=1024,kkl=1536,kapell=1536,wasserturm=1536,jezsuita=2048,templom_l=1536,seeburg=2048,gozos=1536,kapu=2048,kapu_s=2048)
+TAV=dict(villa_bern=(15,16,9.35,5.2,2.7),villa_chalet_a=(14,12,9.35,3.3,2.2),villa_chalet_b=(10.5,10,6.35,2.7,2.0),villa_chalet_c=(19,14,12.35,4.4,2.4),villa_belle=(32,17,17.5,4.9,.5,8.5),villa_ovaros_a=(9,12,15.65,4.4,.75),villa_ovaros_b=(8,12,15.65,4.8,.4),villa_ovaros_c=(10.5,12,12.6,4.6,.75))
+ERK=dict(villa_bern=((1,.97),(2,.80)),villa_chalet_a=((1,.97),(2,.84)),villa_chalet_b=((1,.97),),villa_chalet_c=((1,.97),(2,.97),(3,.70)))
+def tavtest(n): # a távoli változaton is kiállnak az erkélyek és vastag az eresz
+    o=d.nagyol(TAV[n])(n)
+    if n not in ERK:return o
+    w,dd,h,m,tul=TAV[n][:5];me=o.data;v=[tuple(q.co) for q in me.vertices];k=[tuple(p.vertices) for p in me.polygons]
+    def dob(x0,x1,y0,y1,z0,z1):i=len(v);v.extend([(x,y,z) for z in(z0,z1) for x,y in((x0,y0),(x1,y0),(x1,y1),(x0,y1))]);k.extend([tuple(i+a for a in q) for q in((0,1,5,4),(1,2,6,5),(3,0,4,7),(4,5,6,7),(3,2,1,0))])
+    for j,e in ERK[n]:dob(-e*w/2,e*w/2,-dd/2-1.5,-dd/2,j*SOR-.2,j*SOR+1.12)
+    if n=="villa_bern":a=w/2+2.3;l=m/(w/2);z0=h-l*2.3;Y=-dd/2-2.75;i=len(v);v.extend([(-a,Y,z0),(0,Y,h+m-.1),(a,Y,z0)]+[(math.cos(pi*j/8)*a*.8,Y,z0+math.sin(pi*j/8)*(m+l*2.3)*.55) for j in range(9)]);k.extend([(i+2,i+1,i+3)]+[(i+3+j,i+1,i+4+j) for j in range(8)]+[(i+11,i+1,i)])
+    q=bpy.data.meshes.new(n);q.from_pydata(v,[],k);q.update();o.data=q;return o
+g.tavtest=tavtest
+g.KETREC.update(villa_belle=2.4,villa_bern=1.4,villa_ovaros_b=2.2,villa_chalet_a=1.0,villa_chalet_b=1.0,villa_chalet_c=1.0)
+MERET=dict(villa_bern=1536,vonat_m=1024,vonat_k=1024,kurtos=512,allomas=1024,villa_chalet_a=1536,villa_chalet_b=1536,villa_chalet_c=2048,villa_belle=2048,villa_ovaros_a=1536,villa_ovaros_b=1536,villa_ovaros_c=1536,mtorony=1024,zyt=1536,mfal=1024,kkl=1536,kapell=1536,wasserturm=1536,jezsuita=2048,templom_l=1536,seeburg=2048,gozos=1536,kapu=2048,kapu_s=2048)
 g.MERET.update(MERET)
 if __name__=="__main__":
     ki=sys.argv[1]
