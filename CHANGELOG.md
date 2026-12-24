@@ -1,5 +1,13 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-24 — Kármentés 18: Garda, patak, rajtrács, országút
+- **Patak a szurdok mélyén:** türkiz víz zúgókkal és vízesésekkel, kőhíd az úton, vízimalom és gyalogoshíd a túlparton (`lib/garda-patak.js`).
+- **Élő rajtrács:** szerelők dolgoznak az autókon, a rajt előtt leszaladnak a pályáról; zászlós pályabírók, gumioszlopok, kompresszor. Pályabírók a kanyaroknál is (`lib/alakok.js`).
+- **Új rajtkapu** öt lámpaoszloppal és élő kijelzővel (READY, GO!, kör és helyezés).
+- **Országút:** kopott aszfalt, szaggatott felezővonal, földes padka; rázókő csak a kanyarokban. Napsugarak az alagutak kijáratánál (`lib/garda-ut.js`).
+- **Magas védőháló és hirdetőtáblák** a célegyenesben (`lib/garda-halo.js`).
+- Javítva: a szurdok gerincén lebegő bokrok, tüskés sziklaél és elnyúlt sziklaminta az alagút bejáratánál. Részletek: `docs/KARMENTES_18.md`.
+
 ## 2026-12-24 — Kármentés 17: Garda, a tulaj képei szerint
 - **Új fény és színek:** tiszta kék ég, világosszürke mészkő és terméskő, türkiz tó, zöldebb hegyoldalak, tagolt gerincű túlpart.
 - **Olajfaligetek az út mentén,** új olajfamodellel: csavart törzs, keskeny ezüstös levelek (`scripts/props/olajfa.py`).

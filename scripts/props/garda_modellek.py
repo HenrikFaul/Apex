@@ -26,6 +26,10 @@ def anyag(n,szin,**k):
     if k.get("folt",1):prev=mul(prev,zaj(k.get("fs",.55),(1-k.get("fe",.28),)*3,(1.05,1.05,1.03)));prev=mul(prev,zaj(7,(.86,.86,.85),(1.06,1.06,1.06)))
     if k.get("csorgas"):
         mp=N.new("ShaderNodeMapping");mp.inputs["Scale"].default_value=(1.8,1.8,.12);L.new(c.outputs["Object"],mp.inputs[0]);prev=mul(prev,zaj(1.6,(.62,.58,.52),(1,1,1),4,mp.outputs[0],.36,.56),k["csorgas"])
+    if k.get("moha"): # lefelé és foltokban zöldül
+        sp=N.new("ShaderNodeSeparateXYZ");L.new(c.outputs["Object"],sp.inputs[0]);mr=N.new("ShaderNodeMapRange");mr.inputs[1].default_value=-1.2;mr.inputs[2].default_value=-7.5;L.new(sp.outputs[2],mr.inputs[0]);z=N.new("ShaderNodeTexNoise");z.inputs["Scale"].default_value=1.1;z.inputs["Detail"].default_value=7;L.new(c.outputs["Object"],z.inputs["Vector"])
+        ad=N.new("ShaderNodeMath");ad.operation="MULTIPLY_ADD";L.new(mr.outputs[0],ad.inputs[0]);ad.inputs[1].default_value=.42;L.new(z.outputs["Fac"],ad.inputs[2]);r=N.new("ShaderNodeValToRGB");r.color_ramp.elements[0].position=.56;r.color_ramp.elements[1].position=.78;r.color_ramp.elements[0].color=(0,0,0,1);r.color_ramp.elements[1].color=(k["moha"]*.8,)*3+(1,);L.new(ad.outputs[0],r.inputs[0])
+        x=N.new("ShaderNodeMix");x.data_type="RGBA";x.blend_type="MULTIPLY";L.new(r.outputs[0],x.inputs[0]);L.new(prev,x.inputs[6]);x.inputs[7].default_value=(.36,.46,.17,1);prev=x.outputs[2]
     if k.get("cserep"):
         u=N.new("ShaderNodeUVMap");u.uv_map="tile";br=N.new("ShaderNodeTexBrick");br.inputs["Scale"].default_value=1;br.inputs["Brick Width"].default_value=.28;br.inputs["Row Height"].default_value=.42;br.inputs["Mortar Size"].default_value=.022;br.offset=0
         br.inputs["Color1"].default_value=(1.25,1.12,1.0,1);br.inputs["Color2"].default_value=(.62,.52,.48,1);br.inputs["Mortar"].default_value=(.3,.26,.24,1);L.new(u.outputs[0],br.inputs[0]);prev=mul(prev,br.outputs[0])
@@ -370,44 +374,166 @@ def molo():
     for x,y in((-3.4,-14),(3.4,-14),(-3.4,-6.5),(3.4,-6.5)): # csíkos kikötőcölöp
         for k in range(7):henger((x,y,-2+k*.75),(x,y,-1.25+k*.75),.15,.15,p if k%2 else v,8,k==6)
         henger((x,y,3.25),(x,y,3.6),.2,.05,anyag("arany",(.75,.5,.14),folt=0),8)
+def vag(p,k): # p sokszög levágása a k konvex sokszögre (Sutherland-Hodgman)
+    s=sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(k,k[1:]+k[:1]));k=k if s>0 else k[::-1]
+    for a,b in zip(k,k[1:]+k[:1]):
+        d=lambda q:(b[0]-a[0])*(q[1]-a[1])-(b[1]-a[1])*(q[0]-a[0]);o=[]
+        for u,v in zip(p,p[1:]+p[:1]):
+            e,f=d(u),d(v)
+            if e>=0:o.append(u)
+            if (e>=0)!=(f>=0):w=e/(e-f);o.append((u[0]+(v[0]-u[0])*w,u[1]+(v[1]-u[1])*w))
+        p=o
+        if len(p)<3:return[]
+    return p
+def irat(tx,sz,x,z,mat,M,y=0,vast=.05,bt="Inter-ExtraBold.otf",koz=1.):
+    c=bpy.data.curves.new("t","FONT");f="/usr/share/fonts/opentype/inter/"+bt
+    if os.path.exists(f):c.font=bpy.data.fonts.load(f,check_existing=True)
+    c.body=tx;c.size=sz;c.align_x="CENTER";c.extrude=vast/2;c.bevel_depth=.008;c.bevel_resolution=0;c.space_character=koz;c.resolution_u=3;o=bpy.data.objects.new("t",c);bpy.context.scene.collection.objects.link(o);me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()));bpy.data.objects.remove(o)
+    me.transform(M@Matrix.Translation((x,y,z))@Matrix.Rotation(math.pi/2,4,"X"));me.materials.clear();uj("t",me,mat)
 def kapu():
-    """rajt-cél kapu 16 m nyílással: márvány oszlopok, karbon rácstartó, szárnyas címer"""
-    mv=anyag("marvany",(.86,.85,.83),marvany=1,fe=.08,kulon="marvany",ro=.18);cb=anyag("karbon",(.028,.030,.034),karbon=1,folt=0,kulon="karbon",ro=.3,me=.35);kr=anyag("krom",(.78,.79,.82),kulon="krom",ro=.16,me=1.,folt=0);ar=anyag("aranyf",(.95,.68,.26),kulon="aranyf",ro=.2,me=1.,folt=0)
-    led=anyag("led_feher",(.75,.88,1.),kulon="led_feher",er=3.,folt=0);z,fh,pr=[anyag(n,c,kulon=n,er=1.6,folt=0) for n,c in(("led_zold",(.02,.42,.10)),("led_f2",(.95,.95,.95)),("led_piros",(.85,.03,.05)))]
-    W=9.6
+    """rajt-cél kapu: márványoszlopok fénycsíkkal, acél rácstartó, címerpajzs, ötös rajtlámpa, két kijelző (a lámpa és a felirat a játékban él)"""
+    mv=anyag("marvany",(.86,.85,.83),marvany=1,fe=.10,kulon="marvany",ro=.24);ac=anyag("acel",(.33,.345,.37),kulon="acel",ro=.42,me=.5,fe=.28,fs=2);ar=anyag("aranyf",(.95,.66,.24),kulon="aranyf",ro=.25,me=1.,folt=0,er=.25)
+    kk=anyag("kekf",(.010,.026,.085),kulon="kekf",ro=.30,folt=0,er=1.2);fh=anyag("feherf",(.93,.93,.90),kulon="feherf",ro=.5,folt=0,er=.55);fk=anyag("feketef",(.012,.013,.015),kulon="feketef",ro=.4,folt=0);led=anyag("led_feher",(1.,.90,.74),kulon="led_feher",er=2.6,folt=0);W=9.6
     for s in(-1,1):
-        x=s*W;doboz(x,0,-.6,3.1,3.1,1.5,mv,fas=.08);doboz(x,0,.9,2.5,2.5,.25,ar,fas=.05);doboz(x,0,1.15,2.1,2.1,8.2,mv,fas=.12);doboz(x,0,9.35,2.7,2.7,.3,ar,fas=.05);doboz(x,0,9.65,3.0,3.0,.5,mv,fas=.1)
-        for a in range(4):
-            m=Matrix.Rotation(a*math.pi/2,4,"Z");p=m@Vector((0,-1.08,0));doboz(x+p.x,p.y,1.7,.12 if a%2==0 else .06,.06 if a%2==0 else .12,7.2,led)
-            for q in(-.62,.62):p=m@Vector((q,-1.07,0));doboz(x+p.x,p.y,1.5,.05,.05,7.6,ar)
-        doboz(x,0,10.15,1.6,1.6,.5,cb);henger((x,0,10.6),(x,0,11.6),.7,.0,ar,4)
-    # rácstartó
-    for y in(-.95,.95):
-        for zz in(8.3,10.3):henger((-W,y,zz),(W,y,zz),.13,.13,cb,8)
-        n=14
-        for i in range(n):x0,x1=-W+1+i*(2*W-2)/n,-W+1+(i+1)*(2*W-2)/n;henger((x0,y,8.3 if i%2 else 10.3),(x1,y,10.3 if i%2 else 8.3),.07,.07,cb,6)
-    for i in range(8):x=-W+1+i*(2*W-2)/7;henger((x,-.95,8.3),(x,.95,8.3),.06,.06,cb,6);henger((x,-.95,10.3),(x,.95,10.3),.06,.06,cb,6)
-    # kockás led-sáv lent mindkét oldalon
-    n=44
-    for y in(-1.12,1.08):
-        doboz(0,y+.05,7.35,17.2,.10,.86,cb)
-        for i in range(n):
-            for j in range(2):
-                if (i+j)%2:doboz(-8.4+i*16.8/n+16.8/n/2,y-.03 if y<0 else y+.13,7.39+j*.39,16.8/n,.03,.39,fh)
-    # címer: szárnyak, pajzs, felirat
-    for S,yy in((1,-1.5),(-1,1.5)):
-        M=Matrix.Translation((0,yy,0))@(Matrix() if S>0 else Matrix.Rotation(math.pi,4,"Z"))
-        lap([(-6.6,8.35),(-6.9,8.9),(-6.6,9.95),(6.6,9.95),(6.9,8.9),(6.6,8.35)],[],.22,cb,M,.04);lap([(-6.8,8.2),(-7.15,8.9),(-6.8,10.1),(6.8,10.1),(7.15,8.9),(6.8,8.2)],[[(-6.6,8.35),(-6.9,8.9),(-6.6,9.95),(6.6,9.95),(6.9,8.9),(6.6,8.35)]],.32,kr,M@Matrix.Translation((0,-.05,0)),.03)
-        for k in(-1,1):
-            for i in range(6):
-                a0=.18+i*.13;l=4.6-i*.5;p=(k*1.1,10.4+i*.24);c=[(p[0],p[1]),(p[0]+k*l*.55*math.cos(a0),p[1]+l*.55*math.sin(a0)+.34),(p[0]+k*l*math.cos(a0),p[1]+l*math.sin(a0)),(p[0]+k*l*.6*math.cos(a0),p[1]+l*.6*math.sin(a0)-.10)]
-                lap(c if k<0 else c[::-1],[],.12,kr,M@Matrix.Translation((0,.0+i*.02,0)),.03)
-        sh=lambda e:[(-1.15*e,12.55+.2*(e-1)),(1.15*e,12.55+.2*(e-1)),(1.2*e,11.2),(.75*e,10.35-.2*(e-1)),(0,9.85-.4*(e-1)),(-.75*e,10.35-.2*(e-1)),(-1.2*e,11.2)]
-        lap(sh(1.14),[],.2,ar,M@Matrix.Translation((0,-.1,0)),.04);lap(sh(1),[],.2,cb,M@Matrix.Translation((0,-.2,0)),.03)
-        for i,q in enumerate((z,fh,pr)):lap([(-.9+i*.6,10.75+.25*abs(i-1)-.1),(-.9+i*.6,12.3),(-.3+i*.6,12.3),(-.3+i*.6,10.75+.25*abs(i-1)-.1)],[],.05,q,M@Matrix.Translation((0,-.25,0)))
-        for tx,sz,zz,mm in(("CIRCUITO DEL GARDA",1.02,8.83,kr),("GRAN PREMIO DELLA FORRA",.36,8.48,ar)):
-            c=bpy.data.curves.new("t","FONT");c.body=tx;c.size=sz;c.align_x="CENTER";c.extrude=.07;c.bevel_depth=.012;c.space_character=1.06;c.resolution_u=2;o=bpy.data.objects.new("t",c);bpy.context.scene.collection.objects.link(o);me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()));bpy.data.objects.remove(o)
-            me.transform(M@Matrix.Translation((0,-.16,zz))@Matrix.Rotation(math.pi/2,4,"X"));me.materials.clear();uj("t",me,mm)
+        x=s*W;doboz(x,0,-.8,2.2,2.2,1.5,mv,fas=.06);doboz(x,0,.7,1.9,1.9,.20,mv,fas=.05);doboz(x,0,.9,1.30,1.30,9.6,mv)
+        for i in range(6):
+            for q in(-1,1):doboz(x+q*.47,0,.92+i*1.6,.60,1.54,1.57,mv,fas=.018)
+        for y in(-1,1):doboz(x,y*.665,1.05,.11,.05,9.3,led);[doboz(x+q*.115,y*.67,1.0,.03,.10,9.4,ar) for q in(-1,1)]
+        doboz(x,0,10.5,1.72,1.72,.14,mv,fas=.04);doboz(x,0,10.64,1.98,1.98,.26,mv,fas=.07);doboz(x,0,10.90,1.6,1.6,.16,mv,fas=.04);doboz(x-s*.80,0,7.65,.12,1.9,2.4,ac,fas=.02)
+        for y in(-.75,.75):
+            for z in(7.95,9.75):henger((x-s*.72,y,z),(x-s*.93,y,z),.17,.17,ac,10)
+    # rácstartó: négy öv, oszlopok, átlók
+    X=8.85;n=12;d=2*X/n
+    for y in(-.75,.75):
+        for z in(7.95,9.75):henger((-X,y,z),(X,y,z),.095,.095,ac,10)
+        for i in range(n+1):
+            x=-X+i*d
+            if 0<i<n:henger((x,y,7.95),(x,y,9.75),.05,.05,ac,7)
+            if i<n:henger((x,y,7.95 if i%2 else 9.75),(x+d,y,9.75 if i%2 else 7.95),.055,.055,ac,7);henger((x,y,9.75 if i%2 else 7.95),(x+d,y,7.95 if i%2 else 9.75),.04,.04,ac,6)
+    for z in(7.95,9.75):
+        for i in range(n+1):x=-X+i*d;henger((x,-.75,z),(x,.75,z),.045,.045,ac,6);i<n and henger((x,-.75 if i%2 else .75,z),(x+d,.75 if i%2 else -.75,z),.035,.035,ac,6)
+    # ötös rajtlámpa ellenzőkkel
+    doboz(0,-.35,7.20,4.7,.16,.14,ac,fas=.02)
+    for x in(-2.1,2.1):henger((x,-.35,7.3),(x,-.35,7.95),.04,.04,ac,7)
+    for i in range(5):
+        x=-1.72+i*.86;doboz(x,-.35,5.74,.70,.34,1.44,fk,fas=.04);henger((x,-.35,7.16),(x,-.35,7.24),.05,.05,ac,7)
+        for z in(6.77,6.15):
+            iv0=[math.radians(-8+196*k/12) for k in range(13)];lap([(.275*math.cos(a),.275*math.sin(a)) for a in iv0]+[(.252*math.cos(a),.252*math.sin(a)) for a in iv0[::-1]],[],.26,fk,Matrix.Translation((x,-.78,z)));henger((x,-.50,z),(x,-.535,z),.262,.262,ac,18)
+    # kijelzők háza
+    for s in(-1,1):
+        doboz(s*5.35,-.35,6.06,3.44,.28,1.10,fk,fas=.03)
+        for q in(-1.3,1.3):henger((s*5.35+q,-.35,7.1),(s*5.35+q,-.35,7.95),.035,.035,ac,7);henger((s*5.35+q,-.35,7.9),(s*5.35+q,-.75,7.95),.035,.035,ac,7)
+    # címerpajzs mindkét oldalon
+    def ki(e):
+        p=[(2.2*u,1.72+.34*(1-abs(u)**1.7)) for u in[-1+i/8 for i in range(17)]]+[(2.2*math.cos(a)**.82,-.20-1.98*math.sin(a)) for a in[i/16*math.pi/2 for i in range(16)]]+[(0,-2.18)];p+=[(-x,z) for x,z in p[17:-1][::-1]];return[(x*e,z*e+.02*(1-e)) for x,z in p]
+    for S,yy in((1,-1.12),(-1,1.12)):
+        M=Matrix.Translation((0,yy,9.42))@(Matrix() if S>0 else Matrix.Rotation(math.pi,4,"Z"));T=lambda y:M@Matrix.Translation((0,y,0))
+        lap(ki(1),[ki(.915)],.34,ar,T(-.08),.05);b=ki(.93);lap(vag([(-3,3),(3,3),(3,-.70),(-3,-.70)],b),[],.12,kk,T(-.07));lap(ki(.885),[ki(.862)],.09,ar,T(-.15));lap(vag([(-3,-.66),(3,-.66),(3,-.74),(-3,-.74)],ki(.862)),[],.10,ar,T(-.155))
+        for i in range(-7,7):                                                                                    # a rétegek nem fednek át: messziről sem villognak
+            for j in range(5):
+                q=vag([(i*.33,-.70-j*.33),(i*.33+.33,-.70-j*.33),(i*.33+.33,-1.03-j*.33),(i*.33,-1.03-j*.33)],b)
+                if q:lap(q,[],.12,fh if (i+j)%2 else fk,T(-.07))
+        irat("CIRCUITO",.60,0,1.02,fh,M,-.125,.07,koz=1.04);irat("DEL",.34,0,.60,ar,M,-.125,.07);irat("GARDA",1.02,0,-.44,fh,M,-.13,.08)
+        for s in(-1,1):doboz(0,0,0,1.0,.05,.035,ar).data.transform(T(-.13)@Matrix.Translation((s*1.02,0,.70)))
+def kohid(): # púpos, egynyílású régi kőhíd a patak fölött; hossz X, a pályaszint z=0
+    H=lambda x:3.3*(1-min(1,abs(x)/17)**1.7);k1=anyag("ko1",(1.18,1.14,1.05),kep="stone-wall",lept=.27,csorgas=.7,fe=.45,moha=1);kv=[anyag("iv%d"%i,c,kep="stone-wall",lept=.55+.1*i,fe=.35,csorgas=.35,moha=.7) for i,c in enumerate(((1.45,1.41,1.32),(1.18,1.13,1.04),(1.58,1.55,1.48)))];ut=anyag("macska",(1.05,.98,.86),kep="stone-wall",lept=.62,fe=.4)
+    Z=-6.85;Rr=9.0;a=8.54;n=26;R.seed(5);fi0=math.asin(2.85/Rr);iv_=[(-Rr*math.cos(fi0+(math.pi-2*fi0)*i/n),Z+Rr*math.sin(fi0+(math.pi-2*fi0)*i/n)) for i in range(n+1)]
+    X=[-17+34*i/28 for i in range(29)];kul=[(-17,-9)]+[(x,H(x)-.05) for x in X]+[(17,-9),(a,-9)]+iv_[::-1]+[(-a,-9)]
+    for y in(-1.75,1.25):lap(kul,[],.5,k1,Matrix.Translation((0,y,0)))
+    # boltozat, út, közfal
+    v=[(x,y,z) for x,z in[(-a,-9)]+iv_+[(a,-9)] for y in(-1.7,1.7)];halo(v,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(n+2)],k1,True)
+    v=[(x,y,H(x)+.02) for x in X for y in(-1.35,-.45,.45,1.35)];halo(v,[(4*i+j,4*i+4+j,4*i+5+j,4*i+1+j) for i in range(28) for j in range(3)],ut)
+    # ívkövek egyenként, kétrétegű gyűrű
+    m=25
+    for s,y in((-1,-1.75),(1,1.75)):
+        for r0,r1,ki,db in((Rr,Rr+.66,.11,m),(Rr+.68,Rr+.86,.17,m*2)):
+            for i in range(db):
+                g=.006;p=fi0*.55+(math.pi-1.1*fi0)*(i+g*3)/db;q=fi0*.55+(math.pi-1.1*fi0)*(i+1-g*3)/db;e=ki+R.uniform(-.03,.05);rr=r1+(R.uniform(-.03,.07) if db==m else 0)
+                c=[(-r0*math.cos(p),Z+r0*math.sin(p)),(-rr*math.cos(p),Z+rr*math.sin(p)),(-rr*math.cos(q),Z+rr*math.sin(q)),(-r0*math.cos(q),Z+r0*math.sin(q))];lap(c,[],.4,kv[R.randrange(3)],Matrix.Translation((0,y-e if s<0 else y+e-.4,0)),.02)
+    # mellvéd fedkövekkel, pihenőfülke szentképpel
+    for s in(-1,1):
+        o=[(x,H(x)-.3) for x in X];f=[(x,H(x)+.72) for x in X];lap(o[:1]+f+o[:0:-1],[],.42,k1,Matrix.Translation((0,s*1.62-.21,0)));x=-17
+        while x<16.9:
+            w=min(R.uniform(.7,1.25),17-x);c=x+w/2;d=math.atan2(H(x+w)-H(x),w);doboz(c,s*1.62+R.uniform(-.03,.03),H(c)+.70+R.uniform(-.01,.02),w-.025,R.uniform(.52,.62),R.uniform(.12,.17),kv[R.randrange(3)],fas=.02,ry=-d);x+=w
+        for x in(-9.6,9.6):                                                                                   # támpillér lépcsős vállal
+            doboz(x,s*2.05,-9,1.9,1.1,5.6,k1);lap([(-.95,-3.4),(-.95,-2.9),(.95,-2.9),(.95,-3.4)],[],1.0,kv[0],Matrix.Translation((x,s*2.0-.5,0)),.04);doboz(x,s*1.95,-2.9,1.5,.7,2.2,k1);doboz(x,s*1.95,-.75,1.7,.9,.16,kv[2],fas=.03)
+    f=K();lap([(-.55,3.9),(-.55,5.2),(0,5.75),(.55,5.2),(.55,3.9)],[iv(0,4.25,.62,.95,8)],.55,f,Matrix.Translation((0,1.45,0)));doboz(0,1.85,4.2,.7,.08,1.1,anyag("kek",(.10,.20,.42),fs=2));cserep((-.75,1.3,5.12),(-.75,2.1,5.12),(0,2.1,5.9),(0,1.3,5.9),.3);cserep((.75,2.1,5.12),(.75,1.3,5.12),(0,1.3,5.9),(0,2.1,5.9),.3)
+def malom(): # vízimalom: kőház, fakerék, vályú; az előlap (-Y) a patak felé
+    ko=anyag("ko1",(1.18,1.14,1.05),kep="stone-wall",lept=.27,csorgas=.6,fe=.4,moha=.6);fa=anyag("nedvesfa",(.17,.115,.075),fa=5,fe=.5);zs=anyag("zsalu",(.10,.20,.15),fe=.3,fa=9);R.seed(3)
+    haz(8.6,6.8,5.9,ko,zs,2,3,0,"nyereg",2.3,None);doboz(0,0,-6,8.8,7.0,6.1,ko);kemeny(2.6,1.2,7.2,1.9)
+    doboz(-6.0,.6,-6,3.6,5.2,8.6,ko);cserep((-8.1,-2.3,2.55),(-4.2,-2.3,2.55),(-4.2,3.5,4.3),(-8.1,3.5,4.3));ablakok(ko,-6,.7,.8,1.1,None,-2.0)
+    # kerék: két abroncs, küllők, lapátok
+    cx,cy,cz,r=2.0,-4.75,-1.55,2.55;N=24
+    for y in(cy-.55,cy+.55):
+        for q0,q1 in((r-.24,r),(r-1.35,r-1.22)):
+            for i in range(N):
+                a,b=2*math.pi*i/N,2*math.pi*(i+1)/N;lap([(cx+q0*math.cos(a),cz+q0*math.sin(a)),(cx+q1*math.cos(a),cz+q1*math.sin(a)),(cx+q1*math.cos(b),cz+q1*math.sin(b)),(cx+q0*math.cos(b),cz+q0*math.sin(b))],[],.09,fa,Matrix.Translation((0,y-.045,0)))
+        for i in range(8):a=math.pi*i/4;henger((cx,y,cz),(cx+(r-.05)*math.cos(a),y,cz+(r-.05)*math.sin(a)),.075,.06,fa,5)
+    for i in range(N):
+        a=2*math.pi*(i+.5)/N;doboz(0,0,-.25,.05,1.12,.52,fa).data.transform(Matrix.Translation((cx+(r-.2)*math.cos(a),cy,cz+(r-.2)*math.sin(a)))@Matrix.Rotation(-a+math.pi/2+.35,4,"Y"))
+    henger((cx,cy-1.0,cz),(cx,-3.2,cz),.16,.16,fa,8);doboz(cx,cy-1.05,-6,.7,.5,4.3,ko)
+    # favályú oszlopokon a kerék fölé
+    for d,w,h in((-.42,.06,.42),(.42,.06,.42),(0,.84,.06)):doboz(6.2,cy+d,1.16,8.0,w,h,fa)
+    for x in(4.6,7.2,9.8):
+        for d in(-.5,.5):doboz(x,cy+d,-6,.16,.16,7.15,fa)
+        doboz(x,cy,.98,.18,1.3,.16,fa)
+    # erkély és lépcső
+    for x in(-2.9,.1):doboz(x,-3.9,0,.16,.16,2.9,fa)
+    doboz(-1.4,-3.75,2.85,3.6,1.0,.1,fa);korlat(-3.15,.35,-4.2,2.95,.95,.2,.7);cserepes(-1.4,-4.32,3.9,4)
+    for i in range(4):doboz(0,-3.6-i*.3,-.18*i-.18,1.7,.34,.18,ko)
+# ---------- rajtrács: kerekek, kerékkocsi, áramfejlesztő ----------
+GUM=lambda:anyag("gumi",(.030,.030,.032),fe=.35,fs=5)
+FELNI=lambda:anyag("felni",(.10,.105,.115),fe=.2,fs=4)
+ACELF=lambda:anyag("acelf",(.36,.37,.39),fe=.3,fs=3)
+PIROS=lambda:anyag("piros",(.50,.025,.022),fe=.3,fs=3)
+SARGA=lambda:anyag("sarga",(.85,.55,.02),folt=0)
+def kerek(c,ax="X",seg=26):
+    """versenygumi felnivel; ax: a tengely iránya"""
+    c=Vector(c);M=Matrix.Identity(3) if ax=="X" else Matrix.Rotation(math.pi/2,3,"Y")
+    def forg(pr,mat,sima=True):
+        v=[];f=[];K=len(pr)
+        for j in range(seg):
+            a=2*math.pi*j/seg
+            for r,w in pr:v.append(c+M@Vector((w,math.cos(a)*r,math.sin(a)*r)))
+        for j in range(seg):
+            for i in range(K-1):q=(j+1)%seg;f.append((j*K+i,j*K+i+1,q*K+i+1,q*K+i))
+        return halo(v,f,mat,sima)
+    forg([(.212,-.148),(.262,-.168),(.318,-.163),(.342,-.140),(.350,-.10),(.351,0),(.350,.10),(.342,.140),(.318,.163),(.262,.168),(.212,.148)],GUM())
+    for s in(-1,1):
+        forg([(.292,s*.1672),(.301,s*.1668)] if s>0 else[(.301,s*.1668),(.292,s*.1672)],SARGA());forg([(.214,s*.150),(.200,s*.128),(.192,s*.06)] if s<0 else[(.192,s*.06),(.200,s*.128),(.214,s*.150)],FELNI())
+        for k in range(10):
+            a=2*math.pi*k/10;d=Vector((0,math.cos(a),math.sin(a)));henger(c+M@(d*.045+Vector((s*.112,0,0))),c+M@(d*.203+Vector((s*.088,0,0))),.017,.012,FELNI(),4,False)
+        henger(c+M@Vector((s*.06,0,0)),c+M@Vector((s*.122,0,0)),.052,.044,FELNI(),12);henger(c+M@Vector((s*.12,0,0)),c+M@Vector((s*.142,0,0)),.026,.022,PIROS(),6)
+    henger(c+M@Vector((-.05,0,0)),c+M@Vector((.05,0,0)),.19,.19,GUM(),16)
+def cso(pts,r,mat,seg=6):
+    for a,b in zip(pts,pts[1:]):henger(a,b,r,r,mat,seg)
+def kerekkocsi(): # két álló kerék alacsony csővázas kocsin; a tolókar hátul (+Y)
+    for y in(-.37,.37):kerek((0,y,.475))
+    for x in(-.235,.235):cso([(x,-.78,.17),(x,.78,.17),(x,.93,.62),(x*.86,.99,1.00)],.017,PIROS(),7)
+    for y in(-.78,-.02,.04,.74):cso([(-.235,y,.17),(.235,y,.17)],.015,PIROS(),6)
+    cso([(-.202,.99,1.0),(.202,.99,1.0)],.019,GUM(),8);cso([(-.235,.93,.62),(.235,.93,.62)],.014,PIROS(),6)
+    for x in(-.235,.235):
+        for y in(-.62,.62):henger((x-.02,y,.065),(x+.02,y,.065),.065,.065,GUM(),12);doboz(x,y,.09,.05,.05,.07,ACELF())
+def gumioszlop(): # négy fekvő kerék egymáson, raklapon
+    for i in range(4):doboz(0,-.33+i*.22,.05,.78,.12,.03,FA())
+    for x in(-.33,0,.33):doboz(x,0,0,.09,.78,.05,FA())
+    for i in range(4):kerek((R.uniform(-.018,.018),R.uniform(-.018,.018),.255+i*.336),"Z",22)
+def generator(): # csővázas áramfejlesztő két kerékkel, kábeldobbal
+    X,Y,Z=.38,.27,.66
+    for x in(-X,X):cso([(x,-Y,.14),(x,Y,.14),(x,Y,Z),(x,-Y,Z),(x,-Y,.14)],.017,PIROS(),7)
+    for y in(-Y,Y):
+        for z in(.14,Z):cso([(-X,y,z),(X,y,z)],.017,PIROS(),7)
+    doboz(-.06,0,.16,.44,.36,.24,anyag("motor",(.15,.155,.16),fe=.4,fs=5),fas=.02)
+    for i in range(7):doboz(-.24+i*.055,0,.40,.018,.30,.08,ACELF())
+    doboz(0,0,.50,.62,.44,.13,PIROS(),fas=.035);henger((-.12,0,.63),(-.12,0,.665),.045,.045,GUM(),12);doboz(.27,-.05,.17,.18,.32,.28,GUM(),fas=.012)
+    doboz(.10,-.235,.22,.34,.03,.20,anyag("panel",(.05,.055,.06),folt=0));
+    for i in range(3):henger((.0+i*.10,-.25,.29),(.0+i*.10,-.262,.29),.026,.026,anyag("dugalj",(.02,.09,.30),folt=0),10)
+    doboz(.04,-.252,.365,.10,.006,.035,SARGA());henger((.36,.1,.33),(.46,.1,.33),.05,.045,ACELF(),10)
+    for x in(-X-.03,X+.03):henger((x-.025,.20,.13),(x+.025,.20,.13),.13,.13,GUM(),16);henger((x-.03,.20,.13),(x+.03,.20,.13),.07,.07,ACELF(),10)
+    for x in(-X,X):cso([(x,-Y,.14),(x,-Y,.0)],.02,GUM(),6)
+    a0=[]                                                                       # sárga kábel tekercsben a földön és egy szabad vége
+    for i in range(64):a=i*.42;r=.20+.055*math.sin(i*.9)*.5+.03*(i%7)/7;a0.append((.72+math.cos(a)*r,-.12+math.sin(a)*r,.016+.0012*i))
+    cso([(.27,-.22,.25),(.42,-.34,.05)]+a0,.0125,SARGA(),4)
 def tabla_nyil(): # visszapillantó tükör és kis útmenti oltár a hajtűkhöz
     f=K();doboz(0,0,0,1.5,1.0,1.6,f);lap([(-.8,1.6),(-.8,2.9),(0,3.6),(.8,2.9),(.8,1.6)],[iv(0,1.75,.9,1.3,8)],.9,FEHER(),Matrix.Translation((0,-.45,0)));doboz(0,.3,1.7,1.1,.1,1.6,anyag("kek",(.10,.20,.42),fs=2));cserep((-1.05,-.6,2.85),(-1.05,.6,2.85),(0,.6,3.75),(0,-.6,3.75));cserep((1.05,.6,2.85),(1.05,-.6,2.85),(0,-.6,3.75),(0,.6,3.75))
 # távoli változat: néhány doboz és tetősík, amelyre a részletes modell képe sül (kijelölt -> aktív)
@@ -441,7 +567,7 @@ def tavoli(nev,forras,ki,S=512):
     im=bpy.data.images.new(nev+"_tav",S,S,alpha=False);q=bpy.data.materials.new(nev+"_tav");q.use_nodes=True;b=q.node_tree.nodes["Principled BSDF"];b.inputs["Roughness"].default_value=.9;t=q.node_tree.nodes.new("ShaderNodeTexImage");t.image=im;q.node_tree.nodes.active=t;o.data.materials.append(q)
     forras.select_set(True);bk=sc.render.bake;bk.use_selected_to_active=True;bk.cage_extrusion=1.0;bk.max_ray_distance=4.5;bpy.ops.object.bake(type="COMBINED",use_clear=True,margin=6);bk.use_selected_to_active=False;im.pack();q.node_tree.links.new(t.outputs[0],b.inputs["Base Color"])
     bpy.ops.object.select_all(action="DESELECT");o.select_set(True);p=os.path.join(ki,"g_"+nev+"_lod1.glb");bpy.ops.export_scene.gltf(filepath=p,export_format="GLB",use_selection=True,export_image_format="WEBP",export_image_quality=80,export_yup=True);print("KÉSZ",nev+"_lod1",os.path.getsize(p)//1024,"KB",flush=True);bpy.data.objects.remove(o)
-MERET=dict(villa_a=2048,villa_b=1024,villa_c=2048,villa_d=2048,villa_e=2048,templom=2048,var=2048,limonaia=1024,riva=1024,jacht=1024,terrazza=1024,molo=1024,kapu=2048,tabla_nyil=512,olajfa=256,olajfa_lod1=128,citromfa=128,citromfa_lod1=64)
+MERET=dict(villa_a=2048,villa_b=1024,villa_c=2048,villa_d=2048,villa_e=2048,templom=2048,var=2048,limonaia=1024,riva=1024,jacht=1024,terrazza=1024,molo=1024,kapu=1024,tabla_nyil=512,kohid=1024,malom=1024,kerekkocsi=1024,gumioszlop=512,generator=512,olajfa=256,olajfa_lod1=128,citromfa=128,citromfa_lod1=64)
 def csakbake(o):
     for n in[l.name for l in o.data.uv_layers if l.name!="bake"]:o.data.uv_layers.remove(o.data.uv_layers[n])
 def kesz(nev,ki):
