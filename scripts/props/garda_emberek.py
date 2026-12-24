@@ -167,7 +167,7 @@ def szinez(tip,p,n,r,W_,kar):          # p: nyugalmi hely, n: normál, r: rész,
         vv=zv-.045+.5*np.maximum(0,ax-.02)*(y<0)-.10*(y<0);fest(torzs*e(vv-.008,vv-.005,z),feh);fest(torzs*e(vv,vv+.003,z),pir)          # vállrész
         ol=torzs&(z>zd)&(z<zv-.12);fest(ol*e(.135,.139,ax)*e(.9,.75,np.abs(n[...,1]))*.0,pir)
         fest(torzs*(y<0)*e(.0045,.003,ax)*(z>zd-.10),szu,.4)                                                                              # cipzár
-        t=felirat("HENRIS LABS",900,150);fest(torzs*(n[...,1]<-.2)*belyeg(t,p,.0,zv-.155,.215,.036,1),feh);fest(torzs*(n[...,1]>.2)*belyeg(t,p,0,zv-.318,.27,.046,-1),feh)
+        nev=C(1.,0,0);t=felirat("HENRISLABS",900,150);fest(torzs*(n[...,1]<-.2)*belyeg(t,p,.0,zv-.155,.215,.036,1),nev);fest(torzs*(n[...,1]>.2)*belyeg(t,p,0,zv-.318,.27,.046,-1),nev)
         k=np.asarray(Image.open(GYOK+"/assets/team/kos.webp").convert("RGBA"))/255.;b=belyeg(k,p,0,zv-.190,.285,.19,-1);fest(torzs*(n[...,1]>.2)*b[...,3],(b[...,:3]**2.2)*1.25+.02)
         fest(kr*(t2>.30)*(t2<.37)*e(.75,.6,v2)*0.,feh)
         for q in "lr":kp=J["calf_"+q][0];d=np.hypot((x-kp[0])/.066,(z-kp[2]-.004)/.088);fest(ov*(n[...,1]<.1)*e(1,.95,d),szu*.62,.7)

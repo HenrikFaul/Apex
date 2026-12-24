@@ -1,4 +1,4 @@
-"""Rajttáblás csapattagok: három felöltözött, tetovált nő a csapat fekete-piros ruhájában, fej fölé tartott kosos táblával; 512x1024-es képkártyák egymás mellett.
+"""Rajttáblás csapattagok: három felöltözött, tetovált nő a csapat fekete-piros ruhájában, fej fölé tartott kosos táblával; 512x1024-es képkártyák egymás mellett. A táblák végleges rajza: rajttabla.py.
 Használat: grid.py <makehuman-data/package> <kimenet.png> <kos.webp> <zen-dots.ttf>"""
 import sys, os; sys.path.insert(0, os.path.dirname(__file__))
 from people import *
@@ -36,7 +36,7 @@ for i, (race, hair, ht, top, yaw) in enumerate(girls):
     for a in o: a.location.z -= lo; a.scale.x *= .88
     top_z = pv[:13000, 1].max() - lo
     im = Image.new('RGB', (1024, 512), (6, 6, 9)); d = ImageDraw.Draw(im); d.rectangle([8, 8, 1015, 503], outline=(225, 24, 20), width=12); k = Image.open(KOS).convert('RGBA').resize((440, 440)); im.paste(k, (30, 36), k)
-    f = ImageFont.truetype(TTF, 190 if len(words[i]) < 3 else 116); d.text((735, 225), words[i], (255, 255, 255), f, anchor='mm'); d.text((735, 400), 'HENRIS LABS', (235, 40, 32), ImageFont.truetype(TTF, 46), anchor='mm'); fn = OUT + f'_t{i}.png'; im.save(fn)
+    f = ImageFont.truetype(TTF, 190 if len(words[i]) < 3 else 116); d.text((735, 225), words[i], (255, 255, 255), f, anchor='mm'); d.text((735, 400), 'HENRISLABS', (255, 0, 0), ImageFont.truetype(TTF, 46), anchor='mm'); fn = OUT + f'_t{i}.png'; im.save(fn)
     bm = bpy.data.meshes.new('tabla'); w2, h2 = 5.6, 2.8; zc = top_z + 2.6; bm.from_pydata([(x - w2, -1.0, zc - h2), (x + w2, -1.0, zc - h2), (x + w2, -1.0, zc + h2), (x - w2, -1.0, zc + h2)], [], [(0, 1, 2, 3)]); ul = bm.uv_layers.new()
     for n, uv in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))): ul.data[n].uv = uv
     m = material('t%d' % i, fn, rough=.4); bm.materials.append(m); bpy.context.collection.objects.link(bpy.data.objects.new('tabla', bm)); print('magasság', top_z)
