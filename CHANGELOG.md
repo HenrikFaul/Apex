@@ -1,5 +1,24 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-24 — Dolomitok 3: felvonók, szerpentin, esti befutó, szállodák
+- **Falzarego:** nagy piros függőkabinok járnak az út fölött a Lagazuoi peremére, a csúcson állomásépülettel.
+- **Gardena:** a hajtűk fölött sárga kabinok, terméskő támfalak, menedékház; ritkább erdő, hogy az egymás fölötti utak látsszanak.
+- **Esti befutó:** fényfüzérek, lámpák, reflektorok és görögtűz tükröződnek a nedvesen csillogó úton; kockás és olasz zászlók, sűrűbb nézősereg, FINISH felirat. A csillogás a tapadást nem változtatja.
+- **Szállodák:** virágos erkélyek, cégtáblák, fali lámpák, sarokkövek, padok, virágládák.
+
+## 2026-12-24 — Dolomitok 2: pontosabb hegyek, élőbb út mente
+- **Újrafaragott hegyek:** a sziklafalakat víz- és omlásszimuláció formálja, alattuk valódi törmelékkúpok; a csúcsok körül felhőpárák úsznak.
+- **Út mente:** törpefenyő, kibukkanó sziklacsoportok, nagy tömbök a hágókon, részletesebb gyep, változatosabb fenyők és vörösfenyők.
+- **Épületek:** új Valparola-erőd zászlókkal és új Badia-kastély kerek bástyával; parkolók autókkal, fehér sátrak a rajtnál, betonfal fugákkal és guminyomokkal.
+- **Alkony:** narancs horizont, ibolya felhők, csak a csúcsok izzanak.
+- **Javítás:** verseny közben hosszabb pályáról rövidebbre váltva nem fut hibára a vezetéssegéd.
+
+## 2026-12-24 — Új pálya: Gran Premio delle Dolomiti
+- **22,5 km-es hegyi kör:** Cortina, Falzarego, Valparola, Badia, Corvara, Gardena, Sella, Pordoi, Arabba, Colle Santa Lucia, Giau.
+- **Blenderben készült hegyek és falvak:** 19 sziklatömb, szállók, menedékházak, harangtorony, templom, kastély, erőd, felvonók, tengerszem, tehenek.
+- **Napszakváltás egy körön belül:** délelőtti rajt, déli hágók, alkonyi izzó sziklák a Giaunál, kivilágított ablakok és füst a célnál.
+- **Magashegyi levegő:** a hágókon kisebb a leszorítóerő, a légellenállás és a motorerő; az árnyékos szakaszokon olvadékvíz. Más pályán nincs változás. Részletek: `docs/DOLOMITOK.md`.
+
 ## 2026-12-24 — Kármentés 19: gáz és kormány, sima futás, ideális ív, Garda-sziklák
 - **A gáz kanyarban is gáz marad:** a kormányozás nem lassítja le az autót, billentyűvel és telefonos gombokkal sem.
 - **Eltűnt a pattogás:** az autó az út két mérési pontja között simán halad, nem lépcsőzik.
