@@ -1,5 +1,13 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-24 — Kármentés 19: gáz és kormány, sima futás, ideális ív, Garda-sziklák
+- **A gáz kanyarban is gáz marad:** a kormányozás nem lassítja le az autót, billentyűvel és telefonos gombokkal sem.
+- **Eltűnt a pattogás:** az autó az út két mérési pontja között simán halad, nem lépcsőzik.
+- **Ideális ív minden pályán:** zöld, sárga és piros nyilak az aszfalton mutatják az ívet és a féktávot, az autó pillanatnyi tempójához igazítva; a beállításokban állítható (`lib/iv.js`).
+- **Garda, valódi sziklafalak:** Blenderben készült réteges mészkőtömbök az út mentén és a hegyoldalakon, barlangszerű alagútszájak, terméskő falak, oszlopos citromkert, két új terméskő háztípus, kilátás a tóra (`lib/garda-szikla.js`, `scripts/props/sziklak.py`).
+- **Új eső minden pályán:** finom esőcsíkok, amelyek menet közben szembejönnek, úton fekvő cseppgyűrűk; a Garda hegyei felhőbe vesznek (`lib/eso.js`).
+- **Szikrák** az autók alól; este világító ablakok a Garda házaiban. Részletek: `docs/KARMENTES_19.md`.
+
 ## 2026-12-24 — Kármentés 18: Garda, patak, rajtrács, országút
 - **Patak a szurdok mélyén:** türkiz víz zúgókkal és vízesésekkel, kőhíd az úton, vízimalom és gyalogoshíd a túlparton (`lib/garda-patak.js`).
 - **Élő rajtrács:** szerelők dolgoznak az autókon, a rajt előtt leszaladnak a pályáról; zászlós pályabírók, gumioszlopok, kompresszor. Pályabírók a kanyaroknál is (`lib/alakok.js`).
