@@ -36,7 +36,8 @@ Az egész, 116,8 km-es menet ugyanebből áll össze, ha a szakaszok menet közb
 | `modulok/` | 16 berendezett helyszín út menti koordinátákban; `kiosztas.json`: hol állnak |
 | `feny/fenyterv.json` | napállás, óra, hangulat, köd, felhők az úthossz szerint |
 | `modellek/` | könnyített GLB-k (meshopt), mindenből `_lod1` távoli változat; `modellek/fak/`: 350–480 háromszöges fák közös képpel |
-| `viz/`, `logo/`, `hang/` | vízfüggöny-képek (a tárgyon lefelé görgetve), pályalogók, 66 hang |
+| `autok/` | négy új, saját autó közeli és `_lod1` változatban: `gt3` (ALPENRING GT-R3), `proto` (VELTRA LM-1), `hiper` (HENRIS ARIES), `forma` (APEX F-1000); a csomópontok neve a korábbi autókéval egyezik: body, glass, interior, SteeringWheel, Wheel_FL/FR/RL/RR, Caliper_*, Cam_Cockpit |
+| `viz/`, `logo/`, `hang/` | vízfüggöny-képek (a tárgyon lefelé görgetve), pályalogók, 65 hang |
 
 **Tengelyek:** x kelet, y fel (tengerszint feletti magasság), z dél, méter. A `yaw` fok, 0 = kelet, 90 = dél, felülről nézve az óramutató járása szerint; A `modellek/` GLB-i a játék meglévő készletének tengelyét követik: **az út felé néző oldaluk +X, a hosszuk Z**. Ezért three.js-ben `rotation.y = -(yaw + 90)·π/180`. A fák (`modellek/fak/`) forgása közömbös.
 
