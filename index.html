@@ -1862,6 +1862,7 @@ import {wallMaterial,fireworks,lasers,keepShow} from "./lib/show.js";
 import {farokCsik,farokFrissit,keepFeny,DISZFENY,egFrissit} from "./lib/feny.js";
 import {kerekResz,kerekFrissit} from "./lib/kerek.js";
 import {formaTisztit,formaE,formaVeg} from "./lib/forma.js";
+import {zartTisztit,jelLe} from "./lib/zart.js";
 import {vetit,izzoGyuru,ledHid,keepVetites} from "./lib/vetites.js";
 import {fuves,kavicsos,csomoAnyag,csomoForma,lombArnyek,lombFrissit,fustKep,keepNappal} from "./lib/nappal.js";
 import {blockMesh,blockGlow,BLOCKS,shopMesh,signMesh,haloPoints,poolMesh,petalField,fairyLights,keepStreet} from "./lib/street.js";
@@ -33587,7 +33588,7 @@ function _apexTintApply(m,fix,meta,hasPaint){
 function bindGLB(root,label,meta){
   meta=meta||{};
   const fix=MODEL_FIX[meta.modelId]||{},sajat=!!SAJAT[meta.modelId];
-  if(sajat)sajatElo(root);formaTisztit(root,meta.modelId);
+  if(sajat)sajatElo(root);formaTisztit(root,meta.modelId);if(!sajat&&!formaE(meta.modelId))zartTisztit(root,meta.modelId);
   const wrap=new THREE.Group();wrap.add(root);
   // explicit orientáció-korrekció audit alapján
   if(fix.rotX)root.rotation.x+=fix.rotX*Math.PI/180;
@@ -33699,6 +33700,7 @@ function bindGLB(root,label,meta){
       wrap.updateMatrixWorld(true);
     }
   }
+  jelLe(wrap,meta.modelId);
   const missing=wheelKeys.concat(["SteeringWheel"]).filter(k=>!found[k]);
   if(missing.length&&!meta.allowBaked)throw new Error("MISSING_ASSET_ERROR: "+label+" — hiányzó kötelező node-ok: "+
     missing.join(", ")+" (lásd vehicle_rig_map.json). A modell NEM került használatba, néma helyettesítés nincs.");
@@ -34210,7 +34212,7 @@ function buildExtraCards(){
 const BROKEN_MODELS=new Set(["bmw-m4-gt3-evo","huracan-gt3-evo2","ferrari-488-gt3","corvette-z06-gt3r",
   "bentley-continental-gt3","porsche-911-gt3r-991","2018-ferrari-sf71h","indycar","williams-2024",
   "toyota-gr010","porsche-963","alpine-a424","acura-arx06","lamborghini-sc63","isotta-tipo6",
-  "nascar-camry","nascar-camaro-nextgen","bugatti-chiron-pursport","huracan-sto","hyundai-i20-wrc",
+  "nascar-camry","nascar-camaro-nextgen","nascar-stock-car-12","bugatti-chiron-pursport","huracan-sto","hyundai-i20-wrc",
   "toyota-gr-yaris-wrc","toyota-gr-yaris","bmw-m8-gte","mclaren-p1",
   "nascar-camry-18","nascar-mustang-2025","formula-e-gen4"]);
 for(const list of [F1_MODELS,GT3_MODELS,...Object.values(EXTRA_SETS).map(x=>x.models)])
@@ -36284,7 +36286,7 @@ function buildPlayerVisual(spec){
         window.__apexCockpitP0.overlay=true;
       }else _ckOv=cfg.glb._ckOverlay;
     }
-    applyTeamLivery(cfg.glb.group,cfg.glb.modelId);formaVeg(cfg.glb.group);if(SAJAT[cfg.glb.modelId])kerekResz(cfg.glb.group);else if(formaE(cfg.glb.modelId))kerekResz(cfg.glb.group,.875); // a többi modellnek saját gumifelirata van
+    applyTeamLivery(cfg.glb.group,cfg.glb.modelId);formaVeg(cfg.glb.group);if(SAJAT[cfg.glb.modelId])kerekResz(cfg.glb.group);else kerekResz(cfg.glb.group,.875);
     const _lamps=collectLampMats(cfg.glb.group);
     const _gnitro=makeGlbNitro(cfg.glb.group,true);
     if(_gnitro){_gnitro.group.userData.apexEphemeral=true;cfg.glb.group.add(_gnitro.group);}
