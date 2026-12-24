@@ -12,6 +12,13 @@
 - A pályaleírás `nyilt:true`, `rajt` és `cel` (méter) mezőivel a pálya nem záródik körbe: egy menet van, a célvonal után kifutó, a két végén megáll az autó és a mezőny. A zárt pályák számítása változatlan.
 - Új pálya még nincs benne; ez a tátrai pálya előkészítése.
 
+## 2026-12-24 — Helvetia 2: saját svájci arculat
+- **Hegyek:** hűvös, sötét kőzet, havas csúcsok és hókuloárok, zöld párkányok; a lapos tetejű tömbök helyett csúcsok és lejtős völgyfalak.
+- **Növényzet:** a vörösfenyő helyett bükk és nyír a tavaknál és a völgyekben, parcellás kaszálók, virágfoltok, platánsor a luzerni rakparton.
+- **Hegyi vasút:** piros motorvonat két szakaszon az út mellett, kőviadukton (Grindelwald–Lauterbrunnen, Interlaken előtt).
+- **Falvak:** új berni parasztház íves oromzattal, a házak a homlokzatukat fordítják az út felé, a távoli házakon is van erkély; havasi kürtösök, sárga túratáblák, siklóernyősök.
+- Más pályán nincs változás.
+
 ## 2026-12-24 — Új pálya: Grand Prix Helvetia
 - **25,6 km Grindelwaldtól Luzernig:** Eiger, Lauterbrunnen, Iseltwald, Brünig, Lungern, Bürgenstock, Hergiswil, Museggmauer, Seebrücke, Kapellbrücke. A rajt Grindelwaldban van, a cél a luzerni rakparton.
 - **Blenderben készült hegyek és épületek:** 16 hegytömb, faházak, óvárosi házak, tóparti kastély, várfal, fedett fahíd víztoronnyal, templomok, szállók, gőzhajó.
