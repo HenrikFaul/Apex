@@ -1,5 +1,9 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-24 — Nyílt (rajttól célig tartó) pályák alapja
+- A pályaleírás `nyilt:true`, `rajt` és `cel` (méter) mezőivel a pálya nem záródik körbe: egy menet van, a célvonal után kifutó, a két végén megáll az autó és a mezőny. A zárt pályák számítása változatlan.
+- Új pálya még nincs benne; ez a tátrai pálya előkészítése.
+
 ## 2026-12-24 — Kármentés 21: kormányirány, éles pilótafülke, ép festés minden autón
 - **Kormány:** a pilótafülkében a kormány és a kerekek arra fordulnak, amerre a játékos kormányoz (eddig fordítva).
 - **Felbontás:** minden nézet ugyanazzal a felbontással indul. Lassú gépen előbb a látványelemek és a tükör frissítése esnek vissza, a kép csak utána és kevéssé; ha a gép bírja, visszajön a teljes minőség.
