@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>APEX Motorsport — Versenyszimulátor</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/team/ikon-192.png">
+<link rel="apple-touch-icon" href="assets/team/ikon-180.png">
+<meta name="theme-color" content="#05070a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="APEX">
 <style>
 :root{--red:#ff3b1f;--amber:#ffb400;--panel:rgba(10,14,20,.78);--line:rgba(255,255,255,.16);--txt:#f2f5f8;--mut:#9fb0c0;--grn:#37e08b}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -1410,7 +1418,7 @@ body.ref10at.tram06-hud .tbtn[data-k="left"],body.ref10at.tram06-hud .tbtn[data-
       <button class="btn" id="btn-cars">AUTÓVÁLASZTÁS<small id="car-summary">Formula 1 · GT3 · Hypercar · NASCAR · utcai sportautók</small></button>
       <button class="btn" id="btn-garage">BEÁLLÍTÁSOK<small>Időjárás, körszám, nehézség, grafika</small></button>
       <button class="btn" id="btn-workshop">MŰHELY / FUTÓMŰ<small>Rugómerevség, szárny, fékegyensúly, kerékdőlés</small></button>
-      <button class="btn" id="btn-wheel">KORMÁNY-BEÁLLÍTÁS<small>Érzékenység, holtjáték, visszajelzés-erősség</small></button>
+      <button class="btn" id="btn-wheel">KORMÁNY-BEÁLLÍTÁS<small>Telefon: két gomb vagy döntés · érzékenység, holtjáték</small></button>
       <button class="btn" id="btn-profile">PILÓTAPROFIL<small>Varga Márk · VELTRA Racing · #27</small></button>
       <button class="btn" id="btn-how">IRÁNYÍTÁS<small>Billentyűzet, érintés, kamerák, DRS / ERS / box</small></button>
       <button class="btn" id="btn-credits">KREDITEK / LICENCEK<small>Külső 3D modellek szerzői és licencfeltételei</small></button>
@@ -1838,6 +1846,7 @@ import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 import {MeshoptDecoder} from "three/addons/libs/meshopt_decoder.module.js";
 import {epBloom,EPSZIN} from "./lib/epszin.js";
 import {createCockpit} from "./lib/cockpit.js";
+import {mobilIndit} from "./lib/mobil.js";
 import {loadProps,loadWonder,keepProps,propU,propMesh,propGeo,crowdMesh,buildStand,paintFacade,facade} from "./lib/props.js";
 import {trackLook,SKIES} from "./lib/looks.js";
 import {applyTeamLivery,markPaint,teamTextures,gridCrew,keepTeam} from "./lib/livery.js";
@@ -36990,6 +36999,7 @@ document.querySelectorAll(".tbtn").forEach(b=>{
   pad.addEventListener("contextmenu",e=>e.preventDefault());
 }
 if(coarsePtr.addEventListener)coarsePtr.addEventListener("change",syncTouch);
+mobilIndit({touch,toast:(t,ms)=>toast(t,ms),mod:()=>mode});
 
 function toggleDRS(){
   if(!player||!player.spec.drs){if(player)radio("Ezen az autón nincs DRS — használd az ERS-boostot (Shift).");return;}
@@ -39371,7 +39381,7 @@ function _p0cockTick() {
     if (_p0cock.rig && _p0cock.rig.parent)
       _p0cock.rig.parent.remove(_p0cock.rig);
     if (_p0cock.ck) _p0cock.ck.dispose();
-    _p0cock.ck = createCockpit({ kind, accent: player.color || 0xe23a1e, livery: cfg.glb && cfg.glb.group.userData.teamLivery ? 0x08080a : null, mirrorTexture: _n11Mirror.rt && _n11Mirror.rt.texture });
+    _p0cock.ck = createCockpit({ kind, accent: player.color || 0xe23a1e, livery: cfg.glb && cfg.glb.group.userData.teamLivery ? 0x08080a : null, mirrorTexture: _n11Mirror.rt && _n11Mirror.rt.texture, kicsi: IS_MOBILE });
     _p0cock.rig = _p0cock.ck.rig;
     _p0cock.rig.position.set(..._ckEye(kind, false));
     _p0cock.kind = kind;
@@ -39386,7 +39396,9 @@ function _p0cockTick() {
     for (const c of grp.children) if (c !== _p0cock.rig && !c.isLight && c.visible) { c.visible = false; _p0cock.hidden.add(c); }
     const now = performance.now();
     _p0cock.ck.update({ now, dt: Math.min(.1, (now - _p0cock.lastDash) / 1000), steerAngle: player.steer || 0, rpm: player.rpm || 0,
-      gear: player.gear, kmh: player.kmh || 0, position: player.position, rain: cfg.weather === "rain", night: cfg.weather === "night" });
+      gear: player.gear, kmh: player.kmh || 0, position: player.position, rain: cfg.weather === "rain", night: cfg.weather === "night",
+      lap: Math.max(1, Math.min(player.lap || 1, cfg.laps)), laps: cfg.laps, ers: player.ers || 0, drs: !!player.drs, uzem: player.fuel || 0,
+      gumi: player.tyreTemp, fek: player.brakeTemp || 0, ido: raceT - (player.lapStart || 0), delta: player._delta15 || 0 });
     _p0cock.lastDash = now;
   } else if (_p0cock.hidden.size) {
     _p0cock.hidden.forEach(c => { c.visible = true; }); _p0cock.hidden.clear();
