@@ -26465,6 +26465,7 @@ else if(def.id!=="desert-highway"){ // polished60/22: autópályán homokpadka, 
  ribbon(-_rc,_id.runoffW,-.03,_rm,14,{profile:[-.01,0,-.01]});ribbon(_rc,_id.runoffW,-.03,_rm,14,{profile:[-.01,0,-.01]});
  ribbon(-_ac,.62,.012,apronMat,10,{profile:[0,.01,0]});ribbon(_ac,.62,.012,apronMat,10,{profile:[0,.01,0]});}
 }
+if(NYILT)flatQuad(CEL-1.1,CEL+1.1,-ROAD_W/2,ROAD_W/2,.02,new THREE.MeshStandardMaterial({map:checkerTex,roughness:.7})); /* a nyílt pálya célvonala */
 /* Rajtvonal + rajtkockák + boxutca-festés a célegyenesben */
 function flatQuad(s0,s1,off0,off1,y,mat){
   const a=sampleAt(s0),b=sampleAt(s1),pos=[],uv=[],idx=[0,1,2,1,3,2];
@@ -26477,7 +26478,6 @@ function flatQuad(s0,s1,off0,off1,y,mat){
   const m=new THREE.Mesh(g,mat);m.receiveShadow=true;envGroup.add(m);return m;
 }
 for(const s0 of def.rajt?[0,def.rajt]:[0])flatQuad(s0-1.1,s0+1.1,-ROAD_W/2,ROAD_W/2,.02,new THREE.MeshStandardMaterial({map:checkerTex,roughness:.7})); /* rajt: külön rajthely, a cél a 0 méter */
-if(NYILT)flatQuad(CEL-1.1,CEL+1.1,-ROAD_W/2,ROAD_W/2,.02,new THREE.MeshStandardMaterial({map:checkerTex,roughness:.7}));
 {const slotMat=new THREE.MeshStandardMaterial({color:0xdfe4e8,roughness:.8});
  for(let slot=0;slot<12;slot++){const row=Math.floor(slot/2),lat=(slot%2?3.4:-3.4),ss=(def.rajt||0)-24-row*12-(slot%2?5:0);
    flatQuad(ss-2.9,ss-2.55,lat-1.25,lat+1.25,.018,slotMat);
