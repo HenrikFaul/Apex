@@ -4,7 +4,8 @@
 - **Új pálya: CIRCUITO DEL GARDA – Gran Premio della Forra.** 19,5 km körút a Garda-tó partján: citromkertek, sziklagalériák, a Forra szurdoka vízesésekkel, kilátóterasz a tó fölött, ciprusos lejtő, pálmás célegyenes márványkapuval. Saját, Blenderben készült modellek (`scripts/props/garda_modellek.py`).
 - A szurdokban hűvösebb gumi és foltokban nedves, csúszósabb út; az alagútban visszhang, kihajtáskor vakító fény. Egy kör az alapbeállítás.
 - **Javítva: telefonon a távoli ellenfelek fehér dobozként látszottak.** Most minden autó a saját formáját és csapatszínét kapja távolról is (`lib/tavoliauto.js`).
-- A GT-, hypercar-, stock car- és utcai autókról eltűntek a valódi márkajelek és gumifeliratok (`lib/zart.js`). Részletek: `docs/KARMENTES_15.md`.
+- A GT-, hypercar-, stock car- és utcai autókról eltűntek a valódi márkajelek és gumifeliratok (`lib/zart.js`). A sok feliratos stock car modell kikerült a választékból.
+- Alpenring: eltűntek a nyári völgyben fehéren világító hófoltok; a lelátók hátfala burkolatot kapott. Részletek: `docs/KARMENTES_15.md`.
 
 ## 2026-12-24 — Kármentés 14: részletes pilótafülke és mobilos változat
 - Új pilótafülke: GT- és formulakormány 3D gombokkal, forgatókkal, élő kijelzővel, kesztyűs kézzel, karbonnal, bőrrel, varrással, esőcseppekkel.

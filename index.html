@@ -27230,7 +27230,7 @@ function _ref10hnOff(){try{return /[?&]noref10hn=1/.test(location.search);}catch
 function _ref10hnNightF(){const w=(typeof cfg!=="undefined"&&cfg&&cfg.weather)||"golden";
   return w==="night"?1:w==="rain"?.85:w==="snow"?.55:.18;}
 function buildHenrisTower(gen,trackId){
-  if(_henrisOff())return;
+  if(_henrisOff()||trackId==="garda")return; /* a tóparton nincs helye */
   const mobile=(typeof IS_MOBILE!=='undefined'&&IS_MOBILE)||cfg.quality==='low';
   const place=_henrisPlacement(),targetEnv=envGroup;
   loadModels(mobile?[]:["emblema_aries"]).then(()=>{
