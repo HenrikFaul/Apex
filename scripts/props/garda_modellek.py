@@ -301,14 +301,6 @@ def olajfa_lod1():olajfa(1)
 def citromfa(lod=0):
     torzs([(0,0,-.2),(.05,0,1.0),(0,.03,1.6)],[.11,.085,.06],KEREG(),6);m=lombanyag("level_citrom",lombkep("citrom",((.10,.22,.05),(.26,.42,.11)),420,24,10,((.98,.74,.06),7)));lomb([(0,0,2.1,.75),(.45,.1,1.8,.55),(-.45,-.1,1.85,.55),(0,-.4,1.7,.5),(.05,.2,2.6,.5)],.44 if lod else .36,m,8 if lod else 20)
 def citromfa_lod1():citromfa(1)
-def limonaia():
-    """12 m-es teraszmező: fehér kőpillérek, gerendák, hátfal"""
-    f=anyag("pill",(1.5,1.44,1.3),fe=.22,csorgas=.7,kep="concrete",lept=.3);fa=FA();doboz(0,3.6,-1,12.05,.6,4.4,VK());doboz(0,-2.9,-1.6,12.05,.55,2.0,VK());doboz(0,-2.9,.4,12.05,.7,.14,FEHER())
-    for i in range(4):
-        x=-4.5+i*3
-        doboz(x,-2.6,.3,.62,.62,5.9,f,fas=.03);doboz(x,-2.6,6.2,.82,.82,.16,FEHER());doboz(x,3.3,3.0,.55,.55,4.6,f,fas=.03);doboz(x,.35,6.36,.16,6.6,.2,fa,rx=.18)
-    for y,z in((-2.6,6.4),(.4,6.95),(3.2,7.45)):doboz(0,y,z,12.05,.14,.16,fa)
-    for i in range(9):doboz(-5.6+i*1.4,.35,6.62,.07,6.4,.07,fa,rx=.18)
 def riva():
     """mahagóni sportcsónak, 8,2 m; orr +X"""
     m=anyag("mahagoni",(.36,.10,.03),fa=5.,irany="Y",fe=.15,kulon="mahagoni",ro=.12,er=0);kr=anyag("krom",(.75,.76,.78),kulon="krom",ro=.12,me=1.,folt=0);b=anyag("bor",(.86,.80,.68),fe=.12);fh=FEHER()
@@ -567,7 +559,7 @@ def tavoli(nev,forras,ki,S=512):
     im=bpy.data.images.new(nev+"_tav",S,S,alpha=False);q=bpy.data.materials.new(nev+"_tav");q.use_nodes=True;b=q.node_tree.nodes["Principled BSDF"];b.inputs["Roughness"].default_value=.9;t=q.node_tree.nodes.new("ShaderNodeTexImage");t.image=im;q.node_tree.nodes.active=t;o.data.materials.append(q)
     forras.select_set(True);bk=sc.render.bake;bk.use_selected_to_active=True;bk.cage_extrusion=1.0;bk.max_ray_distance=4.5;bpy.ops.object.bake(type="COMBINED",use_clear=True,margin=6);bk.use_selected_to_active=False;im.pack();q.node_tree.links.new(t.outputs[0],b.inputs["Base Color"])
     bpy.ops.object.select_all(action="DESELECT");o.select_set(True);p=os.path.join(ki,"g_"+nev+"_lod1.glb");bpy.ops.export_scene.gltf(filepath=p,export_format="GLB",use_selection=True,export_image_format="WEBP",export_image_quality=80,export_yup=True);print("KÉSZ",nev+"_lod1",os.path.getsize(p)//1024,"KB",flush=True);bpy.data.objects.remove(o)
-MERET=dict(villa_a=2048,villa_b=1024,villa_c=2048,villa_d=2048,villa_e=2048,templom=2048,var=2048,limonaia=1024,riva=1024,jacht=1024,terrazza=1024,molo=1024,kapu=1024,tabla_nyil=512,kohid=1024,malom=1024,kerekkocsi=1024,gumioszlop=512,generator=512,olajfa=256,olajfa_lod1=128,citromfa=128,citromfa_lod1=64)
+MERET=dict(villa_a=2048,villa_b=1024,villa_c=2048,villa_d=2048,villa_e=2048,templom=2048,var=2048,riva=1024,jacht=1024,terrazza=1024,molo=1024,kapu=1024,tabla_nyil=512,kohid=1024,malom=1024,kerekkocsi=1024,gumioszlop=512,generator=512,olajfa=256,olajfa_lod1=128,citromfa=128,citromfa_lod1=64)
 def csakbake(o):
     for n in[l.name for l in o.data.uv_layers if l.name!="bake"]:o.data.uv_layers.remove(o.data.uv_layers[n])
 def kesz(nev,ki):
