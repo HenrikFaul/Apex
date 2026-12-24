@@ -27893,7 +27893,7 @@ async function buildEnvironment(){ /* APEX-NEXT9 async */ /* REF10-START */
   const _gen=++_envBuildGen;
   perf29ResetChunks();perf29ForceShadow(); // sprint40/29
   asphaltWD.setRoadWidth(ROAD_W);
-  {const T=currentTrack.garda||currentTrack.dolomiti;camera.far=T?15500:3200;camera.updateProjectionMatrix();sky.scale.setScalar(currentTrack.dolomiti?5.35:T?5.7:1);stars.scale.setScalar(T?4:1);}
+  {const T=currentTrack.garda||currentTrack.dolomiti;camera.far=T?15500:3200;camera.updateProjectionMatrix();sky.scale.setScalar(T?5.7:1);stars.scale.setScalar(T?4:1);}
   cinematicAnims.length=0;
   _bannerCache={};const _oldEnv=envGroup;scene.remove(envGroup);disposeEnvGroupP0(_oldEnv);
   envGroup=new THREE.Group();scene.add(envGroup);

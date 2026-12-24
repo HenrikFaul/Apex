@@ -241,33 +241,49 @@ def emlekmu(): # hágói kerékpáros emlékmű: kőtömb bronz kerékkel
         for i in range(24):henger((P[i][0],-.75,P[i][1]),(P[(i+1)%24][0],-.75,P[(i+1)%24][1]),.07,.07,b,6)
         for i in range(12):henger((0,-.75,2.35),(P[i*2][0],-.75,P[i*2][1]),.018,.018,b,4)
     henger((0,-.55,2.35),(0,-.9,2.35),.16,.16,b,10);irat("PASSO PORDOI",.36,0,.62,b,T_((0,-.62,0)),0,.06)
-def tehen(): # legelő tehén (barna)
-    mb=bpy.data.metaballs.new("m");mb.resolution=.055;mb.render_resolution=.055;mb.threshold=.08;o=bpy.data.objects.new("m",mb);bpy.context.scene.collection.objects.link(o)
-    def go(x,y,z,a,b,c,rx=0):e=mb.elements.new(type="ELLIPSOID");e.co=(x,y,z);e.radius=1;e.size_x,e.size_y,e.size_z=a,b,c;e.rotation=Matrix.Rotation(rx,3,"X").to_quaternion();e.stiffness=1.6
-    go(0,.1,1.02,.44,.92,.46);go(0,-.62,1.06,.38,.42,.44);go(0,.78,1.10,.40,.36,.40);go(0,.1,.80,.40,.62,.34);go(0,-1.12,.86,.22,.52,.27,.75);go(0,-1.50,.46,.17,.24,.20,.5);go(0,-1.62,.27,.13,.19,.15,.5);go(0,.70,.66,.16,.18,.15)
+def tomlo(gy,mat,n=14,var=None): # test gyűrűkből: (közép, fél szélesség, fél magasság, dőlés az X körül); a felső rész laposabb
+    v=[];f=[]
+    for k,(c,a,b,d) in enumerate(gy):
+        for i in range(n):q=2*math.pi*i/n;x=math.copysign(abs(math.cos(q))**.86,math.cos(q))*a;z=math.sin(q)*b;v.append((c[0]+x,c[1]-z*math.sin(d),c[2]+z*math.cos(d)))
+    for k in range(len(gy)-1):
+        for i in range(n):j=(i+1)%n;f.append((k*n+i,k*n+j,(k+1)*n+j,(k+1)*n+i))
+    f+=[tuple(range(n))[::-1],tuple(range((len(gy)-1)*n,len(gy)*n))];o=halo(v,f,mat);bpy.context.view_layer.objects.active=o;bpy.ops.object.select_all(action="DESELECT");o.select_set(True);bpy.ops.object.mode_set(mode="EDIT");bpy.ops.mesh.select_all(action="SELECT");bpy.ops.mesh.normals_make_consistent(inside=False);bpy.ops.object.mode_set(mode="OBJECT")
+    for p in o.data.polygons:p.use_smooth=True
+    return o
+def tehen(): # legelő tehén (barna, világos has és orr)
+    B=anyag("szor",(.27,.16,.085),fe=.35,fs=1.2);V=anyag("szor_v",(.62,.52,.40),fe=.3)
+    tomlo([((0,1.10,1.13),.10,.12,0),((0,1.05,1.12),.24,.27,0),((0,.86,1.09),.33,.36,0),((0,.55,1.04),.37,.39,0),((0,.15,1.00),.42,.43,0),((0,-.25,1.01),.39,.42,0),((0,-.58,1.05),.33,.40,0),((0,-.84,1.05),.25,.36,.25),((0,-1.08,.93),.17,.27,.7),((0,-1.30,.74),.13,.20,.9),((0,-1.42,.62),.11,.15,1.0)],B)
+    tomlo([((0,-1.34,.74),.10,.10,1.1),((0,-1.42,.66),.145,.15,1.15),((0,-1.50,.50),.135,.145,1.25),((0,-1.56,.34),.095,.11,1.3)],B,12);tomlo([((0,-1.55,.36),.10,.115,1.3),((0,-1.59,.24),.105,.105,1.35),((0,-1.61,.17),.08,.08,1.4)],V,12)
     for s in(-1,1):
-        for y in(-.66,.80):go(s*.22,y,.66,.13,.17,.34);go(s*.22,y+(.05 if y>0 else 0),.34,.085,.09,.30);go(s*.22,y,.08,.09,.10,.09)
-        go(s*.27,-1.36,.63,.17,.05,.08)
-    me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()));bpy.data.objects.remove(o);me.materials.clear();uj("t",me,anyag("szor",(.26,.155,.085),fe=.4,fs=1.2));[setattr(p,"use_smooth",True) for p in me.polygons]
-    q=OB[-1];md=q.modifiers.new("d","DECIMATE");md.ratio=.16;bpy.context.view_layer.objects.active=q;q.select_set(True);bpy.ops.object.modifier_apply(modifier="d")
-    for s in(-1,1):henger((s*.11,-1.34,.74),(s*.30,-1.40,.93),.035,.01,anyag("szarv",(.75,.70,.58)),6)
-    henger((0,1.13,1.15),(0,1.20,.55),.035,.03,anyag("szor",(1,1,1)),5);henger((0,-1.14,.44),(0,-1.14,.60),.10,.06,anyag("kolomp",(.42,.30,.12)),8)
+        L=lambda P,m:tomlo([((s*x,y,z),a,b,math.pi/2) for x,y,z,a,b in P],m,10)
+        L([(.20,.82,1.02,.15,.25),(.23,.86,.74,.115,.17),(.22,.92,.52,.065,.085),(.22,.90,.28,.05,.058),(.22,.88,.09,.062,.07)],B);L([(.20,-.62,.98,.13,.19),(.21,-.62,.72,.095,.12),(.21,-.63,.46,.06,.068),(.21,-.62,.25,.048,.053),(.21,-.62,.09,.06,.068)],B)
+        for y in(.87,-.63):henger((s*.215,y,0),(s*.215,y,.10),.075,.062,SOTET(),8)
+        tomlo([((s*.13,-1.36,.72),.03,.03,0),((s*.22,-1.355,.71),.05,.065,0),((s*.31,-1.35,.67),.015,.02,0)],B,6);henger((s*.09,-1.33,.79),(s*.21,-1.36,.90),.030,.022,anyag("szarv",(.75,.70,.58)),6);henger((s*.21,-1.36,.90),(s*.22,-1.42,1.02),.022,.006,anyag("szarv",(1,1,1)),6)
+    tomlo([((0,.42,.62),.15,.10,0),((0,.62,.60),.17,.13,0),((0,.78,.64),.10,.09,0)],V,10);henger((0,1.12,1.22),(0,1.17,.62),.035,.022,B,6);henger((0,1.17,.64),(0,1.18,.42),.04,.055,SOTET(),6);henger((0,-1.20,.58),(0,-1.20,.42),.05,.085,anyag("kolomp",(.42,.30,.12)),8)
 # ---------- távoli változat: tömeg + rásütött kép ----------
 def nagyol(meretek):
     def f(nev):
-        w,d,h,m,tul=meretek;W,D=w/2+tul,d/2+tul;e=h-m/(w/2)*tul;v=[(-w/2,-d/2,-2.5),(w/2,-d/2,-2.5),(w/2,d/2,-2.5),(-w/2,d/2,-2.5),(-w/2,-d/2,h),(w/2,-d/2,h),(w/2,d/2,h),(-w/2,d/2,h),(0,-d/2,h+m),(0,d/2,h+m),(-W,-D,e),(W,-D,e),(W,D,e),(-W,D,e),(0,-D,h+m+.2),(0,D,h+m+.2)]
-        k=[(0,1,5,8,4),(1,2,6,5),(2,3,7,9,6),(3,0,4,7),(13,10,14,15),(11,12,15,14),(10,13,15,14),(12,11,14,15)];me=bpy.data.meshes.new(nev);me.from_pydata(v,[],k);me.update();o=bpy.data.objects.new(nev,me);bpy.context.scene.collection.objects.link(o);return o
+        w,d,h,m,tul,*kont=meretek;kont=kont[0] if kont else 0;W,D=w/2+tul,d/2+tul;e=h-m/(w/2)*tul;v=[(-w/2,-d/2,-2.5),(w/2,-d/2,-2.5),(w/2,d/2,-2.5),(-w/2,d/2,-2.5),(-w/2,-d/2,h),(w/2,-d/2,h),(w/2,d/2,h),(-w/2,d/2,h),(0,-d/2,h+m),(0,d/2,h+m),(-W,-D,e),(W,-D,e),(W,D,e),(-W,D,e),(0,-D,h+m+.2),(0,D,h+m+.2)]
+        k=[(0,1,5,8,4),(1,2,6,5),(2,3,7,9,6),(3,0,4,7),(13,10,14,15),(11,12,15,14)];
+        if kont:v[14]=(0,-D+kont,h+m+.2);v[15]=(0,D-kont,h+m+.2);v[8]=(0,-d/2,h+.05);v[9]=(0,d/2,h+.05);k+=[(10,11,14),(12,13,15)]
+        me=bpy.data.meshes.new(nev);me.from_pydata(v,[],k);me.update();o=bpy.data.objects.new(nev,me);bpy.context.scene.collection.objects.link(o);return o
     return f
 TAV=dict(villa_hotel_a=(17,14,12.35,4,2.0),villa_haz_a=(11,10,6.35,2.6,1.6),villa_haz_b=(11.5,12,9.35,2.7,1.7),villa_haz_c=(12.5,11,9.35,2.9,1.9),villa_menedek=(15,11,6.35,3.8,1.8),villa_pajta=(8.5,9.5,4.4,2.4,1.3))
 def tavtest(n):
     if n in TAV:return nagyol(TAV[n])(n)
-    w,d,h,m,tul=(13,26,12.35,3.05,1.7) if n=="villa_hotel_b" else (12,26,9.6,3.6,1.3);o=nagyol((w,d,h,m,tul))(n);o.data.transform(RZ(math.pi/2));return o
-g.tavtest=tavtest
+    o=nagyol((13,26,12.35,3.05,1.7) if n=="villa_hotel_b" else (12,26,9.6,3.6,1.3,7.0))(n);o.data.transform(RZ(math.pi/2));return o
+g.tavtest=tavtest;g.KETREC["villa_albergo"]=2.6
 MERET=dict(villa_hotel_a=2048,villa_hotel_b=2048,villa_haz_a=1536,villa_haz_b=1536,villa_haz_c=1536,villa_menedek=2048,villa_albergo=2048,villa_pajta=1024,campanile=2048,templom_c=1536,templom_colle=1536,erom=2048,kastely=2048,kapu=2048,allomas=1024,pilon=512,kabin=512,emlekmu=512,tehen=256)
 g.MERET.update(MERET)
 if __name__=="__main__":
     ki=sys.argv[1]
     for n in sys.argv[2:] or list(MERET):
+        if os.environ.get("TAVOL"): # csak a távoli változat, a kész modellről
+            t=tempfile.mkdtemp();tiszta();bpy.ops.import_scene.gltf(filepath=os.path.join(ki,n.replace("villa_","d_")+".glb"));q=[o for o in bpy.context.scene.objects if o.type=="MESH"];bpy.ops.object.select_all(action="DESELECT")
+            for o in q:o.select_set(True)
+            bpy.context.view_layer.objects.active=q[0]
+            if len(q)>1:bpy.ops.object.join()
+            q=bpy.context.view_layer.objects.active;bpy.ops.object.parent_clear(type="CLEAR_KEEP_TRANSFORM");bpy.ops.object.transform_apply();bpy.context.scene.cycles.samples=12;g.tavoli(n,q,t);[shutil.move(os.path.join(t,f),os.path.join(ki,f.replace("g_villa_","d_"))) for f in os.listdir(t)];continue
         if os.environ.get("GYORS"):g.MERET[n]=MERET[n]//2
         t=tempfile.mkdtemp();tiszta();bpy.context.scene.cycles.samples=6 if os.environ.get("GYORS") else 20;globals()[n]();kesz(n,t)
         for f in os.listdir(t):shutil.move(os.path.join(t,f),os.path.join(ki,f.replace("g_villa_","d_").replace("g_","d_")))
