@@ -167,6 +167,43 @@ def villa_c():
     for y in(-6.9,-5.8,-4.8):doboz(-2.2,y,2.7,7.4,.14,.16,FA())
     for i in range(12):doboz(-5.6+i*.62,-5.7,2.86,.09,3.0,.1,FA())
     novenyfal(-2.2,-6.7,2.1,7,1.0,anyag("levelk",(.17,.30,.07),fe=.5,fs=3),110)
+def napellenzo(x,y,z,w,sz):
+    n=max(4,int(w/.32))
+    for i in range(n):
+        a=x-w/2+w*i/n;b=a+w/n;m=anyag("csik"+sz[0],sz[1],fe=.15) if i%2 else FEHER()
+        halo([(a,y,z),(b,y,z),(b,y-1.25,z-.55),(a,y-1.25,z-.55),(a,y-1.25,z-.80),(b,y-1.25,z-.80)],[(3,2,1,0),(4,5,2,3),(0,1,2,3),(3,2,5,4)],m)
+def cserepes(x,y,z,n):
+    for i in range(n):
+        p=x+(i-(n-1)/2)*.62;henger((p,y,z),(p,y,z+.36),.13,.19,CS(),8);novenyfal(p,y+.05,z+.25,.5,.62,anyag("levelk",(.16,.30,.07),fe=.5,fs=3),12);novenyfal(p,y,z+.45,.42,.42,anyag("virag",(.74,.12,.22),fe=.4,fs=3),7)
+def villa_d(): # keskeny városi ház: üzlet, napellenző, erkély, tetőablak
+    f=anyag("fal",(.76,.66,.50),fe=.3,csorgas=.6);z=anyag("zsalu",(.13,.25,.33),fe=.3,fa=9);w,d,h=8.4,9.6,10.2
+    doboz(0,0,0,w,d,h,f);doboz(0,0,-1.5,w+.14,d+.14,2.0,K())
+    for x in(-2.3,2.3):lap(tegla(x,.75,2.6,1.95),[],.06,ABL(),Matrix.Translation((0,-d/2-.07,0)));lap(tegla(x,.6,2.95,2.25),[tegla(x,.75,2.6,1.95)],.14,FA(),Matrix.Translation((0,-d/2-.12,0)));lap(tegla(x,.75,.07,1.95),[],.06,FA(),Matrix.Translation((0,-d/2-.12,0)));cserepes(x,-d/2-.45,0,3)
+    lap(iv(0,0,1.25,2.6,6),[],.08,FA(),Matrix.Translation((0,-d/2-.06,0)));napellenzo(-2.3,-d/2-.02,3.35,3.3,("k",(.10,.30,.24)));napellenzo(2.3,-d/2-.02,3.35,3.3,("k",(.10,.30,.24)))
+    doboz(0,0,3.6,w+.16,d+.16,.18,FEHER());doboz(0,0,6.85,w+.1,d+.1,.12,FEHER())
+    for s,q in((0,4.3),(1,7.45)):
+        for x in(-2.75,0,2.75):ablakok(f,x,q-(.25 if x==0 else 0),1.05,1.75+(.25 if x==0 else 0),z,-d/2,None,True,s==0)
+        for o in(-1,1):
+            for k in(-2.6,.4,3.2):ablakok(f,k,q,.9,1.5,z,0,OLD(o,w,d))
+    doboz(0,-d/2-.5,3.82,3.6,1.1,.16,FEHER());korlat(-1.75,1.75,-d/2-1.0,3.98,1.0,.17,.95);cserepes(0,-d/2-1.12,4.15,4)
+    nyeregteto(0,0,h,w,d,2.0,f);kemeny(2.4,1.8,h+.9);kemeny(-2.7,1.2,h+1.0,1.0)
+def villa_e(): # tornyos villa, emeleti loggiával
+    f=anyag("fal",(.78,.62,.42),fe=.3,csorgas=.55);z=anyag("zsalu",(.20,.27,.15),fe=.3,fa=9)
+    doboz(0,0,0,13,9,3.45,f);doboz(0,0,-1.5,13.14,9.14,2.3,K());doboz(0,1.3,3.45,13,6.4,3.45,f)
+    lap([(-6.5,3.45),(-6.5,6.9),(6.5,6.9),(6.5,3.45)],[iv(-6.5+13/7*(i+.5),4.35,1.38,2.1,8) for i in range(7)],.4,f,Matrix.Translation((0,-4.5,0)));doboz(-6.3,-3,3.45,.4,3,3.45,f);doboz(6.3,-3,3.45,.4,3,3.45,f)
+    for i in range(7):x=-6.5+13/7*(i+.5);korlat(x-.69,x+.69,-4.35,4.33,.02,.2);lap(tegla(x,3.6,.95,2.3),[],.06,ABL(),Matrix.Translation((0,-1.98,0)))
+    for x in(-5.1,-2.7,2.7,5.1):ablakok(f,x,.95,1.05,1.65,z,-4.5)
+    lap(iv(0,0,1.5,2.65,6),[],.1,FA(),Matrix.Translation((0,-4.56,0)));lap(iv(0,0,2.0,2.95,6),[iv(0,0,1.5,2.65,6)],.2,FEHER(),Matrix.Translation((0,-4.64,0)))
+    for o in(-1,1):
+        for q in(.95,4.3):
+            for k in(-1.4,1.6):ablakok(f,k,q,.95,1.5,z,0,OLD(o,13,9))
+    doboz(0,0,3.4,13.16,9.16,.16,FEHER());kontyteto(0,0,6.9,13,9,2.0)
+    doboz(3.6,1.2,6.5,4.0,4.0,5.2,f);doboz(3.6,1.2,11.6,4.2,4.2,.16,FEHER());kontyteto(3.6,1.2,11.7,4.0,4.0,1.35,.45)
+    T=Matrix.Translation((3.6,1.2,0))
+    for r in range(4):
+        m=T@Matrix.Rotation(r*math.pi/2,4,"Z")
+        for x in(-.95,.95):ablakok(f,x,9.35,.85,1.75,None,-2.0,m,True,True)
+    novenyfal(-5.9,-4.55,.2,1.7,6.4,anyag("levelk",(.16,.30,.07),fe=.5,fs=3),100);novenyfal(5.2,-4.6,2.7,2.4,1.6,anyag("virag",(.62,.12,.46),fe=.4,fs=3),50)
 def templom():
     f=K();doboz(0,2,0,11,22,9.5,f);nyeregteto(0,2,9.5,22,11,3.4,f) if 0 else None
     # nyeregtető hosszában (gerinc az Y mentén)
@@ -390,6 +427,13 @@ def tavtest(n):
         test(0,0,12,8.5,-.6,6.6);W,D=6.45,4.7;q((-W,-D,6.65),(W,-D,6.65),(W,0,8.85),(-W,0,8.85));q((W,D,6.65),(-W,D,6.65),(-W,0,8.85),(W,0,8.85))
         for s in(-1,1):p=[(s*6,-4.25*s,6.6),(s*6,4.25*s,6.6),(s*6,0,8.7)];q(*p)
         test(7.6,.6,3.6,6.4,-.6,3.3);q((5.9,-3.1,3.15),(9.8,-3.1,3.15),(9.8,4.2,4.65),(5.9,4.2,4.65))
+    if n=="villa_d":
+        test(0,0,8.4,9.6,-1.5,10.2);W,D=4.65,5.25;q((-W,-D,10.2),(W,-D,10.2),(W,0,12.2),(-W,0,12.2));q((W,D,10.2),(-W,D,10.2),(-W,0,12.2),(W,0,12.2))
+        for s in(-1,1):p=[(s*4.2,-4.8*s,10.2),(s*4.2,4.8*s,10.2),(s*4.2,0,12.0)];q(*p)
+    if n=="villa_e":
+        test(0,0,13,9,-1.5,6.9);konty(13,9,6.9,2.0);test(3.6,1.2,4,4,7,11.7);W=2.45
+        for a in range(4):
+            c1=[(-W,-W),(W,-W),(W,W),(-W,W)];p,r=c1[a],c1[(a+1)%4];q((3.6+p[0],1.2+p[1],11.7),(3.6+r[0],1.2+r[1],11.7),(3.6,1.2,13.05))
     me=bpy.data.meshes.new("tav");me.from_pydata(v,[],f);me.update();o=bpy.data.objects.new("tav",me);bpy.context.scene.collection.objects.link(o);return o
 def tavoli(nev,forras,ki,S=512):
     sc=bpy.context.scene;o=tavtest(nev);bpy.ops.object.select_all(action="DESELECT");o.select_set(True);bpy.context.view_layer.objects.active=o;o.data.uv_layers.new(name="bake")
@@ -397,7 +441,7 @@ def tavoli(nev,forras,ki,S=512):
     im=bpy.data.images.new(nev+"_tav",S,S,alpha=False);q=bpy.data.materials.new(nev+"_tav");q.use_nodes=True;b=q.node_tree.nodes["Principled BSDF"];b.inputs["Roughness"].default_value=.9;t=q.node_tree.nodes.new("ShaderNodeTexImage");t.image=im;q.node_tree.nodes.active=t;o.data.materials.append(q)
     forras.select_set(True);bk=sc.render.bake;bk.use_selected_to_active=True;bk.cage_extrusion=1.0;bk.max_ray_distance=4.5;bpy.ops.object.bake(type="COMBINED",use_clear=True,margin=6);bk.use_selected_to_active=False;im.pack();q.node_tree.links.new(t.outputs[0],b.inputs["Base Color"])
     bpy.ops.object.select_all(action="DESELECT");o.select_set(True);p=os.path.join(ki,"g_"+nev+"_lod1.glb");bpy.ops.export_scene.gltf(filepath=p,export_format="GLB",use_selection=True,export_image_format="WEBP",export_image_quality=80,export_yup=True);print("KÉSZ",nev+"_lod1",os.path.getsize(p)//1024,"KB",flush=True);bpy.data.objects.remove(o)
-MERET=dict(villa_a=2048,villa_b=1024,villa_c=2048,templom=2048,var=2048,limonaia=1024,riva=1024,jacht=1024,terrazza=1024,molo=1024,kapu=2048,tabla_nyil=512,olajfa=256,olajfa_lod1=128,citromfa=128,citromfa_lod1=64)
+MERET=dict(villa_a=2048,villa_b=1024,villa_c=2048,villa_d=2048,villa_e=2048,templom=2048,var=2048,limonaia=1024,riva=1024,jacht=1024,terrazza=1024,molo=1024,kapu=2048,tabla_nyil=512,olajfa=256,olajfa_lod1=128,citromfa=128,citromfa_lod1=64)
 def csakbake(o):
     for n in[l.name for l in o.data.uv_layers if l.name!="bake"]:o.data.uv_layers.remove(o.data.uv_layers[n])
 def kesz(nev,ki):
