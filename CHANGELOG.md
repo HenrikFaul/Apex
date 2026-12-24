@@ -1,5 +1,11 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-24 — Új pálya: Gran Premio delle Dolomiti
+- **22,5 km-es hegyi kör:** Cortina, Falzarego, Valparola, Badia, Corvara, Gardena, Sella, Pordoi, Arabba, Colle Santa Lucia, Giau.
+- **Blenderben készült hegyek és falvak:** 19 sziklatömb, szállók, menedékházak, harangtorony, templom, kastély, erőd, felvonók, tengerszem, tehenek.
+- **Napszakváltás egy körön belül:** délelőtti rajt, déli hágók, alkonyi izzó sziklák a Giaunál, kivilágított ablakok és füst a célnál.
+- **Magashegyi levegő:** a hágókon kisebb a leszorítóerő, a légellenállás és a motorerő; az árnyékos szakaszokon olvadékvíz. Más pályán nincs változás. Részletek: `docs/DOLOMITOK.md`.
+
 ## 2026-12-24 — Kármentés 19: gáz és kormány, sima futás, ideális ív, Garda-sziklák
 - **A gáz kanyarban is gáz marad:** a kormányozás nem lassítja le az autót, billentyűvel és telefonos gombokkal sem.
 - **Eltűnt a pattogás:** az autó az út két mérési pontja között simán halad, nem lépcsőzik.

@@ -1,0 +1,20 @@
+# Gran Premio delle Dolomiti
+
+22,5 km-es hegyi országút egy körben: Cortina – Cinque Torri – Falzarego – Valparola – Badia – Corvara – Gardena – Sella – Pordoi – Arabba – Colle Santa Lucia – Giau – Pocol – Cortina. A magasságok a valódi hágókhoz igazodnak (1224–2240 m), a távolságok tömörítettek.
+
+## Fájlok
+- `lib/dolomiti-palya.js` – nyomvonal, helyek, szakaszok (készíti: `scripts/props/dolomiti_utvonal.py`, `dolomiti_palya_ki.py`)
+- `lib/dolomiti.js` – összeállítás, domborzat, napszak (`fenyvaltas`), levegősűrűség
+- `lib/dolomiti-hegyek.js`, `lib/dolomiti-kozos.js` – hegyek és a kőzet anyaga (`dolomiti_hegyek.py`)
+- `lib/dolomiti-fak.js` – vörösfenyők, lucok, sziklatömbök, fű (`dolomiti_fak.py`)
+- `lib/dolomiti-falu.js` – falvak, hágóházak, erőd, kastély, templomok, felvonók, tó, korlátok, táblák, nézők, állatok (`dolomiti_modellek.py`)
+
+## Működés
+- `tervez()` a domborzat előtt fut: kijelöli az épületek helyét, és sík helyet kér nekik (`T.sik`).
+- Napszak: Cortinában délelőtt, a hágókon dél, Colle után alkony. A Giaunál a sziklák vörösen izzanak (`DU.uAlk`), a házakban fény gyúl, a célnál piros-zöld füst. A második égkép (`uPhoto2`) átúszással jön be; pályaváltáskor `dolomitiVege()` mindent visszaállít.
+- Magasság: ritkább levegőben kisebb a leszorítóerő, a légellenállás és a motorerő (`APEX_PHYS.setSuru`); más pályán az érték 1.
+- Olvadékvíz: a hágók árnyékos szakaszai nedvesek.
+- Önálló, elmozgatott hálót csoportban kell a látótáv-szűrőbe adni (`egyedul`), különben a kamera-vágás eltünteti.
+
+## Modellek újrasütése
+`python scripts/props/dolomiti_modellek.py assets/props/uj [név…]`; `GYORS=1` félfelbontás, `TAVOL=1` csak a távoli változat.
