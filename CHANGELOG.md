@@ -1,5 +1,13 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-24 — Kármentés 20: új kezelőfelület, műhely, autófejlesztés, bevételi terv
+- **Új menü:** Blenderben épített műhely a háttérben, benne a saját, forgatható autóddal; Verseny, Garázs, Műhely, Bolt, Pilóta (`lib/felulet.js`, `lib/studio.js`).
+- **Autófejlesztés:** nyolc alkatrész, egyenként négy szint; a hatásuk a köridőben is mérhető, mellette ingyenes beállítás.
+- **Festés:** nyolc minta, öt fényezés, felniszín, aláfény, nitróláng, rajtszám; a versenyen és a pilótafülkéből is látszik (`lib/festek.js`).
+- **Kredit, szintek, napi feladatok, szponzorok, ingyenes szezonút** (`lib/karrier.js`). Valódi pénzt a játék nem kér; a bevételi terv: `docs/BEVETEL.md`.
+- **HENRISLABS** mindenhol egybeírva, #FF0000 színnel; a kos mögött sehol nincs háttér.
+- **Javítva:** a „Körbenézek” üres tájat mutatott, amíg a pálya nem épült fel. Részletek: `docs/KARMENTES_20.md`.
+
 ## 2026-12-24 — Kármentés 19: gáz és kormány, sima futás, ideális ív, Garda-sziklák
 - **A gáz kanyarban is gáz marad:** a kormányozás nem lassítja le az autót, billentyűvel és telefonos gombokkal sem.
 - **Eltűnt a pattogás:** az autó az út két mérési pontja között simán halad, nem lépcsőzik.
