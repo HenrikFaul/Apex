@@ -1,5 +1,5 @@
 """Tour de Tatras: tárgyak, nézők, kerítések és korlátok helye -> lib/tatra-targyak*.js (ODbL-adatbázis).
-Használat: python tatra_targyak.py <csomag/tatra> - <szakasz: 2 vagy 3>"""
+Használat: python tatra_targyak.py <csomag/tatra> - <szakasz: 1, 2 vagy 3>"""
 import json,numpy as np,os,sys
 from scipy.spatial import cKDTree
 from tatra_terep import ut_,S0,S1,RAJT,CEL,OX,OZ,SZ,VEG
@@ -8,10 +8,12 @@ i0,i1=int(S0/8),int(S1/8);u=U[i0:i1+1].astype(float);d,i=cKDTree(u[:,[0,2]]).que
 p=u[::2,:3];h=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))];SK=lambda s:float(np.interp(s-S0,np.arange(len(p))*16,h))
 a,b=u[np.minimum(i+1,len(u)-1)],u[np.maximum(i-1,0)];old=np.sign((R[:,1]-u[i,0])*-(a-b)[:,2]+(R[:,3]-u[i,2])*(a-b)[:,0])  # +1 = menetirány szerint jobbra
 CS={"zdiar_haz_b":"zdiar_haz_a","villa_b":"villa_a","koliba_podhale_b":"koliba_podhale_a","koliba_kis_alkony":"koliba_kis","szenaboglya_b":"szenaboglya_a","szenaboglya_c":"szenaboglya_a","sziklatomb_b":"sziklatomb_a","sziklatomb_d":"sziklatomb_c","tormelek_a":"sziklatomb_a","tormelek_b":"sziklatomb_c","sziklafal_b":"sziklafal_a","sziklafal_d":"sziklafal_c","sziklafal_e":"sziklafal_f","kanyarnyil_sarga_bal":"kanyarnyil_sarga","tehen_c":"tehen_a","solyom":"sas","zaszlo_apex":"zaszlo_tdt","goral_haz_c":"zdiar_haz_c","racshid_b":"racshid","molino_a":"molino_b","molino_d":"molino_b"}
-KELL=set("koliba_zdiar koliba_podhale_a koliba_kis zdiar_haz_a zdiar_haz_c ronkhaz_kis villa_a szallo templom kapolna altanka pajta racshid racshid_veg racshid_veg_b hatarkapu hatarjel vizeses kis_vizeses sziklafal_a sziklafal_c sziklafal_f sziklatomb_a sziklatomb_c sziklatomb_e legelokerites fakerites sin felsovezetek pad_asztal napernyo_fa szenaboglya_a tehen_a tehen_b boleny_a boleny_b boleny_c sas farakas viragladak medve_all kanyarnyil_sarga molino_b zaszlo_sk zaszlo_tdt tabla_hod bacowka megallo_villamos".split())-(set("sin felsovezetek hatarkapu".split()) if SZ=="3" else set())
+if SZ=="1":
+    del CS["goral_haz_c"];CS.update({"kanyarnyil_piros":"kanyarnyil_sarga","kanyarnyil_piros_bal":"kanyarnyil_sarga","zaszlo_pl":"zaszlo_tdt","zaszlo_sk":"zaszlo_tdt"})  # lengyel oldal
+KELL=set("koliba_zdiar koliba_podhale_a koliba_kis zdiar_haz_a zdiar_haz_c ronkhaz_kis villa_a szallo templom kapolna altanka pajta racshid racshid_veg racshid_veg_b hatarkapu hatarjel vizeses kis_vizeses sziklafal_a sziklafal_c sziklafal_f sziklatomb_a sziklatomb_c sziklatomb_e legelokerites fakerites sin felsovezetek pad_asztal napernyo_fa szenaboglya_a tehen_a tehen_b boleny_a boleny_b boleny_c sas farakas viragladak medve_all kanyarnyil_sarga molino_b zaszlo_sk zaszlo_tdt tabla_hod bacowka megallo_villamos".split())-(set("sin felsovezetek hatarkapu".split()) if SZ!="2" else set())-(set("racshid racshid_veg racshid_veg_b kis_vizeses sziklafal_c sziklafal_f zdiar_haz_a hatarjel".split()) if SZ=="1" else set())|(set("goral_haz_a goral_haz_b goral_haz_c goral_haz_d sajtosbode medve_kotalpon".split()) if SZ=="1" else set())
 ki={};sin=[];nez=[];sat=[];ved=[];hely=[]
 for k in range(len(R)):
-    if d[k]>450:continue
+    if d[k]>(300 if SZ=="1" and k%2 and NV[int(R[k,0])] in("pajta","ronkhaz_kis") else 450):continue
     n=NV[int(R[k,0])];n=CS.get(n,n);x,y,z=R[k,1]-OX,R[k,2]-OY,R[k,3]-OZ;s=SK(S0+i[k]*8.);rot=-(R[k,4]+90)*np.pi/180
     if n=="sin" and SZ=="3":sin.append((i[k]*8.,x,z,y))
     if n in KELL:ki.setdefault(n,[]).append([round(x*10),round(z*10),round(y*10),round((rot%(2*np.pi))*100),round(R[k,5]*100)])
@@ -27,7 +29,7 @@ for o in(-1,1):
         else:
             c=[a,a];V.append([c,o])
 V=[[a-2,b+2,o] for(a,b),o in V if b-a>6]
-HE={"s0":0,"rajt":RAJT,"cel":CEL,"smokovec":58300.,"zapor":59500.,"hagy":63050.,"hidA":64503.,"hidB":64637.,"szivarvany":66000.,"hidC":68330.,"hidD":68460.,"gyalog":68602.,"erdo":70400.,"mengusovce":71800.,"legelo":72900.,"boleny":75050.} if SZ=="3" else {"s0":0,"rajt":RAJT,"cel":CEL,"hatar":26965.,"podspady":27540.,"zdiar":33648.,"viaduktA":43284.,"viaduktB":43424.,"vizeses":43424.,"boleny":50600.,"lomnica":52648.,"kotlina":43656.}
+HE={"s0":0,"rajt":RAJT,"cel":CEL,"olcza":4576.,"gyalog":4684.,"poronin":7800.,"hidA":6822.,"hidB":6938.,"alul":7454.,"hidC":9700.,"hidD":9768.,"kapolna":12024.,"bukowina":13560.,"boleny":13780.,"hidE":19284.,"hidF":19395.,"medve":19456.,"boleny2":20580.,"jurgow":20880.,"ret":23800.,"medve2":25715.} if SZ=="1" else {"s0":0,"rajt":RAJT,"cel":CEL,"smokovec":58300.,"zapor":59500.,"hagy":63050.,"hidA":64503.,"hidB":64637.,"szivarvany":66000.,"hidC":68330.,"hidD":68460.,"gyalog":68602.,"erdo":70400.,"mengusovce":71800.,"legelo":72900.,"boleny":75050.} if SZ=="3" else {"s0":0,"rajt":RAJT,"cel":CEL,"hatar":26965.,"podspady":27540.,"zdiar":33648.,"viaduktA":43284.,"viaduktB":43424.,"vizeses":43424.,"boleny":50600.,"lomnica":52648.,"kotlina":43656.}
 HE={k:round(SK(max(v,S0)),1) for k,v in HE.items()};HE["hossz"]=round(h[-1],1)
 # a villamosvágány: a 6 m-es síndarabokból összefűzött vonalak, 12 m-enként egy pont [x dm, z dm, magasság dm]
 VG=[]

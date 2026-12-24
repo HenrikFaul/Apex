@@ -1,5 +1,5 @@
 """Tour de Tatras — egy szakasz pályája és domborzata a tátrai átadócsomag valódi adataiból.
-Használat: python tatra_terep.py <csomag/tatra> <kibontott hegyhálók mappája> <szakasz: 2 vagy 3> [kép.png]
+Használat: python tatra_terep.py <csomag/tatra> <kibontott hegyhálók mappája> <szakasz: 1, 2 vagy 3> [kép.png]
 -> lib/tatra-adat*.js (útvonal, hidak; ODbL), assets/tex/tatra*.bin (domborzat + erdő, gzip)
 Útvonal: © OpenStreetMap contributors, Overture Maps Foundation (ODbL 1.0). Domborzat: Copernicus DEM GLO-30, © DLR e.V. 2010-2014, © Airbus Defence and Space GmbH 2014-2018."""
 import numpy as np, sys, os, gzip, json
@@ -9,11 +9,12 @@ from scipy.spatial import cKDTree
 ITT=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,ITT)
 import dolomiti_terep as D
 # S0, S1: a szakasz eleje és a kifutó vége a teljes útvonalon; RAJT, CEL: a hivatalos rajt és cél; OX, OZ: a pálya kezdőpontja; hid: ahol az út alatt a valódi meder marad
-SZAK={"2":dict(S0=26040.,S1=54800.,RAJT=26260.,CEL=54471.,OX=14200.,OZ=-3400.,W=1153,hid=[(26948,26992),(43290,43424)],veg=""),
+SZAK={"1":dict(S0=0.,S1=26600.,RAJT=125.,CEL=26260.,OX=1500.,OZ=-7600.,W=1281,H=1401,hid=[(6820,6940),(9698,9770),(19280,19398)],veg="1"),
+      "2":dict(S0=26040.,S1=54800.,RAJT=26260.,CEL=54471.,OX=14200.,OZ=-3400.,W=1153,hid=[(26948,26992),(43290,43424)],veg=""),
       "3":dict(S0=54250.,S1=75930.,RAJT=54471.,CEL=75596.,OX=6600.,OZ=7800.,W=1281,hid=[(64506,64636),(68334,68458)],veg="3")}
 SZ=sys.argv[3] if len(sys.argv)>3 else "2";Q=SZAK[SZ];VEG=("-" if Q["veg"] else "")+Q["veg"]
 S0,S1,RAJT,CEL,OX,OZ,W=(Q[k] for k in("S0","S1","RAJT","CEL","OX","OZ","W"))
-X0,Z0,C,H=-12800.,-12800.,20.,1281
+X0,Z0,C,H=-12800.,-12800.,20.,Q.get("H",1281)
 sm=D.sm
 def ut_():
     cs=sys.argv[1];P=json.load(open(cs+"/palya/palya.json"));U=np.fromfile(cs+"/palya/ut.f32","<f4").reshape(-1,8);SJ=json.load(open(cs+"/palya/savdomborzat.json"));S=np.fromfile(cs+"/palya/savdomborzat.i16","<i2").reshape(-1,20)
@@ -40,7 +41,7 @@ export const TERKEP=%s;
     x,z=np.meshgrid(X0+C*np.arange(W),Z0+C*np.arange(H));fa=cKDTree(q[:,[0,2]]);d,ix=fa.query(np.c_[x.ravel(),z.ravel()]);d=d.reshape(x.shape);ix=ix.reshape(x.shape)
     si=S0+8*np.arange(len(q));hd=np.any([(si>a)&(si<b) for a,b in Q["hid"]],0);pt=[q[~hd][:,[0,2,1]]];nq=(~hd).sum() # híd és viadukt alatt a valódi meder marad
     for i in range(i0+(i0%2),i1,2):
-        a,b=U[min(i+1,len(U)-1)],U[i-1];v=np.array([a[0]-b[0],a[2]-b[2]]);v/=np.linalg.norm(v);jx,jz=-v[1],v[0];o=U[i]
+        a,b=U[min(i+1,len(U)-1)],U[max(i-1,0)];v=np.array([a[0]-b[0],a[2]-b[2]]);v/=np.linalg.norm(v);jx,jz=-v[1],v[0];o=U[i]
         for bal in(0,1):
             e=0.
             for j,dd in enumerate(SJ["tavolsagok_m"]):
@@ -50,7 +51,7 @@ export const TERKEP=%s;
     pt=np.concatenate(pt);dt,_=fa.query(pt[:,:2])
     pt=pt[np.r_[np.ones(nq,bool),dt[nq:]>5]]
     V=[];KEP=[]
-    for n in("tatra_tomb","tatra_hegy_kelet")+(("tatra_hegy_nyugat",) if SZ=="3" else ()):
+    for n in("tatra_tomb","tatra_hegy_kelet")+(("tatra_hegy_nyugat",) if SZ!="2" else ()):
         v=np.fromfile(sys.argv[2]+"/"+n+".v","<f4").reshape(-1,3)-[OX,OY,OZ];uv=np.fromfile(sys.argv[2]+"/"+n+".uv","<f4").reshape(-1,2);k=(v[:,0]>X0-3000)&(v[:,0]<X0+C*W+3000)&(v[:,2]>Z0-3000)&(v[:,2]<Z0+C*H+3000)
         from PIL import Image
         im=np.asarray(Image.open(cs+"/hegyek/"+n+".webp").convert("RGB")).astype(float)/255;A=np.linalg.lstsq(np.c_[v[:,[0,2]],np.ones(len(v))],uv,rcond=None)[0];w=np.c_[x.ravel(),z.ravel(),np.ones(x.size)]@A;print(n,"uv-hiba",np.abs(np.c_[v[:,[0,2]],np.ones(len(v))]@A-uv).max())
