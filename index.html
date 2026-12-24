@@ -1876,6 +1876,7 @@ import {kerekResz,kerekFrissit} from "./lib/kerek.js";
 import {formaTisztit,formaE,formaVeg} from "./lib/forma.js";
 import {zartTisztit,jelLe} from "./lib/zart.js";
 import {vetit,izzoGyuru,ledHid,keepVetites} from "./lib/vetites.js";
+import {esofal,esoKep} from "./lib/eso.js";
 import {fuves,kavicsos,csomoAnyag,csomoForma,lombArnyek,lombFrissit,fustKep,keepNappal} from "./lib/nappal.js";
 import {blockMesh,blockGlow,BLOCKS,shopMesh,signMesh,haloPoints,poolMesh,petalField,fairyLights,keepStreet} from "./lib/street.js";
 import {mergeGeometries} from "three/addons/utils/BufferGeometryUtils.js";
@@ -6229,7 +6230,7 @@ const skyUni={top:{value:new THREE.Color(0x2e5c92)},mid:{value:new THREE.Color(0
   uCloudCover:{value:.52},uCloudBase:.52, /* APEX-ITER-SKY2 */
   uCloudLit:{value:new THREE.Color(0xffe8cc)},uCloudShadow:{value:new THREE.Color(0x8a7a72)},
   uFogCol:{value:new THREE.Color(0xe3c096)},uSunset:{value:1},uCirrus:{value:0.38},uCirrusCol:{value:new THREE.Color(0xffd9c4)},uCloudDark:{value:0.5},uCloudQuality:{value:1},uWind:{value:new THREE.Vector2(0.006,0.0022)},
-  uPara:{value:0},uPhoto:{value:null},uPhotoK:{value:0},uPhotoOff:{value:0},uPhotoTint:{value:new THREE.Color(1,1,1)}};
+  uPara:{value:0},uKodEg:{value:0},uPhoto:{value:null},uPhotoK:{value:0},uPhotoOff:{value:0},uPhotoTint:{value:new THREE.Color(1,1,1)}};
 const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMaterial({
   side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyUni,
   vertexShader:"varying vec3 vW;void main(){vW=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
@@ -6237,7 +6238,7 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMa
    "varying vec3 vW;",
    "uniform vec3 top,mid,bot,sunDir,sunCol,uCloudLit,uCloudShadow,uFogCol,uCirrusCol;",
    "uniform float uTime,uCloudCover,uSunset,uCirrus,uCloudDark,uCloudQuality;",
-   "uniform vec2 uWind;uniform sampler2D uPhoto;uniform float uPhotoK,uPhotoOff,uPara;uniform vec3 uPhotoTint;",
+   "uniform vec2 uWind;uniform sampler2D uPhoto;uniform float uPhotoK,uPhotoOff,uPara,uKodEg;uniform vec3 uPhotoTint;",
    "float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
    "float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);",
    " return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}",
@@ -6299,7 +6300,7 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMa
    "  vec3 ph=textureLod(uPhoto,vec2(fract(pu),asin(clamp(h,0.004,1.0))*0.63661977),0.0).rgb*uPhotoTint;",
    "  c=mix(c,ph+sunCol*pow(s,900.0)*2.0,uPhotoK);}",
    " float fogAmt=exp(-max(h,0.0)*mix(11.0,17.0,uPhotoK))*mix(0.42,0.26,clamp(sunset,0.0,1.0)*pow(sunSide,2.0)); /* APEX-ITER-SKY */",
-   " c=mix(c,uFogCol,fogAmt);",
+   " c=mix(c,uFogCol,max(fogAmt,uKodEg*exp(-max(h,0.0)*8.0)*.92));",
    " if(h<0.0)c=mix(c,uFogCol*0.82,clamp(-h*6.0,0.0,1.0));",
    " if(uPara>.001){float pg=pow(sunSide,5.0),pv=exp(-max(h,0.0)*4.2);c*=mix(vec3(1.),vec3(.70,.86,1.03),uPara*(1.-pg)*exp(-max(h,0.0)*2.6));c*=mix(vec3(1.),vec3(.98,.80,.56),uPara*pg*exp(-max(h,0.0)*1.5));c=mix(c,vec3(.98,.66,.34)*(.80+.9*pow(s,10.)),uPara*pg*pv*.80);} /* Garda: aranyló pára a nap felé, kékebb ég a másik oldalon */",
    " float dn=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);",
@@ -20225,7 +20226,7 @@ const _reflBuf=new THREE.Vector2();
 function updateReflection(rtDue){
   lombFrissit(skyUni.sunDir.value,cfg.weather==="golden"?(look().nyirkos?.38:.8):0);
   egFrissit(scene.fog.color,skyUni.sunDir.value,sun.color,/rain|snow|night/.test(cfg.weather)?0:1);
-  if(!farokCsik.parent)scene.add(farokCsik);farokFrissit(mode==="menu"?[]:[...ais,player],(cfg.weather==="night"?1:cfg.weather==="rain"?.8:0)*(IS_MOBILE?.7:1));
+  if(!farokCsik.parent)scene.add(farokCsik);farokFrissit(mode==="menu"?[]:[...ais,player],(cfg.weather==="night"?1:cfg.weather==="rain"?.32:0)*(IS_MOBILE?.7:1));
   const _wetRefl=(typeof asphaltWD!=="undefined"&&asphaltWD&&asphaltWD.state)?asphaltWD.state.wet:0;const on=(cfg.weather==="rain"||cfg.weather==="night"||cfg.weather==="snow"||(_wetRefl>.04&&!(cfg.weather==="golden"&&!_ref10gt3Off()&&!look().nyirkos)))&&!reflDisabled&&!(typeof IS_MOBILE!=="undefined"&&IS_MOBILE);
   if(reflMesh)reflMesh.visible=on;
   const wetKey=lightWeather();
@@ -35029,7 +35030,7 @@ const SPRAY27_TUNE = {
     speedOn: 8, speedFull: 55,            // m/s: ez alatt nincs, e felett max
     wheelLat: 0.82, wheelBack: 1.55,      // hátsó kerék emitter-offset
     mistLife: [0.85, 1.5], dropLife: [0.45, 0.85],
-    mistSize: _ref10gt3Off()?[0.7,2.6]:[0.85,3.2], dropSize: [0.10, 0.22], /* APEX-REF10-GT3 */
+    mistSize: _ref10gt3Off()?[0.7,2.6]:[0.85,3.2], dropSize: [0.07, 0.11], /* APEX-REF10-GT3 */
     mistAlpha: _ref10gt3Off()?0.20:0.24, dropAlpha: 0.55, /* APEX-REF10-GT3 */
     lodNear: _ref10gt3Off()?55:70, lodFar: _ref10gt3Off()?90:120, /* APEX-REF10-GT3 */               // AI spray LOD távolságok (m)
   },
@@ -35092,8 +35093,9 @@ const spray27MistTex = spray27Tex(x => {
 });
 const spray27DropTex = spray27Tex(x => {
   const g = x.createRadialGradient(64, 64, 1, 64, 64, 30);
-  g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.6, "rgba(255,255,255,.45)");
-  g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(0.6, "rgba(255,255,255,.4)");
+  g.addColorStop(1, "rgba(255,255,255,0)"); x.translate(64, 64); x.rotate(.12); x.scale(.2, 2); x.translate(-64, -64);   // elnyúlt csepp, nem golyó
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128);
 });
 const spray27RingTex = spray27Tex(x => {
   x.strokeStyle = "rgba(255,255,255,.9)"; x.lineWidth = 7;
@@ -35105,17 +35107,18 @@ const spray27RingTex = spray27Tex(x => {
 /* ---- Particles27 mag ---- */
 const SPRAY27_VERT = `
 attribute float aSize; attribute float aAlpha; attribute vec3 aColor;
-varying float vA; varying vec3 vC; uniform float uScale;
+varying float vA,vK; varying vec3 vC; uniform float uScale,uMaxi,uLapos;
 void main(){ vA=aAlpha; vC=aColor;
   vec4 mv=modelViewMatrix*vec4(position,1.0);
-  gl_PointSize=clamp(aSize*uScale/max(1.0,-mv.z),0.0,240.0);
+  gl_PointSize=clamp(aSize*uScale/max(1.0,-mv.z),0.0,uMaxi);
+  vK=uLapos>.5?clamp(abs((modelMatrix*vec4(position,1.0)).y-cameraPosition.y)/length(mv.xyz),.1,1.0):1.0;   // úton fekvő gyűrű: oldalról nézve ellipszis
   gl_Position=projectionMatrix*mv;
   /* a felhő alja ne vágódjon el az úton: mélységben egy kicsit közelebb */
   vec4 q=projectionMatrix*vec4(mv.xy,min(-.3,mv.z+aSize*.9),1.0); gl_Position.z=q.z/q.w*gl_Position.w; }`;
 const sprayDim = { value: 1 };
 const SPRAY27_FRAG = `
-uniform sampler2D uTex; varying float vA; varying vec3 vC;
-uniform float uDim;void main(){ vec4 t=texture2D(uTex,gl_PointCoord);
+uniform sampler2D uTex; varying float vA,vK; varying vec3 vC;
+uniform float uDim;void main(){ vec2 pq=vec2(gl_PointCoord.x,(gl_PointCoord.y-.5)/vK+.5);if(pq.y<0.||pq.y>1.)discard; vec4 t=texture2D(uTex,pq);
   gl_FragColor=vec4(vC*uDim,t.a*vA*(.55+.45*uDim)); if(gl_FragColor.a<0.003) discard; }`;
 
 class Particles27 {
@@ -35142,7 +35145,7 @@ class Particles27 {
     g.setAttribute("aColor", new THREE.BufferAttribute(this.aColor, 3));
     this.material = new THREE.ShaderMaterial({
       vertexShader: SPRAY27_VERT, fragmentShader: SPRAY27_FRAG,
-      uniforms: { uTex: { value: opts.tex || glowTex }, uScale: { value: 700 }, uDim: opts.additive ? { value: 1 } : sprayDim },
+      uniforms: { uTex: { value: opts.tex || glowTex }, uScale: { value: 700 }, uMaxi: { value: opts.maxi || 240 }, uLapos: { value: opts.lapos ? 1 : 0 }, uDim: opts.additive ? { value: 1 } : sprayDim },
       transparent: true, depthWrite: false,
       blending: opts.additive ? THREE.AdditiveBlending : THREE.NormalBlending,
     });
@@ -35214,7 +35217,7 @@ const sprayMist27 = new Particles27(_n27(SPRAY27_TUNE.spray.mistPool), {
   grow: SPRAY27_TUNE.spray.mistSize, alpha: SPRAY27_TUNE.spray.mistAlpha,
   color: [0.82, 0.88, 0.93], colorEnd: [0.70, 0.78, 0.86] });
 const sprayDrop27 = new Particles27(_n27(SPRAY27_TUNE.spray.dropPool), {
-  tex: spray27DropTex, grav: 6.5, drag: 0.55,
+  tex: spray27DropTex, grav: 6.5, drag: 0.55, maxi: 13,
   grow: SPRAY27_TUNE.spray.dropSize, alpha: SPRAY27_TUNE.spray.dropAlpha,
   color: [0.90, 0.95, 1.0], colorEnd: [0.75, 0.84, 0.92] });
 const spray = {
@@ -35268,11 +35271,11 @@ const _rainLines = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({
   depthWrite: false }));
 _rainLines.frustumCulled = false; _rainLines.renderOrder = 18;
 const splash27 = new Particles27(_n27(SPRAY27_TUNE.rain.splashPool), {
-  tex: spray27RingTex, grav: 0, drag: 0, grow: [0.03, 0.2], alpha: 0.3,
+  tex: spray27RingTex, grav: 0, drag: 0, grow: [0.03, 0.2], alpha: 0.3, lapos: true, maxi: 26,
   color: [0.78, 0.86, 0.92] });
 splash27.points.renderOrder = 17;
 const rain = new THREE.Group();
-rain.add(_rainLines); rain.visible = false; scene.add(rain);
+rain.add(_rainLines); rain.visible = false; scene.add(rain, esofal);
 /* A splash a rain-csoporton kívül él, hogy felszáradáskor is kifusson;
    láthatóságát az updateSpray27 kapcsolja az intenzitással. */
 
@@ -35359,7 +35362,9 @@ function updateSpray27(dt, opts = {}) {
   if (raining) spray27State.wetness = Math.min(1, spray27State.wetness + dt * 0.25);
   else spray27State.wetness = Math.max(0, spray27State.wetness - dt * SPRAY27_TUNE.dryRate);
   const inten = spray27State.intensity;
-  rain.visible = inten > 0.02;
+  const fedve = gardaAll ? Math.max(0, 1 - gardaAll.b * 1.6) : 1;   // alagútban, galériában nem esik
+  rain.visible = inten > 0.02 && fedve > .3;
+  esoKep(camera, opts.camVel, inten * fedve, dt, cfg.weather === "night" ? .5 : 1);
   splash27.points.visible = inten > 0.02 || splash27.alive > 0;
   if (!rain.visible) { splash27.update(dt); return spray27State; }
 
