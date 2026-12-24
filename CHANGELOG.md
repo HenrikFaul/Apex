@@ -1,5 +1,13 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-24 — Tour de Tatras, első szakasz: Jurgów – Ždiar – Tatranská Lomnica
+- **Új pálya:** 28,2 km a valódi út nyomvonalán, kicsinyítés és körré zárás nélkül, rajttól célig. Útvonal: OpenStreetMap; domborzat: Copernicus magassági adatok, a Magas- és a Bélai-Tátra valódi gerinceivel, hófoltokkal.
+- **Helyszínek:** rácsos határhíd a patak fölött, Ždiar faházai és kolibája, viadukt és vízesés a kotlinai szurdokban, bölénylegelő, naplemente Tatranská Lomnicában. A 723 épület, a kerítések és az állatok az átadott csomag valódi helyein állnak.
+- **Fény és hang:** tiszta dél, meleg délután, borult és nedves szurdok, naplemente; vízesés, patak, kolomp és bölény hangja a maga helyén.
+- **Eltérés a valóságtól:** az úttest 7,7 helyett 9 m széles, hogy két autó elférjen egymás mellett.
+- **Telefon:** a pálya 24 helyett 7 MB modellt tölt le.
+- Források a Licencek lapon és a `docs/TATRA.md` fájlban.
+
 ## 2026-12-24 — Nyílt (rajttól célig tartó) pályák alapja
 - A pályaleírás `nyilt:true`, `rajt` és `cel` (méter) mezőivel a pálya nem záródik körbe: egy menet van, a célvonal után kifutó, a két végén megáll az autó és a mezőny. A zárt pályák számítása változatlan.
 - Új pálya még nincs benne; ez a tátrai pálya előkészítése.
