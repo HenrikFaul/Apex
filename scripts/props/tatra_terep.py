@@ -1,6 +1,6 @@
-"""Tour de Tatras — a 2. szakasz (Bélai-Tátra) pályája és domborzata a tátrai átadócsomag valódi adataiból.
-Használat: python tatra_terep.py <csomag/tatra> <kibontott hegyhálók mappája> [kép.png]
--> lib/tatra-adat.js (útvonal, hidak; ODbL), assets/tex/tatra.bin (domborzat + erdő, gzip)
+"""Tour de Tatras — egy szakasz pályája és domborzata a tátrai átadócsomag valódi adataiból.
+Használat: python tatra_terep.py <csomag/tatra> <kibontott hegyhálók mappája> <szakasz: 2 vagy 3> [kép.png]
+-> lib/tatra-adat*.js (útvonal, hidak; ODbL), assets/tex/tatra*.bin (domborzat + erdő, gzip)
 Útvonal: © OpenStreetMap contributors, Overture Maps Foundation (ODbL 1.0). Domborzat: Copernicus DEM GLO-30, © DLR e.V. 2010-2014, © Airbus Defence and Space GmbH 2014-2018."""
 import numpy as np, sys, os, gzip, json
 from scipy.ndimage import gaussian_filter, map_coordinates
@@ -8,10 +8,12 @@ from scipy.interpolate import LinearNDInterpolator
 from scipy.spatial import cKDTree
 ITT=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,ITT)
 import dolomiti_terep as D
-S0,S1=26040.,54800.          # a szakasz eleje és a kifutó vége a teljes útvonalon
-RAJT,CEL=26260.,54471.       # a szakasz hivatalos rajtja és célja
-OX,OZ=14200.,-3400.
-X0,Z0,C,W,H=-12800.,-12800.,20.,1153,1281
+# S0, S1: a szakasz eleje és a kifutó vége a teljes útvonalon; RAJT, CEL: a hivatalos rajt és cél; OX, OZ: a pálya kezdőpontja; hid: ahol az út alatt a valódi meder marad
+SZAK={"2":dict(S0=26040.,S1=54800.,RAJT=26260.,CEL=54471.,OX=14200.,OZ=-3400.,W=1153,hid=[(26948,26992),(43290,43424)],veg=""),
+      "3":dict(S0=54250.,S1=75930.,RAJT=54471.,CEL=75596.,OX=6600.,OZ=7800.,W=1281,hid=[(64506,64636),(68334,68458)],veg="3")}
+SZ=sys.argv[3] if len(sys.argv)>3 else "2";Q=SZAK[SZ];VEG=("-" if Q["veg"] else "")+Q["veg"]
+S0,S1,RAJT,CEL,OX,OZ,W=(Q[k] for k in("S0","S1","RAJT","CEL","OX","OZ","W"))
+X0,Z0,C,H=-12800.,-12800.,20.,1281
 sm=D.sm
 def ut_():
     cs=sys.argv[1];P=json.load(open(cs+"/palya/palya.json"));U=np.fromfile(cs+"/palya/ut.f32","<f4").reshape(-1,8);SJ=json.load(open(cs+"/palya/savdomborzat.json"));S=np.fromfile(cs+"/palya/savdomborzat.i16","<i2").reshape(-1,20)
@@ -26,17 +28,17 @@ if __name__=="__main__":
         dy=int(b[1]-a[1]);assert abs(dy)<32,dy;t+=K[dy+32]
     hid=[[round(h["sStartM"]-S0),round(h["sEndM"]-S0)] for h in P["hidak"] if S0<h["sStartM"]<S1]
     c=q[np.linspace(0,len(q)-1,120).astype(int)][:,[0,2]];m=(c.min(0)+c.max(0))/2;r=(c.max(0)-c.min(0)).max()*1.08;c=(c-m)/r+.5
-    open(os.path.join(ITT,"..","..","lib","tatra-adat.js"),"w").write('''/* Tour de Tatras, 2. szakasz: a valódi útvonal pontjai 16 méterenként, hidak. Ez a fájl adatbázis, a játék kódjától külön áll.
+    open(os.path.join(ITT,"..","..","lib","tatra-adat"+VEG+".js"),"w").write('''/* Tour de Tatras, %s. szakasz: a valódi útvonal pontjai 16 méterenként, hidak. Ez a fájl adatbázis, a játék kódjától külön áll.
    © OpenStreetMap contributors, Overture Maps Foundation — Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1-0/).
    Magasság: Copernicus DEM GLO-30, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.
    Készíti: scripts/props/tatra_terep.py. Kezdőpont (m): x %d kelet, y %.2f fel, z %d dél a csomag vetületében; s = 0 a teljes útvonal %d. méterénél. */
 export const UT="%s",KEZD=[%d,%d,%d],HIDAK=%s,ALAP=%.2f;
 export const TERKEP=%s;
-'''%(OX,OY,OZ,S0,t,p[0,0],p[0,2],p[0,1],json.dumps(hid,separators=(",",":")),OY,"["+",".join("{x:%.3f,y:%.3f}"%tuple(v) for v in c)+"]"))
+'''%(SZ,OX,OY,OZ,S0,t,p[0,0],p[0,2],p[0,1],json.dumps(hid,separators=(",",":")),OY,"["+",".join("{x:%.3f,y:%.3f}"%tuple(v) for v in c)+"]"))
     L=np.r_[0,np.cumsum(np.hypot(*(np.diff(q[:,[0,2]],axis=0).T)))];print("hossz",L[-1],"eltolás",OX,OY,OZ)
     # ---- domborzat: útsáv + valódi hegyháló
     x,z=np.meshgrid(X0+C*np.arange(W),Z0+C*np.arange(H));fa=cKDTree(q[:,[0,2]]);d,ix=fa.query(np.c_[x.ravel(),z.ravel()]);d=d.reshape(x.shape);ix=ix.reshape(x.shape)
-    si=S0+8*np.arange(len(q));hd=((si>26948)&(si<26992))|((si>43290)&(si<43424));pt=[q[~hd][:,[0,2,1]]];nq=(~hd).sum() # híd és viadukt alatt a valódi meder marad
+    si=S0+8*np.arange(len(q));hd=np.any([(si>a)&(si<b) for a,b in Q["hid"]],0);pt=[q[~hd][:,[0,2,1]]];nq=(~hd).sum() # híd és viadukt alatt a valódi meder marad
     for i in range(i0+(i0%2),i1,2):
         a,b=U[min(i+1,len(U)-1)],U[i-1];v=np.array([a[0]-b[0],a[2]-b[2]]);v/=np.linalg.norm(v);jx,jz=-v[1],v[0];o=U[i]
         for bal in(0,1):
@@ -48,7 +50,7 @@ export const TERKEP=%s;
     pt=np.concatenate(pt);dt,_=fa.query(pt[:,:2])
     pt=pt[np.r_[np.ones(nq,bool),dt[nq:]>5]]
     V=[];KEP=[]
-    for n in("tatra_tomb","tatra_hegy_kelet"):
+    for n in("tatra_tomb","tatra_hegy_kelet")+(("tatra_hegy_nyugat",) if SZ=="3" else ()):
         v=np.fromfile(sys.argv[2]+"/"+n+".v","<f4").reshape(-1,3)-[OX,OY,OZ];uv=np.fromfile(sys.argv[2]+"/"+n+".uv","<f4").reshape(-1,2);k=(v[:,0]>X0-3000)&(v[:,0]<X0+C*W+3000)&(v[:,2]>Z0-3000)&(v[:,2]<Z0+C*H+3000)
         from PIL import Image
         im=np.asarray(Image.open(cs+"/hegyek/"+n+".webp").convert("RGB")).astype(float)/255;A=np.linalg.lstsq(np.c_[v[:,[0,2]],np.ones(len(v))],uv,rcond=None)[0];w=np.c_[x.ravel(),z.ravel(),np.ones(x.size)]@A;print(n,"uv-hiba",np.abs(np.c_[v[:,[0,2]],np.ones(len(v))]@A-uv).max())
@@ -56,7 +58,8 @@ export const TERKEP=%s;
         KEP.append((c,bent));V.append(v[k])
     V=np.concatenate(V);dv,_=fa.query(V[:,[0,2]]);M=V[dv>292]
     g=np.c_[x.ravel(),z.ravel()];h=LinearNDInterpolator(np.r_[pt[:,:2],M[:,[0,2]]],np.r_[pt[:,2],M[:,1]])(g).reshape(x.shape);print("üres",np.isnan(h).sum())
-    rgb=np.where(KEP[1][1][...,None],KEP[1][0],KEP[0][0])
+    rgb=KEP[0][0]
+    for c,bent in KEP[1:]:rgb=np.where(bent[...,None],c,rgb)
     h=np.where(np.isnan(h),np.nanmean(h),h)
     # ahol ritkák a mért pontok, ott a háromszögek élei elsimulnak, és lágy hullámzás kerül rájuk
     rt=cKDTree(np.r_[pt[:,:2],M[:,[0,2]]]).query(g,k=4)[0][:,3].reshape(x.shape);rt=gaussian_filter(rt,5)
@@ -79,7 +82,7 @@ export const TERKEP=%s;
     koz=np.clip(f/np.percentile(f[kz&(f>.02)],80),0,1);e=koz+(tav-koz)*sm(230,330,d);e=np.clip(np.where(d<16,0,e),0,1)
     print("magasság",h.min(),h.max());kod=np.round((h+200)*20).astype(np.int32)
     dq=np.diff(np.c_[np.zeros((H,1),int),kod],axis=1);dq[1:,0]=np.diff(kod[:,0]);dq=dq.astype(np.int16)
-    by=dq.view(np.uint8).reshape(H,W,2);o=by[...,0].tobytes()+by[...,1].tobytes()+(np.round(e*31)*8.2).astype(np.uint8).tobytes();pp=os.path.join(ITT,"..","..","assets","tex","tatra.bin");open(pp,"wb").write(gzip.compress(o,9));print("tatra.bin",os.path.getsize(pp)//1024,"kB")
-    np.savez_compressed(sys.argv[2]+"/terep.npz",h=h.astype("f4"),e=e.astype("f4"),d=d.astype("f4"))
-    if len(sys.argv)>3:
-        gx,gz=np.gradient(h,C);sh=np.clip((gz*.6+gx*.5+.62)/np.sqrt(gx**2+gz**2+1),0,1);kk=np.stack([(70+ten*.06)*sh*1.3,(95+ten*.05)*sh*1.3,(60+ten*.06)*sh*1.3],-1);kk*=(1-.55*e[...,None]);kk[d<16]=(255,80,60);Image.fromarray(np.clip(kk,0,255).astype(np.uint8)).save(sys.argv[3])
+    by=dq.view(np.uint8).reshape(H,W,2);o=by[...,0].tobytes()+by[...,1].tobytes()+(np.round(e*31)*8.2).astype(np.uint8).tobytes();pp=os.path.join(ITT,"..","..","assets","tex","tatra"+Q["veg"]+".bin");open(pp,"wb").write(gzip.compress(o,9));print(pp,os.path.getsize(pp)//1024,"kB")
+    np.savez_compressed(sys.argv[2]+"/terep"+Q["veg"]+".npz",h=h.astype("f4"),e=e.astype("f4"),d=d.astype("f4"))
+    if len(sys.argv)>4:
+        gx,gz=np.gradient(h,C);sh=np.clip((gz*.6+gx*.5+.62)/np.sqrt(gx**2+gz**2+1),0,1);kk=np.stack([(70+ten*.06)*sh*1.3,(95+ten*.05)*sh*1.3,(60+ten*.06)*sh*1.3],-1);kk*=(1-.55*e[...,None]);kk[d<16]=(255,80,60);Image.fromarray(np.clip(kk,0,255).astype(np.uint8)).save(sys.argv[4])
