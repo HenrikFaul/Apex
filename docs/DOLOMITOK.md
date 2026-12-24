@@ -18,3 +18,9 @@
 
 ## Modellek újrasütése
 `python scripts/props/dolomiti_modellek.py assets/props/uj [név…]`; `GYORS=1` félfelbontás, `TAVOL=1` csak a távoli változat.
+
+Hegyek: `python scripts/props/dolomiti_hegyek.py <munkamappa> [név…]` (előtte `dolomiti_utvonal.py`, `dolomiti_terep.py`). A formát a `dolomiti_erozio.py` faragja (numba kell hozzá); a Cinque Torri a régi, torony alapú módszerrel készül.
+
+## Tudnivalók
+- Felhőpárák: `felhok()` a `dolomiti-hegyek.js`-ben; a háló nevében szerepelnie kell a `cloud` szónak, különben a távolsági szűrő elrejti.
+- Parkolók: `T.parkol` a `tervez()`-ben; a helyük sík és kavicsos. A `d_auto` fehérre van sütve, a színét példányonként kapja.
