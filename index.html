@@ -1515,7 +1515,7 @@ import {gardaUt,utFolt,utKapcsolo} from "./lib/garda-ut.js";
 import {rajtJel} from "./lib/garda-disz.js";
 import {DOLOMITI,DSZEKTOR,DS} from "./lib/dolomiti-palya.js";
 import {HELVETIA,HSZEKTOR} from "./lib/helvetia-palya.js";
-import {TATRA,TATRA3,TSZEKTOR,tatraSzakasz} from "./lib/tatra-palya.js";
+import {TATRA1,TATRA,TATRA3,TSZEKTOR,tatraSzakasz} from "./lib/tatra-palya.js";
 import {buildTatra,tatraJel,tatraHely,tatraTapadas,tatraModellek} from "./lib/tatra.js";
 import {buildHelvetia,helvetiaJel,helvetiaHely,helvetiaTapadas,HELVETIA_MODELLEK} from "./lib/helvetia.js";
 import {buildDolomiti,dolomitiVege,dolomitiJel,dolomitiHely,dolomitiTapadas,DOLOMITI_MODELLEK} from "./lib/dolomiti.js";
@@ -5569,7 +5569,7 @@ if(!_apexLayoutOld){const _x={"apex-alpen":[{"x":0.05,"y":0.7523,"e":2},{"x":0.2
 const BUDAPEST={id:"budapest",name:"Budapest — Duna-parti esti pálya",country:"Magyarország",city:"Budapest",length_km:4.4,corners:14,type:"utcai",
   environment:"város, folyópart",time_of_day:"éjszaka",priority:1,series:"APEX Budapest",landmarks:["HENRISLABS torony","Országház","Lánchíd","kivilágított paloták"],track_width_m:13,elevation:"sík",
   control_points:[{x:.90,y:.70},{x:.905,y:.52},{x:.90,y:.34},{x:.89,y:.20},{x:.82,y:.10},{x:.69,y:.09},{x:.60,y:.17},{x:.62,y:.31},{x:.52,y:.41},{x:.36,y:.35},{x:.20,y:.40},{x:.13,y:.56},{x:.22,y:.70},{x:.38,y:.66},{x:.51,y:.73},{x:.59,y:.88},{x:.74,y:.92},{x:.86,y:.85}]};
-const ALL_TRACKS=[GARDA,GARDA_ROVID,DOLOMITI,HELVETIA,TATRA,TATRA3,BUDAPEST,APEX_ALPEN,NEON_CITY,DESERT_HIGHWAY].concat(TRACK_DB.tracks);
+const ALL_TRACKS=[GARDA,GARDA_ROVID,DOLOMITI,HELVETIA,TATRA1,TATRA,TATRA3,BUDAPEST,APEX_ALPEN,NEON_CITY,DESERT_HIGHWAY].concat(TRACK_DB.tracks);
 /* ===== APEX-P0IDENTITY: pálya-karakter rendszer (P0 sáv 5/5) =====
    Minden pálya saját: szélesség, kerb-típus/szélesség/profil, kifutó-anyag/
    szélesség/tint, fal-közelség (sín+kerítés+fizikai limit együtt mozog),
@@ -5585,6 +5585,7 @@ const P0_IDENTITY={
  "garda":{"label":"Tópart, galériák, szurdok — 19,5 km","arch":"orszagut","w":11.5,"kerb":"flat","kerbW":0.9,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":350,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.55,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Terrazza del Brivido, Forra-szurdok, citromkertek"},
  "garda-rovid":{"label":"Tópart, galériák, panorámaút — 9,8 km","arch":"orszagut","w":11.5,"kerb":"flat","kerbW":0.9,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":170,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.55,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"galériák, panorámaút, citromkertek"},
  "dolomiti":{"label":"Hat hágó, sziklafalak, szerpentinek — 22,5 km","arch":"orszagut","w":11.5,"kerb":"flat","kerbW":0.9,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":221,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.5,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Cinque Torri, Sassolungo, Marmolada, Passo Giau"},
+ "tatra1":{"label":"Podhale: gorál falvak reggeli ködben, bölények, a Tátra panorámája — 26,1 km","arch":"orszagut","w":9,"kerb":"flat","kerbW":0.6,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":222,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.5,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Zakopane, Poronin, Bukowina Tatrzańska, Jurgów"},
  "tatra3":{"label":"Szabadság útja: villamos, Smokovec záporban, szivárvány, arany völgy — 21,1 km","arch":"orszagut","w":9,"kerb":"flat","kerbW":0.6,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":285,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.5,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Tátrai villamos, Starý Smokovec, Gerlach, völgyhidak, Mengusovce"},
  "tatra":{"label":"Valódi út rajttól célig: határhíd, Ždiar, vízesés, naplemente — 28,2 km","arch":"orszagut","w":9,"kerb":"flat","kerbW":0.6,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":328,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.5,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Határhíd, Ždiar, vízesés és viadukt, Lomnici-csúcs"},
  "helvetia":{"label":"Vízesés, tópart, szerpentinek, óváros — 25,6 km","arch":"orszagut","w":11.5,"kerb":"flat","kerbW":0.9,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":135,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.5,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Eiger, Staubbach, Brienzi-tó, Bürgenstock, Kapellbrücke"},

@@ -1,5 +1,13 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-24 — Tour de Tatras, Podhale: Zakopane – Poronin – Bukowina Tatrzańska – Jurgów
+- **Új pálya:** 26,1 km a valódi úton, rajttól célig; ez a túra első szakasza, a célja a határ előtt van, ahol a `tatra` pálya kezdődik.
+- **Gorál falvak:** faházak, pajták, templomok és kápolna a csomag valódi helyein; távolról egyszerűbb alakjuk látszik, hogy a gép bírja.
+- **Fények:** aranyló reggel Zakopanéban, völgyi köd Olczánál, tiszta délelőtt Bukowinától, a végén a havas Tátra szemben.
+- **Út mente:** a poronini felüljáró, amely alatt az út saját maga alatt megy át, két további völgyhíd, gyaloghíd, két bölénylegelő, medvék, szénaboglyás rét. Lengyel, zöld helységnévtáblák.
+- **Gyorsabb pályaépítés:** a foglalt helyek keresése rácsból megy, nem végignézi az összeset.
+- Források a Licencek lapon és a `docs/TATRA.md` fájlban.
+
 ## 2026-12-24 — Tour de Tatras, Szabadság útja: Tatranská Lomnica – Starý Smokovec – Mengusovce
 - **Új pálya:** 21,1 km a valódi úton, rajttól célig, a Gerlach, a Slavkovský štít és a Kriváň valódi gerincei alatt.
 - **Tátrai villamos:** a valódi vágány és felsővezeték végig az út mellett fut, rajta járó piros szerelvényekkel, megállókkal.
