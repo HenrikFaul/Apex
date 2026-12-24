@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>Tour de Tatras – mintabetöltő</title><style>body{margin:0;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"../../lib/three.module.min.js","three/addons/":"../../lib/addons/"}}</script>
+<script type="module">
+/* Mintabetöltő: útvonal, útsávdomborzat, hegyek, fák, tárgyak a csomagból. A kulcshely száma a # után (pl. minta.html#5). Nem játékkód: a betöltés módját mutatja. */
+import * as T from "three"; import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js"; import {MeshoptDecoder} from "three/addons/libs/meshopt_decoder.module.js";
+const G=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), J=u=>fetch(u).then(r=>r.json()), B=u=>fetch(u).then(r=>r.arrayBuffer()), glb=u=>G.loadAsync(u).then(g=>g.scene);
+const [P,KH,SJ,TJ,FJ,ub,sb,fb]=await Promise.all([J("palya/palya.json"),J("palya/kulcshelyek.json"),J("palya/savdomborzat.json"),J("palya/targyak.json"),J("palya/fak.json"),B("palya/ut.f32"),B("palya/savdomborzat.i16"),B("palya/fak.bin")]);
+const U=new Float32Array(ub), S=new Int16Array(sb), n=(location.hash.slice(1)||"5").padStart(2,"0"), k=KH["kulcshely_"+n], O=new T.Vector3(...k.hely);
+const r=new T.WebGLRenderer({antialias:true}); r.setSize(innerWidth,innerHeight); r.toneMapping=T.ACESFilmicToneMapping; document.body.append(r.domElement);
+const sc=new T.Scene(), cam=new T.PerspectiveCamera(k.fov*.62,innerWidth/innerHeight,.3,9e4); sc.background=new T.Color(0x9dbbe0); sc.fog=new T.FogExp2(0xb4c8e0,1.6e-5);
+/* a kezdőpont a kamera: így kicsik a számok */
+const vilag=new T.Group(); vilag.position.copy(O).negate(); sc.add(vilag); cam.position.set(0,0,0); cam.lookAt(new T.Vector3(...k.cel).sub(O));
+const el=(k.nap.hasznalt_iranyszog-90)*Math.PI/180, m=Math.max(k.nap.magassag,4)*Math.PI/180, nap=new T.DirectionalLight(0xfff0d8,3.2); nap.position.set(Math.cos(el)*Math.cos(m),Math.sin(m),Math.sin(el)*Math.cos(m)); sc.add(nap,new T.HemisphereLight(0xbcd4f5,0x5a5f48,1.5));
+const ut=i=>{const q=i*8,a=U.subarray(q,q+8),e=Math.min(i+1,P.sorok-1)*8,h=Math.max(i-1,0)*8,dx=U[e]-U[h],dz=U[e+2]-U[h+2],l=Math.hypot(dx,dz);return{x:a[0],y:a[1],z:a[2],bal:a[3],jobb:a[4],fb:a[5],fj:a[6],jx:-dz/l,jz:dx/l};}; // jx,jz: jobbra mutat
+const szalag=(sorok,szin,rough)=>{const v=[],ix=[],w=sorok[0].length/3;for(const s of sorok)v.push(...s.map((q,i)=>q-(i%3==0?O.x:i%3==1?O.y:O.z)));for(let i=0;i+1<sorok.length;i++)for(let j=0;j+1<w;j++){const a=i*w+j,b=a+w;ix.push(a,a+1,b,b,a+1,b+1);}const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();const h=new T.Mesh(g,new T.MeshStandardMaterial({color:szin,roughness:rough,side:T.DoubleSide}));sc.add(h);};
+const s0=Math.max(0,k.s-1200), s1=Math.min(P.hossz_m-16,k.s+2500), utak=[], bal=[], jobb=[], D=SJ.tavolsagok_m;
+for(let i=Math.ceil(s0/8);i<=s1/8;i++){const p=ut(i);utak.push([-p.fb,-p.bal,0,p.jobb,p.fj].flatMap(o=>[p.x+p.jx*o,p.y+.02,p.z+p.jz*o]));if(i%2)continue;const R=S.subarray(i/2*20,i/2*20+20);let e=0;const s=(f,o,q)=>{const z=R[q];if(z!=-32768)e=z/100;return[p.x+p.jx*o,p.y+e,p.z+p.jz*o];};bal.push([p.x-p.jx*p.fb,p.y-.03,p.z-p.jz*p.fb,...D.flatMap((d,j)=>s(0,-(p.fb+d),9-j))]);e=0;jobb.push([p.x+p.jx*p.fj,p.y-.03,p.z+p.jz*p.fj,...D.flatMap((d,j)=>s(0,p.fj+d,10+j))]);}
+szalag(utak,0x5b5e62,.85);szalag(bal,0x5f7a34,1);szalag(jobb,0x5f7a34,1);
+const kep=(u)=>new Promise(j=>new T.TextureLoader().load(u,t=>{t.colorSpace=T.SRGBColorSpace;t.flipY=false;t.anisotropy=8;j(t);}));
+await Promise.all(["tatra_tomb","tatra_hegy_nyugat","tatra_hegy_kelet"].map(async q=>{const[g,t]=await Promise.all([glb(`hegyek/${q}.glb`),kep(`hegyek/${q}.webp`)]);g.traverse(o=>{if(o.isMesh)o.material=new T.MeshStandardMaterial({map:t,roughness:1});});vilag.add(g);}));
+/* a fák közös képe szürkés: a színét a GLB anyagának színe (baseColorFactor) adja, azzal kell szorozni */
+/* példányosítás: egy modell minden hálója külön InstancedMesh, a háló saját eltolásával (a meshopt-kvantálás miatt kell) */
+const sokszor=(g,M,mat)=>{g.updateMatrixWorld(true);g.traverse(o=>{if(!o.isMesh)return;const q=new T.InstancedMesh(o.geometry,mat||o.material,M.length),t=new T.Matrix4();M.forEach((a,i)=>q.setMatrixAt(i,t.multiplyMatrices(a,o.matrixWorld)));q.frustumCulled=false;sc.add(q);});};
+const mtx=(x,y,z,yaw,s,f=90)=>new T.Matrix4().compose(new T.Vector3(x-O.x,y-O.y,z-O.z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),-(yaw+f)*Math.PI/180),new T.Vector3(s,s,s));
+const PO=await J("modellek/potlo.json");
+const cs={},hiany={};for(const t of TJ.sorok){const d=Math.hypot(t[1]-O.x,t[3]-O.z);if(d<1500){const nev=TJ.elemek[t[0]];if(!nev.startsWith("noveny."))((cs[nev]??=[]).push([d,...t]));}}
+await Promise.all(Object.entries(cs).map(async([nev,L])=>{const f=PO[nev]??nev.split(".")[1];if(!f)return;for(const[ut_,sz]of[["",L.filter(q=>q[0]<150)],["_lod1",L.filter(q=>q[0]>=150)]]){if(!sz.length)continue;try{sokszor(await glb(`modellek/${f}${ut_}.glb`),sz.map(q=>mtx(q[2],q[3],q[4],q[5],Array.isArray(q[6])?1:q[6])));}catch{hiany[nev]=(hiany[nev]||0)+sz.length;}}}));
+const F=new DataView(fb),fc={};for(let i=0;i<FJ.db;i++){const o=i*16,x=F.getFloat32(o,true),z=F.getFloat32(o+8,true);if(Math.hypot(x-O.x,z-O.z)<1800)(fc[F.getUint8(o+12)]??=[]).push(mtx(x,F.getFloat32(o+4,true),z,F.getUint8(o+13)*10,F.getUint8(o+14)/100));}
+const ft=await kep("modellek/fak/erdo_tavoli.webp"),fm=new T.MeshStandardMaterial({map:ft,alphaTest:.4,side:T.DoubleSide,roughness:1});
+await Promise.all(Object.entries(fc).map(async([i,M])=>{const f=FJ.fajtak[i].split(".")[1],g=await glb(`modellek/fak/${f=="nyir_b"?"eger_a":f}.glb`),a=fm.clone();g.traverse(o=>{if(o.isMesh)a.color.copy(o.material.color);});sokszor(g,M,a);}));
+r.render(sc,cam); window.kesz={hiany,rajz:r.info.render};
+</script>
