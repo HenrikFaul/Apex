@@ -1855,6 +1855,7 @@ import {epBloom,EPSZIN} from "./lib/epszin.js";
 import {createCockpit} from "./lib/cockpit.js";
 import {mobilIndit} from "./lib/mobil.js";
 import {ivSzamol,ivFrissit,nyilak as ivNyilak} from "./lib/iv.js";
+import {szikrak,szikra,szikraKep,fenek,bukkano} from "./lib/szikra.js";
 import {loadProps,loadWonder,keepProps,propU,propMesh,propGeo,crowdMesh,buildStand,paintFacade,facade} from "./lib/props.js";
 import {GARDA,GARDA_ROVID,gardaValaszt,SZEKTOR as GARDA_SZEKTOR} from "./lib/garda-palya.js";
 import {gardaUt,utFolt,utKapcsolo} from "./lib/garda-ut.js";
@@ -27855,7 +27856,7 @@ let gardaBurk=null;
 async function gardaKornyezet(gen){
   floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
   await loadAlakok(IS_MOBILE);
-  await buildGarda({G:envGroup,samples,tangents,sides,curv,signedCurv,banks,N,segLen,trackLen,W:ROAD_W,wall:p0id(currentTrack).wall,sampleAt,sideSpot,bankY,treeInst,TREE_H,TREE_ASPECT,putCells,putProps,putCrowd,rangedAdd,modelMesh,propMesh,
+  await buildGarda({G:envGroup,camera,samples,tangents,sides,curv,signedCurv,banks,N,segLen,trackLen,W:ROAD_W,wall:p0id(currentTrack).wall,sampleAt,sideSpot,bankY,treeInst,TREE_H,TREE_ASPECT,putCells,putProps,putCrowd,rangedAdd,modelMesh,propMesh,
     low:IS_MOBILE||cfg.quality==="low",mobil:IS_MOBILE,stats:envStats,anims:cinematicAnims,camera,floodHeads,rng,bannerTex,hasModel,nap:gardaNap(),
     csomok:l=>{const c=new THREE.Color();chunkedInst(csomoForma(),csomoAnyag(),l,(t,i,m)=>{dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.rot,0);dummy.scale.set(t.w,t.h,t.w);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);m.setColorAt(i,c.setRGB(...t.c));},{shadow:false,pad:3,cell:70,name:"fucsomok"});dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);},
     hullam:waterNormalTex(),szunet:()=>_envYield(gen,"garda"),el:()=>gen===_envBuildGen});
@@ -35039,10 +35040,8 @@ const SPRAY27_TUNE = {
     alpha: 0.34, splashPool: 260, splashRate: 150, // db/s, intenzitás=1
   },
   sparks: {
-    pool: 640, grav: 17, drag: 0.35,
-    bounce: 0.35,                          // restitúció talajon
+    pool: 640,
     life: [0.25, 0.7], speed: [4, 14],     // emitSparks27 alapértékek
-    size: [0.16, 0.045],
   },
   dryRate: 0.008,                          // nedvesség száradása /s eső után
 };
@@ -35062,13 +35061,6 @@ function spray27Rate(speed, wet, distM, kind) {
     : 1 - (distM - T.lodNear) / (T.lodFar - T.lodNear) * 0.75;
   const base = kind === "mist" ? T.mistRateMax : T.dropRateMax;
   return base * (_ref10gt3Off()?ramp*ramp*(0.25+0.75*ramp):Math.pow(ramp,1.35)*(0.3+0.7*ramp)) * wet * lod; /* APEX-REF10-GT3 */
-}
-/* Szikra szín-hűlés: t=0 frissen fehér, t=1 kihűlt mélyvörös. */
-function spark27Color(t, out) {
-  const stops = [[1, 0.98, 0.92], [1, 0.82, 0.35], [1, 0.45, 0.10], [0.45, 0.08, 0.02]];
-  const x = Math.min(0.999, Math.max(0, t)) * 3, i = Math.floor(x), f = x - i;
-  for (let k = 0; k < 3; k++) out[k] = stops[i][k] + (stops[i + 1][k] - stops[i][k]) * f;
-  return out;
 }
 /* Esőcsík hossza a relatív sebességből. */
 function rain27Streak(relSpeed) {
@@ -35231,50 +35223,20 @@ const spray = {
   update(dt, scale) { sprayMist27.update(dt, scale); sprayDrop27.update(dt, scale); },
 };
 
-/* Szikra: pontok + sebesség-csík vonalak, szín-hűléssel, pattogással. */
-const sparksCore27 = new Particles27(_n27(SPRAY27_TUNE.sparks.pool), {
-  tex: spray27DropTex, additive: true, grav: SPRAY27_TUNE.sparks.grav,
-  drag: SPRAY27_TUNE.sparks.drag, grow: SPRAY27_TUNE.sparks.size,
-  alpha: 0.95, color: [1, 0.98, 0.92], colorEnd: [0.45, 0.08, 0.02],
-  bounce: SPRAY27_TUNE.sparks.bounce, floorOfs: 0.12 });
-const _sparkLinePos = new Float32Array(sparksCore27.count * 6);
-const _sparkLineCol = new Float32Array(sparksCore27.count * 6);
-const _sparkLineGeo = new THREE.BufferGeometry();
-_sparkLineGeo.setAttribute("position", new THREE.BufferAttribute(_sparkLinePos, 3));
-_sparkLineGeo.setAttribute("color", new THREE.BufferAttribute(_sparkLineCol, 3));
-const _sparkLines = new THREE.LineSegments(_sparkLineGeo, new THREE.LineBasicMaterial({
-  vertexColors: true, transparent: true, opacity: 0.85,
-  blending: THREE.AdditiveBlending, depthWrite: false }));
-_sparkLines.frustumCulled = false; _sparkLines.renderOrder = 20; scene.add(_sparkLines);
-const _sparkColTmp = [0, 0, 0];
+/* Szikra: a lib/szikra.js rajzolja (izzó csíkok, pattogással); minden régi hívás ezen a néven él tovább */
+scene.add(szikrak);
 const sparks = {
-  grav: SPRAY27_TUNE.sparks.grav, drag: SPRAY27_TUNE.sparks.drag,
-  emit(x, y, z, vx, vy, vz, life, floorY) {
-    sparksCore27.emit(x, y, z, vx, vy, vz, life, floorY);
-  },
-  update(dt, scale) {
-    sparksCore27.update(dt, scale);
-    const P = sparksCore27;
-    for (let i = 0; i < P.count; i++) {
-      const j = i * 3, o = i * 6;
-      if (P.life[i] <= 0) { _sparkLinePos[o + 1] = _sparkLinePos[o + 4] = -100; continue; }
-      const t = 1 - P.life[i] / P.maxLife[i];
-      spark27Color(t, _sparkColTmp);
-      const tail = 0.016 + 0.02 * (1 - t);    // frissen hosszabb csík
-      _sparkLinePos[o] = P.pos[j]; _sparkLinePos[o + 1] = P.pos[j + 1];
-      _sparkLinePos[o + 2] = P.pos[j + 2];
-      _sparkLinePos[o + 3] = P.pos[j] - P.vel[j] * tail;
-      _sparkLinePos[o + 4] = P.pos[j + 1] - P.vel[j + 1] * tail;
-      _sparkLinePos[o + 5] = P.pos[j + 2] - P.vel[j + 2] * tail;
-      const b = 0.9 * (1 - t * 0.75);
-      _sparkLineCol[o] = _sparkColTmp[0] * b; _sparkLineCol[o + 1] = _sparkColTmp[1] * b;
-      _sparkLineCol[o + 2] = _sparkColTmp[2] * b;
-      _sparkLineCol[o + 3] = _sparkLineCol[o + 4] = _sparkLineCol[o + 5] = 0;
-    }
-    _sparkLineGeo.attributes.position.needsUpdate = true;
-    _sparkLineGeo.attributes.color.needsUpdate = true;
-  },
+  emit(x, y, z, vx, vy, vz, life, floorY) { szikra(x, y, z, vx, vy, vz, life, floorY ?? y - 0.12); },
+  update(dt) { szikraKep(dt, camera, renderer.domElement.width, renderer.domElement.height); },
 };
+/* Fenékszikra: nagy sebességnél a bukkanókon és a völgyekben leér a fenéklemez, a rázókövön a külső oldala szikrázik. ker: rázókövön jár */
+function autoSzikra(o,tx,tz,v,s,ker,dt,ritka){
+  const g=!!gardaAll,k=THREE.MathUtils.clamp((v-(g?38:50))/25,0,1);if(!k&&!ker)return;
+  const e=Math.max(k*bukkano(s,g?.5:.3),k*THREE.MathUtils.clamp(((o._osszeny||0)-2.2)/7,0,1),ker?.7:0)*(cfg.weather==="rain"?.4:1);
+  if(e>.04)fenek(o,o.pos.x-tx*2.1,o.pos.y,o.pos.z-tz*2.1,tx,tz,v,e,dt,ker?Math.sign(o.lat):0,IS_MOBILE?ritka*.6:ritka);
+}
+/* a pálya függőleges íve mennyire nyomja össze a futóművet (m/s²) */
+function osszenyomas(o,v,dt){const a=(o._lejt-(o._lejtE??o._lejt))/Math.max(dt,1e-3)*v;o._lejtE=o._lejt;o._osszeny=(o._osszeny||0)+(THREE.MathUtils.clamp(a,-20,20)-(o._osszeny||0))*Math.min(1,dt*10);}
 
 /* Por / füst / láng: ugyanaz a mag, fade+grow-val (régi API, jobb kép). */
 const dust = Particles27.legacy(_n27(600), 0xb59a6e, 0.8, false, 0.3);
@@ -37484,8 +37446,8 @@ function stepPlayer(dt){
   if(p.offtrack&&speed>9)for(let i=0;i<2;i++)
     dust.emit(p.pos.x-fwd.x*2,p.pos.y+.3,p.pos.z-fwd.z*2,
       -p.vel.x*.2+(Math.random()-.5)*3,1+Math.random()*2,-p.vel.z*.2+(Math.random()-.5)*3,.9);
-  if(Math.abs(lat)>ROAD_W/2&&Math.abs(lat)<ROAD_W/2+Math.max(p0id(currentTrack).kerbW,.3)&&speed>26&&Math.random()<.35&&(!gardaBurk||gardaBurk.van(p.idx,lat<0?-1:1))) /* APEX-P0IDENTITY */
-    sparks.emit(p.pos.x,p.pos.y+.12,p.pos.z,(Math.random()-.5)*6,2+Math.random()*3,(Math.random()-.5)*6,.45);
+  osszenyomas(p,vf,dt);
+  autoSzikra(p,fwd.x,fwd.z,speed,sNow,Math.abs(lat)>ROAD_W/2&&Math.abs(lat)<ROAD_W/2+Math.max(p0id(currentTrack).kerbW,.3)&&speed>26&&(!gardaBurk||gardaBurk.van(p.idx,lat<0?-1:1)),dt,1); /* APEX-P0IDENTITY */
   // fékfüst blokkolásnál / erős fékezésnél
   if(input.brake>.55&&speed>17&&(Math.abs(vr)>2.2||input.brake>.92)&&Math.random()<.8)
     for(let i=0;i<2;i++)smoke.emit(p.pos.x-fwd.x*1.6+(Math.random()-.5)*1.7,p.pos.y+.3,
@@ -37788,9 +37750,8 @@ function stepAIInner(ai, dt) {
     v.blurMat.opacity=_bo;
     for(const b of v.blurDiscs)b.visible=_bo>.02;}
   ai._prevAcc = acc;
-  if (Math.abs(ai.lat) > ROAD_W / 2 && ai.speed > 26 && Math.random() < 0.3)
-    sparks.emit(ai.pos.x, ai.pos.y + 0.12, ai.pos.z,
-      (Math.random() - 0.5) * 6, 2 + Math.random() * 3, (Math.random() - 0.5) * 6, 0.45);
+  {const kt=ai.pos.distanceTo(camera.position);osszenyomas(ai,ai.speed,dt);
+    if(kt<190)autoSzikra(ai,sm.tan.x,sm.tan.z,ai.speed,ai.s,Math.abs(ai.lat)>ROAD_W/2&&ai.speed>26,dt,kt<70?.8:.45);}
   if (wet||_ref10SgWet()) { const _sd = ai.pos.distanceTo(camera.position); if (!IS_MOBILE || _sd < (_ref10gt3Off()?55:(_ref11glbOff()?75:65))) /* APEX-REF11-GLBHERO spray-kapu */ emitCarSpray27({pos:ai.pos,tan:sm.tan},dt,{speed:ai.speed,distM:_sd,wet:Math.max(spray27State.wetness,_ref10SgWet()*.55)* /* REF10-SG */(IS_MOBILE?(_ref10gt3Off()?.45:(_ref11glbOff()?.62:.70)):1)}); /* APEX-REF11-GLBHERO spray */ }
 }
 
