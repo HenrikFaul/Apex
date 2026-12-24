@@ -17,6 +17,8 @@ a szerzőtől, vagy saját/kereskedelmi licencű modell.
 | Toyota GR GT3 Concept | (feltöltésre vár) | VTX | Sketchfab / Vale Assetgarázsa | CC BY-NC-SA | 483 411 | 66 MB | pipeline kész, fájl kell |
 | Szintetikus teszt GT3 | assets/models/vehicles/test_synthetic_gt3.glb | saját generálás (scripts) | helyi | saját | ~700 | 13 KB | loader-teszt |
 | ferrari.glb (CDN teszt) | three.js examples | three.js közösség | https://threejs.org/examples/models/gltf/ferrari.glb | MIT (teszt) | — | — | csak tesztgomb |
+| Bölény (Tour de Tatras) | assets/props/uj/t_boleny_*.glb | Shivam Singh | https://sketchfab.com/3d-models/b6b2dc7eaadd4abbbc30ddb2b773bd0d | CC BY 4.0, módosítva | 4 500 | 0,7 MB | bekötve |
+| Tehén (Tour de Tatras) | assets/props/uj/t_tehen_*.glb | cloud w | https://sketchfab.com/3d-models/6bd39061bfa54659a97aa138226db29f | CC BY 4.0, módosítva | 4 500 | 0,5 MB | bekötve |
 
 ## Bekötési szabályok
 
