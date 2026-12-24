@@ -1512,6 +1512,8 @@ import {loadProps,loadWonder,keepProps,propU,propMesh,propGeo,crowdMesh,buildSta
 import {GARDA,GARDA_ROVID,gardaValaszt,SZEKTOR as GARDA_SZEKTOR} from "./lib/garda-palya.js";
 import {gardaUt,utFolt,utKapcsolo} from "./lib/garda-ut.js";
 import {rajtJel} from "./lib/garda-disz.js";
+import {DOLOMITI,DSZEKTOR,DS} from "./lib/dolomiti-palya.js";
+import {buildDolomiti,dolomitiVege,dolomitiJel,dolomitiHely,dolomitiTapadas,DOLOMITI_MODELLEK} from "./lib/dolomiti.js";
 import {loadAlakok,rajtracs,rajtracsVege,keepAlakok,alakIdo} from "./lib/alakok.js";
 import {buildGarda,gardaHely,gardaTapadas,gardaVege,keepGarda,GARDA_MODELLEK} from "./lib/garda.js";
 import {trackLook,SKIES} from "./lib/looks.js";
@@ -3214,12 +3216,16 @@ const APEX_PHYS = (() => {
     return m;
   }
 
+  /* A levegő sűrűsége a tengerszinthez képest: csak a magashegyi pálya állítja, máshol 1 */
+  let suru = 1;
+  const setSuru = v => { suru = v; };
+
   /* --- Leszorítóerő --- */
   function downFactor(spec, wing, speed, drs, dmgAero = 0) {
     const wingF = 0.82 + wing * 0.03;               // régi: .9+wing*.028 (marad közel)
     let d = 1 + spec.downforce * wingF * Math.pow(Math.min(speed / 72, 1), 2) * 0.34;
     if (drs) d = 1 + (d - 1) * 0.80;                // DRS: kevesebb leszorítás = kockázat
-    return 1 + (d - 1) * (1 - 0.35 * dmgAero);
+    return 1 + (d - 1) * (1 - 0.35 * dmgAero) * suru;
   }
 
   /* --- Oldalirányú korlát: EZ HIÁNYZOTT. Régi yawRate korlátlan volt:
@@ -3245,10 +3251,10 @@ const APEX_PHYS = (() => {
   }
   function engineAcc(spec, vf, top, gas, assist) {
     const x = clamp(Math.max(vf, 0) / top, 0, 1.05);
-    return spec.accel * gas * Math.max(0, 1 - Math.pow(x, 3)) * (assist === 0 ? 1 : 0.985);
+    return spec.accel * gas * Math.max(0, 1 - Math.pow(x, 3)) * (assist === 0 ? 1 : 0.985) * (0.35 + 0.65 * suru);
   }
   function dragAcc(spec, vf, wing, drs) {
-    const k = 0.000055 * spec.drag * (0.82 + wing * 0.03) * (drs ? 0.65 : 1);
+    const k = 0.000055 * spec.drag * (0.82 + wing * 0.03) * (drs ? 0.65 : 1) * suru;
     return -vf * Math.abs(vf) * k - vf * 0.006; // gördülés .045 -> .006
   }
   function ersAcc(spec, vf, top) {
@@ -3327,7 +3333,7 @@ const APEX_PHYS = (() => {
   }
 
   return { clamp, G, LAT_FACTOR, BRAKE_FACTOR, OPT, tempFactor, tempFactorOne,
-           wearFactor, wearRate, camberFactor, mu, downFactor, latCap, yawCapped,
+           wearFactor, wearRate, camberFactor, mu, downFactor, setSuru, latCap, yawCapped,
            topMS, engineAcc, dragAcc, ersAcc, ERS, brakeDecel, brakeHeatRate,
            brakeCoolTarget, brakeCoolRate, handDecel, DRIFT, drsAvailable,
            damageFromImpact, splitDamage, tyreTarget };
@@ -4759,7 +4765,8 @@ const skyUni={top:{value:new THREE.Color(0x2e5c92)},mid:{value:new THREE.Color(0
   uCloudCover:{value:.52},uCloudBase:.52, /* APEX-ITER-SKY2 */
   uCloudLit:{value:new THREE.Color(0xffe8cc)},uCloudShadow:{value:new THREE.Color(0x8a7a72)},
   uFogCol:{value:new THREE.Color(0xe3c096)},uSunset:{value:1},uCirrus:{value:0.38},uCirrusCol:{value:new THREE.Color(0xffd9c4)},uCloudDark:{value:0.5},uCloudQuality:{value:1},uWind:{value:new THREE.Vector2(0.006,0.0022)},
-  uPara:{value:0},uKodEg:{value:0},uPhoto:{value:null},uPhotoK:{value:0},uPhotoOff:{value:0},uPhotoTint:{value:new THREE.Color(1,1,1)}};
+  uPara:{value:0},uKodEg:{value:0},uPhoto:{value:null},uPhotoK:{value:0},uPhotoOff:{value:0},uPhotoTint:{value:new THREE.Color(1,1,1)},
+  uPhoto2:{value:null},uPhoto2K:{value:0},uPhoto2Off:{value:0},uPhoto2Tint:{value:new THREE.Color(1,1,1)}}; /* második égkép: lassú átmenet menet közben (Dolomitok) */
 const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMaterial({
   side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyUni,
   vertexShader:"varying vec3 vW;void main(){vW=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
@@ -4767,7 +4774,7 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMa
    "varying vec3 vW;",
    "uniform vec3 top,mid,bot,sunDir,sunCol,uCloudLit,uCloudShadow,uFogCol,uCirrusCol;",
    "uniform float uTime,uCloudCover,uSunset,uCirrus,uCloudDark,uCloudQuality;",
-   "uniform vec2 uWind;uniform sampler2D uPhoto;uniform float uPhotoK,uPhotoOff,uPara,uKodEg;uniform vec3 uPhotoTint;",
+   "uniform vec2 uWind;uniform sampler2D uPhoto,uPhoto2;uniform float uPhoto2K,uPhoto2Off;uniform vec3 uPhoto2Tint;uniform float uPhotoK,uPhotoOff,uPara,uKodEg;uniform vec3 uPhotoTint;",
    "float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
    "float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);",
    " return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}",
@@ -4827,6 +4834,7 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMa
    "   c=mix(c,cloudCol,dens*0.92);}",
    " if(uPhotoK>0.001&&h>-0.02){float pu=atan(vW.z,vW.x)*0.15915494+0.5+uPhotoOff;",
    "  vec3 ph=textureLod(uPhoto,vec2(fract(pu),asin(clamp(h,0.004,1.0))*0.63661977),0.0).rgb*uPhotoTint;",
+   "  if(uPhoto2K>0.001){vec3 p2=textureLod(uPhoto2,vec2(fract(atan(vW.z,vW.x)*0.15915494+0.5+uPhoto2Off),asin(clamp(h,0.004,1.0))*0.63661977),0.0).rgb*uPhoto2Tint;float e2=1.0-smoothstep(0.0,0.46,h),a2=0.5+0.5*dot(normalize(vW.xz+1e-4),normalize(sunDir.xz+1e-4));p2*=mix(vec3(0.60,0.64,0.90),mix(vec3(1.10,0.74,0.80),vec3(1.75,1.00,0.46),a2*a2),e2);p2+=dot(p2,vec3(0.33))*e2*vec3(0.42,0.10,-0.06)*(0.4+0.6*a2);{float e3=exp(-max(h,0.0)*7.5);p2=mix(p2,vec3(1.05,0.50,0.22)*(0.55+0.75*a2)*(0.55+dot(p2,vec3(0.7))),e3*0.80);}ph=mix(ph,p2,uPhoto2K);}",
    "  c=mix(c,ph+sunCol*pow(s,900.0)*2.0,uPhotoK);}",
    " float fogAmt=exp(-max(h,0.0)*mix(11.0,17.0,uPhotoK))*mix(0.42,0.26,clamp(sunset,0.0,1.0)*pow(sunSide,2.0)); /* APEX-ITER-SKY */",
    " c=mix(c,uFogCol,max(fogAmt,uKodEg*exp(-max(h,0.0)*8.0)*.92));",
@@ -5555,7 +5563,7 @@ if(!_apexLayoutOld){const _x={"apex-alpen":[{"x":0.05,"y":0.7523,"e":2},{"x":0.2
 const BUDAPEST={id:"budapest",name:"Budapest — Duna-parti esti pálya",country:"Magyarország",city:"Budapest",length_km:4.4,corners:14,type:"utcai",
   environment:"város, folyópart",time_of_day:"éjszaka",priority:1,series:"APEX Budapest",landmarks:["HENRISLABS torony","Országház","Lánchíd","kivilágított paloták"],track_width_m:13,elevation:"sík",
   control_points:[{x:.90,y:.70},{x:.905,y:.52},{x:.90,y:.34},{x:.89,y:.20},{x:.82,y:.10},{x:.69,y:.09},{x:.60,y:.17},{x:.62,y:.31},{x:.52,y:.41},{x:.36,y:.35},{x:.20,y:.40},{x:.13,y:.56},{x:.22,y:.70},{x:.38,y:.66},{x:.51,y:.73},{x:.59,y:.88},{x:.74,y:.92},{x:.86,y:.85}]};
-const ALL_TRACKS=[GARDA,GARDA_ROVID,BUDAPEST,APEX_ALPEN,NEON_CITY,DESERT_HIGHWAY].concat(TRACK_DB.tracks);
+const ALL_TRACKS=[GARDA,GARDA_ROVID,DOLOMITI,BUDAPEST,APEX_ALPEN,NEON_CITY,DESERT_HIGHWAY].concat(TRACK_DB.tracks);
 /* ===== APEX-P0IDENTITY: pálya-karakter rendszer (P0 sáv 5/5) =====
    Minden pálya saját: szélesség, kerb-típus/szélesség/profil, kifutó-anyag/
    szélesség/tint, fal-közelség (sín+kerítés+fizikai limit együtt mozog),
@@ -5570,6 +5578,7 @@ const P0ID_LEGACY={label:"",arch:"legacy",w:null,kerb:"flat",kerbW:1.3,kerbH:.03
 const P0_IDENTITY={
  "garda":{"label":"Tópart, galériák, szurdok — 19,5 km","arch":"orszagut","w":11.5,"kerb":"flat","kerbW":0.9,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":350,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.55,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Terrazza del Brivido, Forra-szurdok, citromkertek"},
  "garda-rovid":{"label":"Tópart, galériák, panorámaút — 9,8 km","arch":"orszagut","w":11.5,"kerb":"flat","kerbW":0.9,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":170,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.55,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"galériák, panorámaút, citromkertek"},
+ "dolomiti":{"label":"Hat hágó, sziklafalak, szerpentinek — 22,5 km","arch":"orszagut","w":11.5,"kerb":"flat","kerbW":0.9,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":221,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.5,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Cinque Torri, Sassolungo, Marmolada, Passo Giau"},
  "monaco":{"label":"Szűk utcai — falak között","arch":"utcai-szuk","w":10.5,"kerb":"painted","kerbW":0.7,"kerbH":0.015,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.7,"runoffTint":"b9bec6","wall":1.9,"elev":22,"f1":1,"f2":3,"grip":0.96,"offGrip":0.62,"bump":0.75,"fog":1.15,"expo":-0.02,"dens":1.1,"lm":"kikötő, alagút, Casino"},
  "singapore":{"label":"Éjszakai utcai — reflektoros","arch":"utcai-ej","w":11.5,"kerb":"flat","kerbW":0.9,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":1.0,"runoffTint":"8f9aa8","wall":2.2,"elev":3,"f1":2,"f2":3,"grip":0.97,"offGrip":0.6,"bump":0.55,"fog":0.85,"expo":0.03,"dens":1.0,"lm":"Marina Bay Sands, Flyer"},
  "las-vegas":{"label":"Gyors utcai — hosszú egyenesek","arch":"utcai-gyors","w":14.0,"kerb":"flat","kerbW":1.0,"kerbH":0.03,"kerbTint":"ffe9f2","runoff":"asphalt","runoffW":1.6,"runoffTint":"4c4f58","wall":2.6,"elev":3,"f1":1,"f2":2,"grip":1.0,"offGrip":0.66,"bump":0.35,"fog":0.8,"expo":0.02,"dens":1.05,"lm":"Sphere, Strip neon"},
@@ -25794,7 +25803,7 @@ function _ref10hnOff(){try{return /[?&]noref10hn=1/.test(location.search);}catch
 function _ref10hnNightF(){const w=(typeof cfg!=="undefined"&&cfg&&cfg.weather)||"golden";
   return w==="night"?1:w==="rain"?.85:w==="snow"?.55:.18;}
 function buildHenrisTower(gen,trackId){
-  if(_henrisOff()||currentTrack.garda)return; /* a tóparton nincs helye */
+  if(_henrisOff()||currentTrack.garda||currentTrack.dolomiti)return; /* a tóparton nincs helye */
   const mobile=(typeof IS_MOBILE!=='undefined'&&IS_MOBILE)||cfg.quality==='low';
   const place=_henrisPlacement(),targetEnv=envGroup;
   loadModels(mobile?[]:["emblema_aries"]).then(()=>{
@@ -26372,13 +26381,22 @@ let gardaFeny=1,gardaAll=null;
 const korS=s=>((s%trackLen)+trackLen)%trackLen;
 let gardaSzekt=-1;
 function gardaTick(dt){
-  if(!currentTrack.garda||!player){if(gardaAll){gardaAll=null;gardaFeny=1;gardaVege(scene);AudioSys.setTer(0);}return;}
-  const a=gardaAll=gardaHely(korS(player.progress),dt,{scene,renderer,hemi,ej:cfg.weather==="night",nap:cfg.weather==="golden",eso:cfg.weather==="rain",eg:skyUni});
+  if(currentTrack.dolomiti&&player)return dolomitiTick(dt);
+  if(!currentTrack.garda||!player){if(gardaAll){gardaAll=null;gardaFeny=1;APEX_PHYS.setSuru(1);dolomitiVege();gardaVege(scene);AudioSys.setTer(0);}return;}
+  APEX_PHYS.setSuru(1);dolomitiVege();const a=gardaAll=gardaHely(korS(player.progress),dt,{scene,renderer,hemi,ej:cfg.weather==="night",nap:cfg.weather==="golden",eso:cfg.weather==="rain",eg:skyUni});
   gardaFeny=1+.34*a.szem;AudioSys.setTer(a.vissz);alakIdo(performance.now()*.001);rajtJel(mode==="race"?3.6+raceT:3.6-countdownT,player.lap,cfg.laps,player.position);
   if(mode==="race"){let k=0;while(k<4&&a.s>=GARDA_SZEKTOR[k+1][1])k++;if(k!==gardaSzekt){gardaSzekt=k;if(a.s-GARDA_SZEKTOR[k][1]<400)toast(GARDA_SZEKTOR[k][0].toUpperCase(),2600);}}
   if(cfg.weather==="golden"){asphaltWD.target.wet=a.ned*.8;asphaltWD.target.puddle=a.ned*.7;const k=1-Math.exp(-dt*.9),t=asphaltWD.state;t.wet+=(asphaltWD.target.wet-t.wet)*k;t.puddle+=(asphaltWD.target.puddle-t.puddle)*k;}
 }
-const gardaNap=()=>{const K=SKIES.garda,h=Math.sqrt(1-K.elev*K.elev),a=trackLook(currentTrack).napAz;return{x:Math.cos(a)*h,y:K.elev,z:Math.sin(a)*h};};
+/* Dolomitok: magassági levegő, hágónként változó hőfok, olvadékvíz az úton (lib/dolomiti.js) */
+let dolSzekt=-1;
+function dolomitiTick(dt){
+  const s=korS(player.progress),a=gardaAll=dolomitiHely(s,sampleAt(s).pos.y,dt,{scene,renderer,hemi,sun,ut:player.progress,photoLoad,ej:cfg.weather==="night",nap:cfg.weather==="golden",eso:cfg.weather==="rain",eg:skyUni});
+  gardaFeny=a.feny;APEX_PHYS.setSuru(a.suru);alakIdo(performance.now()*.001);dolomitiJel(mode==="race"?3.6+raceT:3.6-countdownT);
+  if(mode==="race"){let k=0;while(k<DSZEKTOR.length-1&&s>=DSZEKTOR[k+1][1])k++;if(k!==dolSzekt){dolSzekt=k;if(s-DSZEKTOR[k][1]<400)toast(DSZEKTOR[k][0].toUpperCase(),2600);}}
+  if(cfg.weather==="golden"){asphaltWD.target.wet=a.viz*.85;asphaltWD.target.puddle=a.viz*.8;const k=1-Math.exp(-dt*2.4),t=asphaltWD.state;t.wet+=(asphaltWD.target.wet-t.wet)*k;t.puddle+=(asphaltWD.target.puddle-t.puddle)*k;}
+}
+const gardaNap=()=>{const K=SKIES[trackLook(currentTrack).sky],h=Math.sqrt(1-K.elev*K.elev),a=trackLook(currentTrack).napAz;return{x:Math.cos(a)*h,y:K.elev,z:Math.sin(a)*h};};
 /* Garda: országúti burkolat (lib/garda-ut.js) */
 utFolt(roadMat,true);utFolt(kerbMat);
 let gardaBurk=null;
@@ -26391,11 +26409,20 @@ async function gardaKornyezet(gen){
     csomok:l=>{const c=new THREE.Color();chunkedInst(csomoForma(),csomoAnyag(),l,(t,i,m)=>{dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.rot,0);dummy.scale.set(t.w,t.h,t.w);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);m.setColorAt(i,c.setRGB(...t.c));},{shadow:false,pad:3,cell:70,name:"fucsomok"});dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);},
     hullam:waterNormalTex(),szunet:()=>_envYield(gen,"garda"),el:()=>gen===_envBuildGen});
 }
+/* Dolomitok: saját domborzat, hegytömbök, hágók (lib/dolomiti.js) */
+async function dolomitiKornyezet(gen){
+  floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
+  await loadAlakok(IS_MOBILE);
+  await buildDolomiti({G:envGroup,camera,samples,tangents,sides,curv,signedCurv,banks,N,segLen,trackLen,W:ROAD_W,wall:p0id(currentTrack).wall,sampleAt,sideSpot,bankY,treeInst,TREE_H,TREE_ASPECT,putCells,putProps,putCrowd,rangedAdd,modelMesh,propMesh,
+    low:IS_MOBILE||cfg.quality==="low",mobil:IS_MOBILE,stats:envStats,anims:cinematicAnims,floodHeads,rng,bannerTex,hasModel,nap:gardaNap(),
+    csomok:l=>{const c=new THREE.Color();chunkedInst(csomoForma(),csomoAnyag(),l,(t,i,m)=>{dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.rot,0);dummy.scale.set(t.w,t.h,t.w);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);m.setColorAt(i,c.setRGB(...t.c));},{shadow:false,pad:3,cell:70,name:"fucsomok"});dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);},
+    hullam:waterNormalTex(),szunet:()=>_envYield(gen,"dolomiti"),el:()=>gen===_envBuildGen});
+}
 async function buildEnvironment(){ /* APEX-NEXT9 async */ /* REF10-START */
   const _gen=++_envBuildGen;
   perf29ResetChunks();perf29ForceShadow(); // sprint40/29
   asphaltWD.setRoadWidth(ROAD_W);
-  {const T=currentTrack.garda;camera.far=T?15500:3200;camera.updateProjectionMatrix();sky.scale.setScalar(T?5.7:1);stars.scale.setScalar(T?4:1);}
+  {const T=currentTrack.garda||currentTrack.dolomiti;camera.far=T?15500:3200;camera.updateProjectionMatrix();sky.scale.setScalar(T?5.7:1);stars.scale.setScalar(T?4:1);}
   cinematicAnims.length=0;
   _bannerCache={};const _oldEnv=envGroup;scene.remove(envGroup);disposeEnvGroupP0(_oldEnv);
   envGroup=new THREE.Group();scene.add(envGroup);
@@ -26407,14 +26434,14 @@ async function buildEnvironment(){ /* APEX-NEXT9 async */ /* REF10-START */
   let standPlan=[];const clearZones=[]; // kemping/épület zónák, ahová fa nem kerül
   envStats={track:def.id,kind:kind};window.__apexEnvStats=envStats;
   if(look().wonder)await loadWonder();
-  await(def.garda?loadModelsLazan(GARDA_MODELLEK):loadModels(trackModels()));osz.value=look().autumn||0;
+  await(def.garda?loadModelsLazan(GARDA_MODELLEK):def.dolomiti?loadModelsLazan(DOLOMITI_MODELLEK):loadModels(trackModels()));osz.value=look().autumn||0;
   if(_gen!==_envBuildGen)return;
   p0bldReset(def.id);apexIntUni.uNeon.value=look().neon;apexIntUni.uCity.value=look().street?1:.25; /* APEX-P0BLD */
   kozelFak=[];propCulling();planSea();planDuna();{const L=look();kerbA.value.set(L.kerb[0]);kerbB.value.set(L.kerb[1]);}
   buildHenrisTower(_gen,def.id); /* APEX-HENRIS-TOWER streaming csak pályával */
 /* tri4x/03: keresztprofilok — útkorona +3,5 cm középen (a tükör-réteg
    ugyanezt kapja, különben átütne), lekerekített kerb, enyhe runoff-tál. */
-gardaBurk=def.garda?gardaUt({N,segLen,trackLen,curv,signedCurv,tangents,W:ROAD_W,nap:gardaNap()}):null;utKapcsolo([roadMat,kerbMat],!!gardaBurk);skidMat.opacity=gardaBurk?.42:1;
+gardaBurk=def.garda||def.dolomiti?gardaUt({N,segLen,trackLen,curv,signedCurv,tangents,W:ROAD_W,nap:gardaNap(),sajat:def.dolomiti?()=>[0,1,0]:null}):null;utKapcsolo([roadMat,kerbMat],!!gardaBurk);skidMat.opacity=gardaBurk?.42:1;
 ribbon(0,ROAD_W,0,roadMat,11,{profile:[0,.035,0],keepSub:true,ut:gardaBurk&&gardaBurk.ut}); /* APEX-P0NEXT2-ENVSG */
 {const sk=ribbon(0,ROAD_W*.96,.008,skidMat,70,{profile:[0,.035,0],keepSub:true});sk.renderOrder=1;sk.receiveShadow=false;}
 reflMesh=ribbon(0,ROAD_W+3.2,.018,reflMat,11,{profile:[0,.035,0],keepSub:true}); /* APEX-P0NEXT2-ENVSG */reflMesh.receiveShadow=false;reflMesh.renderOrder=2;
@@ -26457,6 +26484,7 @@ flatQuad(-1.1,1.1,-ROAD_W/2,ROAD_W/2,.02,new THREE.MeshStandardMaterial({map:che
  for(let i=0;i<10;i++){const ss=-120+i*26;
    flatQuad(ss,ss+.35,ROAD_W/2+Math.min(2.6,p0id(def).wall-.2),ROAD_W/2+Math.min(5.6,p0id(def).wall+2.6),.016,pitBoxMat);}} /* APEX-P0IDENTITY */
 if(def.garda){await gardaKornyezet(_gen);return;}
+if(def.dolomiti){await dolomitiKornyezet(_gen);return;}
 /* Kemping/sátrak + lakóautók (természeti pályák), Neon City dekor */
 {
   const rd=rng(trackSeed(currentTrack.id)^0x51ab);
@@ -29289,6 +29317,7 @@ let korAlap=false;
 async function selectTrack(id,keepWeather){ /* APEX-NEXT9 */
   const def=ALL_TRACKS.find(t=>t.id===id)||APEX_ALPEN;
   buildTrackGeometry(def);
+  for(const a of[player,...ais])if(a&&a.idx>=samples.length)a.idx=0; /* hosszabb pályáról rövidebbre váltva a régi útpont már nem létezik */
   /* a 19,5 km-es Gardán egy kör az alap, a többi pályán három */
   {const l=$("sel-laps"),h=def.length_km>12,k=h?"1":"3";if(l&&h!==korAlap){korAlap=h;l.value=k;cfg.laps=+k;}}
   if(!keepWeather){
@@ -34212,7 +34241,7 @@ function apexNatural(P, weather) {
     o.env = Object.assign({}, o.env, { zenith: _C(0x3f7cc4), horizon: _C(0xcfe0ec), ground: _C(0x54534c), sunGlow: 1.6, horizonGlow: .3 });
   } else if (key === "night") { const f = Math.min(1, trackLook(currentTrack).flood / 30); o.sunI *= trackLook(currentTrack).street ? .62 : 1.25 + f * .8; o.hemiI *= 1.35 + f * 1.3; o.env = Object.assign({}, o.env, { zenith: _C(0x0a1420), horizon: _C(0x2a4256), ground: _C(0x15191d), lobes: o.env.lobes.map((l, i) => Object.assign({}, l, { col: _C(i % 2 ? 0x9fdcd8 : 0xffe9cc), i: Math.min(l.i, 4) })) }); }
   else if (key === "rain") o.env = Object.assign({}, o.env, { zenith: _C(0x2a3b4c), horizon: _C(0x7990a4), ground: _C(0x23282b) });
-  if (key === "rain" && currentTrack.garda) { o.fogCol = _C(0x59656e); o.fogDensity = .00034; } /* a kilométeres tájon ritkább, az éghez illő eső-köd: a hegyek nem világító foltok */
+  if (key === "rain" && (currentTrack.garda || currentTrack.dolomiti)) { o.fogCol = _C(0x59656e); o.fogDensity = .00034; } /* a kilométeres tájon ritkább, az éghez illő eső-köd: a hegyek nem világító foltok */
   return o;
 }
 
@@ -35986,7 +36015,7 @@ function stepAIInner(ai, dt) {
   const wetF = wet ? (ai.compound === "inter" ? .93 : .70) : 1;
   let mu = spec.grip * wetF * 1.02 *
            (AI_TUNE.gripCal + (pace - 0.945) * 0.85);
-  mu = clamp(mu * p0id(currentTrack).grip * (currentTrack.garda ? gardaTapadas(korS(ai.progress)) : 1), spec.grip * 0.62, spec.grip * 1.25); /* APEX-P0IDENTITY */
+  mu = clamp(mu * p0id(currentTrack).grip * (currentTrack.garda ? gardaTapadas(korS(ai.progress)) : currentTrack.dolomiti ? dolomitiTapadas(korS(ai.progress)) : 1), spec.grip * 0.62, spec.grip * 1.25); /* APEX-P0IDENTITY */
   let vTop = spec.top / 3.6 * ai.skill * cfg.ai * 0.994;
 
   // gumiszalag: folytonos, csak végsebességre (régen ±170 m-nél 3,8%-os
@@ -36016,7 +36045,7 @@ function stepAIInner(ai, dt) {
     const bankF = 1 + Math.abs(Math.tan((P0PERF?bankAt(ai.s + d)
       :sampleAt(ai.s + d).bank) || 0)) * 0.55; /* APEX-P0PERF */
     const A = mu * 9.81 * 1.02 * bankF;
-    const kDown = spec.downforce * (0.82 + 6 * 0.03) * 0.34 / (72 * 72);
+    const kDown = spec.downforce * (0.82 + 6 * 0.03) * 0.34 / (72 * 72) * (gardaAll && gardaAll.suru || 1);
     const vCorner = Math.sqrt(A / Math.max(cv - A * kDown, cv * 0.35));
     const vBrake = Math.sqrt(vCorner * vCorner + 2 * spec.brake * 0.80 * d);
     if (vBrake < vAllow) vAllow = vBrake;
@@ -39217,7 +39246,7 @@ function moveCrew(){if(!crew.visible)return;
 /* Garda: szerelők az autóknál, zászlós pályabírók a rács mellett (lib/alakok.js). A visszaszámlálás alatt leszaladnak a pályáról; ha elhagytuk őket, eltűnnek. */
 let racs=null;
 function racsVege(){if(racs){rajtracsVege(racs);racs=null;}}
-function placeRacs(){racsVege();if(!currentTrack.garda||!player)return;
+function placeRacs(){racsVege();if(!(currentTrack.garda||currentTrack.dolomiti)||!player)return;
   const s0=player.progress,m=ais.filter(a=>a.progress>s0).sort((a,b)=>a.progress-b.progress);
   racs=rajtracs({autok:[{s:s0,lat:gridPose(9).lat},...m.map(a=>({s:a.progress,lat:a.lat,szin:a.color}))],W:ROAD_W,mobil:IS_MOBILE,low:cfg.quality==="low",
     hely:(s,l)=>{const q=sampleAt(s);return{x:q.pos.x+q.side.x*l,y:q.pos.y+bankY(q.idx,l),z:q.pos.z+q.side.z*l,tx:q.tan.x,tz:q.tan.z};}});
