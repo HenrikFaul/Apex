@@ -12,18 +12,19 @@
 - A pályaleírás `nyilt:true`, `rajt` és `cel` (méter) mezőivel a pálya nem záródik körbe: egy menet van, a célvonal után kifutó, a két végén megáll az autó és a mezőny. A zárt pályák számítása változatlan.
 - Új pálya még nincs benne; ez a tátrai pálya előkészítése.
 
-## 2026-12-24 — Kármentés 21: kormányirány, éles pilótafülke, ép festés minden autón
-- **Kormány:** a pilótafülkében a kormány és a kerekek arra fordulnak, amerre a játékos kormányoz (eddig fordítva).
-- **Felbontás:** minden nézet ugyanazzal a felbontással indul. Lassú gépen előbb a látványelemek és a tükör frissítése esnek vissza, a kép csak utána és kevéssé; ha a gép bírja, visszajön a teljes minőség.
-- **Autók festése:** a minta a karosszéria simított alakját követi, ezért a tagolt autókon sem esik szilánkokra; a kos, a rajtszám és a HENRISLABS felirat minden autónál a saját ajtajához és sárvédőjéhez igazodik, ahol pedig nem férne el, lemarad (`lib/livery.js`).
-- **McLaren 720S:** a kereket eltakaró fekete hengerek eltűntek; az Audi láthatatlan segédvonalai sem terhelik a gépet.
-- **Garázs:** élesebb kirajzolás, gyenge gépen magától visszavesz.
 ## 2026-12-24 — Új pálya: Grand Prix Helvetia
 - **25,6 km Grindelwaldtól Luzernig:** Eiger, Lauterbrunnen, Iseltwald, Brünig, Lungern, Bürgenstock, Hergiswil, Museggmauer, Seebrücke, Kapellbrücke. A rajt Grindelwaldban van, a cél a luzerni rakparton.
 - **Blenderben készült hegyek és épületek:** 16 hegytömb, faházak, óvárosi házak, tóparti kastély, várfal, fedett fahíd víztoronnyal, templomok, szállók, gőzhajó.
 - **Négy gleccsertó és a Staubbach-vízesés:** a vízesés permete vizes foltot hagy az úton, ott csúszósabb.
 - **Napszakváltás egy körön belül:** délelőtti rajt, délutáni tavak, naplemente Hergiswilnél, alkonyi befutó kivilágított várossal.
 - Más pályán nincs változás. Részletek: `docs/HELVETIA.md`.
+
+## 2026-12-24 — Kármentés 21: kormányirány, éles pilótafülke, ép festés minden autón
+- **Kormány:** a pilótafülkében a kormány és a kerekek arra fordulnak, amerre a játékos kormányoz (eddig fordítva).
+- **Felbontás:** minden nézet ugyanazzal a felbontással indul. Lassú gépen előbb a látványelemek és a tükör frissítése esnek vissza, a kép csak utána és kevéssé; ha a gép bírja, visszajön a teljes minőség.
+- **Autók festése:** a minta a karosszéria simított alakját követi, ezért a tagolt autókon sem esik szilánkokra; a kos, a rajtszám és a HENRISLABS felirat minden autónál a saját ajtajához és sárvédőjéhez igazodik, ahol pedig nem férne el, lemarad (`lib/livery.js`).
+- **McLaren 720S:** a kereket eltakaró fekete hengerek eltűntek; az Audi láthatatlan segédvonalai sem terhelik a gépet.
+- **Garázs:** élesebb kirajzolás, gyenge gépen magától visszavesz.
 
 ## 2026-12-24 — Kármentés 20: új kezelőfelület, műhely, autófejlesztés, bevételi terv
 - **Új menü:** Blenderben épített műhely a háttérben, benne a saját, forgatható autóddal; Verseny, Garázs, Műhely, Bolt, Pilóta (`lib/felulet.js`, `lib/studio.js`).
