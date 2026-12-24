@@ -1854,6 +1854,8 @@ import {haromTorony,csovaMat} from "./lib/latvany.js";
 import {SAJAT,sajatElo,mezonyFestes,mezonyKepek,csapatSzin} from "./lib/mezony.js";
 import {buildDuna,keepDuna} from "./lib/duna.js";
 import {loadModels,modelMesh,modelLod,keepModels,osz} from "./lib/modell.js";
+import {tavoliAuto,keepTavoli,tavoliAllapot} from "./lib/tavoliauto.js";
+window.__tavoli=tavoliAllapot;
 import {wallMaterial,fireworks,lasers,keepShow} from "./lib/show.js";
 import {farokCsik,farokFrissit,keepFeny,DISZFENY,egFrissit} from "./lib/feny.js";
 import {kerekResz,kerekFrissit} from "./lib/kerek.js";
@@ -22616,8 +22618,8 @@ function _n11MergedFx(nm,cls,ms){
   return ms.every(m=>m&&(m.transparent||
     (m.emissiveIntensity||0)>0||
     /glass|headlamp|headlight|lens|drl/i.test(m.name||"")));}
-function _n11ImpEnter(){return _n11Part("impostor")?26:36;} /* NEXT11b */
-function _n11ImpExit(){return _n11Part("impostor")?22:30;} /* NEXT11b */
+function _n11ImpEnter(){return _n11Part("impostor")?34:42;} /* NEXT11b */
+function _n11ImpExit(){return _n11Part("impostor")?29:36;} /* NEXT11b */
 /* cityBuildings: mobil/low egyanyagú chunk (1 draw a 2 helyett). */
 function _n11BldgMats(arr){
   return (_n11Part("bldg")&&Array.isArray(arr)&&arr.length>1)?arr[0]:arr;}
@@ -22978,7 +22980,7 @@ function _apexAiDetailTier(v,L,dist,rank,mobCar){
     ((typeof _envDrawMob==="function"&&_envDrawMob())?(_next9Part("car")&&rank>=2?40:90):140)); /* APEX-NEXT9+P0NEXT AI far */
   const key=tier+"/"+(far?1:0);
   if(L._detailV2Root===root&&L._detailV2Key===key)return;
-  const c=_apexAiDetailClassify(v,root,root===L.lodGroup);
+  const c=_apexAiDetailClassify(v,root,root===L.lodGroup);L._detailV2C=c.entries;
   let h1=0,h2=0,hf=0;
   for(const e of c.entries){
     const hide=(e.tier===1&&tier>=1)||(e.tier===2&&tier>=2)||(e.far&&far);
@@ -22996,58 +22998,15 @@ function _apexAiDetailTier(v,L,dist,rank,mobCar){
     st.hiddenFar+=AL._detailV2Hidden[2];
   }
 }
-/* --- AI impostor: 4 draw (body/cabin/wing/contact), ~24 tri --- */
+/* --- Távoli ellenfél: az autó saját, egyszerűsített alakja (lib/tavoliauto.js) + kontaktárnyék = 2 rajzolás --- */
 let _lod2ContactMat = null;
 function apexLod2MakeAIImpostor(v) {
-  let col = 0x9aa2ac, best = -1;
-  v._lod.lodGroup.traverse(o => {
-    if (!o.isMesh || /wheel|tire|tyre/i.test(o.name || "")) return;
-    const ms = Array.isArray(o.material) ? o.material : [o.material];
-    const t = apexLod2TriCount(o);
-    for (const m of ms) if (m && m.color && t > best) { best = t; col = m.color.getHex(); }
-  });
-  const g = new THREE.Group(); g.name = "ai-lod2-impostor"; g.visible = false;
-  /* APEX-NEXT11-SGDRAW: impostor dobozok 1 meshben (vertex-color),
-     mobil/low; hiba esetén az eredeti 3 mesh. Kill: ?nonext11sg=impostor */
-  let _n11ImpDone=false;
-  if(_n11Part("impostor")&&typeof mergeGeometries==="function"){
-    try{
-      const _parts=[[1.9,.55,4.6,0,.45,0,col],
-        [1.1,.45,2.0,0,.92,.2,0x10151c],
-        [1.8,.08,.5,0,.95,2.2,0x14181f]];
-      const _geos=_parts.map(p=>{
-        let geo=new THREE.BoxGeometry(p[0],p[1],p[2]);
-        if(geo.index)geo=geo.toNonIndexed();
-        geo.groups=[];
-        for(const a of Object.keys(geo.attributes))
-          if(a!=="position"&&a!=="normal")geo.deleteAttribute(a);
-        geo.translate(p[3],p[4],p[5]);
-        const cnt=geo.attributes.position.count;
-        const c=new THREE.Color(p[6]);
-        const colArr=new Float32Array(cnt*3);
-        for(let i=0;i<cnt;i++){colArr[i*3]=c.r;colArr[i*3+1]=c.g;
-          colArr[i*3+2]=c.b;}
-        geo.setAttribute("color",new THREE.BufferAttribute(colArr,3));
-        return geo;});
-      const _merged=mergeGeometries(_geos,false);
-      if(_merged){
-        const body=new THREE.Mesh(_merged,
-          new THREE.MeshStandardMaterial({vertexColors:true,
-            roughness:.5,metalness:.3}));
-        body.name="ai-impostor-merged";g.add(body);
-        __apexNext11Sg.impostorMerged++;
-        _n11ImpDone=true;}
-    }catch(e){_n11ImpDone=false;}}
-  if(!_n11ImpDone){
-    const body = new THREE.Mesh(new THREE.BoxGeometry(1.9, .55, 4.6),
-      new THREE.MeshStandardMaterial({color: col, roughness: .55, metalness: .25}));
-    body.position.y = .45; g.add(body);
-    const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.1, .45, 2.0),
-      new THREE.MeshStandardMaterial({color: 0x10151c, roughness: .3, metalness: .4}));
-    cabin.position.set(0, .92, .2); g.add(cabin);
-    const wing = new THREE.Mesh(new THREE.BoxGeometry(1.8, .08, .5),
-      new THREE.MeshStandardMaterial({color: 0x14181f, roughness: .6}));
-    wing.position.set(0, .95, 2.2); g.add(wing);}
+  const L=v._lod,ki=[];
+  for(const e of(L._detailV2Root===L.lodGroup&&L._detailV2C||[]))if(e.o.visible!==e.orig){ki.push(e.o);e.o.visible=e.orig;}
+  const vis=L.lodGroup.visible;L.lodGroup.visible=true;const auto=tavoliAuto(L.lodGroup,v.group);L.lodGroup.visible=vis;for(const o of ki)o.visible=false;
+  if(!auto)return null; // nincs miből: marad a részletes autó
+  const g = new THREE.Group(); g.name = "ai-lod2-impostor"; g.visible = false; g.add(auto);
+  __apexNext11Sg.impostorMerged++;
   if (!_lod2ContactMat) _lod2ContactMat = new THREE.MeshBasicMaterial(
     {color: 0x000000, transparent: true, opacity: .38, depthWrite: false});
   const contact = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 5.4), _lod2ContactMat);
@@ -23098,7 +23057,7 @@ function apexLod2UpdateAI() {
              : was ? dist > (_imp85 ? (_apexCarDrawMob()?_n11ImpExit():72) : _ed ? 110 : APEX_LOD2.aiImpostorExit) /* APEX-NEXT11-SGDRAW */
                    : dist > (_imp85 ? (_apexCarDrawMob()?_n11ImpEnter():85) : _ed ? 125 : APEX_LOD2.aiImpostorEnter); /* APEX-NEXT11-SGDRAW */
     if (on && !L._lod2Group) L._lod2Group = apexLod2MakeAIImpostor(v);
-    if (on !== was) {
+    if (on !== was && (L._lod2Group || !on)) {
       L._lod2On = on;
       if (L._lod2Group) L._lod2Group.visible = on;
       L.lodGroup.visible = on ? false : !L.isHigh;
@@ -26754,7 +26713,7 @@ function _heapKeepGlobals(keepGeo,keepMat,keepTex){
     ()=>concreteMat,()=>darkMetalMat,()=>lightWallMat,()=>reflMat,
     ()=>_roofMat,()=>_trimMat,()=>_finMat,()=>_apexCityMat,()=>_lod2ContactMat,
     ()=>treeMats[0],()=>treeMats[1],()=>_stoneMat,()=>skidMat,()=>paintMat];
-  keepProps(keepGeo,keepMat,keepTex);keepStreet(keepGeo,keepMat,keepTex);keepShow(keepMat);keepFeny(keepGeo,keepMat);keepVetites(keepMat,keepTex);keepNappal(keepGeo,keepMat,keepTex);keepDuna(keepMat,keepTex);keepModels(keepGeo,keepMat,keepTex);[...teamTextures,...mezonyKepek()].forEach(t=>keepTex.add(t));keepTeam(keepMat);for(const k in groundMaps)keepTex.add(groundMaps[k]);
+  keepTavoli(keepGeo,keepMat);keepProps(keepGeo,keepMat,keepTex);keepStreet(keepGeo,keepMat,keepTex);keepShow(keepMat);keepFeny(keepGeo,keepMat);keepVetites(keepMat,keepTex);keepNappal(keepGeo,keepMat,keepTex);keepDuna(keepMat,keepTex);keepModels(keepGeo,keepMat,keepTex);[...teamTextures,...mezonyKepek()].forEach(t=>keepTex.add(t));keepTeam(keepMat);for(const k in groundMaps)keepTex.add(groundMaps[k]);
   for(const f of mats){const m=_heapTry(f);
     if(m&&m.isMaterial){keepMat.add(m);_heapTexOfMat(m,keepTex);}}
   const texs=[()=>steelTex,()=>treeAtlas,()=>rockTex,...Object.values(ridgeTex).map(t=>()=>t),()=>_apexRoomAtlas,()=>leafTex,
