@@ -36,3 +36,9 @@ A domborzat, az erdő és a fények a Dolomitok függvényeit használják. Az o
 
 ## Újragyártás
 `helvetia_utvonal.py` → `helvetia_palya_ki.py` → `helvetia_terep.py` → `helvetia_hegyek.py` és `helvetia_modellek.py`, mindegyik a munkamappával mint első paraméterrel (a modelleknél a kimeneti mappával).
+
+## Svájci arculat (2. kör)
+- `lib/helvetia-elet.js`: hegyi vasút (`VONAL` tábla), siklóernyősök, virágok, kürtösök, túratáblák, platánsor.
+- `scripts/props/helvetia_fak.py` → `h_lomb.bin`, `h-lomb-ag.webp`, `h-lomb-fa.webp`; a fák arányát a `T.lomb(x,z)` adja, e nélkül az erdő a Dolomitoké marad.
+- `DU.uSv` (a `fenyvaltas` `sv` értéke): svájci kőzet, hó és kaszáló; 0 = dolomit.
+- `helvetia_modellek.py`: `villa_bern`, `vonat_m`, `vonat_k`, `kurtos`.
