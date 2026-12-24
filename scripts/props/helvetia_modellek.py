@@ -228,17 +228,23 @@ def allomas(): # libegőállomás Grindelwaldban
     q=d.irat;d.irat=lambda tx,*a,**k:q("EIGERBAHN",*a,**k);d.allomas();d.irat=q
 TAV=dict(villa_chalet_a=(14,12,9.35,3.3,2.2),villa_chalet_b=(10.5,10,6.35,2.7,2.0),villa_chalet_c=(19,14,12.35,4.4,2.4),villa_belle=(32,17,17.5,4.9,.5,8.5),villa_ovaros_a=(9,12,15.65,4.4,.75),villa_ovaros_b=(8,12,15.65,4.8,.4),villa_ovaros_c=(10.5,12,12.6,4.6,.75))
 g.tavtest=lambda n:d.nagyol(TAV[n])(n)
-g.KETREC.update(villa_belle=2.4,villa_chalet_a=2.2,villa_chalet_b=2.2,villa_chalet_c=2.2)
+g.KETREC.update(villa_belle=2.4,villa_ovaros_b=2.2,villa_chalet_a=2.2,villa_chalet_b=2.2,villa_chalet_c=2.2)
 MERET=dict(allomas=1024,villa_chalet_a=1536,villa_chalet_b=1536,villa_chalet_c=2048,villa_belle=2048,villa_ovaros_a=1536,villa_ovaros_b=1536,villa_ovaros_c=1536,mtorony=1024,zyt=1536,mfal=1024,kkl=1536,kapell=1536,wasserturm=1536,jezsuita=2048,templom_l=1536,seeburg=2048,gozos=1536,kapu=2048,kapu_s=2048)
 g.MERET.update(MERET)
 if __name__=="__main__":
     ki=sys.argv[1]
     alap=g.tavoli
-    def tavoli(nev,forras,ki,S=512): # a távoli változat textúrájába a kivilágított kirakat is belesül
-        for m in forras.data.materials:
-            b=next((q for q in m.node_tree.nodes if q.type=="BSDF_PRINCIPLED"),None) if m.name.startswith("led_meleg") else None
-            if b:b.inputs["Emission Color"].default_value=(1.,.60,.24,1);b.inputs["Emission Strength"].default_value=.75
-        alap(nev,forras,ki,S)
+    def tavoli(nev,forras,ki,S=512): # a kivilágított kirakat külön test: a távoli változat sütéséhez másolatban hozzáfűzzük
+        l=[forras]+[o for o in bpy.context.scene.objects if o.type=="MESH" and o.data.materials and o.data.materials[0].name.startswith("led_meleg")];u=[]
+        for o in l:q=o.copy();q.data=o.data.copy();bpy.context.scene.collection.objects.link(q);o.hide_render=True;u.append(q)
+        for m in u[1:]:
+            b=next(q for q in m.data.materials[0].node_tree.nodes if q.type=="BSDF_PRINCIPLED");b.inputs["Emission Color"].default_value=(1.,.60,.24,1);b.inputs["Emission Strength"].default_value=.75
+        bpy.ops.object.select_all(action="DESELECT")
+        for q in u:q.select_set(True)
+        bpy.context.view_layer.objects.active=u[0]
+        if len(u)>1:bpy.ops.object.join()
+        alap(nev,u[0],ki,S);bpy.data.objects.remove(u[0])
+        for o in l:o.hide_render=False
     g.tavoli=tavoli
     for n in sys.argv[2:] or list(MERET):
         if os.environ.get("GYORS"):g.MERET[n]=MERET[n]//2
