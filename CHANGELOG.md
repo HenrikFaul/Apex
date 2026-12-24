@@ -7,6 +7,13 @@
 - **Napszakváltás egy körön belül:** délelőtti rajt, délutáni tavak, naplemente Hergiswilnél, alkonyi befutó kivilágított várossal.
 - Más pályán nincs változás. Részletek: `docs/HELVETIA.md`.
 
+## 2026-12-24 — Kármentés 21: kormányirány, éles pilótafülke, ép festés minden autón
+- **Kormány:** a pilótafülkében a kormány és a kerekek arra fordulnak, amerre a játékos kormányoz (eddig fordítva).
+- **Felbontás:** minden nézet ugyanazzal a felbontással indul. Lassú gépen előbb a látványelemek és a tükör frissítése esnek vissza, a kép csak utána és kevéssé; ha a gép bírja, visszajön a teljes minőség.
+- **Autók festése:** a minta a karosszéria simított alakját követi, ezért a tagolt autókon sem esik szilánkokra; a kos, a rajtszám és a HENRISLABS felirat minden autónál a saját ajtajához és sárvédőjéhez igazodik, ahol pedig nem férne el, lemarad (`lib/livery.js`).
+- **McLaren 720S:** a kereket eltakaró fekete hengerek eltűntek; az Audi láthatatlan segédvonalai sem terhelik a gépet.
+- **Garázs:** élesebb kirajzolás, gyenge gépen magától visszavesz.
+
 ## 2026-12-24 — Kármentés 20: új kezelőfelület, műhely, autófejlesztés, bevételi terv
 - **Új menü:** Blenderben épített műhely a háttérben, benne a saját, forgatható autóddal; Verseny, Garázs, Műhely, Bolt, Pilóta (`lib/felulet.js`, `lib/studio.js`).
 - **Autófejlesztés:** nyolc alkatrész, egyenként négy szint; a hatásuk a köridőben is mérhető, mellette ingyenes beállítás.

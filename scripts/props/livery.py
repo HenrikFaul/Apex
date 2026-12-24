@@ -31,7 +31,7 @@ def side(flip):
     net(im,(150,140,1900,400),46);ram(im,672,158,425)   # az ajtó látható része kb. x 720-1370, y 170-445
     if flip:im=im.transpose(Image.FLIP_LEFT_RIGHT)
     X=(lambda x:2048-x) if flip else (lambda x:x)
-    text(im,X(1232),290,'27',150,WH,'mm');text(im,X(438),185,'HENRISLABS',44,NEV,'mm');text(im,X(400),250,'APEX',56,WH,'mm')
+    text(im,X(1232),290,'27',150,WH,'mm');text(im,X(438),185,'HENRISLABS',44,NEV,'mm')
     return im
 def top(): # x: hátulról előre, y: bal -> jobb
     im=base(2048,768);d=ImageDraw.Draw(im)

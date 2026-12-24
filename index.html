@@ -1533,7 +1533,7 @@ window.__tavoli=tavoliAllapot;
 import {wallMaterial,fireworks,lasers,keepShow} from "./lib/show.js";
 import {farokCsik,farokFrissit,keepFeny,DISZFENY,egFrissit} from "./lib/feny.js";
 import {kerekResz,kerekFrissit} from "./lib/kerek.js";
-import {formaTisztit,formaE,formaVeg} from "./lib/forma.js";
+import {segedKi,formaTisztit,formaE,formaVeg} from "./lib/forma.js";
 import {zartTisztit,jelLe} from "./lib/zart.js";
 import {vetit,izzoGyuru,ledHid,keepVetites} from "./lib/vetites.js";
 import {esofal,esoKep} from "./lib/eso.js";
@@ -3764,7 +3764,7 @@ const AA_POLICY={ /* P0 2026-12-19: biztonsagos alapertelmezes, fekete kepernyo/
   high:  {prCap:1.75,ssFloor:1.25, msaa:4, maxPixels:4665600, shadow:2048, bloom:true},
   auto:  {prCap:1.25,ssFloor:1.0,  msaa:2, maxPixels:2073600, shadow:1024, bloom:true},
   medium:{prCap:1.25,ssFloor:1.0,  msaa:2, maxPixels:2073600, shadow:1024, bloom:true},
-  low:   {prCap:1.0, ssFloor:1.0,  msaa:0, maxPixels:IS_MOBILE?921600:2073600, shadow:IS_MOBILE?512:2048, bloom:!IS_MOBILE},
+  low:   {prCap:1.25,ssFloor:1.0,  msaa:0, maxPixels:IS_MOBILE?921600:2073600, shadow:IS_MOBILE?512:2048, bloom:!IS_MOBILE},
 };
 const FPS_GUARD={windowSec:2,downFps:50,hardFps:32,upFps:57,upWindows:3,
   upMinPredicted:52,prStep:0.85,prFloor:0.6,featureStages:3};
@@ -3892,8 +3892,8 @@ window.__apexCockpitP0={enabled:!_CKP0_OFF,eye:_CK_EYE,clippedMats:0,overlay:fal
 let composer=null,bloomPass=null,fxaaPass=null,speedPass=null,ssaoPass=null,guardSpeedOff=false,guardSsaoOff=false;
 let baseExposure=1.38,exposureSm=1.38; // competitor2/05: szem-adaptáció + nap-glare
 let currentPR=1,fpsStep=0,fpsGoodWindows=0,guardBloomOff=false;
-let _thermalStage=0,_thermalT=0,_mobileDegrade=0,_mobileGoodWin=0,_soakT=0;
-const _DEGRADE_PR=[1,.85,.72,.6,.5],_DEGRADE_FPS=[30,28,25,22,20];
+let _thermalStage=0,_thermalT=0,_thermalJo=0,_thermalVissza=0,_mobileDegrade=0,_mobileGoodWin=0,_soakT=0;
+const _DEGRADE_PR=[1,.92,.84,.76,.68],_DEGRADE_FPS=[30,28,25,22,20];
 window.__apexThermal={get stage(){return _thermalStage;},get degrade(){return _mobileDegrade;}};
 /* FXAA (luma-alapú, Timothy Lottes algoritmusa nyomán): a lib-ben nincs
    SMAA/FXAA shaderfájl, ezért beágyazott shader + meglévő ShaderPass.
@@ -4638,14 +4638,14 @@ function applyQuality(){
     sm=policy.shadow>>(gs.shadowHalved?1:0);
     bloomOn=policy.bloom&&!gs.bloomOff;
   }
-  if(IS_MOBILE){pr=Math.min(pr,1)*_DEGRADE_PR[Math.min(_mobileDegrade,4)];msaa=0;sm=Math.min(sm,_mobileDegrade>=2?256:512);bloomOn=false;reflDisabled=true;cinematicLow=true;
-    PERF29.shadowEvery.low=_mobileDegrade>=3?6:_mobileDegrade>=1?4:3;} /* P0 mobil DPR≤1,0 indulás, degradáció perzisztens */
-  else if(_thermalStage>0){pr=Math.max(.6,pr*Math.pow(.8,_thermalStage));} /* hővédelem resize után sem áll vissza */
+  if(IS_MOBILE){pr=Math.min(dpr,1.25,Math.sqrt(1200000/Math.max(1,innerWidth*innerHeight)))*_DEGRADE_PR[Math.min(_mobileDegrade,4)];msaa=0;sm=Math.min(sm,_mobileDegrade>=2?256:512);bloomOn=false;reflDisabled=true;cinematicLow=true;
+    PERF29.shadowEvery.low=_mobileDegrade>=3?6:_mobileDegrade>=1?4:3;} /* mobil: 1,25-ös indulás minden nézetben, lassulásnál kis lépések */
+  else if(_thermalStage>0){bloomOn=false;reflDisabled=true;cinematicLow=true;pr*=[1,1,.92,.85][_thermalStage];} /* lassú gépen előbb a látványelemek esnek ki, a felbontás csak utána és kevéssé */
   msaa=0; /* composer MSAA tiltva: bloom+MSAA fekete jelenet (diag10), lasd setupComposer */
   currentPR=pr;
   if(document.body)document.body.classList.toggle("lowq",
     P0PERF&&(IS_MOBILE||q==="low")); /* APEX-P0PERF: HUD blur ki */
-  const _sizeChanged=!P0PERF||window.__apexAqW!==innerWidth
+  const _sizeChanged=!P0PERF||Math.abs(renderer.getPixelRatio()-pr)>1e-6||window.__apexAqW!==innerWidth
     ||window.__apexAqH!==innerHeight||window.__apexAqPR!==pr;
   if(_sizeChanged){window.__apexAqW=innerWidth;window.__apexAqH=innerHeight;
     window.__apexAqPR=pr;
@@ -32191,7 +32191,7 @@ function _apexTintApply(m,fix,meta,hasPaint){
 function bindGLB(root,label,meta){
   meta=meta||{};
   const fix=MODEL_FIX[meta.modelId]||{},sajat=!!SAJAT[meta.modelId];
-  if(sajat)sajatElo(root);formaTisztit(root,meta.modelId);if(!sajat&&!formaE(meta.modelId))zartTisztit(root,meta.modelId);
+  segedKi(root);if(sajat)sajatElo(root);formaTisztit(root,meta.modelId);if(!sajat&&!formaE(meta.modelId))zartTisztit(root,meta.modelId);
   const wrap=new THREE.Group();wrap.add(root);
   // explicit orientáció-korrekció audit alapján
   if(fix.rotX)root.rotation.x+=fix.rotX*Math.PI/180;
@@ -35905,9 +35905,9 @@ function stepPlayer(dt){
       const pv=v.pivots[k];if(!pv)continue;
       pv.rotation.x-=vf/.37*dt;
       if(k[6]==="F")pv.rotation.y=p.steer*.46;}}
-  if(v.nodes&&v.nodes.SteeringWheel)v.nodes.SteeringWheel.rotation.z=-p.steer*2.4;
+  if(v.nodes&&v.nodes.SteeringWheel)v.nodes.SteeringWheel.rotation.z=p.steer*2.4;
   if(v.glb)kerekFrissit(v.group,p.brakeTemp);
-  if(v.steerWheel)v.steerWheel.rotation.z=-p.steer*1.15; /* APEX-GT30 kez-kap */
+  if(v.steerWheel)v.steerWheel.rotation.z=p.steer*1.15; /* APEX-GT30 kez-kap */
   if(v.discMat){v.discMat.emissiveIntensity=THREE.MathUtils.clamp((p.brakeTemp-430)/300,0,_ref10gt3Off()?2.4:2.8); /* APEX-REF10-GT3 */_apexDiscLampSync(v);} /* APEX-DISC-LAMP */
   /* 03-car: simított (30 ms fel / 90 ms le) fékfény + glow + nitro.
      Eddig bináris 1,8/5,2 volt, glow sprite nélkül. */
@@ -39342,6 +39342,7 @@ async function startRace(opts){
     }
   }
   raceCover(true);
+  applyQuality(); /* a műhely más felbontással rajzol: a verseny minden nézete a saját, teljes felbontásán induljon */
   /* A grafikai programok fordítása a háttérben fut: egyszerre végezve 5-10 s-ra megállt a lap
      ("Az oldal nem válaszol"). Legfeljebb 12 s-ot várunk rá. */
   if(composer&&!IS_MOBILE)renderer.setRenderTarget(composer.renderTarget1); /* ugyanarra a célra fordítson, amire a verseny rajzol */
@@ -39427,7 +39428,7 @@ function fpsGuard(dt){
     if(mfps<cap*0.82&&_mobileDegrade<4){_mobileDegrade++;_mobileGoodWin=0;applyQuality();
       console.warn("APEX mobil FPS-őr: "+mfps.toFixed(0)+" FPS, degradáció "+_mobileDegrade+
         " PR="+currentPR.toFixed(2)+" cél="+_DEGRADE_FPS[_mobileDegrade]+" FPS");}
-    else if(mfps>cap*0.97&&_mobileDegrade>0&&_thermalStage===0){
+    else if(mfps>cap*0.97&&_mobileDegrade>(_soakT>600?2:_soakT>300?1:0)){
       if(++_mobileGoodWin>=4){_mobileGoodWin=0;_mobileDegrade--;applyQuality();
         console.info("APEX mobil FPS-őr: visszaépülés "+_mobileDegrade+" PR="+currentPR.toFixed(2));}}
     else _mobileGoodWin=0;
@@ -40270,7 +40271,7 @@ function apexMirror11Tick(){
   const S=window.__apexMirror;if(!S.enabled)return;
   if(camMode!==1||!player||!player.visual||mode==="menu"||mode==="pause")return;
   const low=IS_MOBILE||cfg.quality==="low";
-  if((++_n11Mirror.frame)%(low?4:2)){S.skipped++;return;}
+  if((++_n11Mirror.frame)%(IS_MOBILE?(_mobileDegrade>1?10:6):_thermalStage?8:low?4:2)){ /* lassú gépen a tükör ritkábban frissül, a pálya képe marad éles */S.skipped++;return;}
   try{
     const ck=_p0cock.ck;if(!ck){S.missing++;return;}
     if(!_n11Mirror.rt){
@@ -40384,6 +40385,8 @@ function animate(){
     if(P0PERF&&rawDt>0&&1/rawDt>=30)_soakT=Math.max(0,_soakT-rawDt*.5); /* APEX-P0PERF: jó FPS-nél hűl, nem örök degradáció */
     const _fpsNow=1/rawDt,_capNow=IS_MOBILE?_DEGRADE_FPS[Math.min(_mobileDegrade,4)]:60;
     if(_fpsNow<Math.min(24,_capNow*0.75))_thermalT+=rawDt;else _thermalT=Math.max(0,_thermalT-rawDt*2);
+    /* ha a gép 15 mp-en át bírja, visszajön a teljes minőség (legfeljebb kétszer próbálja, hogy ne ugráljon) */
+    if(!IS_MOBILE&&_thermalStage>0){_thermalJo=_fpsNow>=45?_thermalJo+rawDt:Math.max(0,_thermalJo-rawDt*3);if(_thermalJo>15&&_thermalVissza<3){_thermalJo=0;_thermalStage--;_thermalVissza=Math.max(1,_thermalVissza);applyQuality();}}
     const _soaked=IS_MOBILE&&((_soakT>300&&_mobileDegrade<1)||(_soakT>600&&_mobileDegrade<2));
     if((_thermalT>5||_soaked)&&_thermalStage<3){
       _thermalT=0;_thermalStage++;
@@ -40392,6 +40395,7 @@ function animate(){
       applyQuality(); /* PR/shadow a degradációból, resize sem állítja vissza */
       console.warn("APEX hővédelem: lépcső "+_thermalStage+" PR="+currentPR.toFixed(2)+
         " degrade="+_mobileDegrade+" soak="+Math.round(_soakT)+"s");
+      if(_thermalVissza)_thermalVissza++;
       const _tw=$("toast");if(_tw){_tw.textContent="Hővédelem: grafika csökkentve a készülék védelmében";_tw.classList.add("on");setTimeout(()=>_tw.classList.remove("on"),4000);}
     }
   }
