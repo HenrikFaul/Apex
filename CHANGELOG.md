@@ -1,5 +1,11 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-24 — Kármentés 16: gyorsabb Garda, Lakeside Sprint, valódi sziklafalak
+- **A teljes Garda-kör a tervezett tempójú:** gépi ellenfelekkel mérve hypercarral 5:14, formaautóval 5:01 (eddig kb. 6:16 és 6:00). A kanyarok íve tágabb lett, a hossz maradt 19,5 km.
+- **Új rövid változat: Lakeside Sprint** (9,85 km): a galériák közepén fordul fel a hegyre, és a ciprusos lejtőn csatlakozik vissza.
+- **Új sziklafalak:** repedezett mészkő, kiugró kőpadok, moha, víznyomok, párkánybokrok, leomlott kövek, a sziklán lezúduló vízesés (`cliff-*.webp`, Poly Haven, CC0).
+- Javítva: ha töltés közben egy anyag eldobódott, a rajt feleslegesen 12 másodpercet várt. Részletek: `docs/KARMENTES_16.md`.
+
 ## 2026-12-24 — Kármentés 15: Circuito del Garda, szellemautók vége
 - **Új pálya: CIRCUITO DEL GARDA – Gran Premio della Forra.** 19,5 km körút a Garda-tó partján: citromkertek, sziklagalériák, a Forra szurdoka vízesésekkel, kilátóterasz a tó fölött, ciprusos lejtő, pálmás célegyenes márványkapuval. Saját, Blenderben készült modellek (`scripts/props/garda_modellek.py`).
 - A szurdokban hűvösebb gumi és foltokban nedves, csúszósabb út; az alagútban visszhang, kihajtáskor vakító fény. Egy kör az alapbeállítás.
