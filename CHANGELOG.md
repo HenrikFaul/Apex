@@ -1,5 +1,12 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-24 — Új pálya: Grand Prix Helvetia
+- **25,6 km Grindelwaldtól Luzernig:** Eiger, Lauterbrunnen, Iseltwald, Brünig, Lungern, Bürgenstock, Hergiswil, Museggmauer, Seebrücke, Kapellbrücke. A rajt Grindelwaldban van, a cél a luzerni rakparton.
+- **Blenderben készült hegyek és épületek:** 16 hegytömb, faházak, óvárosi házak, tóparti kastély, várfal, fedett fahíd víztoronnyal, templomok, szállók, gőzhajó.
+- **Négy gleccsertó és a Staubbach-vízesés:** a vízesés permete vizes foltot hagy az úton, ott csúszósabb.
+- **Napszakváltás egy körön belül:** délelőtti rajt, délutáni tavak, naplemente Hergiswilnél, alkonyi befutó kivilágított várossal.
+- Más pályán nincs változás. Részletek: `docs/HELVETIA.md`.
+
 ## 2026-12-24 — Kármentés 21: kormányirány, éles pilótafülke, ép festés minden autón
 - **Kormány:** a pilótafülkében a kormány és a kerekek arra fordulnak, amerre a játékos kormányoz (eddig fordítva).
 - **Felbontás:** minden nézet ugyanazzal a felbontással indul. Lassú gépen előbb a látványelemek és a tükör frissítése esnek vissza, a kép csak utána és kevéssé; ha a gép bírja, visszajön a teljes minőség.

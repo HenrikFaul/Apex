@@ -13,6 +13,7 @@ SZEL=dict(torri=1.12,sassolungo=1.34,gusela=1.4,cir=1.3,pelmo=1.1,sella=1.05,lag
 MER=dict(torri=8,cir=5,sella=5.5,lagazuoi=5,sassolungo=4.2,gusela=2.9)
 CSU=dict(sassolungo=1.5,sassongher=1.5,gusela=1.4,cir=.8,pomagagnon=1.5,cristallo=1.5,croda=1.4,marmolada=1.3,tofane=1.3,civetta=1.4,sorapiss=1.4,catinaccio=1.4) # csúcsosabb tetők
 MER2=dict(sella=1.5,lagazuoi=1.4,pelmo=1.3,cir=1.4,gusela=1.0,marmolada=.55) # falmeredekség szorzója
+CSM={} # .95 fölött a tömb pereme nem fal, hanem hegyoldal (havasi csúcs; a Dolomitokban nincs ilyen)
 VAG=dict(cir=16);KEM=dict(sella=.6,lagazuoi=.6,pelmo=.7,puez=.6) # eróziós lépések, puhaság
 def sejt(P,mag):
     """Voronoi-cellák (jitteres rács): cellánként két véletlen szám és a cellahatár távolsága — a dolomit pilléres, tömbös törése"""
@@ -48,7 +49,7 @@ def magas2(n):
     kis=max(x1-x0,z1-z0);c=2.4 if kis<760 else 2.9 if kis<1150 else 3.6;xs,zs=np.arange(x0,x1,c),np.arange(z0,z1,c);x,z=np.meshgrid(xs,zs);X,Z=x+kx,z+kz;sd=(sum(map(ord,n))%97)*3.7;ground=mintavetel(gaussian_filter(TER,.6),X,Z);kf=float(np.clip(np.median(t[:,5])/330,.33,1.25));al=ground+q["torm"]*.16
     wx=X+16*kf*zaj(X/70,Z/70)+9*kf*zaj(X/28+5,Z/28);wz=Z+16*kf*zaj(X/70+9,Z/70)+9*kf*zaj(X/28,Z/28+4);env=np.zeros(x.shape);sz=SZEL.get(n,1.18)
     for i,(tx,tz,a,b,ro,h,p,cs) in enumerate(q["t"]):
-        a*=sz;b*=sz;w=math.radians(ro);ux,uz=wx-kx-tx,wz-kz-tz;u=ux*math.cos(w)+uz*math.sin(w);v=-ux*math.sin(w)+uz*math.cos(w);r=((np.abs(u)/a)**p+(np.abs(v)/b)**p)**(1/p);cs=min(.95,cs*CSU.get(n,1))
+        a*=sz;b*=sz;w=math.radians(ro);ux,uz=wx-kx-tx,wz-kz-tz;u=ux*math.cos(w)+uz*math.sin(w);v=-ux*math.sin(w)+uz*math.cos(w);r=((np.abs(u)/a)**p+(np.abs(v)/b)**p)**(1/p);cs=min(CSM.get(n,.95),cs*CSU.get(n,1))
         y=h*np.where(r<1,(1-cs*.62*np.clip(r,0,1)**1.25),0);env=np.maximum(env,y)
     tes=env>0;fog=1-np.abs(zaj(X/(46*kf)+sd,Z/(46*kf)))*2;env=env*(1+.10*fog+.07*zaj(X/(19*kf),Z/(19*kf)+sd)+.08*fbm(X/(120*kf),Z/(120*kf),o=3))
     hh=np.where(tes,al+np.maximum(env,3),ground);fix=~tes;h0=hh.copy();top=float((hh-ground).max())
