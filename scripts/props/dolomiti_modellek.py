@@ -73,14 +73,47 @@ def chalet(w,d,ko,fa,zs,fal=None,tm=None,bolt=0,erk=(),n=None,tul=1.7,teto=None,
     if kem:doboz(w*.2,d*.18,H+tm*.35,.9,.8,tm*.75+1.1,VAK());doboz(w*.2,d*.18,H+tm*1.1+1.1,1.15,1.05,.14,PALA())
     return H,tm
 # ---------- épületek ----------
-def villa_hotel_a(): # négyszintes szálló a főutcán: üzletek, három erkélysor
-    w,d=17,14;H,tm=chalet(w,d,2,2,ZOLD(),KREM(),bolt=1,erk=((1,-.96,.96),(2,-.99,.99),(3,-.80,.80)),n=5,tul=2.0)
+LAMPA=lambda:anyag("led_lampa",(1.,.68,.32),kulon="led_lampa",er=2.6,folt=0)
+def futo(x0,x1,y,z,lo=.55): # lelógó muskátli és zöld az erkélykorláton
+    n=int((x1-x0)*16)
+    for mat,sz,db,mg in((anyag("level_v",(.10,.24,.055),fe=.3),.10,n,.05),(anyag("virag_p",(.80,.035,.045),folt=0),.075,int(n*1.2),.0),(anyag("virag_r",(.86,.20,.34),folt=0),.065,n//3,.04)):
+        v=[];f=[]
+        for i in range(db):
+            a=x0+R.random()*(x1-x0);h=lo*(.45+.55*abs(math.sin(a*2.3+z)));q=Vector((a,y+R.uniform(-.10,.05),z+mg-R.random()**1.5*h));u=Vector((R.uniform(-1,1),R.uniform(-.5,.5),R.uniform(-1,1))).normalized();w=u.cross(Vector((R.random()*.4,-1,R.random()*.4))).normalized();e=sz*R.uniform(.7,1.4);k=len(v);v+=[q+u*e,q+w*e,q-u*e,q-w*e];f.append((k,k+1,k+2,k+3))
+        halo(v,f,mat)
+def lampas(x,y,z): # fali kovácsoltvas lámpa
+    doboz(x,y-.05,z,.10,.10,.34,VAS());henger((x,y-.05,z+.3),(x,y-.42,z+.36),.022,.022,VAS(),5);doboz(x,y-.42,z-.04,.20,.20,.30,LAMPA());konty(x,y-.42,z+.26,.18,.18,.16,VAS(),.06);doboz(x,y-.42,z-.08,.24,.24,.04,VAS())
+def cimtabla(tx,x,y,z,w,h=.62,sz=.44):
+    ar=anyag("aranyb",(.80,.58,.24),folt=0);doboz(x,y,z,w,.08,h,anyag("tablab",(.16,.02,.022),folt=0));[doboz(x,y-.05,z+q,w,.04,.045,ar) for q in(0,h-.045)];irat(tx,sz,x,z+h/2-sz*.36,ar,Matrix(),y-.06,.05,koz=1.08)
+def homlok(w,y,H,ko,fal): # sarokkövek, párkány, ereszcsatorna-lefolyó a homlokzaton
+    ke=anyag("keretk",(.70,.66,.57),fe=.25,csorgas=.3)
+    for s_ in(-1,1):
+        for q in range(int((ko*SOR-.3)/.42)):doboz(s_*(w/2-.02),y+.10,.62+q*.42,.52 if q%2 else .34,.34,.38,ke,fas=.025)
+        henger((s_*(w/2+.12),y-.02,.3),(s_*(w/2+.12),y-.02,H-.2),.055,.055,anyag("rezcso",(.27,.15,.09),fe=.4),8)
+    for k in range(1,ko):doboz(0,y-.03,k*SOR+.18,w+.12,.16,.13,ke)
+def lada(x,y,w=1.5): # virágláda a járdán
+    doboz(x,y,0,w,.46,.46,SOTET());muskatli(x-w/2+.08,x+w/2-.08,y+.05,.52);futo(x-w/2+.08,x+w/2-.08,y-.22,.50,.22)
+def pad(x,y): # pad a fal mellett
+    [doboz(x,y+q,.42,1.7,.12,.05,BARNA()) for q in(-.16,0,.16)];[doboz(x,y+.27,z,1.7,.05,.13,BARNA()) for z in(.62,.82)];[doboz(x+q,y+.05,0,.07,.46,.94 if 0 else .42,VAS()) for q in(-.7,.7)]
+def villa_hotel_a(): # négyszintes szálló a főutcán: üzletek, három erkélysor, világos vakolat, fa csak a tető alatt
+    w,d=17,14;H,tm=chalet(w,d,3,1,ZOLD(),KREM(),bolt=1,erk=((1,-.96,.96),(2,-.99,.99),(3,-.80,.80)),n=5,tul=2.0);y=-d/2;homlok(w,y,H,3,KREM())
+    for k,e in((1,.96),(2,.99),(3,.80)):futo(-e*w/2+.2,e*w/2-.2,y-1.52,k*SOR+1.32)
+    cimtabla("HOTEL CORONA",0,y-1.43,3.52,6.4);futo(-1.0,1.0,y-.42,H+tm*.18-.05,.3);muskatli(-.7,.7,y-.35,H+tm*.18-.02)
+    for x in(-1.25,1.25):lampas(x,y-.1,2.35);lada(x*1.0,y-.75,.9)
+    for x in(-7.4,-2.75,2.75,7.4):lada(x,y-.6,1.2)
+    for x in(-5.1,5.1):pad(x,y-.62)
+    doboz(-w/2-.05-.55,y+.3,5.1,1.1,.07,1.1,anyag("tablab",(.16,.02,.022),folt=0));henger((-w/2,y+.3,6.35),(-w/2-1.3,y+.3,6.35),.03,.03,VAS(),6)
     [napellenzo(x,-d/2-.1,3.02,5.2,("p",(.42,.05,.045))) for x in(-5.1,5.1)]
 def villa_hotel_b(): # hosszú szálló, a hosszanti oldala néz az útra
     w,d=13,26;k=len(OB);chalet(w,d,2,2,PIROS(),VAK(),n=4,tul=1.7,oldn=8)
     for o in OB[k:]:o.data.transform(RZ(math.pi/2))
     for z in(1,2,3):
         for a,b in((-.92,-.14),(.14,.92)):erkely(a*d/2,b*d/2,-w/2-.05,z*SOR+.42,1.15)
+        for a,b in((-.92,-.14),(.14,.92)):futo(a*d/2+.2,b*d/2-.2,-w/2-1.42,z*SOR+1.32)
+    y=-w/2;homlok(d,y,12.0,2,VAK());cimtabla("ALBERGO TRE CIME",0,y-2.72,2.93,4.9,.5,.36)
+    for x in(-11.4,-8.2,-5.0,5.0,8.2,11.4):lada(x,y-.45,1.5)
+    for x in(-6.6,6.6):pad(x,y-.5)
+    for x in(-1.6,1.6,-9.8,9.8):lampas(x,y,2.1)
     ajto(0,-w/2,1.9,2.6);doboz(0,-w/2-1.3,2.85,5,2.6,.18,SOTET());[doboz(x,-w/2-2.4,0,.2,.2,2.85,SOTET()) for x in(-2.3,2.3)]
 def villa_haz_a():chalet(11,10,1,1,ZOLD(),VAK(),erk=((1,-.97,.97),),n=3,tul=1.6)
 def villa_haz_b(): # fehér ház, faburkolat csak a tető alatt
@@ -102,7 +135,10 @@ def villa_albergo(): # nagy, világos hágói szálló piros zsalukkal, barna ko
         for x in(-2.8,0,2.8):
             if k or x:ablakok(f,x,1.0+k*3.1,1.0,1.55,PIROS(),-d/2-1.3)
     ajto(0,-d/2-1.3,1.7,2.6);konty(0,0,h,w,d,3.6,ZSI(),1.3);tetoY(9,-d/2-2.4,0,h+.4,3.4,ZSI(),1.0,f)
-    lap([(-4.5,h+.38),(0,h+3.78),(4.5,h+.38)],[],.3,f,T_((0,-d/2-1.3,0)));ablakok(f,0,h+.9,1.0,1.4,PIROS(),-d/2-1.3);erkely(-3.6,3.6,-d/2-1.3,3.4+.1,1.1)
+    lap([(-4.5,h+.38),(0,h+3.78),(4.5,h+.38)],[],.3,f,T_((0,-d/2-1.3,0)));ablakok(f,0,h+.9,1.0,1.4,PIROS(),-d/2-1.3);erkely(-3.6,3.6,-d/2-1.3,3.4+.1,1.1);y=-d/2;futo(-3.4,3.4,y-2.66,4.4);cimtabla("ALBERGO SELLA",0,y-2.6,3.55,4.8,.55,.40)
+    for s_ in(-1,1):
+        for k in(1,2):erkely(s_*8.9-3.5,s_*8.9+3.5,y-.02,k*3.1+.42,1.1);futo(s_*8.9-3.3,s_*8.9+3.3,y-1.38,k*3.1+1.32)
+        lampas(s_*1.4,y-1.3,2.2);lada(s_*2.9,y-1.75,1.6);[lada(s_*q,y-.5,1.4) for q in(6.2,9.0,11.6)];pad(s_*7.6,y-.55)
     for x in(-9,9):doboz(x,1.5,h+1.8,.9,.8,2.6,f);doboz(x,1.5,h+4.4,1.1,1.0,.14,PALA())
 def konty(x,y,z,w,d,m,mat,tul=1.):
     W,D=w/2+tul,d/2+tul;q=max(0,W-D);p=[(x-W,y-D,z),(x+W,y-D,z),(x+W,y+D,z),(x-W,y+D,z)];G=[(x-q,y,z+m),(x+q,y,z+m)];sik(p[0],p[1],G[1],G[0],mat);sik(p[2],p[3],G[0],G[1],mat);sik(p[1],p[2],G[1],G[1],mat);sik(p[3],p[0],G[0],G[0],mat)
@@ -231,7 +267,7 @@ def kapu(): # rajt-cél: terméskő pillérek, ácsolt gerendahíd, címertábla
         for y in(-.85,.85): # könyökfák
             p,q=Vector((x-s*1.1,y,5.2)),Vector((x-s*3.6,y,7.5));d=q-p;o=doboz(0,0,-.17,d.length,.30,.34,s_);o.data.transform(T_((p+q)/2)@Matrix.Rotation(-math.atan2(d.z,d.x),4,"Y"))
         for y in(-1,1):
-            lap([(-1.35,-.36),(-1.35,.36),(1.35,.36),(1.35,-.36)],[],.16,fk,T_((s*5.3,y*.98-.08,6.95)));M=T_((s*5.3,y*.98,6.95))@(Matrix() if y<0 else RZ(math.pi));irat("CORTINA",.46,0,-.17,led,M,-.10,.03)
+            lap([(-1.35,-.36),(-1.35,.36),(1.35,.36),(1.35,-.36)],[],.16,fk,T_((s*5.3,y*.98-.08,6.95)));M=T_((s*5.3,y*.98,6.95))@(Matrix() if y<0 else RZ(math.pi));irat("FINISH",.50,0,-.17,led,M,-.10,.03)
             for q in(-1.1,1.1):doboz(s*5.3+q,y*.98,7.3,.05,.05,.3,VAS())
     for y in(-.85,.85):
         for z in(7.6,9.35):doboz(0,y,z,2*W-2.2,.30,.36,s_)
@@ -242,6 +278,9 @@ def kapu(): # rajt-cél: terméskő pillérek, ácsolt gerendahíd, címertábla
                 p,q=Vector((-L/2+i*L/n,y+(v-.5)*.12,7.96 if v else 9.35)),Vector((-L/2+(i+1)*L/n,y+(v-.5)*.12,9.35 if v else 7.96));d=q-p;o=doboz(0,0,-.09,d.length,.11,.18,b_);o.data.transform(T_((p+q)/2)@Matrix.Rotation(-math.atan2(d.z,d.x),4,"Y"))
     for i in range(24):doboz(-8.3+i*.72,0,7.5,.66,1.9,.09,b_)
     for i in range(6):doboz(-7+i*2.8,0,9.71,.22,2.1,.2,s_)
+    rf=anyag("led_reflektor",(1.,.86,.62),kulon="led_reflektor",er=3.4,folt=0)
+    for x in(-7.6,-4.3,4.3,7.6): # reflektorok a híd tetején
+        for y in(-1,1):doboz(x,y*1.12,9.95,.62,.34,.42,fk,fas=.04);doboz(x,y*1.31,10.0,.50,.05,.32,rf);henger((x,y*.9,9.6),(x,y*1.05,10.),.04,.04,VAS(),5)
     # rajtlámpák háza (a fény a játékban él): ugyanott, ahol a játék keresi
     doboz(0,-.75,7.18,4.7,.16,.14,s_)
     for i in range(5):
@@ -272,6 +311,15 @@ def kabin(): # sárga-fekete kabin; a kötél y=0, z=0
     for x in(-1,1):
         for y in(-1,1):doboz(x*.99,y*1.33,-3.8,.12,.12,1.4,fk)
     doboz(0,-1.42,-4.6,.05,.03,2.1,fk);doboz(0,0,-4.86,1.8,2.4,.14,fk)
+def kabinp(): # a Falzarego nagy, piros függőkabinja; a kötél y=0, z=0
+    s=anyag("kabinpir",(.72,.018,.014),folt=0);fk=anyag("feketek",(.02,.02,.022),folt=0);fh=anyag("feherk",(.86,.85,.80),folt=0);v=VAS();doboz(0,0,-.30,.34,3.4,.34,v,fas=.05);[henger((-.16,y,-.02),(.16,y,-.02),.20,.20,v,10) for y in(-1.45,-.9,.9,1.45)]
+    for y in(-.22,.22):henger((0,y,-.2),(0,y*3.4,-3.3),.07,.07,v,6)
+    doboz(0,0,-3.42,1.2,2.6,.16,v);doboz(0,0,-3.66,3.1,4.9,.26,fh,fas=.10);doboz(0,0,-5.02,3.06,4.86,1.38,UV(),fas=.10);doboz(0,0,-6.36,3.16,4.96,1.36,s,fas=.14);doboz(0,0,-5.50,3.20,5.0,.14,fh);doboz(0,0,-3.78,3.16,4.96,.14,s);doboz(0,0,-6.52,2.7,4.4,.2,fk)
+    for x in(-1,1):
+        for y in(-1,1):doboz(x*1.50,y*2.40,-5.04,.18,.18,1.4,s)
+        for y in(-.82,.82):doboz(x*1.53,y,-5.04,.09,.12,1.4,s)
+        irat("FALZAREGO",.55,0,-6.05,fh,RZ(x*math.pi/2)@T_((0,-1.585,0)),0,.03)
+    for y in(-1,1):doboz(0,y*2.43,-5.04,.12,.09,1.4,s);irat("6",.75,0,-6.12,fh,(Matrix() if y<0 else RZ(math.pi))@T_((0,-2.49,0)),0,.03)
 def emlekmu(): # hágói kerékpáros emlékmű: kőtömb bronz kerékkel
     k=DOLO();doboz(0,0,-1.5,5,3.4,2.0,k,fas=.1);doboz(0,0,.5,3.6,1.2,3.6,k,fas=.18);b=anyag("bronz2",(.26,.17,.075));
     for r0 in(1.15,):
@@ -338,7 +386,7 @@ def tavtest(n):
     if n in TAV:return nagyol(TAV[n])(n)
     o=nagyol((13,26,12.35,3.05,1.7) if n=="villa_hotel_b" else (12,26,9.6,3.6,1.3,7.0))(n);o.data.transform(RZ(math.pi/2));return o
 g.tavtest=tavtest;g.KETREC["villa_albergo"]=2.6
-MERET=dict(villa_hotel_a=2048,villa_hotel_b=2048,villa_haz_a=1536,villa_haz_b=1536,villa_haz_c=1536,villa_menedek=2048,villa_albergo=2048,villa_pajta=1024,campanile=2048,templom_c=1536,templom_colle=1536,erom=2048,kastely=2048,kapu=2048,allomas=1024,pilon=512,kabin=512,emlekmu=512,tehen=256,auto=512)
+MERET=dict(villa_hotel_a=2048,villa_hotel_b=2048,villa_haz_a=1536,villa_haz_b=1536,villa_haz_c=1536,villa_menedek=2048,villa_albergo=2048,villa_pajta=1024,campanile=2048,templom_c=1536,templom_colle=1536,erom=2048,kastely=2048,kapu=2048,allomas=1024,pilon=512,kabin=512,kabinp=512,emlekmu=512,tehen=256,auto=512)
 g.MERET.update(MERET)
 if __name__=="__main__":
     ki=sys.argv[1]

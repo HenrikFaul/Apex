@@ -27865,7 +27865,7 @@ function dolomitiTick(dt){
   const s=korS(player.progress),a=gardaAll=dolomitiHely(s,sampleAt(s).pos.y,dt,{scene,renderer,hemi,sun,ut:player.progress,photoLoad,ej:cfg.weather==="night",nap:cfg.weather==="golden",eso:cfg.weather==="rain",eg:skyUni});
   gardaFeny=a.feny;APEX_PHYS.setSuru(a.suru);alakIdo(performance.now()*.001);dolomitiJel(mode==="race"?3.6+raceT:3.6-countdownT);
   if(mode==="race"){let k=0;while(k<DSZEKTOR.length-1&&s>=DSZEKTOR[k+1][1])k++;if(k!==dolSzekt){dolSzekt=k;if(s-DSZEKTOR[k][1]<400)toast(DSZEKTOR[k][0].toUpperCase(),2600);}}
-  if(cfg.weather==="golden"){asphaltWD.target.wet=a.ned*.85;asphaltWD.target.puddle=a.ned*.8;const k=1-Math.exp(-dt*2.4),t=asphaltWD.state;t.wet+=(asphaltWD.target.wet-t.wet)*k;t.puddle+=(asphaltWD.target.puddle-t.puddle)*k;}
+  if(cfg.weather==="golden"){asphaltWD.target.wet=a.viz*.85;asphaltWD.target.puddle=a.viz*.8;const k=1-Math.exp(-dt*2.4),t=asphaltWD.state;t.wet+=(asphaltWD.target.wet-t.wet)*k;t.puddle+=(asphaltWD.target.puddle-t.puddle)*k;}
 }
 const gardaNap=()=>{const K=SKIES[trackLook(currentTrack).sky],h=Math.sqrt(1-K.elev*K.elev),a=trackLook(currentTrack).napAz;return{x:Math.cos(a)*h,y:K.elev,z:Math.sin(a)*h};};
 /* Garda: országúti burkolat (lib/garda-ut.js) */

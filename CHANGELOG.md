@@ -1,5 +1,11 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-24 — Dolomitok 3: felvonók, szerpentin, esti befutó, szállodák
+- **Falzarego:** nagy piros függőkabinok járnak az út fölött a Lagazuoi peremére, a csúcson állomásépülettel.
+- **Gardena:** a hajtűk fölött sárga kabinok, terméskő támfalak, menedékház; ritkább erdő, hogy az egymás fölötti utak látsszanak.
+- **Esti befutó:** fényfüzérek, lámpák, reflektorok és görögtűz tükröződnek a nedvesen csillogó úton; kockás és olasz zászlók, sűrűbb nézősereg, FINISH felirat. A csillogás a tapadást nem változtatja.
+- **Szállodák:** virágos erkélyek, cégtáblák, fali lámpák, sarokkövek, padok, virágládák.
+
 ## 2026-12-24 — Dolomitok 2: pontosabb hegyek, élőbb út mente
 - **Újrafaragott hegyek:** a sziklafalakat víz- és omlásszimuláció formálja, alattuk valódi törmelékkúpok; a csúcsok körül felhőpárák úsznak.
 - **Út mente:** törpefenyő, kibukkanó sziklacsoportok, nagy tömbök a hágókon, részletesebb gyep, változatosabb fenyők és vörösfenyők.

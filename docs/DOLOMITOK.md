@@ -8,6 +8,7 @@
 - `lib/dolomiti-hegyek.js`, `lib/dolomiti-kozos.js` – hegyek és a kőzet anyaga (`dolomiti_hegyek.py`)
 - `lib/dolomiti-fak.js` – vörösfenyők, lucok, sziklatömbök, fű (`dolomiti_fak.py`)
 - `lib/dolomiti-falu.js` – falvak, hágóházak, erőd, kastély, templomok, felvonók, tó, korlátok, táblák, nézők, állatok (`dolomiti_modellek.py`)
+- `lib/dolomiti-cel.js` – az esti befutó: fénygömbök, tükörképek az úton, fényfüzérek, zászlók; `celNedv` a látszólagos nedvesség (`viz`), a tapadás csak a `ned` értéktől függ
 
 ## Működés
 - `tervez()` a domborzat előtt fut: kijelöli az épületek helyét, és sík helyet kér nekik (`T.sik`).
@@ -24,3 +25,4 @@ Hegyek: `python scripts/props/dolomiti_hegyek.py <munkamappa> [név…]` (előtt
 ## Tudnivalók
 - Felhőpárák: `felhok()` a `dolomiti-hegyek.js`-ben; a háló nevében szerepelnie kell a `cloud` szónak, különben a távolsági szűrő elrejti.
 - Parkolók: `T.parkol` a `tervez()`-ben; a helyük sík és kavicsos. A `d_auto` fehérre van sütve, a színét példányonként kapja.
+- Felvonók: `vonal()`; a `stats.dolomiti.kotel` a kötelek legkisebb magassága az út fölött (99 = nem keresztez utat). A kabin 5–6,5 m-rel lóg a kötél alatt.
