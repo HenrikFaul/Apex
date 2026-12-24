@@ -27821,6 +27821,7 @@ async function gardaKornyezet(gen){
   floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
   await buildGarda({G:envGroup,samples,tangents,sides,curv,signedCurv,banks,N,segLen,trackLen,W:ROAD_W,wall:p0id(currentTrack).wall,sampleAt,sideSpot,bankY,treeInst,TREE_H,TREE_ASPECT,putCells,putProps,putCrowd,rangedAdd,modelMesh,propMesh,
     low:IS_MOBILE||cfg.quality==="low",mobil:IS_MOBILE,night:cfg.weather==="night",stats:envStats,anims:cinematicAnims,camera,floodHeads,rng,bannerTex,hasModel,nap:(()=>{const K=SKIES.garda,h=Math.sqrt(1-K.elev*K.elev),a=trackLook(currentTrack).napAz;return{x:Math.cos(a)*h,y:K.elev,z:Math.sin(a)*h};})(),
+    csomok:l=>{const c=new THREE.Color();chunkedInst(csomoForma(),csomoAnyag(),l,(t,i,m)=>{dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.rot,0);dummy.scale.set(t.w,t.h,t.w);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);m.setColorAt(i,c.setRGB(...t.c));},{shadow:false,pad:3,cell:70,name:"fucsomok"});dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);},
     hullam:waterNormalTex(),szunet:()=>_envYield(gen,"garda"),el:()=>gen===_envBuildGen});
 }
 async function buildEnvironment(){ /* APEX-NEXT9 async */ /* REF10-START */
@@ -35761,6 +35762,7 @@ function apexNatural(P, weather) {
     o.env = Object.assign({}, o.env, { zenith: _C(0x3f7cc4), horizon: _C(0xcfe0ec), ground: _C(0x54534c), sunGlow: 1.6, horizonGlow: .3 });
   } else if (key === "night") { const f = Math.min(1, trackLook(currentTrack).flood / 30); o.sunI *= trackLook(currentTrack).street ? .62 : 1.25 + f * .8; o.hemiI *= 1.35 + f * 1.3; o.env = Object.assign({}, o.env, { zenith: _C(0x0a1420), horizon: _C(0x2a4256), ground: _C(0x15191d), lobes: o.env.lobes.map((l, i) => Object.assign({}, l, { col: _C(i % 2 ? 0x9fdcd8 : 0xffe9cc), i: Math.min(l.i, 4) })) }); }
   else if (key === "rain") o.env = Object.assign({}, o.env, { zenith: _C(0x2a3b4c), horizon: _C(0x7990a4), ground: _C(0x23282b) });
+  if (key === "rain" && currentTrack.garda) { o.fogCol = _C(0x59656e); o.fogDensity = .00034; } /* a kilométeres tájon ritkább, az éghez illő eső-köd: a hegyek nem világító foltok */
   return o;
 }
 

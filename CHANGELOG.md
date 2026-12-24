@@ -1,5 +1,13 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-24 — Kármentés 17: Garda, a tulaj képei szerint
+- **Új fény és színek:** tiszta kék ég, világosszürke mészkő és terméskő, türkiz tó, zöldebb hegyoldalak, tagolt gerincű túlpart.
+- **Olajfaligetek az út mentén,** új olajfamodellel: csavart törzs, keskeny ezüstös levelek (`scripts/props/olajfa.py`).
+- **Változatos falvak:** két új háztípus (üzletes városi ház napellenzővel, tornyos villa loggiával), és minden ház más vakolatszínt kap.
+- **A szurdokban** lecsüngő repkény és bozót a sziklán; a lejtőkön bokrok, fűcsomók, kibukkanó kövek.
+- Javítva: esőben a túlparti hegyek világosszürke foltként ültek a sötét ég előtt.
+- **Szörfösök és sárkányok** a tavon a galériák előtt. Részletek: `docs/KARMENTES_17.md`.
+
 ## 2026-12-24 — Kármentés 16: gyorsabb Garda, Lakeside Sprint, valódi sziklafalak
 - **A teljes Garda-kör a tervezett tempójú:** gépi ellenfelekkel mérve a leggyorsabb hypercar 5:14, a leggyorsabb formaautó 5:01 (eddig kb. 6:16 és 6:00). A kanyarok íve tágabb lett, a hossz maradt 19,5 km.
 - **Új rövid változat: Lakeside Sprint** (9,85 km): a galériák közepén fordul fel a hegyre, és a ciprusos lejtőn csatlakozik vissza.
