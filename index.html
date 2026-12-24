@@ -35762,6 +35762,7 @@ function apexNatural(P, weather) {
     o.env = Object.assign({}, o.env, { zenith: _C(0x3f7cc4), horizon: _C(0xcfe0ec), ground: _C(0x54534c), sunGlow: 1.6, horizonGlow: .3 });
   } else if (key === "night") { const f = Math.min(1, trackLook(currentTrack).flood / 30); o.sunI *= trackLook(currentTrack).street ? .62 : 1.25 + f * .8; o.hemiI *= 1.35 + f * 1.3; o.env = Object.assign({}, o.env, { zenith: _C(0x0a1420), horizon: _C(0x2a4256), ground: _C(0x15191d), lobes: o.env.lobes.map((l, i) => Object.assign({}, l, { col: _C(i % 2 ? 0x9fdcd8 : 0xffe9cc), i: Math.min(l.i, 4) })) }); }
   else if (key === "rain") o.env = Object.assign({}, o.env, { zenith: _C(0x2a3b4c), horizon: _C(0x7990a4), ground: _C(0x23282b) });
+  if (key === "rain" && currentTrack.garda) { o.fogCol = _C(0x59656e); o.fogDensity = .00034; } /* a kilométeres tájon ritkább, az éghez illő eső-köd: a hegyek nem világító foltok */
   return o;
 }
 

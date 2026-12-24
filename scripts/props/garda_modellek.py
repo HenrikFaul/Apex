@@ -190,7 +190,7 @@ def villa_d(): # keskeny városi ház: üzlet, napellenző, erkély, tetőablak
 def villa_e(): # tornyos villa, emeleti loggiával
     f=anyag("fal",(.78,.62,.42),fe=.3,csorgas=.55);z=anyag("zsalu",(.20,.27,.15),fe=.3,fa=9)
     doboz(0,0,0,13,9,3.45,f);doboz(0,0,-1.5,13.14,9.14,2.3,K());doboz(0,1.3,3.45,13,6.4,3.45,f)
-    lap([(-6.5,3.45),(-6.5,6.9),(6.5,6.9),(6.5,3.45)],[iv(-6.5+13/7*(i+.5),4.35,1.38,2.1,8) for i in range(7)],.4,f,Matrix.Translation((0,-4.5,0)));doboz(-6.3,-3,3.45,.4,3,3.45,f);doboz(6.3,-3,3.45,.4,3,3.45,f)
+    lap([(-6.5,3.45),(-6.5,6.9),(6.5,6.9),(6.5,3.45)],[iv(-6.5+13/7*(i+.5),4.35,1.38,2.1,8) for i in range(7)],.4,f,Matrix.Translation((0,-4.5,0)));doboz(-6.3,-3,3.45,.4,2.2,3.45,f);doboz(6.3,-3,3.45,.4,2.2,3.45,f)
     for i in range(7):x=-6.5+13/7*(i+.5);korlat(x-.69,x+.69,-4.35,4.33,.02,.2);lap(tegla(x,3.6,.95,2.3),[],.06,ABL(),Matrix.Translation((0,-1.98,0)))
     for x in(-5.1,-2.7,2.7,5.1):ablakok(f,x,.95,1.05,1.65,z,-4.5)
     lap(iv(0,0,1.5,2.65,6),[],.1,FA(),Matrix.Translation((0,-4.56,0)));lap(iv(0,0,2.0,2.95,6),[iv(0,0,1.5,2.65,6)],.2,FEHER(),Matrix.Translation((0,-4.64,0)))
