@@ -11,6 +11,9 @@ KI=os.path.join(ITT,"..","..","assets","props","uj");M=sys.argv[1];TER=np.load(M
 CEL=dict(sella=62000,tofane=52000,sassolungo=60000,marmolada=52000,gusela=46000,torri=30000,lagazuoi=34000,cir=46000,sassongher=42000,pelmo=40000,settsass=32000,varella=30000,pomagagnon=28000,cristallo=26000,croda=24000,civetta=20000,sorapiss=20000,catinaccio=18000,puez=18000)
 SZEL=dict(torri=1.12,sassolungo=1.34,gusela=1.4,cir=1.3,pelmo=1.1,sella=1.05,lagazuoi=1.1)
 MER=dict(torri=8,cir=5,sella=5.5,lagazuoi=5,sassolungo=4.2,gusela=2.9)
+CSU=dict(sassolungo=1.5,sassongher=1.5,gusela=1.4,cir=.8,pomagagnon=1.5,cristallo=1.5,croda=1.4,marmolada=1.3,tofane=1.3,civetta=1.4,sorapiss=1.4,catinaccio=1.4) # csúcsosabb tetők
+MER2=dict(sella=1.5,lagazuoi=1.4,pelmo=1.3,cir=1.4,gusela=1.0,marmolada=.55) # falmeredekség szorzója
+VAG=dict(cir=16);KEM=dict(sella=.6,lagazuoi=.6,pelmo=.7,puez=.6) # eróziós lépések, puhaság
 def sejt(P,mag):
     """Voronoi-cellák (jitteres rács): cellánként két véletlen szám és a cellahatár távolsága — a dolomit pilléres, tömbös törése"""
     P=np.asarray(P,float);n=P.shape[-1];Q=P.reshape(-1,n);a=np.floor(Q.min(0)).astype(int)-1;b=np.ceil(Q.max(0)).astype(int)+1;g=np.stack(np.meshgrid(*[np.arange(a[i],b[i]+1) for i in range(n)],indexing="ij"),-1).reshape(-1,n)
@@ -38,6 +41,40 @@ def magas(n):
     szeg=np.minimum.reduce([x-x0,x1-x,z-z0,z1-z]);ta=ta+1.6*zaj(X/23,Z/23)+.8*zaj(X/7,Z/7);sc=np.log1p(np.exp(np.clip(ta/9,-30,30)))*9
     y=ground-7+sc-9*(1-sm(0,70,szeg));fal=ground+T*.18+ny;h=np.maximum(y,np.where(be>0,fal,-1e9));h=h-60*(1-sm(0,26,szeg));du=UT.query(np.stack([X,Z],-1).reshape(-1,2),workers=2)[0].reshape(X.shape);h=np.where(h>y+.5,np.minimum(h,ground-7+np.maximum(0,du-34)*3.2),np.minimum(h,ground-7+np.maximum(0,du-24)*.75))
     return x,z,h,y,(kx,kz),c,kf,sd,ground
+def magas2(n):
+    """Eróziós változat: a tornyok burkolófelületéből víz és omlás faragja ki a gerinceket, vízmosásokat, falakat; a törmelék a torkolatok alatt gyűlik."""
+    from dolomiti_erozio import folyas,bevag,omlas,kupok
+    q=HEGY[n];t=np.array([a[:6] for a in q["t"]],float);kx,kz=q["k"];mg=max(130,q["torm"]*1.9);x0,x1=(t[:,0]-t[:,2]).min()-mg,(t[:,0]+t[:,2]).max()+mg;z0,z1=(t[:,1]-t[:,3]).min()-mg,(t[:,1]+t[:,3]).max()+mg
+    kis=max(x1-x0,z1-z0);c=2.4 if kis<760 else 2.9 if kis<1150 else 3.6;xs,zs=np.arange(x0,x1,c),np.arange(z0,z1,c);x,z=np.meshgrid(xs,zs);X,Z=x+kx,z+kz;sd=(sum(map(ord,n))%97)*3.7;ground=mintavetel(gaussian_filter(TER,.6),X,Z);kf=float(np.clip(np.median(t[:,5])/330,.33,1.25));al=ground+q["torm"]*.16
+    wx=X+16*kf*zaj(X/70,Z/70)+9*kf*zaj(X/28+5,Z/28);wz=Z+16*kf*zaj(X/70+9,Z/70)+9*kf*zaj(X/28,Z/28+4);env=np.zeros(x.shape);sz=SZEL.get(n,1.18)
+    for i,(tx,tz,a,b,ro,h,p,cs) in enumerate(q["t"]):
+        a*=sz;b*=sz;w=math.radians(ro);ux,uz=wx-kx-tx,wz-kz-tz;u=ux*math.cos(w)+uz*math.sin(w);v=-ux*math.sin(w)+uz*math.cos(w);r=((np.abs(u)/a)**p+(np.abs(v)/b)**p)**(1/p);cs=min(.95,cs*CSU.get(n,1))
+        y=h*np.where(r<1,(1-cs*.62*np.clip(r,0,1)**1.25),0);env=np.maximum(env,y)
+    tes=env>0;fog=1-np.abs(zaj(X/(46*kf)+sd,Z/(46*kf)))*2;env=env*(1+.10*fog+.07*zaj(X/(19*kf),Z/(19*kf)+sd)+.08*fbm(X/(120*kf),Z/(120*kf),o=3))
+    hh=np.where(tes,al+np.maximum(env,3),ground);fix=~tes;h0=hh.copy();top=float((hh-ground).max())
+    # rétegek: kemény padok (közel függőleges) és lágyabb párkányok
+    rn=np.random.default_rng(int(sd*10));dy=1.;tab=[];MR=MER2.get(n,1)
+    while len(tab)<top+400:
+        v=int(rn.uniform(34,88)*kf**.6);k=int(rn.uniform(4,10)*kf**.6)+1;tab+=[rn.uniform(3.4,7.5)*MR]*v+[rn.uniform(.8,1.3)]*k
+    tab=np.array(tab,float);y0=float(ground.min())-60;elt=9*fbm(X/260,Z/260,o=2)+.05*X
+    J=np.stack([X,Z],-1);_,m1,e1=sejt(J/(30*kf),1);_,m2,e2=sejt(J/(13*kf),2);K0=np.exp(.75*m1+.45*m2+1.3*(e1<.10)+.8*(e2<.10))*(.75+.5*fog.clip(0,1))*np.exp(1.5*fbm(X/(150*kf)+sd,Z/(150*kf),o=2))
+    N=VAG.get(n,26)
+    for it in range(N):
+        rec,sor=folyas(hh,fix,c);bevag(hh,fix,K0*KEM.get(n,1),c,.009,.46,rec,sor);omlas(hh,fix,tab,y0,dy,elt,c,3 if it<N-1 else 14)
+    rec,sor=folyas(hh,fix,c);A=bevag(hh.copy(),fix,K0*0,c,0.,.46,rec,sor).reshape(x.shape)
+    # magasság vissza: tornyonként a kívánt csúcsig nyújtva, simán átmenve
+    sul=np.full(x.shape,1e-6);ny0=sul*1.0
+    for tx,tz,a,b,ro,hm in t:
+        w=np.exp(-(((x-tx)/(a*1.1))**2+((z-tz)/(b*1.1))**2));be=((x-tx)**2+(z-tz)**2)<(.8*min(a,b)*sz)**2;f=np.clip(hm*.97/max(8,np.percentile((hh-al)[be],97)),1,2.6);sul+=w;ny0+=w*f
+    hh=np.where(tes,al+(hh-al)*ny0/sul,hh);ny=hh-ground
+    # törmelék: a magvak a falak lábánál, a vízgyűjtő méretével nőnek
+    lab=tes&(gaussian_filter((~tes).astype(float),2.2)>.03);T=q["torm"];mag=np.where(lab,ground+T*(.16+.86*np.clip(np.log10(A/(c*c)+1)/3.4,0,1)**1.7)*(.8+.4*fbm(X/90,Z/90,o=2)),-1e6)
+    S=mag.copy();kupok(S,np.full(x.shape,.60),c,10);fel=np.maximum(0,S-ground);kv=T*.34;fel=np.where(fel<kv,fel**2/(2*kv),fel-kv/2) # homorúan simul a völgybe
+    fel=gaussian_filter(fel,1.6);ar=np.clip(1-np.abs(zaj(X/34+3,Z/34))*2.6,0,1)**2;fel=np.maximum(0,fel+sm(5,40,fel)*(-4.5*ar+3.5*fbm(X/50,Z/50,o=3)))
+    szeg=np.minimum.reduce([x-x0,x1-x,z-z0,z1-z]);y=ground-7+np.log1p(np.exp(np.clip((fel+6+1.4*zaj(X/23,Z/23)+.9*zaj(X/8,Z/8))/4,-30,60)))*4-9*(1-sm(0,70,szeg))
+    fin=kf**.5*(2.6*zaj(X/9,Z/9)+3.4*m2*sm(6,26,ny)+2.2*m1);h=np.maximum(y,np.where(tes,hh+fin*sm(2,16,ny),-1e9));h=h-60*(1-sm(0,26,szeg))
+    du=UT.query(np.stack([X,Z],-1).reshape(-1,2),workers=2)[0].reshape(X.shape);h=np.where(h>y+.5,np.minimum(h,ground-7+np.maximum(0,du-34)*3.2),np.minimum(h,ground-7+np.maximum(0,du-24)*.62))
+    return x,z,h,y,(kx,kz),c,kf,sd,ground
 def tomor(x,z,h):
     H,W=x.shape;al=h.min()-45;v=np.c_[x.ravel(),z.ravel(),h.ravel()];n=H*W;i=np.arange(n).reshape(H,W);a,b,c,d=i[:-1,:-1].ravel(),i[:-1,1:].ravel(),i[1:,1:].ravel(),i[1:,:-1].ravel();f=[np.c_[a,b,c,d]]
     vb=v.copy();vb[:,2]=al;f.append(np.c_[d,c,b,a]+n)
@@ -55,7 +92,7 @@ def alkalmaz(o,**k):
 def gen(n):
     t0=time.time();bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;S.render.engine="CYCLES";S.cycles.device="CPU";S.cycles.samples=40;S.cycles.use_denoising=False
     w=bpy.data.worlds.new("w");S.world=w;w.use_nodes=True;w.node_tree.nodes["Background"].inputs[0].default_value=(1,1,1,1)
-    x,z,h,sc,k,c,kf,sd,gr=magas(n);v,f=tomor(x,z,h) # Blenderben: X kelet, Y dél (z), Z fel -> kiíráskor tükrözve
+    x,z,h,sc,k,c,kf,sd,gr=(magas if n=="torri" else magas2)(n);v,f=tomor(x,z,h) # Blenderben: X kelet, Y dél (z), Z fel -> kiíráskor tükrözve
     v[:,1]*=-1;f=f[:,::-1] # Y = észak: jobbsodrású
     o=halo(n,v,f);ter=(x.max()-x.min())*(z.max()-z.min());vx=max(c,1.5);m=o.modifiers.new("r","REMESH");m.mode="VOXEL";m.voxel_size=vx;m.use_smooth_shade=True;alkalmaz(o);me=o.data
     # rétegek, tömbök, hasadékok a falakon: a normális vízszintes része mentén
@@ -63,7 +100,7 @@ def gen(n):
     scr=RG((z[:,0],x[0]),sc,bounds_error=False,fill_value=None)(np.c_[-p[:,1],p[:,0]]);sz=sm(1.5,7,Z-scr);fa=1-sm(.45,.8,np.abs(nn[:,2]));q=kf
     ys=Z+7*zaj(X/120,Y/120)+.05*X;pd=lambda V,g:(lambda b,f:(np.sin(b*91.7+g)*43758.5%1-.5)*1.0+.8*sm(0,.18,f)-1.0*sm(.72,1,f))(np.floor(ys/V+g),(ys/V+g)%1)
     P3=np.stack([X+6*zaj(X/25,Y/25,Z/40),Y+6*zaj(X/25+5,Y/25,Z/40),Z],-1);a1,_,g1=sejt(P3/np.array([21*q,21*q,64*q]),5);a2,_,g2=sejt(P3/np.array([10*q,10*q,26*q]),6)
-    er=(3.6*pd(27*q,sd)+1.8*pd(9.5*q,sd+3))*(.7+.4*zaj(X/60,Y/60,Z/80))+2.2*a1+.7*a2
+    er=(2.4*pd(31*q,sd)*np.clip(.6+.9*zaj(X/85,Y/85,Z/110),0,1.4)+.9*pd(9.5*q,sd+3)*np.clip(.3+1.2*zaj(X/50,Y/50,Z/45),0,1.3))+2.6*a1+1.1*a2-1.6*(g1<.07)
     nh=nn.copy();nh[:,2]*=.25;p+=nh*(er*q*sz*(.25+.75*fa))[:,None]+nn*((1-sz)*.8*zaj(X/7,Y/7,Z/7))[:,None];me.vertices.foreach_set("co",p.astype(np.float32).ravel());me.update()
     # alj és szegély levágása (a talaj alatt van)
     p=pont(me);tal=RG((z[:,0],x[0]),gr,bounds_error=False,fill_value=None)(np.c_[-p[:,1],p[:,0]]);rossz=p[:,2]<tal-9

@@ -165,26 +165,61 @@ def romfal(l,h,m4,ab,mat,v=1.2,sd=1,szint=((1.0,1.3),(4.6,1.3))):
     lap(k,ly,v,mat,m4)
     for z,a in szint:
         for i in range(ab):x=-l/2+l/ab*(i+.5);lap(iv(x,z-.2,a+.7,2.45,5),[iv(x,z,a,1.9,5)],.16,anyag("faragott",(.66,.63,.57),fe=.3),m4@T_((0,-.12,0)))
-def erom(): # a Valparola-erőd kőfalai
-    k=DOLO();L,D,H=30,15,8.2
-    romfal(L,H,T_((0,-D/2,0)),7,k,1.3,3);romfal(L,H-.6,RZ(math.pi)@T_((0,-D/2,0)),6,k,1.3,5)
-    romfal(D,H,RZ(math.pi/2)@T_((0,-L/2,0)),3,k,1.3,7);romfal(D,H-1,RZ(-math.pi/2)@T_((0,-L/2,0)),3,k,1.3,9)
-    romfal(D-2.4,H-1.6,RZ(math.pi/2)@T_((0,-4.5,0)),2,k,.9,11);romfal(D-2.4,H-2.4,RZ(math.pi/2)@T_((0,6,0)),2,k,.9,13)
-    for s in(-1,1):doboz(s*L/2,-D/2+.6,-3,2.2,2.2,H+3.3,k,fas=.12)
-    doboz(0,-D/2-9,-3,34,.8,4.2,k,fas=.08);doboz(17,-D/2-4.5,-3,.8,9,4.2,k,fas=.08)
-    for i in range(46):x=R.uniform(-19,19);y=R.choice([-1,1])*R.uniform(D/2+1,D/2+5) if R.random()<.6 else R.uniform(-5,5);s=R.uniform(.3,1.2);doboz(x,y,-.3,s*1.3,s,s*.9,k,R.uniform(0,3),.08*s,rx=R.uniform(-.3,.3))
-def kastely(): # Val Badia kastélya: fehér lakótorony saroktornyokkal, várfal
-    f=anyag("varfal_f",(.80,.77,.70),fe=.25,csorgas=.7);z=PIROS();w,d,h=19,15,14.5;doboz(0,0,-6,w,d,h+6,f);konty(0,0,h,w,d,6.2,ZSI(),.8)
-    for k in range(4):
-        for m4,ww,yy,nn in((None,w,-d/2,5),(RZ(math.pi),w,-d/2,5),(RZ(math.pi/2),d,-w/2,4),(RZ(-math.pi/2),d,-w/2,4)):ablaksor(ww,yy,1.6+k*3.35,nn,z if k in(1,2) else None,m4,.8,1.25,(),f)
-    for x,y in((-1,-1),(1,-1),(1,1)):
-        x*=w/2;y*=d/2;henger((x,y,4.5),(x,y,6.6),.2,2.1,f,14);henger((x,y,6.6),(x,y,h+.6),2.1,2.1,f,14);nyolcszog(h+.6,h+5.0,2.7,.05,ZSI(),x,y);[lap(iv(0,10.5,.5,1.1,5),[],.05,ABL(),T_((x,y,0))@RZ(a)@T_((0,-2.12,0))) for a in(-.8,0,.8,math.pi)]
-    # külső fal kerek toronnyal
-    k=DOLO();P=[(-19,-13),(17,-15),(21,9),(-3,16),(-20,9)]
-    for i in range(5):
-        a,b=Vector((*P[i],0)),Vector((*P[(i+1)%5],0));e=b-a;o=doboz(0,0,-9,e.length,1.3,12.6,k,math.atan2(e.y,e.x));o.data.transform(T_((a+b)/2))
-        for q in range(int(e.length/2.1)):p=a.lerp(b,(q+.5)/int(e.length/2.1));doboz(p.x,p.y,3.6,1.15,1.3,.95,k,math.atan2(e.y,e.x))
-    henger((17,-15,-9),(17,-15,6.4),4.0,3.7,k,18);nyolcszog(6.4,10.6,4.6,.05,ZSI(),17,-15);[lap(iv(0,2.5,.6,1.3,5),[],.05,ABL(),T_((17,-15,0))@RZ(a)@T_((0,-3.85,0))) for a in(-1,0,1)]
+def erom(): # a Valparola-erőd: kétszintes, szürke tömbkő rom ferde fémtetővel, kőfallal és zászlókkal
+    k=anyag("eromko",(1.55,1.72,2.15),kep="kofal",lept=.20,fe=.5,csorgas=.5);b=anyag("beton",(.52,.51,.49),fe=.35,csorgas=.6);fe=anyag("femteto",(.40,.42,.44),fe=.2);so=anyag("erobent",(.030,.029,.028));L,D=25,13;r=random.Random(5)
+    def fal(l,el,m4,ab,h0=7.4,h1=9.6,v=1.1,sd=3): # nyeregtetős vonalú fal páros, betonkeretes ablakokkal
+        q=random.Random(sd);n=int(l/1.6);K=[(-l/2,-3)]
+        for i in range(n+1):x=-l/2+l*i/n;K.append((x,h0+(h1-h0)*(1-abs(2*x/l))**el-q.random()*.22))
+        K.append((l/2,-3));ly=[];ker=[]
+        for z in(1.0,4.5):
+            for i in range(ab):
+                x=-l/2+l/ab*(i+.5)
+                if z<2 and ab>4 and i==ab//2:ly.append(iv(x,-.1,1.7,2.9,5));ker.append((x,-.1,1.7,2.9));continue
+                for e in(-.62,.62):ly.append(tegla(x+e,z,.92,1.45))
+                ker.append((x,z,2.16,1.45))
+        lap(K,ly,v,k,m4)
+        for x,z,w,h in ker:lap(tegla(x,z-.18,w+.5,h+.42),[tegla(x+e,z,.92,1.45) for e in(-.62,.62)] if w>2 else [iv(x,z,w,h,5)],.2,b,m4@T_((0,-v/2-.02,0)))
+    fal(L,.8,T_((0,-D/2,0)),6,sd=3);fal(L,.8,RZ(math.pi)@T_((0,-D/2,0)),6,sd=5);fal(D,.9,RZ(math.pi/2)@T_((0,-L/2,0)),3,7.4,7.5,sd=7);fal(D,.9,RZ(-math.pi/2)@T_((0,-L/2,0)),3,7.4,7.5,sd=9)
+    doboz(0,0,3.7,L-1.2,D-1.2,.3,so);doboz(0,0,-.6,L-1.2,D-1.2,.5,so);doboz(0,1.5,0,L-2,.4,7,so)
+    # a tető: két törtsík, a szélén kilógó lemez; a jobb vége beszakadt
+    for y0,y1 in((-D/2-.5,0),(0,D/2+.5)):
+        for a,c,h0,h1 in((-L/2-.4,-L/4,7.45,8.6),(-L/4,L/12,8.6,9.72),(L/12,L/3.2,9.55,8.35)):halo([(a,y0,h0),(c,y0,h1),(c,y1,h1+.25*(y1>0)),(a,y1,h0+.25*(y1>0))],[(0,1,2,3)],fe);halo([(a,y0,h0-.10),(c,y0,h1-.10),(c,y1,h1-.1),(a,y1,h0-.1)],[(3,2,1,0)],so)
+    for t in range(9):x=-L/2+t*2.05;zz=lambda x:7.45+(x+L/2+.4)/(L/4-.4+.8)*1.15 if x<-L/4 else 8.6+(x+L/4)/(L/3)*1.12 if x<L/12 else 9.55-(x-L/12)*.226;henger((x,-D/2-.5,zz(x)+.04),(x,D/2+.5,zz(x)+.04),.05,.05,fe,6)
+    # támfal, lépcső, zászlórudak
+    for x,w,h in((-13.5,9,1.5),(-2.6,8.6,1.75),(9.2,8.2,1.5),(18.5,6,1.3)):doboz(x,-D/2-7.2,-3,w,.9,3+h,k,fas=.12);[doboz(x-w/2+(i+.5)*w/int(w/1.1),-D/2-7.2,h,1.0,1.05,.24,b,r.uniform(-.05,.05),.05) for i in range(int(w/1.1))]
+    for i in range(9):doboz(-6.3+i*.02,-D/2-3.6+i*.32,-.2,2.2,.34,.3+i*.24,b)
+    for i,x in enumerate((-5.6,-3.6,-1.6,.4)):
+        henger((x,-D/2-6.4,-.2),(x,-D/2-6.4,5.2),.05,.035,anyag("rud",(.75,.75,.74),kulon="rud",ro=.4,me=.6,folt=0),8)
+        sz=[[(.05,.25,.09),(.9,.9,.88),(.65,.03,.04)],[(.03,.09,.36)]*3,[(.80,.80,.78),(.65,.03,.04),(.80,.80,.78)],[(.88,.62,.05),(.65,.03,.04),(.88,.62,.05)]][i];nev=["ol","eu","at","ve"][i]
+        for q in range(3):
+            v=[];f=[]
+            for a in range(5):
+                u=(q+a/4)/3;v+=[(x+.05+u*1.7,-D/2-6.4+.16*math.sin(u*7+i)*u,z-u*.35) for z in(5.05,3.95)]
+            for a in range(4):o=a*2;f+=[(o,o+1,o+3,o+2)]
+            m=anyag("zaszlo_"+nev+str(q),sz[q],folt=0);halo(v,f,m);halo([(a,b_+.012,c) for a,b_,c in v],[t[::-1] for t in f],m)
+    for i in range(52):
+        x=r.uniform(-19,20);y=r.choice([-1,1])*r.uniform(D/2+1,D/2+5.5);q=r.uniform(.25,.95);doboz(x,y,-.3,q*1.3,q,q*.9,k,r.uniform(0,3),.12*q,rx=r.uniform(-.3,.3))
+def kastely(): # Val Badia kastélya: magas, fehér lakótorony palatetővel, őrtornyocskákkal, kerek bástyával, pártázatos várfallal
+    f=anyag("varfal_f",(.86,.82,.73),fe=.35,csorgas=.9);kv=anyag("kvarc",(.60,.57,.51),fe=.3);z=anyag("zsalu_b",(.20,.10,.055),fa=9);w,d,h=19,16,18.5;doboz(0,0,-8,w,d,h+8,f);p=anyag("palateto",(.150,.150,.158),cserep=1,fe=.35);konty(0,0,h,w,d,8.4,p,.9);doboz(0,0,h-.05,w+.7,d+.7,.35,f)
+    for m4,ww,yy,nn in((None,w,-d/2,4),(RZ(math.pi),w,-d/2,4),(RZ(math.pi/2),d,-w/2,3),(RZ(-math.pi/2),d,-w/2,3)):
+        for k,(zz,aw,ah) in enumerate(((2.4,.55,.8),(6.1,.75,1.1),(9.7,.8,1.25),(13.0,.8,1.25),(16.0,.62,.8))):
+            for i in range(nn):
+                if (i*7+k*3+nn)%5==0:continue
+                x=-ww/2+ww/nn*(i+.5)+((i*5+k*3)%3-1)*.35;M_=(m4 or Matrix())@T_((0,yy,0));lap(tegla(x,zz-.16,aw+.44,ah+.34),[tegla(x,zz,aw,ah)],.14,kv,M_@T_((0,-.06,0)));lap(tegla(x,zz,aw,ah),[],.05,ABL(),M_@T_((0,-.03,0)))
+    for x,y in((-1,-1),(1,-1),(1,1),(-1,1)):
+        x*=w/2;y*=d/2
+        for q in range(10):doboz(x-.0*x,y,-1+q*1.55,.9+.25*(q%2),.9+.25*((q+1)%2),.72,kv,fas=.05)
+        henger((x,y,h-5.2),(x,y,h-3.8),.12,1.15,f,14);henger((x,y,h-3.8),(x,y,h+.7),1.15,1.15,f,14);nyolcszog(h+.7,h+4.6,1.62,.03,p,x,y);henger((x,y,h+4.4),(x,y,h+5.5),.05,.02,VAS(),6)
+        for a in(0,.5,1,1.5):lap(iv(0,h-1.6,.32,.9,5),[],.05,ABL(),T_((x,y,0))@RZ(a*math.pi+.785)@T_((0,-1.16,0)))
+    for x,y in((-3.6,2.2),(4.4,-1.4)):doboz(x,y,h+3,1.3,1.0,5.4,f);doboz(x,y,h+8.4,1.7,1.4,.22,kv);konty(x,y,h+8.6,1.3,1.0,.5,p,.2)
+    henger((-3.4,0,h+8.2),(-3.4,0,h+10.2),.05,.02,VAS(),6)
+    k=anyag("varfalko",(1.50,1.52,1.65),kep="kofal",lept=.22,fe=.45,csorgas=.5);P=[(-21,-14),(13,-16.5),(24,-10),(23,12),(-3,17),(-21,10)];n=len(P)
+    for i in range(n):
+        a,b=Vector((*P[i],0)),Vector((*P[(i+1)%n],0));e=b-a;o=doboz(0,0,-11,e.length,1.3,14.4,k,math.atan2(e.y,e.x));o.data.transform(T_((a+b)/2));m=int(e.length/2.0)
+        for q in range(m):v=a.lerp(b,(q+.5)/m);doboz(v.x,v.y,3.4,1.15,1.3,1.05,k,math.atan2(e.y,e.x));doboz(v.x,v.y,4.45,1.35,1.5,.16,kv,math.atan2(e.y,e.x))
+    X,Y=13,-16.5;henger((X,Y,-11),(X,Y,8.6),5.2,4.7,f,24);nyolcszog(8.6,12.6,5.75,.05,p,X,Y);henger((X,Y,8.3),(X,Y,8.65),4.95,4.95,kv,24)
+    for a in(-1.1,-.3,.5,1.3):
+        for zz in(1.2,5.4):lap(iv(0,zz,.62,1.2,5),[],.05,ABL(),T_((X,Y,0))@RZ(a+(.35 if zz>3 else 0))@T_((0,-(4.98 if zz<3 else 4.80),0)))
 def kapu(): # rajt-cél: terméskő pillérek, ácsolt gerendahíd, címertábla, világító felirat
     k=TERM();s_=SOTET();b_=BARNA();led=anyag("led_felirat",(1.,.66,.26),kulon="led_felirat",er=3.0,folt=0);ar=anyag("aranyf",(.95,.66,.24),kulon="aranyf",ro=.28,me=1.,folt=0,er=.3);bd=anyag("bordof",(.17,.012,.016),kulon="bordof",ro=.4,folt=0,er=.5);fk=anyag("feketef",(.014,.014,.015),kulon="feketef",ro=.5,folt=0);fh=anyag("feherf",(.93,.93,.90),kulon="feherf",ro=.5,folt=0,er=.6);W=9.7
     for s in(-1,1):
@@ -261,6 +296,33 @@ def tehen(): # legelő tehén (barna, világos has és orr)
         tomlo([((s*.13,-1.36,.72),.03,.03,0),((s*.22,-1.355,.71),.05,.065,0),((s*.31,-1.35,.67),.015,.02,0)],B,6);henger((s*.09,-1.33,.79),(s*.21,-1.36,.90),.030,.022,anyag("szarv",(.75,.70,.58)),6);henger((s*.21,-1.36,.90),(s*.22,-1.42,1.02),.022,.006,anyag("szarv",(1,1,1)),6)
     tomlo([((0,.42,.62),.15,.10,0),((0,.62,.60),.17,.13,0),((0,.78,.64),.10,.09,0)],V,10);henger((0,1.12,1.22),(0,1.17,.62),.035,.022,B,6);henger((0,1.17,.64),(0,1.18,.42),.04,.055,SOTET(),6);henger((0,-1.20,.58),(0,-1.20,.42),.05,.085,anyag("kolomp",(.42,.30,.12)),8)
 # ---------- távoli változat: tömeg + rásütött kép ----------
+def auto(): # parkoló kombi: fehérre sütve, a játékban példányonként színezve (az üveg, gumi sötét marad)
+    fe=anyag("autofeny",(.80,.80,.80),folt=0);uv=anyag("autouveg",(.018,.022,.028),folt=0);mu=anyag("automu",(.035,.036,.038),folt=.1);gu=anyag("autogumi",(.022,.022,.022),folt=.1);kr=anyag("autofelni",(.42,.43,.45),folt=0);pi=anyag("autopiros",(.42,.012,.012),folt=0);la=anyag("autolampa",(.72,.76,.80),folt=0)
+    # hosszmetszet: (y, övvonal, tető, tetőszél félszélesség, fél szélesség); az orr a -Y felé
+    P=[(-2.22,.62,.64,.58,.66),(-2.12,.74,.78,.70,.80),(-1.75,.84,.90,.74,.87),(-1.1,.92,.99,.74,.90),(-.92,.95,1.03,.74,.90),(-.22,.97,1.43,.60,.90),(.15,.98,1.49,.59,.90),(1.05,1.0,1.49,.58,.90),(1.55,1.01,1.44,.57,.89),(2.0,1.01,1.05,.70,.87),(2.13,.86,.90,.74,.84),(2.2,.60,.62,.70,.78)]
+    def gyuru(y,b,t,wr,w):
+        L=[(w*.90,.24),(w*.985,.36),(w,.58),(w*.985,b-.08),(w*.95,b),(wr+.03,max(b+.01,t-.07)),(wr-.10,t),(wr*.45,t+.025)];return [(x,y,z) for x,z in L]+[(-x,y,z) for x,z in L[::-1]]
+    n=len(P);G=[gyuru(*q) for q in P];m=16;cs=[tuple(c) for g_ in G for c in g_];F={0:[],1:[],2:[]}
+    for i in range(n-1):
+        for j in range(m-1):
+            q=(i*m+j,i*m+j+1,(i+1)*m+j+1,(i+1)*m+j);k=0
+            if j in(4,10) and 4<=i<=8:k=1
+            if j in(5,6,7,8,9) and i in(4,8):k=1
+            if j in(0,14):k=2
+            F[k].append(q[::-1])
+    F[0]+=[tuple(range(m)),tuple((n-1)*m+j for j in range(m-1,-1,-1))]
+    for k,mt in((0,fe),(1,uv),(2,mu)):
+        b=bmesh.new();vv=[b.verts.new(c) for c in cs]
+        for f in F[k]:b.faces.new([vv[a] for a in f])
+        bmesh.ops.delete(b,geom=[v for v in b.verts if not v.link_faces],context="VERTS");bmesh.ops.recalc_face_normals(b,faces=b.faces) if False else None;me=bpy.data.meshes.new("a");b.to_mesh(me);b.free()
+        for f in me.polygons:f.use_smooth=k==0
+        o=uj("a",me,mt)
+    for s in(-1,1):
+        for y in(-1.38,1.30):henger((s*.70,y,.33),(s*.905,y,.33),.40,.40,mu,18);henger((s*.72,y,.32),(s*.925,y,.32),.32,.32,gu,18);henger((s*.80,y,.32),(s*.935,y,.32),.205,.205,kr,12);henger((s*.80,y,.32),(s*.942,y,.32),.06,.06,mu,8)
+        doboz(s*.62,-2.09,.60,.32,.16,.15,la,s*.28,.03);doboz(s*.70,2.10,.70,.24,.12,.26,pi,-s*.18,.03);doboz(s*.98,-.62,.96,.18,.12,.13,mu,0,.03)
+        for y in(-.18,.55):doboz(s*.735,y,.99,.05,.06,.44,fe if False else mu,ry=-s*.62)
+        doboz(s*.885,.12,.80,.05,.17,.03,mu);doboz(s*.885,1.0,.80,.05,.17,.03,mu);doboz(s*.50,.62,1.50,.035,1.5,.035,mu)
+    doboz(0,-2.19,.26,1.36,.10,.20,mu,0,.03);doboz(0,-2.185,.50,.62,.08,.10,mu);doboz(0,2.17,.28,1.40,.10,.20,mu,0,.03);doboz(0,-2.25,.36,.46,.02,.10,la);doboz(0,2.19,.70,.46,.05,.10,la);doboz(0,0,.2,1.5,3.9,.1,gu)
 def nagyol(meretek):
     def f(nev):
         w,d,h,m,tul,*kont=meretek;kont=kont[0] if kont else 0;W,D=w/2+tul,d/2+tul;e=h-m/(w/2)*tul;v=[(-w/2,-d/2,-2.5),(w/2,-d/2,-2.5),(w/2,d/2,-2.5),(-w/2,d/2,-2.5),(-w/2,-d/2,h),(w/2,-d/2,h),(w/2,d/2,h),(-w/2,d/2,h),(0,-d/2,h+m),(0,d/2,h+m),(-W,-D,e),(W,-D,e),(W,D,e),(-W,D,e),(0,-D,h+m+.2),(0,D,h+m+.2)]
@@ -273,7 +335,7 @@ def tavtest(n):
     if n in TAV:return nagyol(TAV[n])(n)
     o=nagyol((13,26,12.35,3.05,1.7) if n=="villa_hotel_b" else (12,26,9.6,3.6,1.3,7.0))(n);o.data.transform(RZ(math.pi/2));return o
 g.tavtest=tavtest;g.KETREC["villa_albergo"]=2.6
-MERET=dict(villa_hotel_a=2048,villa_hotel_b=2048,villa_haz_a=1536,villa_haz_b=1536,villa_haz_c=1536,villa_menedek=2048,villa_albergo=2048,villa_pajta=1024,campanile=2048,templom_c=1536,templom_colle=1536,erom=2048,kastely=2048,kapu=2048,allomas=1024,pilon=512,kabin=512,emlekmu=512,tehen=256)
+MERET=dict(villa_hotel_a=2048,villa_hotel_b=2048,villa_haz_a=1536,villa_haz_b=1536,villa_haz_c=1536,villa_menedek=2048,villa_albergo=2048,villa_pajta=1024,campanile=2048,templom_c=1536,templom_colle=1536,erom=2048,kastely=2048,kapu=2048,allomas=1024,pilon=512,kabin=512,emlekmu=512,tehen=256,auto=512)
 g.MERET.update(MERET)
 if __name__=="__main__":
     ki=sys.argv[1]
