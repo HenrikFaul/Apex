@@ -1307,7 +1307,7 @@ body.ref10at.tram06-hud .tbtn[data-k="left"],body.ref10at.tram06-hud .tbtn[data-
       <div class="card"><h3>Beépített tartalék autók</h3><div class="grid" id="car-cards"></div><p id="preload-status"></p></div>
     </div></div>
     <div data-lap="LICENCEK"><div class="grid">
-      <div class="card"><h3>Tour de Tatras: térkép, domborzat, állatok, hangok</h3><p>Útvonal: © OpenStreetMap contributors, Overture Maps Foundation (ODbL 1.0). Domborzat: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Contains modified Copernicus Sentinel data. ESA WorldCover (CC BY 4.0). High Resolution Canopy Height Maps by WRI and Meta, Tolan et al. 2024 (CC BY 4.0).</p><p>Állatok (CC BY 4.0, módosítva): „Detailed 3D model of American Bison”, Shivam Singh; „Dairy Cow”, cloud w. A bölény forrása géppel (AI) készült modell.</p><p>Hangok: National Park Service, Yellowstone Sound Library (közkincs); „Relaxing River Sound”, IceVFX (CC0).</p></div>
+      <div class="card"><h3>Tour de Tatras: térkép, domborzat, állatok, hangok</h3><p>Útvonal: © OpenStreetMap contributors, Overture Maps Foundation (ODbL 1.0). Domborzat: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Contains modified Copernicus Sentinel data. ESA WorldCover (CC BY 4.0). High Resolution Canopy Height Maps by WRI and Meta, Tolan et al. 2024 (CC BY 4.0).</p><p>Állatok (CC BY 4.0, módosítva): „Detailed 3D model of American Bison”, Shivam Singh; „Dairy Cow”, cloud w; „Realistic (Stag) Deer animal 3d model free”, iRahulRajput; „FREE High quality Red Deer 3D model (animals)”, blendertojo. A bölény és a szarvasok forrása géppel (AI) készült modell.</p><p>Hangok: National Park Service, Yellowstone Sound Library (közkincs); „Relaxing River Sound”, IceVFX (CC0); „Rain and Thunder Ambience Tübingen”, Sheyvan (CC0).</p></div>
       <div class="card"><h3>Külső 3D modellek</h3><div id="credits-list"><p>Jelenleg nincs külső modell betöltve.</p></div>
         <p>A CC Attribution-NonCommercial-ShareAlike licencű modellek kizárólag <b>nem kereskedelmi</b> célra használhatók, a szerző megjelölésével. Részletes nyilvántartás: ASSETS_LICENSES.md.</p></div>
       <div class="card"><h3>Technológia</h3><p>Three.js 0.160 (MIT), helyben mellékelve. A festések, márkák és csapatok kitaláltak, valódi szponzorlogót nem másolunk.</p></div>
@@ -1515,7 +1515,7 @@ import {gardaUt,utFolt,utKapcsolo} from "./lib/garda-ut.js";
 import {rajtJel} from "./lib/garda-disz.js";
 import {DOLOMITI,DSZEKTOR,DS} from "./lib/dolomiti-palya.js";
 import {HELVETIA,HSZEKTOR} from "./lib/helvetia-palya.js";
-import {TATRA,TSZEKTOR} from "./lib/tatra-palya.js";
+import {TATRA,TATRA3,TSZEKTOR,tatraSzakasz} from "./lib/tatra-palya.js";
 import {buildTatra,tatraJel,tatraHely,tatraTapadas,tatraModellek} from "./lib/tatra.js";
 import {buildHelvetia,helvetiaJel,helvetiaHely,helvetiaTapadas,HELVETIA_MODELLEK} from "./lib/helvetia.js";
 import {buildDolomiti,dolomitiVege,dolomitiJel,dolomitiHely,dolomitiTapadas,DOLOMITI_MODELLEK} from "./lib/dolomiti.js";
@@ -4841,7 +4841,7 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMa
    "  vec3 ph=textureLod(uPhoto,vec2(fract(pu),asin(clamp(h,0.004,1.0))*0.63661977),0.0).rgb*uPhotoTint;",
    "  if(uPhoto2K>0.001){vec3 p2=textureLod(uPhoto2,vec2(fract(atan(vW.z,vW.x)*0.15915494+0.5+uPhoto2Off),asin(clamp(h,0.004,1.0))*0.63661977),0.0).rgb*uPhoto2Tint;float e2=1.0-smoothstep(0.0,0.46,h),a2=0.5+0.5*dot(normalize(vW.xz+1e-4),normalize(sunDir.xz+1e-4));p2*=mix(vec3(0.60,0.64,0.90),mix(vec3(1.10,0.74,0.80),vec3(1.75,1.00,0.46),a2*a2),e2);p2+=dot(p2,vec3(0.33))*e2*vec3(0.42,0.10,-0.06)*(0.4+0.6*a2);{float e3=exp(-max(h,0.0)*7.5);p2=mix(p2,vec3(1.05,0.50,0.22)*(0.55+0.75*a2)*(0.55+dot(p2,vec3(0.7))),e3*0.80);}ph=mix(ph,p2,uPhoto2K);}",
    "  c=mix(c,ph+sunCol*pow(s,900.0)*2.0,uPhotoK);}",
-   " if(uBor>0.001&&h>-0.05){float hb=max(h,0.03);vec2 qb=vW.xz/hb*0.35+uTime*0.004;float fb=smoothstep(0.25,0.8,fbm(qb,4.0));c=mix(c,mix(vec3(0.34,0.375,0.41),vec3(0.66,0.70,0.735),fb)*(0.86+0.3*smoothstep(0.0,0.5,h)),uBor*0.96);} /* helyi borultság (Tátra, szurdok) */",
+   " if(uBor>0.001&&h>-0.05){float hb=max(h,0.03);vec2 qb=vW.xz/hb*0.35+uTime*0.004;float fb=smoothstep(0.25,0.8,fbm(qb,4.0));c=mix(c,mix(vec3(0.34,0.375,0.41),vec3(0.66,0.70,0.735),fb)*(0.86+0.3*smoothstep(0.0,0.5,h))*mix(vec3(1.0),vec3(0.40,0.43,0.50)*(0.72+0.75*smoothstep(0.30,0.75,fbm(qb*0.55+3.0,4.0))),clamp(uBor-1.0,0.0,1.0)),min(uBor,1.0)*0.96);} /* helyi borultság (Tátra, szurdok) */",
    " float fogAmt=exp(-max(h,0.0)*mix(11.0,17.0,uPhotoK))*mix(0.42,0.26,clamp(sunset,0.0,1.0)*pow(sunSide,2.0)); /* APEX-ITER-SKY */",
    " c=mix(c,uFogCol,max(fogAmt,uKodEg*exp(-max(h,0.0)*8.0)*.92));",
    " if(h<0.0)c=mix(c,uFogCol*0.82,clamp(-h*6.0,0.0,1.0));",
@@ -5569,7 +5569,7 @@ if(!_apexLayoutOld){const _x={"apex-alpen":[{"x":0.05,"y":0.7523,"e":2},{"x":0.2
 const BUDAPEST={id:"budapest",name:"Budapest — Duna-parti esti pálya",country:"Magyarország",city:"Budapest",length_km:4.4,corners:14,type:"utcai",
   environment:"város, folyópart",time_of_day:"éjszaka",priority:1,series:"APEX Budapest",landmarks:["HENRISLABS torony","Országház","Lánchíd","kivilágított paloták"],track_width_m:13,elevation:"sík",
   control_points:[{x:.90,y:.70},{x:.905,y:.52},{x:.90,y:.34},{x:.89,y:.20},{x:.82,y:.10},{x:.69,y:.09},{x:.60,y:.17},{x:.62,y:.31},{x:.52,y:.41},{x:.36,y:.35},{x:.20,y:.40},{x:.13,y:.56},{x:.22,y:.70},{x:.38,y:.66},{x:.51,y:.73},{x:.59,y:.88},{x:.74,y:.92},{x:.86,y:.85}]};
-const ALL_TRACKS=[GARDA,GARDA_ROVID,DOLOMITI,HELVETIA,TATRA,BUDAPEST,APEX_ALPEN,NEON_CITY,DESERT_HIGHWAY].concat(TRACK_DB.tracks);
+const ALL_TRACKS=[GARDA,GARDA_ROVID,DOLOMITI,HELVETIA,TATRA,TATRA3,BUDAPEST,APEX_ALPEN,NEON_CITY,DESERT_HIGHWAY].concat(TRACK_DB.tracks);
 /* ===== APEX-P0IDENTITY: pálya-karakter rendszer (P0 sáv 5/5) =====
    Minden pálya saját: szélesség, kerb-típus/szélesség/profil, kifutó-anyag/
    szélesség/tint, fal-közelség (sín+kerítés+fizikai limit együtt mozog),
@@ -5585,6 +5585,7 @@ const P0_IDENTITY={
  "garda":{"label":"Tópart, galériák, szurdok — 19,5 km","arch":"orszagut","w":11.5,"kerb":"flat","kerbW":0.9,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":350,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.55,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Terrazza del Brivido, Forra-szurdok, citromkertek"},
  "garda-rovid":{"label":"Tópart, galériák, panorámaút — 9,8 km","arch":"orszagut","w":11.5,"kerb":"flat","kerbW":0.9,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":170,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.55,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"galériák, panorámaút, citromkertek"},
  "dolomiti":{"label":"Hat hágó, sziklafalak, szerpentinek — 22,5 km","arch":"orszagut","w":11.5,"kerb":"flat","kerbW":0.9,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":221,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.5,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Cinque Torri, Sassolungo, Marmolada, Passo Giau"},
+ "tatra3":{"label":"Szabadság útja: villamos, Smokovec záporban, szivárvány, arany völgy — 21,1 km","arch":"orszagut","w":9,"kerb":"flat","kerbW":0.6,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":285,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.5,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Tátrai villamos, Starý Smokovec, Gerlach, völgyhidak, Mengusovce"},
  "tatra":{"label":"Valódi út rajttól célig: határhíd, Ždiar, vízesés, naplemente — 28,2 km","arch":"orszagut","w":9,"kerb":"flat","kerbW":0.6,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":328,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.5,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Határhíd, Ždiar, vízesés és viadukt, Lomnici-csúcs"},
  "helvetia":{"label":"Vízesés, tópart, szerpentinek, óváros — 25,6 km","arch":"orszagut","w":11.5,"kerb":"flat","kerbW":0.9,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":135,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.5,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Eiger, Staubbach, Brienzi-tó, Bürgenstock, Kapellbrücke"},
  "monaco":{"label":"Szűk utcai — falak között","arch":"utcai-szuk","w":10.5,"kerb":"painted","kerbW":0.7,"kerbH":0.015,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.7,"runoffTint":"b9bec6","wall":1.9,"elev":22,"f1":1,"f2":3,"grip":0.96,"offGrip":0.62,"bump":0.75,"fog":1.15,"expo":-0.02,"dens":1.1,"lm":"kikötő, alagút, Casino"},
@@ -26104,7 +26105,7 @@ function putCrowd(list,seed){
   envStats.crowdPersons=(envStats.crowdPersons||0)+list.length;
 }
 function propCulling(){propCells=[];let next=0;cinematicAnims.push(t=>{propU.time.value=t%3600;if(t<next)return;next=t+.25;
-  for(const m of propCells){const c=m.boundingSphere||(m.boundingSphere=new THREE.Box3().setFromObject(m).getBoundingSphere(new THREE.Sphere()));m.visible=Math.hypot(c.center.x-camera.position.x,c.center.z-camera.position.z)<m.userData.range+c.radius;}});}
+  for(const m of propCells){const c=m.userData.gomb||(m.userData.gomb=new THREE.Box3().setFromObject(m).getBoundingSphere(new THREE.Sphere()));m.visible=Math.hypot(c.center.x-camera.position.x,c.center.z-camera.position.z)<m.userData.range+c.radius;}});}
 /* Terep: közel a pálya magassága, távolabb dombok; ahol víz van, a part felé lesüllyed */
 let envSea=null;
 function planSea(){
@@ -26426,6 +26427,7 @@ async function gardaKornyezet(gen){
 async function dolomitiKornyezet(gen){
   floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
   await loadAlakok(IS_MOBILE);
+  if(currentTrack.tatra)tatraSzakasz(currentTrack.tatra);
   await(currentTrack.tatra?buildTatra:currentTrack.helvetia?buildHelvetia:buildDolomiti)({G:envGroup,nyilt:NYILT,camera,samples,tangents,sides,curv,signedCurv,banks,N,segLen,trackLen,W:ROAD_W,wall:p0id(currentTrack).wall,sampleAt,sideSpot,bankY,treeInst,TREE_H,TREE_ASPECT,putCells,putProps,putCrowd,rangedAdd,modelMesh,propMesh,
     low:IS_MOBILE||cfg.quality==="low",mobil:IS_MOBILE,stats:envStats,anims:cinematicAnims,floodHeads,rng,bannerTex,hasModel,nap:gardaNap(),
     csomok:l=>{const c=new THREE.Color();chunkedInst(csomoForma(),csomoAnyag(),l,(t,i,m)=>{dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.rot,0);dummy.scale.set(t.w,t.h,t.w);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);m.setColorAt(i,c.setRGB(...t.c));},{shadow:false,pad:3,cell:70,name:"fucsomok"});dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);},
@@ -26447,7 +26449,7 @@ async function buildEnvironment(){ /* APEX-NEXT9 async */ /* REF10-START */
   let standPlan=[];const clearZones=[]; // kemping/épület zónák, ahová fa nem kerül
   envStats={track:def.id,kind:kind};window.__apexEnvStats=envStats;
   if(look().wonder)await loadWonder();
-  await(def.garda?loadModelsLazan(GARDA_MODELLEK):def.dolomiti?loadModelsLazan(def.tatra?tatraModellek(IS_MOBILE):def.helvetia?HELVETIA_MODELLEK:DOLOMITI_MODELLEK):loadModels(trackModels()));osz.value=look().autumn||0;
+  await(def.garda?loadModelsLazan(GARDA_MODELLEK):def.dolomiti?loadModelsLazan(def.tatra?tatraModellek(IS_MOBILE,def.tatra):def.helvetia?HELVETIA_MODELLEK:DOLOMITI_MODELLEK):loadModels(trackModels()));osz.value=look().autumn||0;
   if(_gen!==_envBuildGen)return;
   p0bldReset(def.id);apexIntUni.uNeon.value=look().neon;apexIntUni.uCity.value=look().street?1:.25; /* APEX-P0BLD */
   kozelFak=[];propCulling();planSea();planDuna();{const L=look();kerbA.value.set(L.kerb[0]);kerbB.value.set(L.kerb[1]);}
@@ -33843,9 +33845,10 @@ function emitSparks27(pos, dir, intensity = 1, count, floorY) {
    opts: {raining, groundY, camVel:{x,z}} — alapból cfg/camera. */
 function updateSpray27(dt, opts = {}) {
   const raining = opts.raining ?? (typeof cfg !== "undefined" && cfg.weather === "rain");
-  spray27State.intensity += ((raining ? 1 : 0) - spray27State.intensity) *
+  const zapor = !raining && cfg.weather === "golden" && gardaAll && gardaAll.zapor || 0;   // a pálya egy részén átvonuló zápor
+  spray27State.intensity += ((raining ? 1 : zapor) - spray27State.intensity) *
     Math.min(1, dt * (raining ? 0.9 : 2.2));
-  if (raining) spray27State.wetness = Math.min(1, spray27State.wetness + dt * 0.25);
+  if (raining || zapor > spray27State.wetness) spray27State.wetness = Math.min(raining ? 1 : zapor, spray27State.wetness + dt * 0.25);
   else spray27State.wetness = Math.max(0, spray27State.wetness - dt * SPRAY27_TUNE.dryRate);
   const inten = spray27State.intensity;
   const fedve = gardaAll ? Math.max(0, 1 - gardaAll.b * 1.6) : 1;   // alagútban, galériában nem esik
@@ -35250,7 +35253,7 @@ const AudioSys = (() => {
     S.verbGain.gain.setTargetAtTime(0.10 + 0.62 * k, t, 0.12); S.engVerb.gain.setTargetAtTime(0.35 + 0.75 * k, t, 0.12);
   }
   /* A pálya helyi hangjai (vízesés, patak, kolomp, bölény): h = név -> hangerő 0..1, null = csend. Csak a pályán töltődnek le. */
-  const HELYI = { viz: ["t-vizeses", 0.85], patak: ["t-patak", 0.5], kolomp: ["t-kolomp", 0.35], boleny: ["t-boleny", 0.6] };
+  const HELYI = { viz: ["t-vizeses", 0.85], patak: ["t-patak", 0.5], kolomp: ["t-kolomp", 0.35], boleny: ["t-boleny", 0.6], zapor: ["t-zapor", 0.7] };
   function setHely(h) {
     if (!S.ctx || !S.master) return;
     const e = S.hely || (S.hely = {}), C = S.ctx;

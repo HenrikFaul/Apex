@@ -1,5 +1,13 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-24 — Tour de Tatras, Szabadság útja: Tatranská Lomnica – Starý Smokovec – Mengusovce
+- **Új pálya:** 21,1 km a valódi úton, rajttól célig, a Gerlach, a Slavkovský štít és a Kriváň valódi gerincei alatt.
+- **Tátrai villamos:** a valódi vágány és felsővezeték végig az út mellett fut, rajta járó piros szerelvényekkel, megállókkal.
+- **Átvonuló zápor:** Smokovecnél sötét felhők, eső, vizes, csúszósabb út és távoli mennydörgés; utána kitisztul, szivárvány áll be, a völgy arany fényben, a cél alkonyban van.
+- **Út mente:** két völgyhíd pilléreken, rácsos gyaloghíd kőtornyokkal, szarvasok, tehenek, bölények; hat helyen kilátás nyílik a hegyláncra.
+- **Javítva:** az eltolt helyzetű tárgyakat a játék tévesen takartnak vette, ezért nem látszott például a patak a határhíd alatt. Nyárra zöldek a vörösfenyők is mindkét tátrai szakaszon.
+- Források a Licencek lapon és a `docs/TATRA.md` fájlban.
+
 ## 2026-12-24 — Tour de Tatras, első szakasz: Jurgów – Ždiar – Tatranská Lomnica
 - **Új pálya:** 28,2 km a valódi út nyomvonalán, kicsinyítés és körré zárás nélkül, rajttól célig. Útvonal: OpenStreetMap; domborzat: Copernicus magassági adatok, a Magas- és a Bélai-Tátra valódi gerinceivel, hófoltokkal.
 - **Helyszínek:** rácsos határhíd a patak fölött, Ždiar faházai és kolibája, viadukt és vízesés a kotlinai szurdokban, bölénylegelő, naplemente Tatranská Lomnicában. A 723 épület, a kerítések és az állatok az átadott csomag valódi helyein állnak.
