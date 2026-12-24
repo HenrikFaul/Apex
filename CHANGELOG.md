@@ -1,5 +1,10 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-24 — Kármentés 14: részletes pilótafülke és mobilos változat
+- Új pilótafülke: GT- és formulakormány 3D gombokkal, forgatókkal, élő kijelzővel, kesztyűs kézzel, karbonnal, bőrrel, varrással, esőcseppekkel.
+- Telepíthető telefonra és tabletre: teljes képernyő, fekvő nézet, magától frissül.
+- Választható kormányzás: két gomb, döntés vagy csúszka; döntésnél középállás és érzékenység. Részletek: `docs/KARMENTES_14.md`.
+
 ## 2026-12-23 — Kármentés 13: a Forma-autók
 - A Forma-autókról eltűntek a modellek textúráiba égetett valódi márkák: csapatfestésünk, saját gumi, felni és karbon került a helyükre (`lib/forma.js`).
 - A Forma-mezőny a kitalált csapatok (NORDWALD, OKTAN+, SOLYOM…) festését viseli.
