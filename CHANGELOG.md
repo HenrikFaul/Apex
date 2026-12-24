@@ -1,5 +1,12 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-24 — Dolomitok 2: pontosabb hegyek, élőbb út mente
+- **Újrafaragott hegyek:** a sziklafalakat víz- és omlásszimuláció formálja, alattuk valódi törmelékkúpok; a csúcsok körül felhőpárák úsznak.
+- **Út mente:** törpefenyő, kibukkanó sziklacsoportok, nagy tömbök a hágókon, részletesebb gyep, változatosabb fenyők és vörösfenyők.
+- **Épületek:** új Valparola-erőd zászlókkal és új Badia-kastély kerek bástyával; parkolók autókkal, fehér sátrak a rajtnál, betonfal fugákkal és guminyomokkal.
+- **Alkony:** narancs horizont, ibolya felhők, csak a csúcsok izzanak.
+- **Javítás:** verseny közben hosszabb pályáról rövidebbre váltva nem fut hibára a vezetéssegéd.
+
 ## 2026-12-24 — Új pálya: Gran Premio delle Dolomiti
 - **22,5 km-es hegyi kör:** Cortina, Falzarego, Valparola, Badia, Corvara, Gardena, Sella, Pordoi, Arabba, Colle Santa Lucia, Giau.
 - **Blenderben készült hegyek és falvak:** 19 sziklatömb, szállók, menedékházak, harangtorony, templom, kastély, erőd, felvonók, tengerszem, tehenek.

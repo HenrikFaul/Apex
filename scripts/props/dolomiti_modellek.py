@@ -180,6 +180,9 @@ def erom(): # a Valparola-erőd: kétszintes, szürke tömbkő rom ferde fémtet
         lap(K,ly,v,k,m4)
         for x,z,w,h in ker:lap(tegla(x,z-.18,w+.5,h+.42),[tegla(x+e,z,.92,1.45) for e in(-.62,.62)] if w>2 else [iv(x,z,w,h,5)],.2,b,m4@T_((0,-v/2-.02,0)))
     fal(L,.8,T_((0,-D/2,0)),6,sd=3);fal(L,.8,RZ(math.pi)@T_((0,-D/2,0)),6,sd=5);fal(D,.9,RZ(math.pi/2)@T_((0,-L/2,0)),3,7.4,7.5,sd=7);fal(D,.9,RZ(-math.pi/2)@T_((0,-L/2,0)),3,7.4,7.5,sd=9)
+    for x in(-1,1):
+        for y in(-1,1):
+            for q in range(17):doboz(x*(L/2+.02),y*(D/2+.02),-1+q*.5,1.25+.35*(q%2),1.25+.35*((q+1)%2),.5,k,fas=.04)
     doboz(0,0,3.7,L-1.2,D-1.2,.3,so);doboz(0,0,-.6,L-1.2,D-1.2,.5,so);doboz(0,1.5,0,L-2,.4,7,so)
     # a tető: két törtsík, a szélén kilógó lemez; a jobb vége beszakadt
     for y0,y1 in((-D/2-.5,0),(0,D/2+.5)):
