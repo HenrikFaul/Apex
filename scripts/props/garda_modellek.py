@@ -373,6 +373,30 @@ def kapu():
             me.transform(M@Matrix.Translation((0,-.16,zz))@Matrix.Rotation(math.pi/2,4,"X"));me.materials.clear();uj("t",me,mm)
 def tabla_nyil(): # visszapillantó tükör és kis útmenti oltár a hajtűkhöz
     f=K();doboz(0,0,0,1.5,1.0,1.6,f);lap([(-.8,1.6),(-.8,2.9),(0,3.6),(.8,2.9),(.8,1.6)],[iv(0,1.75,.9,1.3,8)],.9,FEHER(),Matrix.Translation((0,-.45,0)));doboz(0,.3,1.7,1.1,.1,1.6,anyag("kek",(.10,.20,.42),fs=2));cserep((-1.05,-.6,2.85),(-1.05,.6,2.85),(0,.6,3.75),(0,-.6,3.75));cserep((1.05,.6,2.85),(1.05,-.6,2.85),(0,-.6,3.75),(0,.6,3.75))
+# távoli változat: néhány doboz és tetősík, amelyre a részletes modell képe sül (kijelölt -> aktív)
+def tavtest(n):
+    v=[];f=[]
+    def q(*p):k=len(v);v.extend(p);f.append(tuple(range(k,k+len(p))))
+    def test(x,y,w,d,z0,h):
+        a,b,c,e=x-w/2,x+w/2,y-d/2,y+d/2;q((a,c,z0),(b,c,z0),(b,c,h),(a,c,h));q((b,e,z0),(a,e,z0),(a,e,h),(b,e,h));q((b,c,z0),(b,e,z0),(b,e,h),(b,c,h));q((a,e,z0),(a,c,z0),(a,c,h),(a,e,h))
+    def konty(w,d,h,m):
+        W,D=w/2+.55,d/2+.55;g=max(0,W-D);a,b,c,e=(-W,-D,h),(W,-D,h),(W,D,h),(-W,D,h);l,r=(-g,0,h+m),(g,0,h+m)
+        if g:q(a,b,r,l);q(c,e,l,r)
+        else:q(a,b,r);q(c,e,r)
+        q(b,c,r);q(e,a,l)
+    if n=="villa_a":test(0,0,15,10,-1.5,7.2);konty(15,10,7.2,2.35)
+    if n=="villa_b":test(0,0,9.5,9,-1.5,10.4);konty(9.5,9,10.4,1.95)
+    if n=="villa_c":
+        test(0,0,12,8.5,-.6,6.6);W,D=6.45,4.7;q((-W,-D,6.65),(W,-D,6.65),(W,0,8.85),(-W,0,8.85));q((W,D,6.65),(-W,D,6.65),(-W,0,8.85),(W,0,8.85))
+        for s in(-1,1):p=[(s*6,-4.25*s,6.6),(s*6,4.25*s,6.6),(s*6,0,8.7)];q(*p)
+        test(7.6,.6,3.6,6.4,-.6,3.3);q((5.9,-3.1,3.15),(9.8,-3.1,3.15),(9.8,4.2,4.65),(5.9,4.2,4.65))
+    me=bpy.data.meshes.new("tav");me.from_pydata(v,[],f);me.update();o=bpy.data.objects.new("tav",me);bpy.context.scene.collection.objects.link(o);return o
+def tavoli(nev,forras,ki,S=512):
+    sc=bpy.context.scene;o=tavtest(nev);bpy.ops.object.select_all(action="DESELECT");o.select_set(True);bpy.context.view_layer.objects.active=o;o.data.uv_layers.new(name="bake")
+    bpy.ops.object.mode_set(mode="EDIT");bpy.ops.mesh.select_all(action="SELECT");bpy.ops.uv.smart_project(angle_limit=1.15,island_margin=.01);bpy.ops.object.mode_set(mode="OBJECT")
+    im=bpy.data.images.new(nev+"_tav",S,S,alpha=False);q=bpy.data.materials.new(nev+"_tav");q.use_nodes=True;b=q.node_tree.nodes["Principled BSDF"];b.inputs["Roughness"].default_value=.9;t=q.node_tree.nodes.new("ShaderNodeTexImage");t.image=im;q.node_tree.nodes.active=t;o.data.materials.append(q)
+    forras.select_set(True);bk=sc.render.bake;bk.use_selected_to_active=True;bk.cage_extrusion=1.0;bk.max_ray_distance=4.5;bpy.ops.object.bake(type="COMBINED",use_clear=True,margin=6);bk.use_selected_to_active=False;im.pack();q.node_tree.links.new(t.outputs[0],b.inputs["Base Color"])
+    bpy.ops.object.select_all(action="DESELECT");o.select_set(True);p=os.path.join(ki,"g_"+nev+"_lod1.glb");bpy.ops.export_scene.gltf(filepath=p,export_format="GLB",use_selection=True,export_image_format="WEBP",export_image_quality=80,export_yup=True);print("KÉSZ",nev+"_lod1",os.path.getsize(p)//1024,"KB",flush=True);bpy.data.objects.remove(o)
 MERET=dict(villa_a=2048,villa_b=1024,villa_c=2048,templom=2048,var=2048,limonaia=1024,riva=1024,jacht=1024,terrazza=1024,molo=1024,kapu=2048,tabla_nyil=512,olajfa=256,olajfa_lod1=128,citromfa=128,citromfa_lod1=64)
 def csakbake(o):
     for n in[l.name for l in o.data.uv_layers if l.name!="bake"]:o.data.uv_layers.remove(o.data.uv_layers[n])
@@ -398,6 +422,7 @@ def kesz(nev,ki):
         im=bpy.data.images.new(nev+"_szin",S,S,alpha=False);im.colorspace_settings.name="sRGB"
         for m in a.data.materials:n=m.node_tree.nodes.new("ShaderNodeTexImage");n.image=im;m.node_tree.nodes.active=n;n.select=True
         sc.render.bake.margin=6;bpy.ops.object.bake(type="COMBINED",use_clear=True);im.pack()
+        if nev.startswith("villa"):tavoli(nev,a,ki)
         nm=[]
         for i,m in enumerate(a.data.materials):
             q=bpy.data.materials.new(m.name if m.get("kulon","") else nev);q.use_nodes=True;b=q.node_tree.nodes["Principled BSDF"];t=q.node_tree.nodes.new("ShaderNodeTexImage");t.image=im;q.node_tree.links.new(t.outputs[0],b.inputs["Base Color"]);b.inputs["Roughness"].default_value=m["ro"] if m.get("kulon","") else .86;b.inputs["Metallic"].default_value=m["me"] if m.get("kulon","") else 0;nm.append((m,q))

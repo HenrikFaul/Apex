@@ -1470,7 +1470,7 @@ body.ref10at.tram06-hud .tbtn[data-k="left"],body.ref10at.tram06-hud .tbtn[data-
           <option value="snow">Havas hegyi autópálya — hóesés</option>
         </select>
         <label class="lab">KÖRSZÁM</label>
-        <select id="sel-laps"><option>3</option><option>5</option><option>8</option></select>
+        <select id="sel-laps"><option>1</option><option selected>3</option><option>5</option><option>8</option></select>
         <label class="lab">AI NEHÉZSÉG</label>
         <select id="sel-ai"><option value="0.92">Klubszint</option><option value="0.97" selected>Profi</option><option value="1.01">Világbajnoki</option></select>
         <label class="lab">GRAFIKAI MINŐSÉG</label>
@@ -1849,7 +1849,7 @@ import {createCockpit} from "./lib/cockpit.js";
 import {mobilIndit} from "./lib/mobil.js";
 import {loadProps,loadWonder,keepProps,propU,propMesh,propGeo,crowdMesh,buildStand,paintFacade,facade} from "./lib/props.js";
 import {GARDA,SZ as GARDA_SZ,SZEKTOR as GARDA_SZEKTOR} from "./lib/garda-palya.js";
-import {buildGarda,gardaHely,gardaVege,keepGarda,GARDA_MODELLEK} from "./lib/garda.js";
+import {buildGarda,gardaHely,gardaTapadas,gardaVege,keepGarda,GARDA_MODELLEK} from "./lib/garda.js";
 import {trackLook,SKIES} from "./lib/looks.js";
 import {applyTeamLivery,markPaint,teamTextures,gridCrew,keepTeam} from "./lib/livery.js";
 import {haromTorony,csovaMat} from "./lib/latvany.js";
@@ -27805,10 +27805,12 @@ function armcoRibbon(mat,art,be){
 /* Garda: kockánként az alagutak sötétje és a szem alkalmazkodása, a szurdok nedves aszfaltja, visszhang */
 let gardaFeny=1,gardaAll=null;
 const korS=s=>((s%trackLen)+trackLen)%trackLen;
+let gardaSzekt=-1;
 function gardaTick(dt){
   if(!currentTrack.garda||!player){if(gardaAll){gardaAll=null;gardaFeny=1;gardaVege(scene);AudioSys.setTer(0);}return;}
   const a=gardaAll=gardaHely(korS(player.progress),dt,{scene,renderer,hemi});
   gardaFeny=1+.6*a.szem;AudioSys.setTer(a.vissz);
+  if(mode==="race"){let k=0;while(k<4&&a.s>=GARDA_SZEKTOR[k+1][1])k++;if(k!==gardaSzekt){gardaSzekt=k;if(a.s-GARDA_SZEKTOR[k][1]<400)toast(GARDA_SZEKTOR[k][0].toUpperCase(),2600);}}
   if(cfg.weather==="golden"){asphaltWD.target.wet=a.ned*.8;asphaltWD.target.puddle=a.ned*.7;const k=1-Math.exp(-dt*.9),t=asphaltWD.state;t.wet+=(asphaltWD.target.wet-t.wet)*k;t.puddle+=(asphaltWD.target.puddle-t.puddle)*k;}
 }
 /* Garda: saját terep, szurdok, galériák, tópart (lib/garda.js) */
@@ -30712,9 +30714,12 @@ function mergeStaticEnv(){
 
 window.__apexEnvBuilt=false;
 if(!new URLSearchParams(location.search).get("track")&&!IS_MOBILE&&cfg.quality!=="low"){buildEnvironment().then(()=>{collectCamColliders();window.__apexEnvBuilt=true;}).catch(e=>{if(!e._apexEnvStale)console.warn("env boot",e);});} /* APEX-NEXT9 async boot */
+let korAlap=false;
 async function selectTrack(id,keepWeather){ /* APEX-NEXT9 */
   const def=ALL_TRACKS.find(t=>t.id===id)||APEX_ALPEN;
   buildTrackGeometry(def);
+  /* a 19,5 km-es Gardán egy kör az alap, a többi pályán három */
+  {const l=$("sel-laps"),k=def.garda?"1":"3";if(l&&!!def.garda!==korAlap){korAlap=!!def.garda;l.value=k;cfg.laps=+k;}}
   if(!keepWeather){
     cfg.weather=trackWeather(def);
     const sel=$("sel-weather");if(sel)sel.value=cfg.weather;
@@ -37104,7 +37109,7 @@ function stepPlayer(dt){
   // tapadás (APEX_PHYS) — P0: a kormány-limithez kell, ezért elöl
   let mu=APEX_PHYS.mu(spec,comp,p.compound,WEATHERS[cfg.weather],p.tyreTemp,
     p.wear,p.dmgSusp,p.offtrack,banks[p.idx]||0,cfg.camber);
-  {const _id=p0id(currentTrack);mu*=_id.grip*(p.offtrack?_id.offGrip/.55:1);} /* APEX-P0IDENTITY */
+  {const _id=p0id(currentTrack);mu*=_id.grip*(p.offtrack?_id.offGrip/.55:1)*(gardaAll?1-.16*gardaAll.ned:1);} /* APEX-P0IDENTITY */
   if(_U17PHYS){ /* APEX-U17-PHYS guminyomás-faktor */
     p._pressFactor=APEX_U17.pressFactor(p.tyreTemp,p.compound,cfg.tyrePressOff||0);
     mu*=p._pressFactor;
@@ -37338,7 +37343,7 @@ function stepPlayer(dt){
   const sideLoad=THREE.MathUtils.clamp(yawRate*vf/9.81/2,-1,1);
   for(let i=0;i<4;i++){
     const target=APEX_PHYS.tyreTarget(wet,load,i<2,cfg.brakeBias,
-      (i%2===0?-1:1)*sideLoad);
+      (i%2===0?-1:1)*sideLoad)+(gardaAll?(gardaAll.hom-26)*1.1:0); // szurdokban, galériában hűvösebb
     p.tyreTemp[i]+=(target-p.tyreTemp[i])*dt*(.06+speed*.0012);
   }
   p.wear=Math.min(1,p.wear+dt*APEX_PHYS.wearRate(comp,load,{wet:!!wet,
@@ -37498,7 +37503,7 @@ function stepAIInner(ai, dt) {
   const wetF = wet ? (ai.compound === "inter" ? .93 : .70) : 1;
   let mu = spec.grip * wetF * 1.02 *
            (AI_TUNE.gripCal + (pace - 0.945) * 0.85);
-  mu = clamp(mu * p0id(currentTrack).grip, spec.grip * 0.62, spec.grip * 1.25); /* APEX-P0IDENTITY */
+  mu = clamp(mu * p0id(currentTrack).grip * (currentTrack.garda ? gardaTapadas(korS(ai.progress)) : 1), spec.grip * 0.62, spec.grip * 1.25); /* APEX-P0IDENTITY */
   let vTop = spec.top / 3.6 * ai.skill * cfg.ai * 0.994;
 
   // gumiszalag: folytonos, csak végsebességre (régen ±170 m-nél 3,8%-os
