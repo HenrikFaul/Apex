@@ -233,6 +233,13 @@ MERET=dict(allomas=1024,villa_chalet_a=1536,villa_chalet_b=1536,villa_chalet_c=2
 g.MERET.update(MERET)
 if __name__=="__main__":
     ki=sys.argv[1]
+    alap=g.tavoli
+    def tavoli(nev,forras,ki,S=512): # a távoli változat textúrájába a kivilágított kirakat is belesül
+        for m in forras.data.materials:
+            b=next((q for q in m.node_tree.nodes if q.type=="BSDF_PRINCIPLED"),None) if m.name.startswith("led_meleg") else None
+            if b:b.inputs["Emission Color"].default_value=(1.,.60,.24,1);b.inputs["Emission Strength"].default_value=.75
+        alap(nev,forras,ki,S)
+    g.tavoli=tavoli
     for n in sys.argv[2:] or list(MERET):
         if os.environ.get("GYORS"):g.MERET[n]=MERET[n]//2
         t=tempfile.mkdtemp();tiszta();bpy.context.scene.cycles.samples=6 if os.environ.get("GYORS") else 20;globals()[n]();kesz(n,t)
