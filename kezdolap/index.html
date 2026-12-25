@@ -5,14 +5,14 @@
 <base href="/">
 <script>
 /* A telepített játék és a régi, paraméteres hivatkozások egyenesen a játékba mennek. */
-if(navigator.standalone||matchMedia("(display-mode: standalone)").matches||(matchMedia("(display-mode: fullscreen)").matches&&!document.referrer)||location.search)location.replace("jatek"+location.search+location.hash);
+if(navigator.standalone||matchMedia("(display-mode: standalone)").matches||(matchMedia("(display-mode: fullscreen)").matches&&!document.referrer)||/[?&](track|weather|car|f1|gt3|model|quality|mobile|autostart|builtin)=/.test(location.search))location.replace("jatek"+location.search+location.hash);
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ROSSA RACING — Realistic World Car Tour</title>
 <meta name="description" content="Ingyenes autóverseny a böngésződben: 43 pálya, köztük a 73 kilométeres Rio és a 117 kilométeres Tátra. Számítógépen, telefonon és tableten, telepítés nélkül.">
 <link rel="canonical" href="https://www.rossaracing.com/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="RossaRacing">
+<meta property="og:site_name" content="ROSSA RACING">
 <meta property="og:title" content="ROSSA RACING — Realistic World Car Tour">
 <meta property="og:description" content="Ingyenes autóverseny a böngésződben: 43 pálya Riótól a Tátráig, telepítés nélkül.">
 <meta property="og:url" content="https://www.rossaracing.com/">
