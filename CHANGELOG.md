@@ -1,5 +1,13 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-25 — A pályák rajza a valódi, nem a tükörképe
+
+- **Pályalista és főmenü:** minden pálya képe tükrözve látszott (a vezetett vonal jó volt). Most észak van felül, a mért versenypályák képe a sűrű mért vonalból készül,
+  a rajttól célig vezető pályák végei nincsenek összekötve.
+- **Kezdőoldal:** ugyanez a javítás mind a 43 körvonalon; a mért pályákét a `scripts/kezdolap_palyak.mjs` frissíti.
+- **Mérőkapu** (`scripts/ellenor/palyavonal.mjs`): jelzi, ha egy valódi versenypálya vonala 5 méternél, hossza 0,5%-nál jobban eltér, fordított az iránya vagy máshol van a rajtja.
+  Most hibás: Monaco, Las Vegas, Yas Marina, Szingapúr, Baku, Hungaroring (nincs mért vonaluk), Interlagos és Mexikóváros (rövidebbek 0,6-0,7%-kal).
+
 ## 2026-12-25 — Fiók, közös verseny és fizetés: elkészült alapok, kikapcsolva
 
 - **Kapcsolók** (`lib/kapcsolok.js`): mindhárom rész áll. Így a menüben nem látszik semmi belőlük, és a játék semmilyen szervert nem hív.
