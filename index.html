@@ -26680,7 +26680,7 @@ if(def.dolomiti){await dolomitiKornyezet(_gen);return;}
     if(def.id==="suzuka")buildSuzukaCinematic(clearZones);
     if(def.id==="daytona")buildDaytonaCinematic();
     if(def.id==="hungaroring")buildHungaroringCinematic(clearZones);
-    if(VT){await diszEpit(def.id,diszAdat(_gen,clearZones));if(_gen!==_envBuildGen)return;}
+    if(valosVan()){await diszEpit(def.id,diszAdat(_gen,clearZones));if(_gen!==_envBuildGen)return;}
     standPlan=planStands(clearZones);furnishTrack(clearZones);buildTown();buildTelepules(standPlan||[]);buildShore(cfg.weather==="night");
   }
   if(currentTrack.id==="neon-city"){
