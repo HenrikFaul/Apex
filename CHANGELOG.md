@@ -1,5 +1,14 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-25 — Grande Prêmio do Rio, 2. látványkör: festett falak, valódi erkélyek, látható Megváltó
+- **Betonfalak:** a szürke városi falakon copacabanai hullámmozaik, kék-fehér csempe, trópusi levelek és színes mértani minta váltakozik.
+- **Megváltó-szobor:** a Paineiras úton teljes egészében látszik a vezetőülésből, és a Botanikus kert felől messziről is felismerhető.
+- **Házak:** az út mentén valódi, kiugró erkélyek, párkányok és előtetők; színesebb homlokzatok, polcos kirakatok, cégtáblák, visszafogottabb falfestmények.
+- **Este:** az utcalámpák, ablakok és kirakatok már alkonyatkor és hajnalban is világítanak.
+- **Fák:** közelről apróbb levelek, szabálytalan koronák; a meredek domboldalak szürke foltjai helyén erdő.
+- **Rajt:** a lelátó a célvonalon túl is folytatódik.
+- **Javítás minden pályán:** egy-egy vakító képpont körül nem jelenik meg fehér négyzet.
+
 ## 2026-12-25 — Grand Prix Nippon, 5. kör: őszi Hakone Turnpike, új Fudzsi, látványos hídátkelés
 - **Hakone Turnpike:** hét egymás alatti hajtű az őszi erdőben. Vörös, narancs és sárga juharok érnek az útig, kékes aszfalt, a kanyarokban bordó lassítócsíkok, dupla sárga felező ferde fehér jelekkel, nyilak, japán „lassíts” felirat, hulló őszi levelek. Lejjebb néhány nagy kanyar teljes szélességben vöröses burkolatú. A pálya így 28,6 km.
 - **Fudzsi:** új, részletes hegy: szabályos ívű kúp lapos csúccsal, lefutó hónyelvekkel, lilás oldalakkal és párás lábbal; az Asi-tó tükörképe is ezt követi.
