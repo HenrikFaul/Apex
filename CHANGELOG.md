@@ -1,5 +1,10 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-25 — Kiírjuk, melyik túra rövidített
+
+- A Dolomitok, a Helvetia és a Nippon kártyáján, a főmenüben és a kezdőoldalon ott áll: „Rövidített túra”. A Garda-kör kézzel rajzolt út valódi helyek sorrendjében, ez is ki van írva.
+- Rio és a teljes Tátra: „Valódi út, valódi hosszban”; a négy tátrai pálya: „Szakaszverseny 1/4–4/4”. A feliratok egy helyen, a `lib/turak.js` fájlban vannak.
+
 ## 2026-12-25 — A valódi pályák vonala a mért valóság
 
 - **Hat kiemelt pálya új vonalon:** Monaco, Las Vegas, Yas Marina, Szingapúr, Baku és a Hungaroring eddig közelítő rajz volt (átlagosan 10–156, a legrosszabb helyen 23–322 méterre a valóditól).
