@@ -1,5 +1,5 @@
 """Tour de Tatras — egy szakasz pályája és domborzata a tátrai átadócsomag valódi adataiból.
-Használat: python tatra_terep.py <csomag/tatra> <kibontott hegyhálók mappája> <szakasz: 1, 2 vagy 3> [kép.png]
+Használat: python tatra_terep.py <csomag/tatra> <kibontott hegyhálók mappája> <szakasz: 1, 2, 3 vagy 4> [kép.png]
 -> lib/tatra-adat*.js (útvonal, hidak; ODbL), assets/tex/tatra*.bin (domborzat + erdő, gzip)
 Útvonal: © OpenStreetMap contributors, Overture Maps Foundation (ODbL 1.0). Domborzat: Copernicus DEM GLO-30, © DLR e.V. 2010-2014, © Airbus Defence and Space GmbH 2014-2018."""
 import numpy as np, sys, os, gzip, json
@@ -11,10 +11,11 @@ import dolomiti_terep as D
 # S0, S1: a szakasz eleje és a kifutó vége a teljes útvonalon; RAJT, CEL: a hivatalos rajt és cél; OX, OZ: a pálya kezdőpontja; hid: ahol az út alatt a valódi meder marad
 SZAK={"1":dict(S0=0.,S1=26600.,RAJT=125.,CEL=26260.,OX=1500.,OZ=-7600.,W=1281,H=1401,hid=[(6820,6940),(9698,9770),(19280,19398)],veg="1"),
       "2":dict(S0=26040.,S1=54800.,RAJT=26260.,CEL=54471.,OX=14200.,OZ=-3400.,W=1153,hid=[(26948,26992),(43290,43424)],veg=""),
-      "3":dict(S0=54250.,S1=75930.,RAJT=54471.,CEL=75596.,OX=6600.,OZ=7800.,W=1281,hid=[(64506,64636),(68334,68458)],veg="3")}
+      "3":dict(S0=54250.,S1=75930.,RAJT=54471.,CEL=75596.,OX=6600.,OZ=7800.,W=1281,hid=[(64506,64636),(68334,68458)],veg="3"),
+      "4":dict(S0=75380.,S1=117792.,RAJT=75596.,CEL=116936.,OX=-7560.,OZ=6200.,W=1665,H=1281,X0=-16640.,hid=[(78672,78944)],veg="4")}  # a 24 m-nél hosszabb hidak lent kerülnek hozzá; az első sor az alagút
 SZ=sys.argv[3] if len(sys.argv)>3 else "2";Q=SZAK[SZ];VEG=("-" if Q["veg"] else "")+Q["veg"]
 S0,S1,RAJT,CEL,OX,OZ,W=(Q[k] for k in("S0","S1","RAJT","CEL","OX","OZ","W"))
-X0,Z0,C,H=-12800.,-12800.,20.,Q.get("H",1281)
+X0,Z0,C,H=Q.get("X0",-12800.),-12800.,20.,Q.get("H",1281)
 sm=D.sm
 def ut_():
     cs=sys.argv[1];P=json.load(open(cs+"/palya/palya.json"));U=np.fromfile(cs+"/palya/ut.f32","<f4").reshape(-1,8);SJ=json.load(open(cs+"/palya/savdomborzat.json"));S=np.fromfile(cs+"/palya/savdomborzat.i16","<i2").reshape(-1,20)
@@ -22,6 +23,7 @@ def ut_():
 if __name__=="__main__":
     cs,P,U,SJ,S=ut_();i0,i1=int(S0/8),int(S1/8);u=U[i0:i1+1].astype(float);OY=float(U[int(RAJT/8),1])
     q=u[:,:3]-[OX,OY,OZ]
+    if SZ=="4":Q["hid"]+=[(h["sStartM"],h["sEndM"]) for h in P["hidak"] if S0<h["sStartM"]<S1 and h["sEndM"]-h["sStartM"]>24]
     # ---- útvonal: 16 méterenként egy pont, deciméterben
     K="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_";p=np.round(q[::2]*10).astype(int);t=""
     for a,b in zip(p,p[1:]):

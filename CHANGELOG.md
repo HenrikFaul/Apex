@@ -6,7 +6,16 @@
 - **Éjszakai Tokió:** esős neonkanyon, tükröződő aszfalt, tűzijáték az öböl fölött, lampionfüzérek, világító sárkányok, dobszó.
 - **Hulló szirmok:** az elhaladó autó örvénye felkapja őket.
 - **Képhűség:** ágas-bogas cseresznyefák, szélnyírta fenyők, rózsaarany hajnali ég, nézők a rajt fölötti töltésen, torii a tóban, cédruserdő a térdelő szobor körül, sötét, kivilágított városkép, sűrűbb tűzijáték.
+- **Javítva:** másik hegyi pályáról tátrai pályára váltva elromlott a kép fényereje és hibát jelzett a hang; a pálya állapotát a játék most csak a felépülése után frissíti.
 - Leírás: `docs/NIPPON.md`.
+
+## 2026-12-25 — Futammentés és a Tour de Tatras utolsó szakasza
+- **Futammentés minden pályán:** szünetben a MENTÉS ÉS KILÉPÉS gomb elteszi a verseny teljes állását (minden autó helye, sebessége, köre, gumija, üzemanyaga, sérülése, az idő és a beállítások). A főmenü MENTETT VERSENY kártyájáról folytatható: a játék szünetben tölti vissza, a FOLYTATÁS után 3-2-1 van.
+- **Önműködő mentés:** 20 másodpercenként és minden szünetnél, így a lap bezárása vagy összeomlása után is megvan a verseny. Célba érés és kilépés törli; a kézi mentés csak célba éréskor vagy a ✕ gombbal törlődik. Legfeljebb 10 mentés fér el, csak ezen a gépen, ebben a böngészőben.
+- **Új pálya:** Liptó és a finálé, Mengusovce – Važec – Pribylina, 41,3 km a valódi úton, rajttól célig. Ezzel a teljes tátrai túra kész.
+- **Fények:** délutánból aranyfény, naplemente Važec után, lila alkony, esti cél füzérekkel, tűzijátékkal és gőzmozdonnyal.
+- **Út mente:** 254 méteres kivilágított alagút, 21 híd, 7 felüljáró, bölények, szarvasok, tehenek, szénaboglyák.
+- **Javítva:** a szünet gombjait többé nem takarhatja el a töltőképernyő; telefonon a gombok a szünet tetején vannak. Alacsony ablakban a főmenü kártyái nem csúsznak egymásra, az oszlop görgethető.
 
 ## 2026-12-24 — Tour de Tatras, Podhale: Zakopane – Poronin – Bukowina Tatrzańska – Jurgów
 - **Új pálya:** 26,1 km a valódi úton, rajttól célig; ez a túra első szakasza, a célja a határ előtt van, ahol a `tatra` pálya kezdődik.

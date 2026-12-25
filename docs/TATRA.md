@@ -1,16 +1,17 @@
 # Tour de Tatras
 
-A tátrai átadócsomag (`claude/web-tatra` ág) három szakasza a játékban. Mindegyik nyílt pálya: rajttól célig tart, egy menet.
+A tátrai átadócsomag (`claude/web-tatra` ág) négy szakasza a játékban; ezzel a teljes, 118 km-es túra kész. Mindegyik nyílt pálya: rajttól célig tart, egy menet.
 
 - **1. szakasz** (`tatra1`): 0–26,3 km, Podhale: Zakopane – Poronin – Bukowina Tatrzańska – Jurgów.
 - **2. szakasz** (`tatra`): 26,3–54,5 km, Jurgów határhíd – Ždiar – Tatranská Kotlina – Tatranská Lomnica.
 - **3. szakasz** (`tatra3`): 54,5–75,6 km, Szabadság útja, Tatranská Lomnica – Starý Smokovec – Mengusovce.
+- **4. szakasz** (`tatra4`): 75,6–118 km, Liptó és a finálé, Mengusovce – Važec – Východná – Hybe – Liptovský Hrádok – Pribylina.
 
 | Fájl | Mi van benne |
 |---|---|
 | `lib/tatra-adat*.js`, `lib/tatra-targyak*.js` | útvonal, hidak, tárgyak, vágány helye — **adatbázis, ODbL 1.0**, ezért külön fájl |
 | `assets/tex/tatra*.bin` | domborzat és erdősűrűség 20 m-es rácson (szakaszonként kb. 25 × 25 km) |
-| `lib/tatra-palya.js`, `lib/tatra.js`, `lib/tatra-falu.js`, `lib/tatra-vasut.js` | pályaleírás, környezet és fények, berendezés, villamos és hidak |
+| `lib/tatra-palya.js`, `lib/tatra.js`, `lib/tatra-falu.js`, `lib/tatra-vasut.js`, `lib/tatra-lipto.js` | pályaleírás, környezet és fények, berendezés, villamos és hidak, a 4. szakasz alagútja, felüljárói és gőzmozdonyos célja |
 | `assets/props/uj/t_*.glb` | a csomag modelljei kisebb képekkel; `_lod1` a távoli változat |
 | `scripts/props/tatra_terep.py`, `tatra_targyak.py`, `tatra_modellek.mjs` | ezek készítik a fentieket a csomagból |
 
@@ -27,5 +28,5 @@ A tátrai átadócsomag (`claude/web-tatra` ág) három szakasza a játékban. M
 - Tehén: „Dairy Cow", cloud w, CC BY 4.0, módosítva – https://sketchfab.com/3d-models/6bd39061bfa54659a97aa138226db29f
 - Szarvasbika: „Realistic (Stag) Deer animal 3d model free", iRahulRajput, CC BY 4.0, módosítva (géppel készült forrásmodell) – https://sketchfab.com/3d-models/f27d14c45f2848059377cb9d7d35334f
 - Szarvas tehén: „FREE High quality Red Deer 3D model (animals)", blendertojo, CC BY 4.0, módosítva (géppel készült forrásmodell) – https://sketchfab.com/3d-models/7fc717257b5f4c7f9d868c9d973a88e2
-- Hangok: National Park Service, Yellowstone Sound Library (közkincs); „Relaxing River Sound", IceVFX (CC0) – https://freesound.org/people/IceVFX/sounds/722875/; „Rain and Thunder Ambience Tübingen", Sheyvan (CC0) – https://freesound.org/people/Sheyvan/sounds/369547/
+- Hangok (a gőzmozdonyé is): National Park Service, Yellowstone Sound Library (közkincs); „Relaxing River Sound", IceVFX (CC0) – https://freesound.org/people/IceVFX/sounds/722875/; „Rain and Thunder Ambience Tübingen", Sheyvan (CC0) – https://freesound.org/people/Sheyvan/sounds/369547/
 - Egyéb modellek: saját munka, Poly Haven CC0 részletmintákkal.
