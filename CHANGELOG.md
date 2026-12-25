@@ -1,5 +1,13 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-25 — Grand Prix Nippon, 2. kör: fények, köd, sárkányok
+- **Aranyló reggel:** a rajtnál, a virágalagútban és az Asi-tónál elölről, balról süt az alacsony nap; a cseresznyefák, a szobor és az út meleg ellenfényben állnak.
+- **Szentélyhágó:** mohás, repedezett kőszobor valódi kőtömb talapzaton, fénypászták a cédrusok közt, gomolygó köd, nedvesen csillogó út.
+- **Yokohama Bay Bridge:** kék fénnyel alulról megvilágított pilonok, közel kétszer annyi, vékonyabb kábel, felfestett sávok, bíborabb alkony. A Rainbow Bridge pilonjai is fényt kaptak.
+- **Aszakusza:** belülről világító, drótvázas papírsárkányok, az első feje az út felé fordul.
+- **Éjszakai Tokió:** a neon, a lampionok és a görögtűz megfesti a házakat és az utat, erősebb a fények ragyogása; a célnál piros és fehér füst száll a lelátók fölött.
+- **Közelebbről is szebb:** a virágfürtök és a fenyőágak nem egyszínű lapok, a kéreg rostos.
+
 ## 2026-12-25 — Grand Prix Nippon: Fudzsi – Hakone Turnpike – Tokió
 - **Új pálya:** 27,8 km rajttól célig, egyetlen menetben reggeltől éjszakáig: Fudzsi, cseresznyefa-alagút, Asi-tó, ködös szentélyhágó, Yokohama Bay Bridge, Rainbow Bridge, Sindzsuku, Aszakusza.
 - **Két szamuráj-kolosszus:** egy 35 méteres álló bronzszobor a tónál és egy 30 méteres térdelő kőszobor a szentély hajtűkanyarjában.
