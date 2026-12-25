@@ -13,6 +13,26 @@
 - **Víz és hó:** a tavak és folyók hulláma távolodva kisimul, mélyebb színű a víz; havazásban a háztetők is fehérek. Éjjel a boxépületek ablakai egyenletesen világítanak.
 - **Silverstone:** a Wing boxépület. **Daytona:** emeletes, üvegezett lelátósor. **Zandvoort:** víztorony, narancsszínű füst. **Imola:** a Rocca.
 
+## 2026-12-25 — Valódi versenypályák, 2. kör: jellegzetes helyek 11 pályán
+Saját Blender-modellek a valódi helyükön (`lib/valos-vilag.js`, `scripts/props/vilag_modellek.py`):
+- **Austin:** 77 m-es kilátó vörös csőfátyollal, lábánál szabadtéri színpad. **Miami:** stadion a pálya közepén. **Mexikóváros:** rézkupola, a stadionszakasz fölött papírzászlók.
+- **Montréal:** rácsgömb, bordás szigeti palota, acélhíd, belvárosi látkép, vitorlások. **Melbourne:** a belváros tornyai, vitorlások a tavon. **Interlagos:** lakótornyok a dombokon, víztorony, adótornyok.
+- **Sanghaj:** két szárnyhíd a célegyenes fölött, lótusztetők. **Bahrein:** kerek torony sátortetővel. **Katar:** arany aréna és félhold-torony. **Barcelona:** fűrészfogas sziklahegy.
+- **Dzsidda:** a tengerre épült mecset; a víz felőli oldalon szabad a kilátás, a felhőkarcoló-fal eltűnt.
+- Hét pályán a sorsolt dobozvárost a valódi irányban álló látkép váltja. A távoli fák nagyobb csoportokban rajzolódnak (Melbourne: 69 helyett 20 rajzolási hívás).
+- A külső modellű autók letöltése nem függ a webcímtől: a saját címen (nem `vercel.app`) sem indul előtte fölösleges, 404-es kérés.
+
+## 2026-12-25 — Valódi versenypályák: valódi lombú erdők (22 pálya)
+- **Fák:** a mért pályákon a lapos fakártyák helyett Blenderben készült tölgy, bükk, hárs, nyár, erdeifenyő, luc és bokor áll: közel levélcsomós modell, távol a kamera felé forduló kép saját fénnyel.
+- **Fasorok:** a barnás, régi platánok helyén ugyanez a fakészlet.
+- **Árnyék:** sűrű erdőben a fák alatti árnyékfoltok már nem adódnak össze feketére.
+- A pálmák, a bambusz és a sivatagi bokrok, valamint a többi pálya fái változatlanok.
+
+## 2026-12-25 — Grande Prêmio do Rio, 7. látványkör: élő közönség, valódi utcakép
+- **Közönség minden pályán:** új, Blenderben készült nézők természetes testtartással, nyári ruhában, sapkában; van, aki telefonnal filmez, integet, ugrál vagy tapsol. Az ünneplők mozognak, nyolc testhelyzet az eddigi öt helyett.
+- **Parkoló autók (Rio):** ferdehátú, szedán, sárga taxi kék csíkkal, terepes és kétszínű kisbusz, fényes fényezéssel, tükröződő üveggel, felnivel.
+- **Megváltó:** a Paineiras-úton több szakaszon a teljes szobor látszik az út fölött.
+
 ## 2026-12-25 — Valódi versenypályák: pontos vonal, valódi méret, valódi táj (22 pálya)
 Spa, Silverstone, Monza, Suzuka, Interlagos, Austin, Zandvoort, Red Bull Ring, Bahrein, Dzsidda, Melbourne, Sanghaj, Miami, Imola, Barcelona, Montréal, Mexikóváros, Katar, Le Mans, Daytona, Nürburgring Nordschleife és a ROSSA Alpenring.
 - **Nyomvonal:** a pályák a valódi, térképen mért vonalukat követik, kicsinyítés nélkül. A Nordschleife 20,7 km, Le Mans 13,6 km, Spa 7 km. A rajtvonal és a menetirány is a valódi.
