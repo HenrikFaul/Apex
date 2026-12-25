@@ -1,5 +1,15 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-25 — Valódi versenypályák: pontos vonal, valódi méret, valódi táj (22 pálya)
+Spa, Silverstone, Monza, Suzuka, Interlagos, Austin, Zandvoort, Red Bull Ring, Bahrein, Dzsidda, Melbourne, Sanghaj, Miami, Imola, Barcelona, Montréal, Mexikóváros, Katar, Le Mans, Daytona, Nürburgring Nordschleife és az APEX Alpenring.
+- **Nyomvonal:** a pályák a valódi, térképen mért vonalukat követik, kicsinyítés nélkül. A Nordschleife 20,7 km, Le Mans 13,6 km, Spa 7 km. A rajtvonal és a menetirány is a valódi.
+- **Emelkedők:** a valódi szintkülönbségek: Spa 105 méter, a Nordschleife 288 méter. Suzukában a pálya hídon keresztezi önmagát.
+- **Táj:** a dombok, erdők, tavak, folyók és tengerpartok a helyükön vannak. Melbourne-ben a tó, Montréalban a sziget, Dzsiddában a tengerpart látszik.
+- **Települések:** ahol a valóságban házak állnak, ott a játékban is házak állnak.
+- **Döntött kanyarok:** Daytona meredek fala és Zandvoort két döntött kanyarja.
+- **APEX Alpenring:** a kitalált pálya új, valódi méretű vonalat kapott egy alpesi völgyben.
+- **Mentett versenyek:** az új nyomvonalú pályákon a régi mentés nem folytatható, a játék ezt jelzi.
+
 ## 2026-12-25 — Grande Prêmio do Rio, 3–5. látványkör: élő város, gránitfal, óriás vízesés
 - **Házak:** a Blenderben sütött homlokzatokkal változatos irodaházak, erkélyes tömbök, spalettás gyarmati épületek állnak az egyforma ablakrácsok helyén.
 - **Utcai élet:** kávézóteraszok színes, rojtos napernyőkkel, parkoló autók, járókelők végig a városi járdákon.
