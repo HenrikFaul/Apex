@@ -23,7 +23,7 @@ TO=dict(
    +part(B2-30,R1-90,ip((B2-30,34),(B2+300,60),(W+300,85),(R1-600,85),(R1-90,34)))+part(R1-90,W+900,ip((R1-90,-34),(R1-500,-60),(W+900,-95)))+X((2760,500),(2850,60),(3050,-330),(3500,-560),(4000,-650),(4330,-620),(4760,-640),(5300,-900),(6500,-1200),(9500,-1200),(9500,6600))))
 json.dump(TO,open(m+"/tavak.json","w"))
 sz=dict(h);sz.pop("eleje");sz.update(rajt=300,hossz=round(L))
-szek=[["Fujiyoshida – a Fudzsi lába",0],["Hakone Turnpike – cseresznyefa-alagút",h["turnpike"]-420],["Asi-tó – az álló szamuráj",A-260],["Hakone-szentély hágója",SZ+260],["Turnpike-lejtő",h["szentely"]+420],["Yokohama Bay Bridge",PA+300],["Wangan-autópálya",W-60],["Rainbow Bridge – hanabi",R1-320],["Sindzsuku – Sibuja neon",h["neon"]-330],["Aszakusza – sárkányünnep",h["asakusa"]-260],["Tokió – célegyenes",h["celegyenes"]-160]]
+szek=[["Fujiyoshida – a Fudzsi lába",0],["Hakone Turnpike – cseresznyefa-alagút",h["turnpike"]-420],["Asi-tó – az álló szamuráj",A-260],["Hakone-szentély hágója",SZ+260],["Hakone Turnpike – őszi szerpentin",h["szerpentin"]-140],["Turnpike-lejtő",h["szerpentinvege"]+90],["Yokohama Bay Bridge",PA+300],["Wangan-autópálya",W-60],["Rainbow Bridge – hanabi",R1-320],["Sindzsuku – Sibuja neon",h["neon"]-330],["Aszakusza – sárkányünnep",h["asakusa"]-260],["Tokió – célegyenes",h["celegyenes"]-160]]
 o='''/* GRAND PRIX NIPPON — Fujiyoshida (Fudzsi, Chureito-pagoda) – Hakone Turnpike – Asi-tó – Hakone-szentély – Yokohama Bay Bridge – Wangan – Rainbow Bridge –
    Sindzsuku/Sibuja – Aszakusza – tokiói célkapu: a valódi 224 km-es út kb. %.1f km-re sűrítve, nyílt pálya rajttól célig.
    x kelet, z dél, y a Tokiói-öböl fölött, méterben. Készíti: scripts/props/nippon_utvonal.py, nippon_palya_ki.py */

@@ -5,12 +5,14 @@ import numpy as np, json, sys, math
 from scipy.interpolate import PchipInterpolator
 from scipy.ndimage import gaussian_filter1d
 vr=np.random.default_rng(17)
-def szerp(A,B,n,a,R=25,elso=1):
-    """n hajtű A és B között; a: a szár fele; a szárak nagyjából merőlegesek az AB irányra, de hosszuk, dőlésük, ívük eltér; elso: +1 jobbra indul"""
+def szerp(A,B,n,a,R=25,elso=1,kesz=None):
+    """n hajtű A és B között; a: a szár fele; a szárak nagyjából merőlegesek az AB irányra, de hosszuk, dőlésük, ívük eltér; elso: +1 jobbra indul; kesz: megadott (fél szárak, sugarak, száröszök, S-hajlások) a véletlenek helyett"""
     A,B=np.array(A,float),np.array(B,float);u=(B-A)/np.linalg.norm(B-A);w=np.array([-u[1],u[0]])*elso;h=np.linalg.norm(B-A)
-    Rs=[R*vr.uniform(.94,1.2) for _ in range(n)];d=[vr.uniform(6,20) for _ in range(n+1)];ossz=2*sum(Rs)+sum(d[1:n]);t=(h-ossz)/2;t0=t;P=[(t0*.2,0)];s=1;am=[a*vr.uniform(.78,1.18) for _ in range(n)]
+    Rs=[R*vr.uniform(.94,1.2) for _ in range(n)];d=[vr.uniform(6,20) for _ in range(n+1)];ossz=2*sum(Rs)+sum(d[1:n]);t=(h-ossz)/2;t0=t;am=[a*vr.uniform(.78,1.18) for _ in range(n)]
+    if kesz:am,Rs,kd,gk=kesz;d=[0,*kd,0];n=len(am);ossz=2*sum(Rs)+sum(kd);t=t0=(h-ossz)/2
+    P=[(t0*.2,0)];s=1
     for i in range(n+1):
-        b0=-s*am[i-1] if i else -s*a*.1;b1=s*am[i] if i<n else s*a*.1;dt=d[i] if 0<i<n else 0;m=max(3,int(abs(b1-b0)/16));gb=vr.uniform(-7,7) if 0<i<n else 0
+        b0=-s*am[i-1] if i else -s*a*.1;b1=s*am[i] if i<n else s*a*.1;dt=d[i] if 0<i<n else 0;m=max(3,int(abs(b1-b0)/16));gb=(gk[i-1] if kesz else vr.uniform(-7,7)) if 0<i<n else 0
         for k in np.linspace(0,1,m):P.append((t+dt*k+gb*math.sin(k*math.pi*2),b0+(b1-b0)*k))
         t+=dt
         if i<n:
@@ -21,7 +23,7 @@ def szerp(A,B,n,a,R=25,elso=1):
     P.append((h-t0*.2,0));return[tuple(A+u*x+w*y) for x,y in P]
 F=.8;PT=[] # F: az alaprajz mértéke
 def pt(x,z,y=None,nev=None):PT.append((x*F,z*F,None if y is None else y*F,nev))
-def sz(n,a,R=25,elso=1):PT.append(("SZ",n,a,R,elso))
+def sz(n,a,R=25,elso=1,kesz=None):PT.append(("SZ",n,a,R,elso,kesz))
 # Fujiyoshida: széles rajtegyenes a Fudzsi felé, jobb kéz felől a pagoda dombja
 pt(-2640,-4590,312,"eleje");pt(-2900,-4408,312);pt(-3300,-4128,311.5);pt(-3700,-3848,310);pt(-4080,-3580,308,"fujiyoshida")
 pt(-4330,-3270,304);pt(-4330,-2900,300);pt(-4030,-2650,298);pt(-3600,-2600,302);pt(-3180,-2480,306);pt(-2880,-2180,306);pt(-2560,-1960,303);pt(-2160,-1820,300);pt(-1800,-1540,303);pt(-1640,-1130,302);pt(-1780,-790,300)
@@ -32,7 +34,8 @@ pt(-3700,1080,265,"ashi");pt(-3520,1540,264.6);pt(-3220,1930,264.6);pt(-2850,215
 # Hakone-szentély hágója
 sz(4,86,26,1);pt(-1560,1130,348);pt(-1300,1290,356);pt(-1080,1500,358,"szentely");pt(-900,1720,354);pt(-640,1800,344)
 # ereszkedés a tengerhez
-sz(4,96,27,1);pt(20,2020,258);pt(300,2120,238);sz(4,100,28,-1);pt(960,2380,140);pt(1180,2520);sz(2,90,30,1);pt(1660,2780,68);pt(1980,2930,40,"part")
+# Hakone Turnpike: hét egymás alatti hajtű az őszi erdőben, szárai rövidek és közel vannak egymáshoz
+pt(-560,1828,341,"szerpentin");sz(4,96,27,1,([70,64,54,62,52,50,60],[27,25.5,25,26,25,25,28],[7,3,9,4,6,3],[5,-6,4,-5,6,-4]));pt(20,2020,238,"szerpentinvege");pt(300,2120,226);sz(4,100,28,-1);pt(960,2380,140);pt(1180,2520);sz(2,90,30,1);pt(1660,2780,68);pt(1980,2930,40,"part")
 # Yokohama Bay Bridge
 pt(2360,3010,24);pt(2760,2950,23);pt(3020,2700,31);pt(2980,2400,38,"baybridge");pt(2620,2000,41);pt(2270,1610,36,"baybridgevege");pt(2100,1290,25);pt(2230,970,17,"wangan")
 # Wangan-autópálya, Daiba
