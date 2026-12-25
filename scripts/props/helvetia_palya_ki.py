@@ -38,7 +38,7 @@ export const TAVAK=%s;
 /* valódi tengerszint a játékbeli magasságból (436 m a tópart, 1034 m Grindelwald) */
 export const tengerszint=y=>436+y*%.4f;
 export const HELVETIA={id:"helvetia",name:"Grand Prix Helvetia — Grindelwald – Luzern",country:"Svájc",city:"Luzern",length_km:%.1f,corners:74,type:"országút",
-  environment:"hegyi út, tópart, óváros",time_of_day:"reggeltől alkonyig",priority:1,series:"APEX Helvetia",landmarks:["Eiger","Staubbach-vízesés","Bürgenstock","Kapellbrücke"],track_width_m:11.5,elevation:"meredek",
+  environment:"hegyi út, tópart, óváros",time_of_day:"reggeltől alkonyig",priority:1,series:`${MARKA.nev} Helvetia`,landmarks:["Eiger","Staubbach-vízesés","Bürgenstock","Kapellbrücke"],track_width_m:11.5,elevation:"meredek",
   dolomiti:true,helvetia:true,rajt:HS.rajt,mintak:5000,pontok:HPONTOK,control_points:%s};
 '''%(L/1000,K,s,p[0,0],p[0,1],p[0,2],json.dumps(sz,separators=(",",":")).replace('"',''),json.dumps(szek,ensure_ascii=False,separators=(",",":")),"{"+",".join(k+":{y:%.1f,p:%s}"%(v["y"],json.dumps([[round(a),round(b)] for a,b in v["p"]],separators=(",",":"))) for k,v in TO.items())+"}",598/u[:,2].max(),L/1000,"["+",".join("{x:%.3f,y:%.3f}"%tuple(q) for q in cp)+"]")
 open(os.path.join(ITT,"..","..","lib","helvetia-palya.js"),"w").write(o);print(sz)

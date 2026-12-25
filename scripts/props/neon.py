@@ -44,9 +44,9 @@ def horiz(s, col, edge, font=ZD, sub='', lit=False, bg=(7, 7, 12), pic=None):
         f, b = fit(font, t, (w - 70 - x0) * K, hh * .8 * K); d.text(((w + x0) * K / 2 - (b[0] + b[2]) / 2, (35 + hh * (i + .5)) * K - (b[1] + b[3]) / 2), t, 255, f)
     im = Image.composite(Image.new('RGB', im.size, edge), im, m) if lit else glow(im, m, col); return im.resize((w, h), Image.LANCZOS)
 V = [('ラーメン', R, Y), ('居酒屋', O, R), ('カラオケ', M, C), ('寿司', W, R), ('ホテル', C, M), ('夜市', Y, G), ('東京', G, C), ('喫茶店', R, W, 1),
-     ('HOTEL', C, B), ('CASINO', Y, R), ('CLUB27', M, C), ('BAR', R, O), ('VELTRA', O, Y), ('APEX', W, R), ('MIRAGE', M, B), ('HENRISLABS', NEV, W)]
+     ('HOTEL', C, B), ('CASINO', Y, R), ('CLUB27', M, C), ('BAR', R, O), ('VELTRA', O, Y), ('', W, R), ('MIRAGE', M, B), ('HENRISLABS', NEV, W)]
 for i, v in enumerate(V): A.paste(vert(*v), (i * 128, 0))
-H = [('HENRISLABS', NEV, W), ('VELTRA', O, Y), ('JACKPOT', Y, R, ZD, '*'), ('Night Club', M, C, PA), ('拉麺市場', R, Y, JP), ('APEX|RACING', W, R), ('Casino Royal', Y, M, PA, '*'), ('OPEN 24', G, C),
+H = [('HENRISLABS', NEV, W), ('VELTRA', O, Y), ('JACKPOT', Y, R, ZD, '*'), ('Night Club', M, C, PA), ('拉麺市場', R, Y, JP), ('', W, R), ('Casino Royal', Y, M, PA, '*'), ('OPEN 24', G, C),
      ('MIRAGE', C, M), ('Lounge', B, C, PA), ('薬局', W, (20, 120, 60), JP, '', 1), ('NORDWALD', C, B), ('Diner', R, W, PA), ('新麺龍', Y, R, JP), ('PIT STOP|BURGER', O, R, ZD), ('ALPENRING', W, G),
      ('Paradise', M, Y, PA), ('RAM|SPIRIT', R, W, ZD), ('ゲーム', C, M, JP), ('LAGUNA|BEACH', C, O, ZD)]
 for i, v in enumerate(H): A.paste(horiz(*v), (i % 4 * 512, 768 + i // 4 * 256))

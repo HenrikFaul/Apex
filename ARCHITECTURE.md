@@ -1,4 +1,8 @@
-# APEX MOTORSPORT SIMULATION — architektúra
+# ROSSA — architektúra
+
+A játék neve egyetlen helyen van: `lib/marka.js`. Névváltoztatás: a tábla átírása, majd `node scripts/marka.mjs`.
+A képeken és modelleken üres a tábla, a nevet betöltéskor a `lib/marka-rajz.js` rajzolja rá. A forráskód belső azonosítói
+(`APEX_…`, `__apex`, `apex-…` mentéskulcsok, pályaazonosítók) szándékosan maradtak: a játékos nem látja őket, az átírásuk a mentett karriert törölné.
 
 Böngészős, cinematikus autószimulátor-prototípus (Formula 1 × Gran Turismo × Asphalt),
 amely ugyanazzal a kóddal fut asztali böngészőben, hosztolt weboldalon (pl. Vercel)
@@ -23,7 +27,7 @@ URL-paraméterek (teszteléshez): `?quality=low|auto|high&weather=golden|rain|ni
   környezeti tükröződés (IBL-helyettesítő), clearcoat autófényezés,
   kontaktárnyék minden autó alatt, nedves aszfalt tükröződés-érzet esőben.
   FPS-őr: gyenge GPU-n automatikusan kikapcsolja a bloom-ot és csökkenti a felbontást.
-- **Autók:** beépített, formázott (loft-profilos) karosszériák — Formula Apex V24
+- **Autók:** beépített, formázott (loft-profilos) karosszériák — Formula V24
   (Halo, DRS, ERS), VELTRA R9 GT3, Hypercar Vesper — részletes kerekekkel
   (kormányzás/forgás, féknyereg, hőmérsékletre izzó féktárcsa), livery
   canvas-textúrával, kormány + élő műszerfal-kijelző cockpit nézetben.
