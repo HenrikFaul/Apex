@@ -1,5 +1,11 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-25 — Valódi versenypályák: valódi lombú erdők (22 pálya)
+- **Fák:** a mért pályákon a lapos fakártyák helyett Blenderben készült tölgy, bükk, hárs, nyár, erdeifenyő, luc és bokor áll: közel levélcsomós modell, távol a kamera felé forduló kép saját fénnyel.
+- **Fasorok:** a barnás, régi platánok helyén ugyanez a fakészlet.
+- **Árnyék:** sűrű erdőben a fák alatti árnyékfoltok már nem adódnak össze feketére.
+- A pálmák, a bambusz és a sivatagi bokrok, valamint a többi pálya fái változatlanok.
+
 ## 2026-12-25 — Grande Prêmio do Rio, 7. látványkör: élő közönség, valódi utcakép
 - **Közönség minden pályán:** új, Blenderben készült nézők természetes testtartással, nyári ruhában, sapkában; van, aki telefonnal filmez, integet, ugrál vagy tapsol. Az ünneplők mozognak, nyolc testhelyzet az eddigi öt helyett.
 - **Parkoló autók (Rio):** ferdehátú, szedán, sárga taxi kék csíkkal, terepes és kétszínű kisbusz, fényes fényezéssel, tükröződő üveggel, felnivel.
