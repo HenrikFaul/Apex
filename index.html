@@ -32752,7 +32752,7 @@ async function fetchModelBuffer(relPath,manifestKey,label,silent){
     }catch(e){/* cache hiba: hálózati út */}
   }
   let buf=null;
-  const _hosted=/vercel\.app$/.test(location.hostname);
+  const _hosted=!/^(localhost|127\.0\.0\.1)$/.test(location.hostname); /* saját címen (www.…) is a jegyzék-út él */
   try{
     const r=_hosted&&!sajatE?{ok:false}:await fetchTimeout(relPath,8000); /* APEX-P0-LOAD hosted: nincs kozvetlen GLB, manifest ut azonnal */
     if(r.ok){const total=+r.headers.get("content-length")||0;
