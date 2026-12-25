@@ -17266,7 +17266,7 @@ function buildHighwayPanoramaPolished(def, night) {
       const by = sm.pos.y + bankY(sm.idx, lat);
       const hgt = 5.3 + Math.sin(s * .021 + phase * 7) * .75 + Math.sin(s * .007 + phase) * .45;
       pos.push(bx, by - .45, bz, bx, by + hgt, bz);
-      const u = (s - s0) / 28 + phase;
+      const u = -sgn * (s - s0) / 28 + phase; // a pálya felől olvasható, a jobb oldalon sem tükörkép
       uv.push(u, 0, u, 1);
       topPts.push({ x: bx, y: by + hgt, z: bz, sm, by });
       if (i < n) { const q = i * 2; idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); }
@@ -18451,7 +18451,7 @@ function buildCityEnv(def,kind){
       x.strokeStyle="rgba(255,255,255,.07)";x.lineWidth=1;
       for(let i=0;i<=2;i++){x.beginPath();x.moveTo(i*w/2+3,0);x.lineTo(i*w/2+3,h);x.stroke();}}
   },180,180,false,"terrain");
-  if(valosHal){const m=new THREE.MeshStandardMaterial({map:groundTex,color:look().pave,vertexColors:true,roughness:1});for(const q of valosHal.lista){const g=new THREE.Mesh(q,m);g.receiveShadow=true;g.name="terrain";g.userData.noMerge=true;envGroup.add(g);}envStats.terrainTri=valosHal.tri;buildShore(night);
+  if(valosHal){const m=snowOn(new THREE.MeshStandardMaterial({map:groundTex,color:look().pave,vertexColors:true,roughness:1}),.9);for(const q of valosHal.lista){const g=new THREE.Mesh(q,m);g.receiveShadow=true;g.name="terrain";g.userData.noMerge=true;envGroup.add(g);}envStats.terrainTri=valosHal.tri;buildShore(night);
   }else if(desert){envGroup.add(desertGroundMesh(def));
     photoRidges("desert");
   } else {

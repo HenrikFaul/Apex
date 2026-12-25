@@ -12,6 +12,7 @@
 - **Mérőkapu:** a `scripts/ellenor/palyavonal.mjs` mind a 27 pályát a nyers mért vonalhoz méri (`scripts/props/valos_vonal.json`), külső forrás nélkül is futtatható.
 - **Kezdőoldal:** a körvonalak sűrűbb pontokból, a szűk kanyarok is látszanak.
 - **Mentett verseny:** ha a pálya azóta új vonalat kapott, a régi állás nem folytatható, és a játék ezt megmondja. Négy helyen még a régi név látszott, ez is javítva.
+- **Apró javítások:** pályaváltás után a lelátók hátfaláról eltűnt a kép; a támfalak felirata a jobb oldalon tükörírással látszott; havazásban a városi pályák talaja zöld maradt.
 
 ## 2026-12-25 — A pályák rajza a valódi, nem a tükörképe
 
