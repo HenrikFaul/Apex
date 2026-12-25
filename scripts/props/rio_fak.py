@@ -129,7 +129,7 @@ def fa(i,rn):
             if k%3==0:H.cso([(t(.50+.08*rn.random()),.010),((t(.62)+p)/2-[0,.02,0],.007),(p,.003)],4)
     elif i==1: # tömött, több emeletes lomb, lelógó liánokkal
         cs=A([0,.58,0]);RR=A([.34,.43,.34]);t=lambda y:A([.02*math.sin(y*6+2),y,.02*math.sin(y*8)]);H.cso([(t(y),r) for y,r in((-.03,.046),(.03,.030),(.2,.022),(.5,.016),(.75,.008))],8,.12)
-        for k in range(30):y=1-2*(k+.5)/30;a=k*2.39996+rn.normal(0,.3);q=math.sqrt(1-y*y);p=cs+RR*A([math.cos(a)*q,y*.92,math.sin(a)*q])*u(.60,.88);H.pamacs(p,u(.11,.16),17,lambda:1 if rn.random()<.6 else 0,cs,RR,.85,.16)
+        for k in range(30):y=1-2*(k+.5)/30;a=k*2.39996+rn.normal(0,.3);q=math.sqrt(1-y*y);p=cs+RR*A([math.cos(a)*q,y*.92,math.sin(a)*q])*(u(.50,.80) if k%3 else u(.90,1.12));H.pamacs(p,u(.10,.17),17,lambda:1 if rn.random()<.6 else 0,cs,RR,.85,.16)
         for k in range(12):a=u(0,6.28);r=u(.12,.30);y=u(.34,.60);l=u(.18,.40);b=A([math.cos(a)*r,y,math.sin(a)*r]);H.cso([(b,.0022),(b-[.01,l*.5,.01],.0022),(b-[0,min(l,y-.02),0],.0018)],3)
     elif i==2: # ipê: elágazó törzs, virágfelhő
         cs=A([0,.64,0]);RR=A([.40,.33,.40]);H.cso([(A([0,-.03,0]),.032),(A([0,.05,0]),.022),(A([.01,.30,0]),.017)],7,.08)
