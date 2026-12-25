@@ -1552,6 +1552,8 @@ import {valosPalyak,valosBe,valosKesz,valosVan,valosMagas,valosTerep,valosUt,val
 import {applyTeamLivery,markPaint,teamTextures,gridCrew,keepTeam,masolatFest} from "./lib/livery.js";
 import * as KARRIER from "./lib/karrier.js";
 import * as FUTAM from "./lib/futammentes.js";
+import * as BEALL from "./lib/beallitas.js";
+import * as FIOK from "./lib/fiok.js"; /* alapból kikapcsolva: lib/kapcsolok.js */
 import {festekFel,langSzin,festekKepek} from "./lib/festek.js";
 import {studio} from "./lib/studio.js";
 import {autoNeve,feluletIndit,kepernyo,eredmeny,autotHoz,frissit as feluletFrissit} from "./lib/felulet.js";
@@ -39502,12 +39504,13 @@ $("rng-deadzone").addEventListener("input",e=>{cfg.deadzone=+e.target.value/100;
   $("v-deadzone").textContent=e.target.value+"%";});
 $("rng-ffb").addEventListener("input",e=>{cfg.ffb=+e.target.value/100;
   $("v-ffb").textContent=e.target.value+"%";});
+FIOK.fiokIndit({toast,menuben:()=>mode==="menu",beallitas:()=>{BEALL.visszatolt();syncCfg();applyQuality();}});
 /* A kezelőfelület (lib/felulet.js) ezeken át éri el a játékot */
 feluletIndit({cfg,CARS,KATEGORIAK:MODEL_CATS,palyak:ALL_TRACKS,palya:()=>currentTrack,palyaKm:()=>currentTrack.pontok?currentTrack.length_km:Math.min(currentTrack.length_km*.45,5.2),palyaCimke:t=>p0id(t).label||"",pilotaNev,
   modellId:playerModelId,kategoria:currentCategory,mutat:id=>show(id),menube:()=>{$("modal-result").classList.remove("on");toMenu();},minoseg:applyQuality,toast,hang:f=>AudioSys.beep(f,.12),
   palyat:id=>{selectTrack(id).catch(e=>{if(!e._apexEnvStale)console.warn("selectTrack",e);});if(mode==="menu")buildShowcase();refreshSummary();},
   mentesek:FUTAM.lista,mentesTorol:FUTAM.torol,folytat:s=>futamFolytat(s),
-  autot:async(kat,id)=>{cfg.builtinExplicit=false;await loadModelByCat(kat,id);refreshSummary();if(mode==="menu")buildShowcase();},
+  autot:async(kat,id)=>{cfg.builtinExplicit=false;await loadModelByCat(kat,id);BEALL.autotMent(kat,id);refreshSummary();if(mode==="menu")buildShowcase();},
   autoCsoport:jatekosCsoport,autoKell:()=>ensurePlayerGLB(),festes:()=>{jatekosFestes();studio.frissit();},festheto:()=>!!cfg.glb&&_festheto,felnis:()=>!!cfg.glb&&_felnis,
   /* a pálya világa takarékos beállításnál csak a rajtnál épül fel: körbenézés előtt is fel kell építeni */
   nezelod:async()=>{if(!window.__apexEnvBuilt){toast("A pálya épül…");await new Promise(r=>setTimeout(r,60));await selectTrack(currentTrack.id,true);}
@@ -39551,7 +39554,7 @@ function placeRacs(){racsVege();if(!(currentTrack.garda||currentTrack.dolomiti)|
 function moveRacs(){if(!player||(mode!=="countdown"&&mode!=="race")||player.progress>racs.userData.s+140||raceT>25){racsVege();return;}
   const v=mode==="race";racs.userData.tick(v?raceT:countdownT,v);}
 async function startRace(opts){
-  if(_raceStarting)return;
+  if(_raceStarting||FIOK.kapu())return;
   const instant=!!(opts&&opts.instant);
   if(!instant&&!cfg.builtinExplicit){
     _raceStarting=true;
@@ -40779,7 +40782,9 @@ function animate(){
 /* Indítás (+ URL-paraméterek teszteléshez: ?quality=low&weather=rain&car=formula&autostart=1) */
 if(IS_MOBILE){cfg.quality="low";const _sq=$("sel-quality");if(_sq)_sq.value="low";}
 setupComposer();
-{const q=new URLSearchParams(location.search);
+{const q=new URLSearchParams(location.search),mentett=BEALL.visszatolt(),[mk,mid]=mentett.auto||[],mm=(MODEL_CATS.find(c=>c.key===mk)||{models:[]}).models.find(m=>m.id===mid);BEALL.figyel();
+ if(!IS_MOBILE)cfg.quality=$("sel-quality").value;
+ if(mm&&(!KARRIER.UZLET.eles||KARRIER.UZLET.szabad(mm))&&!["car","f1","gt3","model","builtin"].some(k=>q.has(k)))loadModelByCat(mk,mid).catch(e=>console.warn("A legutóbbi autó nem tölthető be:",e.message));
  if(q.get("quality")&&!IS_MOBILE){cfg.quality=q.get("quality");$("sel-quality").value=cfg.quality;}
  if(q.get("track"))selectTrack(q.get("track"),!!q.get("weather")).catch(e=>{if(!e._apexEnvStale)console.warn("selectTrack boot",e);}); /* APEX-NEXT9 stale-catch */
  if(q.get("weather")){cfg.weather=q.get("weather");$("sel-weather").value=cfg.weather;}
@@ -41098,6 +41103,13 @@ body.menuben #fejlec{display:flex}body.ref11-clean #fejlec{opacity:0;pointer-eve
 .oszlop{display:flex;flex-direction:column;gap:12px;min-height:0;justify-content:flex-end}.oszlop.jobb{grid-column:3}.oszlop.bal{grid-column:1}
 /* alacsony ablakban a főmenü oszlopai görgethetők, a kártyák nem csúsznak egymásra */
 #scr-menu .oszlop{overflow-y:auto;scrollbar-width:none;justify-content:flex-start}#scr-menu .oszlop::before{content:"";margin-top:auto}#scr-menu .oszlop>*{flex:none}#scr-menu .oszlop.bal .rajt{position:sticky;bottom:0}
+.fiok-ablak{width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 20px);overflow:auto;padding:22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:#0c1017;color:#fff;font:inherit;box-sizing:border-box}
+.fiok-ablak::backdrop{background:rgba(3,5,8,.72)}.fiok-ablak h3{margin:0 40px 14px 0;font-size:22px}.fiok-ablak p{margin:0 0 12px;line-height:1.5}.fiok-ablak form{display:grid;gap:12px}
+.fiok-ablak label{display:grid;gap:5px;font-size:14px;font-weight:600}.fiok-ablak input:not([type=checkbox]){font:inherit;font-size:16px;padding:11px 12px;background:#161d28;color:#fff;border:1px solid #3a4557;border-radius:8px;width:100%;box-sizing:border-box}
+.fiok-ablak .pipa{grid-template-columns:20px 1fr;align-items:start;font-weight:400}.fiok-ablak a{color:#ff8a6e}.fiok-ablak .btn{clip-path:none;border-radius:8px;transform:none;min-height:46px}.fiok-ablak :focus-visible,#p-fiok :focus-visible{outline:2px solid #fff;outline-offset:2px}
+.fiok-ablak .fiok-hiba{color:#ff9a86;margin:0}.fiok-ablak .fiok-hiba:empty{display:none}.fiok-x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:28px;cursor:pointer}
+.fiok-masik{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px}.fiok-masik button{border:0;background:none;color:#c7d0dc;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:8px 0;cursor:pointer}
+.fiok-ket{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fiok-ket .mv{display:grid;gap:4px;align-content:start;text-align:left;padding:14px;border-radius:10px;border:1px solid #3a4557;background:#161d28;color:#fff;font:inherit;cursor:pointer}.fiok-ket small{color:#c7d0dc}
 .lap{background:rgba(9,12,17,.90);border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:16px;box-shadow:0 12px 34px rgba(0,0,0,.4);min-height:0;touch-action:auto}
 .lap.nyulik{display:flex;flex-direction:column;gap:12px;flex:1 1 auto;min-height:0}.oszlop>.lap.nyulik{max-height:100%}
 .lapok.egy{display:flex}.lap.szeles{flex:1 1 auto;max-width:1180px;margin:0 auto}#scr-bolt .lap.szeles{margin:0;max-width:min(740px,58vw)}

@@ -1,0 +1,22 @@
+# A ROSSA RACING szerveroldala (Supabase). Amíg a lib/kapcsolok.js kapcsolói állnak, a játék semmit nem hív meg ebből.
+project_id = "rossa"
+
+[auth]
+site_url = "https://www.rossaracing.com/jatek"
+additional_redirect_urls = ["https://www.rossaracing.com/jatek", "http://localhost:8010/jatek"]
+minimum_password_length = 8
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+
+# a játékos hívja, bejelentkezve
+[functions.penztar]
+verify_jwt = true
+
+[functions.fiok-torles]
+verify_jwt = true
+
+# a fizetési szolgáltató hívja, az aláírását a függvény ellenőrzi
+[functions.fizetes-jelzes]
+verify_jwt = false
