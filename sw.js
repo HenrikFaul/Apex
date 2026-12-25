@@ -2,10 +2,10 @@
    a gyorstár csak net nélkül szolgál ki. A nagy fájlokból (autók, pályaképek, zene) legfeljebb KERET bájt
    marad a készüléken, a legutóbb használtak; az induláshoz kellő kis fájlok esnek ki utoljára. */
 const VAZ="jatek-vaz",NAGY="jatek-nagy",KERET=90e6;
-const VAZLISTA=["./","manifest.webmanifest","assets/team/ikon-192.png"];
-const vaz=p=>/^\/(index\.html|manifest\.webmanifest)?$|^\/lib\/|^\/assets\/team\/ikon/.test(p);
+const VAZLISTA=["manifest.webmanifest","assets/team/ikon-192.png"],JATEK="jatek"; // "/" a kezdőlap, "/jatek" a játék
+const vaz=p=>/^\/(index\.html|jatek|manifest\.webmanifest)?$|^\/lib\/|^\/assets\/team\/ikon/.test(p);
 let sor=Promise.resolve();const friss=new Set();
-self.addEventListener("install",e=>{e.waitUntil(caches.open(VAZ).then(c=>c.addAll(VAZLISTA)).then(()=>self.skipWaiting()));});
+self.addEventListener("install",e=>{e.waitUntil(caches.open(VAZ).then(c=>Promise.all([c.addAll(VAZLISTA),c.add(JATEK).catch(h=>console.warn("Gyorstár:",JATEK,h.message))])).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==VAZ&&n!==NAGY&&/^(apex|jatek)-/.test(n)).map(n=>caches.delete(n)))).then(()=>self.clients.claim()));});
 const meret=r=>+(r.headers.get("x-meret")||0);
 async function ritkit(c){const l=[];let o=0;for(const k of await c.keys()){const m=meret(await c.match(k));o+=m;l.push([k,m]);}
@@ -19,5 +19,5 @@ self.addEventListener("fetch",e=>{const q=e.request,u=new URL(q.url);
   const kulcs=u.origin+(u.pathname==="/index.html"?"/":u.pathname),kis=vaz(u.pathname);
   e.respondWith((async()=>{
     try{const r=await fetch(q);if(r.status===200){const m=r.clone();e.waitUntil(eltesz(kulcs,m,kis).catch(h=>console.warn("Gyorstár:",h.message)));}return r;}
-    catch(hiba){const r=await(await caches.open(kis?VAZ:NAGY)).match(kulcs);if(r)return r;throw hiba;}
+    catch(hiba){const t=await caches.open(kis?VAZ:NAGY),r=await t.match(kulcs)||(q.mode==="navigate"?await t.match(u.origin+"/jatek"):null);if(r)return r;throw hiba;} // net nélkül a kezdőlap helyett a játék jön
   })());});
