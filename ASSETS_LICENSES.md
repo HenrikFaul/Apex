@@ -166,7 +166,7 @@ A játék Kreditek képernyője modellenként mutatja a szerzőt és licencet.
 - Licenc: GNU LGPL v3 (LICENSE fájl a csomagban). A középvonalak
   eredetileg OpenStreetMap GPS pontokból készültek (OSM ODbL
   megjelölés szükséges), simítással; szélességek műholdképből.
-- Felhasználás APEX-ben: 14 F1 pálya nyomvonala CSV-középvonalból
+- Felhasználás a játékban: 14 F1 pálya nyomvonala CSV-középvonalból
   (Austin, Budapest, Melbourne, MexicoCity, Montreal, Monza,
   Sakhir, SaoPaulo, Shanghai, Silverstone, Spa, Spielberg,
   Suzuka, Zandvoort), játék-méretre skálázva, ~55 m-enként
@@ -174,7 +174,7 @@ A játék Kreditek képernyője modellenként mutatja a szerzőt és licencet.
   ezért ott kézi közelítés maradt.
 
 ## Hangok (2026-12-23)
-- `assets/audio/apex-theme.mp3` és `assets/audio/engine-*.wav`: a tulajdonos saját Suno-fiókjában
+- `assets/audio/fozene.mp3` és `assets/audio/engine-*.wav`: a tulajdonos saját Suno-fiókjában
   generált zene és motorhangok; a motorhangokból kivágott, hangolt, kevert hurkok készültek.
 
 ## Kármentés 5 – kellékek, házak, nézők, égbolt, talaj (2026-12-23)
@@ -185,7 +185,10 @@ A játék Kreditek képernyője modellenként mutatja a szerzőt és licencet.
   belfast_sunset_puresky, qwantani_night_puresky.
 - `assets/tex/gnd-*.webp`, `stone-wall.webp` (Poly Haven, CC0): sand_01, withered_grass, forrest_ground_01,
   large_sandstone_blocks_01.
-- Nézők (`assets/props/crowd.webp`): MakeHuman alaptestről és ruhákról készült képek. A felhasznált npm-csomag
+- Világpályák jellegzetes tárgyai (`assets/props/uj/w_*.glb`): saját, egyszerűsített értelmezések, a `scripts/props/vilag_modellek.py` készíti; feliratot, logót nem hordoznak.
+- Európai fák (`assets/tex/l-ag.webp`, `l-fa.webp`, `l-fn.webp`, `assets/props/uj/l_fak.bin`): saját, a `scripts/props/lomb_fak.py` rajzolja.
+- Parkoló autók (`assets/props/uj/autok.bin`, `assets/tex/autok.webp`): saját, a `scripts/props/autok.py` rajzolja; márkajel és valódi típus nincs rajtuk.
+- Nézők (`assets/props/crowd.webp`, `scripts/props/nezok.py`): MakeHuman alaptestről és az alapkészlet ruháiról, hajairól készült képek; közösségi feltöltés nincs köztük. Nem valódi személyek. A felhasznált npm-csomag
   metaadata AGPL3-at ír, a MakeHuman jogtulajdonosai az alaptestet és a rendszer-kellékeket később CC0 alatt adták ki.
   A játékba csak a kész kép kerül, modell nem.
 
@@ -207,7 +210,13 @@ A játék Kreditek képernyője modellenként mutatja a szerzőt és licencet.
 - Nyomvonal (18 pálya): bacinger/f1-circuits, MIT licenc, a szövege lent. Ez váltja a korábbi középvonal-adatbázist ezeken a pályákon.
 - Nyomvonal (Le Mans, Nordschleife, Daytona): © OpenStreetMap contributors, Open Database License 1.0, a Protomaps napi
   kivonatából. A belőlük készült adat (`scripts/props/valos_osm.json` és a `lib/valos-adat.js` három bejegyzése) szintén ODbL 1.0 alatt használható.
-- Az APEX Alpenring nyomvonala saját, kitalált vonal.
+- Épületek, lelátók, boxépületek, környező utak: © OpenStreetMap contributors, Overture Maps Foundation (benne Microsoft és Esri Community Maps épületadatok), ODbL 1.0
+  (Protomaps- és Overture-kivonatból, `scripts/props/valos_hazak.py`). A belőlük készült adat (`assets/tex/valos/*-h.bin`) szintén ODbL 1.0 alatt használható.
+- Kosszobor talapzata, várrom, víztorony, Rocca (`assets/props/uj/v_*.glb`): saját modellek, `scripts/props/valos_modellek.py`.
+
+## Márkabetű (2026-12-25)
+- `assets/team/zen-dots.woff2`: Zen Dots, Copyright 2020 The Zen Dots Project Authors (https://github.com/googlefonts/zen-dots), SIL Open Font License 1.1 (https://openfontlicense.org).
+- A ROSSA Alpenring nyomvonala saját, kitalált vonal.
 - Domborzat: Terrain Tiles (Mapzen, AWS Open Data): EU-DEM – produced using Copernicus data and information funded by the European Union; SRTM, NED/3DEP, GMTED2010 – courtesy of the U.S. Geological Survey; ETOPO1 – NOAA; Contains public sector information licensed under the Open Government Licence v3.0 (UK Environment Agency); © Commonwealth of Australia (Geoscience Australia) 2017; INEGI, Continental relief, 2016; offene Daten Österreichs – data.gv.at.
 - Erdők, vizek, beépített területek: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0.
 

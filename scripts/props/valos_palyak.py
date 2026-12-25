@@ -13,6 +13,7 @@ ITT=os.path.dirname(os.path.abspath(__file__));Z=14;CELL=20
 P={'spa':('be-1925',102,30),'silverstone':('gb-1948',11,90),'monza':('it-1922',13,90),'suzuka':('jp-1962',40,45),'interlagos':('br-1940',43,32),'cota':('us-2012',41,35),'zandvoort':('nl-1948',9,40),'red-bull-ring':('at-1969',64,35),'bahrain':('bh-2002',17,70),'jeddah':('sa-2021',3,300),'melbourne':('au-1953',3,250),'shanghai':('cn-2004',7,90),'miami':('us-2022',3,60),'imola':('it-1953',35,40),'barcelona':('es-1991',30,45),'montreal':('ca-1978',5,120),'mexico-city':('mx-1962',3,300),'qatar':('qa-2004',5,120),
  'le-mans':('osm',None,60),'nurburgring-gt':('osm',None,28),'daytona':('osm',.6,500)} # osm: scripts/props/valos_osm.json (© OpenStreetMap contributors, ODbL)
 P['apex-alpen']=('kitalalt',None,60)
+RAJT={'silverstone':(52.0690,-1.0226)} # a forrás a régi rajthelyről indul; a mai rajt a Hamilton Straighten van
 # APEX Alpenring: kitalált vonal (m; x kelet, y észak), valódi alpesi terepre fektetve; a helyet az alpen_hely() keresi meg
 ALPEN=[(0,0),(300,0),(620,10),(705,-60),(650,-150),(560,-215),(560,-320),(660,-400),(820,-400),(950,-320),(1080,-205),(1200,-220),(1255,-340),(1180,-470),(1030,-560),(880,-600),(765,-680),(720,-800),(600,-865),(440,-800),(330,-690),(200,-660),(90,-740),(-60,-785),(-200,-700),(-262,-560),(-200,-430),(-240,-300),(-330,-200),(-342,-80),(-230,-3)]
 HELY=[(47.405,13.62),(47.42,13.65),(47.43,13.70),(47.415,13.68),(47.40,12.90),(47.385,13.46),(47.34,13.38),(47.38,13.40),(47.29,12.78),(47.45,12.42)]
@@ -71,6 +72,7 @@ def boritas(LO,LA):
     return out
 def megy(k,forras,T,M=1500):
     fn,ism,sim=P[k];osm=fn=='osm';p,la,lo=nyers(json.load(open(f'{ITT}/valos_osm.json'))[k] if osm else alpen_hely(T) if fn=='kitalalt' else f'{forras}/circuits/{fn}.geojson');b=simit(p,osm=osm);kx,ky=vetit(la);n=len(b)
+    if k in RAJT:b=np.roll(b,-int(np.hypot(b[:,0]-(RAJT[k][1]-lo)*kx,b[:,1]-(RAJT[k][0]-la)*ky).argmin()),0)
     x0,x1=b[:,0].min()-M,b[:,0].max()+M;y0,y1=b[:,1].min()-M,b[:,1].max()+M;W,H=int((x1-x0)/CELL)+1,int((y1-y0)/CELL)+1
     X,Y=np.meshgrid(x0+np.arange(W)*CELL,y1-np.arange(H)*CELL);G,px,py=dem(lo+X/kx,la+Y/ky,T);res=156543.03*math.cos(math.radians(la))/2**Z
     S=gaussian_filter(G,9/res);tx,ty=mx(lo+b[:,0]/kx,la+b[:,1]/ky);gx,gy=mx(lo+X[0,0]/kx,la+Y[0,0]/ky);h=map_coordinates(S,[ty-gy+py[0,0],tx-gx+px[0,0]],order=1);h=gaussian_filter1d(h,sim,mode='wrap')

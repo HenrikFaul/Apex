@@ -1,13 +1,44 @@
-# CHANGELOG — APEX MOTORSPORT SIMULATION
+# CHANGELOG — ROSSA
+
+## 2026-12-25 — Új név: ROSSA – Realistic World Car Tour
+- **Név:** a menüben, a versenykijelzőn, a reklámtáblákon, neonokon, molinókon, rajttáblán, graffitiken és a telepített alkalmazásban is ROSSA, illetve ROSSA RACING áll az APEX helyén. A menüben a név alatt az alcím is látszik.
+- **Egy beállítás:** a név, az alcím, a cégnév és a weboldal a `lib/marka.js` tábláiból jön; a képekbe égetett nevek helyére a játék rajzolja az aktuálisat.
+- **Weboldal:** www.rossaracing.com. A mentett karrier megmarad, de címenként külön tárolódik: a régi címen szerzett haladás az új címen nem jelenik meg.
+## 2026-12-25 — Valódi versenypályák, 2. kör: valódi épületek, bukóterek, jellegzetes helyek
+- **Bukóterek:** a kanyarok külső ívén széles kavicságyak és aszfaltos kifutók, kijjebb tett korláttal; a szélességük az érkezési sebességhez igazodik.
+- **Épületek:** 21 pályán a térkép szerinti lelátók, boxutcák, hangárok, házak és belső utak állnak a helyükön, a valódi alaprajzukkal.
+- **Monza:** a régi, döntött ovál maradványai és a hídja a pálya fölött. **Nürburgring:** a várrom a hegyen, a Karussell betonlapjai, útra festett üzenetek.
+- **Red Bull Ring:** kosszobor a kapuíven. **Suzuka:** óriáskerék és hullámvasút mozgó kocsikkal. **Le Mans:** az abroncs alakú híd.
+- **Silverstone:** a Wing boxépület. **Daytona:** emeletes, üvegezett lelátósor. **Zandvoort:** víztorony, narancsszínű füst. **Imola:** a Rocca.
+
+## 2026-12-25 — Valódi versenypályák, 2. kör: jellegzetes helyek 11 pályán
+Saját Blender-modellek a valódi helyükön (`lib/valos-vilag.js`, `scripts/props/vilag_modellek.py`):
+- **Austin:** 77 m-es kilátó vörös csőfátyollal, lábánál szabadtéri színpad. **Miami:** stadion a pálya közepén. **Mexikóváros:** rézkupola, a stadionszakasz fölött papírzászlók.
+- **Montréal:** rácsgömb, bordás szigeti palota, acélhíd, belvárosi látkép, vitorlások. **Melbourne:** a belváros tornyai, vitorlások a tavon. **Interlagos:** lakótornyok a dombokon, víztorony, adótornyok.
+- **Sanghaj:** két szárnyhíd a célegyenes fölött, lótusztetők. **Bahrein:** kerek torony sátortetővel. **Katar:** arany aréna és félhold-torony. **Barcelona:** fűrészfogas sziklahegy.
+- **Dzsidda:** a tengerre épült mecset; a víz felőli oldalon szabad a kilátás, a felhőkarcoló-fal eltűnt.
+- Hét pályán a sorsolt dobozvárost a valódi irányban álló látkép váltja. A távoli fák nagyobb csoportokban rajzolódnak (Melbourne: 69 helyett 20 rajzolási hívás).
+- A külső modellű autók letöltése nem függ a webcímtől: a saját címen (nem `vercel.app`) sem indul előtte fölösleges, 404-es kérés.
+
+## 2026-12-25 — Valódi versenypályák: valódi lombú erdők (22 pálya)
+- **Fák:** a mért pályákon a lapos fakártyák helyett Blenderben készült tölgy, bükk, hárs, nyár, erdeifenyő, luc és bokor áll: közel levélcsomós modell, távol a kamera felé forduló kép saját fénnyel.
+- **Fasorok:** a barnás, régi platánok helyén ugyanez a fakészlet.
+- **Árnyék:** sűrű erdőben a fák alatti árnyékfoltok már nem adódnak össze feketére.
+- A pálmák, a bambusz és a sivatagi bokrok, valamint a többi pálya fái változatlanok.
+
+## 2026-12-25 — Grande Prêmio do Rio, 7. látványkör: élő közönség, valódi utcakép
+- **Közönség minden pályán:** új, Blenderben készült nézők természetes testtartással, nyári ruhában, sapkában; van, aki telefonnal filmez, integet, ugrál vagy tapsol. Az ünneplők mozognak, nyolc testhelyzet az eddigi öt helyett.
+- **Parkoló autók (Rio):** ferdehátú, szedán, sárga taxi kék csíkkal, terepes és kétszínű kisbusz, fényes fényezéssel, tükröződő üveggel, felnivel.
+- **Megváltó:** a Paineiras-úton több szakaszon a teljes szobor látszik az út fölött.
 
 ## 2026-12-25 — Valódi versenypályák: pontos vonal, valódi méret, valódi táj (22 pálya)
-Spa, Silverstone, Monza, Suzuka, Interlagos, Austin, Zandvoort, Red Bull Ring, Bahrein, Dzsidda, Melbourne, Sanghaj, Miami, Imola, Barcelona, Montréal, Mexikóváros, Katar, Le Mans, Daytona, Nürburgring Nordschleife és az APEX Alpenring.
+Spa, Silverstone, Monza, Suzuka, Interlagos, Austin, Zandvoort, Red Bull Ring, Bahrein, Dzsidda, Melbourne, Sanghaj, Miami, Imola, Barcelona, Montréal, Mexikóváros, Katar, Le Mans, Daytona, Nürburgring Nordschleife és az ROSSA Alpenring.
 - **Nyomvonal:** a pályák a valódi, térképen mért vonalukat követik, kicsinyítés nélkül. A Nordschleife 20,7 km, Le Mans 13,6 km, Spa 7 km. A rajtvonal és a menetirány is a valódi.
 - **Emelkedők:** a valódi szintkülönbségek: Spa 105 méter, a Nordschleife 288 méter. Suzukában a pálya hídon keresztezi önmagát.
 - **Táj:** a dombok, erdők, tavak, folyók és tengerpartok a helyükön vannak. Melbourne-ben a tó, Montréalban a sziget, Dzsiddában a tengerpart látszik.
 - **Települések:** ahol a valóságban házak állnak, ott a játékban is házak állnak.
 - **Döntött kanyarok:** Daytona meredek fala és Zandvoort két döntött kanyarja.
-- **APEX Alpenring:** a kitalált pálya új, valódi méretű vonalat kapott egy alpesi völgyben.
+- **ROSSA Alpenring:** a kitalált pálya új, valódi méretű vonalat kapott egy alpesi völgyben.
 - **Mentett versenyek:** az új nyomvonalú pályákon a régi mentés nem folytatható, a játék ezt jelzi.
 ## 2026-12-25 — Grande Prêmio do Rio, 6. látványkör: valódi lombok, összefüggő őserdő
 - **Fák:** a korona Blenderben, valódi levelekből készült levélcsomókból áll; természetes törzsek és ágak, kevesebb háromszögből.
@@ -1009,7 +1040,7 @@ Spa, Silverstone, Monza, Suzuka, Interlagos, Austin, Zandvoort, Red Bull Ring, B
 
 - Suzuka zöld parkos pályaként épül újra (generikus toronyerdő helyett):
   vidámpark óriáskerékkel, hullámvasúttal (mozgó szerelvény) és
-  körhintával, nyolcas-felüljáró SUZUKA · APEX bannerrel, boxépület
+  körhintával, nyolcas-felüljáró SUZUKA · ROSSA bannerrel, boxépület
   irányítótoronnyal, 61 cseresznyevirág-fa, 16 zászló a célegyenesen,
   Esses/Spoon/130R lelátók, kivetítők, gyalogoshidak, festett aszfalt.
 - Teszt: screenshot-kör 4 nézőpont, konzolhiba 0, node --check OK;
@@ -1020,7 +1051,7 @@ Spa, Silverstone, Monza, Suzuka, Interlagos, Austin, Zandvoort, Red Bull Ring, B
 
 - Ovális VELTRA STADIUM íves ablakos homlokzattal, üléssor-tállal,
   tetőgyűrűvel és 4 sarokpilonnal; ál-kikötő 10 jachttal/vitorlással,
-  MARINA · APEX kapuval és vízimentőtornyokkal; 6 pasztell art-deco
+  MARINA · ROSSA kapuval és vízimentőtornyokkal; 6 pasztell art-deco
   hotel, lelátók, kivetítők, gyalogoshidak, festett MIAMI aszfalt;
   generikus toronyerdő ritkítva landmark-kizárással.
 - Teszt: vizuális regresszió 10/10 PASS (Miami/Las Vegas/Monaco/
@@ -1050,7 +1081,7 @@ Spa, Silverstone, Monza, Suzuka, Interlagos, Austin, Zandvoort, Red Bull Ring, B
 - Monaco: mediterrán lakótornyok, sziklaoldalak, uszoda-sikán
   medencékkel, kikötői lelátók, kivetítők, gyalogoshíd, festett
   MONACO aszfalt, ritkított generikus díszlet landmark-kizárással.
-- Abu Dhabi: éjszakai preset, vörös tetős APEX ARENA, íves
+- Abu Dhabi: éjszakai preset, vörös tetős ROSSA ARENA, íves
   LED-tornyok, hotel-tornyok, szökőkút-tó, óriáskerék, lelátók,
   gyalogoshidak helyes felirattal, fénycsíkok, festett aszfalt.
 - Teszt: vizuális regresszió 6/6 PASS (Monaco/Abu Dhabi/Las Vegas),
@@ -1098,7 +1129,7 @@ Spa, Silverstone, Monza, Suzuka, Interlagos, Austin, Zandvoort, Red Bull Ring, B
   alap asset-típusok + canvas-skinek): LED-gömb animált „Welcome to
   Las Vegas" mintával és fényudvarral, íves vörös VELTRA RESORT torony
   LED-logóval, arany PALAZZO torony függőleges neonnal, kaszinó-sor
-  (NORDWALD, MIRAGE BAY, LAGUNA, ALPENRING, APEX TOWER/CASINO),
+  (NORDWALD, MIRAGE BAY, LAGUNA, ALPENRING, ROSSA TOWER/CASINO),
   Bellagio-jellegű szökőkút-tó animált vízsugarakkal és világító
   gyűrűkkel, Eiffel-torony sziluett, High Roller óriáskerék világító
   kabinokkal, gyalogoshidak, animált óriáskivetítők, lelátók
@@ -1168,7 +1199,7 @@ Spa, Silverstone, Monza, Suzuka, Interlagos, Austin, Zandvoort, Red Bull Ring, B
 
 - Főmenü, garázs/setup, pilótaprofil, irányítás képernyők a jóváhagyott
   látványtervekkel (VELTRA R9 GT3, GT3 chase, Formula cockpit, Hypercar box).
-- 3 autóosztály (Formula Apex V24, VELTRA R9 GT3, Hypercar Vesper),
+- 3 autóosztály (Formula V24, VELTRA R9 GT3, Hypercar Vesper),
   3 időjárás (aranyóra / esős felszáradó / éjszakai endurance).
 - Three.js 0.160 lokálisan (`lib/`, importmap) — offline működés böngészőben
   és Android WebView-ban; ACES tone mapping, UnrealBloom, árnyékok,
@@ -1263,7 +1294,7 @@ Részletek és mérések: ITERATION_LOG.md. Főbb pontok:
 - Domboldali HUNGARORING felirat trikolórral, íves kapu, 4 nevesített
   lelátó (1-es kanyar/Sikán/Mogyoród/Célegyenes), 3 kivetítő, 2 híd.
 - Mogyoród falu: 18 ház (csárda/lángos/fagyizó/vendégház feliratok) +
-  templom; 20 animált magyar/APEX zászló a célegyenes mentén.
+  templom; 20 animált magyar/ROSSA zászló a célegyenes mentén.
 - Poros középső szektor porfoltokkal és szalmabálákkal, piros/zöld
   fénycsíkok, festett aszfaltfeliratok.
 - Neonfelirat betűméret-illesztés (hosszú felirat nem vágódik le).

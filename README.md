@@ -1,8 +1,8 @@
-# APEX Motorsport Simulation
+# ROSSA — Realistic World Car Tour
 
-Cinematikus böngészős autószimulátor, amely a Formula 1, a Gran Turismo és az Asphalt erősségeit ötvözi. Magyar HUD, 3 autóosztály (Formula Apex, VELTRA R9 GT3, Hypercar Vesper), 3 időjárás (aranyóra, esős felszáradó, éjszakai endurance), 12 autós mezőny, boxkiállás, garázs-setup és telemetria.
+Cinematikus böngészős autószimulátor, amely a Formula 1, a Gran Turismo és az Asphalt erősségeit ötvözi. Magyar HUD, 3 autóosztály (Formula V24, VELTRA R9 GT3, Hypercar Vesper), 3 időjárás (aranyóra, esős felszáradó, éjszakai endurance), 12 autós mezőny, boxkiállás, garázs-setup és telemetria.
 
-**Élő játék:** https://apex-alpha.vercel.app
+**Élő játék:** https://www.rossaracing.com/
 
 ## Futtatás helyben
 
