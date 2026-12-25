@@ -25,45 +25,39 @@ class Rajz:
             s.lap([p0-m*w*.045+[0,0,.004],p0+m*w*.045+[0,0,.004],p1+m*w*.03+[0,0,.004],p1-m*w*.03+[0,0,.004]],c*ere)
 def ag(i,rn):
     R=Rajz(rn);u=rn.uniform
-    if i in(0,1,7): # lombos gally: nagy fényes levelek / sűrű, keskeny levelek / hibiszkusz
-        def hajt(p,ir,L,sz):
-            n=max(3,int(L/.07));q=p.copy()
-            for k in range(n):
-                ir2=ir+rn.normal(0,.15);b=q+A([math.cos(ir2),math.sin(ir2),0])*L/n;R.szar(q,b,(.008 if sz==0 else .0038)*(1-.6*k/n),(.15,.13,.07))
-                for _ in range(3 if sz else 1):
-                    c=(A([.20,.44,.11]) if i==0 else A([.27,.50,.13]) if i==1 else A([.17,.40,.10]))*u(.55,1.35)*A([u(.8,1.25),1,u(.7,1.2)]);h=(u(.085,.135) if i==0 else u(.060,.095) if i==1 else u(.07,.105))
-                    R.level(q+(b-q)*rn.random(),ir2+rn.choice([-1,1])*u(.3,1.3),h,h*(.24 if i==0 else .15 if i==1 else .33),c)
-                if sz<2 and k>0-sz:
-                    for sg in(-1,1):
-                        if rn.random()<.72:hajt(b,ir2+sg*u(.5,1.05),L*(.62 if sz==0 else .5)*(1-.55*k/n)*u(.75,1.15),sz+1)
-                q=b
-            if i==7 and sz and rn.random()<.15: # piros hibiszkuszvirág sárga bibével
-                a0=u(0,6.28);c=A([1.,.03,.05])*u(.9,1.15);h=u(.078,.10)
-                for k in range(5):R.level(q,a0+k*1.2566,h,h*.46,c*u(.85,1.1),.07,.75,.7)
-                R.szar(q+[0,0,.09],q+A([math.cos(a0),math.sin(a0),0])*h*1.05+[0,0,.09],.006,(.95,.72,.15))
-        hajt(A([0.,.5,0]),0,.80,0)
-    elif i==2: # ipê: gömbölyű virágcsokrok a csupasz ágon (semleges világos: a példány színe festi)
-        def hajt(p,ir,L,sz):
-            n=max(3,int(L/.06));q=p.copy()
-            for k in range(n):
-                ir2=ir+rn.normal(0,.2);b=q+A([math.cos(ir2),math.sin(ir2),0])*L/n;R.szar(q,b,(.009 if sz==0 else .005)*(1-.6*k/n),(.16,.12,.09))
-                if sz and rn.random()<.8 or k>1:
-                    g=b+A([rn.normal(0,.012),rn.normal(0,.012),0])
-                    for _ in range(9):
-                        o=g+A([*rn.normal(0,.022,2),u(.03,.07)]);c=A([.95,.95,.95])*u(.62,1.08);a0=u(0,6.28);h=u(.016,.026)
-                        for j in range(5):R.level(o,a0+j*1.2566,h,h*.5,c*u(.85,1.1),0,.8,.8)
-                if sz<2 and k>0-sz:
-                    for sg in(-1,1):
-                        if rn.random()<.6:hajt(b,ir2+sg*u(.5,1.),L*(.6 if sz==0 else .46)*(1-.6*k/n)*u(.7,1.15),sz+1)
-                q=b
-        hajt(A([0.,.5,0]),0,.80,0)
+    if i in(0,1,2,7): # lombos ág: sok apró, egymás fölé rétegzett levél, a szélén ritkás / ipê virágfelhő / hibiszkusz
+        ag_=[(A([0.,.5,0]),A([.78,.5+u(-.05,.05),0]),.0065)]
+        def oldal(p,q,sz): # oldalhajtások három szinten
+            for k in range((14,6)[sz]):
+                t=.12+.86*(k+rn.random())/(14,6)[sz];o=p+(q-p)*t;ir=math.atan2(*(q-p)[[1,0]])+rn.choice([-1,1])*u(.45,1.15);l=(.40,.17)[sz]*(1.15-.55*t)*u(.75,1.15);e=o+A([math.cos(ir),math.sin(ir),0])*l;ag_.append((o,e,(.0055,.0030)[sz]))
+                if sz<1:oldal(o,e,sz+1)
+        oldal(ag_[0][0],ag_[0][1],0)
+        for p,q,w in ag_:R.szar(p,q,w,(.15,.125,.08))
+        for p,q,w in ag_[1:]:
+            z=u(0,.55);ir=math.atan2(*(q-p)[[1,0]]);l=np.linalg.norm(q-p)
+            if i==2:
+                for _ in range(int(3+l*20)):
+                    g=p+(q-p)*u(.25,1.08)+A([rn.normal(0,.018),rn.normal(0,.018),z]);f0=(.42+.70*z/.55)*u(.8,1.15)
+                    for _ in range(4):
+                        o=g+A([*rn.normal(0,.013,2),u(0,.03)]);a0=u(0,6.28);h=u(.0085,.0140)
+                        for j in range(5):R.level(o,a0+j*1.2566,h,h*.55,A([.95,.93,.95])*f0*u(.85,1.1),0,.8,.85)
+                continue
+            for _ in range(int((7 if i==0 else 9)+l*(48 if i==0 else 78))):
+                t=u(.05,1.06);o=p+(q-p)*t+A([rn.normal(0,.010),rn.normal(0,.010),z+u(0,.05)]);h=u(.040,.062) if i==0 else u(.027,.043) if i==1 else u(.045,.07)
+                c=(A([.150,.225,.062]) if i==0 else A([.185,.245,.070]) if i==1 else A([.120,.205,.060]))*(.38+.85*(z/.55))*u(.72,1.30)*A([u(.82,1.28),1,u(.65,1.25)])
+                if rn.random()<.035:c=A([.34,.27,.07])*u(.7,1.1)
+                R.level(o,ir+rn.choice([-1,1])*u(.15,1.35),h,h*(.21 if i==0 else .16 if i==1 else .30),c)
+            if i==7 and rn.random()<.20: # piros hibiszkuszvirág sárga bibével
+                a0=u(0,6.28);c=A([.80,.02,.03])*u(.9,1.15);h=u(.050,.066);q2=q+A([0,0,.62])
+                for k in range(5):R.level(q2,a0+k*1.2566,h,h*.46,c*u(.85,1.1),.07,.75,.7)
+                R.szar(q2+[0,0,.09],q2+A([math.cos(a0),math.sin(a0),0])*h*1.05+[0,0,.09],.004,(.95,.72,.15))
     elif i in(3,6): # pálmalevél / páfrány: szárnyas levél
         pf=i==6;L=.97;n=62 if not pf else 34
         for k in range(n):
             t=(k+.5)/n;x=t*L;y=.5+.0*t;R.szar(A([x-L/n*.6,y,0.]),A([x+L/n*.6,y,0.]),.011*(1-t*.85),(.34,.40,.14) if not pf else (.22,.30,.09))
             h=(.44*math.sin(pi*min(1,t*.86+.14))**.75+.03) if not pf else .40*math.sin(pi*min(1,t*.90+.08))**.9+.02
             for sg in(-1,1):
-                a=sg*(1.02-.55*t+rn.normal(0,.035));c=(A([.25,.46,.12]) if not pf else A([.24,.50,.10]))*u(.65,1.25)*A([u(.85,1.2),1,u(.8,1.1)])
+                a=sg*(1.02-.55*t+rn.normal(0,.035));c=(A([.20,.30,.085]) if not pf else A([.17,.30,.075]))*u(.65,1.25)*A([u(.85,1.2),1,u(.8,1.1)])
                 if pf:
                     d=A([math.cos(a),math.sin(a),0]);
                     for j in range(9):
@@ -72,7 +66,7 @@ def ag(i,rn):
                 else:R.level([x,y,.0],a,h*u(.88,1.05),.0085,c,u(0,.03),.35,1.2,-sg*u(0,.25))
     elif i==4: # monstera: szabdalt óriáslevelek
         for k,(x,y,a,h) in enumerate(((.10,.50,.95,.44),(.10,.50,-.95,.44),(.05,.5,.05,.52),(.46,.52,.62,.42),(.46,.48,-.62,.42),(.52,.5,0.,.46))):
-            o=A([x,y,.02*k]);d=A([math.cos(a),math.sin(a),0]);m=A([-d[1],d[0],0]);c=A([.15,.41,.12])*u(.75,1.25);R.szar(A([0,.5,0.]),o,.007,(.20,.36,.12));bv=11
+            o=A([x,y,.02*k]);d=A([math.cos(a),math.sin(a),0]);m=A([-d[1],d[0],0]);c=A([.085,.235,.065])*u(.70,1.30);R.szar(A([0,.5,0.]),o,.007,(.20,.36,.12));bv=11
             for j in range(bv):
                 t0,t1=j/bv,(j+.72)/bv;w=lambda t:h*.52*math.sin(pi*min(1,.18+t*.80))**.62;cc=c*u(.88,1.12)
                 for sg,q in((1,1.),(-1,.80)):
@@ -81,7 +75,7 @@ def ag(i,rn):
             R.szar(o+[0,0,.006],o+d*h*1.02+[0,0,.006],.0045,c*1.8)
     elif i==5: # banánlevél, itt-ott beszakadva
         for y0,k0,h in((.5,1.,.97),):
-            c=A([.30,.52,.13]);n=58
+            c=A([.215,.345,.085]);n=58
             for k in range(n):
                 t=k/n;x=.06+t*.90;w=.215*math.sin(pi*min(1,.10+t*.88))**.62
                 for sg,q in((1,1.),(-1,.82)):

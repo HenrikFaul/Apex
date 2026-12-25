@@ -1,5 +1,15 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-25 — Grande Prêmio do Rio, 3–5. látványkör: élő város, gránitfal, óriás vízesés
+- **Házak:** a Blenderben sütött homlokzatokkal változatos irodaházak, erkélyes tömbök, spalettás gyarmati épületek állnak az egyforma ablakrácsok helyén.
+- **Utcai élet:** kávézóteraszok színes, rojtos napernyőkkel, parkoló autók, járókelők végig a városi járdákon.
+- **Fák:** finom, rétegzett levelek, természetes zöldek; a városi fák nem hajlanak az út fölé és nem takarják a házakat.
+- **Niemeyer út:** az útra szakadó gránitfal, a párkányain pálmák és virágzó bokrok; a másik oldalon szabad kilátás a tengerre.
+- **Cascatinha:** szélesebb, magasabb vízesés; a domboldalakon az elkent fű helyén aljnövényzet és szikla.
+- **Vista Chinesa, Corcovado:** nagyobb pagoda teraszán nézősereg; a Megváltó csupasz gránitcsúcson áll.
+- **Flamengo és Botafogo:** pálmasoros, korláttal szegett sugárút; a szambastadion lelátói nem lógnak az út fölé.
+- **Fény:** melegebb nappal, sötétebb aszfalt, narancs-bíbor alkony, világosabb hajnal; a zászlók felirata hátulról sem tükröződik.
+
 ## 2026-12-25 — Grande Prêmio do Rio, 2. látványkör: festett falak, valódi erkélyek, látható Megváltó
 - **Betonfalak:** a szürke városi falakon copacabanai hullámmozaik, kék-fehér csempe, trópusi levelek és színes mértani minta váltakozik.
 - **Megváltó-szobor:** a Paineiras úton teljes egészében látszik a vezetőülésből, és a Botanikus kert felől messziről is felismerhető.
