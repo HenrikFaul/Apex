@@ -1,5 +1,13 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-25 — Grand Prix Nippon, 2. kör: fények, köd, sárkányok
+- **Aranyló reggel:** a rajtnál, a virágalagútban és az Asi-tónál elölről, balról süt az alacsony nap; a cseresznyefák, a szobor és az út meleg ellenfényben állnak.
+- **Szentélyhágó:** mohás, repedezett kőszobor valódi kőtömb talapzaton, fénypászták a cédrusok közt, gomolygó köd, nedvesen csillogó út.
+- **Yokohama Bay Bridge:** kék fénnyel alulról megvilágított pilonok, közel kétszer annyi, vékonyabb kábel, felfestett sávok, bíborabb alkony. A Rainbow Bridge pilonjai is fényt kaptak.
+- **Aszakusza:** belülről világító, drótvázas papírsárkányok, az első feje az út felé fordul.
+- **Éjszakai Tokió:** a neon, a lampionok és a görögtűz megfesti a házakat és az utat, erősebb a fények ragyogása; a célnál piros és fehér füst száll a lelátók fölött.
+- **Közelebbről is szebb:** a virágfürtök és a fenyőágak nem egyszínű lapok, a kéreg rostos.
+
 ## 2026-12-25 — A teljes Tour de Tatras egyetlen pályán
 - **Új pálya:** Zakopane – Pribylina, 117,3 km a valódi úton, megállás és újratöltés nélkül. A négy szakasz pontosan egymáshoz illik; külön-külön is választhatók maradtak.
 - **Egy nap íve:** reggel Zakopanéban, dél és meleg délután Ždiarnál, zápor Smokovecnél, aranyfény Važecnél, lila alkony és tűzijáték a célban.

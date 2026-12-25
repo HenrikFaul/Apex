@@ -1521,7 +1521,7 @@ import {DOLOMITI,DSZEKTOR,DS} from "./lib/dolomiti-palya.js";
 import {HELVETIA,HSZEKTOR} from "./lib/helvetia-palya.js";
 import {TATRA1,TATRA,TATRA3,TATRA4,TATRAK,TSZEKTOR,tatraSzakasz} from "./lib/tatra-palya.js";
 import {NIPPON,NSZEKTOR} from "./lib/nippon-palya.js";
-import {buildNippon,nipponJel,nipponHely,nipponTapadas,NIPPON_MODELLEK} from "./lib/nippon.js";
+import {buildNippon,nipponJel,nipponHely,nipponTapadas,ragyogas,NIPPON_MODELLEK} from "./lib/nippon.js";
 import {buildTatra,tatraJel,tatraHely,tatraTapadas,tatraModellek,tatraRacsKi} from "./lib/tatra.js";
 import {buildHelvetia,helvetiaJel,helvetiaHely,helvetiaTapadas,HELVETIA_MODELLEK} from "./lib/helvetia.js";
 import {buildDolomiti,dolomitiVege,dolomitiJel,dolomitiHely,dolomitiTapadas,DOLOMITI_MODELLEK} from "./lib/dolomiti.js";
@@ -26407,7 +26407,7 @@ const korS=palS;
 let gardaSzekt=-1;
 function gardaTick(dt){
   if(currentTrack.dolomiti&&player)return dolomitiTick(dt);
-  if(!currentTrack.garda||!player){if(gardaAll){gardaAll=null;gardaFeny=1;APEX_PHYS.setSuru(1);dolomitiVege();gardaVege(scene);AudioSys.setTer(0);AudioSys.setHely(null);}return;}
+  if(!currentTrack.garda||!player){if(gardaAll){gardaAll=null;gardaFeny=1;ragyogas(bloomPass,0);APEX_PHYS.setSuru(1);dolomitiVege();gardaVege(scene);AudioSys.setTer(0);AudioSys.setHely(null);}return;}
   APEX_PHYS.setSuru(1);dolomitiVege();const a=gardaAll=gardaHely(korS(player.progress),dt,{scene,renderer,hemi,ej:cfg.weather==="night",nap:cfg.weather==="golden",eso:cfg.weather==="rain",eg:skyUni});
   gardaFeny=1+.34*a.szem;AudioSys.setTer(a.vissz);alakIdo(performance.now()*.001);rajtJel(mode==="race"?3.6+raceT:3.6-countdownT,player.lap,cfg.laps,player.position);
   if(mode==="race"){let k=0;while(k<4&&a.s>=GARDA_SZEKTOR[k+1][1])k++;if(k!==gardaSzekt){gardaSzekt=k;if(a.s-GARDA_SZEKTOR[k][1]<400)toast(GARDA_SZEKTOR[k][0].toUpperCase(),2600);}}
@@ -26418,7 +26418,7 @@ let dolSzekt=-1,dolKesz="";
 function dolomitiTick(dt){
   if(dolKesz!==currentTrack.id)return; /* pályaváltáskor a kocka megelőzi a pályaépítést: addig nincs mit frissíteni, a félkész adat NaN fényerőt adna */
   const hv=!!currentTrack.helvetia,ta=!!currentTrack.tatra,ni=!!currentTrack.nippon,s=korS(player.progress),tu=TURA&&TURA.akt?turaTick(s):null,SZ=currentTrack.szektorok||(ni?NSZEKTOR:ta?TSZEKTOR:hv?HSZEKTOR:DSZEKTOR),a=gardaAll=(ni?nipponHely:ta?tatraHely:hv?helvetiaHely:dolomitiHely)(tu?tu.s:s,sampleAt(s).pos.y,dt,{jar:player,kapu:tu?tu.kapu:0,scene,renderer,hemi,sun,ut:player.progress,photoLoad,ej:cfg.weather==="night",nap:cfg.weather==="golden",eso:cfg.weather==="rain",eg:skyUni});
-  gardaFeny=a.feny;APEX_PHYS.setSuru(a.suru);AudioSys.setTer(a.vissz);AudioSys.setHely(a.hang||null);alakIdo(performance.now()*.001);(ni?nipponJel:ta?tatraJel:hv?helvetiaJel:dolomitiJel)(mode==="race"?3.6+raceT:3.6-countdownT);
+  gardaFeny=a.feny;ragyogas(bloomPass,ni?a.ejj:0);APEX_PHYS.setSuru(a.suru);AudioSys.setTer(a.vissz);AudioSys.setHely(a.hang||null);alakIdo(performance.now()*.001);(ni?nipponJel:ta?tatraJel:hv?helvetiaJel:dolomitiJel)(mode==="race"?3.6+raceT:3.6-countdownT);
   if(mode==="race"){let k=0;while(k<SZ.length-1&&s>=SZ[k+1][1])k++;if(k!==dolSzekt){dolSzekt=k;if(s-SZ[k][1]<400)toast(SZ[k][0].toUpperCase(),2600);}}
   if(cfg.weather==="golden"){asphaltWD.target.wet=a.viz*.85;asphaltWD.target.puddle=a.viz*.8;const k=a.ugras?1:1-Math.exp(-dt*2.4),t=asphaltWD.state;t.wet+=(asphaltWD.target.wet-t.wet)*k;t.puddle+=(asphaltWD.target.puddle-t.puddle)*k;}
 }

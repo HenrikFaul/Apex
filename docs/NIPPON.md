@@ -30,6 +30,7 @@ Aranyló időjárásban a kör egy teljes nap: rózsás reggel, tiszta délelőt
 - `lib/nippon-fak.js` — cseresznyefák, japán fenyők, hulló szirmok az autó örvényében
 - `lib/nippon-falu.js` — épületek, szobrok, korlátok, nézők, átkelők
 - `lib/nippon-varos.js` — hidak, felhőkarcolók, neonfeliratok, lampionok, tűzijáték
+- `lib/nippon-legkor.js` — fénypászták, köd, görögtűz füstje, sávfestés, mohás kő, papírsárkány és hídpilon fénye, éjszakai ragyogás, a szakaszok saját visszfénye
 - `assets/tex/nippon.bin` — domborzat; a Fudzsi kúpja benne van, színezését a `DU.uFu` kapcsolja be
 - `assets/tex/n-*.webp`, `assets/props/uj/n_*` — saját képek és modellek
 
