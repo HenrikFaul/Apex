@@ -38,6 +38,8 @@ def lelatok(g,ut,MB=24):
         n=np.array([-t[1],t[0]]);n=n if n@(p-m)>0 else -n;b0=b;b=min(b,MB);f=m+n*b0/2
         O.append([f-t*a/2,f+t*a/2,f+t*a/2-n*b,f-t*a/2-n*b])
     return O
+BOXOLDAL={'monaco':1,'baku':-1} # ahol a térképen nincs boxutca-vonal
+VAROS={'monaco','las-vegas','abu-dhabi','singapore','baku'} # valódi toronyházak a pálya mellett
 # lelátók, amelyek a térképi adatból hiányoznak: kezdet és vég a pálya mentén (m), oldal (1 jobb, -1 bal), az első sor távolsága az út közepétől, mélység
 KEZI={'suzuka':[(-330,62,-1,24,17),(440,690,-1,50,13),(752,838,-1,26,10),(1112,1196,1,30,10),(2632,2752,1,42,10),(3570,3790,1,48,10),(5085,5180,-1,30,10),(5292,5455,-1,30,13)],
  'zandvoort':[(-265,170,-1,24,13),(372,530,-1,52,13),(868,975,1,20,10),(3190,3312,1,46,10),(3745,3955,-1,30,13)]}
@@ -83,7 +85,7 @@ def megy(k,S,P0):
             if d<70 and a>38 and e>2.6 and 6<b<42:
                 u=oldal(s,0);u=u/np.hypot(*u);v=(c[1]-c[0])/a;pal=abs(u@v)>.86
             if cl=='grandstand' or LEL.search(nev):t=4
-            elif BOX.search(nev) and a>30:t=5
+            elif (BOX.search(nev) or nev=='Baku City Circuit') and a>30:t=5
             elif min(s,H-s)<420 and pal and bs and o*bs>0 and a>70:t=5
             elif cl in('','stadium') and pal and A>260 and (not bs or o*bs<0 or min(s,H-s)>420):t=4
             elif cl in('roof','carport'):t=7
@@ -103,7 +105,7 @@ def megy(k,S,P0):
         for t,hm,q,d,A,nev in B:
             s,o=hol(q.centroid)
             if min(s,H-s)<250 and d<70 and t in(4,5):bs+=A*math.copysign(1,o)*(1 if t==5 else -1)
-    box=1 if bs>=0 else -1;h=[];db=[0]*9;st=0
+    box=BOXOLDAL.get(k,1 if bs>=0 else -1);h=[];db=[0]*9;st=0
     # a pályára lógó részek nélkül; a közeliek és a nagyok elsőbbséget kapnak
     B.sort(key=lambda b:b[3]/math.sqrt(b[4]));MAX=2600
     if k=='suzuka':KZ=[Polygon(r) for r in kezi(k,ut,H,[])];B=[b for b in B if b[3]>70 or b[0]==5 or not any(q.intersection(b[2]).area>12 for q in KZ)] # itt a térkép épületként adja a lelátókat
@@ -133,7 +135,7 @@ def megy(k,S,P0):
         if len(c)>40:c=np.array(q.simplify(3).exterior.coords)[:-1]
         if Polygon(c).exterior.is_ccw:c=c[::-1]
         c=np.roll(c,-int(np.argmax(np.hypot(*(np.roll(c,-1,0)-c).T))),0) # az első él a leghosszabb
-        al={1:5.6 if A<140 else 6.6,2:9.6,3:8.5 if A<2500 else 10.5,5:12,6:24,7:4.6,8:11}[t];h.append([t,round(min(hm or al,125)*2),int(abs(c[0,0]*7+c[0,1]*13))%97]+list(c.ravel()));db[t]+=1
+        al={1:5.6 if A<140 else 6.6,2:9.6,3:8.5 if A<2500 else 10.5,5:12,6:24,7:4.6,8:11}[t];h.append([t,round(min(hm or al,300 if k in VAROS else 125)*2),int(abs(c[0,0]*7+c[0,1]*13))%97]+list(c.ravel()));db[t]+=1
     # utak
     for x in json.load(open(f'{S}/hz/{k}-segment.json')):
         if x.get('subtype')!='road':continue

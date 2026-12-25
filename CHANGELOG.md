@@ -1,5 +1,19 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-25 — A valódi pályák vonala a mért valóság
+
+- **Hat kiemelt pálya új vonalon:** Monaco, Las Vegas, Yas Marina, Szingapúr, Baku és a Hungaroring eddig közelítő rajz volt (átlagosan 10–156, a legrosszabb helyen 23–322 méterre a valóditól).
+  Most a mért középvonalon fut, valódi méretben, valódi magassággal, menetiránnyal és rajthellyel.
+- **A másik 21 valódi pálya pontosabb forrásból:** a vonaluk átlagosan 1–3 métert igazodott. A játék vonala mind a 27 pályán átlagosan 1–4 centiméterre követi a mért vonalat
+  (a legszűkebb kanyarokban legfeljebb 4 méter), a hosszok 0,55%-on belül egyeznek a hivatalossal.
+- **A díszlet a térképi helyén:** valódi partvonal rakparttal és kikötött hajókkal, valódi épületek és utcák; Monaco alagútja zárt, boltozatos; a yas-szigeti szálloda az út fölött áll;
+  Las Vegas gömbje és rácstornya, Szingapúr óriáskereke és szállodatornyai, Baku óvárosfala és tornyai a valódi helyükön.
+- **Szabály minden kiadásra** (`AGENTS.md`, `docs/VALODI_PALYAK.md`): ami valódi pálya nevét viseli, annak a vonala a valóság. A mért vonalak más motoroknak (Unreal): `tracks/valodi-vonalak.json`.
+- **Mérőkapu:** a `scripts/ellenor/palyavonal.mjs` mind a 27 pályát a nyers mért vonalhoz méri (`scripts/props/valos_vonal.json`), külső forrás nélkül is futtatható.
+- **Kezdőoldal:** a körvonalak sűrűbb pontokból, a szűk kanyarok is látszanak.
+- **Mentett verseny:** ha a pálya azóta új vonalat kapott, a régi állás nem folytatható, és a játék ezt megmondja. Négy helyen még a régi név látszott, ez is javítva.
+- **Apró javítások:** pályaváltás után a lelátók hátfaláról eltűnt a kép; a támfalak felirata a jobb oldalon tükörírással látszott; havazásban a városi pályák talaja zöld maradt.
+
 ## 2026-12-25 — A pályák rajza a valódi, nem a tükörképe
 
 - **Pályalista és főmenü:** minden pálya képe tükrözve látszott (a vezetett vonal jó volt). Most észak van felül, a mért versenypályák képe a sűrű mért vonalból készül,

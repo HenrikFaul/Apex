@@ -3,6 +3,9 @@
 Összesen **27 pálya**: 24 Forma-1 + Le Mans + Daytona ovál (NASCAR) + Nürburgring GT.
 Adatok: `tracks.json` (kontrollpontok zárt hurokban, spline-hoz). Előnézet: `tracks_preview.png`.
 
+> **A pályák vonala nem innen való.** A `tracks.json` `control_points` mezője régi, közelítő rajz. A 27 valódi pálya mért középvonala méterben, magassággal: `valodi-vonalak.json`
+> (web, Unreal, Godot egyaránt ezt használja). A szabály: `docs/VALODI_PALYAK.md`.
+
 ## 1. prioritás — látványos utcai/éjszakai + Hungaroring
 
 | Pálya | Ország / város | Hossz (km) | Kanyar | Típus | Környezet | Napszak | Jellegzetes elemek |

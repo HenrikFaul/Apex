@@ -213,9 +213,10 @@ A játék Kreditek képernyője modellenként mutatja a szerzőt és licencet.
 
 ## Valódi versenypályák – nyomvonal, domborzat, környezet (2026-12-25)
 - `lib/valos-adat.js`, `assets/tex/valos/*.bin`; készítők: `scripts/props/valos_palyak.py`, `valos_ossze.py`.
-- Nyomvonal (18 pálya): bacinger/f1-circuits, MIT licenc, a szövege lent. Ez váltja a korábbi középvonal-adatbázist ezeken a pályákon.
-- Nyomvonal (Le Mans, Nordschleife, Daytona): © OpenStreetMap contributors, Open Database License 1.0, a Protomaps napi
-  kivonatából. A belőlük készült adat (`scripts/props/valos_osm.json` és a `lib/valos-adat.js` három bejegyzése) szintén ODbL 1.0 alatt használható.
+- Nyomvonal (Melbourne, Mexikóváros, Las Vegas, Szingapúr, Baku): bacinger/f1-circuits, MIT licenc, a szövege lent.
+- Nyomvonal (a többi 22 valódi pálya) és a vízparti városok partvonala (`scripts/props/valos_viz.py`): © OpenStreetMap contributors, Open Database License 1.0, Overture Maps- és
+  Protomaps-kivonatból. A belőlük készült adat (`scripts/props/valos_vonal.json`, `tracks/valodi-vonalak.json`, `lib/valos-adat.js`, `assets/tex/valos/*.bin`) szintén ODbL 1.0 alatt használható.
+- Rakpart, alagút, rácstorony, rácshéjas szálloda (`lib/valos-epit.js`, `lib/yas-szallo.js`): saját kód; a szálloda és a partok alaprajza © OpenStreetMap contributors, ODbL 1.0.
 - Épületek, lelátók, boxépületek, környező utak: © OpenStreetMap contributors, Overture Maps Foundation (benne Microsoft és Esri Community Maps épületadatok), ODbL 1.0
   (Protomaps- és Overture-kivonatból, `scripts/props/valos_hazak.py`). A belőlük készült adat (`assets/tex/valos/*-h.bin`) szintén ODbL 1.0 alatt használható.
 - Kosszobor talapzata, várrom, víztorony, Rocca (`assets/props/uj/v_*.glb`): saját modellek, `scripts/props/valos_modellek.py`.
