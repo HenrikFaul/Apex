@@ -1217,6 +1217,7 @@ body.ref10at.tram06-hud .tbtn[data-k="left"],body.ref10at.tram06-hud .tbtn[data-
       <div class="err" id="asset-error"></div>
     </div>
     <div class="oszlop jobb">
+      <div class="lap" id="m-mentes" hidden></div>
       <div class="lap" id="m-napi"></div>
       <div class="lap" id="m-szezon"></div>
     </div>
@@ -1434,16 +1435,18 @@ body.ref10at.tram06-hud .tbtn[data-k="left"],body.ref10at.tram06-hud .tbtn[data-
 <div class="modal" id="modal-pause">
   <div class="inner">
     <h2 class="title">ENGINEERING <span>LABS</span></h2>
-    <p style="color:var(--mut);margin:8px 0 14px">Élő telemetria az utolsó ~20 másodpercről: sebesség, gáz/fék, kormányszög, oldal-G. Minden érték a futó szimulációból származik.</p>
-    <canvas id="teleCanvas" width="920" height="300"></canvas>
+    <p id="szunet-allas" role="status"></p>
     <div class="row">
       <button class="btn primary" id="btn-resume">FOLYTATÁS</button>
+      <button class="btn" id="btn-mentes">MENTÉS ÉS KILÉPÉS</button>
       <button class="btn" id="btn-csv">TELEMETRIA CSV EXPORT</button>
       <button class="btn" id="btn-restart">ÚJRAINDÍTÁS</button>
       <button class="btn" id="btn-music">ZENE: BE</button>
       <button class="btn" id="btn-iv">IDEÁLIS ÍV: VÉGIG</button>
       <button class="btn" id="btn-quit">KILÉPÉS A MENÜBE</button>
     </div>
+    <p style="color:var(--mut);margin:8px 0 14px">Élő telemetria az utolsó ~20 másodpercről: sebesség, gáz/fék, kormányszög, oldal-G. Minden érték a futó szimulációból származik.</p>
+    <canvas id="teleCanvas" width="920" height="300"></canvas>
   </div>
 </div>
 
@@ -1515,7 +1518,7 @@ import {gardaUt,utFolt,utKapcsolo} from "./lib/garda-ut.js";
 import {rajtJel} from "./lib/garda-disz.js";
 import {DOLOMITI,DSZEKTOR,DS} from "./lib/dolomiti-palya.js";
 import {HELVETIA,HSZEKTOR} from "./lib/helvetia-palya.js";
-import {TATRA1,TATRA,TATRA3,TSZEKTOR,tatraSzakasz} from "./lib/tatra-palya.js";
+import {TATRA1,TATRA,TATRA3,TATRA4,TSZEKTOR,tatraSzakasz} from "./lib/tatra-palya.js";
 import {buildTatra,tatraJel,tatraHely,tatraTapadas,tatraModellek} from "./lib/tatra.js";
 import {buildHelvetia,helvetiaJel,helvetiaHely,helvetiaTapadas,HELVETIA_MODELLEK} from "./lib/helvetia.js";
 import {buildDolomiti,dolomitiVege,dolomitiJel,dolomitiHely,dolomitiTapadas,DOLOMITI_MODELLEK} from "./lib/dolomiti.js";
@@ -1524,6 +1527,7 @@ import {buildGarda,gardaHely,gardaTapadas,gardaVege,keepGarda,GARDA_MODELLEK} fr
 import {trackLook,SKIES} from "./lib/looks.js";
 import {applyTeamLivery,markPaint,teamTextures,gridCrew,keepTeam,masolatFest} from "./lib/livery.js";
 import * as KARRIER from "./lib/karrier.js";
+import * as FUTAM from "./lib/futammentes.js";
 import {festekFel,langSzin,festekKepek} from "./lib/festek.js";
 import {studio} from "./lib/studio.js";
 import {autoNeve,feluletIndit,kepernyo,eredmeny,autotHoz,frissit as feluletFrissit} from "./lib/felulet.js";
@@ -5569,7 +5573,7 @@ if(!_apexLayoutOld){const _x={"apex-alpen":[{"x":0.05,"y":0.7523,"e":2},{"x":0.2
 const BUDAPEST={id:"budapest",name:"Budapest — Duna-parti esti pálya",country:"Magyarország",city:"Budapest",length_km:4.4,corners:14,type:"utcai",
   environment:"város, folyópart",time_of_day:"éjszaka",priority:1,series:"APEX Budapest",landmarks:["HENRISLABS torony","Országház","Lánchíd","kivilágított paloták"],track_width_m:13,elevation:"sík",
   control_points:[{x:.90,y:.70},{x:.905,y:.52},{x:.90,y:.34},{x:.89,y:.20},{x:.82,y:.10},{x:.69,y:.09},{x:.60,y:.17},{x:.62,y:.31},{x:.52,y:.41},{x:.36,y:.35},{x:.20,y:.40},{x:.13,y:.56},{x:.22,y:.70},{x:.38,y:.66},{x:.51,y:.73},{x:.59,y:.88},{x:.74,y:.92},{x:.86,y:.85}]};
-const ALL_TRACKS=[GARDA,GARDA_ROVID,DOLOMITI,HELVETIA,TATRA1,TATRA,TATRA3,BUDAPEST,APEX_ALPEN,NEON_CITY,DESERT_HIGHWAY].concat(TRACK_DB.tracks);
+const ALL_TRACKS=[GARDA,GARDA_ROVID,DOLOMITI,HELVETIA,TATRA1,TATRA,TATRA3,TATRA4,BUDAPEST,APEX_ALPEN,NEON_CITY,DESERT_HIGHWAY].concat(TRACK_DB.tracks);
 /* ===== APEX-P0IDENTITY: pálya-karakter rendszer (P0 sáv 5/5) =====
    Minden pálya saját: szélesség, kerb-típus/szélesség/profil, kifutó-anyag/
    szélesség/tint, fal-közelség (sín+kerítés+fizikai limit együtt mozog),
@@ -5587,6 +5591,7 @@ const P0_IDENTITY={
  "dolomiti":{"label":"Hat hágó, sziklafalak, szerpentinek — 22,5 km","arch":"orszagut","w":11.5,"kerb":"flat","kerbW":0.9,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":221,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.5,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Cinque Torri, Sassolungo, Marmolada, Passo Giau"},
  "tatra1":{"label":"Podhale: gorál falvak reggeli ködben, bölények, a Tátra panorámája — 26,1 km","arch":"orszagut","w":9,"kerb":"flat","kerbW":0.6,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":222,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.5,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Zakopane, Poronin, Bukowina Tatrzańska, Jurgów"},
  "tatra3":{"label":"Szabadság útja: villamos, Smokovec záporban, szivárvány, arany völgy — 21,1 km","arch":"orszagut","w":9,"kerb":"flat","kerbW":0.6,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":285,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.5,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Tátrai villamos, Starý Smokovec, Gerlach, völgyhidak, Mengusovce"},
+ "tatra4":{"label":"Liptó és a finálé: völgyhidak, alagút, izzó Kriváň, gőzmozdony a bíbor alkonyban — 41,3 km","arch":"orszagut","w":9,"kerb":"flat","kerbW":0.6,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":222,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.5,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Lučivnái alagút, Važec, Kriváň, Pribylina, gőzmozdony"},
  "tatra":{"label":"Valódi út rajttól célig: határhíd, Ždiar, vízesés, naplemente — 28,2 km","arch":"orszagut","w":9,"kerb":"flat","kerbW":0.6,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":328,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.5,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Határhíd, Ždiar, vízesés és viadukt, Lomnici-csúcs"},
  "helvetia":{"label":"Vízesés, tópart, szerpentinek, óváros — 25,6 km","arch":"orszagut","w":11.5,"kerb":"flat","kerbW":0.9,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":135,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.5,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Eiger, Staubbach, Brienzi-tó, Bürgenstock, Kapellbrücke"},
  "monaco":{"label":"Szűk utcai — falak között","arch":"utcai-szuk","w":10.5,"kerb":"painted","kerbW":0.7,"kerbH":0.015,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.7,"runoffTint":"b9bec6","wall":1.9,"elev":22,"f1":1,"f2":3,"grip":0.96,"offGrip":0.62,"bump":0.75,"fog":1.15,"expo":-0.02,"dens":1.1,"lm":"kikötő, alagút, Casino"},
@@ -34830,7 +34835,7 @@ function swapPlayerVisual(){
 }
 const pilotaNev=()=>KARRIER.S.nev||"V. Márk";
 function buildRace(){
-  clearRace();applyWeather();exposureSm=baseExposure;finished=false;raceT=0;
+  clearRace();applyWeather();exposureSm=baseExposure;finished=false;raceT=0;futId=FUTAM.ujFut();futMent=0;
   try{apexBroadcastReset();}catch(e){} /* 15: elozo futam allapota nem szivarog at */
   tele.t=[];tele.speed=[];tele.thr=[];tele.brk=[];tele.steer=[];tele.latg=[];
   _hbTele.head=0;_hbTele.count=0;_hbTele.header={build:window.__APEX_BUILD__||"local",track:currentTrack.id,car:cfg.car,weather:cfg.weather,assist:cfg.assist,inputVariant:window.__apexInputProf.variant,search:location.search}; /* APEX-HANDBOOK */
@@ -35254,7 +35259,7 @@ const AudioSys = (() => {
     S.verbGain.gain.setTargetAtTime(0.10 + 0.62 * k, t, 0.12); S.engVerb.gain.setTargetAtTime(0.35 + 0.75 * k, t, 0.12);
   }
   /* A pálya helyi hangjai (vízesés, patak, kolomp, bölény): h = név -> hangerő 0..1, null = csend. Csak a pályán töltődnek le. */
-  const HELYI = { viz: ["t-vizeses", 0.85], patak: ["t-patak", 0.5], kolomp: ["t-kolomp", 0.35], boleny: ["t-boleny", 0.6], zapor: ["t-zapor", 0.7] };
+  const HELYI = { viz: ["t-vizeses", 0.85], patak: ["t-patak", 0.5], kolomp: ["t-kolomp", 0.35], boleny: ["t-boleny", 0.6], zapor: ["t-zapor", 0.7], mozdony: ["t-mozdony", 0.6] };
   function setHely(h) {
     if (!S.ctx || !S.master) return;
     const e = S.hely || (S.hely = {}), C = S.ctx;
@@ -35407,7 +35412,7 @@ addEventListener("keydown",e=>{
     if(e.code==="KeyI")ivValt();
     if(e.code==="KeyM"){AudioSys.muted=!AudioSys.muted;toast(AudioSys.muted?"NÉMÍTVA":"HANG BE",1000);}
     if(e.code==="KeyP"||e.code==="Escape")pauseRace(true);
-  }else if(mode==="pause"&&(e.code==="KeyP"||e.code==="Escape"))pauseRace(false);
+  }else if(mode==="pause"&&(e.code==="KeyP"||e.code==="Escape"))szunetVege();
 });
 addEventListener("keyup",e=>keys[e.code]=false);
 let _pollT=performance.now();
@@ -39035,11 +39040,13 @@ function stepPit(dt){
 let _pauseFrom=null,_pauseFrameDirty=true;
 function pauseRace(on){
   if(on&&(mode==="race"||mode==="countdown"||mode==="pit")){
+    if(_coverFrames)raceCover(false); /* a szünet gombjait nem takarhatja a töltőképernyő */
     _pauseFrom=mode;mode="pause";_pauseFrameDirty=true;
     if(_pauseFrom==="countdown")_cdPauseAt=performance.now(); /* APEX-P0DESK */
     for(const k in keys)keys[k]=false; /* beragadt billentyű ellen */
     if(typeof input!=="undefined")for(const k in input)if(typeof input[k]==="number")input[k]=0;
     fpsAcc=fpsN=fpsT=0;_thermalT=0;
+    autoMentes();$("btn-mentes").style.display=_pauseFrom==="race"?"":"none";if(!_betoltve)$("szunet-allas").textContent=_pauseFrom==="race"?"P"+futHely()+" · "+hu(Math.max(0,player.progress-(currentTrack.rajt||0))/1000)+" km megtéve. Ha most nem érsz rá, mentsd el, és később innen folytathatod.":"";
     $("modal-pause").classList.add("on");drawTelemetry();
     try{if(AudioSys.ctx&&AudioSys.ctx.state==="running")AudioSys.ctx.suspend();}catch(e){}
   }else if(!on&&mode==="pause"){
@@ -39073,9 +39080,43 @@ function drawTelemetry(){
   series(tele.steer,1,"#ffb400","KORMÁNY",H*3/4);
   series(tele.latg,4,"#37c8e0","OLDAL-G",H-8);
 }
-$("btn-resume").onclick=()=>pauseRace(false);
-$("btn-restart").onclick=()=>{$("modal-pause").classList.remove("on");startRace();};
-$("btn-quit").onclick=()=>{$("modal-pause").classList.remove("on");toMenu();};
+$("btn-resume").onclick=()=>szunetVege();
+$("btn-restart").onclick=()=>{_betoltve=0;FUTAM.eldob(futId);$("modal-pause").classList.remove("on");startRace();};
+$("btn-quit").onclick=()=>{_betoltve=0;FUTAM.eldob(futId);$("modal-pause").classList.remove("on");toMenu();};
+/* ================= Futammentés: a szünet elmenthető, és később ugyanonnan folytatható (lib/futammentes.js) ================= */
+let futId="",futMent=0,_folytat=null,_betoltve=0;
+const futHely=()=>entries.slice().sort((a,b)=>b.progress-a.progress).indexOf(player)+1;
+function futAllas(){const s0=currentTrack.rajt||0,ossz=NYILT?CEL-s0:cfg.laps*trackLen,m=Math.max(0,Math.min(ossz,player.progress-s0));
+  return{fut:futId,ido:Date.now(),palya:currentTrack.id,nev:currentTrack.name,hely:futHely(),mezony:entries.length,m:Math.round(m),ossz:Math.round(ossz),kor:player.lap,
+    beall:{"sel-weather":cfg.weather,"sel-laps":String(cfg.laps),"sel-ai":$("sel-ai").value,"sel-compound":cfg.compound,"rng-wing":String(cfg.wing),"rng-brake":String(cfg.brakeBias),"sel-assist":$("sel-assist").value},
+    car:cfg.car,kat:currentCategory(),modell:playerModelId(),autoNev:autoNeve(),raceT,cam:camMode,jatekos:FUTAM.auto(player),tobbi:ais.map(FUTAM.auto)};}
+const menthetoMost=()=>!!player&&!finished&&!_betoltve&&(mode==="race"||mode==="pause"&&_pauseFrom==="race");
+function autoMentes(){if(menthetoMost()&&raceT>10)FUTAM.autoMent(futAllas());}
+$("btn-mentes").onclick=()=>{if(!player||finished)return;
+  if(!_betoltve&&!FUTAM.ment(futAllas())){toast("A mentés nem sikerült: a böngésző tárhelye nem írható.",4000);return;}
+  _betoltve=0;$("modal-pause").classList.remove("on");toMenu();toast("VERSENY ELMENTVE – a főmenüből bármikor folytathatod",3200);};
+/* a mentett állás visszaírása a frissen felépített mezőnybe */
+function allasVissza(s){
+  futId=s.fut;raceT=s.raceT;FUTAM.autoVissza(player,s.jatekos);s.tobbi.forEach((q,i)=>{if(ais[i])FUTAM.autoVissza(ais[i],q);});
+  for(const a of entries){a.idx=nearestIdx(a.pos,Number.isFinite(a.idx)?a.idx:0);const g=a.visual.group;g.position.copy(a.pos);if(!a.isPlayer){g.position.y+=AUTO_EMEL;g.rotation.z=a.bank||0;}g.rotation.y=a.heading;}
+  camMode=s.cam||0;camYaw=player.heading;camPos.copy(player.pos).add(new THREE.Vector3(Math.sin(camYaw)*5.6,1.95,Math.cos(camYaw)*5.6));_camAllowed=Infinity;_cam16Spring.init=false;_cam16Spring.vx=_cam16Spring.vy=_cam16Spring.vz=0;
+  $("h-compound").textContent=COMPOUNDS[player.compound||cfg.compound].label;}
+async function futamFolytat(s){
+  if(_raceStarting||mode!=="menu")return;
+  raceGateUI(.03,"Mentett verseny betöltése…",false);await new Promise(r=>setTimeout(r,60));
+  try{
+    await selectTrack(s.palya);
+    for(const k in s.beall){const e=$(k);if(e)e.value=s.beall[k];}syncCfg();
+    if(s.modell&&s.modell!==playerModelId()){cfg.builtinExplicit=false;await loadModelByCat(s.kat,s.modell);}
+    refreshSummary();
+  }catch(e){raceGateUI(null);if(!e._apexEnvStale){console.warn("APEX: mentett verseny:",e);showAssetError("A mentett verseny pályája nem töltődött be – próbáld újra.");}return;}
+  _folytat=s;try{await startRace();}finally{_folytat=null;}
+}
+/* betöltött versenynél a FOLYTATÁS után 3-2-1, hogy legyen idő megfogni a kormányt */
+function szunetVege(){
+  if(!_betoltve){pauseRace(false);return;}if(_betoltve===2)return;_betoltve=2;$("modal-pause").classList.remove("on");const c=$("count");c.classList.add("on");
+  let n=3;(function lep(){if(mode!=="pause"||_betoltve!==2){c.classList.remove("on");return;}if(n){c.textContent=n--;setTimeout(lep,800);return;}
+    _betoltve=0;c.textContent="MEHET!";setTimeout(()=>c.classList.remove("on"),500);pauseRace(false);radio("Folytatjuk, P"+futHely()+". Hajrá!");})();}
 $("btn-csv").onclick=()=>{
   let csv="t_s,speed_kmh,throttle,brake,steer,lat_g\n";
   for(let i=0;i<tele.t.length;i++)
@@ -39086,7 +39127,7 @@ $("btn-csv").onclick=()=>{
   a.download="apex_telemetria.csv";a.click();URL.revokeObjectURL(a.href);
 };
 function finishRace(){
-  if(finished)return;finished=true;mode="result";syncTouch();
+  if(finished)return;finished=true;mode="result";syncTouch();FUTAM.torol(futId);
   const sorted=entries.slice().sort((a,b)=>b.progress-a.progress);
   const pos=sorted.indexOf(player)+1;
   $("result-title").innerHTML=pos===1?"GYŐZELEM! 🏆":pos<=3?"DOBOGÓ — P"+pos:"CÉL — P"+pos;
@@ -39250,6 +39291,7 @@ $("rng-ffb").addEventListener("input",e=>{cfg.ffb=+e.target.value/100;
 feluletIndit({cfg,CARS,KATEGORIAK:MODEL_CATS,palyak:ALL_TRACKS,palya:()=>currentTrack,palyaKm:()=>currentTrack.pontok?currentTrack.length_km:Math.min(currentTrack.length_km*.45,5.2),palyaCimke:t=>p0id(t).label||"",pilotaNev,
   modellId:playerModelId,kategoria:currentCategory,mutat:id=>show(id),menube:()=>{$("modal-result").classList.remove("on");toMenu();},minoseg:applyQuality,toast,hang:f=>AudioSys.beep(f,.12),
   palyat:id=>{selectTrack(id).catch(e=>{if(!e._apexEnvStale)console.warn("selectTrack",e);});if(mode==="menu")buildShowcase();refreshSummary();},
+  mentesek:FUTAM.lista,mentesTorol:FUTAM.torol,folytat:s=>futamFolytat(s),
   autot:async(kat,id)=>{cfg.builtinExplicit=false;await loadModelByCat(kat,id);refreshSummary();if(mode==="menu")buildShowcase();},
   autoCsoport:jatekosCsoport,autoKell:()=>ensurePlayerGLB(),festes:()=>{jatekosFestes();studio.frissit();},festheto:()=>!!cfg.glb&&_festheto,felnis:()=>!!cfg.glb&&_felnis,
   /* a pálya világa takarékos beállításnál csak a rajtnál épül fel: körbenézés előtt is fel kell építeni */
@@ -39359,7 +39401,7 @@ async function startRace(opts){
   raceGateUI(null);
   try{ /* APEX-P0-LOAD2-FAILSAFE build hiba != halott kepernyo */
     if(!window.__apexEnvBuilt){await selectTrack(currentTrack.id,true);} /* APEX-NEXT9 */
-    buildRace();
+    buildRace();if(_folytat)allasVissza(_folytat);
   }catch(_buildErr){
     console.error("APEX-P0-LOAD2 build hiba, builtin ujraproba:",_buildErr);
     if(!cfg.builtinExplicit){
@@ -39367,7 +39409,7 @@ async function startRace(opts){
       cfg.builtinExplicit=true;_raceGateToken++;
       try{_heapDropPlayer();}catch(e){}
       cfg.aiPool=null;window.__apexEnvBuilt=false;
-      try{await selectTrack(currentTrack.id,true);buildRace();} /* APEX-NEXT9 */
+      try{await selectTrack(currentTrack.id,true);buildRace();if(_folytat)allasVissza(_folytat);} /* APEX-NEXT9 */
       catch(_e2){console.error("APEX-P0-LOAD2 builtin build is hiba:",_e2);
         $("hud").classList.remove("on");mode="menu";show("scr-menu");
         if(typeof showAssetError==="function")showAssetError("Pálya betöltési hiba: "+(_e2&&_e2.message||_e2)+" — próbáld újra, vagy válassz másik pályát.");
@@ -39388,6 +39430,10 @@ async function startRace(opts){
     /* közben eldobott anyagnak nincs programja: a könyvtári compileAsync ilyenkor hibával leállt, és végigvártuk a 12 s-ot */
     for(;performance.now()-t0<12000;){for(const m of vart){const q=renderer.properties.get(m).currentProgram;if(!q||q.isReady())vart.delete(m);}if(!vart.size)break;await new Promise(z=>setTimeout(z,20));}
   }finally{_raceStarting=false;}
+  if(_folytat){ /* mentett verseny: szünetben áll fel, pontosan ott, ahol abbahagytuk */
+    mode="race";countdownT=0;lastCount=4;$("count").classList.remove("on");camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+    for(const a of cinematicAnims)a(performance.now()*.001,0);gardaTick(.016);updateCamera(1);updateCarLOD(1);updateChunkCulling(1);modelLod(1,camera.position);updateHUD(1);floodHeads.slice(0,5).forEach(h=>{const m=h&&h.material?h.material:h;if(m)m.emissiveIntensity=0;});
+    raceCover(false);_betoltve=1;pauseRace(true);$("szunet-allas").textContent="MENTETT VERSENY BETÖLTVE: P"+_folytat.hely+" · "+hu(_folytat.m/1000)+" / "+hu(_folytat.ossz/1000)+" km. A FOLYTATÁS gomb után 3-2-1, és mehet tovább.";return;}
   if(window.__apexSkipCount){window.__apexSkipCount=false;mode="race";countdownT=0;raceT=0;syncTouch();$("count").classList.remove("on");}else{mode="countdown";countdownT=3.6;_cdFrames=2;syncTouch(); /* APEX-P0DESK */
   placeCrew();placeRacs();
   try{raceGateUI(null);}catch(e){}
@@ -40483,7 +40529,7 @@ function animate(){
       for(const ai of ais)stepAI(ai,sdt);aiCollisionStep(sdt);}}
     else{for(let i=0;i<steps;i++)stepPlayer(sdt);
       for(const ai of ais)stepAI(ai,dt);aiCollisionStep(dt);}
-    updateHUD(dt);
+    updateHUD(dt);if((futMent+=dt)>20){futMent=0;autoMentes();}
   }else if(mode==="pit"){
     raceT+=dt;stepPit(dt);updateHUD(dt);
   }
@@ -40837,6 +40883,8 @@ body.menuben #fejlec{display:flex}body.ref11-clean #fejlec{opacity:0;pointer-eve
 .lap.nyulik{display:flex;flex-direction:column;gap:12px;flex:1 1 auto;min-height:0}.oszlop>.lap.nyulik{max-height:100%}
 .lapok.egy{display:flex}.lap.szeles{flex:1 1 auto;max-width:1180px;margin:0 auto}#scr-bolt .lap.szeles{margin:0;max-width:min(740px,58vw)}
 .gorget{overflow-y:auto;min-height:0;padding-right:4px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
+#szunet-allas:empty{display:none}#szunet-allas{margin:10px 0 0;font-weight:700;color:#fff}
+#m-mentes .mentes{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.12)}#m-mentes .mentes:first-of-type{border-top:0;padding-top:0}#m-mentes .mentes>div{flex:1 0 100%;min-width:0}#m-mentes b{display:block;font-size:14px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#m-mentes small{color:#aebccb;font-size:12px}#m-mentes i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.16);margin-top:5px;overflow:hidden}#m-mentes u{display:block;height:100%;background:var(--red)}#m-mentes .btn{flex:none}#m-mentes .btn.primary{flex:1}
 .felirat{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;color:#aebccb;margin:0 0 8px}.gorget .felirat:not(:first-child){margin-top:16px}
 .sugo{color:#aebccb;font-size:13px;line-height:1.45;margin:8px 0 0}
 .m3d .btn,.kerdes .btn,.kereset .btn{clip-path:none;border-radius:8px;transform:none;text-align:center;text-decoration:none}.m3d .btn:hover{transform:none}
