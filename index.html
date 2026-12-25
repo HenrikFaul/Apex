@@ -1531,7 +1531,7 @@ import {buildDolomiti,dolomitiVege,dolomitiJel,dolomitiHely,dolomitiTapadas,DOLO
 import {loadAlakok,rajtracs,rajtracsVege,keepAlakok,alakIdo} from "./lib/alakok.js";
 import {buildGarda,gardaHely,gardaTapadas,gardaVege,keepGarda,GARDA_MODELLEK} from "./lib/garda.js";
 import {trackLook,SKIES} from "./lib/looks.js";
-import {valosPalyak,valosBe,valosKesz,valosVan,valosMagas,valosTerep,valosUt,valosSzint,valosHid,hely,valosViz,valosHely,valosTer,borit,vizTav,vizSzint} from "./lib/valos.js";
+import {valosPalyak,valosBe,valosKesz,valosVan,valosMagas,valosTerep,valosUt,valosSzint,valosHid,hely,valosViz,valosHely,valosTer,borit,vizTav,vizSzint,valosHidon} from "./lib/valos.js";
 import {applyTeamLivery,markPaint,teamTextures,gridCrew,keepTeam,masolatFest} from "./lib/livery.js";
 import * as KARRIER from "./lib/karrier.js";
 import * as FUTAM from "./lib/futammentes.js";
@@ -22846,6 +22846,8 @@ function buildSakuraDense(){
       }
     }
   }
+  if(valosVan()){ /* mért terepen a fák a talajon állnak, és nem kerülnek a másik útszakaszra */
+    const jo=spots.filter(t=>{const[d,by]=trackDist(t.x,t.z);t.y=groundY(t.x,t.z,d,by);return d>ROAD_W/2+8.5;});spots.length=0;spots.push(...jo);}
   const col=new THREE.Color();
   treeInst(spots.map(t=>{const v=16,h=6.4*t.s+1,k=.95+r()*.2;
     return{x:t.x,y:t.y-h*.05,z:t.z,v,h,w:h*TREE_ASPECT[v]*1.12,c:[k,k,k]};}),"photoSakura");
@@ -27020,6 +27022,7 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
     const sPos=(i+.5)/nb*trackLen+(br()-.5)*36,sgn=i%2?1:-1;
     const sm=sampleAt(sPos),off=ROAD_W/2+9.4;
     const px=sm.pos.x+sm.side.x*sgn*off,pz=sm.pos.z+sm.side.z*sgn*off;
+    if(valosHidon(sm.idx,12))continue;
     const w=13+(i%3)*3.2;if(szurkFalu.some(c=>Math.hypot(c.x-px,c.z-pz)<w/2+17))continue; // ne takarja a szurkolókat
     placements.push({brand:i%brands.length,x:px,y:sm.pos.y+1.75,z:pz,
       yaw:Math.atan2(sm.pos.x-px,sm.pos.z-pz),w:w,h:w*.158,big:true,gy:sm.pos.y});
@@ -27035,7 +27038,8 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
       const off=ROAD_W/2+6.05;
       const px=samples[i].x+sides[i].x*sgn*off,pz=samples[i].z+sides[i].z*sgn*off;
       placements.push({brand:Math.floor(i/35)%brands.length,x:px,y:samples[i].y+.66,z:pz,
-        yaw:Math.atan2(samples[i].x-px,samples[i].z-pz),w:segLen*5*.97,h:.95,big:false,gy:samples[i].y});
+        yaw:Math.atan2(samples[i].x-px,samples[i].z-pz),w:segLen*5*.97,h:.95,big:false,gy:samples[i].y,
+        lejt:valosVan()?[sides[i],(samples[(i+3)%N].y-samples[(i-3+N)%N].y)/(6*segLen)]:null}); /* emelkedőn a palánk az úttal együtt dől */
     }
   }
   {
@@ -27095,7 +27099,7 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
           const hw=p.w/2,hh=p.h/2,base=pos.length/3;
           /* sorrend: bal-also, jobb-also, jobb-felso, bal-felso */
           for(const[dx,dy]of[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]]){
-            pos.push(cx+rx*dx,p.y+dy,cz+rz*dx);
+            pos.push(cx+rx*dx,p.y+dy+(p.lejt?(rx*p.lejt[0].z-rz*p.lejt[0].x)*dx*p.lejt[1]:0),cz+rz*dx);
             nor.push(backSide?-nx:nx,0,backSide?-nz:nz);}
           /* flipY: marka-sor bi felulrol; v alulrol merve, kis inset
              a sorok kozti bleeding ellen */
