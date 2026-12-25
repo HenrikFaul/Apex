@@ -1,5 +1,12 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-25 — A teljes Tour de Tatras egyetlen pályán
+- **Új pálya:** Zakopane – Pribylina, 117,3 km a valódi úton, megállás és újratöltés nélkül. A négy szakasz pontosan egymáshoz illik; külön-külön is választhatók maradtak.
+- **Egy nap íve:** reggel Zakopanéban, dél és meleg délután Ždiarnál, zápor Smokovecnél, aranyfény Važecnél, lila alkony és tűzijáték a célban.
+- **Szakaszváltás menet közben:** a következő szakasz tája a háttérben, kis adagokban épül, és a szakaszkapunál, völgyi ködben cserélődik. Az elhagyott táj memóriája felszabadul, így egyszerre legfeljebb két szakasz van a gépben. Ha egy lassú gép nem készül el időben, a játék rövid töltőképernyővel megvárja.
+- **Mentés:** a futammentés itt is működik; mentett versenynél rögtön az a szakasz épül fel, ahol a játékos járt.
+- **Üzemanyag és gumi:** a hosszú túrán lassabban fogynak, mert nincs boksz.
+
 ## 2026-12-25 — Grand Prix Nippon: Fudzsi – Hakone Turnpike – Tokió
 - **Új pálya:** 27,8 km rajttól célig, egyetlen menetben reggeltől éjszakáig: Fudzsi, cseresznyefa-alagút, Asi-tó, ködös szentélyhágó, Yokohama Bay Bridge, Rainbow Bridge, Sindzsuku, Aszakusza.
 - **Két szamuráj-kolosszus:** egy 35 méteres álló bronzszobor a tónál és egy 30 méteres térdelő kőszobor a szentély hajtűkanyarjában.

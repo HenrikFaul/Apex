@@ -2,6 +2,7 @@
 
 A tátrai átadócsomag (`claude/web-tatra` ág) négy szakasza a játékban; ezzel a teljes, 118 km-es túra kész. Mindegyik nyílt pálya: rajttól célig tart, egy menet.
 
+- **A teljes túra egyben** (`tatrak`): 117,3 km, Zakopane – Pribylina, megállás nélkül.
 - **1. szakasz** (`tatra1`): 0–26,3 km, Podhale: Zakopane – Poronin – Bukowina Tatrzańska – Jurgów.
 - **2. szakasz** (`tatra`): 26,3–54,5 km, Jurgów határhíd – Ždiar – Tatranská Kotlina – Tatranská Lomnica.
 - **3. szakasz** (`tatra3`): 54,5–75,6 km, Szabadság útja, Tatranská Lomnica – Starý Smokovec – Mengusovce.
@@ -16,6 +17,15 @@ A tátrai átadócsomag (`claude/web-tatra` ág) négy szakasza a játékban; ez
 | `scripts/props/tatra_terep.py`, `tatra_targyak.py`, `tatra_modellek.mjs` | ezek készítik a fentieket a csomagból |
 
 Új szakaszhoz a `tatra_terep.py` elején a `SZAK` táblába kell egy sort írni, majd a két Python-szkriptet a szakasz számával futtatni; a pályaleírás a `lib/tatra-palya.js` fájlban van.
+
+## Hogyan áll össze a teljes túra
+
+A négy szakasz útvonala 560–560 méteren ugyanazokat a pontokat tartalmazza, ezért a `lib/tatra-palya.js` egyszerűen összefűzi őket egy közös koordináta-rendszerben (`TATRAK`, `szakaszok`). Az út, a mezőny, a térkép és a mentés a teljes hosszon egyben fut; a táj szakaszonként épül (`szakaszEpit`, `szakaszValt`, `turaTick` az `index.html`-ben):
+
+- egyszerre egy szakasz tája látszik, a következő 16 km-rel a kapu előtt kezd a háttérben, képkockánként néhány ezredmásodperces adagokban épülni;
+- a csere a szakaszkapunál, ködfoltban történik; a kapu két oldalán a korlát és a hirdetősor mindkét szakaszban azonos;
+- az elhagyott szakasz memóriája 2,5 másodperccel később felszabadul;
+- ha a következő szakasz nem készült el, vagy a játékos máshonnan folytat, töltőképernyő mögött várja meg a játék.
 
 ## Kötelező feltüntetés
 
