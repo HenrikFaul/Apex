@@ -1,9 +1,9 @@
 """Grande Prêmio do Rio — esőerdei fák, virágzó ipê, pálma, valamint aljnövényzet: monstera, banán, páfrány, hibiszkusz.
-Használat: python rio_fak.py <munkamappa> [ag|fa]  ->  assets/tex/r-ag.webp (8 mező), r-fa.webp (4 távoli kép), assets/props/uj/r_fak.bin (8 háló)
+Használat: python rio_fak.py <munkamappa> [ag|fa|tv]  ->  assets/tex/r-ag.webp (8 mező), r-fa.webp (4 távoli kép), assets/props/uj/r_fak.bin (8 háló)
 A helvetia_fak.py eljárása: valódi levélgeometria felülnézetből fényképezve, erre épülő kártyás hálók, végül távoli kép ugyanarról."""
 import sys, os, math
 ITT=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,ITT)
-_r=sys.argv[2:] or ["ag","fa"];sys.argv=[sys.argv[0],sys.argv[1],"semmi"]
+_r=sys.argv[2:] or ["ag","fa","tv"];sys.argv=[sys.argv[0],sys.argv[1],"semmi"]
 import dolomiti_fak as f
 import numpy as np, bpy, json, gzip
 M,KI=f.M,f.KI;A=np.array;pi=math.pi
@@ -25,31 +25,22 @@ class Rajz:
             s.lap([p0-m*w*.045+[0,0,.004],p0+m*w*.045+[0,0,.004],p1+m*w*.03+[0,0,.004],p1-m*w*.03+[0,0,.004]],c*ere)
 def ag(i,rn):
     R=Rajz(rn);u=rn.uniform
-    if i in(0,1,2,7): # lombos ág: sok apró, egymás fölé rétegzett levél, a szélén ritkás / ipê virágfelhő / hibiszkusz
-        ag_=[(A([0.,.5,0]),A([.78,.5+u(-.05,.05),0]),.0065)]
-        def oldal(p,q,sz): # oldalhajtások három szinten
-            for k in range((14,6)[sz]):
-                t=.12+.86*(k+rn.random())/(14,6)[sz];o=p+(q-p)*t;ir=math.atan2(*(q-p)[[1,0]])+rn.choice([-1,1])*u(.45,1.15);l=(.40,.17)[sz]*(1.15-.55*t)*u(.75,1.15);e=o+A([math.cos(ir),math.sin(ir),0])*l;ag_.append((o,e,(.0055,.0030)[sz]))
-                if sz<1:oldal(o,e,sz+1)
-        oldal(ag_[0][0],ag_[0][1],0)
-        for p,q,w in ag_:R.szar(p,q,w,(.15,.125,.08))
-        for p,q,w in ag_[1:]:
-            z=u(0,.55);ir=math.atan2(*(q-p)[[1,0]]);l=np.linalg.norm(q-p)
+    if i in(0,1,2,7): # kerek levélcsomó szemből: a levelek a közepéből kifelé állnak, fölül világosabbak / ipê virágcsomó / hibiszkusz
+        f1,f2,f3=u(0,6.28,3);hat=lambda a:.275+.085*np.sin(3*a+f1)+.060*np.sin(5*a+f2)+.035*np.sin(11*a+f3) # szabálytalan körvonal
+        for k in range(18):a=u(0,6.28);R.szar(A([.5,.5,0]),A([.5+hat(a)*.7*math.cos(a),.5+hat(a)*.7*math.sin(a),0]),.0035,(.10,.09,.055))
+        for k in range((430,760,520,330)[(0,1,2,7).index(i)]):
+            a=u(0,6.28);qm=hat(a);q=qm*rn.random()**.62;z=.55*(1-(q/qm)**2)*u(.2,1)+u(0,.22);o=A([.5+q*math.cos(a),.5+q*math.sin(a),z]);f0=.40+1.0*z/.71+.20*q/qm*math.sin(a)
             if i==2:
-                for _ in range(int(3+l*20)):
-                    g=p+(q-p)*u(.25,1.08)+A([rn.normal(0,.018),rn.normal(0,.018),z]);f0=(.42+.70*z/.55)*u(.8,1.15)
-                    for _ in range(4):
-                        o=g+A([*rn.normal(0,.013,2),u(0,.03)]);a0=u(0,6.28);h=u(.0085,.0140)
-                        for j in range(5):R.level(o,a0+j*1.2566,h,h*.55,A([.95,.93,.95])*f0*u(.85,1.1),0,.8,.85)
+                a0=u(0,6.28);h=u(.021,.031)
+                for j in range(5):R.level(o,a0+j*1.2566,h,h*.52,A([.95,.93,.95])*min(1.,.45+.62*f0)*u(.86,1.08),0,.8,.85)
                 continue
-            for _ in range(int((7 if i==0 else 9)+l*(48 if i==0 else 78))):
-                t=u(.05,1.06);o=p+(q-p)*t+A([rn.normal(0,.010),rn.normal(0,.010),z+u(0,.05)]);h=u(.040,.062) if i==0 else u(.027,.043) if i==1 else u(.045,.07)
-                c=(A([.150,.225,.062]) if i==0 else A([.185,.245,.070]) if i==1 else A([.120,.205,.060]))*(.38+.85*(z/.55))*u(.72,1.30)*A([u(.82,1.28),1,u(.65,1.25)])
-                if rn.random()<.035:c=A([.34,.27,.07])*u(.7,1.1)
-                R.level(o,ir+rn.choice([-1,1])*u(.15,1.35),h,h*(.21 if i==0 else .16 if i==1 else .30),c)
-            if i==7 and rn.random()<.20: # piros hibiszkuszvirág sárga bibével
-                a0=u(0,6.28);c=A([.80,.02,.03])*u(.9,1.15);h=u(.050,.066);q2=q+A([0,0,.62])
-                for k in range(5):R.level(q2,a0+k*1.2566,h,h*.46,c*u(.85,1.1),.07,.75,.7)
+            h=u(.062,.098) if i==0 else u(.042,.068) if i==1 else u(.070,.100);c=(A([.150,.225,.062]) if i==0 else A([.180,.245,.070]) if i==1 else A([.120,.205,.060]))*f0*u(.76,1.26)*A([u(.84,1.24),1,u(.7,1.2)])
+            if rn.random()<.025:c=A([.34,.27,.07])*u(.7,1.1)
+            ir=A([math.cos(a)*(.35+q/qm),math.sin(a)*(.35+q/qm)-.55]);R.level(o,math.atan2(ir[1],ir[0])+rn.normal(0,.80),h,h*(.23 if i==0 else .17 if i==1 else .29),c)
+        if i==7:
+            for k in range(9):
+                q=.33*math.sqrt(rn.random());a=u(0,6.28);a0=u(0,6.28);c=A([.80,.02,.03])*u(.9,1.15);h=u(.060,.078);q2=A([.5+q*math.cos(a),.5+q*math.sin(a),.95])
+                for j in range(5):R.level(q2,a0+j*1.2566,h,h*.46,c*u(.85,1.1),.07,.75,.7)
                 R.szar(q2+[0,0,.09],q2+A([math.cos(a0),math.sin(a0),0])*h*1.05+[0,0,.09],.004,(.95,.72,.15))
     elif i in(3,6): # pálmalevél / páfrány: szárnyas levél
         pf=i==6;L=.97;n=62 if not pf else 34
@@ -114,22 +105,28 @@ class Halo:
             e=np.cross(d,[0,1,0]);e/=np.linalg.norm(e)+1e-6;fel=np.cross(e,d);h=fel*rn.uniform(-.9,.4)+d*rn.uniform(.05,.5)+e*rn.uniform(-1,1);h/=np.linalg.norm(h);L=r*rn.uniform(1.1,1.6);s.kartya(p+d*r*rn.uniform(.4,.95)-h*L*.45,h,np.cross(h,d),L,L*1.05,c() if callable(c) else c,cs,RR,.12)
     def ki(s):
         P=A(s.P,float);P[:,1]=np.where(P[:,1]>0,P[:,1]/P[:,1].max(),P[:,1]);return P,A(s.N,float),A(s.U,float),A(s.T,int)
+def terv(H,W,faj,rn):
+    """koronaterv: gomolyok (hely, sugarak) és ágak (a, b, sugár a, sugár b); tő az origóban"""
+    u=rn.uniform;ern=faj!="tomott";ly=.735 if faj=="oriás" else .63 if faj=="ipe" else .585;kr=A([W*.5,H*(.215 if faj=="oriás" else .30 if faj=="ipe" else .385),W*.5]);ko=A([0,H*ly,0]);n=24 if ern else 28;G=[];B=[];t=lambda y:A([.022*H*math.sin(y*6+W*9),y*H,.018*H*math.sin(y*5+1)]);vs=.021*H
+    ys=[-.03,.02,.10,.25,.42,ly,min(.93,ly+.12)];rs=[1.9,1.25,1.,.88,.74,.50,.20]
+    for k in range(len(ys)-1):B.append((t(ys[k]),t(ys[k+1]),vs*rs[k],vs*rs[k+1]))
+    for k in range(n):
+        y=1-1.45*(k+.5)/n if ern else 1-1.85*(k+.5)/n;a=k*2.39996+rn.normal(0,.55);q=math.sqrt(max(0,1-y*y));p=ko+kr*A([math.cos(a)*q,y,math.sin(a)*q])*u(.42,1.02);g=W*u(.095,.215)*(1. if ern else 1.10);G.append((p,A([g,g*u(.66,.88),g])))
+        if k%3==0:h=max(.36 if ern else .22,min(ly,p[1]/H-u(.10,.20)));s=t(h);m=s*.45+p*.55+[0,-.012*H,0];B.append((s,m,vs*.46,vs*.28));B.append((m,p,vs*.28,vs*.10))
+    return G,B,ko,kr
 def fa(i,rn):
     H=Halo(rn);u=rn.uniform
-    if i==0: # magas, csupasz törzsű óriás ernyős koronával
-        cs=A([0,.74,0]);RR=A([.40,.26,.40]);t=lambda y:A([.018*math.sin(y*7),y,.015*math.sin(y*5+1)]);H.cso([(t(y),r) for y,r in((-.03,.040),(.02,.028),(.12,.020),(.35,.017),(.60,.014))],8,.10)
-        for k in range(26):
-            q=math.sqrt((k+.5)/26);a=k*2.39996;p=cs+RR*A([math.cos(a)*q*.92,math.sqrt(1-q*q*.95)*u(.55,.95)-.35*q,math.sin(a)*q*.92]);H.pamacs(p,u(.10,.145),20,lambda:0 if rn.random()<.7 else 1,cs-[0,.1,0],RR,.6,.12)
-            if k%3==0:H.cso([(t(.50+.08*rn.random()),.010),((t(.62)+p)/2-[0,.02,0],.007),(p,.003)],4)
-    elif i==1: # tömött, több emeletes lomb, lelógó liánokkal
-        cs=A([0,.58,0]);RR=A([.34,.43,.34]);t=lambda y:A([.02*math.sin(y*6+2),y,.02*math.sin(y*8)]);H.cso([(t(y),r) for y,r in((-.03,.046),(.03,.030),(.2,.022),(.5,.016),(.75,.008))],8,.12)
-        for k in range(30):y=1-2*(k+.5)/30;a=k*2.39996+rn.normal(0,.3);q=math.sqrt(1-y*y);p=cs+RR*A([math.cos(a)*q,y*.92,math.sin(a)*q])*(u(.50,.80) if k%3 else u(.90,1.12));H.pamacs(p,u(.10,.17),17,lambda:1 if rn.random()<.6 else 0,cs,RR,.85,.16)
-        for k in range(12):a=u(0,6.28);r=u(.12,.30);y=u(.34,.60);l=u(.18,.40);b=A([math.cos(a)*r,y,math.sin(a)*r]);H.cso([(b,.0022),(b-[.01,l*.5,.01],.0022),(b-[0,min(l,y-.02),0],.0018)],3)
-    elif i==2: # ipê: elágazó törzs, virágfelhő
-        cs=A([0,.64,0]);RR=A([.40,.33,.40]);H.cso([(A([0,-.03,0]),.032),(A([0,.05,0]),.022),(A([.01,.30,0]),.017)],7,.08)
-        for k in range(24):
-            q=math.sqrt((k+.5)/24);a=k*2.39996;p=cs+RR*A([math.cos(a)*q*.9,math.sqrt(1-q*q*.93)*u(.4,.95)-.3*q,math.sin(a)*q*.9]);H.pamacs(p,u(.085,.125),21,2,cs,RR,.8,.10)
-            if k%2==0:H.cso([(A([.01,.28+.02*(k%5),0]),.010),((A([.01,.34,0])+p)/2,.007),(p,.003)],4)
+    if i in(0,1,2,7): # levélcsomók: minden lap a csomó közepén áll, a játékban fordul a kamera felé; a normál hossza a takartság
+        if i<3:G,B,ko,kr=terv(1,(.90,.80,.92)[i],("oriás","tomott","ipe")[i],np.random.default_rng(900+i))
+        else:ko=A([0,.42,0]);kr=A([.46,.44,.46]);B=[];G=[(ko+kr*A([math.cos(k*2.4)*q,y,math.sin(k*2.4)*q])*.62,A([.21,.19,.21])) for k in range(7) for y in[1-1.5*(k+.5)/7] for q in[math.sqrt(1-y*y)]]
+        for a,b,r0,r1 in B:H.cso([(a,r0),(b,r1)],7 if r0>.012 else 4,.08)
+        for j,(p,RR) in enumerate(G):
+            m=(15,14,14,7)[min(i,3)]
+            for k in range(m):
+                y=1-1.75*(k+.5)/m;a=k*2.39996+j;q=math.sqrt(1-y*y);d=A([math.cos(a)*q,y,math.sin(a)*q]);c=p+d*RR*u(.45,.98)+rn.normal(0,.012,3);be=min((np.linalg.norm((c-p2)/R2) for l,(p2,R2) in enumerate(G) if l!=j),default=2.);ki=(c-ko)/kr
+                if be<.52:continue
+                n=d/RR;n/=np.linalg.norm(n);l=ki/(np.linalg.norm(ki)+1e-6);n=n*.42+l*.62+[0,.16,0];n/=np.linalg.norm(n);ao=min(1,max(.42,.42+.30*min(1.2,np.linalg.norm(ki))+.17*d[1]+.16*min(1,be-.5)));cx,cy=(i%4*.25,(1-i//4)*.5)
+                H.negy([c]*4,[n*ao]*4,[[cx+.003+.244*a_,cy+.006+.488*b_] for a_,b_ in((0,0),(1,0),(1,1),(0,1))],[[0,1,2],[0,2,3]])
     elif i==3: # kókuszpálma: karcsú, enyhén hajló törzs, 22 ívelt levél, kókuszok
         t=lambda y:A([.055*y*y,y,.02*math.sin(y*3)]);H.cso([(t(y),r) for y,r in((-.03,.026),(.02,.021),(.10,.0155),(.35,.0135),(.60,.012),(.80,.0115),(.835,.017))],8);te=t(.835)
         for k in range(23):
@@ -149,24 +146,55 @@ def fa(i,rn):
             for k in range(8 if q==0 else 6):a=k*2.39996+q;e=k/8;el=1.35-1.0*e;H.kartya([x,.40*hh,z],[math.cos(a)*math.cos(el),math.sin(el),math.sin(a)*math.cos(el)],[-math.sin(a),0,math.cos(a)],u(.52,.66)*hh,.30*hh,5,None,None,.45,5,.5,.22,.78)
     elif i==6: # páfrány
         for k in range(15):a=k*2.39996;e=k/15;el=1.05-.75*e;H.kartya([0,0,0],[math.cos(a)*math.cos(el),math.sin(el),math.sin(a)*math.cos(el)],[-math.sin(a),0,math.cos(a)],u(.85,1.05),.52,6,None,None,.42,5,.5)
-    else: # hibiszkuszbokor
-        cs=A([0,.45,0]);RR=A([.52,.50,.52])
-        for k in range(16):y=1-1.6*(k+.5)/16;a=k*2.39996;q=math.sqrt(max(0,1-y*y));H.pamacs(cs+RR*A([math.cos(a)*q,y*.85,math.sin(a)*q])*.62,u(.20,.27),13,7,cs,RR,.9,.18)
     P,N,U,T=H.ki();m=np.abs(P).max()
+    if i in(0,1,2,7):P=P*.935 # a csomók fele túlnyúlik a középpontokon
     if m>1.08:P=P*1.08/m
     return P,N,U,T
 def fak():
     L=[fa(i,np.random.default_rng(331+i)) for i in range(8)];fej=[];b=b""
     for p,n,u,t in L:
-        n=n/np.linalg.norm(n,axis=1)[:,None];fej.append([len(p),t.size]);b+=np.round(p*30000).astype("<i2").tobytes()+np.round(n*127).astype(np.int8).tobytes()+np.round(u*30000).astype("<i2").tobytes()+t.astype("<u2").tobytes()
+        n=n/np.maximum(1,np.linalg.norm(n,axis=1))[:,None];fej.append([len(p),t.size]);b+=np.round(p*30000).astype("<i2").tobytes()+np.round(n*127).astype(np.int8).tobytes()+np.round(u*30000).astype("<i2").tobytes()+t.astype("<u2").tobytes()
     j=json.dumps(fej).encode();j+=b" "*(-len(j)%4);open(KI+"/props/uj/r_fak.bin","wb").write(gzip.compress(len(j).to_bytes(4,"little")+j+b,9,mtime=0));print([(len(p),len(t),np.abs(p[:,[0,2]]).max().round(2)) for p,_,_,t in L])
-    def kepez(K,nev,telit=None):
-        n=len(K);f.uj(512*n,512,40);k=bpy.data.images.load(M+"/rag.png");m=f.anyag(k,.14);tm=f.anyag(None,.06)
-        for i,(p,_,u,t) in enumerate(K):
-            v=np.c_[p[:,0]+i+.5,p[:,2],p[:,1]];tz=u[t[:,0],0]<0;f.halo("k",v,t[~tz],u,None,m)
-            if tz.any():f.halo("t",v,t[tz],None,np.tile([.26,.22,.17],(len(v),1)),tm)
-        f.kam(n/2,-6,.5,(pi/2,0,0),n);f.ment(M+"/"+nev+".png")
-        if telit:f.telit(M+"/"+nev+".png",KI+"/tex/"+telit,88)
-    kepez(L[:4],"rfa","r-fa.webp");kepez([(p*[.5,.9,.5],n,u,t) for p,n,u,t in L[4:]],"rbokor")
 if "ag" in _r:agak()
+def tavoli():
+    """távoli képek valódi levelekből: 0 óriás, 1 tömött, 2 ipê, 3 pálma, 4 óriás b, 5 tömött b, 6-7 egybefüggő erdőfolt; r-fa.webp szín, r-fn.webp felületirány (x jobbra, y fel, z a néző felé)"""
+    BV,BN,BC=[],[],[]
+    def lap(p,n,h,w,c,rn): # levelek: p hely, n felületirány, h hossz
+        m=len(p);d=rn.normal(size=(m,3));d-=n*(d*n).sum(1)[:,None]*.75;d/=np.linalg.norm(d,axis=1)[:,None];o=np.cross(n,d);o/=np.linalg.norm(o,axis=1)[:,None]+1e-6;h=h[:,None];q=np.stack([p-d*h*.5,p+o*h*w,p+d*h*.5,p-o*h*w],1);return q.reshape(-1,3),np.repeat(n,4,0),np.repeat(c,4,0)
+    def gomb(c,R,db,h,sz,rn,ko,kr): # egy lombgomoly: a héjon sűrűbb levelek
+        d=rn.normal(size=(db,3));d/=np.linalg.norm(d,axis=1)[:,None];d=d[d[:,1]>-.55];m=len(d);bu=1+.16*np.sin(d[:,0]*7+c[0]*40)*np.sin(d[:,1]*6+c[2]*30)+.10*np.sin(d[:,2]*13+c[1]*50);p=c+d*R*(bu*rn.uniform(.72,1.06,m))[:,None];n=d/R;n/=np.linalg.norm(n,axis=1)[:,None];k=(p-ko)/kr;k/=np.linalg.norm(k,axis=1)[:,None]+1e-6;n=n*.50+k*.55+rn.normal(0,.24,(m,3))+[0,.12,0];n/=np.linalg.norm(n,axis=1)[:,None]
+        s=A(sz)*(rn.uniform(.62,1.32,m)*(.80+.34*np.clip(d[:,1],-1,1)))[:,None]*np.c_[rn.uniform(.84,1.22,m),np.ones(m),rn.uniform(.7,1.2,m)];return lap(p,n,h*rn.uniform(.7,1.3,m),.30,s,rn)
+    def cso(a,b,r0,r1,c=(.34,.29,.23)):
+        a,b=A(a,float),A(b,float);d=b-a;x=np.cross(d,[0,0,1.]);x/=np.linalg.norm(x)+1e-9;y=np.cross(d,x);y/=np.linalg.norm(y)+1e-9;v=[];n=[]
+        for k in range(6):
+            q0,q1=k*pi/3,(k+1)*pi/3
+            for o,r,q in((a,r0,q0),(a,r0,q1),(b,r1,q1),(b,r1,q0)):w=x*math.cos(q)+y*math.sin(q);v.append(o+w*r);n.append(w)
+        return A(v),A(n),np.tile(A(c)*(.8+.3*np.random.default_rng(int(abs(a[1])*999)).random()),(24,1))
+    def fa_(o,H,W,faj,rn,suru=1.,sz=None,le=.016): # egy fa: o tő, H magasság, W koronaszélesség
+        R=[];u=rn.uniform;o=A(o,float);sz=sz or {"oriás":(.150,.215,.062),"tomott":(.135,.215,.058),"ipe":(.90,.88,.90)}[faj];G,B,ko,kr=terv(H,W,faj,rn)
+        for a,b,r0,r1 in B:R.append(cso(o+a,o+b,r0,r1,(.135,.108,.080)))
+        for p,RR in G:R.append(gomb(o+p,RR,int(2900*suru*(RR[0]/(W*.15))**2),le*H,A(sz)*u(.80,1.22)*A([u(.88,1.16),1,u(.85,1.1)]) if faj!="ipe" else A(sz)*u(.86,1.08),rn,o+ko-[0,kr[1]*.4,0],kr))
+        return R
+    def be(i,R,sx=1.): # a sávba illeszt: x -.5..+.5, y 0..1
+        v,n,c=[np.concatenate(q) for q in zip(*R)];v=v*[sx,1,1];v[:,1]*=.985/v[:,1].max();mx=np.abs(v[:,0]).max();v[:,0]*=min(1,.487/mx);print(i,len(v)//4,round(mx,2));m=(v[:,1]>-.01).reshape(-1,4).any(1).repeat(4);v[:,1]=np.maximum(v[:,1],.002);BV.append(v[m]+[i%4+.5,1-i//4,0]);BN.append(n[m]);BC.append(c[m])
+    g=lambda k:np.random.default_rng(900+k)
+    be(0,fa_([0,0,0],1,.90,"oriás",g(0)));be(1,fa_([0,0,0],1,.80,"tomott",g(1)));be(2,fa_([0,0,0],1,.92,"ipe",g(2),le=.013))
+    P,N,U,T=fa(3,np.random.default_rng(334));N=N/np.linalg.norm(N,axis=1)[:,None]
+    be(4,fa_([-.16,0,0],.98,.60,"oriás",g(4))+fa_([.20,0,-.1],.74,.52,"oriás",g(5),sz=(.185,.235,.075)));be(5,fa_([.10,0,0],1,.62,"tomott",g(6),sz=(.165,.225,.060))+fa_([-.22,0,.05],.66,.50,"tomott",g(7),sz=(.115,.205,.066)))
+    for i in(6,7): # erdőfolt: 2 széles, 1 magas; hátul magasabb, a szélén elfogy
+        rn=g(20+i);R=[];u=rn.uniform
+        for k in range(24):
+            z=-.55+1.1*(k//6)/3;x=((k%6)+.5)/6*1.9-.95+u(-.10,.10);H=(.60-.34*z)*u(.72,1.18)*(1-.62*abs(x)**3);f_=rn.random();s=(.150,.215,.062) if f_<.35 else (.195,.235,.070) if f_<.55 else (.112,.195,.060) if f_<.80 else (.225,.235,.115) if f_<.93 else ((.42,.30,.05) if i==6 else (.30,.19,.31));R+=fa_([x,0,z],H,u(.38,.56),"oriás" if rn.random()<.45 else "tomott",rn,.42,s,.019/max(.45,H)*.62)
+        for k in range(26):x=u(-.93,.93);R.append(gomb(A([x,.10*(1-abs(x)**4),.62+u(-.1,.1)]),A([.16,.13,.12]),1500,.013,A([.120,.200,.055])*u(.7,1.25),rn,A([x,0,.3]),A([.4,.4,.4])))
+        be(i,R,.5)
+    v,n,c=[np.concatenate(q).astype(np.float32) for q in(BV,BN,BC)];q=np.arange(len(v)).reshape(-1,4);xf=lambda v:np.c_[v[:,0],-v[:,2],v[:,1]]
+    def kep(sor,ut,szel,mp):
+        f.uj(szel,szel//2,mp);ko=P*[.96,.985,.96]+[3.5,1,0];tz=U[T[:,0],0]<0;k=bpy.data.images.load(M+"/rag.png")
+        if sor=="c":m=f.anyag(None,.16);f.halo("e",xf(v),q,None,c,m);f.halo("p",xf(ko),T[~tz],U,None,f.anyag(k,.14));f.halo("pt",xf(ko),T[tz],None,np.tile([.17,.14,.105],(len(P),1)),f.anyag(None,.06))
+        else: # a felületirány színként
+            nk=lambda n:(n+[0,0,.35])/np.linalg.norm(n+[0,0,.35],axis=1)[:,None]*.5+.5;m=f.anyag(None,0.);t=m.node_tree;[t.links.remove(l) for l in list(t.links) if l.to_socket.name=="Scale"];f.halo("e",xf(v),q,None,nk(n),m)
+            pm=f.anyag(k,0.);t=pm.node_tree;[t.links.remove(l) for l in list(t.links) if l.to_socket.name=="Scale" or l.from_node.type=="TEX_IMAGE" and l.from_socket.name=="Color"];vc=t.nodes.new("ShaderNodeVertexColor");vc.layer_name="c";t.links.new(vc.outputs[0],[a for a in t.nodes if a.type=="VECT_MATH"][0].inputs[0]);f.halo("p",xf(ko),T[~tz],U,nk(N),pm);f.halo("pt",xf(ko),T[tz],None,nk(N),m)
+        f.kam(2,-8,1,(pi/2,0,0),4);f.ment(ut)
+    kep("c",M+"/rfa.png",2048,28);kep("n",M+"/rfn.png",1024,24);f.telit(M+"/rfa.png",KI+"/tex/r-fa.webp",86);f.telit(M+"/rfn.png",KI+"/tex/r-fn.webp",84)
 if "fa" in _r:fak()
+if "tv" in _r:tavoli()

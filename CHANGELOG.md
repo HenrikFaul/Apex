@@ -1,5 +1,11 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-25 — Grande Prêmio do Rio, 6. látványkör: valódi lombok, összefüggő őserdő
+- **Fák:** a korona Blenderben, valódi levelekből készült levélcsomókból áll; természetes törzsek és ágak, kevesebb háromszögből.
+- **Távoli erdő:** nyolc új, Blenderben sütött fa- és erdőkép saját felületiránnyal; a domboldalakat egybefüggő őserdő borítja a gömbölyű bokrok helyett.
+- **Fény:** a lombok árnyékos oldala nem fullad feketébe, éjszaka pedig nem világítanak a fák.
+- **Megváltó, Cascatinha:** eltűnt a téglaház a szobor mellől, a vízesés elől kikerültek a fák.
+
 ## 2026-12-25 — Grande Prêmio do Rio, 3–5. látványkör: élő város, gránitfal, óriás vízesés
 - **Házak:** a Blenderben sütött homlokzatokkal változatos irodaházak, erkélyes tömbök, spalettás gyarmati épületek állnak az egyforma ablakrácsok helyén.
 - **Utcai élet:** kávézóteraszok színes, rojtos napernyőkkel, parkoló autók, járókelők végig a városi járdákon.
