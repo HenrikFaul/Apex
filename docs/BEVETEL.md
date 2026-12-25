@@ -1,4 +1,4 @@
-# Hogyan kereshet pénzt az APEX?
+# Hogyan kereshet pénzt a ROSSA?
 
 Rövid, őszinte terv. A játék ma teljesen ingyenes, és sehol nem kér valódi pénzt.
 A játékon belüli pénz (CR), a műhely, a bolt, a szezonút és a szponzorok már működnek; ezekre épülhet rá a valódi bevétel.
@@ -29,7 +29,7 @@ Az első elriasztja a játékosokat, a másodikat több ország korlátozza.
 Ezeket meg kell oldani, **mielőtt** bármilyen valódi pénz bejön:
 
 1. **Az autómodellek nagy része nem a miénk.** A Formula–1-es autók licence ismeretlen. Néhány GT3-as és más autó licence (CC BY-NC-SA) kifejezetten tiltja a pénzkeresést.
-   Biztosan csak a három saját autónk használható: VELTRA R, ALPENRING GT, APEX GT.
+   Biztosan csak a három saját autónk használható: VELTRA R, ALPENRING GT, ROSSA GT.
 2. **Valódi márkanevek.** Az autógyárak, a Formula–1 és a valódi versenypályák neve védjegy. Fizetős játékban engedély kell hozzájuk, vagy kitalált név.
 3. **Zene és hangok.** A Suno-fiókod előfizetésétől függ, hogy üzleti célra is használhatók-e. Ezt a fiókban ellenőrizni kell.
 4. **Számla, adó, elállás.** Eladóként cég vagy vállalkozás kell hozzá, felhasználási feltételekkel és adatkezelési tájékoztatóval. Ehhez könyvelő vagy jogász tanácsa kell.

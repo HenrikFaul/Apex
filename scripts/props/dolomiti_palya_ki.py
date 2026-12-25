@@ -21,7 +21,7 @@ export const DSZEKTOR=%s;
 /* valódi tengerszint a játékbeli magasságból (1224 m a rajt, 2240 m a Sella) */
 export const tengerszint=y=>1224+y*%.4f;
 export const DOLOMITI={id:"dolomiti",name:"Gran Premio delle Dolomiti — La Corona dei Sei Passi",country:"Olaszország",city:"Cortina d'Ampezzo",length_km:%.1f,corners:%d,type:"országút",
-  environment:"hegyi út, hat hágó",time_of_day:"reggeltől alkonyig",priority:1,series:"APEX Dolomiti",landmarks:["Cinque Torri","Sassolungo","Marmolada","Ra Gusela"],track_width_m:11.5,elevation:"meredek",
+  environment:"hegyi út, hat hágó",time_of_day:"reggeltől alkonyig",priority:1,series:`${MARKA.nev} Dolomiti`,landmarks:["Cinque Torri","Sassolungo","Marmolada","Ra Gusela"],track_width_m:11.5,elevation:"meredek",
   dolomiti:true,mintak:4600,pontok:DPONTOK,control_points:%s};
 '''%(L/1000,K,s,p[0,0],p[0,1],p[0,2],json.dumps(sz,separators=(",",":")).replace('"',''),json.dumps(szek,ensure_ascii=False,separators=(",",":")),1016/u[:,2].max(),L/1000,78,"["+",".join("{x:%.3f,y:%.3f}"%tuple(q) for q in cp)+"]")
 open(os.path.join(ITT,"..","..","lib","dolomiti-palya.js"),"w").write(o);print(sz)

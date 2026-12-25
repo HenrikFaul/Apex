@@ -19,7 +19,7 @@ st, st3 = POSES['standing01'], POSES['standing05']
 W, H = 14.0, 28.0
 BLK, RED = ((.012, .012, .015), .75), ((.55, .012, .014), .5)
 girls = [('caucasian', 'long01', None, BLK, 0), ('caucasian', 'bob02', ((.62, .42, .2), .6), RED, 9), ('asian', 'long01', ((.05, .03, .03), .7), BLK, -9)]
-words = ['RAJT', '27', 'APEX']
+words = ['RAJT', '27', '']  # a harmadik tábla nevét a játék írja rá (lib/marka-rajz.js)
 def tattoo(o, v):
     at = o.data.attributes.new('kar', 'FLOAT', 'POINT'); at.data.foreach_set('value', np.clip((np.abs(v[:, 0]) - 2.35) * 3, 0, 1) * (v[:, 1] > 1))
     m = o.data.materials[0]; nt = m.node_tree; b = nt.nodes['Principled BSDF']; src = b.inputs['Base Color'].links[0].from_socket

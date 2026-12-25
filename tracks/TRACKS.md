@@ -1,4 +1,4 @@
-# APEX Motorsport — Pálya-adatbázis
+# ROSSA — Pálya-adatbázis
 
 Összesen **27 pálya**: 24 Forma-1 + Le Mans + Daytona ovál (NASCAR) + Nürburgring GT.
 Adatok: `tracks.json` (kontrollpontok zárt hurokban, spline-hoz). Előnézet: `tracks_preview.png`.

@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 BE,KOS,TTF,KI=sys.argv[1:5];K=4
 A=Image.open(BE).convert("RGBA");kos=Image.open(KOS).convert("RGBA");kos=kos.crop(kos.getbbox())
-for i,szo in enumerate(("RAJT","27","APEX")):
+for i,szo in enumerate(("RAJT","27","")):
     a=np.asarray(A.crop((i*512,0,i*512+512,1024))).astype(int);p=(a[...,0]>150)&(a[...,1]<70)&(a[...,2]<70)&(a[...,3]>200);p[420:]=False   # a tábla piros kerete
     s=np.where(p.sum(1)>40)[0];o=np.where(p.sum(0)>20)[0];x0,x1,y0,y1=o.min(),o.max()+1,s.min(),s.max()+1
     if x1-x0<300:x0=x1-410   # már átrajzolt tábla

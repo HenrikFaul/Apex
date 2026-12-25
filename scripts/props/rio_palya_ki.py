@@ -77,7 +77,7 @@ export const RSZEKTOR=%s;
 /* földrajzi hely a pálya térképén */
 export const geo=(la,lo)=>[(lo+43.235)*%.1f,(-22.95-la)*110750];
 export const RIO={id:"rio",name:"Grande Prêmio do Rio — Circuito Carioca",country:"Brazília",city:"Rio de Janeiro",length_km:%.1f,corners:%d,type:"országút",
-  environment:"tengerpart, viaduktok az óceán fölött, esőerdő, felhőkarcolók, karnevál",time_of_day:"reggeltől hajnalig",priority:1,series:"APEX Brasil",landmarks:["Copacabana","Megváltó Krisztus","Arcos da Lapa","Sambódromo"],track_width_m:12,elevation:"meredek",
+  environment:"tengerpart, viaduktok az óceán fölött, esőerdő, felhőkarcolók, karnevál",time_of_day:"reggeltől hajnalig",priority:1,series:`${MARKA.nev} Brasil`,landmarks:["Copacabana","Megváltó Krisztus","Arcos da Lapa","Sambódromo"],track_width_m:12,elevation:"meredek",
   dolomiti:true,rio:true,mintak:14600,pontok:RPONTOK,control_points:%s};
 '''%(L/1000,K,s,p[0,0],p[0,1],p[0,2],json.dumps(sz,separators=(",",":")).replace('"',''),fr(al),fr(hi),json.dumps([round(q) for q in J["fel"]]),json.dumps(J["ker"]),json.dumps([[a,round(b)] for a,b in szek],ensure_ascii=False,separators=(",",":")),KX,L/1000,212,"["+",".join("{x:%.3f,y:%.3f}"%tuple(q) for q in cp)+"]")
 open(os.path.join(ITT,"..","..","lib","rio-palya.js"),"w").write(o);print(len(o),[q for q in szek])
