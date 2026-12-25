@@ -1,5 +1,12 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-25 — Grand Prix Nippon, 5. kör: őszi Hakone Turnpike, új Fudzsi, látványos hídátkelés
+- **Hakone Turnpike:** hét egymás alatti hajtű az őszi erdőben. Vörös, narancs és sárga juharok érnek az útig, kékes aszfalt, a kanyarokban bordó lassítócsíkok, dupla sárga felező ferde fehér jelekkel, nyilak, japán „lassíts” felirat, hulló őszi levelek. Lejjebb néhány nagy kanyar teljes szélességben vöröses burkolatú. A pálya így 28,6 km.
+- **Fudzsi:** új, részletes hegy: szabályos ívű kúp lapos csúccsal, lefutó hónyelvekkel, lilás oldalakkal és párás lábbal; az Asi-tó tükörképe is ezt követi.
+- **Rainbow Bridge:** áttört fémkorlát, mögötte látszik az öböl; piros-fehér szegély, fehér jelek az út szélén, gyöngysor a tartókábeleken, zöldesfehéren megvilágított pilonok, közeli felhőkarcolók. A Tokiói-toronyra a hídról és a célegyenesből is szabad a kilátás.
+- **Tűzijáték:** hosszú, ívelt fénycsíkok, aranyfűz és színes robbanások megvilágított füsttel; fényük a vízen csillog.
+- **Éjszakai város:** a távoli házak ablakai rendes ablakoknak látszanak, a látóhatár fölött dereng a város fénye.
+
 ## 2026-12-25 — Grand Prix Nippon, 4. kör: természetesebb színek, világos hidak
 - **Cseresznyevirág:** halványabb, természetesebb rózsaszín közelről és távolról is.
 - **Reggeli ég:** nem ég ki fehérre a rajtnál és a tónál, látszik a színátmenete; telefonon sem rikító sárga.

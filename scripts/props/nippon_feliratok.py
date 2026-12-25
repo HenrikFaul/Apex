@@ -108,3 +108,7 @@ for i in range(8):
         d.rectangle((x+14,336,x+60,356),fill=(30,30,34))
     C.paste(q.filter(ImageFilter.GaussianBlur(.6)),(i%4*512,i//4*384))
 C.save(KI+"/n-bolt.webp",quality=86,method=6);print("bolt")
+# az úttestre festett „lassíts” felirat: átlátszó alapon fehér, a vezetőnek megnyújtva
+U=Image.new("L",(1024,4096));d=ImageDraw.Draw(U);u=ImageFont.truetype(JP,880)
+for i,b in enumerate("速度落せ"):d.text((512,512+i*1024),b,font=u,fill=255,anchor="mm",stroke_width=16,stroke_fill=255)
+U=U.resize((256,1024),Image.LANCZOS);Z=Image.new("RGBA",U.size,(236,238,234,0));Z.putalpha(U);Z.save(KI+"/n-utirat.webp",quality=88,method=6);print("útfelirat")
