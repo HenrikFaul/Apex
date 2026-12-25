@@ -2,7 +2,7 @@
 
 ## 2026-12-25 — Grand Prix Nippon, 4. kör: természetesebb színek, világos hidak
 - **Cseresznyevirág:** halványabb, természetesebb rózsaszín közelről és távolról is.
-- **Reggeli ég:** nem ég ki fehérre a rajtnál és a tónál, látszik a színátmenete.
+- **Reggeli ég:** nem ég ki fehérre a rajtnál és a tónál, látszik a színátmenete; telefonon sem rikító sárga.
 - **Asi-tó:** sziklatömbök az álló szamuráj lábánál és az út mentén.
 - **Yokohama Bay Bridge:** narancsosabb, bíborabb naplemente.
 - **Éjszakai út:** a lámpák fénye tényleg megvilágítja az aszfaltot a hidakon és a gyorsforgalmin; eddig túl halvány volt. Aszakuszában erősebb a lampionok fénye az úton.
