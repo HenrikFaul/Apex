@@ -20,7 +20,7 @@
 
 ## Eltérések a leírástól
 - A Cascatinha bekötőútja és a Joaquim Murtinho zsákutcája kimaradt, mert oda-vissza ugyanazon az úton kellett volna fordulni. A vízesés ezért a főút mellett, a 40 705. méternél áll.
-- A Corcovado (702 m), a Cukorsüveg és a Dois Irmãos magasabb a valóságosnál, hogy a vezetőülésből is olyan hatalmas legyen, mint élőben. A fehér múzeum a Rio Branco sugárút tengelyében áll.
+- A Cukorsüveg és a Dois Irmãos magasabb a valóságosnál, hogy a vezetőülésből is olyan hatalmas legyen, mint élőben. A Corcovado csúcsa 640 m-en áll (a valóságban 710), hogy a szobor a Paineiras úton is beleférjen a képbe; a szobor nagyobb az igazinál, és 900 m-nél messzebbről nézve enyhén tovább nő. A fehér múzeum a Rio Branco sugárút tengelyében áll.
 - A kijelölt kilátásoknál (`T.kilat`) a fák bokorrá zsugorodnak, így semmi nem takarja a látványt.
 
 ## Napszak, idő, tapadás
