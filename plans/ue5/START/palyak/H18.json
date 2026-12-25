@@ -1,0 +1,184 @@
+{
+ "id": "H18",
+ "csoport": "hires",
+ "nev_valodi": "Kyalami Grand Prix Circuit",
+ "nev_munka": "Dél-afrikai felföldi pálya",
+ "orszag": "Dél-afrikai Köztársaság",
+ "hely": "Midrand, Gauteng tartomány, Johannesburg és Pretoria között",
+ "adatok": {
+  "hossz_m": 4522,
+  "kanyarok": 16,
+  "irany": "ellentétes",
+  "szintkulonbseg_m": 71,
+  "szelesseg_m": [
+   11,
+   15
+  ],
+  "tipus": "állandó",
+  "felulet": "sima, 2015–2016-ban teljesen újraépített aszfalt; kb. 1530 méter tengerszint feletti magasság",
+  "leghosszabb_egyenes_m": 750
+ },
+ "karakter": "Gyors, folyton le-fel hullámzó, óramutatóval ellentétes pálya dupla és hosszan elnyúló ívekkel, amelyek a gumikat és a nyakat egyformán terhelik. A legemlékezetesebb rész a dupla balos utáni zuhanás és a gyors teknőszerű völgyfordulás. A ritka felföldi levegő, a vörös föld, a szalmaszínű fű és a délutáni zivatarfelhők adják félreismerhetetlen hangulatát.",
+ "kornyezet": {
+  "taj": "Enyhén hullámos felföldi szavanna, amelyet ma lovarda- és villanegyedek, irodaparkok és autópálya vesz körül.",
+  "eghajlat": "Szubtrópusi felföldi; nyáron napos délelőtt és heves délutáni zivatar, télen száraz, hideg reggel, poros levegő.",
+  "novenyzet": [
+   "szalmaszínű felföldi fű",
+   "kék eukaliptusz",
+   "jacaranda",
+   "édestövisű akácia",
+   "karee-fa",
+   "aloé",
+   "kikuyu-gyep",
+   "pampafű"
+  ],
+  "talaj": "vöröses-narancs, vasas agyag; szárazon finom por, esőben sötét rozsdabarna sár",
+  "hatter": [
+   "irodaparkok és bevásárlóközpont keletre, az autópálya felé",
+   "villanegyedek falai és lovaspályák nyugatra",
+   "távoli nagyvárosi tornyok délen",
+   "lapos felföldi horizont hatalmas éggel"
+  ],
+  "napszak_alap": "késő délután, alacsony arany nap és gomolyfelhők",
+  "valtozatok": [
+   "délutáni zivatar villámokkal",
+   "jacarandavirágzás lila fasorokkal, októberben",
+   "téli reggel deres sárga fűvel",
+   "esti kilencórás verseny naplementéből sötétbe"
+  ]
+ },
+ "szinek": {
+  "rabokovek": [
+   "#C9302C",
+   "#F5F3EE",
+   "#2A65AE"
+  ],
+  "kifutok": [
+   "#5F6163",
+   "#C2A878",
+   "#7D9150",
+   "#A6572E"
+  ],
+  "falak": [
+   "#C8CCCE",
+   "#8A9092",
+   "#F1F0EB"
+  ],
+  "szekek": [
+   "#C4312D",
+   "#D7D9DA",
+   "#38424A"
+  ],
+  "hangsuly": [
+   "#B4472A",
+   "#E3B23A",
+   "#7A5BA6"
+  ]
+ },
+ "forrasok": [
+  "https://www.kyalamigrandprixcircuit.com/grand-prix-circuit/",
+  "https://en.wikipedia.org/wiki/Kyalami",
+  "https://www.lapmeta.com/fr/track/variation/277/track_map",
+  "https://www.engineeringnews.co.za/article/kyalami-grand-prix-circuit-restoration-project-south-africa-2016-09-09",
+  "https://www.engineeringnews.co.za/article/new-pit-building-increased-safety-measures-in-pipeline-for-new-kyalami-2015-07-24",
+  "https://www.engineeringnews.co.za/article/kyalami-in-multimillion-rand-upgrade-in-effort-to-host-f1-race-2025-06-19",
+  "https://www.the-race.com/formula-1/south-african-gp-f1-return-hope-boosted-by-approved-kyalami-upgrade/",
+  "https://motoring-projects.blogspot.com/2009/06/kyalami-track-notes.html",
+  "https://github.com/bacinger/f1-circuits"
+ ],
+ "bizonytalan": [
+  "A leopárdszobor, az emlékfal és az archív táblás töltés díszítő javaslat, valós meglétük nem igazolt.",
+  "A távoli építmények (kastély, mecset, városi tornyok) iránya térképen ellenőrizendő.",
+  "A 2025 nyarán jóváhagyott biztonsági fejlesztés (kifutók, gátak, rázókövek, vízelvezetés) jelenlegi állása ismeretlen; a látvány változhat.",
+  "A szintkülönbség egy köridős adatbázis szerinti emelkedésérték (71 m), felmért magasságprofil nincs.",
+  "A T11–T15 kanyarok név–sorszám párosítása forrásonként eltér; az irányokat a nyílt pályarajzból számoltam.",
+  "A pályahossz forrásonként 4522 vagy 4529 m.",
+  "A leghosszabb egyenes hossza, a rázókövek és ülések színe becslés, fotóról ellenőrizendő.",
+  "A nézőterek 2026-os bővítésére nem találtam részleteket."
+ ],
+ "kanyarok": [
+  {"sz": 1, "nev": "A törés", "jelleg": "enyhe jobbos, teljes gáz a rajtegyenes után", "latvany": "boxkijárat zárt vonala balra, a pálya lefelé elhajlik"},
+  {"sz": 2, "nev": "Crowthorne", "jelleg": "hosszú, fékezve bevett balos, enyhe lejtővel", "latvany": "nagy külső kifutó, mögötte füves néződomb"},
+  {"sz": 3, "nev": "Jukskei-hajlat", "jelleg": "gyors jobbos ívelés, lendületben", "latvany": "a völgy túloldalán már látszik a következő kanyar"},
+  {"sz": 4, "nev": "Barbeque", "jelleg": "szűkülő, több mint 90 fokos balos, fékezés ívben", "latvany": "füstölgő grillteraszok a domb tetején"},
+  {"sz": 5, "nev": "Sunset", "jelleg": "gyors, hosszú jobbos, nagy oldalerővel", "latvany": "délutáni nap pontosan szemből, szalmaszínű rézsű"},
+  {"sz": 6, "nev": "Clubhouse", "jelleg": "derékszögű balos, erős fékezés", "latvany": "klubterasz és árnyas fák, közeli nézők"},
+  {"sz": 7, "nev": "Esszé első fele", "jelleg": "balos, lejtőn, folyamatos ritmus", "latvany": "egymás alatt lépcsőző rázókövek"},
+  {"sz": 8, "nev": "Esszé második fele", "jelleg": "jobbos, lejt, fékezéssel végződik", "latvany": "kilátás a pálya alsó része felé"},
+  {"sz": 9, "nev": "Leeukop belépő", "jelleg": "lassú balos, fékezés lejtőn", "latvany": "gyűrött belső gyep, kavics- és aszfaltkifutó"},
+  {"sz": 10, "nev": "Leeukop kijárat", "jelleg": "balos folytatás, közel 180 fok összesen, a pálya legszűkebbje", "latvany": "a kijáratnál eltűnik az út a perem mögött"},
+  {"sz": 11, "nev": "Mineshaft", "jelleg": "balos törés, teljes gáz, meredek zuhanás", "latvany": "az út liftaknaszerűen esik, alul az aszfaltteknő"},
+  {"sz": 12, "nev": "Crocodiles", "jelleg": "gyors balos a völgy alján, összenyomódással", "latvany": "kiszélesített medence, nézőteraszok peremén emberekkel"},
+  {"sz": 13, "nev": "Cheetah", "jelleg": "hosszú, gyors jobbos emelkedőn, bátorságpróba", "latvany": "kék ég a peremen, a túloldalon vörös rézsű"},
+  {"sz": 14, "nev": "Dombtetői balos hajlat", "jelleg": "enyhe balos, gyorsulva", "latvany": "kilátás a boxépületre és a városra"},
+  {"sz": 15, "nev": "Ingwe", "jelleg": "közepes jobbos, a záró kanyar előkészítése", "latvany": "szemben a rajtlelátó oldala"},
+  {"sz": 16, "nev": "Záró kanyar", "jelleg": "lassú balos, a célegyenesre fordít", "latvany": "boxbejárat balra, üveges boxépület"}
+ ],
+ "latvanypillanatok": [
+  {"hol": "T1–T2", "mit": "Alacsony nap felé induló mezőny a lejtőn, mögötte az üveges boxépület."},
+  {"hol": "T5", "mit": "Ellenfényes hosszú jobbos, izzó fűszálakkal és porral."},
+  {"hol": "T10–T11", "mit": "Belső nézetből eltűnő út, majd zuhanás a völgybe."},
+  {"hol": "T12", "mit": "Teraszról nézett kör: az autók a teknő alján összenyomódva gyorsulnak fel."},
+  {"hol": "T13", "mit": "Vörös rézsű előtt oldalazó autó narancs porzászlóval."},
+  {"hol": "T16 viharban", "mit": "Villám a boxépület mögött, első nagy esőcseppek az aszfalton."},
+  {"hol": "Bekötőút októberben", "mit": "Lila jacarandaszirmok kavarognak az átgördülő autószállítók mögött."}
+ ],
+ "tetelek": [
+  {"azonosito": "H18-001", "kat": "Pálya és útfelület", "nev": "Sima, sötét felújított aszfalt", "reszlet": "Egyenletes, finom szemű burkolat kevés javítással, a versenyvonalon barnás gumi- és porréteggel.", "hol": "teljes kör", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-002", "kat": "Pálya és útfelület", "nev": "Vörös porral szórt külső ív", "reszlet": "Szélnek hordott rozsdaszínű finom por a rázókövek mögött; elhaladó autó narancs felhőt húz belőle.", "hol": "T2, T5, T13 külső oldal", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-003", "kat": "Pálya és útfelület", "nev": "Aknaszerű lejtő", "reszlet": "Rövid, meredek, balra törő zuhanás, a peremen eltűnő úttal és az alján csiszolt aljnyomokkal.", "hol": "T11", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-004", "kat": "Pálya és útfelület", "nev": "Kiszélesített völgyteknő", "reszlet": "A lejtő alján medenceszerűen kitágított, enyhén döntött aszfalt, amely több ívet enged.", "hol": "T12", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-005", "kat": "Pálya és útfelület", "nev": "Fák közt maradt régi nyomvonal", "reszlet": "Töredezett, füves csík a hajdani hatvanas-hetvenes évekbeli gyors körből, részben úttá és telephellyé alakítva.", "hol": "a mai pályától keletre", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H18-006", "kat": "Pálya és útfelület", "nev": "Külön kezelési gyakorlópálya", "reszlet": "1,1 kilométeres, keskeny kör, alsó szakasza öntözött, tükröződő, permetezőfejekkel a szélén.", "hol": "T3–T8 belső területe", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-007", "kat": "Pálya és útfelület", "nev": "Esővíz-elvezető rácsok", "reszlet": "Hosszú, fekete fémrácsok és betonvályúk a mélypontokon, vörös iszappal az oldalukon.", "hol": "T9 és T12", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-008", "kat": "Pályaszegély és berendezés", "nev": "Kétsoros piros-fehér rázókő", "reszlet": "Alacsony, hosszú betonblokk kékkel festett hátsó sávval, vörös porral a mélyedésekben.", "hol": "minden kanyar, legszebb T7–T8", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-009", "kat": "Pályaszegély és berendezés", "nev": "Vöröses kavicságy", "reszlet": "Barna-bézs kavics közé keveredő rozsdaszínű föld, éles barázdákkal.", "hol": "T5, T9–T10", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-010", "kat": "Pályaszegély és berendezés", "nev": "Széles aszfaltkifutó festett peremmel", "reszlet": "Sötétszürke felület fehér határvonallal, mögötte száraz fűsáv.", "hol": "T2 külső oldal", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-011", "kat": "Pályaszegély és berendezés", "nev": "Kötegelt gumifal vörös porral", "reszlet": "Szíjazott, fehér szalagos gumisor, amelynek felső pereme rozsdaszínűre poros.", "hol": "T4, T13", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-012", "kat": "Pályaszegély és berendezés", "nev": "Magas nézővédő kerítés", "reszlet": "Új, sűrű szövésű háló acéloszlopokon, lábazatánál kaszált fű; a biztonsági fejlesztés várható eleme.", "hol": "főlelátó, T12", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-013", "kat": "Box és műhely", "nev": "Üveges boxépület és konferenciaközpont", "reszlet": "Hosszú, modern, több szintes épület nagy üvegfelülettel, zárt lépcsőházakkal, alul széles garázsokkal.", "hol": "rajt–cél egyenes", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-014", "kat": "Box és műhely", "nev": "Versenyirányítás a rajtvonal fölött", "reszlet": "Első emeleti üvegfalú helyiség monitorfallal, pontosan a célvonal felett.", "hol": "rajt–cél", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-015", "kat": "Box és műhely", "nev": "Földszinti bemutatóterem", "reszlet": "Kétszintes belmagasságú, világos terem, amelynek hátsó kapuja közvetlenül a boxutcára nyílik.", "hol": "boxépület közepe", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-016", "kat": "Box és műhely", "nev": "Tágas csapatpark árnyékvitorlákkal", "reszlet": "Világosszürke aszfalt, fehér feszített ponyvák, sorba állított hűtőládák és teherautók.", "hol": "boxépület mögött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-017", "kat": "Nézőtér és tömeg", "nev": "Kilátóteraszok a box két végén", "reszlet": "Emelt fa- és betonfedélzetek üvegkorláttal, ahonnan a pálya korábban rejtett szakaszai is látszanak.", "hol": "rajt–cél két vége", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-018", "kat": "Nézőtér és tömeg", "nev": "Főlelátó a rajtegyenesen", "reszlet": "Hosszú, lejtős lelátó világos tetővel, piros és szürke ülésblokkokkal; árnyéka délután a pályára nyúlik.", "hol": "rajt–cél, külső oldal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-019", "kat": "Nézőtér és tömeg", "nev": "Füves teraszok a teknő körül", "reszlet": "Kikuyu-gyeppel borított, széles lépcsők napernyőkkel, hűtőtáskákkal és ernyős akáciával.", "hol": "T11–T13", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-020", "kat": "Nézőtér és tömeg", "nev": "Klubház terasza", "reszlet": "Fedett, faoszlopos terasz pultokkal, ventilátorral, ahonnan a derékszögű balos fékezése közelről látszik.", "hol": "T6", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-021", "kat": "Nézőtér és tömeg", "nev": "Grillező családok dombja", "reszlet": "Fatüzes parazsak, összecsukható székek, kötényes férfiak és kerti hangszórók a kanyar fölött.", "hol": "T4", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-022", "kat": "Karakter", "nev": "Táncoló, dudáló szurkolócsoport", "reszlet": "Színes, sisakszerűre alakított munkavédelmi kobakok, hosszú műanyag tülkök és zászlóköpenyek.", "hol": "főlelátó és T12", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-023", "kat": "Karakter", "nev": "Biztonsági őr széles karimájú kalapban", "reszlet": "Khaki egyenruhás őr sípot és rádiót visel, vörös porral a bakancsán.", "hol": "bejárati kapuk", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-024", "kat": "Karakter", "nev": "Csemegeárus vödörrel", "reszlet": "Szárított húscsíkot és fagyasztott italrudat kínáló árus fényes kék mellényben.", "hol": "füves teraszok", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-025", "kat": "Karakter", "nev": "Fiatal szerelőtanoncok", "reszlet": "Egyforma overallos helyi csoport, akik kötött sapkában, nevetve tolják a versenyautót.", "hol": "boxutca", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-026", "kat": "Épület és építmény", "nev": "Vendégház és étterem a pályánál", "reszlet": "Alacsony, lapos tetős vendégtér nagy eresszel, fa napvédőkkel és hengeres kerti lámpákkal.", "hol": "T1 külső oldalánál", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-027", "kat": "Épület és építmény", "nev": "Téglavörös villanegyed", "reszlet": "Cserepes tetejű, falakkal körbevett házak elektromos kerítéssel, úszómedencék kék foltjaival.", "hol": "nyugati oldal, T5–T9 mögött", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H18-028", "kat": "Épület és építmény", "nev": "Üveg irodaházak sora", "reszlet": "Kék és szürke üveghomlokzatú, négy-hatszintes irodák parkolóházakkal.", "hol": "kelet, T13–T16 mögött", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H18-029", "kat": "Épület és építmény", "nev": "Mészkő tornyú, várszerű épület", "reszlet": "Csipkézett bástyájú, homokszínű díszkastély a környékbeli dombon, zászlóval.", "hol": "a pálya tágabb környezete", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H18-030", "kat": "Épület és építmény", "nev": "Távvezeték-oszlopok", "reszlet": "Horganyzott rácsoszlopok sora a felföldi fű fölött, enyhén belógó vezetékekkel.", "hol": "délkelet", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H18-031", "kat": "Épület és építmény", "nev": "Mecset kupolái és minaretjei", "reszlet": "Nagy, világos kőből épült, oszmán stílusú imaház négy karcsú minarettel az autópálya mentén.", "hol": "keletre, több kilométerre", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H18-032", "kat": "Épület és építmény", "nev": "Városi látóhatár", "reszlet": "Apró hengeres lakótorony és karcsú távközlési tornyok sziluettje a párás déli horizonton.", "hol": "dél, T5-ről és T14-ről", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H18-033", "kat": "Látványosság", "nev": "Leopárdszobor a kanyarnál (javaslat)", "reszlet": "Életnagyságú, sötét bronzhatású leopárd vöröses sziklán; a záró szakasz egyik névadójára utaló, javasolt díszelem.", "hol": "T15 belső zöldterülete", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-034", "kat": "Látványosság", "nev": "Pilóták emlékfala (javaslat)", "reszlet": "Alacsony, vörös téglás fal fémlapokkal és egyszerű pályarajzzal, előtte őshonos aloék.", "hol": "főbejárat", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-035", "kat": "Látványosság", "nev": "Régi földdombos nézőtér emléke", "reszlet": "Megőrzött füves töltés eredeti lépcsőnyomokkal, archív fekete-fehér képtáblával.", "hol": "T1–T2 külső oldal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-036", "kat": "Növényzet", "nev": "Szalmaszínű felföldi fű", "reszlet": "Térdig érő, szélben hullámzó sárga szálak vöröses magfejjel; esős évszakban zöldre vált.", "hol": "T5–T13 rézsűk", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-037", "kat": "Növényzet", "nev": "Kék eukaliptuszok fasora", "reszlet": "Magas, foszló kérgű, ezüstös törzsek és keskeny, lengő levelek; hosszú árnyékokat vetnek.", "hol": "T4–T7 mögött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-038", "kat": "Növényzet", "nev": "Jacarandák lila virágban", "reszlet": "Októberi lombtalan, élénklila korona, alatta lila sziromszőnyeg a parkolóban.", "hol": "főbejárat és bekötőút", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-039", "kat": "Növényzet", "nev": "Aloék és tövises akáciák", "reszlet": "Narancs virágfáklyájú aloék kövek között, mellettük lapos koronájú tüskés fák.", "hol": "T10–T12 rézsű", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-040", "kat": "Növényzet", "nev": "Hadidák a gyepen", "reszlet": "Szürkésbarna, irizáló íbiszek párban lépkednek a füvön; rikoltásuk reggel végigszáll a pályán.", "hol": "T8–T10 belső gyep", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-041", "kat": "Növényzet", "nev": "Bóbitás gyöngytyúkok", "reszlet": "Fehérpettyes, kék fejű csapat szalad a kerítés mentén, háttéranimációként.", "hol": "T3 külső fűsáv", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-042", "kat": "Növényzet", "nev": "Szövőmadárfészkek", "reszlet": "Fűből szőtt, lelógó gömbök az akáciaágakon, körülöttük élénksárga madarakkal.", "hol": "gyakorlópálya tava", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-043", "kat": "Terep és víz", "nev": "Vörös földrézsűk", "reszlet": "Frissen bevágott, függőleges barázdákba mosott rozsdaszínű partfal, tetején sárga fűszegéllyel.", "hol": "T11–T13", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-044", "kat": "Terep és víz", "nev": "Kis patakvölgy és tározó", "reszlet": "Nádas tó halvány vízzel, kis betongáttal, a pálya lefolyó vizeit fogja fel.", "hol": "T9–T12 belső oldal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-045", "kat": "Terep és víz", "nev": "Lovas birtokok karámjai", "reszlet": "Fehér léckerítések, homokos lovaglóterek és takarós lovak a szomszéd telkeken.", "hol": "nyugati oldal", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H18-046", "kat": "Autó", "nev": "Hosszútávú túraautó helyi mezőnyben", "reszlet": "Széles túraautók és kis hazai kupakocsik vegyesen, vörös poros küszöbökkel.", "hol": "teljes kör, kilencórás változat", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-047", "kat": "Autó", "nev": "Történelmi, szivar alakú versenyautó", "reszlet": "Szárny nélküli, keskeny, hatvanas évekbeli együléses bemutató körön, csillogó kipufogócsövekkel.", "hol": "rajt–cél, bemutató", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-048", "kat": "Forgalom és egyéb jármű", "nev": "Fehér kisbuszos taxik", "reszlet": "Zsúfolt, tizenöt személyes fehér kisbuszok, oldalukon vékony színes csíkkal, dudálva sorakoznak.", "hol": "bekötőút", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H18-049", "kat": "Forgalom és egyéb jármű", "nev": "Nyitott platójú szervizjármű", "reszlet": "Homokszínű kisteher seprűkkel és vízpumpával, a záporok után vörös iszapot takarít.", "hol": "T9, T12", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H18-050", "kat": "Kis tárgy", "nev": "Műanyag tülök és hűtőtáska", "reszlet": "Élénk színű, méteres tülök kék hűtőláda mellett, piros porral a tetején.", "hol": "füves teraszok", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-051", "kat": "Kis tárgy", "nev": "Szénágy és rácsos sütő", "reszlet": "Félbevágott hordó láncos ráccsal, fekete kolbászcsigával és sercegő zsírcseppekkel.", "hol": "T4 domb", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-052", "kat": "Égbolt és időjárás", "nev": "Délutáni zivatarüllő", "reszlet": "Hatalmas, fehér tetejű, sötétkék alapú felhő villámokkal, amely negyedóra alatt beborítja a pályát.", "hol": "délnyugat felől, teljes ég", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "H18-053", "kat": "Égbolt és időjárás", "nev": "Narancs felföldi naplemente", "reszlet": "Porral telt levegőben nagy, vörös napkorong, rózsaszín és lila sávokkal.", "hol": "T5 felé, nyugat", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "H18-054", "kat": "Fény", "nev": "Aranyfény a száraz fűben", "reszlet": "Alacsony, meleg ellenfény, amely minden fűszálat és porszemcsét kirajzol a kanyar mögött.", "hol": "T5–T8", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-055", "kat": "Effekt", "nev": "Jégesőtől fehér kifutó", "reszlet": "Hirtelen jégszemek pattognak az aszfalton és a füvön, percek alatt fehér réteget adva, majd gőzölögve olvadnak.", "hol": "teljes pálya, viharváltozat", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H18-056", "kat": "Effekt", "nev": "Narancs porhúzó kerék", "reszlet": "A külső ívre kicsúszó autó mögött hosszú, visszavilágított porzászló marad.", "hol": "T13", "sav": "közeli", "allapot": "nincs"}
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "id": "N08",
+ "csoport": "naptar-2027",
+ "nev_valodi": "Circuit de Monaco",
+ "nev_munka": "Hercegségi kikötői utcai pálya",
+ "orszag": "Monaco",
+ "hely": "Monte-Carlo és La Condamine, a Port Hercule kikötő körül",
+ "adatok": {
+  "hossz_m": 3337,
+  "kanyarok": 19,
+  "irany": "óramutató szerint",
+  "szintkulonbseg_m": 42,
+  "szelesseg_m": [
+   9,
+   12
+  ],
+  "tipus": "utcai",
+  "felulet": "közúti aszfalt, foltonként újraterítve, felfestett sávokkal, zebrákkal és aknafedelekkel",
+  "leghosszabb_egyenes_m": 670
+ },
+ "karakter": "A világ legszűkebb és leglassabb nagydíjpályája: a fal végig karnyújtásnyira van, a kormány soha nem áll egyenesben. Egyetlen körben emelkedik a kikötőből a kaszinó terére, zuhan le a hajtűkanyaron át a tengerhez, és robban ki az alagútból a jachtok közé. Hibázni nem lehet, mert kifutó alig van.",
+ "kornyezet": {
+  "taj": "Tengeröbölre néző, meredek mészkő hegyoldal, amelyre teraszosan épültek a lakótornyok",
+  "eghajlat": "mediterrán, június elején 20–26 °C, párás tengeri levegő, ritka, de heves zápor",
+  "novenyzet": [
+   "kanári datolyapálma",
+   "mandulafenyő",
+   "aleppói fenyő",
+   "murvafürt",
+   "leander",
+   "olajfa",
+   "agavé",
+   "ciprus"
+  ],
+  "talaj": "világos mészkő szikla, támfalak, alig látható természetes föld",
+  "hatter": [
+   "északnyugat: a Tête de Chien 550 m körüli sziklahomloka",
+   "délnyugat: a Szikla az óvárossal és a palotával",
+   "kelet és dél: nyílt Földközi-tenger",
+   "északkelet: Roquebrune és a Cap Martin foka"
+  ],
+  "napszak_alap": "kora délután, magas nap, éles árnyék a házak között",
+  "valtozatok": [
+   "időmérő késő délutáni aranyfényben",
+   "zápor utáni vizes pálya, száraz alagúttal",
+   "éjszakai változat kivilágított jachtokkal és tornyokkal",
+   "reggeli tengeri pára, üres lelátókkal"
+  ]
+ },
+ "szinek": {
+  "rabokovek": [
+   "#D3202B",
+   "#F4F4F0"
+  ],
+  "kifutok": [
+   "#3A3C40",
+   "#B9282E",
+   "#E9E9E4",
+   "#2E5FA3"
+  ],
+  "falak": [
+   "#A9ADB0",
+   "#D8D8D4",
+   "#C8202C",
+   "#7E8387"
+  ],
+  "szekek": [
+   "#2F5C9E",
+   "#DADCDD",
+   "#B8232F"
+  ],
+  "hangsuly": [
+   "#C9A35B",
+   "#E9D9BC",
+   "#1F7FA8",
+   "#C2387A"
+  ]
+ },
+ "forrasok": [
+  "https://f1chronicle.com/circuit-de-monaco-technical-guide/",
+  "https://www.formula1.com/en/latest/features/2016/10/highs-and-lows---which-f1-track-has-the-most-elevation-changes-.html",
+  "https://en.wikipedia.org/wiki/Circuit_de_Monaco",
+  "https://porsche.com/stories/mobility/7-of-the-greatest-race-track-corners",
+  "https://www.motor.es/formula-1/monaco-f1-moderna-obras-2027-2026117279.html",
+  "https://www.gpblog.com/en/news/monaco-shuts-the-door-on-leclercs-track-idea-ahead-of-its-first-f1-sprint",
+  "https://es.motorsport.com/f1/news/monaco-agarre-escapatori-chicane/4393906/",
+  "https://www.senategrandprix.com/Grandstand-Guide"
+ ],
+ "bizonytalan": [
+  "Csak keresési kivonatok alapján dolgoztam, videót vagy képet nem néztem meg; a részletek nagyobb része általános ismeretből való.",
+  "A lelátók betűjele és pontos helye forrásonként eltér, a K és a T jelű tribün helyét az ACM térképén ellenőrizni kell.",
+  "A lelátószékek színe, a kifutófestés pontos mintája és a 2027-es változása nem igazolt.",
+  "A 2027-re készülő, kb. 2500 m²-es boxkörnyéki bővítés végleges külseje nem ismert.",
+  "A pályaszélesség és a leghosszabb teljes gázas szakasz közelítő érték.",
+  "A kanyarszámot források 14, 18 és 19 között adják meg; itt a hivatalos F1-számozás (19) szerepel."
+ ],
+ "kanyarok": [
+  {"sz": 1, "nev": "Sainte Dévote", "jelleg": "jobbos, kb. 90 fok, 3. fokozat; enyhén emelkedő kijárat, kemény fékezés", "latvany": "kis kápolna a viadukt ívei alatt, jobbra szűk kifutó, szemben a felfelé induló utca"},
+  {"sz": 2, "nev": "Beau Rivage", "jelleg": "teljes gázas, enyhén jobbra-balra ívelő emelkedő, bukkanóval", "latvany": "szalagkorlát-folyosó, erkélyekről lehajló nézők, felette tornyok"},
+  {"sz": 3, "nev": "Massenet", "jelleg": "hosszú, vak balos a domb tetején, 4–5. fokozat, kifelé húz", "latvany": "a fal eltakarja a csúcspontot, aztán feltárul a kaszinó előtti tér"},
+  {"sz": 4, "nev": "Kaszinó tér", "jelleg": "gyors jobbos lejtőre fordulva, külső fal nagyon közel", "latvany": "pálmák, díszkert, a kaszinó két tornya és a nagy szálló homlokzata"},
+  {"sz": 5, "nev": "Felső Mirabeau", "jelleg": "lassú jobbos lejtős féktávval, előtte bukkanó, amelyet balra kerülnek ki", "latvany": "zöld kerti fal, lefelé eső út, mögötte a tenger csíkja"},
+  {"sz": 6, "nev": "Nagyszállói hajtű", "jelleg": "balos visszafordító, kb. 45–50 km/h, a pálya leglassabb pontja, erős lejtés", "latvany": "az ív külső oldalán pálmák és szállóhomlokzat, piros-fehér belső rázókő"},
+  {"sz": 7, "nev": "Alsó Mirabeau", "jelleg": "rövid jobbos lejtőn, teljes kormányfordítás", "latvany": "támfal, balra lent a tengerparti út"},
+  {"sz": 8, "nev": "Portier", "jelleg": "jobbos a partra érve, fontos kigyorsítás", "latvany": "betonfal, mögötte a feltöltött új tengeri városnegyed fái és házai"},
+  {"sz": 9, "nev": "Alagúti ív", "jelleg": "teljes gázas, hosszú jobbos az alagútban, kb. 260 km/h fölött", "latvany": "sárga-fehér lámpasor, oszlopok közt villogó tenger, a végén vakító fény"},
+  {"sz": 10, "nev": "Új sikán bejárata", "jelleg": "balos a pálya legkeményebb féktávja után, lejtős és hepehupás", "latvany": "a teljes kikötő kinyílik balra, előtte festett kifutó és műanyag oszlopok"},
+  {"sz": 11, "nev": "Új sikán kijárata", "jelleg": "jobbos visszatérés a rakpartra, magas rázókő", "latvany": "jachtok orra egészen a korlátnál"},
+  {"sz": 12, "nev": "Dohányboltos kanyar", "jelleg": "gyors balos, 5. fokozat körül, a korlát súrolásával", "latvany": "lelátó emelkedik a külső oldalon, balra a víz"},
+  {"sz": 13, "nev": "Uszodasikán, belépő balos", "jelleg": "nagyon gyors balos irányváltás bejárata", "latvany": "az uszoda melletti lelátók falként zárják a látványt"},
+  {"sz": 14, "nev": "Uszodasikán, első kijárat", "jelleg": "gyors jobbos, a belső korlát ütésig közel", "latvany": "alacsony korlát fölött a medence kék vize"},
+  {"sz": 15, "nev": "Uszodasikán, lassú belépő", "jelleg": "lassabb jobbos, magas belső rázókővel", "latvany": "narancs elválasztó elemek és meredek lelátó"},
+  {"sz": 16, "nev": "Uszodasikán, kilépő", "jelleg": "balos kijárat a külső fal felé", "latvany": "rövid egyenes, szemben a kikötő déli épületei"},
+  {"sz": 17, "nev": "Rascasse előtti balos", "jelleg": "enyhe balos fékezés közben", "latvany": "a sárgás kikötői vendéglő tömbje egyre nagyobb"},
+  {"sz": 18, "nev": "Rascasse", "jelleg": "szűk jobbos hajtű, 2. fokozat, a boxbejárat jobbról nyílik", "latvany": "terasz tele emberrel, fölötte a palotaszikla"},
+  {"sz": 19, "nev": "Anthony Noghès", "jelleg": "jobbos, szűkülő kijárat a célegyenesre, enyhe bukkanó", "latvany": "fák alatti célegyenes, balra tribünök, jobbra bokszfal"}
+ ],
+ "latvanypillanatok": [
+  {"hol": "1. kanyar, rajt", "mit": "Húsz autó tölcsérként szorul be a kápolna előtti jobbosba, fentről a viadukt nézőivel"},
+  {"hol": "Massenet kijárata", "mit": "A sötét emelkedőről hirtelen kinyílik a napfényes kaszinótér"},
+  {"hol": "Hajtűkanyar felülről", "mit": "Négy-öt autó egyszerre fér el a visszafordítóban, a tenger a háttérben"},
+  {"hol": "Alagút vége", "mit": "Vakító fehér kapuból tör elő a kocsi a jachtokkal teli öböl elé"},
+  {"hol": "Uszodasikán", "mit": "Kerékmagasságú kamera a belső korlátnál, centikre elhúzó abroncsokkal"},
+  {"hol": "Rascasse", "mit": "A palotaszikla alatt fordul az autó, a terasz közönsége szinte megérinti"},
+  {"hol": "Tengerről visszanézve", "mit": "Jachtfedélzet előtérben, mögötte teraszos város és hegy"}
+ ],
+ "tetelek": [
+  {"azonosito": "N08-001", "kat": "Pálya és útfelület", "nev": "Felfestett közúti sávok", "reszlet": "A mindennapi forgalom fehér záróvonalai, nyilai és zebrái áttetszenek a versenyfestés alatt; matt feketével lefedett foltjaik esőben csúsznak és tükröznek.", "hol": "az egész körön, legsűrűbben a célegyenesen", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-002", "kat": "Pálya és útfelület", "nev": "Körív alakú célegyenes", "reszlet": "A rajtrács nem egyenes, hanem végig enyhén jobbra ívelő út. A rajtkockák ezért lépcsősen elfordulnak egymáshoz képest.", "hol": "célegyenes, 19. és 1. kanyar között", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-003", "kat": "Pálya és útfelület", "nev": "Lehegesztett aknafedelek", "reszlet": "Kerek és szögletes öntöttvas fedelek, peremükön friss hegesztési varrattal és bitumengyűrűvel, kb. minden 20–40 méteren.", "hol": "végig a városi úton", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-004", "kat": "Pálya és útfelület", "nev": "Bukkanó a Mirabeau előtt", "reszlet": "Lapos, hosszúkás aszfaltpúp, amelyen a padló szikrázik. A versenyvonal láthatóan balra kerüli ki, sötétebb guminyommal.", "hol": "a 4. és 5. kanyar közötti lejtő", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-005", "kat": "Pálya és útfelület", "nev": "Rücskös sikánkifutó", "reszlet": "Fékező hatású, durva felületű aszfaltmező, egyenes továbbmenő sávval és belső terelőívvel. Sok párhuzamos guminyom fut rajta.", "hol": "10. kanyar, egyenesen tovább", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-006", "kat": "Pálya és útfelület", "nev": "Eltérő aszfaltfoltok", "reszlet": "Kétféle szürke árnyalatú, téglalap alakú újraterített mezők, éles hosszanti illesztéssel. Minden évben más utcaszakasz friss.", "hol": "Beau Rivage emelkedő és kikötői rakpart", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-007", "kat": "Pályaszegély és berendezés", "nev": "Háromsoros szalagkorlát", "reszlet": "Horganyzott acél, három vagy négy sor egymás fölött, sűrű oszlopokkal; a kiálló részeken matt gumicsíkok és kerékfestéknyomok látszanak.", "hol": "végig mindkét oldalon, 0–2 m-re a pályától", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-008", "kat": "Pályaszegély és berendezés", "nev": "Alacsony rázókő piros-fehér", "reszlet": "Lapos, városi csavarozott rázókő, kb. 3–5 cm magas, erősen kopott festéssel. A hajtűben alig emelkedik ki az útból.", "hol": "1., 5., 6., 7. és 8. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-009", "kat": "Pályaszegély és berendezés", "nev": "Magas uszodai rázókő", "reszlet": "Sárga peremű, erősen kiemelkedő belső rázókő, amely megdobja az autót. Ív alakú, csavarozott acél- és műanyag elemekből áll.", "hol": "13–16. kanyar belső íve", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-010", "kat": "Pályaszegély és berendezés", "nev": "Energiaelnyelő faltömbök", "reszlet": "Szürke és piros, heveder mögé zárt műanyag tömbök több rétegben. Az ütközések helyén kék csavarhely és kaparásnyom marad.", "hol": "1., 10. és 12. kanyar külső fala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-011", "kat": "Pályaszegély és berendezés", "nev": "Sikán műanyag oszlopai", "reszlet": "Rugalmas, rövid, élénk színű terelőoszlopok sora, amely a levágást bünteti. Ütközéskor kihajlik vagy elrepül.", "hol": "10–11. kanyar közötti sziget", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-012", "kat": "Pályaszegély és berendezés", "nev": "Mozgatható korlátkapuk", "reszlet": "A nyitott korlátnyílások mögött fehér overallos pályabírók állnak, mellettük tűzoltó készülék és söprű. Az elemek görgős lábon tolhatók.", "hol": "minden kereszteződésnél, kb. 100 méterenként", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-013", "kat": "Pályaszegély és berendezés", "nev": "Sárga városi daruk", "reszlet": "Az emelődaruk a korlát mögött, a házak közé beékelve várnak, hosszú gémmel a pálya fölött; percek alatt kiemelik az autót.", "hol": "1., 5., 8., 10. és 16. kanyar külső oldalán", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-014", "kat": "Látványosság", "nev": "Kis kápolna a viadukt alatt", "reszlet": "Halványsárga-fehér homlokzatú, apró templom rózsaablakkal és kis haranggal, a sziklafal és az útívek közé szorítva.", "hol": "1. kanyar bal külső oldala, kb. 30 m", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-015", "kat": "Épület és építmény", "nev": "Kőíves útviadukt", "reszlet": "Magas, világos kőíveken futó közút a szurdok szája fölött, növényekkel benőtt pillérekkel. Rajta lakók és nézők könyökölnek.", "hol": "a kápolna mögött, 1. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-016", "kat": "Látványosság", "nev": "Kaszinó épülete", "reszlet": "Krémszínű, díszes, tizenkilencedik századi palota két kis tornyocskával, zöldes réztetőkkel, órával és üveg előtetővel.", "hol": "4. kanyar bal oldala, kb. 50 m", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-017", "kat": "Látványosság", "nev": "Tükörszobor a téren", "reszlet": "Nagy, homorú, polírozott fémkorong a tér közepén, amely fejjel lefelé mutatja a kaszinót és az elsuhanó autókat.", "hol": "Kaszinó tér középső kertje", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-018", "kat": "Épület és építmény", "nev": "Fehér nagyszálló kupolával", "reszlet": "Szecessziós, sokszobros, krémfehér homlokzat, hatalmas bejárati üvegernyővel és kerek saroktoronnyal. Erkélyein asztalok és nézők.", "hol": "4. kanyar jobb oldala, kb. 25 m", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-019", "kat": "Épület és építmény", "nev": "Kerek teraszú kávéház", "reszlet": "Lapos, fényűző sarokkávéház ívelt terasszal; versenyhétvégén a napernyők helyét korlát és álló nézők veszik át.", "hol": "4. kanyar belső-bal oldal", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-020", "kat": "Növényzet", "nev": "Kaszinókert virágágyai", "reszlet": "Nyírt gyep, évszakos piros-fehér virágágyak, magas pálmák, közöttük szökőkutak. A kert lépcsősen emelkedik a hegy felé.", "hol": "Kaszinó tér fölött, kb. 60–150 m", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-021", "kat": "Épület és építmény", "nev": "Hajtű fölötti szállóhíd", "reszlet": "Beton szállótömb íves teraszsorokkal, amely részben az út fölé és a tenger fölé nyúlik; alatta fut tovább a pálya.", "hol": "6–9. kanyar, külső oldal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-022", "kat": "Növényzet", "nev": "Hajtű pálmái és virágágya", "reszlet": "Alacsony, színes virágágy az ív belső szigetén, mögötte pálmacsoport és zöld sövény. A legtöbbet fényképezett háttér.", "hol": "6. kanyar belső íve", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-023", "kat": "Épület és építmény", "nev": "Alagút oszlopsora", "reszlet": "Belül jobbra tömör fal, tenger felé négyszögletes betonoszlopok sora, amelyek között szaggatottan villan be a víz. Hossza nagyságrendileg 600 m.", "hol": "8. és 10. kanyar között", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-024", "kat": "Fény", "nev": "Alagút lámpasorai", "reszlet": "Sűrű, folytonos fehér mennyezeti fény, hosszú csíkokban csillog a karosszérián. A kijáratnál a szemhez hasonló, lassú fényerő-alkalmazkodás kell.", "hol": "9. kanyar mennyezete", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-025", "kat": "Effekt", "nev": "Alagúti hang és kipufogóvisszhang", "reszlet": "A motorhang a zárt szelvényben megsokszorozódik, a padlóról porfüggöny és szikrakéve száll fel. Esőben a bejáratnál vízfüggöny szakad meg.", "hol": "9. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-026", "kat": "Épület és építmény", "nev": "Tengerre épített új városnegyed", "reszlet": "Világos, hullámos teraszú alacsony lakóházak és villák, fenyőkkel beültetett domb és sétány a feltöltött öbölben, 2024 végén nyílt.", "hol": "8. kanyar külső oldala, a fal mögött", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N08-027", "kat": "Épület és építmény", "nev": "Üveg kongresszusi központ", "reszlet": "Alacsony, zöldes üvegtetős, tagolt kiállítóépület a part mentén, lapos csiszolt formákkal.", "hol": "8. kanyartól északkeletre, kb. 300 m", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N08-028", "kat": "Terep és víz", "nev": "Port Hercule vize", "reszlet": "Mélykék, a rakpartnál zöldes víz apró hullámokkal; olajos csillogás, kötelek és úszó bóják tükröződnek rajta.", "hol": "10–18. kanyar bal oldala, kb. 5–20 m", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-029", "kat": "Forgalom és egyéb jármű", "nev": "Fallal szemben kikötött óriásjachtok", "reszlet": "30–80 méteres fehér hajók farral a rakpart felé, háromszintes fedélzettel, tele napernyővel és vendéggel. Enyhén ringanak.", "hol": "10–12. kanyar között bal oldalt, 5–15 m", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-030", "kat": "Forgalom és egyéb jármű", "nev": "Horgonyzó tengerjárók", "reszlet": "Az öblön kívül egy-két nagy fehér hajó és tucatnyi vitorlás áll, kikötői motorcsónakok járnak közöttük.", "hol": "dél és kelet felé, 0,8–2 km", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N08-031", "kat": "Forgalom és egyéb jármű", "nev": "Kis fa halászcsónakok", "reszlet": "Kék, piros és sárga csíkos hagyományos orrú csónakok szoros sorban, ponyvával letakarva, a nagyjachtok ellenpontjaként.", "hol": "a Rascasse mögötti belső kikötősarok", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-032", "kat": "Terep és víz", "nev": "Rakpart kövei", "reszlet": "Világosszürke faragott kőperem vaskarikákkal, rozsdacsíkokkal és hajóütköző gumikkal, közvetlenül a korlát mögött.", "hol": "11–12. kanyar bal oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-033", "kat": "Nézőtér és tömeg", "nev": "Dohányboltos lelátó", "reszlet": "Hosszú, ideiglenes, meredek csővázas tribün, amely a kikötőre és a gyors balosra néz. Kék-fehér műanyag székek, takart hátfal.", "hol": "12. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-034", "kat": "Nézőtér és tömeg", "nev": "Uszodai ikerlelátók", "reszlet": "Mindkét oldalon álló, egészen a korlátig érő lelátópár, köztük csatornaszerűen fut a pálya. Alsó soraik a kerekek magasságában vannak.", "hol": "13–16. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-035", "kat": "Nézőtér és tömeg", "nev": "Kaszinó téri lelátó", "reszlet": "Közepes, ideiglenes tribün a virágágyak helyén, fehér szoknyatakarással; a nézők mögött a kávéház homlokzata áll.", "hol": "4. kanyar belső oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-036", "kat": "Nézőtér és tömeg", "nev": "Célegyenes tribünjei", "reszlet": "Alacsony, hosszú lelátók a lakóházak földszintje és a platánsor előtt, hátuk mögött közvetlenül a boltsor.", "hol": "célegyenes bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-037", "kat": "Nézőtér és tömeg", "nev": "Szikla domboldali állóhely", "reszlet": "Meredek, fás ösvényeken és teraszokon szétszórt nézők, összecsukható székek, kötélre akasztott zászlók; nincs rendezett sor.", "hol": "a Rocher északkeleti lejtője, a Rascasse fölött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-038", "kat": "Nézőtér és tömeg", "nev": "Erkélyről néző lakók", "reszlet": "A lakóházak minden emeletén kis asztaltársaságok, hálós korlátok, lelógó sima és nemzeti zászlók. Emeletenként eltérő bútorzat.", "hol": "Beau Rivage, célegyenes, hajtű", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-039", "kat": "Látványosság", "nev": "Szabadtéri nagymedence", "reszlet": "50 méteres türkiz medence kék csempével és ugrótoronnyal, a kikötő közepén, a verseny idejére részben lezárva.", "hol": "13–16. kanyar jobb belső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-040", "kat": "Épület és építmény", "nev": "Rascasse vendéglő", "reszlet": "Alacsony, lekerekített sarokház nagy ablakokkal és terasszal, közvetlenül a hajtű külsejénél; este színes fényekkel buli zajlik.", "hol": "18. kanyar külső oldala, kb. 10 m", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-041", "kat": "Box és műhely", "nev": "Keskeny boxutca", "reszlet": "Két forgalmi sáv szélességű, enyhén görbe boxutca, piros-fehér vonallal; a szerelőknek alig van helyük az autó körül.", "hol": "célegyenes jobb oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-042", "kat": "Box és műhely", "nev": "Rakparti boxépület", "reszlet": "Szintekre osztott, elemes, világos épület; fent a mérnökök ablakos fülkéi, lent a zsúfolt garázsok. Évente össze- és szétszerelik.", "hol": "célegyenes és uszoda között", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-043", "kat": "Box és műhely", "nev": "Úszó vendéglátóházak", "reszlet": "Többszintes, pontonokra épített vendégházak a víz fölött, napozóteraszokkal és kék árnyékponyvákkal.", "hol": "a kikötő déli rakpartja", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-044", "kat": "Box és műhely", "nev": "Paddockba vezető gyalogos híd", "reszlet": "Ideiglenes acélhíd lépcsőkkel, hálós oldallal; alatta futnak az autók, rajta torlódik a tömeg és a szerelő.", "hol": "18–19. kanyar és célegyenes", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-045", "kat": "Épület és építmény", "nev": "Hercegi díjátadó emelvény", "reszlet": "Nem magas pódium, hanem útszinti díszpáholy piros szőnyeggel, lépcsővel és fehér-piros drapériával.", "hol": "célegyenes bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-046", "kat": "Látványosság", "nev": "Hercegi palota a Sziklán", "reszlet": "Halványsárga, mészkő alapon álló, tornyos vár, oldalán erődfallal és piros-fehér lobogóval, kb. 60 m-rel a kikötő fölött.", "hol": "délnyugat, 18. kanyar fölött, kb. 400 m", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N08-047", "kat": "Terep és víz", "nev": "A Szikla meredek fala", "reszlet": "Függőleges, világos szürke-okker mészkő, függőkertekkel, pálmákkal, támfalakkal és éjszakai reflektorfoltokkal.", "hol": "délnyugati kikötőoldal", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N08-048", "kat": "Épület és építmény", "nev": "Tengerkutató múzeum homloka", "reszlet": "Fehér, oszlopos, monumentális homlokzat, amely egyenesen a tengerből felmagasodó sziklafalból nő ki.", "hol": "a Szikla túlsó oldala, légi nézetben", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N08-049", "kat": "Terep és víz", "nev": "Kutyafej-szikla", "reszlet": "Meredek, kopár mészkőhomlok zöld bozótfoltokkal, 500 m fölött; felhők gyakran súrolják a tetejét.", "hol": "északnyugat, a város fölött, kb. 1,5–2 km", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N08-050", "kat": "Épület és építmény", "nev": "Teraszos lakótoronyerdő", "reszlet": "Bézs, fehér és rózsaszín, 15–30 emeletes tornyok íves erkélyekkel, medencés tetőkkel, sűrűn egymás fölé lépcsőzve.", "hol": "északra és nyugatra minden irányban", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N08-051", "kat": "Épület és építmény", "nev": "Magányos legmagasabb torony", "reszlet": "Karcsú, kb. 170 méteres, kristályosan elforgatott emeletekkel és üvegkorláttal, a tetején széles vízfelülettel.", "hol": "északkelet, a hajtű fölött, kb. 700 m", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N08-052", "kat": "Növényzet", "nev": "Murvafürtös támfalak", "reszlet": "Lila és bíbor virágfüggöny omlik le a betonfalon, alatta kaktusz és agavé; lehullott szirmok gyűlnek a korlát tövében.", "hol": "5–8. kanyar belső oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-053", "kat": "Növényzet", "nev": "Mandulafenyők a kertben", "reszlet": "Ernyős koronájú, ferde törzsű fenyők a lejtős parkban, éles, foltos árnyékkal az aszfalton.", "hol": "4–5. kanyar között jobbra", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-054", "kat": "Látványosság", "nev": "Régi bajnok bronzautóval", "reszlet": "Életnagyságú bronz versenyző régi nyitott versenyautója mellett, sötét patinával, a talapzatnál virággal.", "hol": "18–19. kanyar közelében", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-055", "kat": "Kis tárgy", "nev": "Piros-fehér hercegségi zászlósor", "reszlet": "Vízszintesen kétosztatú kis lobogók és fehér címeres zászlók utcalámpákon, minden oszlopon párban.", "hol": "célegyenes és kikötő", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-056", "kat": "Kis tárgy", "nev": "Utcatáblák a korlát mögött", "reszlet": "Kék-fehér utcanévtáblák, útirányjelzők, levélszekrény és pad marad a helyén, mintha a verseny csak átfutna a városon.", "hol": "végig a körön", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-057", "kat": "Kis tárgy", "nev": "Benzinkút a pálya mellett", "reszlet": "Ház aljába épített kis városi töltőállomás, a verseny idejére lefedett kútoszlopokkal, a sarkon parkoló robogókkal.", "hol": "a kikötői út közelében", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N08-058", "kat": "Karakter", "nev": "Fehér-narancs pályabírók", "reszlet": "Összeszokott, gyors önkéntesek egyforma ruhában, sisakban; másodpercek alatt autót tolnak a résbe.", "hol": "minden bírói állás", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-059", "kat": "Karakter", "nev": "Jachtvendégek és pincérek", "reszlet": "Lenvászon ruhás vendégek mezítláb a fedélzeten, fehér inges felszolgálók tálcával, a rakparton cipőskosár.", "hol": "10–12. kanyar bal oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N08-060", "kat": "Égbolt és időjárás", "nev": "Tengeri fény és párás horizont", "reszlet": "Mély azúrkék ég, a vízvonalnál fehéresen elmosódva; a hegy felől gyorsan épülő gomolyfelhők.", "hol": "dél felé a tenger, északra a hegy", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N08-061", "kat": "Forgalom és egyéb jármű", "nev": "Partközeli helikopterek", "reszlet": "Két-három kis gép folyamatosan jár a parti leszállóhely és az öböl között, árnyékuk átfut a vízen.", "hol": "dél, 100–300 m magasan", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N08-062", "kat": "Fény", "nev": "Esti kikötőfények", "reszlet": "Meleg ablakpettyek ezrei a hegyoldalon, kékes víz alatti jachtfények, hosszú remegő tükörképek.", "hol": "éjszakai változat, kikötő", "sav": "távoli", "allapot": "nincs"}
+ ]
+}
