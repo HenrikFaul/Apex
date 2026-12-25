@@ -9,6 +9,16 @@
 - **Rajt:** a lelátó a célvonalon túl is folytatódik.
 - **Javítás minden pályán:** egy-egy vakító képpont körül nem jelenik meg fehér négyzet.
 
+## 2026-12-25 — Grand Prix Nippon, 6. kör: lángoló naplemente, élő ablakok, mély vizű tó
+- **Festett égbolt:** a Yokohama-öböl fölött narancs és bíbor felhősávok lángolnak, a rajtnál rózsás reggel, az Asi-tónál aranyló horizont fölött kék ég.
+- **Éjszakai Tokió:** a kivilágított ablakok mögött mennyezetlámpás szobák, irodák, félig leengedett redőnyök látszanak. A távoli házak sötétebbek, melegebb és ritkább fényekkel; a neonutca nem fullad lilába.
+- **Hídpilonok:** hegesztett acéllemezek, csavarsorok, lefolyó por; a belső oldalt mossák a reflektorok. A Yokohama Bay Bridge-nél eltűnt az úton átfutó fehér fénycsík.
+- **Asi-tó:** sötét, mély víz, benne az erdő és az ég tükre, a nap alatt apró csillanásokkal.
+- **Útfestés:** közelről kopott, szemcsés a Hakone szerpentin színe és a narancs felező is.
+- **Szentélyhágó:** a gömb alakú lombos fák helyén cédrusok állnak.
+- **Telefon:** világosabb város, több és fényesebb tűzijáték.
+- **Terhelés:** kevesebb teljes részletességű fa rajzolódik egyszerre a virágalagútban és az őszi erdőben.
+
 ## 2026-12-25 — Grand Prix Nippon, 5. kör: őszi Hakone Turnpike, új Fudzsi, látványos hídátkelés
 - **Hakone Turnpike:** hét egymás alatti hajtű az őszi erdőben. Vörös, narancs és sárga juharok érnek az útig, kékes aszfalt, a kanyarokban bordó lassítócsíkok, dupla sárga felező ferde fehér jelekkel, nyilak, japán „lassíts” felirat, hulló őszi levelek. Lejjebb néhány nagy kanyar teljes szélességben vöröses burkolatú. A pálya így 28,6 km.
 - **Fudzsi:** új, részletes hegy: szabályos ívű kúp lapos csúccsal, lefutó hónyelvekkel, lilás oldalakkal és párás lábbal; az Asi-tó tükörképe is ezt követi.

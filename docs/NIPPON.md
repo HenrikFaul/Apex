@@ -35,7 +35,7 @@ Aranyló időjárásban a kör egy teljes nap: rózsás reggel, tiszta délelőt
 - `lib/nippon-hanabi.js` — tűzijáték fénycsíkokból, füst, a város fénypárája az égen
 - `lib/nippon-hakone.js` — az őszi szerpentin: juharok, levélszínek, útfestés
 - `lib/nippon-fudzsi.js` — a Fudzsi saját hálója; az alapív a `nippon_terep.py`-ban is szerepel, együtt kell módosítani
-- `lib/nippon-legkor.js` — fénypászták, köd, görögtűz füstje, sávfestés, mohás kő, papírsárkány és hídpilon fénye, éjszakai ragyogás, a szakaszok saját visszfénye
+- `lib/nippon-legkor.js` — festett égbolt (`egbolt`: reggel, tó, naplemente; súlyait az `egAll` állítja), fénypászták, köd, görögtűz füstje, sávfestés, mohás kő, papírsárkány és hídpilon fénye, éjszakai ragyogás, a szakaszok saját visszfénye
 - `assets/tex/nippon.bin` — domborzat; a Fudzsi alatt lapos, mert a hegynek saját hálója van
 - `assets/tex/n-*.webp`, `assets/props/uj/n_*` — saját képek és modellek
 
