@@ -1,6 +1,7 @@
 /* ROSSA RACING kezdőlap: nyitófilm, túrák, pályafal, időjárás- és autóváltó. */
 import {PALYAK} from "./palyak.js";
 import {BE} from "../lib/kapcsolok.js";
+import {JELLEG} from "../lib/turak.js";
 const $=id=>document.getElementById(id),km=v=>v.toLocaleString("hu-HU",{maximumFractionDigits:1})+" km",PALYA=Object.fromEntries(PALYAK.map(p=>[p[0],p]));
 
 /* sima körvonal a pontokból */
@@ -31,12 +32,12 @@ new IntersectionObserver(([e])=>{if(!film.src||kezzel)return;if(e.isIntersecting
 const TURAK=[["rio","Rio de Janeiro","A Copacabana homokjától a tengerparti sziklaúton és az esőerdőn át a Krisztus-szobor alá.",1],["nippon","Fudzsi – Tokió","Cseresznyefák a vulkán alatt, őszi hegyi út, végül a kivilágított főváros."],
  ["dolomiti","Dolomitok","Hat hágó Cortina körül. Reggel indulsz, és alkonyatkor érsz célba."],["tatrak","Magas-Tátra","Zakopanétól Pribylináig egyetlen menetben, a teljes hegylánc mentén.",1],
  ["garda","Garda-tó","Sziklába vájt galériák a víz fölött, aztán fel a szurdokba, a Strada della Forrán.",1],["helvetia","Grindelwald – Luzern","Az Eiger lábától vízesések és tavak mellett az óvárosig."]];
-$("tura-lista").innerHTML=TURAK.map(([id,nev,sz,nagy])=>`<article class="tura${nagy?" nagy":""}"><div class="tura-kep"><img src="kezdolap/tura-${id}.webp" width="1280" height="720" loading="lazy" alt="${nev}: képkocka a játékból">${rajz(PALYA[id])}</div><div class="tura-fej"><h3>${nev}</h3><b>${km(PALYA[id][3])}</b></div><p>${sz}</p></article>`).join("");
+$("tura-lista").innerHTML=TURAK.map(([id,nev,sz,nagy])=>`<article class="tura${nagy?" nagy":""}"><div class="tura-kep"><img src="kezdolap/tura-${id}.webp" width="1280" height="720" loading="lazy" alt="${nev}: képkocka a játékból">${rajz(PALYA[id])}</div><div class="tura-fej"><h3>${nev}</h3><b>${km(PALYA[id][3])}</b></div><p>${sz}</p><p class="jelleg">${JELLEG[id]}</p></article>`).join("");
 const lat=new IntersectionObserver(l=>{for(const e of l)if(e.isIntersecting){lat.unobserve(e.target);huz(e.target);}},{threshold:.6});document.querySelectorAll(".tura svg").forEach(s=>lat.observe(s));
 
 /* pályafal */
 const racs=$("racs");racs.innerHTML=PALYAK.map(p=>`<button type="button" data-id="${p[0]}" aria-label="${p[1]}, ${p[2]}, ${km(p[3])}">${rajz(p)}</button>`).join("");
-let most=null;function mutat(b,anim=true){if(!b||b===most)return;if(most)most.classList.remove("sel");most=b;b.classList.add("sel");const p=PALYA[b.dataset.id];$("k-hely").textContent=p[1];$("k-adat").textContent=p[2]+", "+km(p[3]);if(anim)huz(b.firstElementChild);}
+let most=null;function mutat(b,anim=true){if(!b||b===most)return;if(most)most.classList.remove("sel");most=b;b.classList.add("sel");const p=PALYA[b.dataset.id];$("k-hely").textContent=p[1];$("k-adat").textContent=p[2]+", "+km(p[3])+(JELLEG[p[0]]?". "+JELLEG[p[0]]:"");if(anim)huz(b.firstElementChild);}
 for(const t of["pointerover","focusin","click"])racs.addEventListener(t,e=>mutat(e.target.closest("button")));mutat(racs.querySelector('[data-id="rio"]'),false);
 
 /* váltók: nyilakkal is léptethetők */
