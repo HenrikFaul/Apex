@@ -6,7 +6,7 @@
 - **Új pálya:** Liptó és a finálé, Mengusovce – Važec – Pribylina, 41,3 km a valódi úton, rajttól célig. Ezzel a teljes tátrai túra kész.
 - **Fények:** délutánból aranyfény, naplemente Važec után, lila alkony, esti cél füzérekkel, tűzijátékkal és gőzmozdonnyal.
 - **Út mente:** 254 méteres kivilágított alagút, 21 híd, 7 felüljáró, bölények, szarvasok, tehenek, szénaboglyák.
-- **Javítva:** a szünet gombjait többé nem takarhatja el a töltőképernyő; telefonon a gombok a szünet tetején vannak.
+- **Javítva:** a szünet gombjait többé nem takarhatja el a töltőképernyő; telefonon a gombok a szünet tetején vannak. Alacsony ablakban a főmenü kártyái nem csúsznak egymásra, az oszlop görgethető.
 
 ## 2026-12-24 — Tour de Tatras, Podhale: Zakopane – Poronin – Bukowina Tatrzańska – Jurgów
 - **Új pálya:** 26,1 km a valódi úton, rajttól célig; ez a túra első szakasza, a célja a határ előtt van, ahol a `tatra` pálya kezdődik.
