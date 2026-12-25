@@ -3,7 +3,7 @@
 ## 2026-12-25 — Új név: ROSSA – Realistic World Car Tour
 - **Név:** a menüben, a versenykijelzőn, a reklámtáblákon, neonokon, molinókon, rajttáblán, graffitiken és a telepített alkalmazásban is ROSSA, illetve ROSSA RACING áll az APEX helyén. A menüben a név alatt az alcím is látszik.
 - **Egy beállítás:** a név, az alcím, a cégnév és a weboldal a `lib/marka.js` tábláiból jön; a képekbe égetett nevek helyére a játék rajzolja az aktuálisat.
-- **Jel:** a pályák fölötti kapukon a régi „A” alakú jel helyén a név kezdőbetűje áll gyűrűben, alatta az alcím.
+- **Jel:** a pályák fölötti kapukon a régi „A” alakú jel helyén a név kezdőbetűje áll dőlt táblán, mellette az alcím.
 - **Weboldal:** www.rossaracing.com. A mentett karrier megmarad, de címenként külön tárolódik: a régi címen szerzett haladás az új címen nem jelenik meg.
 ## 2026-12-25 — Valódi versenypályák, 2. kör: valódi épületek, bukóterek, jellegzetes helyek
 - **Bukóterek:** a kanyarok külső ívén széles kavicságyak és aszfaltos kifutók, kijjebb tett korláttal; a szélességük az érkezési sebességhez igazodik.

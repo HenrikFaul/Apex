@@ -24363,6 +24363,7 @@ function applySignsWeather(w) {
 }
 
 /* ---------- textúra-festők ---------- */
+const signsMarkaAlap = "#a80d24"; // a saját jel betűje a tábla alapszínében
 function _signsLogo(x, type, cx, cy, s, col) {
   x.save(); x.translate(cx, cy); x.fillStyle = col; x.strokeStyle = col;
   x.lineWidth = s * 0.14; x.lineJoin = "round";
@@ -24370,9 +24371,10 @@ function _signsLogo(x, type, cx, cy, s, col) {
   if (type === "bolt") { x.moveTo(s*.18,-s); x.lineTo(-s*.42,s*.18);
     x.lineTo(-s*.02,s*.18); x.lineTo(-s*.18,s); x.lineTo(s*.42,-s*.18);
     x.lineTo(s*.02,-s*.18); x.closePath(); x.fill(); }
-  else if (type === "kezdobetu") { x.arc(0,0,s*.93,0,Math.PI*2); x.stroke(); // a játék nevének kezdőbetűje gyűrűben
-    x.font = "italic 900 " + s*1.3 + "px Arial"; x.textAlign = "center"; x.textBaseline = "middle";
-    x.fillText(MARKA.nev[0], -s*.05, s*.09); }
+  else if (type === "kezdobetu") { // a játék nevének kezdőbetűje dőlt táblából kivágva (körben a bejegyzett védjegy jele volna)
+    x.moveTo(-s*.62,-s*.95); x.lineTo(s*1.12,-s*.95); x.lineTo(s*.62,s*.95); x.lineTo(-s*1.12,s*.95); x.closePath(); x.fill();
+    x.font = "italic 900 " + s*1.75 + "px Arial"; x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillStyle = signsMarkaAlap; x.fillText(MARKA.nev[0], -s*.03, s*.1); }
   else if (type === "pine") { for (let i=0;i<3;i++){ const w=s*(1-i*.28),
       y=s*.75-i*s*.62; x.moveTo(-w,y); x.lineTo(0,y-s*.72); x.lineTo(w,y);
       x.closePath(); } x.fill(); x.fillRect(-s*.1,s*.72,s*.2,s*.34); }
