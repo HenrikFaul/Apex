@@ -8,8 +8,8 @@ from helvetia_terep import benne
 X0,Z0,C,W,H=-9000,-5120,20,761,513;F=.8;FU=(-7700*F,300*F)
 def fudzsi(x,z):
     """valódi arányú, felfelé meredekedő kúp; sugárirányú vízmosások, a jobb vállon a Hóei-kráter"""
-    dx,dz=x-FU[0],z-FU[1];r=np.hypot(dx,dz);a=np.arctan2(dz,dx);R=1560.;g=lambda r:np.maximum(0,np.exp(-r/R)-np.exp(-3360/R))
-    h=1395*g(np.hypot(r,60));ta=.9*fbm(np.cos(a)*2.2+3,np.sin(a)*2.2,r*.0011,o=3);v=0
+    dx,dz=x-FU[0],z-FU[1];r=np.hypot(dx,dz);a=np.arctan2(dz,dx);R=1750.;g=lambda r:np.maximum(0,np.exp(-r/R)-np.exp(-3360/R))
+    h=1800*g(np.hypot(r,60));ta=.9*fbm(np.cos(a)*2.2+3,np.sin(a)*2.2,r*.0011,o=3);v=0
     for n,k in((9,.5),(19,.32),(37,.2)):v=v+k*np.abs(zaj(np.cos(a+ta*.10)*n*.75+5,np.sin(a+ta*.10)*n*.75,r*.0006+n))
     h=h-(v-.22)*150*sm(90,520,r)*sm(3000,900,r);h=h-95*np.exp(-((r-150)/70.)**2)*0-70*sm(150,70,r)+14*fbm(np.cos(a)*6,np.sin(a)*6)*np.exp(-((r-150)/90.)**2)
     ho=(dx-760)**2+(dz+520)**2;h=h-75*np.exp(-ho/(150.**2))+42*np.exp(-((np.sqrt(ho)-235)/80.)**2)

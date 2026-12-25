@@ -5,6 +5,7 @@
 - **Két szamuráj-kolosszus:** egy 35 méteres álló bronzszobor a tónál és egy 30 méteres térdelő kőszobor a szentély hajtűkanyarjában.
 - **Éjszakai Tokió:** esős neonkanyon, tükröződő aszfalt, tűzijáték az öböl fölött, lampionfüzérek, világító sárkányok, dobszó.
 - **Hulló szirmok:** az elhaladó autó örvénye felkapja őket.
+- **Képhűség:** ágas-bogas cseresznyefák, szélnyírta fenyők, rózsaarany hajnali ég, nézők a rajt fölötti töltésen, torii a tóban, cédruserdő a térdelő szobor körül, sötét, kivilágított városkép, sűrűbb tűzijáték.
 - Leírás: `docs/NIPPON.md`.
 
 ## 2026-12-24 — Tour de Tatras, Podhale: Zakopane – Poronin – Bukowina Tatrzańska – Jurgów
