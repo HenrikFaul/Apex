@@ -1,5 +1,16 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-25 — Valódi versenypályák, 3. kör: fény, éjszaka és élet 11 pályán
+
+- **Aranyórás égboltok:** négy új, valódi felvételből színezett ég (`sky-arany`, `sky-sugar`, `sky-tort`, `sky-homok`), hozzájuk hangolt nappal és párával:
+  Interlagos, Montréal, Sanghaj, Mexikóváros, Bahrein, Katar, Barcelona, Austin. Készítő: `scripts/props/egek.py`.
+- **Éjszaka:** a város derengése a látóhatáron, világító ablakok a távoli toronyházakon, utcafények; Bahreinben és Katarban tűzijáték, lézer, fényfüzéres pálmasor,
+  Katarban és Bahreinben világító kapuk az út fölött. Futam közbeni időváltásra is felkapcsolnak.
+- **Élet a pálya körül** (`lib/valos-elet.js`): lassan úszó hőlégballonok (Austin, Barcelona, Mexikóváros, Melbourne, Katar), sivatagi sátortáborok, kempingek,
+  néződombok, Sanghajban lampionsorok az út fölött. A tárgyak kikerülik a valódi épületeket, a vizet és a bukótereket.
+- **Kilátás:** Miamiban megnyílik az utca a stadion felé, Montréalban fák nélkül látszik a rácsgömb; nagyobb, közelebbi városkép Interlagosnál és Montréalnál.
+- Ellenőrizve: teljes futam mind a 11 pályán és Spában, mentés és folytatás Katarban, Rio pálmái, esős, éjszakai és telefonos kép.
+
 ## 2026-12-25 — Új név: ROSSA – Realistic World Car Tour
 - **Név:** a menüben, a versenykijelzőn, a reklámtáblákon, neonokon, molinókon, rajttáblán, graffitiken és a telepített alkalmazásban is ROSSA, illetve ROSSA RACING áll az APEX helyén. A menüben a név alatt az alcím is látszik.
 - **Egy beállítás:** a név, az alcím, a cégnév és a weboldal a `lib/marka.js` tábláiból jön; a képekbe égetett nevek helyére a játék rajzolja az aktuálisat.

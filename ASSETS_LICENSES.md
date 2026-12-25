@@ -183,6 +183,9 @@ A játék Kreditek képernyője modellenként mutatja a szerzőt és licencet.
 - `assets/tex/sky-*.webp` (Poly Haven, CC0): syferfontein_18d_clear_puresky, table_mountain_1_puresky,
   kloofendal_28d_misty_puresky, qwantani_late_afternoon_puresky, kloppenheim_06_puresky, qwantani_dusk_2_puresky,
   belfast_sunset_puresky, qwantani_night_puresky.
+- `assets/tex/sky-arany.webp`, `sky-sugar.webp`, `sky-tort.webp`, `sky-homok.webp` (Poly Haven, CC0): evening_road_01_puresky, scythian_tombs_puresky,
+  citrus_orchard_puresky, wasteland_clouds_puresky; saját színezés (`scripts/props/egek.py`).
+- `assets/props/uj/w_holeg_a|b|c`, `w_lampion`, `w_sator`, `w_feniv`: saját modellek (`scripts/props/vilag_modellek.py`).
 - `assets/tex/gnd-*.webp`, `stone-wall.webp` (Poly Haven, CC0): sand_01, withered_grass, forrest_ground_01,
   large_sandstone_blocks_01.
 - Világpályák jellegzetes tárgyai (`assets/props/uj/w_*.glb`): saját, egyszerűsített értelmezések, a `scripts/props/vilag_modellek.py` készíti; feliratot, logót nem hordoznak.

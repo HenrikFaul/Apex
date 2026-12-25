@@ -238,10 +238,58 @@ def villa_t5():
 def villa_t6():
     """téglás-betonos lakótömb, 64 m"""
     k=homlok("t6",(.52,.36,.27),(.032,.043,.054),3.2,3.1,.85,cs=.4);k2=homlok("t6b",(.72,.68,.60),(.032,.043,.054),3.,3.1,.8,cs=.5);hasab([tgl(34,17,z) for z in(0,58)],k,TERM());hasab([tgl(15,24,z,0,-21,2) for z in(0,64)],k2,TERM());[doboz(x,-8.9,3+j*3.1,6,1.3,.2,FBET()) for j in range(17) for x in(-4,7)];[henger((x,3,58),(x,3,61.5),1.5,1.5,anyag("tartalykek",(.10,.24,.48),fe=.1),10) for x in(4,9)];doboz(12,2,58,6,6,4,k2)
+# ---------- élet a pályák körül: ballonok, lampionok, sátrak, fények ----------
+def holeg_(szinek,minta):
+    """hőlégballon, 26 m magas; a szeletek színe a mintából"""
+    n=20;pr=[(1.5,4.2),(2.6,6.2),(4.6,9.2),(6.8,12.4),(8.4,15.6),(9.2,18.8),(9.0,21.6),(7.6,24.2),(5.2,26.0),(2.4,27.0),(.05,27.3)]
+    P=spl([(r,0,z) for r,z in pr],3);m=[anyag("ballon%d_%s"%(i,minta),c,fe=.05,folt=0,**{"fény":.10}) for i,c in enumerate(szinek)];S=[[] for _ in m];V=[]
+    for j,q in enumerate(P):
+        for a in range(n*2):f=2*pi*a/(n*2);r=q[0]*(1+(.030 if a%2 else -.012));V.append((r*math.cos(f),r*math.sin(f),q[2]))
+    k=n*2
+    for j in range(len(P)-1):
+        for a in range(k):
+            sz={"csik":(a//2)%len(m),"cikk":(j+(a//2)%4 if (a//2)%4<3 else j+1)//3%len(m),"ov":[0,0,1,2,1,0,0,2,0,0][min(9,j*10//(len(P)-1))]%len(m)}[minta];S[sz].append((j*k+a,j*k+(a+1)%k,(j+1)*k+(a+1)%k,(j+1)*k+a))
+    for f,mm in zip(S,m):
+        idx=sorted({i for q in f for i in q});h={i:j for j,i in enumerate(idx)};halo([V[i] for i in idx],[tuple(h[i] for i in q) for q in f],mm,True)
+    b=anyag("kosar",(.30,.17,.07),fe=.2);doboz(0,0,0,1.7,1.3,1.15,b,fas=.08);doboz(0,0,1.1,1.85,1.45,.12,anyag("borszegely",(.09,.045,.02)));[henger((x*.8,y*.6,1.2),(x*1.05,y*1.05,4.3),.03,.03,VAS(),4) for x in(-1,1) for y in(-1,1)]
+    henger((0,0,2.7),(0,0,3.2),.28,.22,EZU(),8);henger((0,0,3.2),(0,0,4.3),.22,.03,LED("lang",(1.,.55,.16),2.2),6)
+    for x in(-.42,.38):henger((x,0,1.15),(x,0,1.85),.18,.15,anyag("ember%d"%(x>0),(.10,.13,.22) if x>0 else (.42,.06,.05)),6);henger((x,0,1.85),(x,0,2.1),.11,.09,anyag("bor",(.45,.28,.19)),6)
+def holeg_a():holeg_([(.80,.05,.03),(.93,.90,.82),(.95,.55,.04)],"csik")
+def holeg_b():holeg_([(.03,.14,.42),(.93,.62,.06),(.90,.88,.82)],"cikk")
+def holeg_c():holeg_([(.05,.38,.34),(.92,.90,.84),(.85,.20,.05)],"ov")
+def lampion():
+    """a pálya fölé kifeszített piros lampionsor (44 m)"""
+    p=LED("lampion",(1.,.10,.035),.75);a=anyag("lampionarany",(.80,.48,.10),fe=.06);z=lambda x:12.4+3.0*(x/22)**2
+    for s in(-1,1):henger((s*22,0,-1),(s*22,0,16.5),.18,.12,anyag("lakkoszlop",(.42,.02,.02),fe=.1),8);forgas(s*22,0,[(.30,16.4),(.30,16.7),(.02,17.3)],a,8)
+    csov([(x,0,z(x)) for x in range(-22,23,2)],.024,VAS(),4)
+    for i in range(15):
+        x=-20.3+i*2.9;h=z(x);r=.62+.14*(i%2);forgas(x,0,[(.24,h-.35),(r*.80,h-.55),(r,h-.95),(r*.80,h-1.35),(.24,h-1.55)],p,10);[forgas(x,0,[(.27,h+d),(.27,h+d+.14)],a,8) for d in(-.42,-1.66)];henger((x,0,h),(x,0,h-.3),.02,.02,VAS(),3);henger((x,0,h-1.66),(x,0,h-2.5),.09,.03,anyag("rojt",(.72,.03,.02)),5)
+def sator():
+    """fehér sivatagi sátorsor három csúccsal, szőnyeggel, meleg belső fénnyel"""
+    f=FMEM();b=anyag("bordo",(.24,.02,.045),fe=.1);a=anyag("rezdisz",(.62,.38,.12),fe=.1);n=12
+    for c in(-13,0,13):
+        V=[];R_=[(0,8.6),(.5,7.4),(1.5,5.9),(3.4,4.5),(5.6,3.6),(6.5,3.25)]
+        for r,z in R_:
+            for k in range(4*n):
+                u=k/n;s=int(u);t=u-s;q=[(-1+2*t,-1),(1,-1+2*t),(1-2*t,1),(-1,1-2*t)][s];l=math.hypot(*q);w=r/6.5;q=(q[0]/l*(1-w)+q[0]*w,q[1]/l*(1-w)+q[1]*w);V.append((c+q[0]*r,q[1]*r,z-(.32*w*math.sin(pi*t)**2 if r>3 else 0)))
+        m=4*n;halo(V,[(j*m+k,(j+1)*m+k,(j+1)*m+(k+1)%m,j*m+(k+1)%m) for j in range(len(R_)-1) for k in range(m)][::1],f,True);L=V[-m:]
+        halo([(x,y,z+.02) for x,y,z in L]+[(x*1+(x-c)*.004,y*1.004,z-.55) for x,y,z in L],[(k,m+k,m+(k+1)%m,(k+1)%m) for k in range(m)],b)
+        [henger((c+x*6.4,y*6.4,0),(c+x*6.4,y*6.4,3.3),.10,.08,a,6) for x in(-1,1) for y in(-1,1)];henger((c,0,0),(c,0,9.4),.12,.05,a,6);forgas(c,0,[(.0,9.9),(.16,9.7),(.0,9.4)],a,6)
+        halo([(c-6.3,6.3,0),(c+6.3,6.3,0),(c+6.3,6.3,3.2),(c-6.3,6.3,3.2)],[(0,1,2,3)],anyag("satorfal",(.52,.30,.18),fe=.2,**{"fény":.10}));doboz(c,0,0,11.6,11.6,.12,b);[doboz(c+x,3.6,.12,3.4,1.3,.55,anyag("parna%d"%(x>0),(.50,.05,.06) if x>0 else (.62,.36,.08))) for x in(-2.6,2.6)];doboz(c,1.6,.12,1.6,1.6,.4,a)
+        doboz(c,0,3.55,2.2,2.2,.25,LED("satorfeny",(1.,.68,.34),1.7));doboz(c,-6.45,3.0,12.4,.10,.12,LED("satorfeny",(1.,.68,.34),1.7))
+def feniv():
+    """csúcsíves kapu a pálya fölött (44 m), áttört ráccsal és fényvonalakkal"""
+    f=anyag("ivfeher",(.86,.83,.76),fe=.08,csorgas=.1);l=LED("ivfeny",(1.,.10,.34),4.2);w=LED("ivfeny_b",(1.,.72,.40),3.4);H=lambda x:15.2-9.6*(abs(x)/21.)**2.3+(1.5*(1-abs(x)/5.)if abs(x)<5 else 0)
+    X=[-21+i*1.5 for i in range(29)];K=[(-21.,0),(-21.,3)]+[(x,H(x)) for x in X]+[(21.,3),(21.,0)]
+    for y in(-.9,.9):csov([(x*1.0,y,z) for x,z in K],.24,f,6);csov([(x*1.075,y,z*1.085+(.5 if z>1 else 0)) for x,z in K],.24,f,6)
+    csov([(x,-1.24,z) for x,z in K],.24,l,4);csov([(x*1.075,-1.24,z*1.085+(.5 if z>1 else 0)) for x,z in K],.20,w,4);csov([(x,1.24,z) for x,z in K],.24,l,4)
+    Q=[(Vector((a[0],0,a[1])),Vector((a[0]*1.075,0,a[1]*1.085+(.5 if a[1]>1 else 0)))) for a in K]
+    for (a,b),(c,d) in zip(Q,Q[1:]):henger(a,d,.09,.09,f,4,False);henger(b,c,.09,.09,f,4,False)
+    for s in(-1,1):doboz(s*21.8,0,-1,3.4,3.4,2.4,FBET(),fas=.1);doboz(s*21.8,-1.8,.3,2.2,.08,.7,w)
 MERET=dict(kilato=1024,szarny=1024,lotusz=256,stadion=1024,mecset=1024,rezkupola=1024,papel=256,gomb_racs=512,bordas=1024,acelhid=512,sakhir=1024,aranytal=1024,felhold=1024,furesz=1024,adotorony=512,kehely=512,villa_t1=1024,villa_t2=1024,villa_t3=1024,villa_t4=1024,villa_t5=1024,villa_t6=1024)
-g.MERET.update(MERET);KRIT=dict(kilato=.35,szarny=.5,lotusz=.5,stadion=.5,mecset=.35,rezkupola=.7,papel=1,gomb_racs=.4,bordas=.5,acelhid=.6,sakhir=.4,aranytal=.5,felhold=.8,furesz=1,adotorony=.35,kehely=.6,villa_t3=.35)
+MERET.update(holeg_a=512,holeg_b=512,holeg_c=512,lampion=256,sator=512,feniv=512);g.MERET.update(MERET);KRIT=dict(holeg_a=1,holeg_b=1,holeg_c=1,lampion=1,sator=.6,feniv=1,kilato=.35,szarny=.5,lotusz=.5,stadion=.5,mecset=.35,rezkupola=.7,papel=1,gomb_racs=.4,bordas=.5,acelhid=.6,sakhir=.4,aranytal=.5,felhold=.8,furesz=1,adotorony=.35,kehely=.6,villa_t3=.35)
 # csak messziről látszó tárgyak: egyetlen, ritkított változat kell belőlük
-EGY=("acelhid","aranytal","felhold","furesz","gomb_racs","papel","villa_t1","villa_t2","villa_t3","villa_t4","villa_t5","villa_t6")
+EGY=("feniv","holeg_a","holeg_b","holeg_c","lampion","acelhid","aranytal","felhold","furesz","gomb_racs","papel","villa_t1","villa_t2","villa_t3","villa_t4","villa_t5","villa_t6")
 if __name__=="__main__":
     ki=sys.argv[1];gy_=os.environ.get("GYORS")
     for n in sys.argv[2:] or list(MERET):
