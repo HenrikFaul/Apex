@@ -202,3 +202,34 @@ A játék Kreditek képernyője modellenként mutatja a szerzőt és licencet.
   az emberek a MakeHuman alaptestéről és ruháiról készültek, a nézőkkel azonos feltételekkel (lásd fent). A cégnevek kitaláltak.
 - `assets/props/uj/*.glb`: a projekt tulajdonosának saját modelljei (Henris-torony és embléma, paloták, kupolás palota, függőhíd, kandeláber, korlát, platánok, autók, ipari épületek, zászló, kordon, bója, rajtkapu, betonfalak) a `claude/web-modellek` átadó ágról; az ág leírása szerint a tulajdonos engedélyezte a nyilvános játékban való használatot, szerzőt feltüntetni nem kell.
 - Tűzijáték, lézerek, palánkok (`lib/show.js`): saját kód, kép nélkül.
+
+## Valódi versenypályák – nyomvonal, domborzat, környezet (2026-12-25)
+- `lib/valos-adat.js`, `assets/tex/valos/*.bin`; készítők: `scripts/props/valos_palyak.py`, `valos_ossze.py`.
+- Nyomvonal (18 pálya): bacinger/f1-circuits, MIT licenc, a szövege lent. Ez váltja a korábbi középvonal-adatbázist ezeken a pályákon.
+- Nyomvonal (Le Mans, Nordschleife, Daytona): © OpenStreetMap contributors, Open Database License 1.0, a Protomaps napi
+  kivonatából. A belőlük készült adat (`scripts/props/valos_osm.json` és a `lib/valos-adat.js` három bejegyzése) szintén ODbL 1.0 alatt használható.
+- Az APEX Alpenring nyomvonala saját, kitalált vonal.
+- Domborzat: Terrain Tiles (Mapzen, AWS Open Data): EU-DEM – produced using Copernicus data and information funded by the European Union; SRTM, NED/3DEP, GMTED2010 – courtesy of the U.S. Geological Survey; ETOPO1 – NOAA; Contains public sector information licensed under the Open Government Licence v3.0 (UK Environment Agency); © Commonwealth of Australia (Geoscience Australia) 2017; INEGI, Continental relief, 2016; offene Daten Österreichs – data.gv.at.
+- Erdők, vizek, beépített területek: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0.
+
+```
+Copyright (c) 2019-2025 Tomislav Bacinger
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
