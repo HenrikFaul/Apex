@@ -1,5 +1,12 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-25 — Grande Prêmio do Rio: Copacabana – Tijuca – Sambódromo
+- **Új pálya:** 73 km-es kör Rio valódi utcáin: Copacabana, Ipanema, Niemeyer, Joá, Vista Chinesa, Cascatinha, Paineiras, Lapa, Sambódromo, Botafogo.
+- **Nevezetes helyek:** a Cukorsüveg a célegyenes végében, a Megváltó a hegycsúcson, vízesés az út mellett, fehér vízvezeték sárga villamossal, falfestmények, sikló és vitorlások.
+- **Karnevál éjszaka:** világító jaguár és főnix kocsi, tele lelátók, fénykévék, színes füst, konfetti és szambadob.
+- **Esőerdő:** óriásfák, lila és sárga ipék, monstera, banán, hibiszkusz, arapapagájok, köd és napsugarak, nedves út.
+- **Egy kör egy nap:** délelőtti strand, délutáni erdő, naplementés belváros, éjszakai szambastadion, hajnali cél.
+
 ## 2026-12-25 — Grand Prix Nippon, 3. kör: virágalagút, szikrák, aranyló tó
 - **Összeboruló cseresznyefák:** a Hakone Turnpike fölött nagyobb, szélesebb koronák zárnak össze.
 - **Festett sárkányfejek:** vörös homlok, tusrajz a pofán.
