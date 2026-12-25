@@ -1,5 +1,10 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-25 — Grande Prêmio do Rio, 7. látványkör: élő közönség, valódi utcakép
+- **Közönség minden pályán:** új, Blenderben készült nézők természetes testtartással, nyári ruhában, sapkában; van, aki telefonnal filmez, integet, ugrál vagy tapsol. Az ünneplők mozognak, nyolc testhelyzet az eddigi öt helyett.
+- **Parkoló autók (Rio):** ferdehátú, szedán, sárga taxi kék csíkkal, terepes és kétszínű kisbusz, fényes fényezéssel, tükröződő üveggel, felnivel.
+- **Megváltó:** a Paineiras-úton több szakaszon a teljes szobor látszik az út fölött.
+
 ## 2026-12-25 — Grande Prêmio do Rio, 6. látványkör: valódi lombok, összefüggő őserdő
 - **Fák:** a korona Blenderben, valódi levelekből készült levélcsomókból áll; természetes törzsek és ágak, kevesebb háromszögből.
 - **Távoli erdő:** nyolc új, Blenderben sütött fa- és erdőkép saját felületiránnyal; a domboldalakat egybefüggő őserdő borítja a gömbölyű bokrok helyett.
