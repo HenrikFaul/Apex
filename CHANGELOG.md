@@ -1,5 +1,14 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-25 — Kezdőoldal, új logó és ikon
+
+- **Kezdőoldal** (`kezdolap/`): a www.rossaracing.com nyitólapja játékból felvett filmmel, a hat nagy túrával, a 43 pálya kirajzolt nyomvonalával,
+  váltható időjárás-képekkel, a három saját autóval és az irányítással. Telefonra külön, kisebb film készült; ha a gép kevesebb mozgást kér, a film áll.
+- **A játék címe:** `/jatek`. A telepített alkalmazás ezt nyitja; net nélkül a kezdőoldal címén is a játék indul.
+- **Logó:** a ROSSA RACING logó a menü fejlécében és a betöltőképernyőn, az R jel a kapuk tábláin; az R lett az alkalmazás és a böngészőfül ikonja.
+  A HENRISLABS név és a kos a csapaté: az autókon, a műhely falán és a kezdőoldal alján változatlan.
+- **Kiadás:** a `scripts/kiadas.mjs` állítja össze a weboldalt; `node scripts/kiadas.mjs --helyi mappa` helyben is kipróbálható.
+
 ## 2026-12-25 — Valódi versenypályák, 3. kör: fény, éjszaka és élet 11 pályán
 
 - **Aranyórás égboltok:** négy új, valódi felvételből színezett ég (`sky-arany`, `sky-sugar`, `sky-tort`, `sky-homok`), hozzájuk hangolt nappal és párával:

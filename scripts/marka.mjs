@@ -6,7 +6,7 @@ function csere(f,l){const u=new URL(f,gy),regi=be(u,"utf8");let s=regi;for(const
   if(s===regi)return console.log("rendben: "+f);elter++;if(csak)console.log("ELTÉR: "+f);else{ki(u,s);console.log("frissítve: "+f);}}
 const meta=n=>new RegExp(`(<meta (?:name|property)="${n}" content=")[^"]*(")`);
 csere("index.html",[[/(<title>)[^<]*(<\/title>)/,h(markaCim())],[meta("description"),h(MARKA.leiras)],[/(<link rel="canonical" href=")[^"]*(")/,url],[meta("og:site_name"),h(MARKA.ceg)],[meta("og:title"),h(markaCim())],
-  [meta("og:description"),h(MARKA.leiras)],[meta("og:url"),url],[meta("og:image"),url+"assets/team/ikon-512.png"],[meta("apple-mobile-web-app-title"),h(MARKA.nev)],[/(<span data-marka="logo">).*?(<\/span>)/g,markaLogo()],[/(<span data-marka="alcim">).*?(<\/span>)/g,h(MARKA.alcim)]]);
-csere("manifest.webmanifest",[[/("name": ")[^"]*(")/,markaCim()],[/("short_name": ")[^"]*(")/,MARKA.nev],[/("description": ")[^"]*(")/,MARKA.leiras]]);
+  [meta("og:description"),h(MARKA.leiras)],[meta("og:url"),url],[meta("og:image"),url+"assets/team/megosztas.jpg"],[meta("apple-mobile-web-app-title"),h(MARKA.csapat)],[/(<span data-marka="logo">).*?(<\/span>)/g,markaLogo()]]);
+csere("manifest.webmanifest",[[/("name": ")[^"]*(")/,markaCim()],[/("short_name": ")[^"]*(")/,MARKA.csapat],[/("description": ")[^"]*(")/,MARKA.leiras]]);
 csere("README.md",[[/^(# ).*()$/m,markaCim()],[/(\*\*Élő játék:\*\* ).*()/,url]]);
 if(csak&&elter)process.exit(1);

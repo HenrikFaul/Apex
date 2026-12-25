@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<script>
+/* A telepített játék és a régi, paraméteres hivatkozások egyenesen a játékba mennek. */
+if(navigator.standalone||matchMedia("(display-mode: standalone)").matches||(matchMedia("(display-mode: fullscreen)").matches&&!document.referrer)||/[?&](track|weather|car|f1|gt3|model|quality|mobile|autostart|builtin)=/.test(location.search))location.replace("jatek"+location.search+location.hash);
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ROSSA RACING — Realistic World Car Tour</title>
+<meta name="description" content="Ingyenes autóverseny a böngésződben: 43 pálya, köztük a 73 kilométeres Rio és a 117 kilométeres Tátra. Számítógépen, telefonon és tableten, telepítés nélkül.">
+<link rel="canonical" href="https://www.rossaracing.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ROSSA RACING">
+<meta property="og:title" content="ROSSA RACING — Realistic World Car Tour">
+<meta property="og:description" content="Ingyenes autóverseny a böngésződben: 43 pálya Riótól a Tátráig, telepítés nélkül.">
+<meta property="og:url" content="https://www.rossaracing.com/">
+<meta property="og:image" content="https://www.rossaracing.com/assets/team/megosztas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/team/rossa.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/team/ikon-192.png">
+<link rel="apple-touch-icon" href="assets/team/ikon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0607">
+<link rel="preload" as="font" type="font/woff2" href="kezdolap/archivo-cim.woff2" crossorigin>
+<link rel="preload" as="image" href="kezdolap/film.webp">
+<link rel="stylesheet" href="kezdolap/stilus.css">
+</head>
+<body>
+<a class="ugras" href="#tartalom">Ugrás a tartalomra</a>
+<header class="fej">
+  <a class="fej-logo" href="#eleje"><img src="assets/team/rossa-logo.webp" width="1100" height="292" alt="ROSSA RACING"></a>
+  <nav aria-label="Az oldal részei"><a href="#turak">Túrák</a><a href="#palyak">Pályák</a><a href="#muhely">Műhely</a><a href="#iranyitas">Irányítás</a></nav>
+  <a class="gomb kicsi" href="jatek">Játék</a>
+</header>
+
+<main id="tartalom">
+<section class="nyito" id="eleje">
+  <video id="film" muted playsinline loop preload="none" poster="kezdolap/film.webp" aria-hidden="true" tabindex="-1"></video>
+  <div class="nyito-also">
+    <div>
+      <img class="nagylogo" src="assets/team/rossa-logo.webp" width="1100" height="292" alt="">
+      <h1>Autóverseny a világ legszebb útjain</h1>
+      <p>A böngésződben fut, ingyen. Nem kell telepíteni és regisztrálni sem.</p>
+      <a class="gomb" href="jatek">Indul a verseny</a>
+    </div>
+    <div class="helyszin"><span id="film-hely">Fudzsi, Japán</span><button id="film-gomb" type="button" aria-pressed="false" hidden>Film megállítása</button></div>
+  </div>
+</section>
+
+<section class="turak" id="turak">
+  <div class="cimsor"><h2>Hat nagy túra</h2><p>Hosszú utak igazi tájakon. Ha közben menned kell, a játék megjegyzi, hol tartottál, és onnan folytatod.</p></div>
+  <div class="tura-lista" id="tura-lista"></div>
+</section>
+
+<section class="fal" id="palyak">
+  <div class="fal-fej"><h2>43 pálya. <br>Mutass rá egyre!</h2><p class="kijelzo" aria-live="polite"><b id="k-hely"></b><span id="k-adat"></span></p></div>
+  <div class="racs" id="racs"></div>
+</section>
+
+<section class="ido" aria-labelledby="ido-cim">
+  <div class="ido-kepek" id="ido-kepek"></div>
+  <div class="ido-szoveg">
+    <h2 id="ido-cim">Ugyanaz a kanyar, négy arca</h2>
+    <p>Esőben a felszáradó ív tapad, a rázókő csúszik. Hóban minden fékezés korábban kezdődik.</p>
+    <div class="valto" role="radiogroup" aria-label="Időjárás" id="ido-valto"></div>
+  </div>
+</section>
+
+<section class="muhely" id="muhely">
+  <div class="auto-kep"><img id="auto-kep" src="kezdolap/auto-veltra.webp" width="1600" height="900" loading="lazy" alt="VELTRA R a műhelyben"></div>
+  <div class="muhely-szoveg">
+    <h2>A te autód, a te színeidben</h2>
+    <div class="valto" role="radiogroup" aria-label="Autó" id="auto-valto"></div>
+    <p>A futamokon szerzett kreditből nyolc alkatrészt fejleszthetsz, mindegyiket négy szinten: a motortól a szárnyakig. Tizenhat szín és nyolc festésminta közül választasz, és a rajtszám is a tiéd.</p>
+    <p>A három saját autó mellett Formula-, GT3- és hiperautókkal is rajthoz állhatsz.</p>
+  </div>
+</section>
+
+<section class="iranyitas" id="iranyitas">
+  <h2>Így vezetsz</h2>
+  <div class="ket">
+    <div><h3>Billentyűzettel</h3>
+      <dl><div><dt><kbd>W</kbd> <kbd>S</kbd></dt><dd>gáz és fék</dd></div><div><dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>kormány</dd></div><div><dt><kbd>Shift</kbd></dt><dd>nitró</dd></div><div><dt><kbd>Szóköz</kbd></dt><dd>drift</dd></div><div><dt><kbd>C</kbd></dt><dd>kamera, pilótafülkéből is</dd></div></dl></div>
+    <div><h3>Kontrollerrel</h3><p>Csatlakoztasd, és már megy is: a bal kar kormányoz, a két ravasz a gáz és a fék.</p></div>
+    <div><h3>Telefonon, tableten</h3><p>Fordítsd el fekvő helyzetbe, és vezess a képernyő gombjaival. Ha kiteszed a kezdőképernyőre, teljes képernyőn indul, akár egy alkalmazás.</p></div>
+  </div>
+</section>
+
+<section class="zaro">
+  <h2>Kialszanak a lámpák.</h2>
+  <a class="gomb vilagos" href="jatek">Indul a verseny</a>
+</section>
+</main>
+
+<footer>
+  <div class="ceg"><img src="assets/team/kos.webp" alt="" loading="lazy"><span><b>HENRISLABS</b><small>ROSSA RACING © 2026</small></span></div>
+  <p>A képek és a film a játékból készültek. A mentésed a saját böngésződben marad.</p>
+  <p>Nyomvonalak: © OpenStreetMap közreműködői (ODbL), Tomislav Bacinger (MIT). A modellek szerzői a játékban, a Beállítások alatt olvashatók.</p>
+</footer>
+<script type="module" src="kezdolap/kezdolap.js"></script>
+</body>
+</html>

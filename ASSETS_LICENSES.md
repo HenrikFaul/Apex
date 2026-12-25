@@ -21,6 +21,8 @@ a szerzőtől, vagy saját/kereskedelmi licencű modell.
 | Tehén (Tour de Tatras) | assets/props/uj/t_tehen_*.glb | cloud w | https://sketchfab.com/3d-models/6bd39061bfa54659a97aa138226db29f | CC BY 4.0, módosítva | 4 500 | 0,5 MB | bekötve |
 | Szarvasbika (Tour de Tatras) | assets/props/uj/t_szarvas_bika*.glb | iRahulRajput | https://sketchfab.com/3d-models/f27d14c45f2848059377cb9d7d35334f | CC BY 4.0, módosítva | 3 832 | 0,2 MB | bekötve |
 | Szarvas tehén (Tour de Tatras) | assets/props/uj/t_szarvas_tehen*.glb | blendertojo | https://sketchfab.com/3d-models/7fc717257b5f4c7f9d868c9d973a88e2 | CC BY 4.0, módosítva | 3 151 | 0,1 MB | bekötve |
+| ROSSA RACING logó, R ikon | assets/team/rossa-*, ikon-* | a tulajdonos saját jele | tulajdonos | saját | — | 0,2 MB | bekötve |
+| Archivo betűcsalád (kezdőoldal) | kezdolap/archivo-*.woff2 | The Archivo Project Authors | https://github.com/Omnibus-Type/Archivo | SIL OFL 1.1 | — | 54 KB | bekötve |
 
 ## Bekötési szabályok
 

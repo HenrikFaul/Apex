@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>ROSSA — Realistic World Car Tour</title>
+<title>ROSSA RACING — Realistic World Car Tour</title>
 <meta name="description" content="Valósághű autóverseny a világ valódi útjain és pályáin, telefonra, tabletre és számítógépre">
 <link rel="canonical" href="https://www.rossaracing.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RossaRacing">
-<meta property="og:title" content="ROSSA — Realistic World Car Tour">
+<meta property="og:title" content="ROSSA RACING — Realistic World Car Tour">
 <meta property="og:description" content="Valósághű autóverseny a világ valódi útjain és pályáin, telefonra, tabletre és számítógépre">
 <meta property="og:url" content="https://www.rossaracing.com/">
-<meta property="og:image" content="https://www.rossaracing.com/assets/team/ikon-512.png">
+<meta property="og:image" content="https://www.rossaracing.com/assets/team/megosztas.jpg">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/team/ikon-192.png">
+<link rel="icon" href="assets/team/rossa.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/team/ikon-192.png">
 <link rel="apple-touch-icon" href="assets/team/ikon-180.png">
 <meta name="theme-color" content="#05070a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ROSSA">
+<meta name="apple-mobile-web-app-title" content="ROSSA RACING">
 <style>
 :root{--red:#ff3b1f;--amber:#ffb400;--panel:rgba(10,14,20,.78);--line:rgba(255,255,255,.16);--txt:#f2f5f8;--mut:#9fb0c0;--grn:#37e08b}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -95,6 +96,7 @@ h2.title span{color:var(--red)}
 #glb-loading{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(4,6,10,.88)}
 #glb-loading.on{display:flex}
 #glb-loading .box{width:min(560px,90vw);background:rgba(9,13,19,.96);border:1px solid var(--line);padding:26px}
+#glb-logo{display:block;width:min(400px,78%);height:auto;margin:0 auto 18px}
 #glb-bar{height:12px;background:#1c2531;margin:14px 0 8px;overflow:hidden}
 #glb-barfill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--amber));transition:width .2s}
 #speedlines{position:absolute;inset:0;opacity:0;transition:opacity .3s;
@@ -1203,7 +1205,7 @@ body.ref10at.tram06-hud .tbtn[data-k="left"],body.ref10at.tram06-hud .tbtn[data-
 <div id="gl"></div>
 
 <header id="fejlec">
-  <button class="f-logo" data-ful="scr-menu" aria-label="Főmenü"><img src="assets/team/kos.webp" alt=""><span class="f-nev"><span data-marka="logo">ROSS<b>A</b></span><small><span data-marka="alcim">Realistic World Car Tour</span></small></span></button>
+  <button class="f-logo" data-ful="scr-menu" aria-label="Főmenü"><img src="assets/team/rossa-logo.webp" width="1100" height="292" alt="ROSSA RACING"></button>
   <nav aria-label="Főmenü">
     <button data-ful="scr-menu">VERSENY</button><button data-ful="scr-garage" id="btn-cars">GARÁZS</button><button data-ful="scr-workshop" id="btn-workshop">MŰHELY</button><button data-ful="scr-bolt" id="btn-bolt">BOLT</button><button data-ful="scr-profile" id="btn-profile">PILÓTA</button>
   </nav>
@@ -1325,7 +1327,7 @@ body.ref10at.tram06-hud .tbtn[data-k="left"],body.ref10at.tram06-hud .tbtn[data-
   </div></div></div>
 </section>
 <div id="glb-loading"><div class="box">
-  <h2 class="title" style="font-size:30px">BETÖLTÉS</h2>
+  <img id="glb-logo" src="assets/team/rossa-logo.webp" width="1100" height="292" alt="ROSSA RACING">
   <div id="glb-load-label" style="color:var(--mut);margin-top:6px">Fájl olvasása…</div>
   <div id="glb-bar"><div id="glb-barfill"></div></div>
   <div id="glb-load-pct" style="font-weight:900;font-style:italic;font-size:22px">0%</div>
@@ -1509,6 +1511,7 @@ body.ref10at.tram06-hud .tbtn[data-k="left"],body.ref10at.tram06-hud .tbtn[data-
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
 <script type="module">
 import {MARKA,markaLogo,markaCim} from "./lib/marka.js";
+import {markaJel} from "./lib/marka-rajz.js";
 document.title=markaCim();document.querySelectorAll("[data-marka]").forEach(e=>{e.innerHTML=e.dataset.marka==="logo"?markaLogo():MARKA.alcim;});
 import * as THREE from "three";
 import {EffectComposer} from "three/addons/postprocessing/EffectComposer.js";
@@ -24250,7 +24253,7 @@ const SIGNS_POLISHED_TUNE = {
   chevronMax: 10, chevronCurvMin: 0.008, chevronSep: 40, // minta-távolság
   brands: [ // a meglévő 10 márka (10502) + magyar szlogen + logójel-típus
     ["VELTRA",  "#10141a", "#ffffff", "SEBESSÉG MINDENEK FELETT", "bolt"],
-    [MARKA.nev,    "#c8102e", "#ffffff", MARKA.alcim.toUpperCase(),  "kezdobetu"],
+    [MARKA.nev,    "#0b0b0e", "#ffffff", MARKA.alcim.toUpperCase(),  "jel"],
     ["NORDWALD","#0c2a4a", "#bfe3ff", "ÉSZAKI PRECIZITÁS",        "pine"],
     ["OKTAN+",  "#f5a400", "#181008", "TÖBB OKTÁN, TÖBB ERŐ",    "drop"],
     ["VOLTRIC", "#0a2e1e", "#7dffc4", "ELEKTROMOS LENDÜLET",      "bolt"],
@@ -24371,7 +24374,8 @@ function _signsLogo(x, type, cx, cy, s, col) {
   if (type === "bolt") { x.moveTo(s*.18,-s); x.lineTo(-s*.42,s*.18);
     x.lineTo(-s*.02,s*.18); x.lineTo(-s*.18,s); x.lineTo(s*.42,-s*.18);
     x.lineTo(s*.02,-s*.18); x.closePath(); x.fill(); }
-  else if (type === "kezdobetu") { // a játék nevének kezdőbetűje dőlt táblából kivágva (körben a bejegyzett védjegy jele volna)
+  else if (type === "jel" && markaJel.naturalWidth) x.drawImage(markaJel, -s*1.4, -s*1.1, s*2.8, s*2.8*markaJel.naturalHeight/markaJel.naturalWidth);
+  else if (type === "jel") { // tartalék, amíg a jel képe nem töltődött be: a név kezdőbetűje dőlt táblából kivágva
     x.moveTo(-s*.62,-s*.95); x.lineTo(s*1.12,-s*.95); x.lineTo(s*.62,s*.95); x.lineTo(-s*1.12,s*.95); x.closePath(); x.fill();
     x.font = "italic 900 " + s*1.75 + "px Arial"; x.textAlign = "center"; x.textBaseline = "middle";
     x.fillStyle = signsMarkaAlap; x.fillText(MARKA.nev[0], -s*.03, s*.1); }
@@ -41082,8 +41086,7 @@ body #ref10-start-plate .t{font-size:24px}
 #fejlec{position:fixed;z-index:24;left:0;right:0;top:0;height:64px;display:none;align-items:stretch;gap:26px;padding:0 max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left));background:linear-gradient(180deg,rgba(5,7,10,.94),rgba(5,7,10,.62) 70%,transparent)}
 body.menuben #fejlec{display:flex}body.ref11-clean #fejlec{opacity:0;pointer-events:none}
 #fejlec button{appearance:none;background:none;border:0;color:var(--txt);font:inherit;cursor:pointer}
-.f-logo{display:flex;align-items:center;gap:8px;font-size:28px!important;font-weight:900!important;font-style:italic!important;letter-spacing:-.02em;padding:0}.f-logo b{color:var(--red);margin-left:-8px}.f-logo img{height:38px;width:auto}.f-nev{display:flex;flex-direction:column;align-items:flex-start;line-height:1}.f-logo b{margin-left:0}.f-nev small{font-size:9.5px;font-weight:700;font-style:normal;letter-spacing:.09em;text-transform:uppercase;color:#aebac6;margin-top:3px;white-space:nowrap}
-@media(max-width:1180px),(max-height:500px){.f-nev small{display:none}}
+.f-logo{display:flex;align-items:center;gap:8px;padding:0}.f-logo img{height:52px;width:auto}
 #fejlec nav{display:flex;gap:4px}#fejlec nav button{padding:0 16px;font-weight:800;font-size:15px;letter-spacing:.08em;color:#c5d0da;border-bottom:3px solid transparent;border-top:3px solid transparent}
 #fejlec nav button:hover{color:#fff}#fejlec nav button.sel{color:#fff;border-bottom-color:var(--red);background:linear-gradient(0deg,rgba(255,59,31,.20),transparent 70%)}
 #fejlec button:focus-visible,.m3d button:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
@@ -41138,7 +41141,7 @@ body.menuben #fejlec{display:flex}body.ref11-clean #fejlec{opacity:0;pointer-eve
 .kerdes .inner{max-width:420px;margin-top:22vh;border-radius:12px}.kerdes h3{font-size:22px;font-style:italic}.kerdes p{color:#c5d0da;line-height:1.5;margin-top:8px}
 @media(max-width:1100px),(max-height:620px){.lapok{grid-template-columns:minmax(250px,32vw) minmax(0,1fr) minmax(230px,30vw);gap:12px;padding-top:6px;padding-bottom:12px}.lap{padding:12px}#fejlec{gap:14px}#fejlec nav button{padding:0 10px;font-size:14px}}
 @media(max-height:500px){
- #fejlec{height:46px;gap:8px}.f-logo{font-size:20px!important}.f-logo img{height:26px}#fejlec nav{gap:0}#fejlec nav button{padding:0 9px;font-size:12.5px;letter-spacing:.03em}.f-jobb{gap:9px}.f-szint i{width:34px}.f-szint b{height:24px;min-width:24px}.f-cr b{font-size:15px}.f-jobb>button{padding:8px;min-width:40px;min-height:40px;align-items:center;justify-content:center}
+ #fejlec{height:46px;gap:8px}.f-logo img{height:32px}#fejlec nav{gap:0}#fejlec nav button{padding:0 9px;font-size:12.5px;letter-spacing:.03em}.f-jobb{gap:9px}.f-szint i{width:34px}.f-szint b{height:24px;min-width:24px}.f-cr b{font-size:15px}.f-jobb>button{padding:8px;min-width:40px;min-height:40px;align-items:center;justify-content:center}
  .lapok{inset:46px 0 0 0;gap:8px;padding-top:2px;padding-bottom:max(8px,env(safe-area-inset-bottom));grid-template-columns:minmax(230px,33vw) minmax(0,1fr) minmax(214px,30vw)}.lap{padding:9px 10px;border-radius:9px}.oszlop{gap:7px}.lap.nyulik{gap:7px}.felirat{margin-bottom:4px;font-size:11px}
  #scr-menu .oszlop::before{content:none}.p-fej h2{font-size:17px}.p-fej p{font-size:11.5px;margin-top:2px}.p-fej canvas{width:66px;height:50px}.valasztok{gap:5px;margin-top:6px}.valaszto{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:4px}.valaszto>span{margin:0;font-size:11px}.valaszto button{padding:3px 2px;min-height:32px;font-size:12px}.valaszto button small{display:none}
  .btn.kis{padding:6px 9px;min-height:36px;font-size:12px}.m3d .sor{margin-top:6px;gap:6px}.btn.rajt{font-size:22px;padding:8px 14px;min-height:44px}.btn.rajt small{display:block;font-size:11.5px}.feladat{padding:4px 0;font-size:12.5px}.feladat>span{font-size:12px}.sugo{font-size:12px;margin-top:4px}.autonev b{font-size:15px}.autonev small{font-size:11.5px}.autonev{gap:6px}
@@ -41148,8 +41151,8 @@ body.menuben #fejlec{display:flex}body.ref11-clean #fejlec{opacity:0;pointer-eve
 }
 body.m-menuben #m-ajanlat.on{bottom:auto;top:calc(54px + env(safe-area-inset-top));width:29vw;min-width:0;padding:6px 8px;gap:6px;flex-wrap:wrap;border-radius:9px}body.m-menuben #m-ajanlat .btn{min-height:34px;padding:5px 10px;font-size:12px;clip-path:none;border-radius:7px}body.m-menuben #m-ajanlat img{display:none}body.m-menuben #m-ajanlat p{font-size:11.5px;flex:1 1 100%}
 @media(max-width:1180px){#g-auto{display:none}.nezetek{flex-wrap:nowrap;gap:3px}.nezetek .btn{padding-left:8px;padding-right:8px;font-size:11px}}
-@media(max-width:760px) and (max-height:500px){.f-szint i{display:none}#fejlec nav button{padding:0 6px;font-size:11.5px}.f-logo img{display:none}}
-@media(orientation:portrait) and (max-width:820px){#fejlec{flex-wrap:wrap;height:auto;padding-top:8px;gap:4px 8px}.f-szint i{display:none}.f-logo{font-size:24px!important}.f-logo img{height:32px}#fejlec nav{order:3;width:100%;justify-content:space-between}#fejlec nav button{padding:10px 4px;font-size:12.5px}.lapok{inset:96px 0 0 0;display:flex;flex-direction:column;overflow-y:auto;touch-action:pan-y;padding-top:34vh}.lapok.egy{padding-top:6px}.oszlop{flex:none}.autonev{order:-1}#scr-bolt .lap.szeles{max-width:none}#car-grid,#g-tart,#w-reszek{max-height:46vh}#result-body.ketto{grid-template-columns:1fr}body.m-menuben #m-ajanlat.on{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));width:calc(100vw - 24px)}}
+@media(max-width:760px) and (max-height:500px){.f-szint i{display:none}#fejlec nav button{padding:0 6px;font-size:11.5px}.f-logo img{height:24px}}
+@media(orientation:portrait) and (max-width:820px){#fejlec{flex-wrap:wrap;height:auto;padding-top:8px;gap:4px 8px}.f-szint i{display:none}.f-logo img{height:38px}#fejlec nav{order:3;width:100%;justify-content:space-between}#fejlec nav button{padding:10px 4px;font-size:12.5px}.lapok{inset:96px 0 0 0;display:flex;flex-direction:column;overflow-y:auto;touch-action:pan-y;padding-top:34vh}.lapok.egy{padding-top:6px}.oszlop{flex:none}.autonev{order:-1}#scr-bolt .lap.szeles{max-width:none}#car-grid,#g-tart,#w-reszek{max-height:46vh}#result-body.ketto{grid-template-columns:1fr}body.m-menuben #m-ajanlat.on{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));width:calc(100vw - 24px)}}
 </style>
 <script>/* APEX-REF11-HUD osztalyfelvetel; kill: ?noref11hud=1 */
 (function(){try{
