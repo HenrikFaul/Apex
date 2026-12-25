@@ -1,5 +1,12 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-25 — Grand Prix Nippon: Fudzsi – Hakone Turnpike – Tokió
+- **Új pálya:** 27,8 km rajttól célig, egyetlen menetben reggeltől éjszakáig: Fudzsi, cseresznyefa-alagút, Asi-tó, ködös szentélyhágó, Yokohama Bay Bridge, Rainbow Bridge, Sindzsuku, Aszakusza.
+- **Két szamuráj-kolosszus:** egy 35 méteres álló bronzszobor a tónál és egy 30 méteres térdelő kőszobor a szentély hajtűkanyarjában.
+- **Éjszakai Tokió:** esős neonkanyon, tükröződő aszfalt, tűzijáték az öböl fölött, lampionfüzérek, világító sárkányok, dobszó.
+- **Hulló szirmok:** az elhaladó autó örvénye felkapja őket.
+- Leírás: `docs/NIPPON.md`.
+
 ## 2026-12-24 — Tour de Tatras, Szabadság útja: Tatranská Lomnica – Starý Smokovec – Mengusovce
 - **Új pálya:** 21,1 km a valódi úton, rajttól célig, a Gerlach, a Slavkovský štít és a Kriváň valódi gerincei alatt.
 - **Tátrai villamos:** a valódi vágány és felsővezeték végig az út mellett fut, rajta járó piros szerelvényekkel, megállókkal.
