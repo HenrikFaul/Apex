@@ -9,6 +9,11 @@ Spa, Silverstone, Monza, Suzuka, Interlagos, Austin, Zandvoort, Red Bull Ring, B
 - **Döntött kanyarok:** Daytona meredek fala és Zandvoort két döntött kanyarja.
 - **APEX Alpenring:** a kitalált pálya új, valódi méretű vonalat kapott egy alpesi völgyben.
 - **Mentett versenyek:** az új nyomvonalú pályákon a régi mentés nem folytatható, a játék ezt jelzi.
+## 2026-12-25 — Grande Prêmio do Rio, 6. látványkör: valódi lombok, összefüggő őserdő
+- **Fák:** a korona Blenderben, valódi levelekből készült levélcsomókból áll; természetes törzsek és ágak, kevesebb háromszögből.
+- **Távoli erdő:** nyolc új, Blenderben sütött fa- és erdőkép saját felületiránnyal; a domboldalakat egybefüggő őserdő borítja a gömbölyű bokrok helyett.
+- **Fény:** a lombok árnyékos oldala nem fullad feketébe, éjszaka pedig nem világítanak a fák.
+- **Megváltó, Cascatinha:** eltűnt a téglaház a szobor mellől, a vízesés elől kikerültek a fák.
 
 ## 2026-12-25 — Grande Prêmio do Rio, 3–5. látványkör: élő város, gránitfal, óriás vízesés
 - **Házak:** a Blenderben sütött homlokzatokkal változatos irodaházak, erkélyes tömbök, spalettás gyarmati épületek állnak az egyforma ablakrácsok helyén.
