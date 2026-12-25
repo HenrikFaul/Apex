@@ -23,6 +23,7 @@ a szerzőtől, vagy saját/kereskedelmi licencű modell.
 | Szarvas tehén (Tour de Tatras) | assets/props/uj/t_szarvas_tehen*.glb | blendertojo | https://sketchfab.com/3d-models/7fc717257b5f4c7f9d868c9d973a88e2 | CC BY 4.0, módosítva | 3 151 | 0,1 MB | bekötve |
 | ROSSA RACING logó, R ikon | assets/team/rossa-*, ikon-* | a tulajdonos saját jele | tulajdonos | saját | — | 0,2 MB | bekötve |
 | Archivo betűcsalád (kezdőoldal) | kezdolap/archivo-*.woff2 | The Archivo Project Authors | https://github.com/Omnibus-Type/Archivo | SIL OFL 1.1 | — | 54 KB | bekötve |
+| supabase-js 2.121.0 (szerverkapcsolat, csak bekapcsolt fióknál töltődik le) | lib/kulso/supabase.js | Supabase | https://github.com/supabase/supabase-js | MIT | — | 223 KB | kikapcsolva |
 
 ## Bekötési szabályok
 

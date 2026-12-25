@@ -44,7 +44,7 @@ if(navigator.standalone||matchMedia("(display-mode: standalone)").matches||(matc
     <div>
       <img class="nagylogo" src="assets/team/rossa-logo.webp" width="1100" height="292" alt="">
       <h1>Autóverseny a világ legszebb útjain</h1>
-      <p>A böngésződben fut, ingyen. Nem kell telepíteni és regisztrálni sem.</p>
+      <p id="regisztracio">A böngésződben fut, ingyen. Nem kell telepíteni és regisztrálni sem.</p>
       <a class="gomb" href="jatek">Indul a verseny</a>
     </div>
     <div class="helyszin"><span id="film-hely">Fudzsi, Japán</span><button id="film-gomb" type="button" aria-pressed="false" hidden>Film megállítása</button></div>
@@ -98,7 +98,7 @@ if(navigator.standalone||matchMedia("(display-mode: standalone)").matches||(matc
 
 <footer>
   <div class="ceg"><img src="assets/team/kos.webp" alt="" loading="lazy"><span><b>HENRISLABS</b><small>ROSSA RACING © 2026</small></span></div>
-  <p>A képek és a film a játékból készültek. A mentésed a saját böngésződben marad.</p>
+  <p>A képek és a film a játékból készültek. <span id="mentes-hol">A mentésed a saját böngésződben marad.</span></p>
   <p>Nyomvonalak: © OpenStreetMap közreműködői (ODbL), Tomislav Bacinger (MIT). A modellek szerzői a játékban, a Beállítások alatt olvashatók.</p>
 </footer>
 <script type="module" src="kezdolap/kezdolap.js"></script>

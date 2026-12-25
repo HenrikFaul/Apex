@@ -1,5 +1,6 @@
 /* ROSSA RACING kezdőlap: nyitófilm, túrák, pályafal, időjárás- és autóváltó. */
 import {PALYAK} from "./palyak.js";
+import {BE} from "../lib/kapcsolok.js";
 const $=id=>document.getElementById(id),km=v=>v.toLocaleString("hu-HU",{maximumFractionDigits:1})+" km",PALYA=Object.fromEntries(PALYAK.map(p=>[p[0],p]));
 
 /* sima körvonal a pontokból */
@@ -10,6 +11,9 @@ function ut([,,,,zart,s]){
 const rajz=p=>`<svg viewBox="0 0 400 400" aria-hidden="true"><path pathLength="1" d="${ut(p)}"/></svg>`;
 const mozog=!matchMedia("(prefers-reduced-motion: reduce)").matches;
 const huz=svg=>{if(mozog)svg.querySelector("path").animate([{strokeDasharray:"0 1"},{strokeDasharray:"1 0"}],{duration:900,easing:"cubic-bezier(.3,0,.2,1)"});};
+
+/* bekapcsolt fióknál (lib/kapcsolok.js) a szöveg is igazodik */
+if(BE.fiok!=="ki"){$("regisztracio").textContent=BE.fiok==="kotelezo"?"A böngésződben fut, ingyen. Telepíteni nem kell, csak egy fiókot létrehozni.":"A böngésződben fut, ingyen. Nem kell telepíteni, és fiók nélkül is játszhatsz.";$("mentes-hol").textContent="A mentésed a böngésződben van, belépve a fiókodban is.";}
 
 /* fejléc */
 new IntersectionObserver(([e])=>document.querySelector(".fej").classList.toggle("lent",!e.isIntersecting),{rootMargin:"-45% 0px 0px"}).observe($("eleje"));
