@@ -1531,6 +1531,7 @@ import {buildDolomiti,dolomitiVege,dolomitiJel,dolomitiHely,dolomitiTapadas,DOLO
 import {loadAlakok,rajtracs,rajtracsVege,keepAlakok,alakIdo} from "./lib/alakok.js";
 import {buildGarda,gardaHely,gardaTapadas,gardaVege,keepGarda,GARDA_MODELLEK} from "./lib/garda.js";
 import {trackLook,SKIES} from "./lib/looks.js";
+import {diszModellek,diszEpit} from "./lib/valos-disz.js";
 import {valosPalyak,valosBe,valosKesz,valosVan,valosMagas,valosTerep,valosUt,valosSzint,valosHid,hely,valosViz,valosHely,valosTer,borit,vizTav,vizSzint,valosHidon} from "./lib/valos.js";
 import {applyTeamLivery,markPaint,teamTextures,gridCrew,keepTeam,masolatFest} from "./lib/livery.js";
 import * as KARRIER from "./lib/karrier.js";
@@ -26528,6 +26529,8 @@ const tajAdat=(gen,o)=>({G:envGroup,nyilt:NYILT,camera,...savAdat(),W:ROAD_W,wal
     low:IS_MOBILE||cfg.quality==="low",mobil:IS_MOBILE,stats:envStats,anims:cinematicAnims,floodHeads,rng,bannerTex,hasModel,nap:gardaNap(),
     csomok:l=>{const c=new THREE.Color();chunkedInst(csomoForma(),csomoAnyag(),l,(t,i,m)=>{dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.rot,0);dummy.scale.set(t.w,t.h,t.w);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);m.setColorAt(i,c.setRGB(...t.c));},{shadow:false,pad:3,cell:70,name:"fucsomok"});dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);},
     hullam:waterNormalTex(),szunet:keretes(()=>_envYield(gen,"dolomiti"),()=>24),el:()=>gen===_envBuildGen,...o});
+/* a mért versenypályák saját látványosságai: lib/valos-disz.js; zonak: ide kerülnek a foglalt helyek {x,z,r} */
+const diszAdat=(gen,zonak)=>tajAdat(gen,{id:currentTrack.id,zonak,talaj:groundAt,tav:trackDist,ejjel:cfg.weather==="night",idojaras:cfg.weather,local,kozep:envCenter});
 async function dolomitiKornyezet(gen){
   dolKesz="";
   floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
@@ -26641,7 +26644,7 @@ async function buildEnvironment(){ /* APEX-NEXT9 async */ /* REF10-START */
   let standPlan=[];const clearZones=[]; // kemping/épület zónák, ahová fa nem kerül
   envStats={track:def.id,kind:kind};window.__apexEnvStats=envStats;
   if(look().wonder)await loadWonder();
-  await(def.garda?loadModelsLazan(GARDA_MODELLEK):def.dolomiti?loadModelsLazan(def.rio?RIO_MODELLEK:def.nippon?NIPPON_MODELLEK:def.tatra?tatraModellek(IS_MOBILE,def.szakaszok?szakaszAt(turaKezd)+1:def.tatra):def.helvetia?HELVETIA_MODELLEK:DOLOMITI_MODELLEK):loadModels(trackModels()));osz.value=look().autumn||0;
+  await(def.garda?loadModelsLazan(GARDA_MODELLEK):def.dolomiti?loadModelsLazan(def.rio?RIO_MODELLEK:def.nippon?NIPPON_MODELLEK:def.tatra?tatraModellek(IS_MOBILE,def.szakaszok?szakaszAt(turaKezd)+1:def.tatra):def.helvetia?HELVETIA_MODELLEK:DOLOMITI_MODELLEK):loadModels(trackModels().concat(diszModellek(def.id,IS_MOBILE||cfg.quality==="low"))));osz.value=look().autumn||0;
   if(_gen!==_envBuildGen)return;
   p0bldReset(def.id);apexIntUni.uNeon.value=look().neon;apexIntUni.uCity.value=look().street?1:.25; /* APEX-P0BLD */
   {const G=await valosBe(def);if(_gen!==_envBuildGen)return;valosKesz(G,samples,ROAD_W/2+p0id(def).wall,(i,dx,dz)=>bankY(i,THREE.MathUtils.clamp(dx*sides[i].x+dz*sides[i].z,-ROAD_W/2,ROAD_W/2)));}
@@ -26677,6 +26680,7 @@ if(def.dolomiti){await dolomitiKornyezet(_gen);return;}
     if(def.id==="suzuka")buildSuzukaCinematic(clearZones);
     if(def.id==="daytona")buildDaytonaCinematic();
     if(def.id==="hungaroring")buildHungaroringCinematic(clearZones);
+    if(VT){await diszEpit(def.id,diszAdat(_gen,clearZones));if(_gen!==_envBuildGen)return;}
     standPlan=planStands(clearZones);furnishTrack(clearZones);buildTown();buildTelepules(standPlan||[]);buildShore(cfg.weather==="night");
   }
   if(currentTrack.id==="neon-city"){
@@ -26762,7 +26766,7 @@ photoRidges(kind);
     buildDesertHighway(def); // polished60/22
   }else{
     valosHal=valosTer()?await valosTerep({samples,sides,N,bankY,ex:ROAD_W/2+p0id(def).kerbW+p0id(def).runoffW,W2:ROAD_W/2,low:(typeof IS_MOBILE!=="undefined"&&IS_MOBILE)||cfg.quality==="low",tint:[1.1,1.1,1.1]},()=>_envYield(_gen,"terep")):null;if(_gen!==_envBuildGen)return;
-    buildCityEnv(def,kind);valosHal=null;
+    buildCityEnv(def,kind);valosHal=null;if(valosVan()){await diszEpit(def.id,diszAdat(_gen,[]));if(_gen!==_envBuildGen)return;}
   }
   await _envYield(_gen,"city/nature"); /* APEX-NEXT9 */
   if(def.id==="hungaroring")envGroup.add(buildHungaroringPolished(THREE,
