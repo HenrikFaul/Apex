@@ -11,6 +11,7 @@
 - **Monza:** a régi, döntött ovál maradványai és a hídja a pálya fölött. **Nürburgring:** a várrom a hegyen, a Karussell betonlapjai, útra festett üzenetek.
 - **Red Bull Ring:** kosszobor a kapuíven. **Suzuka:** óriáskerék és hullámvasút mozgó kocsikkal. **Le Mans:** az abroncs alakú híd.
 - **Víz és hó:** a tavak és folyók hulláma távolodva kisimul, mélyebb színű a víz; havazásban a háztetők is fehérek. Éjjel a boxépületek ablakai egyenletesen világítanak.
+- **Javítás:** hosszú pályáról rövidebbre váltva nem akad el a játék a kifutók számításánál; a Hungaroring lelátóinak száma a régi.
 - **Silverstone:** a Wing boxépület. **Daytona:** emeletes, üvegezett lelátósor. **Zandvoort:** víztorony, narancsszínű füst. **Imola:** a Rocca.
 
 ## 2026-12-25 — Valódi versenypályák, 2. kör: jellegzetes helyek 11 pályán
