@@ -7,6 +7,15 @@
 - **Mentés:** a futammentés itt is működik; mentett versenynél rögtön az a szakasz épül fel, ahol a játékos járt.
 - **Üzemanyag és gumi:** a hosszú túrán lassabban fogynak, mert nincs boksz.
 
+## 2026-12-25 — Grand Prix Nippon: Fudzsi – Hakone Turnpike – Tokió
+- **Új pálya:** 27,8 km rajttól célig, egyetlen menetben reggeltől éjszakáig: Fudzsi, cseresznyefa-alagút, Asi-tó, ködös szentélyhágó, Yokohama Bay Bridge, Rainbow Bridge, Sindzsuku, Aszakusza.
+- **Két szamuráj-kolosszus:** egy 35 méteres álló bronzszobor a tónál és egy 30 méteres térdelő kőszobor a szentély hajtűkanyarjában.
+- **Éjszakai Tokió:** esős neonkanyon, tükröződő aszfalt, tűzijáték az öböl fölött, lampionfüzérek, világító sárkányok, dobszó.
+- **Hulló szirmok:** az elhaladó autó örvénye felkapja őket.
+- **Képhűség:** ágas-bogas cseresznyefák, szélnyírta fenyők, rózsaarany hajnali ég, nézők a rajt fölötti töltésen, torii a tóban, cédruserdő a térdelő szobor körül, sötét, kivilágított városkép, sűrűbb tűzijáték.
+- **Javítva:** másik hegyi pályáról tátrai pályára váltva elromlott a kép fényereje és hibát jelzett a hang; a pálya állapotát a játék most csak a felépülése után frissíti.
+- Leírás: `docs/NIPPON.md`.
+
 ## 2026-12-25 — Futammentés és a Tour de Tatras utolsó szakasza
 - **Futammentés minden pályán:** szünetben a MENTÉS ÉS KILÉPÉS gomb elteszi a verseny teljes állását (minden autó helye, sebessége, köre, gumija, üzemanyaga, sérülése, az idő és a beállítások). A főmenü MENTETT VERSENY kártyájáról folytatható: a játék szünetben tölti vissza, a FOLYTATÁS után 3-2-1 van.
 - **Önműködő mentés:** 20 másodpercenként és minden szünetnél, így a lap bezárása vagy összeomlása után is megvan a verseny. Célba érés és kilépés törli; a kézi mentés csak célba éréskor vagy a ✕ gombbal törlődik. Legfeljebb 10 mentés fér el, csak ezen a gépen, ebben a böngészőben.
