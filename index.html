@@ -1508,6 +1508,8 @@ body.ref10at.tram06-hud .tbtn[data-k="left"],body.ref10at.tram06-hud .tbtn[data-
 
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
 <script type="module">
+import {MARKA,markaLogo,markaCim} from "./lib/marka.js";
+document.title=markaCim();document.querySelectorAll("[data-marka]").forEach(e=>{e.innerHTML=e.dataset.marka==="logo"?markaLogo():MARKA.alcim;});
 import * as THREE from "three";
 import {EffectComposer} from "three/addons/postprocessing/EffectComposer.js";
 import {RenderPass} from "three/addons/postprocessing/RenderPass.js";
@@ -1543,9 +1545,7 @@ import {trackLook,SKIES} from "./lib/looks.js";
 import {bukoVan,bukoE,bukoS,bukoLejt,bukoTalaj,bukoTerv,bukoEpit,bukoPontok} from "./lib/valos-buko.js";
 import {hazBe,hazKesz,hazVan,hazBox,hazRajta,hazRajt,hazHat,hazLelatok,hazZonak,hazEpit} from "./lib/valos-hazak.js";
 import {diszModellek,diszEpit,nyitottKep} from "./lib/valos-disz.js";
-import {MARKA,markaLogo,markaCim} from "./lib/marka.js";
-document.title=markaCim();document.querySelectorAll("[data-marka]").forEach(e=>{e.innerHTML=e.dataset.marka==="logo"?markaLogo():MARKA.alcim;});
-import {valosPalyak,valosBe,valosKesz,valosVan,valosMagas,valosTerep,valosUt,valosSzint,valosHid,hely,valosViz,valosHely,valosTer,borit,vizTav,vizSzint,valosHidon} from "./lib/valos.js";
+import {valosPalyak,valosBe,valosKesz,valosVan,valosMagas,valosTerep,valosUt,valosSzint,valosHid,hely,valosViz,valosHely,valosTer,borit,vizTav,vizSzint,valosHidon,valosVizAnyag} from "./lib/valos.js";
 import {applyTeamLivery,markPaint,teamTextures,gridCrew,keepTeam,masolatFest} from "./lib/livery.js";
 import * as KARRIER from "./lib/karrier.js";
 import * as FUTAM from "./lib/futammentes.js";
@@ -24250,7 +24250,7 @@ const SIGNS_POLISHED_TUNE = {
   chevronMax: 10, chevronCurvMin: 0.008, chevronSep: 40, // minta-távolság
   brands: [ // a meglévő 10 márka (10502) + magyar szlogen + logójel-típus
     ["VELTRA",  "#10141a", "#ffffff", "SEBESSÉG MINDENEK FELETT", "bolt"],
-    [MARKA.nev,    "#c8102e", "#ffffff", "A CSÚCSRA TÖRÜNK",         "peak"],
+    [MARKA.nev,    "#c8102e", "#ffffff", MARKA.alcim.toUpperCase(),  "kezdobetu"],
     ["NORDWALD","#0c2a4a", "#bfe3ff", "ÉSZAKI PRECIZITÁS",        "pine"],
     ["OKTAN+",  "#f5a400", "#181008", "TÖBB OKTÁN, TÖBB ERŐ",    "drop"],
     ["VOLTRIC", "#0a2e1e", "#7dffc4", "ELEKTROMOS LENDÜLET",      "bolt"],
@@ -24363,6 +24363,7 @@ function applySignsWeather(w) {
 }
 
 /* ---------- textúra-festők ---------- */
+const signsMarkaAlap = "#a80d24"; // a saját jel betűje a tábla alapszínében
 function _signsLogo(x, type, cx, cy, s, col) {
   x.save(); x.translate(cx, cy); x.fillStyle = col; x.strokeStyle = col;
   x.lineWidth = s * 0.14; x.lineJoin = "round";
@@ -24370,9 +24371,10 @@ function _signsLogo(x, type, cx, cy, s, col) {
   if (type === "bolt") { x.moveTo(s*.18,-s); x.lineTo(-s*.42,s*.18);
     x.lineTo(-s*.02,s*.18); x.lineTo(-s*.18,s); x.lineTo(s*.42,-s*.18);
     x.lineTo(s*.02,-s*.18); x.closePath(); x.fill(); }
-  else if (type === "peak") { x.moveTo(-s,s*.7); x.lineTo(0,-s);
-    x.lineTo(s,s*.7); x.lineTo(s*.38,s*.7); x.lineTo(0,-s*.28);
-    x.lineTo(-s*.38,s*.7); x.closePath(); x.fill(); }
+  else if (type === "kezdobetu") { // a játék nevének kezdőbetűje dőlt táblából kivágva (körben a bejegyzett védjegy jele volna)
+    x.moveTo(-s*.62,-s*.95); x.lineTo(s*1.12,-s*.95); x.lineTo(s*.62,s*.95); x.lineTo(-s*1.12,s*.95); x.closePath(); x.fill();
+    x.font = "italic 900 " + s*1.75 + "px Arial"; x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillStyle = signsMarkaAlap; x.fillText(MARKA.nev[0], -s*.03, s*.1); }
   else if (type === "pine") { for (let i=0;i<3;i++){ const w=s*(1-i*.28),
       y=s*.75-i*s*.62; x.moveTo(-w,y); x.lineTo(0,y-s*.72); x.lineTo(w,y);
       x.closePath(); } x.fill(); x.fillRect(-s*.1,s*.72,s*.2,s*.34); }
@@ -26256,7 +26258,7 @@ function planStands(zones){
   for(let i=0;i<N;i+=4)if(curv[i]>.0035&&curv[i]>=curv[(i+8)%N]&&curv[i]>=curv[(i-8+N)%N])turns.push(i);
   /* mért pályán a valódi lelátók állnak a helyükön; a sorsolt csak ott pótol, ahol kevés az adat */
   for(const p of hazLelatok()){out.push(p);for(let lx=-p.w/2+8;lx<p.w/2;lx+=16)zones.push({...local(p,lx,-8),r:17,stand:true});}
-  for(let q=0;q<160&&out.length<Math.min(4,L.stands);q++){
+  for(let q=0;q<160&&out.length<(hazVan()?Math.min(4,L.stands):L.stands);q++){
     const corner=q<90&&turns.length,i=corner?turns[Math.floor(r()*turns.length)]:Math.floor(r()*N),sgn=corner?(signedCurv[i]>0?1:-1):r()<.5?-1:1,s=(i+(corner?-6+r()*12:0))*segLen;
     if(s<190||s>trackLen-150)continue;
     const p=sideSpot(s,sgn,off),w=40+Math.floor(r()*4)*12;let ok=true;
@@ -26292,7 +26294,7 @@ function szurkoloiFalvak(zones,put,ground){
   if(dob.length){if(!dobogoGeo){const l=[];for(let k=0;k<5;k++){const h=.75+k*.46+.6,b=new THREE.BoxGeometry(24.4,h,1.06);b.translate(0,h/2-.6,8.1-k*1.05);l.push(b);}dobogoGeo=mergeGeometries(l,false);dobogoGeo.userData.shared=true;}
     const m=new THREE.InstancedMesh(dobogoGeo,dobogoMat,dob.length),D=new THREE.Object3D();dob.forEach((t,i)=>{D.position.set(t.x,t.y,t.z);D.rotation.set(0,t.rot,0);D.updateMatrix();m.setMatrixAt(i,D.matrix);});
     m.name="uj-dobogo";m.castShadow=m.receiveShadow=true;m.userData.noMerge=true;m.computeBoundingSphere();envGroup.add(m);
-    const t=bannerTex(def.id.replace(/-(gt|city)$/,"").replace(/-/g," ").toUpperCase(),"#"+new THREE.Color(L.trim[0]).getHexString(),"#ffffff"),bm=new THREE.InstancedMesh(new THREE.PlaneGeometry(9,1.42),new THREE.MeshStandardMaterial({map:t,roughness:.7,side:THREE.DoubleSide}),dob.length);
+    const t=bannerTex(def.id.replace(/^apex-/,MARKA.nev+"-").replace(/-(gt|city)$/,"").replace(/-/g," ").toUpperCase(),"#"+new THREE.Color(L.trim[0]).getHexString(),"#ffffff"),bm=new THREE.InstancedMesh(new THREE.PlaneGeometry(9,1.42),new THREE.MeshStandardMaterial({map:t,roughness:.7,side:THREE.DoubleSide}),dob.length);
     dob.forEach((q,i)=>{const p=local(q,0,2.9);D.position.set(p.x,q.y+5.2,p.z);D.rotation.set(0,q.rot,0);D.updateMatrix();bm.setMatrixAt(i,D.matrix);});bm.name="uj-szurkmolino";bm.userData.noMerge=true;bm.computeBoundingSphere();envGroup.add(bm);}
   putCrowd(ppl,91);envStats.szurkFalu=szurkFalu.length;
 }
@@ -26418,7 +26420,7 @@ function buildStreet(anchors){
 }
 /* Tenger vagy tó hajókkal */
 function buildShore(night){
-  if(valosVan()){const w=valosViz();if(!w)return;envGroup.add(w);upgradeWaterMaterial(w,night);const r=rng(trackSeed(currentTrack.id)^0x5ea),b={jacht:[],vitorlas:[]};
+  if(valosVan()){const w=valosViz();if(!w)return;envGroup.add(w);valosVizAnyag(upgradeWaterMaterial(w,night),night);const r=rng(trackSeed(currentTrack.id)^0x5ea),b={jacht:[],vitorlas:[]};
     for(let i=0;i<look().boats;i++){const q=valosHely(r,k=>k===80?1:0,90);if(!q||vizTav(q[0],q[1])<45||trackDist(q[0],q[1])[0]>900)continue;b[r()<.35?"jacht":"vitorlas"].push({x:q[0],z:q[1],y:vizSzint(q[0],q[1]),rot:r()*6.28,s:1.1,c:[0x1d4f86,0xc8302c,0xf0f0f0][i%3]});}
     for(const n in b)if(b[n].length)putProps(n,b[n]);return;}
   if(!envSea)return;const e=envSea,r=rng(trackSeed(currentTrack.id)^0x5ea),w=new THREE.Mesh(new THREE.PlaneGeometry(3400,3400),new THREE.MeshStandardMaterial({color:0x14425e,roughness:.07,metalness:.55}));
@@ -26453,7 +26455,7 @@ function buildFucsomok(r){
 /* Reklámszalag a természeti pályák egyenesein: hol korlát, hol színes fal */
 function szalagTerv(){
   if(look().wall||look().street||currentTrack.id==="desert-highway")return null;
-  const r=rng(trackSeed(currentTrack.id)^0x2b1d),L=look(),C=h=>new THREE.Color(h),sot=(h,k)=>C(h).multiplyScalar(k).getHex(),ny=currentTrack.id.replace(/-gt$/,"").replace(/-/g," ").toUpperCase();
+  const r=rng(trackSeed(currentTrack.id)^0x2b1d),L=look(),C=h=>new THREE.Color(h),sot=(h,k)=>C(h).multiplyScalar(k).getHex(),ny=currentTrack.id.replace(/^apex-/,MARKA.nev+"-").replace(/-gt$/,"").replace(/-/g," ").toUpperCase();
   const M={};for(const sgn of[-1,1]){const a=M[sgn]=new Uint8Array(N+2);let i=0;while(i<N){const n=Math.round((60+r()*90)/segLen),be=r()<.62||i*segLen<150||i*segLen>trackLen-200;if(be)for(let k=i;k<Math.min(N,i+n);k++)a[k]=1;i+=n;}}
   return{A:{bg:[sot(L.trim[0],.34),sot(L.trim[0],.8)],ink:[L.trim[1],L.kerb[1],0xffffff],text:[ny,"VELTRA","NORDWALD","OKTAN+"]},be:(i,sgn)=>!!M[sgn][i%N]};
 }
