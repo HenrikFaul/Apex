@@ -3,16 +3,18 @@
 ## 2026-12-25 — Új név: ROSSA – Realistic World Car Tour
 - **Név:** a menüben, a versenykijelzőn, a reklámtáblákon, neonokon, molinókon, rajttáblán, graffitiken és a telepített alkalmazásban is ROSSA, illetve ROSSA RACING áll az APEX helyén. A menüben a név alatt az alcím is látszik.
 - **Egy beállítás:** a név, az alcím, a cégnév és a weboldal a `lib/marka.js` tábláiból jön; a képekbe égetett nevek helyére a játék rajzolja az aktuálisat.
+- **Jel:** a pályák fölötti kapukon a régi „A” alakú jel helyén a név kezdőbetűje áll gyűrűben, alatta az alcím.
 - **Weboldal:** www.rossaracing.com. A mentett karrier megmarad, de címenként külön tárolódik: a régi címen szerzett haladás az új címen nem jelenik meg.
 ## 2026-12-25 — Valódi versenypályák, 2. kör: valódi épületek, bukóterek, jellegzetes helyek
 - **Bukóterek:** a kanyarok külső ívén széles kavicságyak és aszfaltos kifutók, kijjebb tett korláttal; a szélességük az érkezési sebességhez igazodik.
 - **Épületek:** 21 pályán a térkép szerinti lelátók, boxutcák, hangárok, házak és belső utak állnak a helyükön, a valódi alaprajzukkal.
 - **Monza:** a régi, döntött ovál maradványai és a hídja a pálya fölött. **Nürburgring:** a várrom a hegyen, a Karussell betonlapjai, útra festett üzenetek.
 - **Red Bull Ring:** kosszobor a kapuíven. **Suzuka:** óriáskerék és hullámvasút mozgó kocsikkal. **Le Mans:** az abroncs alakú híd.
+- **Víz és hó:** a tavak és folyók hulláma távolodva kisimul, mélyebb színű a víz; havazásban a háztetők is fehérek. Éjjel a boxépületek ablakai egyenletesen világítanak.
 - **Silverstone:** a Wing boxépület. **Daytona:** emeletes, üvegezett lelátósor. **Zandvoort:** víztorony, narancsszínű füst. **Imola:** a Rocca.
 
 ## 2026-12-25 — Valódi versenypályák: pontos vonal, valódi méret, valódi táj (22 pálya)
-Spa, Silverstone, Monza, Suzuka, Interlagos, Austin, Zandvoort, Red Bull Ring, Bahrein, Dzsidda, Melbourne, Sanghaj, Miami, Imola, Barcelona, Montréal, Mexikóváros, Katar, Le Mans, Daytona, Nürburgring Nordschleife és az ROSSA Alpenring.
+Spa, Silverstone, Monza, Suzuka, Interlagos, Austin, Zandvoort, Red Bull Ring, Bahrein, Dzsidda, Melbourne, Sanghaj, Miami, Imola, Barcelona, Montréal, Mexikóváros, Katar, Le Mans, Daytona, Nürburgring Nordschleife és a ROSSA Alpenring.
 - **Nyomvonal:** a pályák a valódi, térképen mért vonalukat követik, kicsinyítés nélkül. A Nordschleife 20,7 km, Le Mans 13,6 km, Spa 7 km. A rajtvonal és a menetirány is a valódi.
 - **Emelkedők:** a valódi szintkülönbségek: Spa 105 méter, a Nordschleife 288 méter. Suzukában a pálya hídon keresztezi önmagát.
 - **Táj:** a dombok, erdők, tavak, folyók és tengerpartok a helyükön vannak. Melbourne-ben a tó, Montréalban a sziget, Dzsiddában a tengerpart látszik.
