@@ -5,6 +5,7 @@ import sys, os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import nippon_modellek as nm
 from rio_modellek import *
+from mathutils import noise
 g=nm.g;g.tavoli=lambda *a:None;R=random.Random(11)
 FBET=lambda:anyag("vil_beton",(.62,.60,.56),fe=.16,csorgas=.3);SAC=lambda:anyag("sotetacel",(.10,.105,.115),fe=.2,fs=.4);EZU=lambda:anyag("ezustlemez",(.74,.76,.78),fe=.08,fs=.15);FMEM=lambda:anyag("ponyva_f",(.93,.93,.90),fe=.07,csorgas=.12)
 UVS=lambda:anyag("kekuveg",(.030,.042,.054),fe=.35,fs=.3);TERM=lambda:anyag("burkolat",(.46,.44,.41),fe=.3,fs=.4)
@@ -178,7 +179,8 @@ def aranytal():
     for l,m in zip(T,c):halo([p for t in l for p in t],[(3*i,3*i+1,3*i+2) for i in range(len(l))],m)
     [henger(P(j,a),P(j+1,a),.42,.42,c[2],4,False) for j in range(len(pr)-1) for a in range(0,n,1)];f=LED("arany",(1.,.56,.16),1.7)
     for j in(1,3,5):
-        for a in range(0,n,2):p=P(j,a);gomb(p.x*1.004,p.y*1.004,p.z,1.0,f,1,6)
+        for a in range(0,n,2):p=P(j,a);gomb(p.x*1.004,p.y*1.004,p.z,1.3,f,1,6)
+    for j in(2,4,6):csov([P(j,a+.5*(j%2)*0)*1.003 for a in range(n+1)],.55,f,5)
     E=lambda r,z:[V3(r*math.cos(2*pi*a/n),r*.92*math.sin(2*pi*a/n),z) for a in range(n)];loft([E(150,72),E(146,76),E(92,79),E(90,76.5),E(140,71)],FMEM(),False,False);loft([E(140,62),E(66,3)],anyag("ules_ar",(.62,.50,.30),fe=.2,fs=.8),False,False);halo(E(66,2.9),[tuple(range(n))],anyag("gyep_st",(.12,.30,.06),fe=.2))
 def felhold():
     """félhold alakú ikertorony, 211 m"""
@@ -187,14 +189,16 @@ def felhold():
         t=-2.25+4.5*i/m;w=15.5*(1-abs(t/2.3)**1.7)**.7+2.2;x,z=96*math.sin(t),104-92*math.cos(t);d=Vector((math.sin(t),0,-math.cos(t)));c=V3(x,0,z);dy=17*(1-.45*abs(t/2.25));G.append([c-d*w+Vector((0,-dy,0)),c+d*w+Vector((0,-dy*.72,0)),c+d*w+Vector((0,dy*.72,0)),c-d*w+Vector((0,dy,0))])
     hasab(G,u);[halo(q,[(0,1,2,3)],EZU()) for q in(G[0],G[-1])];k=EZU()
     for a,b in((0,1),(3,2)):
-        P=[q[b] for q in G];csov([(p.x,p.y+(-.2 if a==0 else .2),p.z) for p in P],.7,LED("felhold",(1.,.70,.34),1.4),5)
+        P=[q[b] for q in G];csov([(p.x,p.y+(-.2 if a==0 else .2),p.z) for p in P],1.3,LED("felhold",(1.,.70,.34),1.6),5)
     forgas(0,0,[(46,-2),(46,9),(40,12),(20,14)],anyag("homok_v",(.90,.82,.68),fe=.08),40);hasab([gy((0,0,z),46.2,46.2,40) for z in(1,8)],homlok("felh_also",(.80,.72,.55),w=4,h=7,osz=.6))
 # ---------- Barcelona ----------
 def furesz():
     """fűrészfogas, kerekded sziklatornyokból álló hegy a láthatáron (900 m széles)"""
-    s=anyag("konglomerat",(.50,.41,.35),fe=.30,fs=.03,csorgas=.8);s2=anyag("konglomerat2",(.42,.35,.31),fe=.35,fs=.04,csorgas=.8);z=anyag("hegyzold",(.115,.150,.075),fe=.4,fs=.03);N=96;H=lambda t:(math.sin(pi*min(1,max(0,t)))**.55)*(.72+.28*math.sin(t*9+1))
+    s=anyag("konglomerat",(.215,.170,.145),fe=.30,fs=.03,csorgas=.8);s2=anyag("konglomerat2",(.165,.135,.118),fe=.35,fs=.04,csorgas=.8);z=anyag("hegyzold",(.055,.075,.036),fe=.4,fs=.03);N=96;H=lambda t:(math.sin(pi*min(1,max(0,t)))**.55)*(.72+.28*math.sin(t*9+1))
     for i in range(N):
-        t=(i+.5)/N;x=-430+860*t+R.uniform(-5,5);h=190*H(t)*(.74+.40*R.random());y=R.uniform(-26,26)-14*(i%3);r=R.uniform(13,23);forgas(x,y,[(r*1.35,-20),(r*1.12,h*.35),(r*1.0,h*.68),(r*.86,h*.86),(r*.58,h*.96),(r*.24,h*1.0),(0,h*1.012)],s if i%3 else s2,9)
+        t=(i+.5)/N;x=-430+860*t+R.uniform(-5,5);h=190*H(t)*(.74+.40*R.random());y=R.uniform(-26,26)-14*(i%3);r=R.uniform(13,23);forgas(x,y,[(r*1.35,-20),(r*1.12,h*.35),(r*1.0,h*.68),(r*.86,h*.86),(r*.58,h*.96),(r*.24,h*1.0),(0,h*1.012)],s if i%3 else s2,11);me=OB[-1].data
+        for q in me.vertices:q.co+=Vector([noise.noise(q.co*.045+Vector((k*31,0,0)))*9+noise.noise(q.co*.13+Vector((k*17,5,0)))*4 for k in(0,1,2)])
+        for q in me.polygons:q.use_smooth=False
     V=[];K=46;Q=((-190,-30),(-120,.10),(-60,.46),(-22,.72),(30,.72),(120,.1),(190,-30))
     for y,f in Q:V+=[(-560+1120*a/K,y+10*math.sin(a*1.7+y),(150*H((a/K*1120-130)/860)*f if f>0 else f)*(1+.16*math.sin(a*2.3+y*.1))) for a in range(K+1)]
     halo(V,[(j*(K+1)+a,j*(K+1)+a+1,(j+1)*(K+1)+a+1,(j+1)*(K+1)+a) for j in range(len(Q)-1) for a in range(K)],z,True)

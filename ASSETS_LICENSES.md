@@ -185,6 +185,7 @@ A játék Kreditek képernyője modellenként mutatja a szerzőt és licencet.
   belfast_sunset_puresky, qwantani_night_puresky.
 - `assets/tex/gnd-*.webp`, `stone-wall.webp` (Poly Haven, CC0): sand_01, withered_grass, forrest_ground_01,
   large_sandstone_blocks_01.
+- Világpályák jellegzetes tárgyai (`assets/props/uj/w_*.glb`): saját, egyszerűsített értelmezések, a `scripts/props/vilag_modellek.py` készíti; feliratot, logót nem hordoznak.
 - Európai fák (`assets/tex/l-ag.webp`, `l-fa.webp`, `l-fn.webp`, `assets/props/uj/l_fak.bin`): saját, a `scripts/props/lomb_fak.py` rajzolja.
 - Parkoló autók (`assets/props/uj/autok.bin`, `assets/tex/autok.webp`): saját, a `scripts/props/autok.py` rajzolja; márkajel és valódi típus nincs rajtuk.
 - Nézők (`assets/props/crowd.webp`, `scripts/props/nezok.py`): MakeHuman alaptestről és az alapkészlet ruháiról, hajairól készült képek; közösségi feltöltés nincs köztük. Nem valódi személyek. A felhasznált npm-csomag

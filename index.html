@@ -1534,7 +1534,7 @@ import {buildGarda,gardaHely,gardaTapadas,gardaVege,keepGarda,GARDA_MODELLEK} fr
 import {trackLook,SKIES} from "./lib/looks.js";
 import {bukoVan,bukoE,bukoS,bukoLejt,bukoTalaj,bukoTerv,bukoEpit,bukoPontok} from "./lib/valos-buko.js";
 import {hazBe,hazKesz,hazVan,hazBox,hazRajta,hazRajt,hazHat,hazLelatok,hazZonak,hazEpit} from "./lib/valos-hazak.js";
-import {diszModellek,diszEpit} from "./lib/valos-disz.js";
+import {diszModellek,diszEpit,nyitottKep} from "./lib/valos-disz.js";
 import {valosPalyak,valosBe,valosKesz,valosVan,valosMagas,valosTerep,valosUt,valosSzint,valosHid,hely,valosViz,valosHely,valosTer,borit,vizTav,vizSzint,valosHidon} from "./lib/valos.js";
 import {applyTeamLivery,markPaint,teamTextures,gridCrew,keepTeam,masolatFest} from "./lib/livery.js";
 import * as KARRIER from "./lib/karrier.js";
@@ -18528,6 +18528,7 @@ function buildCityEnv(def,kind){
       const pt=sm.pos.clone().addScaledVector(sm.side,off);pt.userDataRad=rad;return pt;}):[];
   if(def.id==="singapore")landmarkAnchors.push(SZALLO);
   if(duna){const h=_henrisPlacement();landmarkAnchors.push({x:h.x,z:h.z,y:h.y,userDataRad:64,clone(){return new THREE.Vector3(h.x,h.y,h.z);}});}
+  if(valosVan())for(const k of nyitottKep(def.id,{trackLen,sampleAt}))landmarkAnchors.push(Object.assign(new THREE.Vector3(k.x,0,k.z),{userDataRad:k.userDataRad}));
   streetShops=buildStreet(landmarkAnchors);
   for(let i=0;i<N;i+=3){
     for(const sgn of[-1,1]){
@@ -18652,7 +18653,7 @@ function buildCityEnv(def,kind){
     dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
   }
   if(desert)buildDesertRocks(def);
-  if(!(look().street||{}).block)buildCityDensityPatch(def,kind,dens,night,landmarkAnchors); // a díszes háztömbök mellé nem kellenek dobozházak
+  if(!(look().street||{}).block&&!look().laza)buildCityDensityPatch(def,kind,dens,night,landmarkAnchors); // a díszes háztömbök mellé nem kellenek dobozházak
   buildCityWetPatch2(def,kind,dens,night,landmarkAnchors);
   buildHighwayPanoramaPolished(def,night); // polished 23
   if(def.id==="neon-city")buildNeonCityPolished(def,night); // polished 06
