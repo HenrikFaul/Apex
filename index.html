@@ -33841,7 +33841,7 @@ const sparks = {
 /* Fenékszikra: nagy sebességnél a bukkanókon és a völgyekben leér a fenéklemez, a rázókövön a külső oldala szikrázik. ker: rázókövön jár */
 function autoSzikra(o,tx,tz,v,s,ker,dt,ritka){
   const g=!!gardaAll,k=THREE.MathUtils.clamp((v-(g?38:50))/25,0,1);if(!k&&!ker)return;
-  const e=Math.max(k*bukkano(s,g?.5:.3),k*THREE.MathUtils.clamp(((o._osszeny||0)-2.2)/7,0,1),ker?.7:0)*(cfg.weather==="rain"?.4:1);
+  const e=Math.max(k*bukkano(s,g?.5:.3),k*THREE.MathUtils.clamp(((o._osszeny||0)-2.2)/7,0,1),ker?.7:0,g&&gardaAll.szik?k*gardaAll.szik*.42*Math.max(0,Math.sin(s*.031+(o===player?0:o.lat||1))):0)*(cfg.weather==="rain"?.4:1);
   if(e>.04)fenek(o,o.pos.x-tx*2.1,o.pos.y,o.pos.z-tz*2.1,tx,tz,v,e,dt,ker?Math.sign(o.lat):0,IS_MOBILE?ritka*.6:ritka);
 }
 /* a pálya függőleges íve mennyire nyomja össze a futóművet (m/s²) */

@@ -1,5 +1,13 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-25 — Grand Prix Nippon, 3. kör: virágalagút, szikrák, aranyló tó
+- **Összeboruló cseresznyefák:** a Hakone Turnpike fölött nagyobb, szélesebb koronák zárnak össze.
+- **Festett sárkányfejek:** vörös homlok, tusrajz a pofán.
+- **Piros-fehér rázókő** a kanyarok belső ívén és a szűk kanyarok kijáratán.
+- **Szikrák:** nagy tempónál a fenéklemez szakaszosan szikrát húz, az ellenfeleké is.
+- **Asi-tó:** mélyebb smaragd víz, a nap alatt arany csillogással.
+- **Este:** a hegyek és a távoli erdő átveszik az alkony színét, a házfalakra alulról felkúszik az utca fénye, több ablak világít, egyszerre több tűzijáték látszik.
+
 ## 2026-12-25 — Grand Prix Nippon, 2. kör: fények, köd, sárkányok
 - **Aranyló reggel:** a rajtnál, a virágalagútban és az Asi-tónál elölről, balról süt az alacsony nap; a cseresznyefák, a szobor és az út meleg ellenfényben állnak.
 - **Szentélyhágó:** mohás, repedezett kőszobor valódi kőtömb talapzaton, fénypászták a cédrusok közt, gomolygó köd, nedvesen csillogó út.
