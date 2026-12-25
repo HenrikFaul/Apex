@@ -1522,6 +1522,8 @@ import {HELVETIA,HSZEKTOR} from "./lib/helvetia-palya.js";
 import {TATRA1,TATRA,TATRA3,TATRA4,TATRAK,TSZEKTOR,tatraSzakasz} from "./lib/tatra-palya.js";
 import {NIPPON,NSZEKTOR} from "./lib/nippon-palya.js";
 import {buildNippon,nipponJel,nipponHely,nipponTapadas,ragyogas,NIPPON_MODELLEK} from "./lib/nippon.js";
+import {RIO,RSZEKTOR} from "./lib/rio-palya.js";
+import {buildRio,rioJel,rioHely,rioTapadas,RIO_MODELLEK} from "./lib/rio.js";
 import {buildTatra,tatraJel,tatraHely,tatraTapadas,tatraModellek,tatraRacsKi} from "./lib/tatra.js";
 import {buildHelvetia,helvetiaJel,helvetiaHely,helvetiaTapadas,HELVETIA_MODELLEK} from "./lib/helvetia.js";
 import {buildDolomiti,dolomitiVege,dolomitiJel,dolomitiHely,dolomitiTapadas,DOLOMITI_MODELLEK} from "./lib/dolomiti.js";
@@ -5576,7 +5578,7 @@ if(!_apexLayoutOld){const _x={"apex-alpen":[{"x":0.05,"y":0.7523,"e":2},{"x":0.2
 const BUDAPEST={id:"budapest",name:"Budapest — Duna-parti esti pálya",country:"Magyarország",city:"Budapest",length_km:4.4,corners:14,type:"utcai",
   environment:"város, folyópart",time_of_day:"éjszaka",priority:1,series:"APEX Budapest",landmarks:["HENRISLABS torony","Országház","Lánchíd","kivilágított paloták"],track_width_m:13,elevation:"sík",
   control_points:[{x:.90,y:.70},{x:.905,y:.52},{x:.90,y:.34},{x:.89,y:.20},{x:.82,y:.10},{x:.69,y:.09},{x:.60,y:.17},{x:.62,y:.31},{x:.52,y:.41},{x:.36,y:.35},{x:.20,y:.40},{x:.13,y:.56},{x:.22,y:.70},{x:.38,y:.66},{x:.51,y:.73},{x:.59,y:.88},{x:.74,y:.92},{x:.86,y:.85}]};
-const ALL_TRACKS=[GARDA,GARDA_ROVID,DOLOMITI,HELVETIA,NIPPON,TATRAK,TATRA1,TATRA,TATRA3,TATRA4,BUDAPEST,APEX_ALPEN,NEON_CITY,DESERT_HIGHWAY].concat(TRACK_DB.tracks);
+const ALL_TRACKS=[GARDA,GARDA_ROVID,DOLOMITI,HELVETIA,NIPPON,RIO,TATRAK,TATRA1,TATRA,TATRA3,TATRA4,BUDAPEST,APEX_ALPEN,NEON_CITY,DESERT_HIGHWAY].concat(TRACK_DB.tracks);
 /* ===== APEX-P0IDENTITY: pálya-karakter rendszer (P0 sáv 5/5) =====
    Minden pálya saját: szélesség, kerb-típus/szélesség/profil, kifutó-anyag/
    szélesség/tint, fal-közelség (sín+kerítés+fizikai limit együtt mozog),
@@ -5599,6 +5601,7 @@ const P0_IDENTITY={
  "tatra":{"label":"Valódi út rajttól célig: határhíd, Ždiar, vízesés, naplemente — 28,2 km","arch":"orszagut","w":9,"kerb":"flat","kerbW":0.6,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":328,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.5,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Határhíd, Ždiar, vízesés és viadukt, Lomnici-csúcs"},
  "helvetia":{"label":"Vízesés, tópart, szerpentinek, óváros — 25,6 km","arch":"orszagut","w":11.5,"kerb":"flat","kerbW":0.9,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"b8ab96","wall":2.3,"elev":135,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.5,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Eiger, Staubbach, Brienzi-tó, Bürgenstock, Kapellbrücke"},
  "nippon":{"label":"Fudzsi, szamurájok, öbölhidak, éjszakai Tokió — 27,8 km","arch":"orszagut","w":12,"kerb":"flat","kerbW":0.9,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"a9a8a6","wall":2.3,"elev":280,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.4,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Fudzsi, Asi-tó, Yokohama Bay Bridge, Rainbow Bridge, Sindzsuku, Aszakusza"},
+ "rio":{"label":"Copacabana, esőerdő, Megváltó, szambastadion — 73 km","arch":"orszagut","w":12,"kerb":"flat","kerbW":0.9,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.9,"runoffTint":"a9a6a0","wall":2.3,"elev":580,"f1":1,"f2":2,"grip":1.0,"offGrip":0.55,"bump":0.45,"fog":1.0,"expo":0.02,"dens":1.0,"lm":"Copacabana, Ipanema, Vista Chinesa, Megváltó Krisztus, Arcos da Lapa, Sambódromo, Cukorsüveg"},
  "monaco":{"label":"Szűk utcai — falak között","arch":"utcai-szuk","w":10.5,"kerb":"painted","kerbW":0.7,"kerbH":0.015,"kerbTint":"ffffff","runoff":"concrete","runoffW":0.7,"runoffTint":"b9bec6","wall":1.9,"elev":22,"f1":1,"f2":3,"grip":0.96,"offGrip":0.62,"bump":0.75,"fog":1.15,"expo":-0.02,"dens":1.1,"lm":"kikötő, alagút, Casino"},
  "singapore":{"label":"Éjszakai utcai — reflektoros","arch":"utcai-ej","w":11.5,"kerb":"flat","kerbW":0.9,"kerbH":0.03,"kerbTint":"ffffff","runoff":"concrete","runoffW":1.0,"runoffTint":"8f9aa8","wall":2.2,"elev":3,"f1":2,"f2":3,"grip":0.97,"offGrip":0.6,"bump":0.55,"fog":0.85,"expo":0.03,"dens":1.0,"lm":"Marina Bay Sands, Flyer"},
  "las-vegas":{"label":"Gyors utcai — hosszú egyenesek","arch":"utcai-gyors","w":14.0,"kerb":"flat","kerbW":1.0,"kerbH":0.03,"kerbTint":"ffe9f2","runoff":"asphalt","runoffW":1.6,"runoffTint":"4c4f58","wall":2.6,"elev":3,"f1":1,"f2":2,"grip":1.0,"offGrip":0.66,"bump":0.35,"fog":0.8,"expo":0.02,"dens":1.05,"lm":"Sphere, Strip neon"},
@@ -26417,8 +26420,8 @@ function gardaTick(dt){
 let dolSzekt=-1,dolKesz="";
 function dolomitiTick(dt){
   if(dolKesz!==currentTrack.id)return; /* pályaváltáskor a kocka megelőzi a pályaépítést: addig nincs mit frissíteni, a félkész adat NaN fényerőt adna */
-  const hv=!!currentTrack.helvetia,ta=!!currentTrack.tatra,ni=!!currentTrack.nippon,s=korS(player.progress),tu=TURA&&TURA.akt?turaTick(s):null,SZ=currentTrack.szektorok||(ni?NSZEKTOR:ta?TSZEKTOR:hv?HSZEKTOR:DSZEKTOR),a=gardaAll=(ni?nipponHely:ta?tatraHely:hv?helvetiaHely:dolomitiHely)(tu?tu.s:s,sampleAt(s).pos.y,dt,{jar:player,kapu:tu?tu.kapu:0,scene,renderer,hemi,sun,ut:player.progress,photoLoad,ej:cfg.weather==="night",nap:cfg.weather==="golden",eso:cfg.weather==="rain",eg:skyUni});
-  gardaFeny=a.feny;ragyogas(bloomPass,ni?a.ejj:0);APEX_PHYS.setSuru(a.suru);AudioSys.setTer(a.vissz);AudioSys.setHely(a.hang||null);alakIdo(performance.now()*.001);(ni?nipponJel:ta?tatraJel:hv?helvetiaJel:dolomitiJel)(mode==="race"?3.6+raceT:3.6-countdownT);
+  const hv=!!currentTrack.helvetia,ta=!!currentTrack.tatra,ni=!!currentTrack.nippon,ri=!!currentTrack.rio,s=korS(player.progress),tu=TURA&&TURA.akt?turaTick(s):null,SZ=currentTrack.szektorok||(ri?RSZEKTOR:ni?NSZEKTOR:ta?TSZEKTOR:hv?HSZEKTOR:DSZEKTOR),a=gardaAll=(ri?rioHely:ni?nipponHely:ta?tatraHely:hv?helvetiaHely:dolomitiHely)(tu?tu.s:s,sampleAt(s).pos.y,dt,{jar:player,kapu:tu?tu.kapu:0,scene,renderer,hemi,sun,ut:player.progress,photoLoad,ej:cfg.weather==="night",nap:cfg.weather==="golden",eso:cfg.weather==="rain",eg:skyUni});
+  gardaFeny=a.feny;ragyogas(bloomPass,ni||ri?a.ejj:0);APEX_PHYS.setSuru(a.suru);AudioSys.setTer(a.vissz);AudioSys.setHely(a.hang||null);alakIdo(performance.now()*.001);(ri?rioJel:ni?nipponJel:ta?tatraJel:hv?helvetiaJel:dolomitiJel)(mode==="race"?3.6+raceT:3.6-countdownT);
   if(mode==="race"){let k=0;while(k<SZ.length-1&&s>=SZ[k+1][1])k++;if(k!==dolSzekt){dolSzekt=k;if(s-SZ[k][1]<400)toast(SZ[k][0].toUpperCase(),2600);}}
   if(cfg.weather==="golden"){asphaltWD.target.wet=a.viz*.85;asphaltWD.target.puddle=a.viz*.8;const k=a.ugras?1:1-Math.exp(-dt*2.4),t=asphaltWD.state;t.wet+=(asphaltWD.target.wet-t.wet)*k;t.puddle+=(asphaltWD.target.puddle-t.puddle)*k;}
 }
@@ -26485,7 +26488,7 @@ async function dolomitiKornyezet(gen){
   floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
   await loadAlakok(IS_MOBILE);
   if(currentTrack.tatra)tatraSzakasz(currentTrack.tatra);
-  await(currentTrack.nippon?buildNippon:currentTrack.tatra?buildTatra:currentTrack.helvetia?buildHelvetia:buildDolomiti)(tajAdat(gen));
+  await(currentTrack.rio?buildRio:currentTrack.nippon?buildNippon:currentTrack.tatra?buildTatra:currentTrack.helvetia?buildHelvetia:buildDolomiti)(tajAdat(gen));
   if(gen===_envBuildGen)dolKesz=currentTrack.id;
 }
 /* ===== Több szakaszból álló pálya (Tour de Tatras, a teljes túra) =====
@@ -26593,7 +26596,7 @@ async function buildEnvironment(){ /* APEX-NEXT9 async */ /* REF10-START */
   let standPlan=[];const clearZones=[]; // kemping/épület zónák, ahová fa nem kerül
   envStats={track:def.id,kind:kind};window.__apexEnvStats=envStats;
   if(look().wonder)await loadWonder();
-  await(def.garda?loadModelsLazan(GARDA_MODELLEK):def.dolomiti?loadModelsLazan(def.nippon?NIPPON_MODELLEK:def.tatra?tatraModellek(IS_MOBILE,def.szakaszok?szakaszAt(turaKezd)+1:def.tatra):def.helvetia?HELVETIA_MODELLEK:DOLOMITI_MODELLEK):loadModels(trackModels()));osz.value=look().autumn||0;
+  await(def.garda?loadModelsLazan(GARDA_MODELLEK):def.dolomiti?loadModelsLazan(def.rio?RIO_MODELLEK:def.nippon?NIPPON_MODELLEK:def.tatra?tatraModellek(IS_MOBILE,def.szakaszok?szakaszAt(turaKezd)+1:def.tatra):def.helvetia?HELVETIA_MODELLEK:DOLOMITI_MODELLEK):loadModels(trackModels()));osz.value=look().autumn||0;
   if(_gen!==_envBuildGen)return;
   p0bldReset(def.id);apexIntUni.uNeon.value=look().neon;apexIntUni.uCity.value=look().street?1:.25; /* APEX-P0BLD */
   kozelFak=[];propCulling();planSea();planDuna();{const L=look();kerbA.value.set(L.kerb[0]);kerbB.value.set(L.kerb[1]);}
@@ -35371,7 +35374,7 @@ const AudioSys = (() => {
     S.verbGain.gain.setTargetAtTime(0.10 + 0.62 * k, t, 0.12); S.engVerb.gain.setTargetAtTime(0.35 + 0.75 * k, t, 0.12);
   }
   /* A pálya helyi hangjai (vízesés, patak, kolomp, bölény): h = név -> hangerő 0..1, null = csend. Csak a pályán töltődnek le. */
-  const HELYI = { viz: ["t-vizeses", 0.85], patak: ["t-patak", 0.5], kolomp: ["t-kolomp", 0.35], boleny: ["t-boleny", 0.6], zapor: ["t-zapor", 0.7], taiko: ["t-taiko", 0.75], hanabi: ["t-hanabi", 0.6], mozdony: ["t-mozdony", 0.6] };
+  const HELYI = { viz: ["t-vizeses", 0.85], patak: ["t-patak", 0.5], kolomp: ["t-kolomp", 0.35], boleny: ["t-boleny", 0.6], zapor: ["t-zapor", 0.7], taiko: ["t-taiko", 0.75], hanabi: ["t-hanabi", 0.6], samba: ["t-samba", 0.7], mozdony: ["t-mozdony", 0.6] };
   function setHely(h) {
     if (!S.ctx || !S.master) return;
     const e = S.hely || (S.hely = {}), C = S.ctx;
@@ -36171,7 +36174,7 @@ function stepAIInner(ai, dt) {
   const wetF = wet ? (ai.compound === "inter" ? .93 : .70) : 1;
   let mu = spec.grip * wetF * 1.02 *
            (AI_TUNE.gripCal + (pace - 0.945) * 0.85);
-  mu = clamp(mu * p0id(currentTrack).grip * (currentTrack.garda ? gardaTapadas(korS(ai.progress)) : currentTrack.dolomiti ? (currentTrack.nippon ? nipponTapadas : TURA && TURA.akt ? turaTapadas : currentTrack.tatra ? tatraTapadas : currentTrack.helvetia ? helvetiaTapadas : dolomitiTapadas)(korS(ai.progress)) : 1), spec.grip * 0.62, spec.grip * 1.25); /* APEX-P0IDENTITY */
+  mu = clamp(mu * p0id(currentTrack).grip * (currentTrack.garda ? gardaTapadas(korS(ai.progress)) : currentTrack.dolomiti ? (currentTrack.rio ? rioTapadas : currentTrack.nippon ? nipponTapadas : TURA && TURA.akt ? turaTapadas : currentTrack.tatra ? tatraTapadas : currentTrack.helvetia ? helvetiaTapadas : dolomitiTapadas)(korS(ai.progress)) : 1), spec.grip * 0.62, spec.grip * 1.25); /* APEX-P0IDENTITY */
   let vTop = spec.top / 3.6 * ai.skill * cfg.ai * 0.994;
 
   // gumiszalag: folytonos, csak végsebességre (régen ±170 m-nél 3,8%-os
