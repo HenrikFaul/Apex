@@ -21,6 +21,7 @@ Aranyló időjárásban a kör egy teljes nap: rózsás reggel, tiszta délelőt
 ## Úton
 - Tapadás: legfeljebb 14%-kal kisebb a neonkanyon vizes útján, a festett átkelőkön további 7%-kal.
 - A cseresznyefa-alagútban, a házak között és Aszakuszában erősebb a visszhang.
+- A fenéklemez nagy tempónál szikrát húz (`gardaAll.szik`); a hiánya a többi pályán a régi viselkedést adja. A távoli fák alkonyi színe a `faTon` értékből jön (alap: 1,1,1).
 - Aszakuszában dobkar, a Rainbow Bridge-nél és a célnál távoli tűzijáték szól (`scripts/nippon_hangok.py`, saját szintézis).
 
 ## Fájlok
