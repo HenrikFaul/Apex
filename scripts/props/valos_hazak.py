@@ -20,7 +20,7 @@ LEL=re.compile(r'tribun|tribüne|grandstand|\bstand\b|スタンド|grader|arquib
 geo=lambda g:[q for q in getattr(g,'geoms',[g]) if q.geom_type=='Polygon' and q.area>1]
 def teglalap(g):
     r=g.minimum_rotated_rectangle;c=np.array(r.exterior.coords)[:4];a,b=np.hypot(*(c[1]-c[0])),np.hypot(*(c[2]-c[1]));return (c,a,b) if a>=b else (np.roll(c,-1,0),b,a)
-def lelatok(g,ut):
+def lelatok(g,ut,MB=24):
     """ívelt lelátó -> egyenes darabok; minden darab eleje a pálya felé néz"""
     c,a,b=teglalap(g);ki=[]
     if a*b*.8>g.area and a>34:
@@ -33,7 +33,9 @@ def lelatok(g,ut):
     O=[]
     for c,a,b in ki:
         if a<9 or b<4:continue
-        m=c.mean(0);p=np.array(ut.interpolate(ut.project(Point(m))).coords[0]);t=(c[1]-c[0])/a;n=np.array([-t[1],t[0]]);n=n if n@(p-m)>0 else -n;b=min(b,24);f=m+n*b/2
+        m=c.mean(0);h=ut.project(Point(m));p=np.array(ut.interpolate(h).coords[0]);t=(c[1]-c[0])/a;e=np.array(ut.interpolate(min(h+4,ut.length)).coords[0])-np.array(ut.interpolate(max(h-4,0)).coords[0]);e/=max(np.hypot(*e),1e-6)
+        if abs(e@t)<.6 and b>=9 and len(ki)>1:a,b=b,a;t=np.array([-t[1],t[0]]) # mély lelátó szelete: a széles oldala mutat a pálya felé
+        n=np.array([-t[1],t[0]]);n=n if n@(p-m)>0 else -n;b0=b;b=min(b,MB);f=m+n*b0/2
         O.append([f-t*a/2,f+t*a/2,f+t*a/2-n*b,f-t*a/2-n*b])
     return O
 # lelátók, amelyek a térképi adatból hiányoznak: kezdet és vég a pálya mentén (m), oldal (1 jobb, -1 bal), az első sor távolsága az út közepétől, mélység
@@ -112,7 +114,7 @@ def megy(k,S,P0):
     for t,hm,q,d,A,nev in B:
         if len(h)>=MAX:break
         if t==4:
-            for r in lelatok(q,ut):
+            for r in lelatok(q,ut,72 if k=='daytona' else 24):
                 P=Polygon(r)
                 if P.intersects(sav):
                     m=np.array(r);n=m[0]-m[3];n/=np.hypot(*n);kell=0
