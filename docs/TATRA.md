@@ -1,7 +1,8 @@
 # Tour de Tatras
 
-A tátrai átadócsomag (`claude/web-tatra` ág) két szakasza a játékban. Mindkettő nyílt pálya: rajttól célig tart, egy menet.
+A tátrai átadócsomag (`claude/web-tatra` ág) három szakasza a játékban. Mindegyik nyílt pálya: rajttól célig tart, egy menet.
 
+- **1. szakasz** (`tatra1`): 0–26,3 km, Podhale: Zakopane – Poronin – Bukowina Tatrzańska – Jurgów.
 - **2. szakasz** (`tatra`): 26,3–54,5 km, Jurgów határhíd – Ždiar – Tatranská Kotlina – Tatranská Lomnica.
 - **3. szakasz** (`tatra3`): 54,5–75,6 km, Szabadság útja, Tatranská Lomnica – Starý Smokovec – Mengusovce.
 
