@@ -1,5 +1,24 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-25 — A pályák rajza a valódi, nem a tükörképe
+
+- **Pályalista és főmenü:** minden pálya képe tükrözve látszott (a vezetett vonal jó volt). Most észak van felül, a mért versenypályák képe a sűrű mért vonalból készül,
+  a rajttól célig vezető pályák végei nincsenek összekötve.
+- **Kezdőoldal:** ugyanez a javítás mind a 43 körvonalon; a mért pályákét a `scripts/kezdolap_palyak.mjs` frissíti.
+- **Mérőkapu** (`scripts/ellenor/palyavonal.mjs`): jelzi, ha egy valódi versenypálya vonala 5 méternél, hossza 0,5%-nál jobban eltér, fordított az iránya vagy máshol van a rajtja.
+  Most hibás: Monaco, Las Vegas, Yas Marina, Szingapúr, Baku, Hungaroring (nincs mért vonaluk), Interlagos és Mexikóváros (rövidebbek 0,6-0,7%-kal).
+
+## 2026-12-25 — Fiók, közös verseny és fizetés: elkészült alapok, kikapcsolva
+
+- **Kapcsolók** (`lib/kapcsolok.js`): mindhárom rész áll. Így a menüben nem látszik semmi belőlük, és a játék semmilyen szervert nem hív.
+  A bekapcsolás lépései és a szükséges döntések: `docs/FIOK_TOBBJATEKOS_FIZETES.md`.
+- **Fiók** (`lib/fiok.js`): regisztráció, belépés, jelszócsere, adatletöltés, törlés; a karrier, a félbehagyott versenyek és a beállítások követik a játékost.
+- **Közös verseny** (`lib/tobbjatekos.js`): szobakód, legfeljebb nyolc játékos, közös rajt, névtábla a barátok autója fölött, élő végeredmény.
+- **Fizetés** (`lib/penztar.js`, `supabase/functions/`): Stripe vagy Paddle a saját fizetőoldalán; egy kinézeti termék, a támogatói csomag arany-fekete festéssel.
+- **Szerveroldal** (`supabase/`): adatbázis soronkénti jogosultsággal, szerverfüggvények, helyben futó próbák.
+- **Beállítások megőrzése** (ez él): a grafika, a nehézség, a vezetési segéd, a műhely beállításai és a legutóbbi autó a következő indításkor is megmaradnak.
+- **Csapatrádió** (ez él): a játékost a saját nevén szólítja.
+
 ## 2026-12-25 — Kezdőoldal, új logó és ikon
 
 - **Kezdőoldal** (`kezdolap/`): a www.rossaracing.com nyitólapja játékból felvett filmmel, a hat nagy túrával, a 43 pálya kirajzolt nyomvonalával,

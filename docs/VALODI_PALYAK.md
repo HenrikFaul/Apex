@@ -18,8 +18,12 @@ Le Mans, a Nordschleife és Daytona vonala a `scripts/props/valos_osm.json` fáj
 - `lib/valos-disz.js`: pályánkénti látványosságok névsora; a jellegzetes helyek a `lib/valos-europa.js` fájlban vannak.
 - `lib/looks.js`: pályánként a hangulat, a fák, a házak; `varos:[legkisebb, legnagyobb]` a távolabbi házak magassága méterben.
 
+## Ellenőrzés
+- `node scripts/ellenor/palyavonal.mjs --forras <f1-circuits mappa>`: a vonal, a hossz, a menetirány és a rajt mérése; hibánál a kilépési kód 1. Forrás nélkül az F1-pályáknak csak a hosszát méri.
+- `node scripts/kezdolap_palyak.mjs`: új vagy módosított vonal után a kezdőoldal rajzait is frissíteni kell; az `--ellenor` jelzi, ha elmaradt.
+
 ## Pontosság
-- A hosszok 0,5%-on belül egyeznek a hivatalos adattal.
+- A hosszok 0,5%-on belül egyeznek a hivatalos adattal, Interlagos (-0,66%) és Mexikóváros (-0,62%) kivételével.
 - A domborzat felbontása 10–30 méter: a kis buckák, rézsűk hiányozhatnak.
 - Az út szélessége pályánként egy érték, a rázókövek általánosak.
 - A bukóterek számítottak, nem a térképről valók: a helyük nagyjából egyezik, a méretük eltérhet a valóditól.

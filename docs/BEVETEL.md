@@ -39,6 +39,7 @@ A kapcsoló önmagában nem elég: az ellenfelek, a pályanevek és az adatok á
 
 ## Ami technikailag még hiányzik
 
+- Az alábbi első két pont alapja elkészült, kikapcsolva: `docs/FIOK_TOBBJATEKOS_FIZETES.md`.
 - **Fizetési szolgáltató** (például Stripe vagy Paddle). A Paddle eladóként az áfát is intézi, ezért kis csapatnak kényelmesebb lehet.
 - **Fiók és szerver.** A pénz és a fejlesztés most a játékos böngészőjében van elmentve. Ezt bárki átírhatja, és új gépen elölről indul.
   Valódi vásárláshoz bejelentkezés és szerveroldali ellenőrzés kell.

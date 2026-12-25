@@ -1,0 +1,46 @@
+NOTICE:  jó: névtelenül nincs profil (permission denied for table profil)
+NOTICE:  jó: névtelenül nincs mentés (permission denied for table mentes)
+NOTICE:  jó: névtelenül nincs szoba (permission denied for function szoba_nyit)
+NOTICE:  jó: más nevében nincs profil (new row violates row-level security policy for table "profil")
+NOTICE:  jó: jel a névben tilos (new row for relation "profil" violates check constraint "profil_nev_check")
+NOTICE:  jó: az azonosító nem írható át (permission denied for table profil)
+NOTICE:  jó: más profilja nem látszik
+NOTICE:  jó: a név egyedi, kis- és nagybetűtől függetlenül (duplicate key value violates unique constraint "profil_nev_egyedi")
+NOTICE:  jó: első mentés
+NOTICE:  jó: második mentés
+NOTICE:  jó: régi változatból nem ír felül
+NOTICE:  jó: új gép nem ír felül meglévőt
+NOTICE:  jó: a jó adat maradt meg
+NOTICE:  jó: ismeretlen mentésnév tilos (new row for relation "mentes" violates check constraint "mentes_kulcs_check")
+NOTICE:  jó: csak objektum menthető (new row for relation "mentes" violates check constraint "mentes_adat_check")
+NOTICE:  jó: túl nagy mentés tilos (new row for relation "mentes" violates check constraint "mentes_adat_check")
+NOTICE:  jó: más mentése nem látszik
+NOTICE:  jó: más nevében nincs mentés (new row violates row-level security policy for table "mentes")
+NOTICE:  jó: profil nélkül nincs szoba (nincs_profil)
+NOTICE:  jó: szobakód
+NOTICE:  jó: kívülről a szoba nem látszik
+NOTICE:  jó: kívülről a csatornára nem lehet küldeni (new row violates row-level security policy for table "messages")
+NOTICE:  jó: belépés után látja a tagokat, kétszer belépni nem baj
+NOTICE:  jó: a tag hallja a csatornát
+NOTICE:  jó: a vendég nem indíthat
+NOTICE:  jó: tagot kézzel nem lehet felvenni (permission denied for table szoba_tag)
+NOTICE:  jó: betelt szobába nincs belépés (megtelt)
+NOTICE:  jó: nem létező szoba (nincs_ilyen_szoba)
+NOTICE:  jó: kívülálló nem hallja a csatornát
+NOTICE:  jó: a házigazda indít
+NOTICE:  jó: a házigazda nem cserélhető (permission denied for table szoba)
+NOTICE:  jó: új szoba a régit lezárja
+NOTICE:  jó: jogot kézzel nem lehet szerezni (permission denied for table jogosultsag)
+NOTICE:  jó: vásárlást kézzel nem lehet beírni (permission denied for table vasarlas)
+NOTICE:  jó: fizetést a böngésző nem könyvelhet (permission denied for function fizetes_rogzit)
+NOTICE:  jó: fizetés könyvelve
+NOTICE:  jó: ismételt jelzés hatástalan
+NOTICE:  jó: ismeretlen vásárlás hibát ad (ismeretlen_vasarlas)
+NOTICE:  jó: a hibás jelzés újraküldhető
+NOTICE:  jó: a vevő megkapta
+NOTICE:  jó: más vásárlása nem látszik
+NOTICE:  jó: visszatérítés
+NOTICE:  jó: visszatérítés után a jog megszűnik
+NOTICE:  jó: a fiókkal minden adata törlődik
+NOTICE:  jó: a számviteli sor név nélkül megmarad
+NOTICE:  jó: minden táblán sorszintű védelem van
