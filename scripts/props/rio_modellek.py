@@ -264,6 +264,18 @@ def strand():
     for s in(-1,1):
         k=len(OB);v=anyag("agyvaz",(.92,.92,.90),folt=0);doboz(0,.25,.28,.62,1.25,.05,f);o=doboz(0,0,0,.62,.72,.05,f);o.data.transform(T_((0,-.62,.46))@RX(-.75));[doboz(x,y,0,.05,.05,.30,v) for x in(-.27,.27) for y in(-.3,.8)];tr(k,T_((s*1.0,.15,0))@RZ(-s*.12))
     doboz(.15,.55,0,.50,.34,.34,anyag("lada_",(.85,.10,.06),folt=0),fas=.03);doboz(.15,.55,.34,.52,.36,.07,fh,fas=.02)
+def terasz():
+    """kávézóterasz: négyszögletes, rojtos napernyő alatt két kerek asztal hat fonott székkel; az ernyőt a játék színezi"""
+    e=anyag("ernyo",(1.,1.,1.),kulon="ernyo",ro=.9,folt=0);al=anyag("alu",(.7,.7,.72),folt=0);fo=anyag("fonott",(.50,.30,.14),fa=9.,irany="X",fe=.35);fh=fenyes("ernyofeher",(.95,.95,.92),.05);a=1.75
+    henger((0,0,0),(0,0,2.75),.035,.03,al,8);doboz(0,0,0,.55,.55,.10,anyag("ernyotalp",(.25,.25,.25),folt=0),fas=.02);p=[(-a,-a,2.12),(a,-a,2.12),(a,a,2.12),(-a,a,2.12)]
+    for i in range(4):
+        q,w=p[i],p[(i+1)%4];halo([q,w,(0,0,2.80)],[(0,1,2)],e if i%2 else fh);n=9
+        for k in range(n):
+            u,v=[tuple(q[j]+(w[j]-q[j])*t for j in range(3)) for t in(k/n,(k+1)/n)];m=tuple((u[j]+v[j])/2 for j in range(3));halo([u,v,(v[0],v[1],1.98),(m[0],m[1],1.88),(u[0],u[1],1.98)],[(0,1,2,3,4)],fh if (k+i)%2 else e)
+    for x,y in((-.95,-.35),(.95,.40)):
+        henger((x,y,0),(x,y,.72),.035,.035,al,8);henger((x,y,0),(x,y,.03),.24,.22,al,14);henger((x,y,.72),(x,y,.755),.38,.38,fh,20);henger((x+.12,y,.755),(x+.12,y,.90),.032,.036,anyag("pohar",(.95,.42,.05),folt=0,ro=.2),8);henger((x-.10,y+.12,.755),(x-.10,y+.12,.88),.030,.034,anyag("pohar2",(.55,.80,.12),folt=0,ro=.2),8)
+        for t in(.5,2.7,4.7):
+            k=len(OB);doboz(0,0,.42,.44,.44,.05,fo,fas=.015);o=doboz(0,0,0,.44,.05,.50,fo,fas=.015);o.data.transform(T_((0,.21,.45))@RX(-.14));[henger((i*.18,j*.18,0),(i*.18,j*.18,.43),.016,.016,al,5) for i in(-1,1) for j in(-1,1)];tr(k,T_((x+math.cos(t)*.72,y+math.sin(t)*.72,0))@RZ(t-pi/2))
 def pagoda():
     """a kilátó kétszintes, aranytetős kínai pavilonja kőteraszon"""
     ko=GRMO();ar=anyag("aranycserep",(.98,.58,.09),cserep=1,fe=.25,**{"fény":.05});b=anyag("bambuszko",(.62,.34,.10),fa=5.,irany="Z",fe=.25);v=anyag("lakkpiros",(.50,.045,.02),fe=.2)
@@ -278,8 +290,8 @@ def pagoda():
         for y in(-3.85,3.85):lap(tegla(-3.6+2.4*i,z+2.55,2.1,.62),[iv(-3.6+2.4*i,z+2.45,1.7,.45,6)],.08,v,T_((0,y-.04,0)))
     konzol(9.6,7.6,z+3.5,v,4);jteto(9.6,7.6,z+4.1,1.7,1.8,ar,1.0,1.15,al=v,germ=ar);z2=z+5.3;doboz(0,0,z2-.3,5.0,4.2,.5,v);oszlopok(4.7,3.9,z2,2.1,3,b,.12,2);korl(4.9,4.1,z2+.1,v,.7);konzol(4.7,3.9,z2+1.9,v,2);jteto(4.7,3.9,z2+2.5,2.1,1.5,ar,.9,1.1,al=v,germ=ar)
     forgas(0,0,[(.30,z2+4.5),(.36,z2+4.8),(.14,z2+5.0),(.22,z2+5.3),(.02,z2+6.1)],ARA(),12);[gomb(x,y,z+2.2,.22,LAMP(),1.3,10) for x in(-3.6,-1.2,1.2,3.6) for y in(-3.8,3.8)];doboz(0,.4,z,2.4,1.2,.8,LAPK(),fas=.05)
-MERET=dict(krisztus=1024,arcos=1024,arcos_k=1024,bonde=1024,museu=1024,jaguar=2048,fonix=1024,apoteose=512,bar=1024,kapu=1024,kabin=512,vitorlas=512,strand=256,pagoda=2048)
-nm.g.MERET.update(MERET);KRIT=dict(krisztus=.25,arcos=.5,arcos_k=.5,bonde=.4,museu=.5,jaguar=.16,fonix=.22,apoteose=.4,bar=.22,kapu=.16,kabin=.35,vitorlas=.4,strand=.5,pagoda=.14)
+MERET=dict(krisztus=1024,arcos=1024,arcos_k=1024,bonde=1024,museu=1024,jaguar=2048,fonix=1024,apoteose=512,bar=1024,kapu=1024,kabin=512,vitorlas=512,strand=256,terasz=512,pagoda=2048)
+nm.g.MERET.update(MERET);KRIT=dict(krisztus=.25,arcos=.5,arcos_k=.5,bonde=.4,museu=.5,jaguar=.16,fonix=.22,apoteose=.4,bar=.22,kapu=.16,kabin=.35,vitorlas=.4,strand=.5,terasz=.42,pagoda=.14)
 if __name__=="__main__":
     ki=sys.argv[1]
     for n in sys.argv[2:] or list(MERET):
