@@ -1508,6 +1508,8 @@ body.ref10at.tram06-hud .tbtn[data-k="left"],body.ref10at.tram06-hud .tbtn[data-
 
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
 <script type="module">
+import {MARKA,markaLogo,markaCim} from "./lib/marka.js";
+document.title=markaCim();document.querySelectorAll("[data-marka]").forEach(e=>{e.innerHTML=e.dataset.marka==="logo"?markaLogo():MARKA.alcim;});
 import * as THREE from "three";
 import {EffectComposer} from "three/addons/postprocessing/EffectComposer.js";
 import {RenderPass} from "three/addons/postprocessing/RenderPass.js";
@@ -1542,8 +1544,6 @@ import {trackLook,SKIES} from "./lib/looks.js";
 import {bukoVan,bukoE,bukoS,bukoLejt,bukoTalaj,bukoTerv,bukoEpit,bukoPontok} from "./lib/valos-buko.js";
 import {hazBe,hazKesz,hazVan,hazBox,hazRajta,hazRajt,hazHat,hazLelatok,hazZonak,hazEpit} from "./lib/valos-hazak.js";
 import {diszModellek,diszEpit} from "./lib/valos-disz.js";
-import {MARKA,markaLogo,markaCim} from "./lib/marka.js";
-document.title=markaCim();document.querySelectorAll("[data-marka]").forEach(e=>{e.innerHTML=e.dataset.marka==="logo"?markaLogo():MARKA.alcim;});
 import {valosPalyak,valosBe,valosKesz,valosVan,valosMagas,valosTerep,valosUt,valosSzint,valosHid,hely,valosViz,valosHely,valosTer,borit,vizTav,vizSzint,valosHidon} from "./lib/valos.js";
 import {applyTeamLivery,markPaint,teamTextures,gridCrew,keepTeam,masolatFest} from "./lib/livery.js";
 import * as KARRIER from "./lib/karrier.js";
@@ -26450,7 +26450,7 @@ function buildFucsomok(r){
 /* Reklámszalag a természeti pályák egyenesein: hol korlát, hol színes fal */
 function szalagTerv(){
   if(look().wall||look().street||currentTrack.id==="desert-highway")return null;
-  const r=rng(trackSeed(currentTrack.id)^0x2b1d),L=look(),C=h=>new THREE.Color(h),sot=(h,k)=>C(h).multiplyScalar(k).getHex(),ny=currentTrack.id.replace(/-gt$/,"").replace(/-/g," ").toUpperCase();
+  const r=rng(trackSeed(currentTrack.id)^0x2b1d),L=look(),C=h=>new THREE.Color(h),sot=(h,k)=>C(h).multiplyScalar(k).getHex(),ny=currentTrack.id.replace(/^apex-/,MARKA.nev+"-").replace(/-gt$/,"").replace(/-/g," ").toUpperCase();
   const M={};for(const sgn of[-1,1]){const a=M[sgn]=new Uint8Array(N+2);let i=0;while(i<N){const n=Math.round((60+r()*90)/segLen),be=r()<.62||i*segLen<150||i*segLen>trackLen-200;if(be)for(let k=i;k<Math.min(N,i+n);k++)a[k]=1;i+=n;}}
   return{A:{bg:[sot(L.trim[0],.34),sot(L.trim[0],.8)],ink:[L.trim[1],L.kerb[1],0xffffff],text:[ny,"VELTRA","NORDWALD","OKTAN+"]},be:(i,sgn)=>!!M[sgn][i%N]};
 }
