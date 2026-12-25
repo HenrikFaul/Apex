@@ -1,5 +1,12 @@
 # CHANGELOG — APEX MOTORSPORT SIMULATION
 
+## 2026-12-25 — A teljes Tour de Tatras egyetlen pályán
+- **Új pálya:** Zakopane – Pribylina, 117,3 km a valódi úton, megállás és újratöltés nélkül. A négy szakasz pontosan egymáshoz illik; külön-külön is választhatók maradtak.
+- **Egy nap íve:** reggel Zakopanéban, dél és meleg délután Ždiarnál, zápor Smokovecnél, aranyfény Važecnél, lila alkony és tűzijáték a célban.
+- **Szakaszváltás menet közben:** a következő szakasz tája a háttérben, kis adagokban épül, és a szakaszkapunál, völgyi ködben cserélődik. Az elhagyott táj memóriája felszabadul, így egyszerre legfeljebb két szakasz van a gépben. Ha egy lassú gép nem készül el időben, a játék rövid töltőképernyővel megvárja.
+- **Mentés:** a futammentés itt is működik; mentett versenynél rögtön az a szakasz épül fel, ahol a játékos járt.
+- **Üzemanyag és gumi:** a hosszú túrán lassabban fogynak, mert nincs boksz.
+
 ## 2026-12-25 — Futammentés és a Tour de Tatras utolsó szakasza
 - **Futammentés minden pályán:** szünetben a MENTÉS ÉS KILÉPÉS gomb elteszi a verseny teljes állását (minden autó helye, sebessége, köre, gumija, üzemanyaga, sérülése, az idő és a beállítások). A főmenü MENTETT VERSENY kártyájáról folytatható: a játék szünetben tölti vissza, a FOLYTATÁS után 3-2-1 van.
 - **Önműködő mentés:** 20 másodpercenként és minden szünetnél, így a lap bezárása vagy összeomlása után is megvan a verseny. Célba érés és kilépés törli; a kézi mentés csak célba éréskor vagy a ✕ gombbal törlődik. Legfeljebb 10 mentés fér el, csak ezen a gépen, ebben a böngészőben.
