@@ -9,6 +9,7 @@ Ezt minden új munkaszál olvassa el, mielőtt pályához, úthoz vagy díszleth
 - A vonalat nem nyújtjuk, nem forgatjuk, nem tükrözzük a díszlet kedvéért. A díszlet igazodik a vonalhoz, a valódi helyek a térképi helyükre kerülnek.
 - Új valódi pályához előbb mért vonal kell. Ha nincs mért forrás, a pálya nem kaphat valódi nevet.
 - Kész, ha a `node scripts/ellenor/palyavonal.mjs` és a `node scripts/kezdolap_palyak.mjs --ellenor` hiba nélkül lefut, és a rajz össze van vetve a valódi pálya térképével.
+- Kivétel a tulajdonos döntésével (2026-12-25): a rövidített túrák (Dolomitok, Helvetia, Nippon) és a szakaszversenyek maradnak. A Garda-kör is kézzel rajzolt, arról külön még nem döntött. A túrák jellegét a `lib/turak.js` írja ki a pálya kártyájára; új túra is oda kerüljön.
 - Részletek: `docs/VALODI_PALYAK.md`.
 
 ## 2. Név és jogok
