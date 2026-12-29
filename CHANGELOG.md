@@ -14,6 +14,18 @@ leíró kis programok) fordítása volt, és ezek közül sok kétszer vagy föl
 - **Rajt előtti bemelegítő kép:** a betöltőképernyő takarja, ezért telefonon csak a sarkát színezzük ki; a feltöltés ugyanúgy megtörténik.
 
 Mérve (alappálya, telefonos nézet): a menüben 28 helyett 19, az első körrel együtt összesen 118 helyett 90 árnyaló készül; a nagyokból 68 helyett 43. A rajt a mérőgépen 12,1 helyett 10,1 másodperc.
+## 2026-12-29 — Verseny közben hűvösebb telefon: ugyanaz a kép, kevesebb munkával
+
+A felbontás, a részletesség, az élsimítás, az árnyék és a képkockaszám változatlan. Csak olyan számítás maradt ki, amelynek nincs nyoma a képen (`lib/takarekos.js`).
+
+- **Domboldalak, sziklák, erdők festése** (Dolomitok, Helvetia, Nippon, Rio, Tátra, Garda): eddig minden pontban kiszámolódott a szikla, a fű, az erdő, a város és a homok mintája is, akkor is,
+  ha abból a pontban semmi sem látszott. Most csak az számolódik, ami ott látszik.
+- **Árnyék:** a lágy szélhez pontonként 16 olvasás kell. A napos részeken, ahol nincs mit árnyékolni, most egy is elég; a naptól elforduló oldalakon egy sem kell.
+- **Lámpák:** a kikapcsolt vagy hátulról sütő lámpa csillogását nem számolja ki.
+- **Sorrend:** előbb a közeli tárgyak, az autók, fák és házak készülnek el, utána az út, a domboldal és a távoli hegyek, így a takarásban lévő részt nem kell kifesteni.
+- **Helyek:** egy pályán 1500–15 000 tárgy van, és eddig mindegyiknek a helye újraszámolódott minden képkockában. Most csak azé, amelyik mozog és látszik.
+- **Kerítés és gumifelirat:** képkockánként tizenkétszer épült újra az anyaguk, most egyszer sem.
+- **Hó és víz számítása** a fákon, tárgyakon és az úton csak akkor fut, ha van hó vagy víz.
 
 ## 2026-12-29 — A Garda-tó a valódi úton
 
