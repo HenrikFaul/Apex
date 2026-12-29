@@ -249,3 +249,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Circuito del Garda: a valódi út és környéke (2026-12-29)
+
+- Út, alagutak, hidak, a tó partvonala, a patak, épületek: © OpenStreetMap contributors, Overture Maps Foundation 2026-12-16.0, Open Database License 1.0. A belőlük készült adat (`lib/garda-adat.js`,
+  `assets/tex/garda.bin`, `scripts/props/garda_vonal.json`, `tracks/valodi-garda.json`) szintén ODbL 1.0 alatt használható. Készíti: `scripts/props/garda_terep.py`.
+- Domborzat: Terrain Tiles (Mapzen, AWS Open Data): EU-DEM – produced using Copernicus data and information funded by the European Union.
+- Erdők aránya: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0.

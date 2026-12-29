@@ -14,6 +14,8 @@ A mért vonal:
 - `scripts/props/valos_vonal.json`: a nyers mért vonal hosszúság–szélesség fokban, a hivatalos hosszal, mind a 27 pályához. Ez az igazodási pont.
 - `tracks/valodi-vonalak.json`: ugyanez kisimítva, méterben, magassággal; **az Unreal és minden más motor ezt használja.** x kelet, y dél, z fel: Unrealben százszorozva, tengelycsere nélkül helyes.
 - `lib/valos-adat.js`: ugyanez a webes játéknak.
+- **Garda-tó:** a nyers mért vonal `scripts/props/garda_vonal.json`, a webes játéknak `lib/garda-adat.js`, más motoroknak méterben `tracks/valodi-garda.json` (x kelet, y dél, z fel). Limone, Gardesana, Strada della Forra, Pieve, Vesio, Voltino, Limone:
+  20,8 km a valódi utakon. A rövid változat ennek az eleje céllal Pievében, mert a valóságban nincs rövidebb kör a tóparton.
 - A `tracks/tracks.json` `control_points` mezője régi, közelítő rajz: **valódi pályához nem használható**, csak a hossz, a kanyarszám és a leírás érvényes belőle.
 
 ## Hogyan készül
@@ -23,6 +25,8 @@ A mért vonal:
 3. `scripts/props/valos_hazak.py`: a valódi épületek, lelátók és utak (`assets/tex/valos/<id>-h.bin`).
 4. `scripts/props/valos_modellek.py`: a jellegzetes helyek modelljei (`assets/props/uj/v_*.glb`).
 5. `node scripts/kezdolap_palyak.mjs`: a kezdőoldal körvonalai.
+
+A Garda-tó külön készül: `scripts/props/garda_terep.py <gyorsítótár>` tölti le az utakat, épületeket, partvonalat, alagutakat, domborzatot és erdőtérképet, és írja a `lib/garda-adat.js`, `assets/tex/garda.bin`, `scripts/props/garda_vonal.json` és `tracks/valodi-garda.json` fájlt.
 
 Az Alpenring vonala a `valos_palyak.py` elején, az `ALPEN` listában szerkeszthető.
 
