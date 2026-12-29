@@ -12,6 +12,7 @@
 <meta property="og:description" content="Valósághű autóverseny a világ valódi útjain és pályáin, telefonra, tabletre és számítógépre">
 <meta property="og:url" content="https://www.rossaracing.com/">
 <meta property="og:image" content="https://www.rossaracing.com/assets/team/megosztas.jpg">
+<link rel="preload" as="image" href="assets/team/nyito.webp" fetchpriority="high">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/team/rossa.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/team/ikon-192.png">
@@ -25,8 +26,16 @@
 :root{--red:#ff3b1f;--amber:#ffb400;--panel:rgba(10,14,20,.78);--line:rgba(255,255,255,.16);--txt:#f2f5f8;--mut:#9fb0c0;--grn:#37e08b}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#05070a;color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-user-select:none;user-select:none}
-#gl{position:fixed;inset:0}
+#gl{position:fixed;inset:0;background:#05070a url(assets/team/nyito.webp) 50% 50%/cover no-repeat}
 canvas{display:block}
+/* a rajzfelület mindig a teljes ablakot fedi: elforgatás és teljes képernyőre váltás közben sem marad fekete sáv */
+#gl canvas{width:100%!important;height:100%!important;opacity:0;transition:opacity .35s}#gl canvas.el{opacity:1}
+/* Nyitóképernyő: a legelső képkockától áll, a csíkot a böngésző a játék betöltése közben is mozgatja */
+#nyito{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:0 24px max(9vh,34px);background:linear-gradient(0deg,rgba(4,6,10,.92),rgba(4,6,10,.12) 55%,rgba(4,6,10,.5)),#05070a url(assets/team/nyito.webp) 50% 50%/cover no-repeat;transition:opacity .3s}
+#nyito.ki{opacity:0;pointer-events:none}#nyito img{width:min(420px,70vw);height:auto}#nyito p{color:#cfd9e3;font-size:14px;letter-spacing:.04em;text-align:center}
+.futocsik{position:relative;width:min(420px,70vw);height:5px;background:rgba(255,255,255,.14);overflow:hidden}
+.futocsik::after,#glb-bar::after{content:"";position:absolute;inset:0;width:38%;background:linear-gradient(90deg,transparent,var(--red),var(--amber),transparent);animation:futocsik 1.15s linear infinite;will-change:transform}
+@keyframes futocsik{from{transform:translateX(-105%)}to{transform:translateX(270%)}}
 .screen{position:fixed;inset:0;z-index:20;display:none;overflow:auto}
 .screen.on{display:block}
 .bgimg{position:fixed;inset:0;background-size:cover;background-position:center;filter:saturate(1.08)}
@@ -94,10 +103,14 @@ h2.title span{color:var(--red)}
 .track-card small{color:var(--mut);display:block;margin-top:4px;line-height:1.5}
 .track-card .prio{color:var(--amber);font-weight:900;font-size:11px;letter-spacing:1px}
 #glb-loading{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(4,6,10,.88)}
+/* rajt: a pálya neve és rajza áll itt, amíg az első TELJES kép el nem készül */
+#glb-loading.rajt{background:linear-gradient(0deg,rgba(4,6,10,.94),rgba(4,6,10,.45) 60%,rgba(4,6,10,.7)),#05070a url(assets/team/nyito.webp) 50% 50%/cover no-repeat}
+#rajt-palya{display:none;align-items:center;gap:18px;margin:0 0 14px}#glb-loading.rajt #rajt-palya{display:flex}#glb-loading.rajt #glb-logo{width:min(220px,46%);margin-bottom:14px}
+#rajt-palya b{display:block;font:italic 900 clamp(20px,3.4vw,30px)/1.1 inherit;font-size:clamp(20px,3.4vw,30px)}#rajt-palya span{color:var(--mut);font-size:14px}#rajt-palya canvas{width:104px;height:78px;flex:none}
 #glb-loading.on{display:flex}
 #glb-loading .box{width:min(560px,90vw);background:rgba(9,13,19,.96);border:1px solid var(--line);padding:26px}
 #glb-logo{display:block;width:min(400px,78%);height:auto;margin:0 auto 18px}
-#glb-bar{height:12px;background:#1c2531;margin:14px 0 8px;overflow:hidden}
+#glb-bar{position:relative;height:12px;background:#1c2531;margin:14px 0 8px;overflow:hidden}#glb-bar::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)}
 #glb-barfill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--amber));transition:width .2s}
 #speedlines{position:absolute;inset:0;opacity:0;transition:opacity .3s;
   background:repeating-conic-gradient(from 0deg at 50% 52%,transparent 0deg 2.6deg,rgba(255,255,255,.055) 3.1deg,transparent 3.8deg);
@@ -1202,6 +1215,7 @@ body.ref10at.tram06-hud .tbtn[data-k="left"],body.ref10at.tram06-hud .tbtn[data-
 </style>
 </head>
 <body>
+<div id="nyito"><img src="assets/team/rossa-logo.webp" width="1100" height="292" alt="ROSSA RACING"><div class="futocsik"></div><p>Kinyitjuk a műhelyt…</p></div>
 <div id="gl"></div>
 
 <header id="fejlec">
@@ -1329,6 +1343,7 @@ body.ref10at.tram06-hud .tbtn[data-k="left"],body.ref10at.tram06-hud .tbtn[data-
 </section>
 <div id="glb-loading"><div class="box">
   <img id="glb-logo" src="assets/team/rossa-logo.webp" width="1100" height="292" alt="ROSSA RACING">
+  <div id="rajt-palya"><canvas width="208" height="156"></canvas><div><b></b><span></span></div></div>
   <div id="glb-load-label" style="color:var(--mut);margin-top:6px">Fájl olvasása…</div>
   <div id="glb-bar"><div id="glb-barfill"></div></div>
   <div id="glb-load-pct" style="font-weight:900;font-style:italic;font-size:22px">0%</div>
@@ -1560,11 +1575,11 @@ import * as FIOK from "./lib/fiok.js"; /* alapból kikapcsolva: lib/kapcsolok.js
 import * as TOBB from "./lib/tobbjatekos.js";
 import {festekFel,langSzin,festekKepek} from "./lib/festek.js";
 import {studio} from "./lib/studio.js";
-import {autoNeve,feluletIndit,kepernyo,eredmeny,autotHoz,frissit as feluletFrissit} from "./lib/felulet.js";
+import {autoNeve,terkep,feluletIndit,kepernyo,eredmeny,autotHoz,frissit as feluletFrissit} from "./lib/felulet.js";
 import {haromTorony,csovaMat} from "./lib/latvany.js";
 import {SAJAT,sajatElo,mezonyFestes,mezonyKepek,csapatSzin} from "./lib/mezony.js";
 import {buildDuna,keepDuna} from "./lib/duna.js";
-import {loadModels,loadModelsLazan,hasModel,modelMesh,modelLod,keepModels,osz} from "./lib/modell.js";
+import {loadModels,loadModelsLazan,hasModel,modelMesh,modelLod,keepModels,modellKor,modellTakarit,lodElenged,osz} from "./lib/modell.js";
 import {tavoliAuto,keepTavoli,tavoliAllapot} from "./lib/tavoliauto.js";
 window.__tavoli=tavoliAllapot;
 import {wallMaterial,fireworks,lasers,keepShow} from "./lib/show.js";
@@ -1577,7 +1592,6 @@ import {esofal,esoKep} from "./lib/eso.js";
 import {fuves,kavicsos,csomoAnyag,csomoForma,lombArnyek,lombFrissit,fustKep,keepNappal} from "./lib/nappal.js";
 import {blockMesh,blockGlow,BLOCKS,shopMesh,signMesh,haloPoints,poolMesh,petalField,fairyLights,keepStreet} from "./lib/street.js";
 import {mergeGeometries} from "three/addons/utils/BufferGeometryUtils.js";
-await loadProps();
 /* APEX polished60 / 07 — tömeg / lelátó (a polished/19-crowd továbbfejlesztése)
    Drop-in csere a grandstandCine() + addCrowdPersons() + merev zászlók helyett.
    Nem módosítja az index.html-t; beépítés: integration.patch + README.md.
@@ -4754,9 +4768,12 @@ function applyQuality(){
     " AB="+FPS_GUARD_AB+" estBufferMiB="+Math.round(estBufferMiB(bufferPx,msaa)));
 }
 let _resizeT=0,_lastRW=0,_lastRH=0;
-addEventListener("resize",()=>{if(innerWidth===_lastRW&&innerHeight===_lastRH)return;
+const meretNez=()=>{if(innerWidth===_lastRW&&innerHeight===_lastRH)return;
   _lastRW=innerWidth;_lastRH=innerHeight;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
-  clearTimeout(_resizeT);_resizeT=setTimeout(()=>applyQuality(),120);}); /* P0: nincs traverse-vihar resize-on */
+  clearTimeout(_resizeT);_resizeT=setTimeout(()=>applyQuality(),120);}; /* P0: nincs traverse-vihar resize-on */
+/* Telefonon elforgatáskor és teljes képernyőre váltáskor a böngésző néha még a régi mérettel szól, és többet nem: ilyenkor a kép fele fekete maradt.
+   Másodpercenként egy összehasonlítás ezt is észreveszi. */
+addEventListener("resize",meretNez);setInterval(meretNez,1000);
 
 /* Környezeti tükröződés (IBL-helyettesítő gradiens kockatérkép, offline) */
 function makeEnvTexture(top,mid,bottom,sunColor,sunDir,street){
@@ -5973,6 +5990,24 @@ function texFromCanvas(c,rx,ry,linear,cls){
   t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx||1,ry||1);
   t.anisotropy=anisoFor(cls);t.userData.texClass=cls;
   if(!linear)t.colorSpace=THREE.SRGBColorSpace;return t;}
+/* Késleltetett rajz: a vászon csak akkor készül el, amikor először kell (feltöltés a videokártyára, átfestés, atlasz),
+   vagy a betöltőképernyő mögött, darabonként. Induláskor ezek megrajzolása telefonon 7-8 s-ig tartotta vissza a menüt.
+   Ha a teljes vásznat úgyis egy fénykép festi le, a rajzolt változat el sem készül (repaint, teljes=true). */
+const LUSTA=new Map(); // Source -> {kesz(),ures()}
+function lustaTex(w,h,rajz,rx,ry,linear,cls){
+  const[cw,ch]=capTexSize(w,h,cls),t=new THREE.CanvasTexture(null),s=t.source;
+  const uj=()=>{const c=document.createElement("canvas");c.width=cw;c.height=ch;return c;},
+    be=v=>{LUSTA.delete(s);Object.defineProperty(s,"data",{value:v,writable:true,configurable:true,enumerable:true});return v;},
+    kesz=()=>{let c=rajz();if(c.width!==cw||c.height!==ch){const k=uj();k.getContext("2d").drawImage(c,0,0,cw,ch);c=k;}return be(c);};
+  Object.defineProperty(s,"data",{get:kesz,set:be,configurable:true,enumerable:true});LUSTA.set(s,{kesz,ures:()=>be(uj())});
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx||1,ry||1);t.anisotropy=anisoFor(cls);t.userData.texClass=cls;
+  if(!linear)t.colorSpace=THREE.SRGBColorSpace;return t;}
+/* Ami a pályához kell, és a menü nem várt rá: kellékek, fényképek, rajzolt minták. A fényképek jönnek előbb, hogy amit lefestenek, azt ne kelljen megrajzolni. */
+let _alapKesz=null;
+function alapKepek(){return _alapKesz||(_fotoIndul(),_alapKesz=(async()=>{
+  await Promise.all([loadProps(),..._fotok]);
+  for(const l of[...LUSTA.values()]){l.kesz();await new Promise(r=>mode==="menu"&&!_raceStarting&&window.requestIdleCallback?requestIdleCallback(r,{timeout:400}):setTimeout(r,0));}
+})().catch(e=>{_alapKesz=null;throw e;}));}
 /* Periodikus value-noise: minden réteg wrap-elt, ezért a csempe varratmentes
    (beauty/05-asphalt-pbr módszere, a pálya makro-jegyeivel kiegészítve). */
 function valueNoise(size,cells,r){const g=new Float32Array(cells*cells);
@@ -6004,7 +6039,9 @@ function normalCanvas(height,size,strength){ /* OpenGL tangent-space, wrap-elt g
   img.data[o]=(gx*inv*.5+.5)*255;img.data[o+1]=(gy*inv*.5+.5)*255;
   img.data[o+2]=(inv*.5+.5)*255;img.data[o+3]=255;}
  x.putImageData(img,0,0);return c;}
-function wrapDraw(x,size,fn){for(const ox of[-size,0,size])for(const oy of[-size,0,size]){
+/* px, py, R: a folt helye és sugara; ahol a másolat nem ér a csempébe, ott nem rajzolunk */
+function wrapDraw(x,size,fn,px,py,R){for(const ox of[-size,0,size])for(const oy of[-size,0,size]){
+  if(R!==undefined&&(px+ox+R<-2||px+ox-R>size+2||py+oy+R<-2||py+oy-R>size+2))continue;
   x.save();x.translate(ox,oy);fn();x.restore();}}
 
 /* ===== Alfa-lomb sűrűség (sprint40/15-novenyzet, kapu 1. pont) =====
@@ -6089,13 +6126,13 @@ function drawFoliage(x,size,o){
    canvasTex skálázott kontextusában torzítana. */
 const FOL_SIZE=capTexSize(512,512,"foliage")[0];
 function foliageTexture(seed,kind,extra){
-  const tex=canvasTex(FOL_SIZE,FOL_SIZE,x=>{
+  const tex=lustaTex(FOL_SIZE,FOL_SIZE,()=>{const c=document.createElement("canvas");c.width=c.height=FOL_SIZE;const x=c.getContext("2d");
     const st=drawFoliage(x,FOL_SIZE,Object.assign({seed,
       kind:(kind==="card"||kind==="tuft")?kind:"tile"},
       FOLIAGE_DENSITY[kind],extra||{}));
     (window.__apexFoliageStats=window.__apexFoliageStats||{})[kind]=
       {leaves:st.leaves,coverage:+st.coverage.toFixed(3),
-       target:FOLIAGE_DENSITY[kind].coverage,size:FOL_SIZE};
+       target:FOLIAGE_DENSITY[kind].coverage,size:FOL_SIZE};return c;
   },kind==="card"?1:kind==="tuft"?2:3,
     (kind==="card"||kind==="tuft")?1:2,false,"foliage");
   if(kind==="card")tex.wrapS=tex.wrapT=THREE.ClampToEdgeWrapping;
@@ -6621,7 +6658,8 @@ const treeShadowTex=(()=>{const c=document.createElement("canvas");c.width=c.hei
    szemcse/aggregátum viszont px-szintű zaj + periodikus fBm, nem 1,7 px-es
    foltok. ?quality=low esetén fele felbontás. */
 function asphaltMaps(){
- const S=capTexSize(2048,2048,"heroGround")[0],D=S/2,k=S/512,r=rng(0xa57a17);
+ const S=capTexSize(2048,2048,"heroGround")[0],D=S/2,k=S/512;
+ const rajz=mind=>{const r=rng(0xa57a17); /* mind=false: csak a domborzat kell, a színt és az érdességet a fénykép adja */
  const large=fbmNoise(D,4,4,r),med=fbmNoise(D,16,3,r),
        fine=fbmNoise(D,64,3,r),agg=fbmNoise(D,128,2,r);
  const height=new Float32Array(D*D);
@@ -6634,6 +6672,7 @@ function asphaltMaps(){
   rImg.data[i*4]=rImg.data[i*4+1]=rImg.data[i*4+2]=Math.max(.30,rough)*255;
   rImg.data[i*4+3]=255;
   height[i]=clamp01(.5+.24*(fine[i]-.5)+.20*(agg[i]-.5)+.08*(med[i]-.5)-.08*oil);}
+ if(!mind)return{height};
  rx.putImageData(rImg,0,0);
  const albC=document.createElement("canvas");albC.width=albC.height=S;
  const x=albC.getContext("2d"),aImg=x.createImageData(S,S);
@@ -6652,7 +6691,7 @@ function asphaltMaps(){
  for(let i=0;i<46;i++){const px=r()*S,py=r()*S,ex=(18+r()*74)*k,ey=(7+r()*22)*k,
     rot=r()*.6,al=.10+r()*.22; // javított foltok, wrap-elve
   wrapDraw(x,S,()=>{x.fillStyle="rgba(18,19,22,"+al+")";x.beginPath();
-   x.ellipse(px,py,ex,ey,rot,0,7);x.fill();});}
+   x.ellipse(px,py,ex,ey,rot,0,7);x.fill();},px,py,Math.max(ex,ey));}
  x.strokeStyle="rgba(12,13,15,.30)";x.lineWidth=.9*k; // repedesek (APEX-ITER-CRACK: kevesebb, halvanyabb, vekonyabb - nem pokhalo)
  for(let i=0;i<8;i++){let px=r()*S,py=r()*S;const pts=[[px,py]];
   for(let m=0;m<5;m++){px+=(r()-.5)*30*k;py+=r()*26*k;pts.push([px,py]);}
@@ -6679,9 +6718,10 @@ function asphaltMaps(){
  rx.fillRect(5*k/2,0,8*k/2,D);rx.fillRect(D-13*k/2,0,8*k/2,D);
  for(let i=0;i<2000;i++){x.fillStyle="rgba(40,42,46,"+(r()*.5)+")"; // kopott festék
   x.fillRect(r()<.5?5*k+r()*8*k:S-13*k+r()*8*k,r()*S,2*k,2*k);}
- return{map:texFromCanvas(albC,1,1,false,"heroGround"),
-  normal:texFromCanvas(normalCanvas(height,D,2.4),1,1,true,"groundAux"),
-  rough:texFromCanvas(roughC,1,1,true,"groundAux")};}
+ return{albC,roughC,height};};
+ return{map:lustaTex(S,S,()=>rajz(true).albC,1,1,false,"heroGround"),
+  normal:lustaTex(D,D,()=>normalCanvas(rajz(false).height,D,2.4),1,1,true,"groundAux"),
+  rough:lustaTex(D,D,()=>rajz(true).roughC,1,1,true,"groundAux")};}
 const asphaltPBR=asphaltMaps(),asphaltTex=asphaltPBR.map;
 const kerbMaps=(()=>{const r=rng(0xce12b);
   const alb=document.createElement("canvas");alb.width=alb.height=512;
@@ -6705,15 +6745,18 @@ const kerbMaps=(()=>{const r=rng(0xce12b);
    repeat 80 -> 160: csempe 26,25 m -> 13,1 m a 2100 m-es terepen,
    19,5 -> 78 px/m. Kaszálási sáv 3,3 m -> 1,6 m. */
 function grassMaps(){
- const S=capTexSize(1024,1024,"terrain")[0],D=S/2,k=S/512,r=rng(0x6a55);
+ const S=capTexSize(1024,1024,"terrain")[0],D=S/2,k=S/512;
+ const rajz=mind=>{const r=rng(0x6a55); /* mind=false: a szín a fényképről jön, csak az érdesség kell; a véletlensor akkor is végigfut */
  const albC=document.createElement("canvas");albC.width=albC.height=S;
- const x=albC.getContext("2d");
+ const x=mind?albC.getContext("2d"):null;
+ if(!mind){for(let i=0;i<180*6+55*6;i++)r();for(let i=0;i<110000*8;i++)r();for(let i=0;i<1600*4+72*3+28*3;i++)r();}
+ else{
  x.fillStyle="#33591f";x.fillRect(0,0,S,S); /* APEX-ITER-GRASS */
  for(let i=0;i<180;i++){const p=r(),px=r()*S,py=r()*S,
     ex=(30+r()*110)*k,ey=(14+r()*52)*k,rot=r()*3;
   const col=p<.5?"rgba(26,62,20,.40)":p<.88?"rgba(88,132,40,.34)":"rgba(128,124,58,.18)";
   wrapDraw(x,S,()=>{x.fillStyle=col;x.beginPath();
-   x.ellipse(px,py,ex,ey,rot,0,7);x.fill();});}
+   x.ellipse(px,py,ex,ey,rot,0,7);x.fill();},px,py,Math.max(ex,ey));}
  x.save();x.translate(S/2,S/2);x.rotate(.5); // halvány kaszálási sávok
  for(let i=-8;i<8;i++){x.fillStyle=i%2?"rgba(255,255,220,.085)":"rgba(8,28,6,.09)";
   x.fillRect(i*64*k,-S,64*k,S*2);}
@@ -6721,7 +6764,7 @@ function grassMaps(){
  for(let i=0;i<55;i++){const px=r()*S,py=r()*S,ex=(8+r()*42)*k,ey=(4+r()*18)*k,
     rot=r()*3,al=.06+r()*.14; // földfoltok
   wrapDraw(x,S,()=>{x.fillStyle="rgba(112,88,50,"+al+")";x.beginPath();
-   x.ellipse(px,py,ex,ey,rot,0,7);x.fill();});}
+   x.ellipse(px,py,ex,ey,rot,0,7);x.fill();},px,py,Math.max(ex,ey));}
  for(let i=0;i<110000;i++){const g=52+r()*118,px=r()*S,py=r()*S,bh=(3.4+r()*3.6)*k,bw=(1.9+r()*1.3)*k;
   x.fillStyle="rgb("+(g*(.36+r()*.26)|0)+","+(g|0)+","+(g*(.24+r()*.18)|0)+")";
   x.fillRect(px,py,bw,bh); // fűszál-csomó, él-wrap másolattal (APEX-ITER-GRASS)
@@ -6730,11 +6773,11 @@ function grassMaps(){
   if(py>S-8*k)x.fillRect(px,py-S,bw,bh);}
  for(let i=0;i<1600;i++){const px=r()*S,py=r()*S,rad=(1.4+r()*2.6)*k,al=.25+r()*.4;
   wrapDraw(x,S,()=>{x.fillStyle="rgba(24,52,20,"+al+")";x.beginPath();
-   x.arc(px,py,rad,0,7);x.fill();});}
+   x.arc(px,py,rad,0,7);x.fill();},px,py,rad);}
  for(let i=0;i<72;i++){x.fillStyle="rgba(255,255,238,"+(.2+r()*.35)+")"; // vadvirág
   x.beginPath();x.arc(r()*S,r()*S,1.5*k,0,7);x.fill();}
  for(let i=0;i<28;i++){x.fillStyle="rgba(246,205,84,"+(.25+r()*.3)+")";
-  x.beginPath();x.arc(r()*S,r()*S,1.6*k,0,7);x.fill();}
+  x.beginPath();x.arc(r()*S,r()*S,1.6*k,0,7);x.fill();}}
  const n1=fbmNoise(D,32,3,r),n2=fbmNoise(D,8,3,r),height=new Float32Array(D*D);
  const roughC=document.createElement("canvas");roughC.width=roughC.height=D;
  const rx=roughC.getContext("2d"),rImg=rx.createImageData(D,D);
@@ -6744,16 +6787,22 @@ function grassMaps(){
   const rv=Math.max(.72,Math.min(1,.97-.07*n1[i]-.13*dry))*255;
   rImg.data[i*4]=rImg.data[i*4+1]=rImg.data[i*4+2]=rv;rImg.data[i*4+3]=255;}
  rx.putImageData(rImg,0,0);
- return{map:texFromCanvas(albC,160,160,false,"terrain"),
-  normal:texFromCanvas(normalCanvas(height,D,2.3),160,160,true,"terrainAux"),
-  rough:texFromCanvas(roughC,160,160,true,"terrainAux")};}
+ return{albC,height,roughC};};
+ return{map:lustaTex(S,S,()=>rajz(true).albC,160,160,false,"terrain"),
+  normal:lustaTex(D,D,()=>normalCanvas(rajz(false).height,D,2.3),160,160,true,"terrainAux"),
+  rough:lustaTex(D,D,()=>rajz(false).roughC,160,160,true,"terrainAux")};}
 const grassPBR=grassMaps(),grassTex=grassPBR.map;
 /* Fotótextúrák (assets/tex, Poly Haven, CC0). A rajzolt textúra azonnal kész, a fotó betöltés után
    ugyanabba a vászonba kerül, így minden pálya és anyag magától megkapja. */
-const photoLoad=(name,use)=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);
-  im.onerror=()=>no(new Error("Hiányzó kép: "+name));im.src="./assets/tex/"+name+".webp";})
-  .then(use).catch(e=>console.error(e));
-const repaint=(tex,draw)=>{const c=tex.image;if(!c||!c.width)return; // közben pályaváltás ürítette
+/* Telefonon ezek a letöltések csak a menü képe után (vagy a rajt gombra) indulnak, hogy ne a menü elől vegyék el a hálózatot. */
+const _fotok=[];let _fotoIndul=()=>{};const _fotoKapu=IS_MOBILE?new Promise(r=>{_fotoIndul=r;}):Promise.resolve();
+const LM=THREE.DefaultLoadingManager; // amit ez számon tart, azt a rajt takarója megvárja
+const kepTolt=name=>new Promise((ok,no)=>{const im=new Image(),u="./assets/tex/"+name+".webp";LM.itemStart(u);im.onload=()=>{ok(im);LM.itemEnd(u);};
+  im.onerror=()=>{no(new Error("Hiányzó kép: "+name));LM.itemEnd(u);};im.src=u;});
+const photoLoad=(name,use)=>{const p=_fotoKapu.then(()=>kepTolt(name)).then(use).catch(e=>console.error(e));if(!_alapKesz)_fotok.push(p);return p;};
+const kepTex=name=>{const t=new THREE.Texture();photoLoad(name,im=>{t.image=im;t.needsUpdate=true;});return t;};
+/* teljes: a rajz az egész vásznat befedi, ezért a késleltetett mintát nem kell alá megrajzolni */
+const repaint=(tex,draw,teljes)=>{const l=teljes&&LUSTA.get(tex.source),c=l?l.ures():tex.image;if(!c||!c.width)return; // közben pályaváltás ürítette
   const x=c.getContext("2d");x.setTransform(1,0,0,1,0,0);draw(x,c.width,c.height);tex.needsUpdate=true;};
 const tileInto=(x,im,w,h,n)=>{x.globalAlpha=1;for(let i=0;i<n;i++)for(let j=0;j<n;j++)x.drawImage(im,i*w/n,j*h/n,w/n,h/n);};
 photoLoad("asphalt",im=>{
@@ -6763,11 +6812,11 @@ photoLoad("asphalt",im=>{
     x.fillStyle=g;x.fillRect(0,0,w,h);
     x.fillStyle="rgba(14,14,16,.35)";x.fillRect(w*.5-k*.6,0,1.2*k,h); // aszfaltozási varrat
     x.fillStyle="rgba(226,229,230,.9)";x.fillRect(5*k,0,7*k,h);x.fillRect(w-12*k,0,7*k,h);
-    for(let i=0;i<2600;i++){x.fillStyle="rgba(70,71,74,"+r()*.6+")";x.fillRect(r()<.5?5*k+r()*7*k:w-12*k+r()*7*k,r()*h,2*k,3*k);}});
+    for(let i=0;i<2600;i++){x.fillStyle="rgba(70,71,74,"+r()*.6+")";x.fillRect(r()<.5?5*k+r()*7*k:w-12*k+r()*7*k,r()*h,2*k,3*k);}},true);
   repaint(asphaltPBR.rough,(x,w,h)=>{x.fillStyle="#d8d8d8";x.fillRect(0,0,w,h);const g=x.createLinearGradient(0,0,w,0);
     g.addColorStop(.2,"rgba(150,150,150,0)");g.addColorStop(.36,"rgba(150,150,150,.55)");g.addColorStop(.5,"rgba(150,150,150,.3)");g.addColorStop(.64,"rgba(150,150,150,.55)");g.addColorStop(.8,"rgba(150,150,150,0)");
-    x.fillStyle=g;x.fillRect(0,0,w,h);});});
-photoLoad("grass",im=>repaint(grassPBR.map,(x,w,h)=>tileInto(x,im,w,h,2)));
+    x.fillStyle=g;x.fillRect(0,0,w,h);},true);});
+photoLoad("grass",im=>repaint(grassPBR.map,(x,w,h)=>tileInto(x,im,w,h,2),true));
 const leafCrop=(im,x,w,h)=>{x.globalCompositeOperation="source-atop"; // sűrű lomb a fakép koronájából
   for(let i=0;i<3;i++)for(let j=0;j<3;j++)x.drawImage(im,1690+(i%2)*40,60+(j%2)*30,190,150,i*w/3,j*h/3,w/3+1,h/3+1);x.globalCompositeOperation="source-over";};
 photoLoad("trees",im=>[leafTex,hedgeTex,leafCardTex].forEach(t=>repaint(t,(x,w,h)=>leafCrop(im,x,w,h))));
@@ -6775,11 +6824,11 @@ photoLoad("trees",im=>[leafTex,hedgeTex,leafCardTex].forEach(t=>repaint(t,(x,w,h
 const groundMaps={};
 function groundMap(n){if(n==="grass")return grassPBR.map;if(!groundMaps[n]){const t=groundMaps[n]=new THREE.TextureLoader().load("./assets/tex/gnd-"+n+".webp",undefined,undefined,()=>console.error("Hiányzó kép: gnd-"+n));
   t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.copy(grassPBR.map.repeat);t.anisotropy=grassPBR.map.anisotropy;}return groundMaps[n];}
-photoLoad("grass-n",im=>repaint(grassPBR.normal,(x,w,h)=>tileInto(x,im,w,h,2)));
+photoLoad("grass-n",im=>repaint(grassPBR.normal,(x,w,h)=>tileInto(x,im,w,h,2),true));
 /* Fák: valódi 3D-s fákról készült képek, mindig a kamera felé fordulva (8 változat egy képen) */
-const treeAtlas=new THREE.TextureLoader().load("./assets/tex/trees.webp",undefined,undefined,()=>console.error("Hiányzó kép: trees"));
+const treeAtlas=kepTex("trees");
 treeAtlas.colorSpace=THREE.SRGBColorSpace;treeAtlas.anisotropy=4;
-const treeAtlas2=new THREE.TextureLoader().load("./assets/tex/trees2.webp",undefined,undefined,()=>console.error("Hiányzó kép: trees2"));
+const treeAtlas2=kepTex("trees2");
 treeAtlas2.colorSpace=THREE.SRGBColorSpace;treeAtlas2.anisotropy=4;
 const TREE_ASPECT=[.605,.592,.605,.969,.946,.969,.969,.767, .568,.278,.796,.225,.94,.908,.355,.592,1.154,.797,1.619,3.423,4.792,.891,.807,3.263];
 const TREE_H=[16,16,15,12,11,12,11,2.4, 11.4,15,14,14,12.9,13,16.6,15.7,7.5,14.2,7.6,1.7,1.2,14.6,10.7,1.9];
@@ -6822,23 +6871,24 @@ const skidMat=new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,pol
   map:canvasTex(512,2048,(x,w,h)=>{const r=rng(0x5c1d);x.clearRect(0,0,w,h);x.lineCap="round";
     for(let i=0;i<46;i++){const cx=w*(.5+(r()<.5?-1:1)*(.08+r()*.24)),y=r()*h,l=h*(.08+r()*.34),b=(r()-.5)*w*.16,a=.05+r()*.17,lw=3+r()*5;
       for(const o of [0,w*.125])for(const dy of [0,-h]){x.strokeStyle="rgba(8,8,10,"+a*2.1+")";x.lineWidth=lw;x.beginPath();x.moveTo(cx+o,y+dy);x.quadraticCurveTo(cx+o+b*.2,y+l*.5+dy,cx+o+b,y+l+dy);x.stroke();}}},1,1,false,"roadPaint")});
-const gravelMaps=(()=>{const r=rng(0x6a17e1),S=512;
+const gravelMaps=(()=>{const S=512,rajz=mind=>{const r=rng(0x6a17e1); /* mind=false: csak a domborzat, a szín fényképről jön */
   const alb=document.createElement("canvas");alb.width=alb.height=S;
   const bmp=document.createElement("canvas");bmp.width=bmp.height=S;
   const x=alb.getContext("2d"),b=bmp.getContext("2d");
   x.fillStyle="#63625c";x.fillRect(0,0,S,S);b.fillStyle="#404040"; /* APEX-ITER-GRASS2 kavics: barna foldut -> huvos szurke-bezs */b.fillRect(0,0,S,S);
   for(let i=0;i<26000;i++){const px=r()*S,py=r()*S,rad=1.6+r()*4.6,g=88+r()*104;
     const col="rgb("+(g|0)+","+((g*.985)|0)+","+((g*.93)|0)+")",bv=90+r()*150;
-    wrapDraw(x,S,()=>{x.fillStyle=col;x.beginPath();x.arc(px,py,rad,0,7);x.fill();
+    if(mind)wrapDraw(x,S,()=>{x.fillStyle=col;x.beginPath();x.arc(px,py,rad,0,7);x.fill();
       x.fillStyle="rgba(255,255,255,.16)";x.beginPath();
-      x.arc(px-rad*.3,py-rad*.35,rad*.45,0,7);x.fill();});
+      x.arc(px-rad*.3,py-rad*.35,rad*.45,0,7);x.fill();},px,py,rad);
     wrapDraw(b,S,()=>{b.fillStyle="rgb("+bv+","+bv+","+bv+")";
-      b.beginPath();b.arc(px,py,rad,0,7);b.fill();});}
-  for(let i=0;i<60;i++){const px=r()*S,py=r()*S;
+      b.beginPath();b.arc(px,py,rad,0,7);b.fill();},px,py,rad);}
+  if(mind)for(let i=0;i<60;i++){const px=r()*S,py=r()*S;
     wrapDraw(x,S,()=>{x.fillStyle="rgba(46,46,44,"+(.08+r()*.16)+")";
       x.beginPath();x.ellipse(px,py,20+r()*60,7+r()*20,r()*3,0,7);x.fill();});}
-  return{map:texFromCanvas(alb,3,10,false,"surface"),bump:texFromCanvas(bmp,3,10,true,"surface")};})();
-photoLoad("gravel",im=>repaint(gravelMaps.map,(x,w,h)=>tileInto(x,im,w,h,1)));
+  return{alb,bmp};};
+  return{map:lustaTex(S,S,()=>rajz(true).alb,3,10,false,"surface"),bump:lustaTex(S,S,()=>rajz(false).bmp,3,10,true,"surface")};})();
+photoLoad("gravel",im=>repaint(gravelMaps.map,(x,w,h)=>tileInto(x,im,w,h,1),true));
 const carbonTex=canvasTex(128,128,(x,w,h)=>{x.fillStyle="#14171b";x.fillRect(0,0,w,h);
   const s=8;for(let j=0;j<h/s;j++)for(let i=0;i<w/s;i++){
     x.fillStyle=(i+j)%2?"#23282e":"#0e1013";x.fillRect(i*s,j*s,s-1,s-1);
@@ -6942,25 +6992,26 @@ paintMat.onBeforeCompile=sh=>{sh.uniforms.uPA=paintA;sh.uniforms.uPB=paintB;sh.u
 paintMat.customProgramCacheKey=()=>"paintRunoff";
 /* Közös beton/fém/gumi prop-textúra (competitor-fix 03/7): zaj + szennyeződés
    + panelvarrat, hogy az egyszínű propok ne hassanak műanyagnak. */
-function surfaceMaps(seed,base,roughBase){const r=rng(seed),S=512;
+function surfaceMaps(seed,base,roughBase){const S=512,rajz=mind=>{const r=rng(seed); /* mind=false: csak a domborzat */
   const alb=document.createElement("canvas");alb.width=alb.height=S;
   const bmp=document.createElement("canvas");bmp.width=bmp.height=S;
   const x=alb.getContext("2d"),b=bmp.getContext("2d");
   x.fillStyle=base;x.fillRect(0,0,S,S);b.fillStyle="#808080";b.fillRect(0,0,S,S);
   for(let i=0;i<42000;i++){const px=r()*S,py=r()*S,v=r();
-    x.fillStyle=v<.5?"rgba(0,0,0,"+(.05+r()*.16)+")":"rgba(255,255,255,"+(.04+r()*.12)+")";
-    x.fillRect(px,py,2.4,2.4);
+    if(!mind)r();else{x.fillStyle=v<.5?"rgba(0,0,0,"+(.05+r()*.16)+")":"rgba(255,255,255,"+(.04+r()*.12)+")";
+    x.fillRect(px,py,2.4,2.4);}
     b.fillStyle=v<.5?"#6e6e6e":"#969696";b.fillRect(px,py,2.4,2.4);}
-  for(let i=0;i<70;i++){const px=r()*S,py=r()*S; // szennyeződés-folt, wrap-elt
+  if(mind)for(let i=0;i<70;i++){const px=r()*S,py=r()*S; // szennyeződés-folt, wrap-elt
     wrapDraw(x,S,()=>{x.fillStyle="rgba(30,28,24,"+(.06+r()*.16)+")";
       x.beginPath();x.ellipse(px,py,16+r()*70,6+r()*26,r()*3,0,7);x.fill();});}
   x.strokeStyle="rgba(0,0,0,.28)";x.lineWidth=3; // panelvarrat a csempe szélén
   x.strokeRect(1,1,S-2,S-2);
   b.strokeStyle="#383838";b.lineWidth=4;b.strokeRect(2,2,S-4,S-4);
-  return{map:texFromCanvas(alb,3,3,false,"surface"),bump:texFromCanvas(bmp,3,3,true,"surface"),rough:roughBase};}
+  return{alb,bmp};};
+  return{map:lustaTex(S,S,()=>rajz(true).alb,3,3,false,"surface"),bump:lustaTex(S,S,()=>rajz(false).bmp,3,3,true,"surface"),rough:roughBase};}
 const concreteMaps=surfaceMaps(0xc09c,"#9aa1a8",.9);
-photoLoad("concrete",im=>{repaint(concreteMaps.map,(x,w,h)=>tileInto(x,im,w,h,1));
-  repaint(lightWallMaps.map,(x,w,h)=>{tileInto(x,im,w,h,1);x.fillStyle="rgba(255,255,255,.42)";x.fillRect(0,0,w,h);});});
+photoLoad("concrete",im=>{repaint(concreteMaps.map,(x,w,h)=>tileInto(x,im,w,h,1),true);
+  repaint(lightWallMaps.map,(x,w,h)=>{tileInto(x,im,w,h,1);x.fillStyle="rgba(255,255,255,.42)";x.fillRect(0,0,w,h);},true);});
 const concreteMat=new THREE.MeshStandardMaterial({map:concreteMaps.map,
   bumpMap:concreteMaps.bump,bumpScale:.05,roughness:.9,metalness:0});
 const darkMetalMaps=surfaceMaps(0x3e7a,"#39424c",.55);
@@ -10712,7 +10763,8 @@ const SG_CTX=()=>({THREE,scene,camera,renderer,skyUni,sun,hemi,fill,roadMat,kerb
 /* REF10-SG Marina Bay vista layer. Kill: ?noref10sg=1.
    New draws: beacons 1 instanced + laser LineSegments 1 + wet sheen
    ribbon 1 + gantry glow 1 instanced = +4 (mobile/low too). */
-function _ref10SgOff(){try{return new URLSearchParams(location.search).get("noref10sg")==="1";}catch(e){return false;}}
+const _REF10SG_OFF=new URLSearchParams(location.search).get("noref10sg")==="1"; /* képenként sokszor kérdezik: egyszer olvassuk ki */
+function _ref10SgOff(){return _REF10SG_OFF;}
 function _ref10SgWet(){return (!_ref10SgOff()&&typeof currentTrack!=="undefined"&&currentTrack&&currentTrack.id==="singapore"&&typeof cfg!=="undefined"&&cfg.weather==="night")?1:0;}
 function buildRef10Singapore(){
   if(_ref10SgOff())return;
@@ -22988,15 +23040,13 @@ function waterNormalTex(){
   const S=capTexSize(512,512,"waterN")[0];
   const c=document.createElement("canvas");c.width=c.height=S;
   const x=c.getContext("2d"),img=x.createImageData(S,S),r=rng(0x9a7e);
-  const hgt=new Float32Array(S*S);
+  const hgt=new Float64Array(S*S);
   const waves=[];
   for(let i=0;i<46;i++)waves.push({kx:(r()*2-1)*.16,ky:(r()*2-1)*.16,
     ph:r()*6.28,amp:.4+r()});
-  for(let y=0;y<S;y++)for(let xx=0;xx<S;xx++){
-    let h=0;
-    for(const w of waves)h+=Math.sin(xx*w.kx+y*w.ky+w.ph)*w.amp;
-    hgt[y*S+xx]=h;
-  }
+  /* sin(a+b)=sin a·cos b+cos a·sin b: oszloponként egyszer számolva ugyanaz a felület tizedannyi idő alatt */
+  for(const w of waves){const sn=new Float64Array(S),cn=new Float64Array(S);for(let i=0;i<S;i++){sn[i]=Math.sin(i*w.kx);cn[i]=Math.cos(i*w.kx);}
+    for(let y=0;y<S;y++){const b=y*w.ky+w.ph,c=Math.cos(b)*w.amp,s=Math.sin(b)*w.amp,o=y*S;for(let i=0;i<S;i++)hgt[o+i]+=sn[i]*c+cn[i]*s;}}
   for(let y=0;y<S;y++)for(let xx=0;xx<S;xx++){
     const dx=hgt[y*S+(xx+1)%S]-hgt[y*S+(xx-1+S)%S];
     const dy=hgt[((y+1)%S)*S+xx]-hgt[((y-1+S)%S)*S+xx];
@@ -25529,7 +25579,7 @@ function _heapPruneModelCache(cache){
     for(let i=0;i<excess;i++)cache.delete(keys[i]).catch(()=>{});
   }).catch(()=>{});}
 function disposeEnvGroupP0(oldGroup){ /* P0: referencia-szamolt dispose palyavaltaskor */
-  if(!oldGroup)return;
+  if(!oldGroup)return;lodElenged(oldGroup);
   try{
     const keepGeo=new Set(),keepMat=new Set(),keepTex=new Set();
     const collect=(root,geo,mat,tex)=>{root.traverse(o=>{
@@ -25848,6 +25898,7 @@ let _envBuildGen=0; /* APEX-NEXT9 async env */
 async function _envYield(gen,label){
   if(!_next9Part("async"))return;
   if(typeof envStats!=="undefined"&&envStats)envStats.buildStage=label;
+  if(_tolto)toltoLep(1-Math.exp(-(_tolto.n=(_tolto.n||0)+1)/14)); /* a hossza pályánként más: a csík egyre lassulva közelít a végéhez */
   await apexYield();
   if(gen!==_envBuildGen)throw Object.assign(new Error("env stale"),{_apexEnvStale:true});
 }
@@ -26546,7 +26597,7 @@ async function gardaKornyezet(gen){
   floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
   await loadAlakok(IS_MOBILE);
   await buildGarda({G:envGroup,camera,samples,tangents,sides,curv,signedCurv,banks,N,segLen,trackLen,W:ROAD_W,wall:p0id(currentTrack).wall,sampleAt,sideSpot,bankY,treeInst,TREE_H,TREE_ASPECT,putCells,putProps,putCrowd,rangedAdd,modelMesh,propMesh,
-    low:IS_MOBILE||cfg.quality==="low",mobil:IS_MOBILE,stats:envStats,anims:cinematicAnims,camera,floodHeads,rng,bannerTex,hasModel,nap:gardaNap(),
+    low:IS_MOBILE||cfg.quality==="low",mobil:IS_MOBILE,stats:envStats,anims:cinematicAnims,floodHeads,rng,bannerTex,hasModel,nap:gardaNap(),
     csomok:l=>{const c=new THREE.Color();chunkedInst(csomoForma(),csomoAnyag(),l,(t,i,m)=>{dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.rot,0);dummy.scale.set(t.w,t.h,t.w);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);m.setColorAt(i,c.setRGB(...t.c));},{shadow:false,pad:3,cell:70,name:"fucsomok"});dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);},
     hullam:waterNormalTex(),szunet:()=>_envYield(gen,"garda"),el:()=>gen===_envBuildGen});
 }
@@ -26683,7 +26734,7 @@ function szakaszElo(k){
 async function szakaszKell(k){
   const T=TURA;if(!T||T.k===k||turaVar)return;turaVar=true;$("glb-loading").classList.add("on");$("btn-instant-builtin").style.display="none";$("glb-load-label").textContent=(k+1)+". szakasz betöltése: "+currentTrack.szakaszok[k].nev;$("glb-barfill").style.width="70%";$("glb-load-pct").textContent="";
   try{while(T===TURA&&(T.hiba||0)<3){if(T.kov&&T.kov.k===k){szakaszValt(T.kov);break;}await szakaszElo(k);await new Promise(r=>setTimeout(r,30));}}
-  finally{turaVar=false;clock.getDelta();raceCover(mode==="race"||mode==="countdown");}
+  finally{turaVar=false;clock.getDelta();const v=mode==="race"||mode==="countdown";if(v||!_tolto)raceCover(v);}
 }
 /* képkockánként: s a játékos helye a teljes pályán; vissza: hol jár a szakaszában, és milyen sűrű a kapu ködje */
 const szh={s:0,kapu:0};
@@ -26694,13 +26745,22 @@ function turaTick(s){
   const z=l[T.k];szh.s=Math.max(0,Math.min(s-z.s0,z.n*segLen));szh.kapu=0;for(const q of l)if(q.kapu<1e9)szh.kapu=Math.max(szh.kapu,1-THREE.MathUtils.smoothstep(Math.abs(s-q.kapu),170,680));return szh;
 }
 function turaTapadas(s){const l=currentTrack.szakaszok,z=l[szakaszAt(s)];tatraSzakasz(z.sz,z.el);const t=tatraTapadas(s-z.s0);szakaszBe();return t;}
+/* A több pályán közös képek (fotók, lombok, házfalak) a gyorstárban maradnak, de a videokártyán csak az, amit az új pálya is használ:
+   a többi szükség esetén újra felkerül. Enélkül pályáról pályára nőtt a foglalás. */
+const _voltKepek=new Set();
+function latottKepek(gyoker,S){
+  const fel=t=>{if(t&&t.isTexture&&!t.isRenderTargetTexture)S.add(t);};
+  gyoker.traverse(o=>{for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[]){for(const k in m)fel(m[k]);
+    for(const u of[m.uniforms,renderer.properties.get(m).uniforms])for(const k in u)fel(u[k]&&u[k].value);}});
+}
+function kepTakarit(){const most=new Set();latottKepek(scene,most);for(const t of _voltKepek)if(!most.has(t))t.dispose();_voltKepek.clear();}
 async function buildEnvironment(){ /* APEX-NEXT9 async */ /* REF10-START */
   const _gen=++_envBuildGen;
   perf29ResetChunks();perf29ForceShadow(); // sprint40/29
   asphaltWD.setRoadWidth(ROAD_W);
   {const T=currentTrack.garda||currentTrack.dolomiti,V=currentTrack.valos;camera.far=T?15500:V?8200:3200;camera.updateProjectionMatrix();sky.scale.setScalar(T?5.7:V?3:1);stars.scale.setScalar(T?4:V?2.4:1);}
   cinematicAnims.length=0;
-  _bannerCache={};const _oldEnv=envGroup;turaVege();scene.remove(envGroup);disposeEnvGroupP0(_oldEnv);
+  _bannerCache={};const _oldEnv=envGroup;turaVege();latottKepek(_oldEnv,_voltKepek);scene.remove(envGroup);disposeEnvGroupP0(_oldEnv);_oldEnv.clear(); /* a megtartott anyagok zárványai a régi tájra mutatnak: kiürítve nem tartják a memóriában az egész pályát */modellKor();
   envGroup=new THREE.Group();scene.add(envGroup);
   const def=currentTrack,kind=trackEnvKind(def);
   const c=new THREE.Vector3();
@@ -26709,9 +26769,10 @@ async function buildEnvironment(){ /* APEX-NEXT9 async */ /* REF10-START */
   const nature=(kind==="alpen"||kind==="nature"||kind==="park"||look().env==="desert");
   let standPlan=[];const clearZones=[]; // kemping/épület zónák, ahová fa nem kerül
   envStats={track:def.id,kind:kind};window.__apexEnvStats=envStats;
+  await alapKepek();if(_gen!==_envBuildGen)return;
   if(look().wonder)await loadWonder();
   await(def.garda?loadModelsLazan(GARDA_MODELLEK):def.dolomiti?loadModelsLazan(def.rio?RIO_MODELLEK:def.nippon?NIPPON_MODELLEK:def.tatra?tatraModellek(IS_MOBILE,def.szakaszok?szakaszAt(turaKezd)+1:def.tatra):def.helvetia?HELVETIA_MODELLEK:DOLOMITI_MODELLEK):loadModels(trackModels().concat(diszModellek(def.id,IS_MOBILE||cfg.quality==="low"))));osz.value=look().autumn||0;
-  if(_gen!==_envBuildGen)return;
+  if(_gen!==_envBuildGen)return;modellTakarit();
   p0bldReset(def.id);apexIntUni.uNeon.value=look().neon;apexIntUni.uCity.value=look().street?1:.25; /* APEX-P0BLD */
   {const G=await valosBe(def),Hz=G?await hazBe(def.id):null;if(_gen!==_envBuildGen)return;hazKesz(null);valosKesz(G,samples,ROAD_W/2+p0id(def).wall,(i,dx,dz)=>bankY(i,THREE.MathUtils.clamp(dx*sides[i].x+dz*sides[i].z,-ROAD_W/2,ROAD_W/2)),segLen);if(Hz&&(nature||VAROS[def.id]))hazKesz(Hz,{samples,sides,fal:ROAD_W/2+p0id(def).wall,tr:trackLen});
    bukoTerv({id:def.id,samples,sides,tangents,curv,signedCurv,N,segLen,W2:ROAD_W/2,el:ROAD_W/2+p0id(def).wall,kerbW:p0id(def).kerbW});}
@@ -29589,10 +29650,30 @@ function mergeStaticEnv(){
   envStats.envDrawCull=apexEnvDrawRegister(live); /* APEX-ENV-DRAW */
 }
 
+/* __apexEnvBuilt: a KIVÁLASZTOTT pálya tája áll-e. Régen a félkész vagy az előző pálya tája is késznek számított,
+   ezért a gyorsan megnyomott rajt félig felépített világba vitt. */
 window.__apexEnvBuilt=false;
-if(!new URLSearchParams(location.search).get("track")&&!IS_MOBILE&&cfg.quality!=="low"){buildEnvironment().then(()=>{collectCamColliders();window.__apexEnvBuilt=true;}).catch(e=>{if(!e._apexEnvStale)console.warn("env boot",e);});} /* APEX-NEXT9 async boot */
+let _tajFut=null,_tajVar=0;
+/* a rajt és a körbenézés előtt: megvárja a futó építést, vagy elindítja */
+async function tajKell(){
+  clearTimeout(_tajVar);
+  while(!window.__apexEnvBuilt){
+    if(_tajFut)await _tajFut.catch(e=>{if(!e._apexEnvStale)throw e;});
+    else await selectTrack(currentTrack.id,true).catch(e=>{if(!e._apexEnvStale)throw e;});}
+  if(_idoKell)applyWeather();
+}
+/* gépen a menüben, nyugalmi időben előre felépül a kiválasztott pálya; telefonon csak a rajtnál (melegedés) */
+function tajKesobb(ms){
+  clearTimeout(_tajVar);if(IS_MOBILE||cfg.quality==="low")return;
+  _tajVar=setTimeout(()=>{if(mode!=="menu"||_raceStarting||window.__apexEnvBuilt)return;tajKell().catch(e=>console.warn("táj:",e));},ms);
+}
 let korAlap=false;
-async function selectTrack(id,keepWeather){ /* APEX-NEXT9 */
+/* pályaválasztás a menüben: az adatok azonnal, a táj később */
+function palyatValt(id){
+  if(id===currentTrack.id)return;
+  palyaAdat(id);window.__apexEnvBuilt=false;_envBuildGen++;mapBounds=null;buildShowcase();refreshSummary();tajKesobb(1600);
+}
+function palyaAdat(id,keepWeather){
   const def=ALL_TRACKS.find(t=>t.id===id)||APEX_ALPEN;
   buildTrackGeometry(def);
   for(const a of[player,...ais])if(a&&a.idx>=samples.length)a.idx=0; /* hosszabb pályáról rövidebbre váltva a régi útpont már nem létezik */
@@ -29602,11 +29683,17 @@ async function selectTrack(id,keepWeather){ /* APEX-NEXT9 */
     cfg.weather=trackWeather(def);
     const sel=$("sel-weather");if(sel)sel.value=cfg.weather;
   }
-  await buildEnvironment();window.__apexEnvBuilt=true; /* APEX-NEXT9 */
-  collectCamColliders();
-  applyWeather(cfg.weather);
-  mapBounds=null;
-  refreshSummary();
+  return def;
+}
+async function selectTrack(id,keepWeather){ /* APEX-NEXT9 */
+  const def=palyaAdat(id,keepWeather);
+  window.__apexEnvBuilt=false;
+  const p=_tajFut=(async()=>{
+    const b=buildEnvironment(),gen=_envBuildGen;await b;
+    if(gen!==_envBuildGen)throw Object.assign(new Error("env stale"),{_apexEnvStale:true}); /* közben másik pálya építése indult */
+    window.__apexEnvBuilt=true;kepTakarit();collectCamColliders();applyWeather(cfg.weather);mapBounds=null;refreshSummary();
+  })();
+  try{await p;}finally{if(_tajFut===p)_tajFut=null;}
   return def;
 }
 
@@ -31236,9 +31323,38 @@ const RIG_PATTERNS={
   Wheel_RL:/wheel[ _.-]?(rl|lr|rear[ _.-]?left)|rear[ _.-]?left[ _.-]?(wheel|tire|tyre)|(^|_)lr(_|$)/i,
   Wheel_RR:/wheel[ _.-]?(rr|rear[ _.-]?right)|rear[ _.-]?right[ _.-]?(wheel|tire|tyre)|(^|_)rr(_|$)/i,
   SteeringWheel:/steering[ _.-]?wheel|kormany/i,DRS_Flap:/drs/i,Wiper_Blade:/wiper/i};
+/* Töltőképernyő a gombnyomástól az első teljes képig: közben nincs üres, fekete vagy félkész kép. A csík csak előre megy. */
+let _tolto=null; // {p: eddigi arány, a,b: a mostani szakasz eleje és vége}
+const kepkocka=()=>Promise.race([new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))),new Promise(r=>setTimeout(r,120))]); // RAF nélkül (háttérben) se ragadjon be
+function toltoBe(cim,a){
+  const p=_tolto?_tolto.p:0;_tolto={p,a:p,b:Math.max(p,a||1)};renderer.domElement.classList.add("el");const ov=$("glb-loading"),d=$("rajt-palya");ov.classList.add("on","rajt");$("btn-instant-builtin").style.display="none";
+  d.querySelector("b").textContent=currentTrack.name;d.querySelector("span").textContent=[currentTrack.city,currentTrack.country].filter(Boolean).join(", ");terkep(d.querySelector("canvas"),currentTrack);toltoLep(0,cim);
+}
+function toltoSzakasz(a,b,cim){if(_tolto){_tolto.a=a;_tolto.b=b;toltoLep(0,cim);}}
+function toltoLep(p,cim){if(!_tolto)return;const q=_tolto.p=Math.max(_tolto.p,_tolto.a+(_tolto.b-_tolto.a)*Math.min(1,p)),t=Math.round(q*100)+"%";$("glb-barfill").style.width=t;$("glb-load-pct").textContent=t;if(cim)$("glb-load-label").textContent=cim;}
+function toltoKi(){_tolto=null;$("glb-loading").classList.remove("on","rajt");$("btn-instant-builtin").style.display="none";}
+/* az építés közben meghívott képek és modellek is legyenek kész, mielőtt a kép megjelenik */
+let _lmVar=0;LM.onStart=()=>{_lmVar=1;};LM.onLoad=()=>{_lmVar=0;};
+async function letoltesekKesz(ms){const t=performance.now();while(_lmVar&&performance.now()-t<ms)await new Promise(r=>setTimeout(r,40));}
+/* A kész programok és a látható képek kis adagokban kerülnek a videokártyára: a csík közben halad, és nem az első kép áll meg rajtuk másodpercekre.
+   (Közben eldobott anyagnak nincs programja; a könyvtári compileAsync ilyenkor hibával leállt.) */
+async function kartyara(anyagok){
+  const P=new Set(),K=new Set(),t0=performance.now(),pihen=()=>new Promise(z=>setTimeout(z,0));let t=t0;
+  for(const m of anyagok){const l=renderer.properties.get(m).programs;if(l)for(const q of l.values())P.add(q);}
+  const db=P.size||1;
+  while(P.size&&performance.now()-t0<12000){let volt=false;
+    for(const q of P){if(!q.isReady())continue;P.delete(q);volt=true;if(q.program)q.getUniforms();if(performance.now()-t>24)break;}
+    toltoLep(.7*(1-P.size/db));await(volt?pihen():new Promise(z=>setTimeout(z,20)));t=performance.now();}
+  scene.traverseVisible(o=>{for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[])for(const k in m){const x=m[k];if(x&&x.isTexture&&x.version>0&&!x.isRenderTargetTexture&&!x.isCubeTexture&&!x.isVideoTexture)K.add(x);}});
+  let i=0;for(const x of K){i++;const b=x.image;if(b&&b.complete!==false&&(b.width||b.data)){renderer.initTexture(x);if(performance.now()-t>24){toltoLep(.7+.3*i/K.size);await pihen();t=performance.now();}}}
+}
+let _indul=true;
+function bootKesz(){const n=$("nyito");if(!n)return;n.classList.add("ki");setTimeout(()=>n.remove(),350);}
 function glbProgress(pct,label){
   const ov=$("glb-loading");
+  if(_tolto){if(pct!=null)toltoLep(pct);return;}
   if(_coverFrames)return; /* a rajt takaróját a kész kép veszi le */
+  if(_indul&&pct!=null)return; /* induláskor a saját autó a háttérben érkezik: a kész menüt nem takarhatja el ablak */
   if(pct==null||mode==="race"||mode==="countdown"||mode==="pit"){ /* futam közben a háttérbetöltés nem takarhatja a képet */
     ov.classList.remove("on");return;}
   ov.classList.add("on");
@@ -33620,6 +33736,13 @@ function loadModelByCat(catKey,id){
 function playerModelId(){
   return cfg.glb?(cfg.glb.f1id||cfg.glb.gt3id||cfg.glb.modelId):null;
 }
+/* Induláskor a menü előbb kész, mint az autó modellje: addig is a megérkező autó neve és adatai látszanak, nem a beépített tartaléké */
+let _bootAuto=null;
+function varAuto(){
+  if(cfg.glb||cfg.builtinExplicit)return null;
+  const [k,id]=_bootAuto||DEFAULT_GLB_BY_CAR[cfg.car]||DEFAULT_GLB_BY_CAT.gt3,m=(MODEL_CATS.find(c=>c.key===k)||{models:[]}).models.find(q=>q.id===id);
+  return m?{k,id,nev:m.name}:null;
+}
 async function ensurePlayerGLB(onProgress){
   if(_modelLoad&&!_playerGLBPromise){if(onProgress)onProgress(.05,"A kiválasztott autó betöltése…");await _modelLoad;} // ne az előző autóval induljon
   if(cfg.glb)return true;
@@ -34821,7 +34944,8 @@ const apexLightGI=createApexLightGI({THREE,renderer,scene,sun,hemi,fill,skyUni,
 let envTex=null;
 /* Éjszakai városban az eső is éjszaka: a fény az éjszakáé, a víz az esőé */
 function lightWeather(){return cfg.weather==="rain"&&typeof currentTrack!=="undefined"&&currentTrack&&trackWeather(currentTrack)==="night"?"night":cfg.weather;}
-function applyWeather(){
+let _bemutatoKell=false,_idoKell=true; /* _idoKell: a beállított időjárás még nincs a pályán */
+function applyWeather(){_idoKell=false;
   const w=lightWeather(),wetNight=w!==cfg.weather;
   if(w!=="snow")asphaltWD.setWeather(cfg.weather,true);
   if(envTex)envTex.dispose();
@@ -35165,6 +35289,10 @@ function buildRace(){
 /* Menü-showcase: három autó a célegyenesben, lassú kamera */
 function buildShowcase(){ /* APEX-SHOWCASE-GUARD: késleltetett showcase nem törölhet versenyt */
   if(_raceStarting||mode!=="menu")return; /* APEX-P0-LOAD2B */
+  clearRace();player=null;ais=[];entries=[];_bemutatoKell=_idoKell=true; /* a menü mögött a műhely látszik: a rajtrács autói csak a körbenézéshez készülnek el */
+}
+function bemutatoEpit(){
+  if(!_bemutatoKell||_raceStarting||mode!=="menu")return;_bemutatoKell=false;
   clearRace();applyWeather();
   const kinds=["gt3","formula","hyper"];
   const glbSrc=[];
@@ -39371,16 +39499,15 @@ function allasVissza(s){
   $("h-compound").textContent=COMPOUNDS[player.compound||cfg.compound].label;}
 async function futamFolytat(s){
   if(_raceStarting||mode!=="menu")return;
-  raceGateUI(.03,"Mentett verseny betöltése…",false);await new Promise(r=>setTimeout(r,60));
   try{
-    turaKezd=s.jatekos.progress||0;try{await selectTrack(s.palya);}finally{turaKezd=0;}
+    turaKezd=s.jatekos.progress||0;try{const p=selectTrack(s.palya);toltoBe("Mentett verseny betöltése…",.5);await p;}finally{turaKezd=0;}
     for(const k in s.beall){const e=$(k);if(e)e.value=s.beall[k];}syncCfg();
     /* a pálya a mentés óta új nyomvonalat kapott: a régi állás helyei már nem az útra esnének */
     const hol=s.jatekos.pos&&s.jatekos.pos.$v,ut=sampleAt(((s.jatekos.progress||0)%trackLen+trackLen)%trackLen).pos;
-    if(currentTrack.valos&&(Math.abs(s.ossz/(cfg.laps*trackLen)-1)>.01||hol&&Math.hypot(hol[0]-ut.x,hol[2]-ut.z)>80)){FUTAM.torol(s.fut);raceGateUI(null);refreshSummary();toast("Ez a pálya azóta valódi méretű, új nyomvonalat kapott, a régi mentés nem folytatható rajta. Indíts új versenyt!",6500);return;}
+    if(currentTrack.valos&&(Math.abs(s.ossz/(cfg.laps*trackLen)-1)>.01||hol&&Math.hypot(hol[0]-ut.x,hol[2]-ut.z)>80)){FUTAM.torol(s.fut);toltoKi();refreshSummary();toast("Ez a pálya azóta valódi méretű, új nyomvonalat kapott, a régi mentés nem folytatható rajta. Indíts új versenyt!",6500);return;}
     if(s.modell&&s.modell!==playerModelId()){cfg.builtinExplicit=false;await loadModelByCat(s.kat,s.modell);}
     refreshSummary();
-  }catch(e){raceGateUI(null);if(!e._apexEnvStale){console.warn("Mentett verseny:",e);showAssetError("A mentett verseny pályája nem töltődött be – próbáld újra.");}return;}
+  }catch(e){toltoKi();if(!e._apexEnvStale){console.warn("Mentett verseny:",e);showAssetError("A mentett verseny pályája nem töltődött be – próbáld újra.");}return;}
   _folytat=s;try{await startRace();}finally{_folytat=null;}
 }
 /* betöltött versenynél a FOLYTATÁS után 3-2-1, hogy legyen idő megfogni a kormányt */
@@ -39498,7 +39625,7 @@ function syncCfg(){
       /* p0-texture: env-textúrák új plafonnal; verseny közben nem építünk
          újra (a következő pályaválasztásnál lép életbe). A globális PBR és
          a livery mérete újraindításkor vált. */
-      if(mode==="menu"){buildEnvironment().then(()=>collectCamColliders()).catch(e=>{if(!e._apexEnvStale)console.warn("env quality",e);});}}})); /* APEX-NEXT9 */
+      if(mode==="menu"){window.__apexEnvBuilt=false;_envBuildGen++;tajKesobb(1200);}}})); /* APEX-NEXT9 */
 function showAssetError(msg){
   console.error(msg);
   for(const id of["asset-error","garage-error"]){const e=$(id);e.textContent=msg;e.classList.add("on");}
@@ -39572,14 +39699,14 @@ FIOK.fiokIndit({toast,menuben:()=>mode==="menu",beallitas:()=>{BEALL.visszatolt(
   valtozott:()=>{const g=TOBB.gomb();$("btn-kozos").hidden=!g;$("btn-kozos").textContent=g;}});$("btn-kozos").onclick=()=>TOBB.nyit();FIOK.figyel(()=>{const g=TOBB.gomb();$("btn-kozos").hidden=!g;$("btn-kozos").textContent=g;});}
 /* A kezelőfelület (lib/felulet.js) ezeken át éri el a játékot */
 feluletIndit({cfg,CARS,KATEGORIAK:MODEL_CATS,palyak:ALL_TRACKS,palya:()=>currentTrack,palyaKm:()=>currentTrack.pontok?currentTrack.length_km:Math.min(currentTrack.length_km*.45,5.2),palyaCimke:t=>p0id(t).label||"",pilotaNev,
-  modellId:playerModelId,kategoria:currentCategory,mutat:id=>show(id),menube:()=>{$("modal-result").classList.remove("on");toMenu();},minoseg:applyQuality,toast,hang:f=>AudioSys.beep(f,.12),
-  palyat:id=>{selectTrack(id).catch(e=>{if(!e._apexEnvStale)console.warn("selectTrack",e);});if(mode==="menu")buildShowcase();refreshSummary();},
+  modellId:()=>playerModelId()||(varAuto()||{}).id||null,kategoria:()=>(varAuto()||{}).k||currentCategory(),varNev:()=>(varAuto()||{}).nev,mutat:id=>show(id),menube:()=>{$("modal-result").classList.remove("on");toMenu();},minoseg:applyQuality,toast,hang:f=>AudioSys.beep(f,.12),
+  palyat:palyatValt,
   mentesek:FUTAM.lista,mentesTorol:FUTAM.torol,folytat:s=>futamFolytat(s),
   autot:async(kat,id)=>{cfg.builtinExplicit=false;await loadModelByCat(kat,id);BEALL.autotMent(kat,id);refreshSummary();if(mode==="menu")buildShowcase();},
   autoCsoport:jatekosCsoport,autoKell:()=>ensurePlayerGLB(),festes:()=>{jatekosFestes();studio.frissit();},festheto:()=>!!cfg.glb&&_festheto,felnis:()=>!!cfg.glb&&_felnis,
-  /* a pálya világa takarékos beállításnál csak a rajtnál épül fel: körbenézés előtt is fel kell építeni */
-  nezelod:async()=>{if(!window.__apexEnvBuilt){toast("A pálya épül…");await new Promise(r=>setTimeout(r,60));await selectTrack(currentTrack.id,true);}
-    if(mode==="menu")window.__apexRef11.vista.toggle();}});
+  /* a pálya világa csak a rajtnál (gépen: nyugalmi időben) épül fel: körbenézés előtt is fel kell építeni */
+  nezelod:async()=>{if(!window.__apexEnvBuilt){toltoBe("Körbenézés",.1);try{await kepkocka();await tajKell();}finally{toltoKi();}}
+    if(mode==="menu"){renderer.domElement.classList.add("el");if(!window.__apexRef11.vista.on)bemutatoEpit();window.__apexRef11.vista.toggle();}}});
 document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>show("scr-menu"));
 
 /* APEX-P0NEXT: csendes builtin fallback lathatova tetele */
@@ -39621,6 +39748,7 @@ function moveRacs(){if(!player||(mode!=="countdown"&&mode!=="race")||player.prog
 async function startRace(opts){
   if(_raceStarting||FIOK.kapu())return;
   const instant=!!(opts&&opts.instant);
+  toltoBe("Az autók felsorakoznak…",.3);alapKepek().catch(()=>{}); /* a közös képek az autókkal együtt töltődnek; a hibát a pályaépítés jelzi */
   if(!instant&&!cfg.builtinExplicit){
     _raceStarting=true;
     const _gateToken=++_raceGateToken; /* APEX-P0-LOAD2-FAILSAFE */
@@ -39679,11 +39807,12 @@ async function startRace(opts){
       screen.orientation.lock("landscape").catch(()=>{});
   }
   preloadState.currentCat=aiCategory();prioritizePreload();
-  raceGateUI(.92,"Pálya építése…",false); /* APEX-P0-LOAD2B */
-  await Promise.race([new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))),new Promise(r=>setTimeout(r,120))]); /* APEX-ITER-SKY boot: RAF-allaskor sem ragad be a rajt */
-  raceGateUI(null);
+  _raceStarting=true;
+  toltoSzakasz(.3,.8,"Épül a pálya…"); /* APEX-P0-LOAD2B */
+  await kepkocka();
   try{ /* APEX-P0-LOAD2-FAILSAFE build hiba != halott kepernyo */
-    if(!window.__apexEnvBuilt){await selectTrack(currentTrack.id,true);} /* APEX-NEXT9 */
+    await tajKell();
+    toltoSzakasz(.8,.84,"Beállnak a rajtrácsra…");await kepkocka();
     buildRace();if(_folytat)allasVissza(_folytat);
     if(TURA)await szakaszKell(szakaszAt(korS(player.progress)));
   }catch(_buildErr){
@@ -39695,25 +39824,25 @@ async function startRace(opts){
       cfg.aiPool=null;window.__apexEnvBuilt=false;
       try{await selectTrack(currentTrack.id,true);buildRace();if(_folytat)allasVissza(_folytat);} /* APEX-NEXT9 */
       catch(_e2){console.error("APEX-P0-LOAD2 builtin build is hiba:",_e2);
-        $("hud").classList.remove("on");mode="menu";show("scr-menu");
+        _raceStarting=false;toltoKi();$("hud").classList.remove("on");mode="menu";show("scr-menu");
         if(typeof showAssetError==="function")showAssetError("Pálya betöltési hiba: "+(_e2&&_e2.message||_e2)+" — próbáld újra, vagy válassz másik pályát.");
         return;}
     }else{
-      $("hud").classList.remove("on");mode="menu";show("scr-menu");
+      _raceStarting=false;toltoKi();$("hud").classList.remove("on");mode="menu";show("scr-menu");
       if(typeof showAssetError==="function")showAssetError("Pálya betöltési hiba: "+(_buildErr&&_buildErr.message||_buildErr)+" — próbáld újra, vagy válassz másik pályát.");
       return;
     }
   }
-  raceCover(true);
+  toltoSzakasz(.84,.96,"Fények, árnyékok…");await letoltesekKesz(8000);
+  /* Telefonon a távoli ellenfelek egyszerű alakja itt készül el: verseny közben autónként egy-egy akadást okozott */
+  if(IS_MOBILE)for(const a of ais){const L=a.visual&&a.visual._lod;if(L&&!L._lod2Group){L._lod2Group=apexLod2MakeAIImpostor(a.visual);await new Promise(z=>setTimeout(z,0));}}
   applyQuality(); /* a műhely más felbontással rajzol: a verseny minden nézete a saját, teljes felbontásán induljon */
   /* A grafikai programok fordítása a háttérben fut: egyszerre végezve 5-10 s-ra megállt a lap
      ("Az oldal nem válaszol"). Legfeljebb 12 s-ot várunk rá. */
   if(composer&&!IS_MOBILE)renderer.setRenderTarget(composer.renderTarget1); /* ugyanarra a célra fordítson, amire a verseny rajzol */
-  _raceStarting=true; /* a menü késleltetett autóbemutatója eddig itt letörölhette a már felépített versenyt */
-  try{const vart=renderer.compile(scene,camera),t0=performance.now();renderer.setRenderTarget(null);
-    /* közben eldobott anyagnak nincs programja: a könyvtári compileAsync ilyenkor hibával leállt, és végigvártuk a 12 s-ot */
-    for(;performance.now()-t0<12000;){for(const m of vart){const q=renderer.properties.get(m).currentProgram;if(!q||q.isReady())vart.delete(m);}if(!vart.size)break;await new Promise(z=>setTimeout(z,20));}
+  try{const vart=renderer.compile(scene,camera);renderer.setRenderTarget(null);await kartyara(vart);
   }finally{_raceStarting=false;}
+  raceCover(true);
   if(_folytat){ /* mentett verseny: szünetben áll fel, pontosan ott, ahol abbahagytuk */
     mode="race";countdownT=0;lastCount=4;$("count").classList.remove("on");camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
     for(const a of cinematicAnims)a(performance.now()*.001,0);gardaTick(.016);updateCamera(1);updateCarLOD(1);updateChunkCulling(1);modelLod(1,camera.position);updateHUD(1);floodHeads.slice(0,5).forEach(h=>{const m=h&&h.material?h.material:h;if(m)m.emissiveIntensity=0;});
@@ -39733,7 +39862,8 @@ async function startRace(opts){
    (néhol a tenger alól) vagy fekete vászon látszott. */
 let _coverFrames=0;
 function raceCover(on){
-  _coverFrames=on?4:0;$("glb-loading").classList.toggle("on",on);
+  _coverFrames=on?4:0;if(_tolto){if(on)toltoSzakasz(.96,1,"Utolsó simítások…");else toltoKi();return;}
+  $("glb-loading").classList.toggle("on",on);
   if(on){$("glb-load-label").textContent="Pálya kirajzolása…";$("glb-barfill").style.width="96%";$("glb-load-pct").textContent="96%";
     $("btn-instant-builtin").style.display="none";}
 }
@@ -40715,9 +40845,12 @@ function animate(){
   _rafId=0;
   if(document.hidden||window.__apexContextLost)return; /* P0 háttér/context-loss: nincs render, nincs új RAF */
   scheduleAnimate();
+  if(_tolto&&mode==="menu"){clock.getDelta();return;} /* a töltőképernyő mögött nem rajzolunk: minden erő a betöltésé */
   if(mode==="menu"&&studio.elo){
     if(!kilat()){_muhelyKep=true;clock.getDelta();studio.kep(performance.now());return;}
     if(_muhelyKep){_muhelyKep=false;applyQuality();studio.frissit();}}
+  if(mode==="menu"&&studio.tolt&&!kilat()){clock.getDelta();return;} /* a műhely képe mindjárt kész: addig a pályát hiába rajzolnánk */
+  if(mode==="menu"&&_bemutatoKell&&!IS_MOBILE&&cfg.quality!=="low"&&window.__apexEnvBuilt)bemutatoEpit();
   if(mode==="menu"&&(IS_MOBILE||cfg.quality==="low")&&!(window.__apexRef11&&__apexRef11.active())){clock.getDelta();return;} /* APEX-REF11-VISTACAM */ /* P0 menu: nincs 3D render low/mobilon */
   if(P0PERF&&mode==="menu"){ /* APEX-P0PERF: desktop menü-showcase 30 FPS cap */
     window.__apexFrameAcc=(window.__apexFrameAcc||0)+clock.getDelta();
@@ -40850,7 +40983,7 @@ if(IS_MOBILE){cfg.quality="low";const _sq=$("sel-quality");if(_sq)_sq.value="low
 setupComposer();
 {const q=new URLSearchParams(location.search),mentett=BEALL.visszatolt(),[mk,mid]=mentett.auto||[],mm=(MODEL_CATS.find(c=>c.key===mk)||{models:[]}).models.find(m=>m.id===mid);BEALL.figyel();
  if(!IS_MOBILE)cfg.quality=$("sel-quality").value;
- if(mm&&(!KARRIER.UZLET.eles||KARRIER.UZLET.szabad(mm))&&!["car","f1","gt3","model","builtin"].some(k=>q.has(k)))loadModelByCat(mk,mid).catch(e=>console.warn("A legutóbbi autó nem tölthető be:",e.message));
+ if(mm&&(!KARRIER.UZLET.eles||KARRIER.UZLET.szabad(mm))&&!["car","f1","gt3","model","builtin"].some(k=>q.has(k))){_bootAuto=[mk,mid];loadModelByCat(mk,mid).catch(e=>{_bootAuto=null;console.warn("A legutóbbi autó nem tölthető be:",e.message);});}
  if(q.get("quality")&&!IS_MOBILE){cfg.quality=q.get("quality");$("sel-quality").value=cfg.quality;}
  if(q.get("track"))selectTrack(q.get("track"),!!q.get("weather")).catch(e=>{if(!e._apexEnvStale)console.warn("selectTrack boot",e);}); /* APEX-NEXT9 stale-catch */
  if(q.get("weather")){cfg.weather=q.get("weather");$("sel-weather").value=cfg.weather;}
@@ -40858,10 +40991,11 @@ setupComposer();
  if(q.get("f1"))loadF1Model(q.get("f1"));
  if(q.get("gt3"))loadGT3Model(q.get("gt3"));
  if(q.get("model")){const [sk,mid]=q.get("model").split(":");loadExtraModel(sk,mid);}}
-applyQuality();buildCarCards();syncCfg();if(IS_MOBILE||cfg.quality==="low")setTimeout(buildShowcase,1500);else buildShowcase();refreshSummary();
+applyQuality();buildCarCards();syncCfg();buildShowcase();
 show("scr-menu");
 scheduleAnimate(); // boot: __apex előbb regisztrálódjon, mint az első frame; háttérben nem indul
-setTimeout(startPreload,300);
+/* Előbb a menü képe, utána a háttérmunka: gépen a pálya, telefonon csak a közös képek */
+bootKesz();studio.keszul(6000).then(()=>{_indul=false;if(mode!=="menu"||_raceStarting)return;setTimeout(startPreload,300);if(IS_MOBILE)setTimeout(()=>alapKepek().catch(e=>console.warn("Pályaképek:",e)),900);else tajKesobb(500);});
 {const q=new URLSearchParams(location.search);
  if(q.get("builtin")==="1"){cfg.builtinExplicit=true;}
  else if(!IS_MOBILE&&!q.get("f1")&&!q.get("gt3")&&!q.get("model")){ /* APEX-P0-LOAD2B mobil boot: nincs GLB letoltes menuhen */
