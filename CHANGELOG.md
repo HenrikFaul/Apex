@@ -1,5 +1,20 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-29 — Kevesebb munka megnyitáskor és a rajt előtt (melegedés)
+
+A telefon rendszermonitora szerint a processzor a játék megnyitásakor és a pálya betöltésekor dolgozik teljes erővel, verseny közben nem. Ennek nagy része árnyalók (a felületek kirajzolását
+leíró kis programok) fordítása volt, és ezek közül sok kétszer vagy fölöslegesen készült el. A kép közben nem változott: a műhelyé képpontra azonos.
+
+- **Saját autó:** egy vágósík miatt minden anyagának külön árnyalókészlete volt, amely közvetlenül a rajt előtt, a lapot megállítva fordult le. A mostani belső nézet ezt a síkot sosem használja,
+  így a saját autó és az ellenfelek közös készletet kapnak.
+- **Régi belső nézet:** minden rajtnál felépült egy teljes, senki által nem látott beépített autó a saját képeivel. Már csak a `?nop0cock=1` kapcsolónál készül el, ahol tényleg látszik.
+- **Menü:** a műhely padlójának tükörképe ugyanazokkal az árnyalókkal készül, mint maga a kép (`lib/studio.js`), nem egy második készlettel.
+- **Lombos fák és fenyők:** fajtánként külön árnyaló helyett kettő van, az eltérések számként érkeznek (`lib/lombok.js`).
+- **Gumifeliratok:** egy menetben rajzolódnak, kettő helyett.
+- **Rajt előtti bemelegítő kép:** a betöltőképernyő takarja, ezért telefonon csak a sarkát színezzük ki; a feltöltés ugyanúgy megtörténik.
+
+Mérve (alappálya, telefonos nézet): a menüben 28 helyett 19, az első körrel együtt összesen 118 helyett 90 árnyaló készül; a nagyokból 68 helyett 43. A rajt a mérőgépen 12,1 helyett 10,1 másodperc.
+
 ## 2026-12-29 — A Garda-tó a valódi úton
 
 - **A vonal a mért valóság:** a Circuito del Garda eddig valódi helyek közt, de kézzel rajzolt út volt. Most Limonétól a Gardesana alagútjain, a Strada della Forra szurdokán, Pievén, Vesión és Voltinón át
