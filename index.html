@@ -1589,6 +1589,7 @@ window.__tavoli=tavoliAllapot;
 import {wallMaterial,fireworks,lasers,keepShow} from "./lib/show.js";
 import {farokCsik,farokFrissit,keepFeny,DISZFENY,egFrissit} from "./lib/feny.js";
 import {kerekResz,kerekFrissit} from "./lib/kerek.js";
+import {kerekVagni,kerekKivag,sarokEmel,futofelulet} from "./lib/kerekek.js";
 import {segedKi,formaTisztit,formaE,formaVeg} from "./lib/forma.js";
 import {zartTisztit,jelLe} from "./lib/zart.js";
 import {vetit,izzoGyuru,ledHid,keepVetites} from "./lib/vetites.js";
@@ -31616,7 +31617,9 @@ function visibleBox3(obj){
     if(!o.isMesh||!o.visible||!o.geometry)return;
     let p=o,vis=true;while(p&&p!==obj){if(!p.visible){vis=false;break;}p=p.parent;}
     if(!vis)return;
-    bb.union(new THREE.Box3().setFromObject(o));any=true;
+    /* ferdén álló résznél a befoglaló doboz sarkai a semmibe lógnak: ott a valódi pontok számítanak, különben az autó az út fölött lebeg */
+    const e=o.matrixWorld.elements,ferde=[0,4,8].some(k=>{const l=[e[k],e[k+1],e[k+2]].map(Math.abs).sort((a,b)=>b-a);return l[1]>l[0]*.002;});
+    bb.union(new THREE.Box3().setFromObject(o,ferde));any=true;
   });
   return any?bb:new THREE.Box3().setFromObject(obj);
 }
@@ -32698,7 +32701,8 @@ function bindGLB(root,label,meta){
   let splitInfo=null;
   // AI LOD-nál a geometria-szétválasztás kihagyható (parse-sebesség);
   // nevesített kerék-node-ok így is pivotot kapnak.
-  if(!meta.aiLod&&wheelKeys.some(k=>!found[k])){
+  const vagni=kerekVagni(meta.modelId); // a mért helyükről kivágott kerekek: a modell nem ad külön, forgatható kereket
+  if(!vagni&&!meta.aiLod&&wheelKeys.some(k=>!found[k])){
     try{splitInfo=splitBakedWheels(root,wrap);}catch(e){
       console.warn("Kerék-szétválasztás sikertelen ("+label+"):",e.message);splitInfo=null;}
     if(splitInfo)for(const k of wheelKeys)if(!found[k])found[k]=splitInfo.pivots[k];
@@ -32728,12 +32732,13 @@ function bindGLB(root,label,meta){
       wrap.updateMatrixWorld(true);
     }
   }
+  if(vagni){splitInfo=null;const p=kerekKivag(root,wrap,meta.modelId);if(p)for(const k of wheelKeys)found[k]=p[k];}
   jelLe(wrap,meta.modelId);
   const missing=wheelKeys.concat(["SteeringWheel"]).filter(k=>!found[k]);
   if(missing.length&&!meta.allowBaked)throw new Error("MISSING_ASSET_ERROR: "+label+" — hiányzó kötelező node-ok: "+
     missing.join(", ")+" (lásd vehicle_rig_map.json). A modell NEM került használatba, néma helyettesítés nincs.");
   // kerék-pivotok: forgás a kerékközéppont körül, kormányzás elöl
-  const pivots=splitInfo?splitInfo.pivots:{};
+  const pivots=splitInfo?splitInfo.pivots:vagni?Object.fromEntries(wheelKeys.map(k=>[k,found[k]])):{};
   for(const k of wheelKeys){
     const node=found[k];if(!node||pivots[k]===node)continue;
     const b=new THREE.Box3().setFromObject(node),center=b.getCenter(new THREE.Vector3());
@@ -32760,6 +32765,7 @@ function bindGLB(root,label,meta){
       wrap.updateMatrixWorld(true);
     }
   }
+  sarokEmel(wrap,meta.modelId); /* hátulról is látszik, min áll az autó */
   let mergeStats=null;
   if(!meta.aiLod&&!meta.aiHigh)markPaint(wrap,meta.modelId); /* a játékos karosszériája ne olvadjon össze mással */
   if(CAR_MERGE_ENABLED&&!sajat){ // a saját modellek eleve kevés részből állnak
@@ -35171,7 +35177,7 @@ function jatekosElokeszit(){
             return _cm.get(m);};
           o.material=Array.isArray(o.material)?o.material.map(conv):conv(o.material);});
         window.__apexCockpitP0.clippedMats=_cn;}
-  formaVeg(cfg.glb.group);kerekResz(cfg.glb.group,SAJAT[cfg.glb.modelId]?1:.875);jatekosFestes();
+  formaVeg(cfg.glb.group);kerekResz(cfg.glb.group,SAJAT[cfg.glb.modelId]?1:.875);futofelulet(cfg.glb.group,cfg.glb.modelId);jatekosFestes();
   if(cfg.glb.root)cfg.glb.root.rotation.y=(cfg.glb.baseRotY||0)+(cfg.glb.flip?Math.PI:0);
 }
 let _festheto=false,_felnis=false;
@@ -38127,8 +38133,8 @@ function updateCamera(dtRaw){
     camYaw+=angDiff(targetYaw,camYaw)*
       dampF(P0STEER?5.2-speed01*1.2:3.4-speed01*1.3,dt); // P0: tau ~190-250 ms
     const _r10s=_ref10StartCam(); /* REF10-START sweep envelope */
-    const dist=((cfg.car==="formula"?4.75:4.35)+(cfg.glb?0:1.7)+speed01*.95)+_r10s[0];
-    const height=(1.62-speed01*.14)+THREE.MathUtils.clamp(accelSm*.0012,-.10,.12)+_r10s[1];
+    const dist=((cfg.car==="formula"?4.9:5.05)+(cfg.glb?0:1.0)+speed01*.95)+_r10s[0]; // a teljes autó a képen, a gumik és az út találkozásával
+    const height=(1.54-speed01*.14)+THREE.MathUtils.clamp(accelSm*.0012,-.10,.12)+_r10s[1];
     const latOff=THREE.MathUtils.clamp(-latGS*.28,-.8,.8)+_r10s[2];         // kamera a kanyar külső ívén marad
     // APEX-CAM16: lookback íven fordul (nem az autón át), chase kritikusan
     // csillapított rugó sebesség-előrecsatolással. ?cam16=off: azonnali vágás + régi lerp.
