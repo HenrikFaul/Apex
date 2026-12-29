@@ -3937,7 +3937,7 @@ const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.2,3200); // 
 camera.position.set(0,4,14);
 /* APEX-COCKPIT-P0 */ const _CKP0_OFF=/[?&]nocockpitp0=1/.test(location.search);
 renderer.localClippingEnabled=true;
-const _ckPlane=new THREE.Plane(new THREE.Vector3(0,0,-1),1e6);
+const _ckPlane=new THREE.Plane(new THREE.Vector3(0,0,-1),1e6),_P0COCK_OFF=/[?&]nop0cock=1/.test(location.search);
 const _CK_EYE={formula:[0,1.06,.12],hyper:[0,1.12,.24],gt3:[0,1.16,.16],
   nascar:[0,1.18,.20],street:[0,1.16,.18]}; /* APEX-GT30 szerzoi pont kozelebe */
 const _GT30_OFF=/[?&]nogt30=1/.test(location.search);
@@ -35166,7 +35166,8 @@ function jatekosElokeszit(){
         cfg.glb.group.traverse(o=>{if(!o.isMesh||!o.material)return;
           if(o.userData&&o.userData.apexEphemeral)return;
           const conv=m=>{if(!m)return m;if(!_cm.has(m)){const c=m.clone();
-            c.clippingPlanes=[_ckPlane];c.clipShadows=true;_cm.set(m,c);_cn++;}
+            /* A vágósík csak a régi belső nézetben vág; a mostaniban soha. Vele a saját autó minden nagy árnyalója még egyszer lefordult volna, közvetlenül a rajt előtt. */
+            if(_P0COCK_OFF){c.clippingPlanes=[_ckPlane];c.clipShadows=true;_cn++;}_cm.set(m,c);}
             return _cm.get(m);};
           o.material=Array.isArray(o.material)?o.material.map(conv):conv(o.material);});
         window.__apexCockpitP0.clippedMats=_cn;}
@@ -35207,8 +35208,10 @@ function buildPlayerVisual(spec){
        (kormány+kéz+kijelző+tükör+dash) + takaró GLB-rész clippinggel.
        Anyag-klón csak játékos boundon, AI/showcase nem érintett
        (menüben a sík konstansa végtelen = nincs vágás). */
+    /* A mostani belső nézet (lib/cockpit.js) ezt a régi betétet minden képkockán elrejti: csak a régi nézethez épül fel.
+       Egy teljes beépített autó, saját képekkel és négy nagy árnyalóval, készült el minden rajtnál, amit senki nem látott. */
     let _ckOv=null;
-    if(!_CKP0_OFF){
+    if(!_CKP0_OFF&&_P0COCK_OFF){
       if(!cfg.glb._ckOverlay||cfg.glb._ckOverlayKind!==cfg.car){
         const _ov=buildCar(cfg.car,spec.color,spec.accent,27,true);
         _ckOv={cockpit:_ov.cockpit,steerWheel:_ov.steerWheel,
@@ -38319,7 +38322,6 @@ function updateCamera(dtRaw){
    Így merge-bake / clipping-traverse / tükör-RT kivétel /
    vista-override stale állapot sem tudja eltüntetni.
    ============================================================ */
-const _P0COCK_OFF = /[?&]nop0cock=1/.test(location.search);
 const _p0cock = { rig: null, ck: null, kind: null, hidden: new Set(), lastDash: 0, stripped: 0, ticks: 0, errors: 0,
   strippedFor: new WeakSet() };
 window.__apexP0Cockpit = { enabled: !_P0COCK_OFF, rigVisible: false,
@@ -39876,6 +39878,7 @@ async function startRace(opts){
      ("Az oldal nem válaszol"). Legfeljebb 12 s-ot várunk rá. */
   if(LAGY_LOMB)lombEl(scene);
   if(composer&&!IS_MOBILE)renderer.setRenderTarget(composer.renderTarget1); /* ugyanarra a célra fordítson, amire a verseny rajzol */
+  if(!crew){crew=gridCrew();crew.visible=false;scene.add(crew);} /* az ő anyaguk is a többivel együtt, a háttérben forduljon */
   try{const vart=renderer.compile(scene,camera);renderer.setRenderTarget(null);await kartyara(vart);
   }finally{_raceStarting=false;}
   raceCover(true);
@@ -39916,7 +39919,8 @@ function raceCoverTick(){
   if(!_coverFrames)return;
   if(_coverFrames===4){ /* minden anyag és textúra most kerül a videokártyára, nem a verseny közben */
     const off=[];scene.traverse(o=>{if(o.frustumCulled&&(o.isMesh||o.isPoints)){o.frustumCulled=false;off.push(o);}});
-    if(composer&&!IS_MOBILE)composer.render();else renderer.render(scene,camera);
+    /* a teljes pálya egyszer kirajzolódik, de ezt a képet a betöltőképernyő takarja: a telefon csak a sarkát színezi ki, így a feltöltés megvan, a fölösleges munka nincs */
+    if(composer&&!IS_MOBILE)composer.render();else{renderer.setScissor(0,0,2,2);renderer.setScissorTest(true);renderer.render(scene,camera);renderer.setScissorTest(false);renderer.setScissor(0,0,innerWidth,innerHeight);}
     for(const o of off)o.frustumCulled=true;}
   if(_coverFrames===3)kepProba();
   if(--_coverFrames===0)raceCover(false);
