@@ -39513,7 +39513,8 @@ $("btn-quit").onclick=()=>{_betoltve=0;FUTAM.eldob(futId);$("modal-pause").class
 /* ================= Futammentés: a szünet elmenthető, és később ugyanonnan folytatható (lib/futammentes.js) ================= */
 let futId="",futMent=0,_folytat=null,_betoltve=0;
 const futHely=()=>entries.slice().sort((a,b)=>b.progress-a.progress).indexOf(player)+1;
-function futAllas(){const s0=currentTrack.rajt||0,ossz=NYILT?CEL-s0:cfg.laps*trackLen,m=Math.max(0,Math.min(ossz,player.progress-s0));
+const futHossz=()=>NYILT?CEL-(currentTrack.rajt||0):cfg.laps*trackLen; // a teljes versenytáv; szakaszversenyen a célig
+function futAllas(){const s0=currentTrack.rajt||0,ossz=futHossz(),m=Math.max(0,Math.min(ossz,player.progress-s0));
   return{fut:futId,ido:Date.now(),palya:currentTrack.id,nev:currentTrack.name,hely:futHely(),mezony:entries.length,m:Math.round(m),ossz:Math.round(ossz),kor:player.lap,
     beall:{"sel-weather":cfg.weather,"sel-laps":String(cfg.laps),"sel-ai":$("sel-ai").value,"sel-compound":cfg.compound,"rng-wing":String(cfg.wing),"rng-brake":String(cfg.brakeBias),"sel-assist":$("sel-assist").value},
     car:cfg.car,kat:currentCategory(),modell:playerModelId(),autoNev:autoNeve(),raceT,cam:camMode,jatekos:FUTAM.auto(player),tobbi:ais.map(FUTAM.auto)};}
@@ -39535,7 +39536,7 @@ async function futamFolytat(s){
     for(const k in s.beall){const e=$(k);if(e)e.value=s.beall[k];}syncCfg();
     /* a pálya a mentés óta új nyomvonalat kapott: a régi állás helyei már nem az útra esnének */
     const hol=s.jatekos.pos&&s.jatekos.pos.$v,ut=sampleAt(((s.jatekos.progress||0)%trackLen+trackLen)%trackLen).pos;
-    if((currentTrack.valos||currentTrack.garda)&&(Math.abs(s.ossz/(cfg.laps*trackLen)-1)>.01||hol&&Math.hypot(hol[0]-ut.x,hol[2]-ut.z)>80)){FUTAM.torol(s.fut);toltoKi();refreshSummary();toast("Ez a pálya azóta valódi méretű, új nyomvonalat kapott, a régi mentés nem folytatható rajta. Indíts új versenyt!",6500);return;}
+    if((currentTrack.valos||currentTrack.garda)&&(Math.abs(s.ossz/futHossz()-1)>.01||hol&&Math.hypot(hol[0]-ut.x,hol[2]-ut.z)>80)){FUTAM.torol(s.fut);toltoKi();refreshSummary();toast("Ez a pálya azóta valódi méretű, új nyomvonalat kapott, a régi mentés nem folytatható rajta. Indíts új versenyt!",6500);return;}
     if(s.modell&&s.modell!==playerModelId()){cfg.builtinExplicit=false;await loadModelByCat(s.kat,s.modell);}
     refreshSummary();
   }catch(e){toltoKi();if(!e._apexEnvStale){console.warn("Mentett verseny:",e);showAssetError("A mentett verseny pályája nem töltődött be – próbáld újra.");}return;}
