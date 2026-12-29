@@ -1,5 +1,16 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-29 — A Garda-tó a valódi úton
+
+- **A vonal a mért valóság:** a Circuito del Garda eddig valódi helyek közt, de kézzel rajzolt út volt. Most Limonétól a Gardesana alagútjain, a Strada della Forra szurdokán, Pievén, Vesión és Voltinón át
+  vissza Limonéig a valódi utakon fut, 20,8 km hosszan, 503 méterig emelkedve. A vonal átlagosan 6 centiméterre, a legszűkebb hajtűben 3 méterre követi a mért utat.
+- **A rövid változat szakaszverseny lett:** ugyanennek az útnak az első 10,2 km-e, céllal Pieve főutcáján, mert a valóságban nincs rövidebb kör a tóparton.
+- **A táj a térképi helyén:** valódi domborzat és partvonal, 1395 valódi ház a saját helyén, irányában és méretében, a 15 alagút és a hidak, a szurdok patakja, a túlpart falvai,
+  és erdő ott, ahol a valóságban is erdő van. A délelőtti nap a tó felől süt.
+- **Rajzolás:** az út hosszában darabolva készül, a távoli tárgyak nagyobb csoportokban, így a hosszabb pálya sem terheli jobban a gépet, mint a régi.
+- **Régi mentés** a Garda-pályákon nem folytatható, mert megváltozott az út; a játék ezt kiírja.
+- **Mérőkapu:** a `scripts/ellenor/palyavonal.mjs` már a két Garda-pályát is méri. A vonal más motoroknak (Unreal): `tracks/valodi-garda.json`.
+
 ## 2026-12-29 — Gyorsabb indulás, nincs fekete képernyő, kevesebb memória
 
 A látvány nem változott: a rajzolt minták képpontra azonosak, a menü, a garázs és a műhely ugyanúgy néz ki.

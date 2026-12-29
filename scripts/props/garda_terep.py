@@ -10,7 +10,7 @@ from scipy.spatial import cKDTree
 import shapely
 from PIL import Image
 MM=sys.argv[1];ITT=os.path.dirname(os.path.abspath(__file__));GY=os.path.join(ITT,"..","..");KIAD="2026-12-16.0"
-L0,A0,TO=10.79,45.79,65.;KX,KY=111320*math.cos(math.radians(A0)),111132.
+L0,A0,TO=10.79,45.79,65.;R_=math.pi/180;E_=1-.00669438*math.sin(A0*R_)**2;KX,KY=R_*6378137/math.sqrt(E_)*math.cos(A0*R_),R_*6378137*(1-.00669438)/E_**1.5 # a Föld valódi (WGS84) alakjával, mint a mérőkapuban
 KERET=(10.70,45.72,10.86,45.86);RAJT=430.;W=9.;SPRING=13.7;RMIN=8.
 m=lambda p:np.c_[(p[:,0]-L0)*KX,-(p[:,1]-A0)*KY]
 # ---------------------------------------------------------------- letöltés
@@ -201,6 +201,9 @@ pt=np.round(np.c_[np.interp(S5,np.arange(n+1),w3[:,0]),np.interp(S5,np.arange(n+
 for a,c in zip(pt,pt[1:]):
     for v_ in(c-a)[:2]:ts+=K[(int(v_)+2048)//64]+K[(int(v_)+2048)%64]
     dy=int(c[2]-a[2]);assert abs(dy)<2048;ts+=K[(dy+2048)//64]+K[(dy+2048)%64]
+json.dump({"leiras":"A Garda-tavi pálya középvonala a valódi úton, méterben, 5 méterenként, zárt kör, menetirányban, az első pont a rajtvonal. pontok: [x kelet, y dél, z fel a tó szintje fölött]; Unrealben 100-zal szorozva, tengelycsere nélkül helyes. alagutak, hidak: [kezdet, vég] méterben a rajttól. Szakaszverseny (garda-rovid): ugyanez az út, a rajttól 10190 méterig.",
+ "kozep":[A0,L0],"to_tengerszint_m":TO,"hossz_m":round(HB,1),"forras":"© OpenStreetMap contributors, Overture Maps Foundation "+KIAD+", ODbL 1.0; magasság: Terrain Tiles","alagutak":[[int(q[0]),int(q[1])] for q in al],"hidak":[[int(q[0]),int(q[1])] for q in hi],
+ "pontok":[[a/100,b/100,c/100] for a,b,c in pt.tolist()]},open(GY+"/tracks/valodi-garda.json","w"),ensure_ascii=False,separators=(",",":"))
 par=lambda l:"["+",".join("[%d,%d]"%q for q in l)+"]"
 open(GY+"/lib/garda-adat.js","w").write(f'''/* Circuito del Garda: a valódi út pontjai 5 méterenként, az alagutak és hidak helye, a szurdok patakja. Ez a fájl adatbázis, a játék kódjától külön áll.
    © OpenStreetMap contributors, Overture Maps Foundation — Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1-0/). Magasság: Terrain Tiles (Copernicus DEM, EU-DEM).

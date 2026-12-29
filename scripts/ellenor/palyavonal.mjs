@@ -19,4 +19,13 @@ for(const t of T){const V=VALOS[t.id],F=M[t.id],b=[];let s="";
     s=`${(V.L/1000).toFixed(3)} km (${dl>=0?"+":""}${dl.toFixed(2)}%), eltérés átlag ${(atlag*100).toFixed(0)} cm, legfeljebb ${ki.toFixed(1)} m, rajt ${rajt.toFixed(1)} m`;
     if(ki>HATAR.max||atlag>HATAR.atlag)b.push("letér a valódi vonalról");if(Math.abs(dl)>HATAR.hossz)b.push("a hossza eltér");if(elore<e.length*.8)b.push("fordított menetirány");if(rajt>HATAR.rajt)b.push("máshol van a rajt");}
   if(b.length)hibas++;console.log((b.length?"HIBA ":"jó   ")+t.id.padEnd(16)+s+(b.length?(s?" — ":"")+b.join(", "):""));}
+/* Garda-tó: a valódi út (Limone, Gardesana, Strada della Forra, Pieve, Vesio, Voltino) körben, és ugyanannak az eleje szakaszversenyként. Mért vonal: scripts/props/garda_vonal.json */
+const GP=await import("../../lib/garda-palya.js"),GV=olv("scripts/props/garda_vonal.json"),GT=[GP.GARDA,GP.GARDA_ROVID].filter(t=>!a.length||a.includes(t.id));
+for(const t of GT){const[lo,la]=GV.kezdo,[mx,my]=fok(la),Q=GV.p.map(p=>[(p[0]-lo)*mx,-(p[1]-la)*my]),P=t.pontok.map(p=>[p[0],p[2]]),e=tav(P,Q),n=Q.length,b=[];
+  /* a szakasz csak a kör egy része: ott a mért vonalnak csak a két vége közé eső pontjait nézzük */
+  const tol=t.nyilt?e[0][1]:0,ig=t.nyilt?e[e.length-1][1]:n,R=t.nyilt?(tol<ig?Q.slice(tol+1,ig):[...Q.slice(tol+1),...Q.slice(0,ig)]):Q,v=tav(R,P),h=(L,z)=>{let s=0;for(let i=z?0:1;i<L.length;i++){const p=L[(i||L.length)-1];s+=Math.hypot(L[i][0]-p[0],L[i][1]-p[1]);}return s;};
+  const atlag=e.reduce((q,x)=>q+x[0],0)/e.length,ki=Math.max(...e.map(x=>x[0]),...v.map(x=>x[0]));let elore=0;e.forEach((x,i)=>{if(i+1<e.length)elore+=Math.sign(((e[i+1][1]-x[1])%n+n*1.5)%n-n/2);});const Lj=h(P,!t.nyilt),dl=(Lj/h(R,!t.nyilt)-1)*100;
+  const s=`${(Lj/1000).toFixed(3)} km (${dl>=0?"+":""}${dl.toFixed(2)}%), eltérés átlag ${(atlag*100).toFixed(0)} cm, legfeljebb ${ki.toFixed(1)} m`;
+  if(ki>HATAR.max||atlag>HATAR.atlag)b.push("letér a valódi vonalról");if(Math.abs(dl)>HATAR.hossz)b.push("a hossza eltér");if(elore<e.length*.6)b.push("fordított menetirány");
+  if(b.length)hibas++;T.push(t);console.log((b.length?"HIBA ":"jó   ")+t.id.padEnd(16)+s+(b.length?" — "+b.join(", "):""));}
 console.log(`\n${T.length} pálya: ${T.length-hibas} jó, ${hibas} hibás`);process.exit(hibas?1:0);
