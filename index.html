@@ -6993,7 +6993,7 @@ float kN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(kH(i)
 kerbMat.customProgramCacheKey=()=>"kerb-worn";
 /* Hótakaró: a felfelé néző felületeket fehéríti, ha havas az idő */
 const snowOn=(m,k)=>{const prev=m.onBeforeCompile,key=m.customProgramCacheKey.call(m);m.onBeforeCompile=(sh,r)=>{prev.call(m,sh,r);sh.uniforms.uSnow=propU.snow;
-  sh.fragmentShader="uniform float uSnow;\n"+sh.fragmentShader.replace("#include <normal_fragment_maps>","#include <normal_fragment_maps>\n {vec3 sn=inverseTransformDirection(normal,viewMatrix);float sl=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.8,.85,.92)*(.8+min(sl,.25)),uSnow*smoothstep(.3,.75,sn.y)*"+k.toFixed(2)+");}");};
+  sh.fragmentShader="uniform float uSnow;\n"+sh.fragmentShader.replace("#include <normal_fragment_maps>","#include <normal_fragment_maps>\n if(uSnow>0.){vec3 sn=inverseTransformDirection(normal,viewMatrix);float sl=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.8,.85,.92)*(.8+min(sl,.25)),uSnow*smoothstep(.3,.75,sn.y)*"+k.toFixed(2)+");}");};
   m.customProgramCacheKey=()=>key+"|ho"+k;return m;};
 const runoffMat=new THREE.MeshStandardMaterial({map:gravelMaps.map,bumpMap:gravelMaps.bump,
   bumpScale:.08,roughness:1,metalness:0});
@@ -19075,12 +19075,13 @@ float awGauss(float x,float mu,float sig){float d=(x-mu)/sig;return exp(-d*d);}
 vec3 asphaltWetField(vec2 uv){
   float u=uv.x; float vM=uv.y*11.0;   // ribbon: v = méter/11
   float line=min(1.0,awGauss(u,.36,.075)+awGauss(u,.64,.075));
+  if(uAsphaltWet<=0.0&&uAsphaltPuddle<=0.0)return vec3(0.0,0.0,line); // száraz út: a végeredmény itt pontosan nulla, nem számoljuk végig
   float band=smoothstep(.16,.30,u)*smoothstep(.84,.70,u);
   float edge=smoothstep(.22,0.0,u)+smoothstep(.78,1.0,u);
   float crown=awGauss(u,.5,.16);
   float um=abs(u-.5)*2.0;
   float n=.75*awFbm(vec2(um*1.5,vM*.045))+.25*awFbm(vec2(u*3.0+7.0,vM*.06));
-  float n2=awNoise(vec2(u*9.0,vM*.18));
+  float n2=edge>0.0?awNoise(vec2(u*9.0,vM*.18)):0.0; // csak az út szélén szorzódik be
   float film=uAsphaltWet*(.78+.34*n);
   film*=1.0-uAsphaltDryLine*(.78*line+.25*band);
   film*=1.0-.12*crown*uAsphaltWet;
@@ -27125,7 +27126,7 @@ photoRidges(kind);
     for(let i=-h;i<w;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i+h,h);x.stroke();
       x.beginPath();x.moveTo(i+h,0);x.lineTo(i,h);x.stroke();}},1,1);
   const fenceMat=new THREE.MeshBasicMaterial({map:fenceTex,transparent:true,opacity:look().wall?.26:.5,
-    color:0xc7d4de,side:THREE.DoubleSide,depthWrite:false,alphaTest:.06});
+    color:0xc7d4de,side:THREE.DoubleSide,depthWrite:false,alphaTest:.06,forceSinglePass:true}); /* egy réteg, egy menet: két menetnél a motor minden kockában újraépítette az anyagot */
   const topY=nature?3.05:3.5,botY=.82;
   const postList=[];
   for(const sgn of[-1,1]){
@@ -38332,8 +38333,8 @@ function _p0cockTick() {
   /* HUD-sűrűség: eddig senki nem állította, a cockpit-CSS halott volt */
   try {
     const hud = document.getElementById("hud");
-    if (hud) hud.dataset.density =
-      camMode === 1 ? "cockpit" : (camMode === 0 ? "full" : "mid");
+    const d = camMode === 1 ? "cockpit" : (camMode === 0 ? "full" : "mid");
+    if (hud && hud.dataset.density !== d) hud.dataset.density = d; /* azonos értéket nem írunk: minden írás újraszámoltatja a teljes kijelző stílusát */
   } catch (_) {}
   const inRace = (mode === "race" || mode === "countdown" || mode === "pit");
   let override = false;
@@ -39148,7 +39149,7 @@ function towerRows(sorted,pos,trow,opts){
    A fejléc marad: ÁLLÁS + pályanév (9735. sor). */
 
 /* APEX-NEXT8B HUD DOM cache: iras csak valtozasra (120 ms-es lassu ag) */
-const _next8HudOff=()=>{try{return /[?&]nonext8hud=1/.test(location.search);}catch(e){return false;}};
+const _next8HudKi=(()=>{try{return /[?&]nonext8hud=1/.test(location.search);}catch(e){return false;}})(),_next8HudOff=()=>_next8HudKi; /* a cím verseny közben nem változik: elég egyszer megnézni */
 function _hudSet(id,txt,html){
   const el=$(id);if(!el)return;
   if(!_next8HudOff()&&el._n8v===txt)return;
