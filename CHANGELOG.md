@@ -10,8 +10,12 @@ Versenyben a követő kamera olyan közelről és magasról nézte a saját aut�
 - **Kerekek:** 15 modellnél a kerék egybe volt öntve a kasztnival, ezért nem forgott és nem kanyarodott. A mért kerékhengerek alapján külön alkatrész lett (`lib/kerekek.js`). A McLaren 720S GT3
   hiányzó jobb oldali kerekei a bal oldaliak tükörképei.
 - **Hátsó sarok:** a lökhárító a gumi mögött feljebb ér véget, a saját autó gumijain kopott futófelület-mintázat van.
-- **Melegedés:** nappal, száraz pályán a saját fényszóró egyetlen felület számításában sem szerepel (eddig nulla erővel mindegyikben benne volt). A Garda repkénye a játék többi részével közös faképet
-  használ, nem tölti be másodszor.
+- **Melegedés verseny közben:** telefonon az alagutak és az esti szakaszok tükörképe kétszer akkora volt, mint az égbolté. A méret minden felület árnyalójába bele van írva, ezért az első alagútnál vagy
+  sötétedéskor verseny közben újrafordult a fél készlet. Most egyforma (`lib/tukorkep.js`). Verseny közben készülő árnyaló: Garda 23 helyett 1, Rio 52 helyett 9, Dolomitok 20 helyett 2. A rajt előtt a Nippon
+  167 helyett 113, a Helvetia 124 helyett 96 árnyalót fordít.
+- **Garda felépítése:** a magasságszámítás nem keresi újra minden rácsponthoz a hidakat; a pálya mind a 78 hálófajtájának ellenőrző összege változatlan.
+- **Fényszóró:** ahol sosem gyullad fel (nappal, száraz pályán, a menet közben sötétedő Nippon és Rio kivételével), ott egyetlen felület számításában sem szerepel.
+- **Garda repkénye:** a játék többi részével közös faképet használ, nem tölti be másodszor.
 
 ## 2026-12-29 — Kevesebb munka megnyitáskor és a rajt előtt (melegedés)
 

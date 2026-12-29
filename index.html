@@ -1551,6 +1551,7 @@ import {GARDA,GARDA_ROVID,gardaValaszt,SZEKTOR as GARDA_SZEKTOR} from "./lib/gar
 import {gardaUt,utFolt,utKapcsolo} from "./lib/garda-ut.js";
 import {rajtJel} from "./lib/garda-disz.js";
 import {U as TAJU,kepAd} from "./lib/garda-kozos.js";
+import {tukorMeret} from "./lib/tukorkep.js";
 import {lombok} from "./lib/lombok.js";
 import {DOLOMITI,DSZEKTOR,DS} from "./lib/dolomiti-palya.js";
 import {HELVETIA,HSZEKTOR} from "./lib/helvetia-palya.js";
@@ -34983,6 +34984,7 @@ const apexLightGI=createApexLightGI({THREE,renderer,scene,sun,hemi,fill,skyUni,
 /* ================= Időjárás / napszak ================= */
 let envTex=null;
 /* Éjszakai városban az eső is éjszaka: a fény az éjszakáé, a víz az esőé */
+tukorMeret(()=>cfg.quality==="low"); // ugyanaz a határ, mint az égbolt tükörképénél (envSize)
 function lightWeather(){return cfg.weather==="rain"&&typeof currentTrack!=="undefined"&&currentTrack&&trackWeather(currentTrack)==="night"?"night":cfg.weather;}
 let _bemutatoKell=false,_idoKell=true; /* _idoKell: a beállított időjárás még nincs a pályán */
 function applyWeather(){_idoKell=false;
@@ -35210,7 +35212,7 @@ function buildPlayerVisual(spec){
     const glbHead=new THREE.SpotLight(0xf2f6ff,0,90,.62,.55,1.2) /* APEX-ITER-FLOOD */;
     glbHead.position.set(0,1,-2.4);glbHead.userData.apexEphemeral=true;cfg.glb.group.add(glbHead);
     glbHead.target.position.set(0,0,-30);glbHead.target.userData.apexEphemeral=true;cfg.glb.group.add(glbHead.target);
-    glbHead.visible=lightWeather()==="night"||cfg.weather==="rain"||!!(currentTrack&&currentTrack.garda); // ahol sosem gyullad fel, ott egyetlen felület se számoljon vele
+    glbHead.visible=lightWeather()==="night"||cfg.weather==="rain"||!!(currentTrack&&(currentTrack.nippon||currentTrack.rio)); // ahol sosem gyullad fel, ott egyetlen felület se számoljon vele; a Nippon és a Rio menet közben sötétedik, ott a rajttól él
     /* APEX-COCKPIT-P0: GLB-nek nincs cockpitja -> builtin overlay
        (kormány+kéz+kijelző+tükör+dash) + takaró GLB-rész clippinggel.
        Anyag-klón csak játékos boundon, AI/showcase nem érintett
