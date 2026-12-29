@@ -1,5 +1,17 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-29 — Gyorsabb indulás, nincs fekete képernyő, kevesebb memória
+
+A látvány nem változott: a rajzolt minták képpontra azonosak, a menü, a garázs és a műhely ugyanúgy néz ki.
+
+- **Indulás:** az oldal azonnal a műhely teljes képével nyit, és amint a menü használható, rögtön az látszik. Lassított telefonos próbán a menü 13 helyett 2–3 másodperc alatt áll készen,
+  a másodszori indulás 1 másodperc körüli és nem tölt le semmit. A menühöz 142 helyett 5 fájl kell. A menüre többé nem ül rá betöltő ablak, és az autó neve az első pillanattól a helyes.
+- **Rajt:** a gomb megnyomásától a rajtig végig látszik a pálya rajza és a haladó csík, fekete kép nincs. A betöltő képernyő mögött a játék nem rajzol, így minden erő a betöltésé.
+- **Félig fekete kép:** ha a telefon elforgatáskor vagy teljes képernyőre váltáskor nem szólt a méretváltozásról, a kép fele üres maradt. A játék most maga is figyeli a méretét.
+- **Memória:** pályaváltáskor az előző pálya modelljei, képei és terepe bent maradt, ezért minden új pályával nőtt a foglalás. Most felszabadul (Suzuka–Garda–Monza után telefonos beállítással 920 helyett 555 MB kép).
+- **Akadás:** a távoli ellenfelek egyszerű alakja telefonon a betöltés alatt készül el, nem verseny közben (a leghosszabb képkocka munkája 191 helyett 24 ezredmásodperc).
+- **Kiadás:** a `scripts/kiadas.mjs` a játék kódját egy tömör fájlba fogja (`k/jatek-<ujjlenyomat>.js`), a `sw.js` csak a megváltozott fájlokat tölti le, hálózat nélkül is indul. Fejlesztéskor az `index.html` változatlanul, közvetlenül fut.
+
 ## 2026-12-25 — Kiírjuk, melyik túra rövidített
 
 - A Dolomitok, a Helvetia és a Nippon kártyáján, a főmenüben és a kezdőoldalon ott áll: „Rövidített túra”. A Garda-kör kézzel rajzolt út valódi helyek sorrendjében, ez is ki van írva.
