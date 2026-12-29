@@ -8,7 +8,8 @@ Semmi nem került ki a játékból: minden pálya, díszlet, funkció és beáll
   simított élekkel. Az ég, a víz, a köd és a fények színe is helyes lett: eltűnt a nap körüli világos téglalap és a mesterkélten sötét ég, a telefon képe ugyanaz, mint a gépé.
 - **Gép:** a „Gördülékeny” beállításban sem élsimítás, sem fényragyogás nem volt. Most négyszeres élsimítás, ragyogás, finomabb árnyék és nagyobb felbontású táblák, homlokzatok, lombok járnak hozzá.
 - **Levelek, rácsok, kerítések:** a szélük lágy, nem recés.
-- **Filmes színek:** gazdagabb kontraszt, hűvösebb árnyékok, melegebb fények, finom élesítés. Az ég felhői rajzosabbak, fölfelé mélyebb kék; a hegyi és tóparti túrák ellenfényben valóban aranylóak.
+- **Filmes színek:** gazdagabb kontraszt, hűvösebb árnyékok, melegebb fények, finom élesítés. Az ég nem ég ki: rajzosabb felhők, mélyebb kék és arany; a hegyi és tóparti túrák ellenfényben valóban aranylóak.
+- **Kerek nap:** a nap és az udvara eddig szögletes foltnak látszott, mert az égbolt lapjain belül torzult a számítása. Most képpontonként készül, izzó, kerek nap lett belőle.
 - **Műhely és garázs telefonon** a kijelzőhöz illő, finomabb felbontással.
 - **Lassú gép védelme:** a rajt előtt, a betöltő képernyő mögött a játék megméri, mit bír a készülék, és a legszebb olyan képet választja, ami simán fut. Ha verseny közben mégis lassul, fokozatonként
   visszavesz, legfeljebb a korábbi képig (`lib/kepor.js`, ellenőrzése: `node scripts/ellenor/kepfokozat.mjs`). A képlánc: `lib/keplanc.js`.

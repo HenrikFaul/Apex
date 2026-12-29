@@ -4833,9 +4833,9 @@ const skyUni={top:{value:new THREE.Color(0x2e5c92)},mid:{value:new THREE.Color(0
   uPhoto2:{value:null},uPhoto2K:{value:0},uPhoto2Off:{value:0},uPhoto2Tint:{value:new THREE.Color(1,1,1)},uPhoto2Sz:{value:1}}; /* második égkép: lassú átmenet menet közben (Dolomitok) */
 const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMaterial({
   side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyUni,
-  vertexShader:"varying vec3 vW;void main(){vW=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
+  vertexShader:"varying vec3 vWn;void main(){vWn=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
   fragmentShader:[
-   "varying vec3 vW;",
+   "varying vec3 vWn;vec3 vW;",
    "uniform vec3 top,mid,bot,sunDir,sunCol,uCloudLit,uCloudShadow,uFogCol,uCirrusCol;",
    "uniform float uTime,uCloudCover,uSunset,uCirrus,uCloudDark,uCloudQuality;",
    "uniform vec2 uWind;uniform sampler2D uPhoto,uPhoto2;uniform float uPhoto2K,uPhoto2Off,uPhoto2Sz;uniform vec3 uPhoto2Tint;uniform float uPhotoK,uPhotoOff,uPol,uPolK,uPara,uKodEg,uBor;uniform vec3 uPhotoTint;",
@@ -4844,7 +4844,7 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMa
    " return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}",
    "float fbm(vec2 p,float oct){float a=0.5,s=0.0;for(int i=0;i<5;i++){",
    " if(float(i)>=oct)break;s+=a*noise(p);p=p*2.03+vec2(17.3,9.1);a*=0.5;}return s;}",
-   "void main(){",
+   "void main(){vW=normalize(vWn);", // képpontonként: a kupola lapjain belül rövidebb irányvektortól szögletes volt a nap udvara
    " float h=vW.y;float hc=clamp(h,0.0,1.0);",
    " float s=max(dot(vW,sunDir),0.0);",
    " vec2 az=normalize(vW.xz+vec2(1e-4));vec2 saz=normalize(sunDir.xz+vec2(1e-4));",
@@ -4898,7 +4898,7 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMa
    "   c=mix(c,cloudCol,dens*0.92);}",
    " if(uPhotoK>0.001&&h>-0.02){float pu=atan(vW.z,vW.x)*0.15915494+0.5+uPhotoOff;",
    "  vec3 ph=textureLod(uPhoto,vec2(fract(pu),asin(clamp(h,0.004,1.0))*0.63661977),0.0).rgb*uPhotoTint;",
-   "  if(uPol>.001){float pk=uPol*(1.-.75*pow(s,5.)),f=pk*smoothstep(.0,.42,h);ph*=clamp(pow(max(dot(ph,vec3(.299,.587,.114)),.004)/uPolK,.62*pk),.4,1.2);ph=max(vec3(0.),mix(vec3(dot(ph,vec3(.299,.587,.114))),ph,1.+.4*f))*(1.-.2*f);}", // mint a polárszűrő: rajzosabb felhő, fölfelé mélyebb kék, a nap körül világos marad
+   "  if(uPol>.001){float pk=uPol*(1.-.75*pow(s,5.)),f=pk*smoothstep(.0,.42,h);ph*=clamp(pow(max(dot(ph,vec3(.299,.587,.114)),.004)/uPolK,.62*pk),.4,1.2);ph=max(vec3(0.),mix(vec3(dot(ph,vec3(.299,.587,.114))),ph,1.+.4*f+.4*uPol))*(1.-.2*f)*(1.-.48*uPol);}", // mint a polárszűrő: rajzosabb felhő, fölfelé mélyebb kék, a nap körül világos marad
    "  if(uPhoto2K>0.001){vec3 p2=textureLod(uPhoto2,vec2(fract(atan(vW.z,vW.x)*0.15915494+0.5+uPhoto2Off),asin(clamp(h,0.004,1.0))*0.63661977),0.0).rgb*uPhoto2Tint,p0=p2;float e2=1.0-smoothstep(0.0,0.46,h),a2=0.5+0.5*dot(normalize(vW.xz+1e-4),normalize(sunDir.xz+1e-4));p2*=mix(vec3(0.60,0.64,0.90),mix(vec3(1.10,0.74,0.80),vec3(1.75,1.00,0.46),a2*a2),e2);p2+=dot(p2,vec3(0.33))*e2*vec3(0.42,0.10,-0.06)*(0.4+0.6*a2);{float e3=exp(-max(h,0.0)*7.5);p2=mix(p2,vec3(1.05,0.50,0.22)*(0.55+0.75*a2)*(0.55+dot(p2,vec3(0.7))),e3*0.80);}ph=mix(ph,mix(p0,p2,uPhoto2Sz),uPhoto2K);}",
    "  float ud=pow(s,70.)*uPol;ph=mix(ph,vec3(dot(ph,vec3(.299,.587,.114)))*vec3(1.10,1.,.86),min(1.,ud*1.3))+sunCol*ud*.38;c=mix(c,ph+sunCol*pow(s,900.0)*2.0,uPhotoK);}", // napudvar: a fotó kiégett, kockás napfoltja fölött puha fény
    " if(uBor>0.001&&h>-0.05){float hb=max(h,0.03);vec2 qb=vW.xz/hb*0.35+uTime*0.004;float fb=smoothstep(0.25,0.8,fbm(qb,4.0));c=mix(c,mix(vec3(0.34,0.375,0.41),vec3(0.66,0.70,0.735),fb)*(0.86+0.3*smoothstep(0.0,0.5,h))*mix(vec3(1.0),vec3(0.40,0.43,0.50)*(0.72+0.75*smoothstep(0.30,0.75,fbm(qb*0.55+3.0,4.0))),clamp(uBor-1.0,0.0,1.0)),min(uBor,1.0)*0.96);} /* helyi borultság (Tátra, szurdok) */",
