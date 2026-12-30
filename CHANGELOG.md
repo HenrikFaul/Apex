@@ -1,5 +1,19 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-30 — Szépítés, 5. kör: belátható boxok, igazi csarnokok és toronyházak, feliratos lelátóoldal
+
+- **Boxépület:** a nyitott boxokba be lehet látni: hátfal képernyőkkel, szerszámos szekrény, mennyezeti fénycsövek, a legtöbben autó áll. Minden csapatnak saját színe és (kitalált) neve van a kapu fölött.
+  Az emeleteken tükröződő üvegfal, erkélykorlát, fényes belső. Ahol a térképen nincs meg a valódi boxépület (például Miami, Spa, Red Bull Ring), a régi, elemekből sorolt helyett ugyanez az épület áll, a pálya ívét
+  követve (`boxEpulet`, `lib/valos-hazak.js`).
+- **Csarnokok:** színes sávos vagy bordás lemezfal, lábazat, ereszcsatorna, keretes redőnykapuk, néhány nyitva; a nagyokon cégtábla kitalált névvel.
+- **Toronyházak és lakóházak:** háromféle tagolás (pillérek, erkélysorok, függönyfal), gépészeti szint, üzletszint, táblánként eltérő tükröződés, függönyök. Éjjel a szintek eltérő arányban, többnyire meleg
+  fénnyel világítanak, távolról sem lesznek fehér pöttyök.
+- **Lelátók:** az oldaluk a csupasz fehér beton helyett sötét, feliratos burkolat.
+- **Ég:** Barcelona, Bahrain, Spa és Silverstone látóhatára citromsárga helyett narancs és rózsaszín (`scripts/props/egek.py`).
+- **Nézők éjjel:** nem világítanak fehéren, látszik a ruhájuk színe.
+- **Neon City:** a fák alatti lámpák lapos sárga kúpjai puha, fölfelé elfogyó fénnyé váltak.
+- **Fű:** a kifutón a sötét, lapos foltok helyett szétnyíló szálú, a talajhoz illő fűcsomók nőnek.
+
 ## 2026-12-30 — Szépítés, 4. kör: esti fények, levegős fák, élethű nézők, monacói alagút
 
 - **Ég:** Spa, Silverstone és a Nürburgring áttört fényű esti eget kapott, a Garda és Monaco lágy tóparti eget, a Hungaroring felhős aranyórát. A többi égkép sávos tömörítési hibája eltűnt (jobb minőségben,
