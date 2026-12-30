@@ -1,5 +1,19 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-30 — Garda: igazi hegyek és naplemente; hűvösebb telefon; látható hátsó kerekek
+
+- **Távoli hegyek a Gardán:** a sima, folt alakú dombok helyén a tó valódi hegyei állnak, a mért domborzatból előre elkészítve (`scripts/props/garda_hegy.py`, `lib/garda-hegy.js`): gerincek, vízmosások,
+  erdő, kopár szikla, a túlparton falvak. A telefon ezeket eddig a rajt előtt maga számolta ki, most kész hálót kap. Vékonyabb a pára is, így látszik a rajzolatuk.
+- **Naplemente:** a citromsárga ég és pára helyett narancs és rózsaszín, minden pálya aranyórás egén.
+- **Hátsó kerekek:** a lökhárító a gumi mögött feljebb és kijjebb ér véget, a futófelület világosabb, ezért hátulról, menet közben is jól látszik mindkét hátsó kerék, minden autón.
+- **Melegedés:**
+  - Az égbolt minden képpontjára lefutott a rajzolt felhők számítása akkor is, amikor a fényképes ég teljesen eltakarta. Kimarad.
+  - A nap mellett három-öt halvány derítőlámpa világít; ezek teljes csillogásszámítása minden felület minden képpontjára lefutott. Matt felületen már csak a szórt fényüket számoljuk
+    (`lib/derito.js`). A rajzolóprogramok rövidebbek, a fordításuk mérve 15–20 százalékkal gyorsabb.
+  - A sziklák, füvek, lombok foltjait egy 256×256-os kész tábla adja, nem képpontonként újraszámolt véletlen számok (`lib/zajkep.js`).
+  - Telefonon a rajt előtt egyszerre legfeljebb három rajzolóprogram fordul; eddig mind a száz egyszerre indult, és az összes processzormagot kihajtotta.
+  - A saját autó és az ugyanolyan ellenfél képei telefonon egyszer kerülnek a memóriába (kb. 22 MB-tal kevesebb).
+
 ## 2026-12-30 — Szépítés, 5. kör: belátható boxok, igazi csarnokok és toronyházak, feliratos lelátóoldal
 
 - **Boxépület:** a nyitott boxokba be lehet látni: hátfal képernyőkkel, szerszámos szekrény, mennyezeti fénycsövek, a legtöbben autó áll. Minden csapatnak saját színe és (kitalált) neve van a kapu fölött.

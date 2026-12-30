@@ -258,3 +258,4 @@ SOFTWARE.
   `assets/tex/garda.bin`, `scripts/props/garda_vonal.json`, `tracks/valodi-garda.json`) szintén ODbL 1.0 alatt használható. Készíti: `scripts/props/garda_terep.py`.
 - Domborzat: Terrain Tiles (Mapzen, AWS Open Data): EU-DEM – produced using Copernicus data and information funded by the European Union.
 - Erdők aránya: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0.
+- A távoli hegyek előre elkészített hálója és képei (`assets/tex/garda-hegy.bin`, `garda-hegy.webp`, `garda-hegy-n.webp`, készíti: `scripts/props/garda_hegy.py`) ugyanebből a három forrásból származnak: Terrain Tiles domborzat, ESA WorldCover 2021 felszínborítás (CC BY 4.0), OpenStreetMap/Overture tópart (ODbL 1.0).
