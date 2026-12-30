@@ -6,7 +6,8 @@
   erdő, kopár szikla, a túlparton falvak. A telefon ezeket eddig a rajt előtt maga számolta ki, most kész hálót kap. Vékonyabb a pára is, így látszik a rajzolatuk.
   Az egy-két kilométerre lévő dombokon lombkoronák és tisztások látszanak, éjjel pedig világítanak a túlparti házak ablakai.
 - **Naplemente:** a citromsárga ég és pára helyett narancs és rózsaszín, minden pálya aranyórás egén.
-- **Hátsó kerekek:** a lökhárító a gumi mögött feljebb és kijjebb ér véget, a futófelület világosabb, ezért hátulról, menet közben is jól látszik mindkét hátsó kerék, minden autón.
+- **Hátsó kerekek:** a lökhárító a gumi mögött feljebb és kijjebb ér véget, a világosabb futófelület pedig a gumi teljes szélességét kitölti (eddig a külső fele fekete maradt, és beleolvadt az autó aljába).
+  Hátulról, menet közben is jól látszik mindkét hátsó kerék. A kipufogócsövek egyben emelkednek a lökhárítóval, nem ferdülnek el.
 - **Melegedés:**
   - Az égbolt minden képpontjára lefutott a rajzolt felhők számítása akkor is, amikor a fényképes ég teljesen eltakarta. Kimarad.
   - A nap mellett három-öt halvány derítőlámpa világít; ezek teljes csillogásszámítása minden felület minden képpontjára lefutott. Matt felületen már csak a szórt fényüket számoljuk
