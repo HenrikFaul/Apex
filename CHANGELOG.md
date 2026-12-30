@@ -10,7 +10,7 @@
 - **Nippon:** tisztább Fudzsi összefüggő hósapkával és kékeslila oldallal; ellenfényben átvilágló cseresznyevirágok a bordóra sötétedő távoli fák helyett; a Rainbow Bridge pilonja nem ég ki fehérre,
   látszanak a lemezei; a Tokiói-torony narancsvörös, nem sárga; naplementében az őszi domb is átveszi az alkony színét.
 - **Mért versenypályák hegyei:** a távoli hegyoldalt és a távoli fákat a köd fehéresre mosta, ezért az Alpenringen fakó púp, Spában tószerű sáv látszott, és a közelebbi domb halványabb volt a mögötte
-  álló hegyeknél. Most kékes légtávlatba vesznek, a messzi erdő foltos lomb (`lib/valos.js`, `valosTav`, `kodTav`). Sűrű ködben és esőben minden a régi.
+  álló hegyeknél. Most kékes légtávlatba vesznek, a messzi erdő foltos lomb (`lib/valos.js`: `valosTav`, `kodTav`; a távoli fák: `lib/lombok.js`). Sűrű ködben és esőben minden a régi.
 - **Helvetia:** mélyebb zöld, foltosabb rétek; erősebb pára a távoli hegyeken; Luzernben a házsorok lábáig kövezett a talaj, a tóparti sétány gránitlapos.
 - **Daytona:** esti, felhős ég az üres kék helyett.
 - **Suzuka:** a hulló szirmok mérete a képernyőhöz igazodik; telefonon eddig két és félszer akkorák voltak.
