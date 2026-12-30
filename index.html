@@ -1572,7 +1572,7 @@ import {rakpartFal,kikotoHajok,alagut,eiffel} from "./lib/valos-epit.js";
 import {hazBe,hazKesz,hazVan,hazBox,hazRajta,hazRajt,hazHat,hazLelatok,hazZonak,hazEpit,hazTornyok} from "./lib/valos-hazak.js";
 import {VAROS,varosHely,varosHorgony,szakasz} from "./lib/valos-varos.js";
 import {diszModellek,diszEpit,nyitottKep} from "./lib/valos-disz.js";
-import {valosPalyak,valosBe,valosKesz,valosVan,valosMagas,valosTerep,valosUt,valosSzint,valosHid,hely,valosViz,valosHely,valosTer,borit,vizTav,vizSzint,valosHidon,valosVizAnyag} from "./lib/valos.js";
+import {valosPalyak,valosBe,valosKesz,valosVan,valosMagas,valosTerep,valosUt,valosSzint,valosHid,hely,valosViz,valosHely,valosTer,borit,vizTav,vizSzint,valosHidon,valosVizAnyag,valosTav,kodTav,TAVU} from "./lib/valos.js";
 import {applyTeamLivery,markPaint,teamTextures,gridCrew,keepTeam,masolatFest} from "./lib/livery.js";
 import * as KARRIER from "./lib/karrier.js";
 import * as FUTAM from "./lib/futammentes.js";
@@ -6859,7 +6859,7 @@ const TREE_H=[16,16,15,12,11,12,11,2.4, 11.4,15,14,14,12.9,13,16.6,15.7,7.5,14.2
 const TREE_LIGHT=r=>{const l=1.75+r()*.6;if(look().autumn){const q=r();return[l*(.62+q*.4),l*(.22+q*.26),l*.05];}return[l*1.03,l,l*.92];};
 const treeMats=[[treeAtlas,2],[treeAtlas2,4]].map(([map,rows])=>{const treeMat=new THREE.MeshLambertMaterial({map,alphaTest:.42,side:THREE.DoubleSide});
 treeMat.customProgramCacheKey=()=>"treeCards"+rows;
-treeMat.onBeforeCompile=sh=>{
+treeMat.onBeforeCompile=sh=>{kodTav(sh);
   sh.vertexShader="varying float vH;\n"+sh.vertexShader.replace("#include <uv_vertex>","#include <uv_vertex>\n vH=0.;\n#ifdef USE_INSTANCING\n vH=position.y*instanceMatrix[1].y; float tv=floor(instanceMatrix[2].z+.5)-1.;vMapUv=vec2((mod(tv,4.)+.004+uv.x*.992)*.25,("+(rows-1)+".-floor(tv/4.)+.004+uv.y*.992)/"+rows+".);\n#endif")
     .replace("#include <defaultnormal_vertex>","vec3 transformedNormal=normalMatrix*vec3(0.,1.,0.);")
     .replace("#include <project_vertex>",`vec4 mvPosition;
@@ -26926,6 +26926,7 @@ if(def.dolomiti){await dolomitiKornyezet(_gen);return;}
   envStats.terrainTri=seg*seg*2;}
   const _fold=look().ground==="sand"?m=>m:fuves;
   const gm=snowOn(_fold(patchTerrainMaterial(new THREE.MeshStandardMaterial({map:groundMap(look().ground),normalMap:grassPBR.normal,normalScale:new THREE.Vector2(.7,.7),roughnessMap:grassPBR.rough,vertexColors:true,roughness:1,metalness:0}),THREE,VT&&look().ground!=="sand"?"valos":kind==="alpen"?"alpen":look().ground==="sand"?"desert":"nature")),.94);
+  TAVU.uMert.value=VT?1:0;if(VT)valosTav(gm);
   for(const q of hal?hal.lista:[g]){const ground=new THREE.Mesh(q,gm);ground.receiveShadow=true;ground.name="terrain";if(hal)ground.userData.noMerge=true;envGroup.add(ground);}
 }
 /* Hegygerincek a horizonton: zajos sziluett-sávok, két réteg haze-zel */
