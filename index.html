@@ -1550,7 +1550,8 @@ import {loadProps,loadWonder,keepProps,propU,propMesh,propGeo,crowdMesh,buildSta
 import {GARDA,GARDA_ROVID,gardaValaszt,SZEKTOR as GARDA_SZEKTOR} from "./lib/garda-palya.js";
 import {gardaUt,utFolt,utKapcsolo} from "./lib/garda-ut.js";
 import {rajtJel} from "./lib/garda-disz.js";
-import {U as TAJU} from "./lib/garda-kozos.js";
+import {U as TAJU,kepAd} from "./lib/garda-kozos.js";
+import {tukorMeret} from "./lib/tukorkep.js";
 import {lombok} from "./lib/lombok.js";
 import {DOLOMITI,DSZEKTOR,DS} from "./lib/dolomiti-palya.js";
 import {HELVETIA,HSZEKTOR} from "./lib/helvetia-palya.js";
@@ -1589,6 +1590,7 @@ window.__tavoli=tavoliAllapot;
 import {wallMaterial,fireworks,lasers,keepShow} from "./lib/show.js";
 import {farokCsik,farokFrissit,keepFeny,DISZFENY,egFrissit} from "./lib/feny.js";
 import {kerekResz,kerekFrissit} from "./lib/kerek.js";
+import {kerekVagni,kerekKivag,sarokEmel,futofelulet,keepKerekek} from "./lib/kerekek.js";
 import {segedKi,formaTisztit,formaE,formaVeg} from "./lib/forma.js";
 import {zartTisztit,jelLe} from "./lib/zart.js";
 import {vetit,izzoGyuru,ledHid,keepVetites} from "./lib/vetites.js";
@@ -6850,7 +6852,7 @@ photoLoad("grass-n",im=>repaint(grassPBR.normal,(x,w,h)=>tileInto(x,im,w,h,2),tr
 const treeAtlas=kepTex("trees");
 treeAtlas.colorSpace=THREE.SRGBColorSpace;treeAtlas.anisotropy=4;
 const treeAtlas2=kepTex("trees2");
-treeAtlas2.colorSpace=THREE.SRGBColorSpace;treeAtlas2.anisotropy=4;
+treeAtlas2.colorSpace=THREE.SRGBColorSpace;treeAtlas2.anisotropy=4;kepAd("trees2",treeAtlas2);
 const TREE_ASPECT=[.605,.592,.605,.969,.946,.969,.969,.767, .568,.278,.796,.225,.94,.908,.355,.592,1.154,.797,1.619,3.423,4.792,.891,.807,3.263];
 const TREE_H=[16,16,15,12,11,12,11,2.4, 11.4,15,14,14,12.9,13,16.6,15.7,7.5,14.2,7.6,1.7,1.2,14.6,10.7,1.9];
 const TREE_LIGHT=r=>{const l=1.75+r()*.6;if(look().autumn){const q=r();return[l*(.62+q*.4),l*(.22+q*.26),l*.05];}return[l*1.03,l,l*.92];};
@@ -25461,7 +25463,7 @@ function _heapKeepGlobals(keepGeo,keepMat,keepTex){
     ()=>concreteMat,()=>darkMetalMat,()=>lightWallMat,()=>reflMat,
     ()=>_roofMat,()=>_trimMat,()=>_finMat,()=>_apexCityMat,()=>_lod2ContactMat,
     ()=>treeMats[0],()=>treeMats[1],()=>_stoneMat,()=>skidMat,()=>paintMat];
-  keepTavoli(keepGeo,keepMat);keepGarda(keepGeo,keepMat,keepTex);keepProps(keepGeo,keepMat,keepTex);keepStreet(keepGeo,keepMat,keepTex);keepShow(keepMat);keepFeny(keepGeo,keepMat);keepVetites(keepMat,keepTex);keepNappal(keepGeo,keepMat,keepTex);keepDuna(keepMat,keepTex);keepModels(keepGeo,keepMat,keepTex);keepAlakok(keepGeo,keepMat,keepTex);[...teamTextures,...festekKepek(),...mezonyKepek()].forEach(t=>keepTex.add(t));keepTeam(keepMat);for(const k in groundMaps)keepTex.add(groundMaps[k]);
+  keepTavoli(keepGeo,keepMat);keepGarda(keepGeo,keepMat,keepTex);keepProps(keepGeo,keepMat,keepTex);keepKerekek(keepMat,keepTex);keepStreet(keepGeo,keepMat,keepTex);keepShow(keepMat);keepFeny(keepGeo,keepMat);keepVetites(keepMat,keepTex);keepNappal(keepGeo,keepMat,keepTex);keepDuna(keepMat,keepTex);keepModels(keepGeo,keepMat,keepTex);keepAlakok(keepGeo,keepMat,keepTex);[...teamTextures,...festekKepek(),...mezonyKepek()].forEach(t=>keepTex.add(t));keepTeam(keepMat);for(const k in groundMaps)keepTex.add(groundMaps[k]);
   for(const f of mats){const m=_heapTry(f);
     if(m&&m.isMaterial){keepMat.add(m);_heapTexOfMat(m,keepTex);}}
   const texs=[()=>steelTex,()=>treeAtlas,()=>rockTex,...Object.values(ridgeTex).map(t=>()=>t),()=>_apexRoomAtlas,()=>leafTex,
@@ -31616,7 +31618,9 @@ function visibleBox3(obj){
     if(!o.isMesh||!o.visible||!o.geometry)return;
     let p=o,vis=true;while(p&&p!==obj){if(!p.visible){vis=false;break;}p=p.parent;}
     if(!vis)return;
-    bb.union(new THREE.Box3().setFromObject(o));any=true;
+    /* ferdén álló résznél a befoglaló doboz sarkai a semmibe lógnak: ott a valódi pontok számítanak, különben az autó az út fölött lebeg */
+    const e=o.matrixWorld.elements,ferde=[0,4,8].some(k=>{const l=[e[k],e[k+1],e[k+2]].map(Math.abs).sort((a,b)=>b-a);return l[1]>l[0]*.002;});
+    bb.union(new THREE.Box3().setFromObject(o,ferde));any=true;
   });
   return any?bb:new THREE.Box3().setFromObject(obj);
 }
@@ -32698,7 +32702,8 @@ function bindGLB(root,label,meta){
   let splitInfo=null;
   // AI LOD-nál a geometria-szétválasztás kihagyható (parse-sebesség);
   // nevesített kerék-node-ok így is pivotot kapnak.
-  if(!meta.aiLod&&wheelKeys.some(k=>!found[k])){
+  const vagni=kerekVagni(meta.modelId); // a mért helyükről kivágott kerekek: a modell nem ad külön, forgatható kereket
+  if(!vagni&&!meta.aiLod&&wheelKeys.some(k=>!found[k])){
     try{splitInfo=splitBakedWheels(root,wrap);}catch(e){
       console.warn("Kerék-szétválasztás sikertelen ("+label+"):",e.message);splitInfo=null;}
     if(splitInfo)for(const k of wheelKeys)if(!found[k])found[k]=splitInfo.pivots[k];
@@ -32728,12 +32733,13 @@ function bindGLB(root,label,meta){
       wrap.updateMatrixWorld(true);
     }
   }
+  if(vagni){splitInfo=null;const p=kerekKivag(root,wrap,meta.modelId);if(p)for(const k of wheelKeys)found[k]=p[k];}
   jelLe(wrap,meta.modelId);
   const missing=wheelKeys.concat(["SteeringWheel"]).filter(k=>!found[k]);
   if(missing.length&&!meta.allowBaked)throw new Error("MISSING_ASSET_ERROR: "+label+" — hiányzó kötelező node-ok: "+
     missing.join(", ")+" (lásd vehicle_rig_map.json). A modell NEM került használatba, néma helyettesítés nincs.");
   // kerék-pivotok: forgás a kerékközéppont körül, kormányzás elöl
-  const pivots=splitInfo?splitInfo.pivots:{};
+  const pivots=splitInfo?splitInfo.pivots:vagni?Object.fromEntries(wheelKeys.map(k=>[k,found[k]])):{};
   for(const k of wheelKeys){
     const node=found[k];if(!node||pivots[k]===node)continue;
     const b=new THREE.Box3().setFromObject(node),center=b.getCenter(new THREE.Vector3());
@@ -32760,6 +32766,7 @@ function bindGLB(root,label,meta){
       wrap.updateMatrixWorld(true);
     }
   }
+  sarokEmel(wrap,meta.modelId); /* hátulról is látszik, min áll az autó */
   let mergeStats=null;
   if(!meta.aiLod&&!meta.aiHigh)markPaint(wrap,meta.modelId); /* a játékos karosszériája ne olvadjon össze mással */
   if(CAR_MERGE_ENABLED&&!sajat){ // a saját modellek eleve kevés részből állnak
@@ -34977,6 +34984,7 @@ const apexLightGI=createApexLightGI({THREE,renderer,scene,sun,hemi,fill,skyUni,
 /* ================= Időjárás / napszak ================= */
 let envTex=null;
 /* Éjszakai városban az eső is éjszaka: a fény az éjszakáé, a víz az esőé */
+tukorMeret(()=>cfg.quality==="low"); // ugyanaz a határ, mint az égbolt tükörképénél (envSize)
 function lightWeather(){return cfg.weather==="rain"&&typeof currentTrack!=="undefined"&&currentTrack&&trackWeather(currentTrack)==="night"?"night":cfg.weather;}
 let _bemutatoKell=false,_idoKell=true; /* _idoKell: a beállított időjárás még nincs a pályán */
 function applyWeather(){_idoKell=false;
@@ -35171,7 +35179,7 @@ function jatekosElokeszit(){
             return _cm.get(m);};
           o.material=Array.isArray(o.material)?o.material.map(conv):conv(o.material);});
         window.__apexCockpitP0.clippedMats=_cn;}
-  formaVeg(cfg.glb.group);kerekResz(cfg.glb.group,SAJAT[cfg.glb.modelId]?1:.875);jatekosFestes();
+  formaVeg(cfg.glb.group);kerekResz(cfg.glb.group,SAJAT[cfg.glb.modelId]?1:.875);futofelulet(cfg.glb.group,cfg.glb.modelId);jatekosFestes();
   if(cfg.glb.root)cfg.glb.root.rotation.y=(cfg.glb.baseRotY||0)+(cfg.glb.flip?Math.PI:0);
 }
 let _festheto=false,_felnis=false;
@@ -35204,6 +35212,7 @@ function buildPlayerVisual(spec){
     const glbHead=new THREE.SpotLight(0xf2f6ff,0,90,.62,.55,1.2) /* APEX-ITER-FLOOD */;
     glbHead.position.set(0,1,-2.4);glbHead.userData.apexEphemeral=true;cfg.glb.group.add(glbHead);
     glbHead.target.position.set(0,0,-30);glbHead.target.userData.apexEphemeral=true;cfg.glb.group.add(glbHead.target);
+    glbHead.visible=lightWeather()==="night"||cfg.weather==="rain"||!!(currentTrack&&(currentTrack.nippon||currentTrack.rio)); // ahol sosem gyullad fel, ott egyetlen felület se számoljon vele; a Nippon és a Rio menet közben sötétedik, ott a rajttól él
     /* APEX-COCKPIT-P0: GLB-nek nincs cockpitja -> builtin overlay
        (kormány+kéz+kijelző+tükör+dash) + takaró GLB-rész clippinggel.
        Anyag-klón csak játékos boundon, AI/showcase nem érintett
@@ -36398,7 +36407,7 @@ function stepPlayer(dt){
     cfg.weather==="rain"?(Math.sin(raceT*9)>0?6.5:.5):1.8; /* APEX-POLISHED80-REFSCENES esőlámpa nedves cockpit/chase */
   if(v.headlight){ // közvetlenül előttünk álló autót ne égesse ki: közelre tompítunk
     let near=40;for(const o of ais){const dx=o.pos.x-p.pos.x,dz=o.pos.z-p.pos.z,d=Math.hypot(dx,dz);if(d<near&&dx*p.vel.x+dz*p.vel.z>=0)near=d;}
-    v.headlight.intensity=(lightWeather()==="night"?130:Math.max(cfg.weather==="rain"?70:0,130*(gardaAll&&gardaAll.ejj||0)))*THREE.MathUtils.clamp((near-3)/20,.1,1);} /* 400-nál fehérre égett az autó előtti út és fal */
+    v.headlight.intensity=(lightWeather()==="night"?130:Math.max(cfg.weather==="rain"?70:0,130*(gardaAll&&gardaAll.ejj||0)))*THREE.MathUtils.clamp((near-3)/20,.1,1);if(v.headlight.intensity>0)v.headlight.visible=true;} /* 400-nál fehérre égett az autó előtti út és fal */
   if(v.wiper){const _wp=(raceT*.55)%1;v.wiper.rotation.z=cfg.weather==="rain"?-.95+(_wp<.72?Math.sin(_wp/.72*Math.PI):0)*1.75:-.95;}
   if(v.droplets){v.droplets.visible=cfg.weather==="rain";v.droplets.material.opacity=.92-.35*Math.min(1,speed/55);}
   if(v.tailStreak){v.tailStreak.material.opacity=reflMesh&&reflMesh.visible?0:
@@ -38127,8 +38136,8 @@ function updateCamera(dtRaw){
     camYaw+=angDiff(targetYaw,camYaw)*
       dampF(P0STEER?5.2-speed01*1.2:3.4-speed01*1.3,dt); // P0: tau ~190-250 ms
     const _r10s=_ref10StartCam(); /* REF10-START sweep envelope */
-    const dist=((cfg.car==="formula"?4.75:4.35)+(cfg.glb?0:1.7)+speed01*.95)+_r10s[0];
-    const height=(1.62-speed01*.14)+THREE.MathUtils.clamp(accelSm*.0012,-.10,.12)+_r10s[1];
+    const dist=((cfg.car==="formula"?5.45:5.05)+(cfg.glb?0:1.0)+speed01*.95)+_r10s[0]; // a teljes autó a képen, a gumik és az út találkozásával
+    const height=(1.54-speed01*.14)+THREE.MathUtils.clamp(accelSm*.0012,-.10,.12)+_r10s[1];
     const latOff=THREE.MathUtils.clamp(-latGS*.28,-.8,.8)+_r10s[2];         // kamera a kanyar külső ívén marad
     // APEX-CAM16: lookback íven fordul (nem az autón át), chase kritikusan
     // csillapított rugó sebesség-előrecsatolással. ?cam16=off: azonnali vágás + régi lerp.

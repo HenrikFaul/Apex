@@ -1,5 +1,22 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-29 — Kerekek: minden autó az úton ül, és hátulról is látszik a gumija
+
+Versenyben a követő kamera olyan közelről és magasról nézte a saját autót, hogy az alja a kerekekkel együtt kilógott a képből, ezért lebegni látszott. Néhány autó valóban lebegett is.
+
+- **Kamera:** a saját autó mögött kicsit hátrébb és alacsonyabban áll, így a két hátsó gumi és a kipufogó is a képben van.
+- **Lebegés:** a Ferrari SF90 XX 20, a Mercedes-AMG One 27, a Peugeot 9X8 5 centivel az út fölött állt, mert a méretezés a ferdén álló alkatrészek befoglaló dobozából számolt. Most a valódi pontokból
+  számol; minden autó legalsó pontja az út síkja.
+- **Kerekek:** 15 modellnél a kerék egybe volt öntve a kasztnival, ezért nem forgott és nem kanyarodott. A mért kerékhengerek alapján külön alkatrész lett (`lib/kerekek.js`). A McLaren 720S GT3
+  hiányzó jobb oldali kerekei a bal oldaliak tükörképei.
+- **Hátsó sarok:** a lökhárító a gumi mögött feljebb ér véget, a saját autó gumijain kopott futófelület-mintázat van.
+- **Melegedés verseny közben:** telefonon az alagutak és az esti szakaszok tükörképe kétszer akkora volt, mint az égbolté. A méret minden felület árnyalójába bele van írva, ezért az első alagútnál vagy
+  sötétedéskor verseny közben újrafordult a fél készlet. Most egyforma (`lib/tukorkep.js`). Verseny közben készülő árnyaló: Garda 23 helyett 1, Rio 52 helyett 9, Dolomitok 20 helyett 2. A rajt előtt a Nippon
+  167 helyett 113, a Helvetia 124 helyett 96 árnyalót fordít.
+- **Garda felépítése:** a magasságszámítás nem keresi újra minden rácsponthoz a hidakat; a pálya mind a 78 hálófajtájának ellenőrző összege változatlan.
+- **Fényszóró:** ahol sosem gyullad fel (nappal, száraz pályán, a menet közben sötétedő Nippon és Rio kivételével), ott egyetlen felület számításában sem szerepel.
+- **Garda repkénye:** a játék többi részével közös faképet használ, nem tölti be másodszor.
+
 ## 2026-12-29 — Kevesebb munka megnyitáskor és a rajt előtt (melegedés)
 
 A telefon rendszermonitora szerint a processzor a játék megnyitásakor és a pálya betöltésekor dolgozik teljes erővel, verseny közben nem. Ennek nagy része árnyalók (a felületek kirajzolását
