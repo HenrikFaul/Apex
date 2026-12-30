@@ -6,6 +6,7 @@
   a hegyoldal fenyves rajzolatú, a gerincvonala fák csúcsaiból áll. Pályánként a `lib/looks.js` `hegyPara` mezője kapcsolja be, nélküle semmi nem változik (`lib/valos.js`: `GERINC…`).
 - **Ég:** Monza és Imola sárgásszürke esti ege narancsosabb (`lombard`), Daytonáé sárga helyett narancs és rózsaszín (`florida`).
 - **Nedves utak fényszalagja:** a 12 városi és éjszakai pályáé újra elkészült az új toronyházak, boxok és nézők fényeivel (`assets/tex/ts-*.webp`).
+  A riói (Sambódromo) is: a pálya méterezésének javítása után a régi szalag kb. 100 méterrel elcsúszott a házaktól.
 
 ## 2026-12-31 — Nincs többé fal az úton; „Hűvösebb telefon” beállítás
 
