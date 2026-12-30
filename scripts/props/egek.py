@@ -17,6 +17,6 @@ for jel,(nev,mel,tel,kon,sot) in L.items():
     lat=np.exp(-(el/17)**2)[:,None]*(.34+.66*np.exp(-(az/62)**2))[None,:]+.5*np.exp(-((el-(1-v)*90)**2)[:,None]/900-(az**2)[None,:]/1600)  # meleg sáv a látóhatáron és a nap körül
     w=np.clip(lat*mel,0,1)[...,None];sz=f[...,None];k=sz+(k-sz)*tel
     k=k*(1-w)+(k*.45+sz*np.array([.82,.50,.24],np.float32))*np.array([1.30,1.05,.86],np.float32)*w
-    if jel=='attor':k[...,1]*=1-.26*w[...,0]  # narancs, nem citromsárga
+    if jel in('attor','homok'):z=w[...,0];k[...,1]*=1-(.34 if jel=='attor' else .32)*z;k[...,2]*=1+.35*z  # narancs, nem citromsárga
     k*=(1-(1-sot)*sima(18,75,el))[:,None,None];m=.32;k=np.clip(m*(np.maximum(k,0)/m)**kon,0,1)
     im=Image.fromarray((k**(1/2.2)*255+.5).astype(np.uint8));q=os.path.join(sys.argv[2],"sky-"+jel+".webp");im=im.resize((3072,768),Image.LANCZOS) if jel=='to' else im;im.save(q,quality=92,method=6);print(jel,nev,"sunU=%.3f"%u,"mag=%.1f°"%((1-v)*90),os.path.getsize(q)//1024,"KB")

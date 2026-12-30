@@ -1569,7 +1569,7 @@ import {buildGarda,gardaHely,gardaTapadas,gardaVege,keepGarda,GARDA_MODELLEK} fr
 import {trackLook,SKIES} from "./lib/looks.js";
 import {bukoVan,bukoE,bukoS,bukoLejt,bukoTalaj,bukoTerv,bukoEpit,bukoPontok} from "./lib/valos-buko.js";
 import {rakpartFal,kikotoHajok,alagut,eiffel} from "./lib/valos-epit.js";
-import {hazBe,hazKesz,hazVan,hazBox,hazRajta,hazRajt,hazHat,hazLelatok,hazZonak,hazEpit,hazTornyok} from "./lib/valos-hazak.js";
+import {hazBe,hazKesz,hazVan,hazBox,hazRajta,hazRajt,hazHat,hazLelatok,hazZonak,hazEpit,hazTornyok,boxEpulet} from "./lib/valos-hazak.js";
 import {VAROS,varosHely,varosHorgony,szakasz} from "./lib/valos-varos.js";
 import {diszModellek,diszEpit,nyitottKep} from "./lib/valos-disz.js";
 import {valosPalyak,valosBe,valosKesz,valosVan,valosMagas,valosTerep,valosUt,valosSzint,valosHid,hely,valosViz,valosHely,valosTer,borit,vizTav,vizSzint,valosHidon,valosVizAnyag,valosTav,kodTav,TAVU} from "./lib/valos.js";
@@ -16614,8 +16614,12 @@ function buildNeonCityPolished(def,night){
     const upMat=new THREE.MeshBasicMaterial({color:0xffbe78,transparent:true,
       opacity:.13,blending:THREE.AdditiveBlending,depthWrite:false,
       side:THREE.DoubleSide});
+    /* a fénykúp fölfelé elfogy, a széle puha: nem látszik lapos lemeznek */
+    upMat.onBeforeCompile=sh=>{sh.vertexShader="varying vec2 vKu;\n"+sh.vertexShader.replace("#include <project_vertex>","#include <project_vertex>\n vKu=vec2(uv.y,abs(dot(normalize(mat3(modelViewMatrix)*mat3(instanceMatrix)*normal),normalize(mvPosition.xyz))));");
+      sh.fragmentShader="varying vec2 vKu;\n"+sh.fragmentShader.replace("#include <color_fragment>","#include <color_fragment>\n diffuseColor.a*=vKu.x*vKu.x*pow(vKu.y,1.6)*2.2;");};
+    upMat.customProgramCacheKey=()=>"palmaKup";
     cityWetMats.push({mat:upMat,night:.13,rain:.08,golden:.05});
-    chunkedInst(new THREE.ConeGeometry(1.65,5.6,16,1,true),upMat,
+    chunkedInst(new THREE.ConeGeometry(1.65,5.6,24,4,true),upMat,
       uplights,(t,j,m)=>{dummy.position.set(t.x,t.y,t.z);
         dummy.rotation.set(Math.PI,0,0);dummy.scale.set(1,1,1);
         dummy.updateMatrix();m.setMatrixAt(j,dummy.matrix);},
@@ -26571,9 +26575,9 @@ function buildFucsomok(r){
   for(const sgn of[-1,1])for(let s=0;s<trackLen;s+=lep){
     const m=sampleAt(s+r()*lep);if(hid[m.idx])continue;const be=g&&r()<.62,o=ROAD_W/2+(be?k+Math.pow(r(),.6)*Math.max(.2,id.wall-k-.3):id.wall+(r()<.5?-.25:.35+r()*2.2)+bukoE(m.idx,sgn));{const t=bukoTalaj(m.idx,sgn*o);if(t&&(be||t==="asphalt"))continue;}if(!be&&hazVan()&&hazRajta(m.pos.x+m.side.x*sgn*o,m.pos.z+m.side.z*sgn*o,.1))continue;
     const x=m.pos.x+m.side.x*sgn*o,z=m.pos.z+m.side.z*sgn*o;if(trackDist(x,z)[0]<ROAD_W/2+id.kerbW+.3)continue;
-    const q=.75+r()*.5;l.push({x,z,y:m.pos.y+bankY(m.idx,sgn*Math.min(o,ROAD_W/2+4))-(be?.03:o>ROAD_W/2+id.wall+.3+bukoE(m.idx,sgn)?.34:.06),w:be?.5+r()*.5:.7+r()*.7,h:be?.09+r()*.13:.32+r()*.42,rot:r()*6.28,c:[q*L.tint[0]*(1+r()*.25),q*L.tint[1],q*L.tint[2]*.9]});}
+    const q=.75+r()*.5;l.push({x,z,y:m.pos.y+bankY(m.idx,sgn*Math.min(o,ROAD_W/2+4))-(be?.03:o>ROAD_W/2+id.wall+.3+bukoE(m.idx,sgn)?.34:.06),w:be?.34+r()*.40:.7+r()*.7,h:be?.12+r()*.16:.32+r()*.42,rot:r()*6.28,c:[q*L.tint[0]*(1+r()*.25),q*Math.min(1,L.tint[1])*.9,q*L.tint[2]*.9]});}
   /* mért pályán a kerítésen túli réten is fűcsomók nőnek, a talajon ülve */
-  if(valosVan())for(let i=0,m=Math.min(IS_MOBILE?3500:15000,trackLen*2.4)*Math.max(.4,L.tufts);i<m;i++){const q0=sampleAt(r()*trackLen),sgn=r()<.5?-1:1,o=ROAD_W/2+id.wall+1.2+bukoE(q0.idx,sgn)+Math.pow(r(),1.5)*26,x=q0.pos.x+q0.side.x*sgn*o,z=q0.pos.z+q0.side.z*sgn*o,[d,by]=trackDist(x,z);if(d<ROAD_W/2+id.wall+1||vizTav(x,z)>-3||hazRajta(x,z,.2))continue;const q=.6+r()*.5;l.push({x,z,y:groundY(x,z,d,by)-.06,w:.9+r()*1.1,h:.3+r()*r()*.75,rot:r()*6.28,c:[q*L.tint[0]*(1+r()*.35),q*L.tint[1],q*L.tint[2]*.85]});}
+  if(valosVan())for(let i=0,m=Math.min(IS_MOBILE?3500:15000,trackLen*2.4)*Math.max(.4,L.tufts);i<m;i++){const q0=sampleAt(r()*trackLen),sgn=r()<.5?-1:1,o=ROAD_W/2+id.wall+1.2+bukoE(q0.idx,sgn)+Math.pow(r(),1.5)*26,x=q0.pos.x+q0.side.x*sgn*o,z=q0.pos.z+q0.side.z*sgn*o,[d,by]=trackDist(x,z);if(d<ROAD_W/2+id.wall+1||vizTav(x,z)>-3||hazRajta(x,z,.2))continue;const q=.6+r()*.5;l.push({x,z,y:groundY(x,z,d,by)-.06,w:.9+r()*1.1,h:.3+r()*r()*.75,rot:r()*6.28,c:[q*L.tint[0]*(1+r()*.35),q*Math.min(1,L.tint[1])*.9,q*L.tint[2]*.85]});}
   const c=new THREE.Color();
   chunkedInst(csomoForma(),csomoAnyag(),l,(t,i,m)=>{dummy.position.set(t.x,t.y,t.z);dummy.rotation.set(0,t.rot,0);dummy.scale.set(t.w,t.h,t.w);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);m.setColorAt(i,c.setRGB(...t.c));},{shadow:false,pad:3,cell:70,name:"fucsomok"});
   dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);envStats.fucsomok=l.length;
@@ -27373,7 +27377,7 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
   }
   // Boxépület
   /* mért pályán a valódi boxépület áll; ahol nincs adat, a boxsor a boxutca valódi oldalára kerül */
-  if(!hazRajt(trackLen).box){const o=hazBox();putProps(look().pit,Array.from({length:12},(_,i)=>({...sideSpot(30+(i-5.5)*8*(look().pit==="box_a"?1.02:1),o,ROAD_W/2+16.5),rot:sideSpot(30,o,20).rot,c:look().trim[i%2]})));
+  if(!hazRajt(trackLen).box){const o=hazBox();envGroup.add(boxEpulet(Array.from({length:5},(_,i)=>sideSpot(30+(i-2)*24,o,ROAD_W/2+16.5)),12.9,12,look().trim[0],!cinematicLow));
   putProps(look().tower,[{...sideSpot(98,o,ROAD_W/2+27),c:look().trim[0]}]);}
   if(look().bridge){let bi=-1,bc=1;for(let i=Math.floor(N*.3);i<N*.8;i+=5){const c=Math.max(curv[i],curv[(i+20)%N],curv[i-20]);if(c<bc&&trackDist(sideSpot(i*segLen,1,24).x,sideSpot(i*segLen,1,24).z)[0]>20&&trackDist(sideSpot(i*segLen,-1,24).x,sideSpot(i*segLen,-1,24).z)[0]>20){bc=c;bi=i;}}
     if(bi>0)putProps("hid",[{x:samples[bi].x,y:samples[bi].y,z:samples[bi].z,rot:Math.atan2(tangents[bi].x,tangents[bi].z),sx:Math.max(1,(ROAD_W/2+p0id(def).wall+1.5)/12.4),c:look().trim[0]}]);}
