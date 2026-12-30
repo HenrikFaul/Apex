@@ -1572,7 +1572,7 @@ import {rakpartFal,kikotoHajok,alagut,eiffel} from "./lib/valos-epit.js";
 import {hazBe,hazKesz,hazVan,hazBox,hazRajta,hazRajt,hazHat,hazLelatok,hazZonak,hazEpit,hazTornyok,boxEpulet} from "./lib/valos-hazak.js";
 import {VAROS,varosHely,varosHorgony,szakasz} from "./lib/valos-varos.js";
 import {diszModellek,diszEpit,nyitottKep} from "./lib/valos-disz.js";
-import {valosPalyak,valosBe,valosKesz,valosVan,valosMagas,valosTerep,valosUt,valosSzint,valosHid,hely,valosViz,valosHely,valosTer,borit,vizTav,vizSzint,valosHidon,valosVizAnyag,valosTav,kodTav,TAVU} from "./lib/valos.js";
+import {valosPalyak,valosBe,valosKesz,valosVan,valosMagas,valosTerep,valosUt,valosSzint,valosHid,hely,valosViz,valosHely,valosTer,borit,vizTav,vizSzint,valosHidon,valosVizAnyag,valosTav,kodTav,GERINC,GERINC_VS,GERINC_FS,GERINC_KEP,GERINC_KOD,gerincNap,TAVU} from "./lib/valos.js";
 import {applyTeamLivery,markPaint,teamTextures,gridCrew,keepTeam,masolatFest} from "./lib/livery.js";
 import * as KARRIER from "./lib/karrier.js";
 import * as FUTAM from "./lib/futammentes.js";
@@ -4932,8 +4932,8 @@ function egFeny(P){
   for(let i=0;i<d.length;i+=4)f.push(l(d[i])*t[0]*.299+l(d[i+1])*t[1]*.587+l(d[i+2])*t[2]*.114);
   f.sort((a,b)=>a-b);const m=Math.max(.01,f[f.length>>1]),r=Math.max(1,f[f.length*.85|0]/m);return{k:m*r*r,e:Math.min(1,.25+Math.max(0,r-1.2)*1.9)};}
 function skyPhoto(w){
-  const P=skySpec(w);skyUni.uPol.value=w==="golden"?currentTrack&&(currentTrack.garda||currentTrack.dolomiti)?.6:1:w==="snow"?.5:0;skyUni.uMely.value=w==="golden"&&currentTrack&&currentTrack.garda?1:0;NAPPAL.value=w==="golden"||w==="snow"?1:0;skyPhotoKey=P;skyUni.uPhotoK.value=0;if(!P)return;
-  const show=()=>{if(skyPhotoKey!==P)return;const d=skyUni.sunDir.value;skyUni.uPhoto.value=P.tex;
+  const P=skySpec(w);skyUni.uPol.value=w==="golden"?currentTrack&&(currentTrack.garda||currentTrack.dolomiti)?.6:1:w==="snow"?.5:0;skyUni.uMely.value=w==="golden"&&currentTrack&&currentTrack.garda?1:0;NAPPAL.value=w==="golden"||w==="snow"?1:0;skyPhotoKey=P;skyUni.uPhotoK.value=0;gerincNap(skyUni.sunDir.value,w==="golden"&&currentTrack&&look().hegyPara||0);if(!P)return;
+  const show=()=>{if(skyPhotoKey!==P)return;const d=skyUni.sunDir.value;gerincNap(d,GERINC.value.z);skyUni.uPhoto.value=P.tex;
     skyUni.uPhotoOff.value=P.sunU-(Math.atan2(d.z,d.x)*.15915494+.5);skyUni.uPhotoTint.value.setRGB(...P.tint);P.fen=P.fen||egFeny(P);skyUni.uPolK.value=P.fen.k;skyUni.uPol.value*=P.fen.e;skyUni.uPhotoK.value=1;};
   if(P.img)return show();
   photoLoad(P.file,im=>{P.img=im;P.tex=new THREE.Texture(im);P.tex.colorSpace=THREE.SRGBColorSpace;P.tex.wrapS=THREE.RepeatWrapping;
@@ -22787,11 +22787,13 @@ function photoRidge(name,radius,height,turn,haze,tint){
   g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);
   const mat=new THREE.MeshBasicMaterial({map:ridgeMap(name),alphaTest:.5,side:THREE.DoubleSide,fog:true});
   const uT={value:new THREE.Color(tint)},uH={value:haze};
-  mat.onBeforeCompile=sh=>{sh.uniforms.uTint=uT;sh.uniforms.uHaze=uH;
-    sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nuniform vec3 uTint;uniform float uHaze;")
-      .replace("#include <map_fragment>","#include <map_fragment>\ndiffuseColor.rgb*=uTint;")
+  mat.onBeforeCompile=sh=>{sh.uniforms.uTint=uT;sh.uniforms.uHaze=uH;sh.uniforms.uGn=GERINC;
+    sh.vertexShader=GERINC_VS+sh.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\n vGi=position.xz-cameraPosition.xz;");
+    sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nuniform vec3 uTint;uniform float uHaze;"+GERINC_FS)
+      .replace("#include <map_fragment>",GERINC_KEP+"\ndiffuseColor.rgb*=uTint;")
       .replace("#include <fog_fragment>",`#ifdef USE_FOG
 float hz=clamp(fogDensity*430.*uHaze*mix(1.55,.75,smoothstep(0.,.6,vMapUv.y)),0.,.88);
+${GERINC_KOD}
 gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,hz);
 #endif`);};
   mat.customProgramCacheKey=()=>"photoRidge";
