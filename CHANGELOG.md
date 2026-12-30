@@ -4,6 +4,7 @@
 
 - **Távoli hegyek a Gardán:** a sima, folt alakú dombok helyén a tó valódi hegyei állnak, a mért domborzatból előre elkészítve (`scripts/props/garda_hegy.py`, `lib/garda-hegy.js`): gerincek, vízmosások,
   erdő, kopár szikla, a túlparton falvak. A telefon ezeket eddig a rajt előtt maga számolta ki, most kész hálót kap. Vékonyabb a pára is, így látszik a rajzolatuk.
+  Az egy-két kilométerre lévő dombokon lombkoronák és tisztások látszanak, éjjel pedig világítanak a túlparti házak ablakai.
 - **Naplemente:** a citromsárga ég és pára helyett narancs és rózsaszín, minden pálya aranyórás egén.
 - **Hátsó kerekek:** a lökhárító a gumi mögött feljebb és kijjebb ér véget, a futófelület világosabb, ezért hátulról, menet közben is jól látszik mindkét hátsó kerék, minden autón.
 - **Melegedés:**
