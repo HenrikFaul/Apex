@@ -1,5 +1,36 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-31 — Nincs többé fal az úton; „Hűvösebb telefon” beállítás
+
+Minden pályát végignéztünk 7 méterenként, mi áll az út fölötti sávban. Négy pályán volt valódi akadály, mind megszűnt:
+
+- **Rio:** a domborzattáblák széléről lelógó hézagtakaró függöny nyolc helyen beért az alagutakba: ez volt a sötét fal, ponyva. Most az alagút fölött ér véget (`T.szoknya`, `lib/dolomiti.js`, `lib/rio-ut.js`).
+  Az alagútszájak előtt álló földkúp, a szájban álló fák és a járatba lógó házak is eltűntek. A 2,3 km-nél az út fölötti átjáró nem a kereszteződés fölött állt: a pálya hossza a lejtőkkel együtt számolódott, a díszlet
+  a térképi hosszal, a kör végére 113 m volt az eltérés. A Rio most térképi hosszal mér (`vizszintes`, 73 042 m). A Vista Chinesa pagoda talapzata nem ér az útra.
+- **Garda és rövid Garda:** a hegy hálója átvágott az alagutakon (3640, 3764, 5617 m), a Tremosine-hajtűnél zöld földkúp állt az úton, és a felső barlang sziklája belógott az alsó szárra. A háló kimarad a járatból, a kúp és a
+  belógó szikla helyén függőleges sziklafal áll az út mellett (`lib/garda.js`, `lib/garda-galeria.js`).
+- **Hajtűk minden hegyi pályán:** a felső szár töltése nem emelkedhet kúpként az alsó útra (`lib/dolomiti.js`).
+- **Nippon:** a két nagy szamurájszobor kőlépcsője átfutott az úton (9760 és 12 216 m); most a padkánál véget ér.
+- **Új ellenőrzés:** `scripts/ellenor/utfal.cjs` bármelyik pályán megkeresi, mi áll az úton, és hibával tér vissza, ha van ilyen.
+- **Hűvösebb telefon:** a beállítások között telefonon választható „Hűvösebb telefon — kisebb felbontás”. A következő rajttól kevesebb képpontot rajzol, ezért kevesebbet dolgozik a grafikus egység. Alapból kikapcsolva, a
+  megszokott kép nem változik (`lib/kepor.js`, `lib/beallitas.js`).
+
+## 2026-12-30 — Garda: igazi hegyek és naplemente; hűvösebb telefon; látható hátsó kerekek
+
+- **Távoli hegyek a Gardán:** a sima, folt alakú dombok helyén a tó valódi hegyei állnak, a mért domborzatból előre elkészítve (`scripts/props/garda_hegy.py`, `lib/garda-hegy.js`): gerincek, vízmosások,
+  erdő, kopár szikla, a túlparton falvak. A telefon ezeket eddig a rajt előtt maga számolta ki, most kész hálót kap. Vékonyabb a pára is, így látszik a rajzolatuk.
+  Az egy-két kilométerre lévő dombokon lombkoronák és tisztások látszanak, éjjel pedig világítanak a túlparti házak ablakai.
+- **Naplemente:** a citromsárga ég és pára helyett narancs és rózsaszín, minden pálya aranyórás egén.
+- **Hátsó kerekek:** a lökhárító a gumi mögött feljebb és kijjebb ér véget, a világosabb futófelület pedig a gumi teljes szélességét kitölti (eddig a külső fele fekete maradt, és beleolvadt az autó aljába).
+  Hátulról, menet közben is jól látszik mindkét hátsó kerék. A kipufogócsövek egyben emelkednek a lökhárítóval, nem ferdülnek el.
+- **Melegedés:**
+  - Az égbolt minden képpontjára lefutott a rajzolt felhők számítása akkor is, amikor a fényképes ég teljesen eltakarta. Kimarad.
+  - A nap mellett három-öt halvány derítőlámpa világít; ezek teljes csillogásszámítása minden felület minden képpontjára lefutott. Matt felületen már csak a szórt fényüket számoljuk
+    (`lib/derito.js`). A rajzolóprogramok rövidebbek, a fordításuk mérve 15–20 százalékkal gyorsabb.
+  - A sziklák, füvek, lombok foltjait egy 256×256-os kész tábla adja, nem képpontonként újraszámolt véletlen számok (`lib/zajkep.js`).
+  - Telefonon a rajt előtt egyszerre legfeljebb három rajzolóprogram fordul; eddig mind a száz egyszerre indult, és az összes processzormagot kihajtotta.
+  - A saját autó és az ugyanolyan ellenfél képei telefonon egyszer kerülnek a memóriába (kb. 22 MB-tal kevesebb).
+
 ## 2026-12-30 — Szépítés, 5. kör: belátható boxok, igazi csarnokok és toronyházak, feliratos lelátóoldal
 
 - **Boxépület:** a nyitott boxokba be lehet látni: hátfal képernyőkkel, szerszámos szekrény, mennyezeti fénycsövek, a legtöbben autó áll. Minden csapatnak saját színe és (kitalált) neve van a kapu fölött.
