@@ -1,5 +1,17 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-30 — Szépítés, 4. kör: esti fények, levegős fák, élethű nézők, monacói alagút
+
+- **Ég:** Spa, Silverstone és a Nürburgring áttört fényű esti eget kapott, a Garda és Monaco lágy tóparti eget, a Hungaroring felhős aranyórát. A többi égkép sávos tömörítési hibája eltűnt (jobb minőségben,
+  az eredeti képből mentve). A Garda égszíne kevésbé harsány.
+- **Fák:** a tölgy, bükk, hárs és nyár koronája kisebb lombcsomókból áll, résekkel és látható ágakkal; a korona belseje árnyékos, a törzs sötétebb. A közeli háló és a távoli kép ugyanabból a tervből készül
+  (`scripts/props/lomb_fak.py`).
+- **Nézők:** ruháik színe és világossága egyénenként eltér, a rikító sárga, zöld és kék eltűnt, a sorok alja árnyékos.
+- **Lelátók:** minden lelátó elején szponzorfal áll. A kétféle fedett lelátó névtáblája eddig a falba süllyedt, most látszik.
+- **Monaco, alagút:** a kapu előlapja a kivágás hibája miatt eddig nem rajzolódott ki. Most betonkapu áll ott felirattal, bent zománcozott falpanelek, a lámpák alatt meleg fénnyel; a mélye sötétebb.
+- **Fű:** a közeli fűcsomók vékonyabb szálakból állnak, és a talaj színéből nőnek ki.
+- Az árnyalók száma pályánként lényegében változatlan, új számítás nem került a képbe. Egy közeli lombos fa hálója 654–1094 háromszög helyett 562–992.
+
 ## 2026-12-29 — Kerekek: minden autó az úton ül, és hátulról is látszik a gumija
 
 Versenyben a követő kamera olyan közelről és magasról nézte a saját autót, hogy az alja a kerekekkel együtt kilógott a képből, ezért lebegni látszott. Néhány autó valóban lebegett is.

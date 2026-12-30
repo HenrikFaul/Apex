@@ -31,17 +31,23 @@ def agak():
     f.kam(2,.5,5,(0,0,0),4);f.ment(M+"/lag.png");f.telit(M+"/lag.png",KI+"/tex/l-ag.webp",88)
 # ---------- koronatervek: magasság 1, tő az origóban ----------
 #      korona közepe, sugarai, gomolyszám, gomolysugár (min, max), lapultság, törzs vége, törzsvastagság, ágmező
-FAJ={0:(.575,(.43,.355,.43),30,(.100,.170),.82,.40,.024,0),1:(.575,(.345,.405,.345),30,(.090,.155),.85,.72,.0185,1),2:(.590,(.265,.395,.265),26,(.080,.135),.95,.80,.0165,2),3:(.525,(.105,.465,.105),24,(.055,.085),1.5,.90,.0135,2),4:(.790,(.270,.185,.270),17,(.085,.145),.55,.86,.0145,3),7:(.44,(.52,.50,.52),13,(.20,.29),.9,0,0,2)}
+FAJ={0:(.575,(.43,.355,.43),56,(.060,.118),.74,.40,.024,0),1:(.575,(.345,.405,.345),56,(.054,.106),.70,.72,.0185,1),2:(.590,(.265,.395,.265),48,(.048,.092),.84,.80,.0165,2),3:(.525,(.105,.465,.105),34,(.040,.068),1.5,.90,.0135,2),4:(.790,(.270,.185,.270),17,(.085,.145),.55,.86,.0145,3),7:(.44,(.52,.50,.52),13,(.20,.29),.9,0,0,2)}
 SZIN={0:(.112,.170,.050),1:(.122,.192,.052),2:(.138,.200,.064),3:(.120,.178,.058),4:(.086,.136,.058),7:(.122,.176,.056)}
 def terv(i,rn):
-    cy,kr,n,(g0,g1),lap,tv,vs,_=FAJ[i];u=rn.uniform;ko=A([0,cy,0]);kr=A(kr);G=[];B=[];haj=u(.008,.022,2);t=lambda y:A([haj[0]*math.sin(y*6+i),y,haj[1]*math.sin(y*5+1+i)])
+    cy,kr,n,(g0,g1),lap,tv,vs,_=FAJ[i];u=rn.uniform;agas=[];ko=A([0,cy,0]);kr=A(kr);G=[];B=[];haj=u(.008,.022,2);t=lambda y:A([haj[0]*math.sin(y*6+i),y,haj[1]*math.sin(y*5+1+i)])
     if vs:
         ys=[-.03,.015,.07,.22,tv*.72,tv];rs=[2.1,1.35,1.05,.88,.60,.22] if i else [2.2,1.4,1.1,.95,.85,.70]
         for k in range(5):B.append((t(ys[k]),t(ys[k+1]),vs*rs[k],vs*rs[k+1]))
+    ly=rn.normal(size=(5,3));ly[:,1]*=.6;ly/=np.linalg.norm(ly,axis=1)[:,None]  # a korona rései: itt ritkul a lomb, átlátszik az ég és az ág
     for k in range(n):
-        y=1-1.72*(k+.5)/n;a=k*2.39996+rn.normal(0,.5);q=math.sqrt(max(0,1-y*y));e=1-.38*max(0,y) if i in(1,2,3) else 1;p=ko+kr*A([math.cos(a)*q*e,y,math.sin(a)*q*e])*u(.46,1.0);g=u(g0,g1)*(1-.25*max(0,y) if i in(1,2,3) else 1);G.append((p,A([g,g*lap*u(.85,1.1),g])))
-        if vs and k%(2 if i in(0,4) else 3)==0:
-            h=min(tv,max(.22,p[1]-u(.08,.17)*(.6 if i==3 else 1)));s=t(h);m=s*.45+p*.55-[0,.014,0];B.append((s,m,vs*(.62 if i==0 else .42),vs*.27));B.append((m,p,vs*.27,vs*.09))
+        y=1-1.72*(k+.5)/n;a=k*2.39996+rn.normal(0,.5);q=math.sqrt(max(0,1-y*y));
+        if i in(0,1,2) and (ly@A([math.cos(a)*q,y,math.sin(a)*q])).max()>.90:continue
+        e=1-.38*max(0,y) if i in(1,2,3) else 1;p=ko+kr*A([math.cos(a)*q*e,y,math.sin(a)*q*e])*u(.52,1.05);g=u(g0,g1)*(1-.25*max(0,y) if i in(1,2,3) else 1);G.append((p,A([g,g*lap*u(.85,1.1),g])))
+        if vs and k%(4 if i==0 else 2 if i==4 else 5)==0:
+            h=min(tv,max(.22,p[1]-u(.08,.17)*(.6 if i==3 else 1)));s=t(h);m=s*.45+p*.55-[0,.014,0];B.append((s,m,vs*(.62 if i==0 else .42),vs*.27));B.append((m,p,vs*.27,vs*.09));agas.append(len(G)-1)
+    for j,(p,R1) in enumerate(G): # magában álló lombcsomóhoz is vezet ág, semmi nem lebeg
+        if vs and j not in agas and min((np.linalg.norm((p-p2)/(R1+R2)) for l,(p2,R2) in enumerate(G) if l!=j),default=9)>.80:
+            h=min(tv,max(.22,p[1]-.09));s=t(h);m=s*.45+p*.55-[0,.012,0];B.append((s,m,vs*.36,vs*.22));B.append((m,p,vs*.22,vs*.08))
     if i in(1,2,3):G.append((A([0,cy+kr[1]*.93,0]),A([g0,g0*1.2,g0])*.8))
     if i==0: # a tölgy koronája kupolás, nem lapos
         for x,y,z,g in((.02,.90,0,.155),(-.17,.83,.10,.145),(.18,.82,-.08,.140),(.05,.84,.17,.135),(-.05,.83,-.18,.135)):G.append((A([x,y,z]),A([g,g*.8,g])))
@@ -53,7 +59,7 @@ def fa(i):
     H=r.Halo(RN(40+i));u=H.rn.uniform;G,B,ko,kr=terv(i,RN(i));m0=FAJ[i][7]
     for a,b,r0,r1 in B:H.cso([(a,r0),(b,r1)],7 if r0>.012 else 4,.08)
     for j,(p,RR) in enumerate(G):
-        m=11 if i!=7 else 9
+        m={4:11,7:9}.get(i,6)
         for k in range(m):
             y=1-1.75*(k+.5)/m;a=k*2.39996+j;q=math.sqrt(1-y*y);d=A([math.cos(a)*q,y,math.sin(a)*q]);c=p+d*RR*u(.45,.98)+H.rn.normal(0,.010,3);be=min((np.linalg.norm((c-p2)/R2) for l,(p2,R2) in enumerate(G) if l!=j),default=2.);ki=(c-ko)/kr
             if be<.50 or c[1]<.02:continue
@@ -66,9 +72,10 @@ def fak():
     j=json.dumps(fej).encode();j+=b" "*(-len(j)%4);open(KI+"/props/uj/l_fak.bin","wb").write(gzip.compress(len(j).to_bytes(4,"little")+j+b,9,mtime=0));print("háromszög",[len(t) for _,_,_,t in L])
 # ---------- távoli képek: ugyanaz a korona sok ezer valódi levélből ----------
 def level(i,p,RR,ko,kr,rn):
-    db=int((5200 if i!=3 else 6500)*(RR[0]/.13)**2*(1. if i!=4 else 1.5));d=rn.normal(size=(db,3));d/=np.linalg.norm(d,axis=1)[:,None];d=d[d[:,1]>-.6];m=len(d);s0=p*40
+    db=int((4500 if i<3 else 5200 if i!=3 else 6000)*(RR[0]/.13)**2*(1. if i!=4 else 1.5));d=rn.normal(size=(db,3));d/=np.linalg.norm(d,axis=1)[:,None];d=d[d[:,1]>-.6];m=len(d);s0=p*40
     bu=1+.17*np.sin(d[:,0]*7+s0[0])*np.sin(d[:,1]*6+s0[2])+.11*np.sin(d[:,2]*13+s0[1]);q=p+d*RR*(bu*rn.uniform(.66,1.08,m))[:,None];n=d/RR;n/=np.linalg.norm(n,axis=1)[:,None];k=(q-ko)/kr;k/=np.linalg.norm(k,axis=1)[:,None]+1e-6;n=n*.5+k*.55+rn.normal(0,.24,(m,3))+[0,.12,0];n/=np.linalg.norm(n,axis=1)[:,None]
     c=A(SZIN[i])*rn.uniform(.82,1.2)*(rn.uniform(.62,1.32,m)*(.80+.34*np.clip(d[:,1],-1,1)))[:,None]*np.c_[rn.uniform(.84,1.22,m),np.ones(m),rn.uniform(.7,1.2,m)]
+    k0=(q-ko)/kr;c*=np.clip(.30+.62*np.linalg.norm(k0,axis=1)+.26*k0[:,1],.26,1.18)[:,None]  # a korona belseje és alja árnyékban
     h=(.0125,.0130,.0105,.0095,.0230,0,0,.026)[i]*rn.uniform(.7,1.3,m)[:,None];w=.30 if i!=4 else .055;e=rn.normal(size=(m,3));e-=n*(e*n).sum(1)[:,None]*.75;e/=np.linalg.norm(e,axis=1)[:,None];o=np.cross(n,e);o/=np.linalg.norm(o,axis=1)[:,None]+1e-6
     return np.stack([q-e*h*.5,q+o*h*w,q+e*h*.5,q-o*h*w],1).reshape(-1,3),np.repeat(n,4,0),np.repeat(c,4,0)
 def tavoli():
@@ -89,7 +96,7 @@ def tavoli():
                 tz=c[t[:,0],0]<0;f.halo("k",xf(v),t[~tz],c,nk(n),tu);f.halo("t",xf(v),t[tz],None,np.tile([.17,.12,.085],(len(v),1)) if szin else nk(n),tor)
             else:
                 f.halo("l",xf(v),t,None,c if szin else nk(n),lev);p,q,h=fa_
-                if len(h):f.halo("t",xf(p),h,None,np.tile([.150,.120,.092] if i!=4 else [.27,.150,.085],(len(p),1))*(.75+.5*np.random.default_rng(3).random((len(p),1))) if szin else nk(q),tor)
+                if len(h):f.halo("t",xf(p),h,None,np.tile([.098,.079,.061] if i!=4 else [.21,.118,.070],(len(p),1))*(.75+.5*np.random.default_rng(3).random((len(p),1))) if szin else nk(q),tor)
         f.kam(2,-8,1,(pi/2,0,0),4);f.ment(ut)
     a=np.asarray(Image.open(KI+"/tex/d-ag.webp").convert("RGBA")).astype(float);a[...,:3]*=[.50,.60,.42];Image.fromarray(a.astype(np.uint8)).save(M+"/luc.png") # a luc ága a játékban kap színt, itt a képre
     kep("c",M+"/lfa.png",2048,28);kep("n",M+"/lfn.png",1024,16);f.telit(M+"/lfa.png",KI+"/tex/l-fa.webp",86);f.telit(M+"/lfn.png",KI+"/tex/l-fn.webp",84)

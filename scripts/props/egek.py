@@ -5,7 +5,8 @@ import numpy as np
 from PIL import Image
 Image.MAX_IMAGE_PIXELS=None
 # jel: (kép, meleg fény ereje, telítettség, kontraszt, a felső ég sötétítése)
-L={"arany":("evening_road_01",.62,1.30,1.22,.80),"sugar":("scythian_tombs",.55,1.55,1.25,.78),"tort":("citrus_orchard",.55,1.28,1.20,.82),"homok":("wasteland_clouds",.70,1.18,1.18,.84)}
+L={"arany":("evening_road_01",.62,1.30,1.22,.80),"sugar":("scythian_tombs",.55,1.55,1.25,.78),"tort":("citrus_orchard",.55,1.28,1.20,.82),"homok":("wasteland_clouds",.70,1.18,1.18,.84),
+   "attor":("drackenstein_quarry",.60,1.34,1.30,.74),"to":("quarry_04",.50,1.22,1.16,.86)}  # a „to” lágy ég, kisebb kép is elég
 W,H=4096,1024
 def sima(a,b,x):t=np.clip((x-a)/(b-a),0,1);return t*t*(3-2*t)
 for jel,(nev,mel,tel,kon,sot) in L.items():
@@ -16,5 +17,6 @@ for jel,(nev,mel,tel,kon,sot) in L.items():
     lat=np.exp(-(el/17)**2)[:,None]*(.34+.66*np.exp(-(az/62)**2))[None,:]+.5*np.exp(-((el-(1-v)*90)**2)[:,None]/900-(az**2)[None,:]/1600)  # meleg sáv a látóhatáron és a nap körül
     w=np.clip(lat*mel,0,1)[...,None];sz=f[...,None];k=sz+(k-sz)*tel
     k=k*(1-w)+(k*.45+sz*np.array([.82,.50,.24],np.float32))*np.array([1.30,1.05,.86],np.float32)*w
+    if jel=='attor':k[...,1]*=1-.26*w[...,0]  # narancs, nem citromsárga
     k*=(1-(1-sot)*sima(18,75,el))[:,None,None];m=.32;k=np.clip(m*(np.maximum(k,0)/m)**kon,0,1)
-    im=Image.fromarray((k**(1/2.2)*255+.5).astype(np.uint8));q=os.path.join(sys.argv[2],"sky-"+jel+".webp");im.save(q,quality=80,method=6);print(jel,nev,"sunU=%.3f"%u,"mag=%.1f°"%((1-v)*90),os.path.getsize(q)//1024,"KB")
+    im=Image.fromarray((k**(1/2.2)*255+.5).astype(np.uint8));q=os.path.join(sys.argv[2],"sky-"+jel+".webp");im=im.resize((3072,768),Image.LANCZOS) if jel=='to' else im;im.save(q,quality=92,method=6);print(jel,nev,"sunU=%.3f"%u,"mag=%.1f°"%((1-v)*90),os.path.getsize(q)//1024,"KB")
