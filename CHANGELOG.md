@@ -5,7 +5,7 @@
 - **Nedves út tükröződése telefonon:** eddig csak gépen tükröződött a nedves út, mert ahhoz az egész képet kétszer kell kirajzolni, és az a telefont melegíti. Most az utca két oldaláról előre
   elkészített fényszalagból (`lib/tukorsav.js`, `assets/tex/ts-*.webp`) tükröz: a neontáblák, lampionok, lelátók és kivilágított házak a valódi helyükön, a víztől függőleges csíkká nyúlva látszanak az úton,
   második kirajzolás nélkül. Nippon éjszakai Tokiója, a riói Sambódromo, valamint éjjel és esőben Szingapúr, Las Vegas, Monaco, Abu-Dzabi, Neon City, Dzsidda, Miami, Baku, Budapest, Qiddiya, Bahrein és Katar.
-  Gépen ugyanez veszi át a szerepet, ha a lassulásvédelem kikapcsolta a valódi tükröt. Száraz úton nem számol semmit. A fehér kirakatok fénye visszafogott, hogy a színes neon látszódjon. A szalagokat a `scripts/props/tukorsav.cjs` készíti a játék saját díszletéből.
+  Gépen ugyanez veszi át a szerepet, ha a lassulásvédelem kikapcsolta a valódi tükröt. Száraz úton nem számol semmit; esti nedves úton egy képkocka munkája mérve 4 százalékkal több (a teljes második kirajzolás ennek sokszorosa lenne). A fehér kirakatok fénye visszafogott, hogy a színes neon látszódjon. A szalagokat a `scripts/props/tukorsav.cjs` készíti a játék saját díszletéből.
 - **Aszfalt:** a Nippon, a Helvetia és a Dolomitok útja a mintaképek szerint sötétebb, hűvösebb szürke; a Garda, a Rio és a Tátra világos, napszítta útja változatlan.
 - **Nippon:** tisztább Fudzsi összefüggő hósapkával és kékeslila oldallal; ellenfényben átvilágló cseresznyevirágok a bordóra sötétedő távoli fák helyett; a Rainbow Bridge pilonja nem ég ki fehérre,
   látszanak a lemezei; a Tokiói-torony narancsvörös, nem sárga; naplementében az őszi domb is átveszi az alkony színét.
