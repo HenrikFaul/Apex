@@ -1548,10 +1548,11 @@ import {ivSzamol,ivFrissit,nyilak as ivNyilak} from "./lib/iv.js";
 import {szikrak,szikra,szikraKep,fenek,bukkano} from "./lib/szikra.js";
 import {loadProps,loadWonder,keepProps,propU,propMesh,propGeo,crowdMesh,buildStand,paintFacade,facade} from "./lib/props.js";
 import {GARDA,GARDA_ROVID,gardaValaszt,SZEKTOR as GARDA_SZEKTOR} from "./lib/garda-palya.js";
-import {gardaUt,utFolt,utKapcsolo} from "./lib/garda-ut.js";
+import {gardaUt,utFolt,utKapcsolo,utSzin} from "./lib/garda-ut.js";
 import {rajtJel} from "./lib/garda-disz.js";
 import {U as TAJU,kepAd} from "./lib/garda-kozos.js";
 import {tukorMeret} from "./lib/tukorkep.js";
+import {savU,SAV_GLSL,savPalya,savFrissit} from "./lib/tukorsav.js";
 import {lombok} from "./lib/lombok.js";
 import {DOLOMITI,DSZEKTOR,DS} from "./lib/dolomiti-palya.js";
 import {HELVETIA,HSZEKTOR} from "./lib/helvetia-palya.js";
@@ -1571,7 +1572,7 @@ import {rakpartFal,kikotoHajok,alagut,eiffel} from "./lib/valos-epit.js";
 import {hazBe,hazKesz,hazVan,hazBox,hazRajta,hazRajt,hazHat,hazLelatok,hazZonak,hazEpit,hazTornyok} from "./lib/valos-hazak.js";
 import {VAROS,varosHely,varosHorgony,szakasz} from "./lib/valos-varos.js";
 import {diszModellek,diszEpit,nyitottKep} from "./lib/valos-disz.js";
-import {valosPalyak,valosBe,valosKesz,valosVan,valosMagas,valosTerep,valosUt,valosSzint,valosHid,hely,valosViz,valosHely,valosTer,borit,vizTav,vizSzint,valosHidon,valosVizAnyag} from "./lib/valos.js";
+import {valosPalyak,valosBe,valosKesz,valosVan,valosMagas,valosTerep,valosUt,valosSzint,valosHid,hely,valosViz,valosHely,valosTer,borit,vizTav,vizSzint,valosHidon,valosVizAnyag,valosTav,kodTav,TAVU} from "./lib/valos.js";
 import {applyTeamLivery,markPaint,teamTextures,gridCrew,keepTeam,masolatFest} from "./lib/livery.js";
 import * as KARRIER from "./lib/karrier.js";
 import * as FUTAM from "./lib/futammentes.js";
@@ -6858,7 +6859,7 @@ const TREE_H=[16,16,15,12,11,12,11,2.4, 11.4,15,14,14,12.9,13,16.6,15.7,7.5,14.2
 const TREE_LIGHT=r=>{const l=1.75+r()*.6;if(look().autumn){const q=r();return[l*(.62+q*.4),l*(.22+q*.26),l*.05];}return[l*1.03,l,l*.92];};
 const treeMats=[[treeAtlas,2],[treeAtlas2,4]].map(([map,rows])=>{const treeMat=new THREE.MeshLambertMaterial({map,alphaTest:.42,side:THREE.DoubleSide});
 treeMat.customProgramCacheKey=()=>"treeCards"+rows;
-treeMat.onBeforeCompile=sh=>{
+treeMat.onBeforeCompile=sh=>{kodTav(sh);
   sh.vertexShader="varying float vH;\n"+sh.vertexShader.replace("#include <uv_vertex>","#include <uv_vertex>\n vH=0.;\n#ifdef USE_INSTANCING\n vH=position.y*instanceMatrix[1].y; float tv=floor(instanceMatrix[2].z+.5)-1.;vMapUv=vec2((mod(tv,4.)+.004+uv.x*.992)*.25,("+(rows-1)+".-floor(tv/4.)+.004+uv.y*.992)/"+rows+".);\n#endif")
     .replace("#include <defaultnormal_vertex>","vec3 transformedNormal=normalMatrix*vec3(0.,1.,0.);")
     .replace("#include <project_vertex>",`vec4 mvPosition;
@@ -18923,6 +18924,7 @@ function updateReflection(rtDue){
   if(!farokCsik.parent)scene.add(farokCsik);farokFrissit(mode==="menu"?[]:[...ais,player],(cfg.weather==="night"?1:cfg.weather==="rain"?.32:0)*(IS_MOBILE?.7:1));
   const _wetRefl=(typeof asphaltWD!=="undefined"&&asphaltWD&&asphaltWD.state)?asphaltWD.state.wet:0;const on=(cfg.weather==="rain"||cfg.weather==="night"||cfg.weather==="snow"||(_wetRefl>.04&&!(cfg.weather==="golden"&&!_ref10gt3Off()&&!look().nyirkos&&!(gardaAll&&gardaAll.tukor))))&&!reflDisabled&&!(typeof IS_MOBILE!=="undefined"&&IS_MOBILE);
   if(reflMesh)reflMesh.visible=on;
+  if(player&&currentTrack)savFrissit(currentTrack.id,korS(player.progress),_wetRefl,Math.max(gardaAll&&gardaAll.ejj||0,propU.night.value),on,ROAD_W/2,trackLen);
   const wetKey=lightWeather();
   for(const e of cityWetMats){let _o=e[wetKey]??e.golden??0;if(!_ref10hnOff()&&wetKey==="night"&&typeof currentTrack!=="undefined"&&currentTrack&&currentTrack.id==="neon-city")_o=Math.min(1,_o*1.4);e.mat.opacity=_o;}
   if(!on||!reflMesh)return;
@@ -19136,8 +19138,8 @@ class AsphaltWetDry{
     const uniforms=this.uniforms,prev=mat.onBeforeCompile;
     mat.onBeforeCompile=(sh,renderer)=>{
       if(prev)prev(sh,renderer);
-      Object.assign(sh.uniforms,uniforms);
-      sh.fragmentShader=(WET_GLSL+"\n"+sh.fragmentShader)
+      Object.assign(sh.uniforms,uniforms,savU);
+      sh.fragmentShader=(WET_GLSL+SAV_GLSL+"\n"+sh.fragmentShader)
         .replace("#include <map_fragment>",`#include <map_fragment>
           gAsphaltWet=asphaltWetField(vMapUv);
           { float awFilm=gAsphaltWet.x, awPud=gAsphaltWet.y;
@@ -19155,7 +19157,7 @@ class AsphaltWetDry{
           // a víz kitölti az adalékanyagot: pocsolyában lapul a normál
           normal=normalize(mix(normal,normalize(vNormal),
                                gAsphaltWet.y*0.82+gAsphaltWet.x*0.22));`)
-        .replace("#include <opaque_fragment>",tompit(".24","6.")+"#include <opaque_fragment>");
+        .replace("#include <opaque_fragment>",tompit(".24","6.")+"if(uTsA.z>0.){vec3 sF=normalize(vNormal);outgoingLight+=tukorSav(vViewPosition,normalize(mix(sF,normal,.20*(1.-gAsphaltWet.y))),sF,vMapUv,gAsphaltWet);}\n#include <opaque_fragment>");
       sh.uniforms.uNappal=NAPPAL;sh.fragmentShader="uniform float uNappal;\n"+sh.fragmentShader;
     };
     mat.customProgramCacheKey=()=>"apex-asphalt-wetdry-v1";
@@ -26640,7 +26642,7 @@ function utDarab(m,hossz,tav){
 }
 async function utEpit(def,szunet=()=>{}){
 const _e0=envGroup.children.length;
-const B=def.garda||def.dolomiti?gardaUt({...savAdat(),W:ROAD_W,nap:gardaNap(),sajat:def.dolomiti?()=>[0,1,0]:null}):null;utKapcsolo([roadMat,kerbMat],!!B);skidMat.opacity=B?.42:1;await szunet();
+const B=def.garda||def.dolomiti?gardaUt({...savAdat(),W:ROAD_W,nap:gardaNap(),sajat:def.dolomiti?()=>[0,1,0]:null}):null;utSzin(def.id);utKapcsolo([roadMat,kerbMat],!!B);skidMat.opacity=B?.42:1;await szunet();
 ribbon(0,ROAD_W,0,roadMat,11,{profile:[0,.035,0],keepSub:true,ut:B&&B.ut});await szunet(); /* APEX-P0NEXT2-ENVSG */
 {const sk=ribbon(0,ROAD_W*.96,.008,skidMat,70,{profile:[0,.035,0],keepSub:true});sk.renderOrder=1;sk.receiveShadow=false;}await szunet();
 reflMesh=ribbon(0,ROAD_W+3.2,.018,reflMat,11,{profile:[0,.035,0],keepSub:true}); /* APEX-P0NEXT2-ENVSG */reflMesh.receiveShadow=false;reflMesh.renderOrder=2;await szunet();
@@ -26809,7 +26811,7 @@ async function buildEnvironment(){ /* APEX-NEXT9 async */ /* REF10-START */
   if(look().wonder)await loadWonder();
   await(def.garda?loadModelsLazan(GARDA_MODELLEK):def.dolomiti?loadModelsLazan(def.rio?RIO_MODELLEK:def.nippon?NIPPON_MODELLEK:def.tatra?tatraModellek(IS_MOBILE,def.szakaszok?szakaszAt(turaKezd)+1:def.tatra):def.helvetia?HELVETIA_MODELLEK:DOLOMITI_MODELLEK):loadModels(trackModels().concat(diszModellek(def.id,IS_MOBILE||cfg.quality==="low"))));osz.value=look().autumn||0;
   if(_gen!==_envBuildGen)return;modellTakarit();
-  p0bldReset(def.id);apexIntUni.uNeon.value=look().neon;apexIntUni.uCity.value=look().street?1:.25; /* APEX-P0BLD */
+  savPalya(def.id,IS_MOBILE||reflDisabled);p0bldReset(def.id);apexIntUni.uNeon.value=look().neon;apexIntUni.uCity.value=look().street?1:.25; /* APEX-P0BLD */
   {const G=await valosBe(def),Hz=G?await hazBe(def.id):null;if(_gen!==_envBuildGen)return;hazKesz(null);valosKesz(G,samples,ROAD_W/2+p0id(def).wall,(i,dx,dz)=>bankY(i,THREE.MathUtils.clamp(dx*sides[i].x+dz*sides[i].z,-ROAD_W/2,ROAD_W/2)),segLen);if(Hz&&(nature||VAROS[def.id]))hazKesz(Hz,{samples,sides,fal:ROAD_W/2+p0id(def).wall,tr:trackLen});
    bukoTerv({id:def.id,samples,sides,tangents,curv,signedCurv,N,segLen,W2:ROAD_W/2,el:ROAD_W/2+p0id(def).wall,kerbW:p0id(def).kerbW});}
   kozelFak=[];lombLista=null;propCulling();planSea();planDuna();{const L=look();kerbA.value.set(L.kerb[0]);kerbB.value.set(L.kerb[1]);}
@@ -26924,6 +26926,7 @@ if(def.dolomiti){await dolomitiKornyezet(_gen);return;}
   envStats.terrainTri=seg*seg*2;}
   const _fold=look().ground==="sand"?m=>m:fuves;
   const gm=snowOn(_fold(patchTerrainMaterial(new THREE.MeshStandardMaterial({map:groundMap(look().ground),normalMap:grassPBR.normal,normalScale:new THREE.Vector2(.7,.7),roughnessMap:grassPBR.rough,vertexColors:true,roughness:1,metalness:0}),THREE,VT&&look().ground!=="sand"?"valos":kind==="alpen"?"alpen":look().ground==="sand"?"desert":"nature")),.94);
+  TAVU.uMert.value=VT?1:0;if(VT)valosTav(gm);
   for(const q of hal?hal.lista:[g]){const ground=new THREE.Mesh(q,gm);ground.receiveShadow=true;ground.name="terrain";if(hal)ground.userData.noMerge=true;envGroup.add(ground);}
 }
 /* Hegygerincek a horizonton: zajos sziluett-sávok, két réteg haze-zel */
