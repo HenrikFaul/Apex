@@ -19,4 +19,5 @@ const mer=t=>s=>t[s];
   jo("lassulásnál egy lépés",k.figyel(45,50)&&k.szint===1);jo("nagy lassulásnál kettő",k.figyel(28,50)&&k.szint===3);jo("segített: marad lent",!k.figyel(58,50)&&k.szint===3);
   jo("a következő indulás emlékszik",new Kepor({mobil:false,tar:t}).szint===3);jo("ami egyszer nem bírta, azt nem próbálja újra",k.proba(mer([5,4,3,2]))===1);}
 {const k=new Kepor({mobil:false,tar:tar()});k.proba(mer([5,4,3,2]));k.figyel(30,50);k.figyel(30,50);jo("30-ra zárt kijelző: visszaadja a szép képet és nem ugrál",k.figyel(30,50)&&k.szint===0&&!k.figyel(30,50)&&k.szint===0);}
+{const k=new Kepor({mobil:true,tar:tar()});k.huvos(true);jo("hűvösebb telefon: a kisebb felbontás",k.proba(mer([5,4,3,2]))===REGI&&!k.figyel(20,26)&&k.szint===REGI);k.huvos(false);jo("kikapcsolva visszajön a szép kép",k.proba(mer([5,4,3,2]))===0);}
 console.log(hiba?hiba+" hiba":"képfokozatok: jó");process.exit(hiba?1:0);

@@ -1307,6 +1307,8 @@ body.ref10at.tram06-hud .tbtn[data-k="left"],body.ref10at.tram06-hud .tbtn[data-
       <div class="card"><h3>Kép és segítség</h3>
         <label class="lab">GRAFIKAI MINŐSÉG</label>
         <select id="sel-quality"><option value="low" selected>Gördülékeny — ajánlott minden gépre</option><option value="medium">Szép — erős videokártyához</option><option value="auto">Szép, automatikus visszavétellel</option><option value="high">Maximum — csak csúcsgépre</option></select>
+        <div id="telefon-kep" hidden><label class="lab">KÉP A TELEFONON (a következő rajttól)</label>
+        <select id="sel-telefon"><option value="szep" selected>Legszebb kép — több munka a telefonnak</option><option value="huvos">Hűvösebb telefon — kisebb felbontás</option></select></div>
         <label class="lab">IDEÁLIS ÍV (nyilak az aszfalton: zöld – gáz, sárga – lassabban, piros – fék)</label>
         <select id="sel-iv"><option value="2" selected>Végig, az egész pályán</option><option value="1">Csak a kanyarok előtt</option><option value="0">Kikapcsolva</option></select><div id="m-telepithely" class="sor"></div></div>
     </div></div>
@@ -1541,6 +1543,7 @@ import {MeshoptDecoder} from "three/addons/libs/meshopt_decoder.module.js";
 import {epBloom,EPSZIN} from "./lib/epszin.js";
 import {REGI,Kepor,keret} from "./lib/kepor.js";
 import {gyorsArnyek,elolrol,takarekosHelyek} from "./lib/takarekos.js";
+import "./lib/derito.js";
 import {JelenetPass,kepUres,lombEl,telefonSzinek,FILMES,NAPPAL,tompit} from "./lib/keplanc.js";
 import {createCockpit} from "./lib/cockpit.js";
 import {mobilIndit} from "./lib/mobil.js";
@@ -4856,7 +4859,7 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMa
    " vec2 az=normalize(vW.xz+vec2(1e-4));vec2 saz=normalize(sunDir.xz+vec2(1e-4));",
    " float azDot=dot(az,saz);float sunSide=0.5+0.5*azDot;",
    " float sunset=clamp(uSunset,0.0,1.15);",
-   " vec3 c=mix(bot,top,pow(smoothstep(0.0,0.55,hc),0.75));",
+   " vec3 c=vec3(0.);if(uPhotoK<.999||h<=-.02){c=mix(bot,top,pow(smoothstep(0.0,0.55,hc),0.75));", // a rajzolt ég és felhő csak ott számolódik, ahol nem takarja el teljesen a fotó-ég
    " c*=1.0-0.22*pow(hc,3.0)*sunset;",
    " float asym=mix(1.0,0.14+0.86*pow(sunSide,1.7),clamp(sunset,0.0,1.0));",
    " c+=mid*exp(-abs(h-0.09)*9.0)*0.55*asym;",
@@ -4901,7 +4904,7 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMa
    "   float edge=dens*(1.0-dens)*4.0;",
    "   cloudCol+=sunCol*pow(s,14.0)*0.38*edge*clamp(sunset,0.0,1.0);",
    "   cloudCol+=sunCol*pow(s,30.0)*dens*(1.0-dens)*1.1;",
-   "   c=mix(c,cloudCol,dens*0.92);}",
+   "   c=mix(c,cloudCol,dens*0.92);}}",
    " if(uPhotoK>0.001&&h>-0.02){float pu=atan(vW.z,vW.x)*0.15915494+0.5+uPhotoOff;",
    "  vec3 ph=textureLod(uPhoto,vec2(fract(pu),asin(clamp(h,0.004,1.0))*0.63661977),0.0).rgb*uPhotoTint;",
    "  if(uPol>.001){float pk=uPol*(1.-.75*pow(s,5.)),f=pk*smoothstep(.0,.42,h);ph*=clamp(pow(max(dot(ph,vec3(.299,.587,.114)),.004)/uPolK,.62*pk),.4,1.2);ph=max(vec3(0.),mix(vec3(dot(ph,vec3(.299,.587,.114))),ph,1.+.4*f+.4*uPol))*(1.-.2*f)*(1.-.48*uPol);}", // mint a polárszűrő: rajzosabb felhő, fölfelé mélyebb kék, a nap körül világos marad
@@ -4911,8 +4914,9 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMa
    " float fogAmt=exp(-max(h,0.0)*mix(11.0,17.0,uPhotoK))*mix(0.42,0.26,clamp(sunset,0.0,1.0)*pow(sunSide,2.0)); /* APEX-ITER-SKY */",
    " c=mix(c,uFogCol,max(fogAmt,uKodEg*exp(-max(h,0.0)*8.0)*.92));",
    " if(h<0.0)c=mix(c,uFogCol*0.82,clamp(-h*6.0,0.0,1.0));",
-   " if(uPara>.001){float pg=pow(sunSide,5.0),pv=exp(-max(h,0.0)*4.2);c*=mix(vec3(1.),vec3(.70,.86,1.03),uPara*(1.-pg)*exp(-max(h,0.0)*2.6));c*=mix(vec3(1.),vec3(.98,.80,.56),uPara*pg*exp(-max(h,0.0)*1.5));c=mix(c,mix(vec3(.74,.38,.13),vec3(1.02,.50,.12),uMely)*(.80+.9*pow(s,10.)),uPara*pg*pv*.80);} /* Garda: aranyló pára a nap felé, kékebb ég a másik oldalon */",
-   " c=max(vec3(0.),mix(vec3(dot(c,vec3(.299,.587,.114))),c,1.+.72*uMely))*(1.-.40*uMely);", // a Garda derült ege: telt arany és mély kék, a filmes tónus különben kifakítja
+   " if(uPara>.001){float pg=pow(sunSide,5.0),pv=exp(-max(h,0.0)*4.2);c*=mix(vec3(1.),vec3(.70,.86,1.03),uPara*(1.-pg)*exp(-max(h,0.0)*2.6));c*=mix(vec3(1.),vec3(1.,.82,.66),uPara*pg*exp(-max(h,0.0)*1.5));c=mix(c,vec3(.86,.40,.22)*(.70+.75*pow(s,10.)),uPara*pg*pv*.66);} /* Garda: aranyló pára a nap felé, kékebb ég a másik oldalon */",
+   " c=max(vec3(0.),mix(vec3(dot(c,vec3(.299,.587,.114))),c,1.+(.62-.50*pow(sunSide,3.))*uMely))*(1.-.36*uMely);", // a Garda derült ege: telt arany és mély kék, a filmes tónus különben kifakítja
+   " {float cs=max(0.,min(c.r,c.g)-c.b)*clamp(sunset,0.,1.);c.g-=cs*.30;c.b+=cs*.13;}", // a lemenő nap ege borostyán és rózsás narancs, nem citromsárga
    " float dn=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);",
    " gl_FragColor=vec4(c+(dn-0.5)/255.0,1.0);}",
   ].join("\n")
@@ -5775,9 +5779,12 @@ function buildTrackGeometry(def){
   }
   const curve=new THREE.CatmullRomCurve3(pts,!NYILT,"catmullrom",.5);if(def.pontok)curve.arcLengthDivisions=pts.length*3;
   samples.length=tangents.length=sides.length=curv.length=signedCurv.length=0;
-  trackLen=curve.getLength();segLen=trackLen/(NYILT?N-1:N);if(NYILT)trackLen=segLen*N;CEL=NYILT?Math.min(def.cel||1e9,trackLen-260):trackLen;
-  for(let i=0;i<N;i++){const u=i/(NYILT?N-1:N);
-    samples.push(curve.getPointAt(u));tangents.push(curve.getTangentAt(u).normalize());}
+  /* ahol a pálya táblázatai (alagutak, hidak, szakaszok) vízszintesen mért méterben vannak, a pálya métere is az: különben az emelkedők miatt
+     a kör végére száz méterrel elcsúsznának az úttól (Rio) */
+  let terkep=curve;if(def.vizszintes){terkep=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p.x,0,p.z)),!NYILT,"catmullrom",.5);terkep.arcLengthDivisions=curve.arcLengthDivisions;}
+  trackLen=terkep.getLength();segLen=trackLen/(NYILT?N-1:N);if(NYILT)trackLen=segLen*N;CEL=NYILT?Math.min(def.cel||1e9,trackLen-260):trackLen;
+  for(let i=0;i<N;i++){const u=terkep.getUtoTmapping(i/(NYILT?N-1:N));
+    samples.push(curve.getPoint(u));tangents.push(curve.getTangent(u).normalize());}
   for(let i=0;i<N;i++){const t=tangents[i];
     sides.push(new THREE.Vector3(t.z,0,-t.x).normalize().negate());
     const t2=tangents[szom(i+6)];
@@ -25500,7 +25507,7 @@ function _heapShrinkTex(t){
   /* Canvas backing felszabaditasa: texture.dispose() csak GPU-t torol,
      a canvas JS heapben marad, amig referencia tartja. Csak nem-keep,
      mar dispose-olt texturara hivjuk. */
-  if(t&&t.isRenderTargetTexture)return;
+  if(t&&(t.isRenderTargetTexture||t.source&&t.source.kozos))return; /* a közös képet a másik autó még használja */
   try{const im=t&&t.image;
     if(im&&typeof HTMLCanvasElement!=="undefined"&&im instanceof HTMLCanvasElement){
       im.width=0;im.height=0;}
@@ -31383,6 +31390,20 @@ let _lmVar=0;LM.onStart=()=>{_lmVar=1;};LM.onLoad=()=>{_lmVar=0;};
 async function letoltesekKesz(ms){const t=performance.now();while(_lmVar&&performance.now()-t<ms)await new Promise(r=>setTimeout(r,40));}
 /* A kész programok és a látható képek kis adagokban kerülnek a videokártyára: a csík közben halad, és nem az első kép áll meg rajtuk másodpercekre.
    (Közben eldobott anyagnak nincs programja; a könyvtári compileAsync ilyenkor hibával leállt.) */
+/* Telefonon legfeljebb három program fordul egyszerre. Mind a százat egyszerre indítva a böngésző az összes processzormagot teljes
+   erővel járatta, ettől ugrott 90 fok közelébe a készülék a rajt előtt. A kész program ugyanaz. */
+async function forditas(){
+  if(!IS_MOBILE)return renderer.compile(scene,camera);
+  const M=new Set(),volt=new Set(),ob=[],var_=new Set(),t0=performance.now();
+  scene.traverse(o=>{if(!o.material)return;const g=o.geometry&&o.geometry.attributes||{},
+    k=(Array.isArray(o.material)?o.material.map(m=>m.id).join():o.material.id)+"|"+(o.isInstancedMesh?o.instanceColor?2:1:0)+(o.isSkinnedMesh?"s":"")+(g.color?g.color.itemSize:"")+(g.tangent?"t":"")+(g.uv1?"u":"")+(o.morphTargetInfluences?"m":"");
+    if(!volt.has(k)){volt.add(k);ob.push(o);}});
+  for(let i=0;i<ob.length;i+=3){const l=ob.slice(i,i+3);
+    for(const m of renderer.compile({traverse:f=>l.forEach(f),traverseVisible(){}},camera,scene)){M.add(m);const P=renderer.properties.get(m).programs;if(P)for(const q of P.values())if(!q.isReady())var_.add(q);}
+    while(var_.size>2&&performance.now()-t0<12000){await new Promise(z=>setTimeout(z,8));for(const q of var_)if(q.isReady())var_.delete(q);}
+    if(i%60===0)toltoLep(.35*i/ob.length);}
+  return M;
+}
 async function kartyara(anyagok){
   const P=new Set(),K=new Set(),t0=performance.now(),pihen=()=>new Promise(z=>setTimeout(z,0));let t=t0;
   for(const m of anyagok){const l=renderer.properties.get(m).programs;if(l)for(const q of l.values())P.add(q);}
@@ -32860,12 +32881,22 @@ function loadGLBFromBuffer(buf,label,meta,onPhase){
           if(onPhase)onPhase(.85,"Kerekek és kormány bekötése (rig-map)…");
           const bound=bindGLB(gltf.scene,label,meta);
           shrinkTextures(bound.group||gltf.scene,meta&&meta.aiLod?(SAJAT[meta.modelId]?1024:512):IS_MOBILE?1024:2048).then(()=>{
+            kozosKepek(gltf,label.replace(/ \(AI LOD\)$/,"")+"|"+buf.byteLength);
             if(onPhase)onPhase(1,"Kész.");resolve(bound);},reject);
         }catch(e){reject(e);}
       },err=>reject(new Error("MISSING_ASSET_ERROR: "+label+" nem tölthető be ("+
         (err&&err.message?err.message:err)+"). Draco tömörítésű GLB-t a loader nem dekódol (Meshopt támogatott) — lásd az ARCHITECTURE.md optimalizálási pipeline-ját.")));
     };
     setTimeout(start,30);
+  });
+}
+/* Telefonon a saját autó és az ugyanolyan ellenfél ugyanabból a fájlból készül: a képeik egyszer kerülnek a videokártyára. */
+const _kepForras=new Map();
+function kozosKepek(gltf,kulcs){
+  gltf.parser.associations.forEach((v,t)=>{
+    if(!t||!t.isTexture||v.textures===undefined||!(t.image instanceof ImageBitmap))return;
+    const k=kulcs+"|"+v.textures+"|"+t.image.width+"×"+t.image.height,w=_kepForras.get(k),s=w&&w.deref();
+    if(!s||!s.data)_kepForras.set(k,new WeakRef(t.source));else if(s!==t.source){s.kozos=true;t.source=s;}
   });
 }
 /* Autótextúrák méretplafonja: 11 ellenfél 2K-s térképei gigabájtnyi memóriát vittek. */
@@ -39897,7 +39928,7 @@ async function startRace(opts){
   if(LAGY_LOMB)lombEl(scene);
   if(composer&&!IS_MOBILE)renderer.setRenderTarget(composer.renderTarget1); /* ugyanarra a célra fordítson, amire a verseny rajzol */
   if(!crew){crew=gridCrew();crew.visible=false;scene.add(crew);} /* az ő anyaguk is a többivel együtt, a háttérben forduljon */
-  try{const vart=renderer.compile(scene,camera);renderer.setRenderTarget(null);await kartyara(vart);
+  try{const vart=await forditas();renderer.setRenderTarget(null);await kartyara(vart);
   }finally{_raceStarting=false;}
   raceCover(true);
   if(_folytat){ /* mentett verseny: szünetben áll fel, pontosan ott, ahol abbahagytuk */
@@ -39927,6 +39958,7 @@ function raceCover(on){
 /* Próbakép a betöltőképernyő mögött: a rajtrácsról a legszebb fokozat, amelyet ez a gép simán bír. Ami üres (fekete) képet ad, az kiesik. */
 function kepProba(){
   if(mode==="menu")return;let ures=false;
+  KEP.huvos(IS_MOBILE&&$("sel-telefon").value==="huvos");
   KEP.proba(s=>{KEP.szint=s;applyQuality();let m=1e9,u=false;
     for(let i=0;i<3;i++){renderer.shadowMap.needsUpdate=true;const t=performance.now();if(composer&&!IS_MOBILE)composer.render();else renderer.render(scene,camera);
       u=kepUres(renderer);const d=performance.now()-t;if(i||d>150)m=Math.min(m,d);if(d>150)break;}
@@ -41052,7 +41084,7 @@ function animate(){
   perf29NoteFrame();
 }
 /* Indítás (+ URL-paraméterek teszteléshez: ?quality=low&weather=rain&car=formula&autostart=1) */
-if(IS_MOBILE){cfg.quality="low";const _sq=$("sel-quality");if(_sq)_sq.value="low";}
+if(IS_MOBILE){cfg.quality="low";const _sq=$("sel-quality");if(_sq)_sq.value="low";$("telefon-kep").hidden=false;}
 setupComposer();
 {const q=new URLSearchParams(location.search),mentett=BEALL.visszatolt(),[mk,mid]=mentett.auto||[],mm=(MODEL_CATS.find(c=>c.key===mk)||{models:[]}).models.find(m=>m.id===mid);BEALL.figyel();
  if(!IS_MOBILE)cfg.quality=$("sel-quality").value;
