@@ -1,5 +1,17 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-30 — Nedves neonutak telefonon is, szebb Nippon, sötétebb hegyi utak
+
+- **Nedves út tükröződése telefonon:** eddig csak gépen tükröződött a nedves út, mert ahhoz az egész képet kétszer kell kirajzolni, és az a telefont melegíti. Most az utca két oldaláról előre
+  elkészített fényszalagból (`lib/tukorsav.js`, `assets/tex/ts-*.webp`) tükröz: a neontáblák, lampionok, lelátók és kivilágított házak a valódi helyükön, a víztől függőleges csíkká nyúlva látszanak az úton,
+  második kirajzolás nélkül. Nippon éjszakai Tokiója, a riói Sambódromo, valamint éjjel és esőben Szingapúr, Las Vegas, Monaco, Abu-Dzabi, Neon City, Dzsidda, Miami, Baku, Budapest, Qiddiya, Bahrein és Katar.
+  Gépen ugyanez veszi át a szerepet, ha a lassulásvédelem kikapcsolta a valódi tükröt. Száraz úton nem számol semmit. A szalagokat a `scripts/props/tukorsav.cjs` készíti a játék saját díszletéből.
+- **Aszfalt:** a Nippon, a Helvetia és a Dolomitok útja a mintaképek szerint sötétebb, hűvösebb szürke; a Garda, a Rio és a Tátra világos, napszítta útja változatlan.
+- **Nippon:** tisztább Fudzsi összefüggő hósapkával és kékeslila oldallal; ellenfényben átvilágló cseresznyevirágok a bordóra sötétedő távoli fák helyett; a Rainbow Bridge pilonja nem ég ki fehérre,
+  látszanak a lemezei; a Tokiói-torony narancsvörös, nem sárga; naplementében az őszi domb is átveszi az alkony színét.
+- **Suzuka:** a hulló szirmok mérete a képernyőhöz igazodik; telefonon eddig két és félszer akkorák voltak.
+- **Javítás:** az árnyékkép gyorsítása után a mélységkép írása kikapcsolva maradt, ezért ha a böngésző két képet rajzolt egymás után bemutatás nélkül, a régi mélység sötétkék lyukakat vágott az újba.
+
 ## 2026-12-29 — Kerekek: minden autó az úton ül, és hátulról is látszik a gumija
 
 Versenyben a követő kamera olyan közelről és magasról nézte a saját autót, hogy az alja a kerekekkel együtt kilógott a képből, ezért lebegni látszott. Néhány autó valóban lebegett is.
