@@ -1,6 +1,6 @@
 # CHANGELOG — ROSSA
 
-## 2026-12-30 — Szépítés, 6. kör: naplementés gerincek, melegebb ég, a tükröződés az új ablakfényekkel
+## 2026-12-31 — Szépítés, 6. kör: naplementés gerincek, melegebb ég, a tükröződés az új ablakfényekkel
 
 - **Távoli hegyek naplementében** (Spa, Nürburgring, Suzuka, Silverstone, Monza, Imola, Le Mans, Daytona): a fényképes gerinc fekete vagy szürke, sima sáv volt. Most a nap felé átvilágított, meleg pára ül rajta,
   a hegyoldal fenyves rajzolatú, a gerincvonala fák csúcsaiból áll. Pályánként a `lib/looks.js` `hegyPara` mezője kapcsolja be, nélküle semmi nem változik (`lib/valos.js`: `GERINC…`).
