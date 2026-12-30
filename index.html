@@ -1307,6 +1307,8 @@ body.ref10at.tram06-hud .tbtn[data-k="left"],body.ref10at.tram06-hud .tbtn[data-
       <div class="card"><h3>Kép és segítség</h3>
         <label class="lab">GRAFIKAI MINŐSÉG</label>
         <select id="sel-quality"><option value="low" selected>Gördülékeny — ajánlott minden gépre</option><option value="medium">Szép — erős videokártyához</option><option value="auto">Szép, automatikus visszavétellel</option><option value="high">Maximum — csak csúcsgépre</option></select>
+        <div id="telefon-kep" hidden><label class="lab">KÉP A TELEFONON (a következő rajttól)</label>
+        <select id="sel-telefon"><option value="szep" selected>Legszebb kép — több munka a telefonnak</option><option value="huvos">Hűvösebb telefon — kisebb felbontás</option></select></div>
         <label class="lab">IDEÁLIS ÍV (nyilak az aszfalton: zöld – gáz, sárga – lassabban, piros – fék)</label>
         <select id="sel-iv"><option value="2" selected>Végig, az egész pályán</option><option value="1">Csak a kanyarok előtt</option><option value="0">Kikapcsolva</option></select><div id="m-telepithely" class="sor"></div></div>
     </div></div>
@@ -5777,9 +5779,12 @@ function buildTrackGeometry(def){
   }
   const curve=new THREE.CatmullRomCurve3(pts,!NYILT,"catmullrom",.5);if(def.pontok)curve.arcLengthDivisions=pts.length*3;
   samples.length=tangents.length=sides.length=curv.length=signedCurv.length=0;
-  trackLen=curve.getLength();segLen=trackLen/(NYILT?N-1:N);if(NYILT)trackLen=segLen*N;CEL=NYILT?Math.min(def.cel||1e9,trackLen-260):trackLen;
-  for(let i=0;i<N;i++){const u=i/(NYILT?N-1:N);
-    samples.push(curve.getPointAt(u));tangents.push(curve.getTangentAt(u).normalize());}
+  /* ahol a pálya táblázatai (alagutak, hidak, szakaszok) vízszintesen mért méterben vannak, a pálya métere is az: különben az emelkedők miatt
+     a kör végére száz méterrel elcsúsznának az úttól (Rio) */
+  let terkep=curve;if(def.vizszintes){terkep=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p.x,0,p.z)),!NYILT,"catmullrom",.5);terkep.arcLengthDivisions=curve.arcLengthDivisions;}
+  trackLen=terkep.getLength();segLen=trackLen/(NYILT?N-1:N);if(NYILT)trackLen=segLen*N;CEL=NYILT?Math.min(def.cel||1e9,trackLen-260):trackLen;
+  for(let i=0;i<N;i++){const u=terkep.getUtoTmapping(i/(NYILT?N-1:N));
+    samples.push(curve.getPoint(u));tangents.push(curve.getTangent(u).normalize());}
   for(let i=0;i<N;i++){const t=tangents[i];
     sides.push(new THREE.Vector3(t.z,0,-t.x).normalize().negate());
     const t2=tangents[szom(i+6)];
@@ -39951,6 +39956,7 @@ function raceCover(on){
 /* Próbakép a betöltőképernyő mögött: a rajtrácsról a legszebb fokozat, amelyet ez a gép simán bír. Ami üres (fekete) képet ad, az kiesik. */
 function kepProba(){
   if(mode==="menu")return;let ures=false;
+  KEP.huvos(IS_MOBILE&&$("sel-telefon").value==="huvos");
   KEP.proba(s=>{KEP.szint=s;applyQuality();let m=1e9,u=false;
     for(let i=0;i<3;i++){renderer.shadowMap.needsUpdate=true;const t=performance.now();if(composer&&!IS_MOBILE)composer.render();else renderer.render(scene,camera);
       u=kepUres(renderer);const d=performance.now()-t;if(i||d>150)m=Math.min(m,d);if(d>150)break;}
@@ -41076,7 +41082,7 @@ function animate(){
   perf29NoteFrame();
 }
 /* Indítás (+ URL-paraméterek teszteléshez: ?quality=low&weather=rain&car=formula&autostart=1) */
-if(IS_MOBILE){cfg.quality="low";const _sq=$("sel-quality");if(_sq)_sq.value="low";}
+if(IS_MOBILE){cfg.quality="low";const _sq=$("sel-quality");if(_sq)_sq.value="low";$("telefon-kep").hidden=false;}
 setupComposer();
 {const q=new URLSearchParams(location.search),mentett=BEALL.visszatolt(),[mk,mid]=mentett.auto||[],mm=(MODEL_CATS.find(c=>c.key===mk)||{models:[]}).models.find(m=>m.id===mid);BEALL.figyel();
  if(!IS_MOBILE)cfg.quality=$("sel-quality").value;
