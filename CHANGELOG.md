@@ -5,12 +5,28 @@
 - **Nedves út tükröződése telefonon:** eddig csak gépen tükröződött a nedves út, mert ahhoz az egész képet kétszer kell kirajzolni, és az a telefont melegíti. Most az utca két oldaláról előre
   elkészített fényszalagból (`lib/tukorsav.js`, `assets/tex/ts-*.webp`) tükröz: a neontáblák, lampionok, lelátók és kivilágított házak a valódi helyükön, a víztől függőleges csíkká nyúlva látszanak az úton,
   második kirajzolás nélkül. Nippon éjszakai Tokiója, a riói Sambódromo, valamint éjjel és esőben Szingapúr, Las Vegas, Monaco, Abu-Dzabi, Neon City, Dzsidda, Miami, Baku, Budapest, Qiddiya, Bahrein és Katar.
-  Gépen ugyanez veszi át a szerepet, ha a lassulásvédelem kikapcsolta a valódi tükröt. Száraz úton nem számol semmit. A szalagokat a `scripts/props/tukorsav.cjs` készíti a játék saját díszletéből.
+  Gépen ugyanez veszi át a szerepet, ha a lassulásvédelem kikapcsolta a valódi tükröt. Száraz úton nem számol semmit. A fehér kirakatok fénye visszafogott, hogy a színes neon látszódjon. A szalagokat a `scripts/props/tukorsav.cjs` készíti a játék saját díszletéből.
 - **Aszfalt:** a Nippon, a Helvetia és a Dolomitok útja a mintaképek szerint sötétebb, hűvösebb szürke; a Garda, a Rio és a Tátra világos, napszítta útja változatlan.
 - **Nippon:** tisztább Fudzsi összefüggő hósapkával és kékeslila oldallal; ellenfényben átvilágló cseresznyevirágok a bordóra sötétedő távoli fák helyett; a Rainbow Bridge pilonja nem ég ki fehérre,
   látszanak a lemezei; a Tokiói-torony narancsvörös, nem sárga; naplementében az őszi domb is átveszi az alkony színét.
+- **Mért versenypályák hegyei:** a távoli hegyoldalt és a távoli fákat a köd fehéresre mosta, ezért az Alpenringen fakó púp, Spában tószerű sáv látszott, és a közelebbi domb halványabb volt a mögötte
+  álló hegyeknél. Most kékes légtávlatba vesznek, a messzi erdő foltos lomb (`lib/valos.js`, `valosTav`, `kodTav`). Sűrű ködben és esőben minden a régi.
+- **Helvetia:** mélyebb zöld, foltosabb rétek; erősebb pára a távoli hegyeken; Luzernben a házsorok lábáig kövezett a talaj, a tóparti sétány gránitlapos.
+- **Daytona:** esti, felhős ég az üres kék helyett.
 - **Suzuka:** a hulló szirmok mérete a képernyőhöz igazodik; telefonon eddig két és félszer akkorák voltak.
 - **Javítás:** az árnyékkép gyorsítása után a mélységkép írása kikapcsolva maradt, ezért ha a böngésző két képet rajzolt egymás után bemutatás nélkül, a régi mélység sötétkék lyukakat vágott az újba.
+
+## 2026-12-30 — Szépítés, 4. kör: esti fények, levegős fák, élethű nézők, monacói alagút
+
+- **Ég:** Spa, Silverstone és a Nürburgring áttört fényű esti eget kapott, a Garda és Monaco lágy tóparti eget, a Hungaroring felhős aranyórát. A többi égkép sávos tömörítési hibája eltűnt (jobb minőségben,
+  az eredeti képből mentve). A Garda égszíne kevésbé harsány.
+- **Fák:** a tölgy, bükk, hárs és nyár koronája kisebb lombcsomókból áll, résekkel és látható ágakkal; a korona belseje árnyékos, a törzs sötétebb. A közeli háló és a távoli kép ugyanabból a tervből készül
+  (`scripts/props/lomb_fak.py`).
+- **Nézők:** ruháik színe és világossága egyénenként eltér, a rikító sárga, zöld és kék eltűnt, a sorok alja árnyékos.
+- **Lelátók:** minden lelátó elején szponzorfal áll. A kétféle fedett lelátó névtáblája eddig a falba süllyedt, most látszik.
+- **Monaco, alagút:** a kapu előlapja a kivágás hibája miatt eddig nem rajzolódott ki. Most betonkapu áll ott felirattal, bent zománcozott falpanelek, a lámpák alatt meleg fénnyel; a mélye sötétebb.
+- **Fű:** a közeli fűcsomók vékonyabb szálakból állnak, és a talaj színéből nőnek ki.
+- Az árnyalók száma pályánként lényegében változatlan, új számítás nem került a képbe. Egy közeli lombos fa hálója 654–1094 háromszög helyett 562–992.
 
 ## 2026-12-29 — Kerekek: minden autó az úton ül, és hátulról is látszik a gumija
 
@@ -588,7 +604,6 @@ Spa, Silverstone, Monza, Suzuka, Interlagos, Austin, Zandvoort, Red Bull Ring, B
 - Pontozás: növényzet 7,2 fény 7,7 anyag 7,4 mezőny/kamera 6,8 HUD 8,0 geometria 4.
   Nem cinematic kész. Forrás játékosautó 935 036 tri (cél ≥2M).
 
-
 ## 2026-12-21 — CORNICECELL cornice egy-bucket (Miami draw −7)
 - APEX-ITER-CORNICECELL (mobil/low): TRIMCELL egy-bucket
   ≤36 tri/példányig kiterjesztve, változatlan ≤65k
@@ -614,7 +629,6 @@ Spa, Silverstone, Monza, Suzuka, Interlagos, Austin, Zandvoort, Red Bull Ring, B
   változatlan 238. Forrás-census külön: 2 280 303 /
   2 194 403 / 2 671 285 tri; renderelt/frame before
   982 779 / 1 915 193 / 1 788 812 tri (low, 640×360).
-
 
 ## 2026-12-21 — SIGNATLAS signage-atlasz (draw −21 városi pályákon)
 

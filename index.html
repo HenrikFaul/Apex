@@ -4912,7 +4912,7 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMa
    " c=mix(c,uFogCol,max(fogAmt,uKodEg*exp(-max(h,0.0)*8.0)*.92));",
    " if(h<0.0)c=mix(c,uFogCol*0.82,clamp(-h*6.0,0.0,1.0));",
    " if(uPara>.001){float pg=pow(sunSide,5.0),pv=exp(-max(h,0.0)*4.2);c*=mix(vec3(1.),vec3(.70,.86,1.03),uPara*(1.-pg)*exp(-max(h,0.0)*2.6));c*=mix(vec3(1.),vec3(.98,.80,.56),uPara*pg*exp(-max(h,0.0)*1.5));c=mix(c,mix(vec3(.74,.38,.13),vec3(1.02,.50,.12),uMely)*(.80+.9*pow(s,10.)),uPara*pg*pv*.80);} /* Garda: aranyló pára a nap felé, kékebb ég a másik oldalon */",
-   " c=max(vec3(0.),mix(vec3(dot(c,vec3(.299,.587,.114))),c,1.+1.15*uMely))*(1.-.44*uMely);", // a Garda derült ege: telt arany és mély kék, a filmes tónus különben kifakítja
+   " c=max(vec3(0.),mix(vec3(dot(c,vec3(.299,.587,.114))),c,1.+.72*uMely))*(1.-.40*uMely);", // a Garda derült ege: telt arany és mély kék, a filmes tónus különben kifakítja
    " float dn=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);",
    " gl_FragColor=vec4(c+(dn-0.5)/255.0,1.0);}",
   ].join("\n")
