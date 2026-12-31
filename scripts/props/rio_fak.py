@@ -26,16 +26,18 @@ class Rajz:
 def ag(i,rn):
     R=Rajz(rn);u=rn.uniform
     if i in(0,1,2,7): # kerek levélcsomó szemből: a levelek a közepéből kifelé állnak, fölül világosabbak / ipê virágcsomó / hibiszkusz
-        f1,f2,f3=u(0,6.28,3);hat=lambda a:.275+.085*np.sin(3*a+f1)+.060*np.sin(5*a+f2)+.035*np.sin(11*a+f3) # szabálytalan körvonal
+        f1,f2,f3=u(0,6.28,3);hat=lambda a:.350+.024*np.sin(3*a+f1)+.024*np.sin(5*a+f2)+.030*np.sin(11*a+f3)+.028*np.sin(17*a+f1*2) # szabálytalan, de kerek körvonal: messziről nem olvad óriáslevéllé
         for k in range(18):a=u(0,6.28);R.szar(A([.5,.5,0]),A([.5+hat(a)*.7*math.cos(a),.5+hat(a)*.7*math.sin(a),0]),.0035,(.10,.09,.055))
-        for k in range((430,760,520,330)[(0,1,2,7).index(i)]):
-            a=u(0,6.28);qm=hat(a);q=qm*rn.random()**.62;z=.55*(1-(q/qm)**2)*u(.2,1)+u(0,.22);o=A([.5+q*math.cos(a),.5+q*math.sin(a),z]);f0=.40+1.0*z/.71+.20*q/qm*math.sin(a)
+        for k in range((1350,1900,1500,620)[(0,1,2,7).index(i)]):
+            a=u(0,6.28);qm=hat(a);q=qm*rn.random()**.60*u(.86,1.14);z=.55*(1-(q/qm)**2)*u(.2,1)+u(0,.22)
+            if np.sin(q*21+a*3+f1)*np.sin(q*17-a*4+f2)<-.48 and q>qm*.30:continue # rések a hajtások között
+            o=A([.5+q*math.cos(a),.5+q*math.sin(a),z]);f0=.74+.42*z/.71+.10*q/qm*math.sin(a)
             if i==2:
-                a0=u(0,6.28);h=u(.021,.031)
-                for j in range(5):R.level(o,a0+j*1.2566,h,h*.52,A([.95,.93,.95])*min(1.,.45+.62*f0)*u(.86,1.08),0,.8,.85)
+                a0=u(0,6.28);h=u(.013,.020)
+                for j in range(5):R.level(o,a0+j*1.2566,h,h*.52,A([.95,.93,.95])*min(1.,.30+.60*f0)*u(.70,1.10),0,.8,.85)
                 continue
-            h=u(.062,.098) if i==0 else u(.042,.068) if i==1 else u(.070,.100);c=(A([.150,.225,.062]) if i==0 else A([.180,.245,.070]) if i==1 else A([.120,.205,.060]))*f0*u(.76,1.26)*A([u(.84,1.24),1,u(.7,1.2)])
-            if rn.random()<.025:c=A([.34,.27,.07])*u(.7,1.1)
+            h=u(.034,.054) if i==0 else u(.026,.042) if i==1 else u(.052,.076);c=(A([.150,.225,.062]) if i==0 else A([.180,.245,.070]) if i==1 else A([.120,.205,.060]))*f0*u(.62,1.28)*A([u(.84,1.24),1,u(.7,1.2)])
+            if rn.random()<.012:c=A([.34,.27,.07])*u(.7,1.1)
             ir=A([math.cos(a)*(.35+q/qm),math.sin(a)*(.35+q/qm)-.55]);R.level(o,math.atan2(ir[1],ir[0])+rn.normal(0,.80),h,h*(.23 if i==0 else .17 if i==1 else .29),c)
         if i==7:
             for k in range(9):
