@@ -1,5 +1,11 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-31 — Dolomitok és Helvetia: a díszletek a helyükön
+
+- A két pálya helyeinek táblázata vízszintesen mért méterben készült, a játék viszont az emelkedővel együtt mérte az utat. Emiatt az úthoz kötött házak, korlátok, táblák, nézők egyre korábban álltak,
+  mint a hozzájuk készült domborzat: a kör végére a Dolomitokon 52, a Helvetián 16 méterrel. Mindkét pálya megkapta a `vizszintes:true` jelzőt (`lib/dolomiti-palya.js`, `lib/helvetia-palya.js` és a készítő szkriptek).
+- Az út vonala nem változott. A kör kiírt hossza a Dolomitokon 22 524 helyett 22 472 m, a Helvetián 25 655 helyett 25 639 m.
+
 ## 2026-12-31 — Szépítés, 6. kör, közös elemek: igazi reklámtáblák, gumisáv az ideális íven, természetesebb fák
 
 - **Reklámtáblák és palánkok:** mind a tíz kitalált márka saját arculatot kapott (`lib/plakat.js`). A pálya melletti palánkon 8 méteres mezők váltják egymást: a pálya neve a saját színeiben és pályánként más három
