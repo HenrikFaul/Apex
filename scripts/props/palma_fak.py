@@ -112,12 +112,12 @@ def fak():
     for p,n,u,t in L:n=n/np.maximum(1,np.linalg.norm(n,axis=1))[:,None];fej.append([len(p),t.size]);b+=np.round(p*30000).astype("<i2").tobytes()+np.round(n*127).astype(np.int8).tobytes()+np.round(u*30000).astype("<i2").tobytes()+t.astype("<u2").tobytes()
     j=json.dumps(fej).encode();j+=b" "*(-len(j)%4);open(KI+"/props/uj/p_fak.bin","wb").write(gzip.compress(len(j).to_bytes(4,"little")+j+b,9,mtime=0));print("háromszög",[len(t) for _,_,_,t in L],"félszélesség",[round(np.abs(p[:,[0,2]]).max(),2) for p,_,_,_ in L])
 TORZS={-1.:(.215,.165,.115),-.5:(.235,.205,.165),-.75:(.36,.17,.04),-.25:(.020,.034,.013)}
-def tavoli():
-    """0-3 a négy pálma, 4-6 az első három másik egyede, 7 a ciprus"""
+def tavoli(egyed=None,nev="p"):
+    """0-3 a négy pálma, 4-6 az első három másik egyede, 7 a ciprus; a sivatag.py a saját nyolc egyedét adja át"""
     xf=lambda v:np.c_[v[:,0],-v[:,2],v[:,1]];nk=lambda n:(n+[0,0,.35])/np.linalg.norm(n+[0,0,.35],axis=1)[:,None]*.5+.5;L=[]
     for i in range(8):
-        p,n,u,t=palma(*((4,0) if i==7 else (i%4,i//4)));s=min(.985,.487/np.abs(p[:,0]).max());print(i,"méret",round(s,3));u=u.copy();dry=(u[:,1]<-.01)&(u[:,0]>=0);u[dry,1]+=1.05;l=np.linalg.norm(n,axis=1);L.append((p*s*[1,1,1]+[i%4+.5,1-i//4+.002,0],n/l[:,None],np.clip(l,.4,1),u,t,dry))
-    a=np.asarray(Image.open(KI+"/tex/p-ag.webp").convert("RGBA")).astype(float);l=(a[...,:3]*[.25,.65,.1]).sum(-1,keepdims=True);q=a.copy();q[...,:3]=np.clip(l*A([1.02,.80,.54]),0,255);Image.fromarray(a.astype(np.uint8)).save(M+"/pz.png");Image.fromarray(q.astype(np.uint8)).save(M+"/psz.png")
+        p,n,u,t=(egyed or (lambda i:palma(*((4,0) if i==7 else (i%4,i//4)))))(i);s=min(.985,.487/np.abs(p[:,0]).max());print(i,"méret",round(s,3));u=u.copy();dry=(u[:,1]<-.01)&(u[:,0]>=0);u[dry,1]+=1.05;l=np.linalg.norm(n,axis=1);L.append((p*s*[1,1,1]+[i%4+.5,1-i//4+.002,0],n/l[:,None],np.clip(l,.4,1),u,t,dry))
+    a=np.asarray(Image.open(KI+"/tex/"+nev+"-ag.webp").convert("RGBA")).astype(float);l=(a[...,:3]*[.25,.65,.1]).sum(-1,keepdims=True);q=a.copy();q[...,:3]=np.clip(l*A([1.02,.80,.54]),0,255);Image.fromarray(a.astype(np.uint8)).save(M+"/pz.png");Image.fromarray(q.astype(np.uint8)).save(M+"/psz.png")
     def kep(szin,ut,szel,mp):
         f.uj(szel,szel//2,mp);kz=[f.anyag(bpy.data.images.load(M+n),.05 if szin else 0.) for n in("/pz.png","/psz.png")];tor=f.anyag(None,.05 if szin else 0.)
         if not szin:
@@ -128,9 +128,9 @@ def tavoli():
             tz=u[t[:,0],0]<0;sz=dry[t[:,0]]
             for m,k in((kz[0],~tz&~sz),(kz[1],~tz&sz)):
                 if k.any():f.halo("l",xf(v),t[k],u,None if szin else nk(n),m)
-            f.halo("t",xf(v),t[tz],None,A([TORZS.get(round(float(x),2),(.2,.16,.12)) for x in u[:,0]])*(.55+.6*np.random.default_rng(2).random((len(v),1))) if szin else nk(n),tor)
+            f.halo("t",xf(v),t[tz],None,A([TORZS.get(round(float(x),2),(.2,.16,.12)) for x in u[:,0]])*np.where((np.abs(u[:,0]+.12)<.01)[:,None],np.where(np.round(u[:,1]*12)[:,None]%2,.62,1.12),.55+.6*np.random.default_rng(2).random((len(v),1))) if szin else nk(n),tor)
         f.kam(2,-8,1,(pi/2,0,0),4);f.ment(ut)
-    kep(True,M+"/pfa.png",2048,40);kep(False,M+"/pfn.png",1024,16);f.telit(M+"/pfa.png",KI+"/tex/p-fa.webp",86);f.telit(M+"/pfn.png",KI+"/tex/p-fn.webp",84)
+    kep(True,M+"/pfa.png",2048,40);kep(False,M+"/pfn.png",1024,16);f.telit(M+"/pfa.png",KI+"/tex/"+nev+"-fa.webp",86);f.telit(M+"/pfn.png",KI+"/tex/"+nev+"-fn.webp",84)
 if "ag" in _r:agak()
 if "fa" in _r:fak()
 if "tv" in _r:tavoli()

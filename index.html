@@ -1560,6 +1560,7 @@ import {tukorMeret} from "./lib/tukorkep.js";
 import {savU,SAV_GLSL,savPalya,savFrissit} from "./lib/tukorsav.js";
 import {lombok,vanFaja} from "./lib/lombok.js";
 import {varosTalaj,homokTalaj} from "./lib/talaj.js";
+import {kanyonFal,kovek} from "./lib/sivatag.js";
 import {DOLOMITI,DSZEKTOR,DS} from "./lib/dolomiti-palya.js";
 import {HELVETIA,HSZEKTOR} from "./lib/helvetia-palya.js";
 import {TATRA1,TATRA,TATRA3,TATRA4,TATRAK,TSZEKTOR,tatraSzakasz} from "./lib/tatra-palya.js";
@@ -5102,7 +5103,7 @@ const NEON_CITY={id:"neon-city",name:"Neon City — éjszakai utcai pálya",coun
    Függőségek (index-globálisok): THREE, canvasTex, rng, trackSeed,
    dummy, envGroup, envStats, envCenter, sampleAt, samples, sides,
    tangents, signedCurv, curv, N, trackLen, ROAD_W, cfg,
-   cinematicAnims, chunkedInst, natureQS, natureRockTex, ridgeRing2,
+   cinematicAnims, chunkedInst, natureQS, ridgeRing2,
    ridgeMats, jitterGeo, mergeParts, TEX_LOW, skyUni, sun, hemi, fill,
    scene, roadMat, makeEnvTexture. */
 
@@ -5122,39 +5123,6 @@ const DESERT_HIGHWAY={id:"desert-highway",
   control_points:[{x:.08,y:.40},{x:.21,y:.27},{x:.37,y:.21},{x:.53,y:.25},
     {x:.68,y:.20},{x:.83,y:.26},{x:.93,y:.40},{x:.89,y:.57},{x:.75,y:.67},
     {x:.60,y:.62},{x:.46,y:.71},{x:.33,y:.77},{x:.20,y:.71},{x:.09,y:.56}]};
-
-/* --- Déli fény / égbolt (referencia: azúr ég, fehér gomoly, pára) ---
-   Az applyWeather "golden" ága után hívandó, csak erre a pályára
-   (INTEGRATION.md 4. hunk). A fizikai WEATHERS marad "golden"
-   (grip 1,0, száraz), csak a látvány tér el. Visszaadja az
-   expozíciót + env-textúrát, mert baseExposure/envTex let-globális,
-   amit a hívónak kell visszaírnia. */
-function applyDesertDaylight(){
-  skyUni.top.value.set(0x1663b4);        /* mély azúr zenit */
-  skyUni.mid.value.set(0x7fc0e8);        /* világos horizont-sáv */
-  skyUni.bot.value.set(0xf2e3c2);        /* meleg homokpára alul */
-  skyUni.sunDir.value.set(.52,.80,-.32).normalize(); /* ~54° magasan */
-  skyUni.sunCol.value.set(0xfff3de);
-  skyUni.uCloudBase=.30;
-  skyUni.uCloudCover.value=cfg.quality==="low"?.21:.30;
-  skyUni.uCloudLit.value.set(0xffffff);
-  skyUni.uCloudShadow.value.set(0x93aec4);
-  skyUni.uFogCol.value.set(0xd8ddc8);
-  sun.color.set(0xfff1da);sun.intensity=3.7;
-  hemi.color.set(0xbfe0ff);hemi.groundColor.set(0xc9a06a);
-  hemi.intensity=.62;                    /* homok-visszaverődés alulról */
-  fill.intensity=.18;fill.color.set(0xdcecf8);
-  scene.fog.color.set(0xd8ddc8);
-  scene.fog.density=0.00042;             /* távoli vonulat párában, nem eltűnve */
-  roadMat.color.setRGB(1.16,1.14,1.10); /* déli fényben világosabb aszfalt */
-  roadMat.roughness=.94;roadMat.metalness=0;roadMat.envMapIntensity=.30;
-  /* távoli gerincek kékesszürke párába (aerial perspective) */
-  const ridgeCols=[0x8fa5b8,0xa8b4ac,0xc2b498];
-  ridgeMats.forEach((m,i)=>{m.color.set(ridgeCols[Math.min(i,2)]);});
-  const envTex=makeEnvTexture("#1a68b8","#a8d2ec","#c9a06a",
-    "rgba(255,244,220,.95)",skyUni.sunDir.value);
-  return {exposure:1.12,envTex:envTex};
-}
 
 /* --- Segéd: pályát követő lapos sáv (padka, záróvonal, hőpára) ---
    A globális ribbon() 2000 soros (8000 tri/sáv); itt elég minden
@@ -5189,6 +5157,8 @@ function desertStrip(offset,width,y,mat,step,opts){
 /* --- Homoktalaj: világos, pálya közelében lapos, távol dűnés ---
    A desertGroundMesh sötétebb (#a37f52) és éjszakai pályákra készült;
    itt déli fényhez világosabb homok + cserjepöttyös makro-textúra. */
+const VOROS_HOMOK="1.02,.70,.47"; /* a homokkő vidék vörös homokja (lib/talaj.js) */
+let desertMag=null; /* a sivatagi terep magassága egy pontban: [y, a dűnék aránya] */
 function desertSandMesh(def){
   const size=2800,seg=cfg.quality==="low"?72:110;
   const g=new THREE.PlaneGeometry(size,size,seg,seg);g.rotateX(-Math.PI/2);
@@ -5197,146 +5167,24 @@ function desertSandMesh(def){
   const sn=Math.ceil(N/8),sxA=new Float32Array(sn),
         szA=new Float32Array(sn),syA=new Float32Array(sn);
   for(let k=0,j=0;k<N;k+=8,j++){sxA[j]=samples[k].x;szA[j]=samples[k].z;syA[j]=samples[k].y;}
+  desertMag=(x,z)=>{let bd=1e12,by=0;for(let j=0;j<sn;j++){const dx=sxA[j]-x,dz=szA[j]-z,d=dx*dx+dz*dz;if(d<bd){bd=d;by=syA[j];}}
+    const t=THREE.MathUtils.smoothstep(Math.sqrt(bd),60,460),dune=(Math.sin(x*.010+ph1+Math.sin(z*.004)*2.4)*3.6+Math.sin(z*.016+ph2)*2.0+Math.sin((x+z)*.0032)*6.0)*t;return[(by-.55)*(1-t)+(-.55+dune)*t,t];};
   const cols=new Float32Array(p.count*3);
   for(let i=0;i<p.count;i++){
-    const x=p.getX(i)+envCenter.x,z=p.getZ(i)+envCenter.z;
-    let bd=1e12,by=0;
-    for(let j=0;j<sn;j++){const dx=sxA[j]-x,dz=szA[j]-z,d=dx*dx+dz*dz;
-      if(d<bd){bd=d;by=syA[j];}}
-    const d=Math.sqrt(bd);
-    const t=THREE.MathUtils.smoothstep(d,60,460);
-    const dune=(Math.sin(x*.010+ph1+Math.sin(z*.004)*2.4)*3.6
-              +Math.sin(z*.016+ph2)*2.0
-              +Math.sin((x+z)*.0032)*6.0)*t;
-    p.setX(i,x);p.setZ(i,z);
-    p.setY(i,(by-.55)*(1-t)+(-.55+dune)*t);
+    const x=p.getX(i)+envCenter.x,z=p.getZ(i)+envCenter.z,[y,t]=desertMag(x,z);
+    p.setXYZ(i,x,y,z);
     const shade=.90+.16*Math.sin(x*.018+z*.012+ph1)*t+.06*(1-t);
     cols[i*3]=Math.min(1,shade*1.05);cols[i*3+1]=Math.min(1,shade*.95);
     cols[i*3+2]=Math.min(1,shade*.76);
   }
   g.setAttribute("color",new THREE.BufferAttribute(cols,3));
   g.computeVertexNormals();
-  const tex=canvasTex(1024,1024,(x,w,h)=>{
-    const rr=rng(0x5a9d);
-    x.fillStyle="#c39e68";x.fillRect(0,0,w,h);
-    for(let i=0;i<90000;i++){
-      x.fillStyle=`rgba(${225+rr()*30|0},${190+rr()*30|0},${135+rr()*30|0},${rr()*.16})`;
-      x.fillRect(rr()*w,rr()*h,2,2);}
-    x.lineCap="round";
-    for(let i=0;i<130;i++){ /* szélfodrok */
-      const y=rr()*h;x.strokeStyle=`rgba(110,80,45,${.10+rr()*.16})`;
-      x.lineWidth=2+rr()*4;x.beginPath();
-      for(let px=0;px<=w;px+=24){
-        const yy=y+Math.sin(px*.02+i)*7;
-        if(px===0)x.moveTo(px,yy);else x.lineTo(px,yy);}
-      x.stroke();}
-    for(let i=0;i<260;i++){ /* száraz cserjepöttyök makro-léptékben */
-      x.fillStyle=`rgba(74,92,52,${.18+rr()*.30})`;
-      x.beginPath();x.ellipse(rr()*w,rr()*h,3+rr()*9,2+rr()*5,rr()*3,0,7);x.fill();}
-  },190,190,false,"terrain");
-  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:tex,
-    vertexColors:true,roughness:1,metalness:0}));
+  {const uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)/7,p.getZ(i)/7);}
+  const m=new THREE.Mesh(g,homokTalaj(new THREE.MeshStandardMaterial({map:groundMap("sand"),
+    vertexColors:true,roughness:1,metalness:0}),VOROS_HOMOK));m.userData.noMerge=true;
   m.receiveShadow=true;m.name="terrain";
   envGroup.add(m);
   return m;
-}
-
-/* --- Pályát követő sziklafalak (referencia fő eleme) ---
-   Szakaszonként, mindkét oldalt, rétegzett profil: törmeléklejtő /
-   kiugró párkány / rétegsáv / gerinc / hátlejtő. Vertex-szín adja a
-   vörösbarna rétegződést, a natureRockTex a szemcsét/repedést.
-   Winding oldalanként fordítva, hogy a normális a pálya felé nézzen
-   (DoubleSide csak biztosíték). Ahol másik pályaszakasz kerül közel,
-   a fal magassága lecsökken, hogy ne lógjon az útra. */
-function desertCliffRibbon(f0,f1,sgn,seed){
-  const r=rng(seed),steps=Math.max(24,Math.round((f1-f0)*220));
-  const heights=[],offsets=[];let hv=30+r()*14,ov=48+r()*10;
-  for(let k=0;k<=steps;k++){
-    hv+=(r()-.5)*7;hv=Math.max(17,Math.min(54,hv));
-    ov+=(r()-.5)*5;ov=Math.max(36,Math.min(66,ov));
-    const edge=Math.min(1,Math.min(k,steps-k)/7); /* szakaszvégek lecsengenek */
-    heights.push(hv*(.25+.75*edge));offsets.push(ov);
-  }
-  /* profil-sorok: [magasság-arány, kifelé tolás m, v, szín] */
-  const rowsDef=[[-.06,0,0,0x8a6a4a],[.30,7,.30,0xa87a52],
-    [.55,4,.55,0x96684a],[.78,9,.78,0xb0825a],[1,14,1,0x9a7050],
-    [.84,34,1.12,0x84644a]];
-  {const d=rowsDef.splice(0),F=4;for(let i=0;i<d.length-1;i++)for(let q=0;q<F;q++){const t=q/F,a=d[i],b=d[i+1],sh=q%2?1.6:-1.2; // rétegzett párkányok
-     rowsDef.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t+(q?sh:0),a[2]+(b[2]-a[2])*t,q>1?b[3]:a[3]]);}rowsDef.push(d[d.length-1]);}
-  const R=rowsDef.length,pos=[],uvA=[],colA=[],idx=[];
-  const cTmp=new THREE.Color();
-  for(let k=0;k<=steps;k++){
-    const f=f0+(f1-f0)*k/steps,sm=sampleAt(trackLen*f);
-    /* tisztaság: legközelebbi idegen pályaszakasz */
-    let clear=1e9;
-    for(let j=0;j<N;j+=8){
-      const di=Math.min(Math.abs(j-sm.idx),N-Math.abs(j-sm.idx));
-      if(di<70)continue;
-      const dx=samples[j].x-sm.pos.x,dz=samples[j].z-sm.pos.z;
-      const d=Math.hypot(dx,dz);if(d<clear)clear=d;
-    }
-    const hScale=THREE.MathUtils.clamp((clear-30)/70,.12,1);
-    const h=heights[k]*hScale,off=offsets[k];
-    rowsDef.forEach((row,ri)=>{
-      const lat=sgn*(off+row[1]+(ri?(r()-.35)*4.5:0));
-      const px=sm.pos.x+sm.side.x*lat,pz=sm.pos.z+sm.side.z*lat;
-      const py=row[0]<0?sm.pos.y-2.2:sm.pos.y+h*row[0];
-      pos.push(px,py,pz);
-      uvA.push(k/steps*(f1-f0)*trackLen/42,row[2]);
-      const band=.88+.20*Math.sin(row[0]*22+seed)+ (r()-.5)*.08;
-      cTmp.setHex(row[3]).multiplyScalar(band);
-      colA.push(cTmp.r,cTmp.g,cTmp.b);
-    });
-    if(k<steps)for(let ri=0;ri<R-1;ri++){
-      const a=k*R+ri,b=a+R;
-      if(sgn>0)idx.push(a,a+1,b, a+1,b+1,b);
-      else idx.push(a,b,a+1, a+1,b,b+1);
-    }
-  }
-  const g=new THREE.BufferGeometry();
-  g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
-  g.setAttribute("uv",new THREE.Float32BufferAttribute(uvA,2));
-  g.setAttribute("color",new THREE.Float32BufferAttribute(colA,3));
-  g.setIndex(idx);g.computeVertexNormals();
-  const mat=new THREE.MeshStandardMaterial({
-    map:natureRockTex(seed,true),vertexColors:true,roughness:.97,
-    metalness:0,flatShading:true,side:THREE.DoubleSide,envMapIntensity:.3});
-  const m=new THREE.Mesh(g,mat);m.name="desertCliff";
-  m.castShadow=true;m.receiveShadow=true;
-  envGroup.add(m);
-  return m;
-}
-
-/* --- Kaktusz (saguaro) + cserje textúrák/geometriák --- */
-function desertShrubTex(){
-  return canvasTex(256,256,(x,w,h)=>{
-    const r=rng(0xc2e5);x.clearRect(0,0,w,h);x.lineCap="round";
-    for(let i=0;i<90;i++){ /* ágak a tövétől szétterülve */
-      const a=-Math.PI/2+(r()-.5)*1.9,len=70+r()*105;
-      const ex=w/2+Math.cos(a)*len,ey=h-6+Math.sin(a)*len;
-      x.strokeStyle=`rgba(62,74,44,${.55+r()*.4})`;
-      x.lineWidth=2+r()*2.6;x.beginPath();
-      x.moveTo(w/2+(r()-.5)*26,h-4);
-      x.quadraticCurveTo(w/2+Math.cos(a)*len*.5,h-6+Math.sin(a)*len*.55,ex,ey);
-      x.stroke();
-      for(let j=0;j<7;j++){ /* levélcsomók az ág végén */
-        const lx=ex+(r()-.5)*36,ly=ey+(r()-.5)*30;
-        x.fillStyle=`rgba(${70+r()*50|0},${105+r()*45|0},${52+r()*30|0},${.65+r()*.35})`;
-        x.beginPath();x.ellipse(lx,ly,5+r()*9,3.5+r()*6,r()*3,0,7);x.fill();}
-    }
-  },1,1);
-}
-function saguaroGeo(){
-  /* törzs + két kar (vízszintes + függőleges tag), nyitott hengerek:
-     6 oldal = 12 tri/tag, 5 tag = 60 tri/kaktusz */
-  const cyl=(r0,r1,h)=>new THREE.CylinderGeometry(r0,r1,h,6,1,true);
-  return mergeParts([
-    [cyl(.20,.30,4.4),0,2.2,0,0],
-    [cyl(.13,.15,1.1),.62,2.55,0,Math.PI/2],
-    [cyl(.12,.14,1.7),1.08,3.35,0,0],
-    [cyl(.12,.14,.95),-.58,2.05,0,Math.PI/2],
-    [cyl(.11,.13,1.35),-.98,2.68,0,0],
-  ]);
 }
 
 /* --- Fő építő: buildCityEnv helyett erre a pályára --- */
@@ -5348,15 +5196,15 @@ function buildDesertHighway(def){
   photoRidges("desert");
 
   /* közeli sziklafalak mindkét oldalt, hézagokkal (kilátás-völgyek) */
-  const cliffRanges=[[-1,.015,.30],[-1,.38,.63],[-1,.70,.975],
-                     [1,.05,.34],[1,.43,.68],[1,.75,.99]];
-  cliffRanges.forEach((cr,i)=>desertCliffRibbon(cr[1],cr[2],cr[0],2100+i*137));
+  const cliffRanges=[[-1,.015,.30],[-1,.38,.63],[-1,.70,.965],
+                     [1,.05,.34],[1,.43,.68],[1,.75,.962]];
+  const low=IS_MOBILE||cfg.quality==="low",falak=cliffRanges.map((cr,i)=>kanyonFal({G:envGroup,trackLen,sampleAt,trackDist,rng,low},cr[1],cr[2],cr[0],2100+i*137)),
+    falAt=(s,sgn)=>{const f=s/trackLen;return falak.find(q=>q.sgn===sgn&&f>q.f0&&f<q.f1);};
 
   /* homokpadka a kerb/apron helyett (azokat a hunk kikapcsolja) */
-  const sandMat=new THREE.MeshStandardMaterial({color:0xc7a26e,
-    roughness:1,metalness:0});
+  const sandMat=homokTalaj(new THREE.MeshStandardMaterial({map:groundMap("sand"),roughness:1,metalness:0}),VOROS_HOMOK);
   for(const sgn of[-1,1])
-    desertStrip(sgn*(ROAD_W/2+3.4),6.8,.015,sandMat,2,{name:"sandShoulder"});
+    desertStrip(sgn*(ROAD_W/2+3.4),6.8,.015,sandMat,2,{name:"sandShoulder",noMerge:true});
 
   /* sávjelölés: dupla sárga középvonal + fehér szaggatott sávhatárok */
   const yellowMat=new THREE.MeshStandardMaterial({color:0xe8b93a,roughness:.8});
@@ -5403,84 +5251,28 @@ function buildDesertHighway(def){
     for(let k=0;k<N;k+=8){const dx=samples[k].x-x,dz=samples[k].z-z;
       if(dx*dx+dz*dz<minD*minD)return false;}
     return true;};
-  const scatter=(count,offMin,offMax,minD)=>{
+  const scatter=(count,offMin,offMax,minD,lejto=0)=>{ /* lejto: ennyire mehet fel a fal törmeléklejtőjére (m) */
     const out=[];let guard=0;
     while(out.length<count&&guard++<count*16){
-      const sm=sampleAt(r()*trackLen),sgn=r()<.5?-1:1;
-      const off=offMin+Math.pow(r(),1.4)*(offMax-offMin);
+      const s0=r()*trackLen,sm=sampleAt(s0),sgn=r()<.5?-1:1;
+      const off=offMin+Math.pow(r(),1.4)*(offMax-offMin),fal=falAt(s0,sgn),fy=fal?fal.magas(s0,off):null;if(fal&&(off-fal.talp(s0)>lejto||fy!==fy))continue;
       const x=sm.pos.x+sm.side.x*sgn*off,z=sm.pos.z+sm.side.z*sgn*off;
       if(!clearOf(x,z,minD))continue;
-      out.push({x:x,y:sm.pos.y-.4,z:z,rot:r()*6.28,
+      out.push({x:x,y:Math.max(desertMag(x,z)[0],fy??-1e9),fal:!!fal&&off>fal.talp(s0),z:z,rot:r()*6.28,
         s:.75+r()*.8,shade:.8+r()*.4});
     }
     return out;};
 
-  /* mesák: lapos tetejű tömbök középtávolban */
-  const rockMat=new THREE.MeshStandardMaterial({
-    map:natureRockTex(0xde21,true),roughness:.97,flatShading:true,
-    envMapIntensity:.3});
-  const mesas=scatter(Math.round(64*QS),230,720,190);
-  mesas.forEach(t=>{t.base=34+r()*62;t.sy=.30+r()*.34;});
-  chunkedInst(jitterGeo(new THREE.CylinderGeometry(.66,1,1,9,2),.10,760),
-    rockMat,mesas,(t,i,m)=>{
-      dummy.position.set(t.x,t.y+t.sy*t.base*.34,t.z);
-      dummy.rotation.set(0,t.rot,0);
-      dummy.scale.set(t.base,t.sy*t.base,t.base*(.7+r()*.5));
-      dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
-      m.setColorAt(i,col.setScalar(t.shade));},
-    {shadow:false,pad:110,cell:760,name:"desertMesas"});
-
-  /* sziklatömbök + törmelék a falak tövében / padka mögött */
-  const boulders=scatter(Math.round(360*QS),17,130,15.5);
-  boulders.forEach(t=>{t.base=1.1+r()*4.6;});
-  chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,_next9Low()?1:2) /* APEX-NEXT9 blob */,.42,721), /* APEX-ITER-BLOB boulder */
-    rockMat,boulders,(t,i,m)=>{
-      dummy.position.set(t.x,t.y+t.base*.34,t.z);
-      dummy.rotation.set((r()-.5)*.3,t.rot,(r()-.5)*.3);
-      dummy.scale.set(t.base,t.base*(.6+r()*.5),t.base);
-      dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
-      m.setColorAt(i,col.setScalar(t.shade));},
-    {pad:16,cell:520,name:"desertBoulders"});
-  const scree=scatter(Math.round(850*QS),12.5,46,11.8);
-  scree.forEach(t=>{t.base=.3+r()*.9;});
-  chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,1),.36,790) /* APEX-ITER-BLOB scree */,
-    rockMat,scree,(t,i,m)=>{
-      dummy.position.set(t.x,t.y+t.base*.3,t.z);
-      dummy.rotation.set(0,t.rot,0);
-      dummy.scale.set(t.base,t.base*.7,t.base);
-      dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
-      m.setColorAt(i,col.setScalar(t.shade));},
-    {shadow:false,pad:8,cell:430,name:"desertScree"});
-
-  /* kaktuszok */
-  const cacti=scatter(Math.round(300*QS),15,110,14);
-  chunkedInst(saguaroGeo(),new THREE.MeshStandardMaterial({color:0x3f7a4a,
-    roughness:.85,flatShading:true}),cacti,(t,i,m)=>{
-      dummy.position.set(t.x,t.y,t.z);
-      dummy.rotation.set(0,t.rot,0);
-      dummy.scale.set(t.s,t.s*(.85+r()*.5),t.s);
-      dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
-      m.setColorAt(i,col.setHSL(.36+r()*.04,.42,.30+r()*.14));},
-    {pad:10,cell:430,name:"desertCacti"});
-
-  /* cserjék: keresztezett alfa-kártyák (2 instance/cserje) */
-  const shrubs=scatter(Math.round(1500*QS),13,150,12.2);
-  const shrubCards=[];
-  shrubs.forEach(t=>{
-    shrubCards.push({x:t.x,y:t.y,z:t.z,rot:t.rot,s:t.s*(1.1+r()*.9),shade:t.shade});
-    shrubCards.push({x:t.x,y:t.y,z:t.z,rot:t.rot+Math.PI/2,
-      s:t.s*(1.1+r()*.9),shade:t.shade});
-  });
-  const shrubTex=desertShrubTex();
-  shrubTex.generateMipmaps=false;shrubTex.minFilter=THREE.LinearFilter;
-  chunkedInst(new THREE.PlaneGeometry(1.7,1.25),new THREE.MeshStandardMaterial(
-    {map:shrubTex,alphaTest:.32,side:THREE.DoubleSide,roughness:.95}),
-    shrubCards,(t,i,m)=>{
-      dummy.position.set(t.x,t.y+.55*t.s,t.z);
-      dummy.rotation.set(0,t.rot,0);dummy.scale.set(t.s,t.s,1);
-      dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
-      m.setColorAt(i,col.setScalar(t.shade));},
-    {shadow:false,pad:8,cell:430,name:"desertShrubs"});
+  /* tanúhegyek középtávolban, sziklatömbök és kőcsoportok a falak tövében, padka mögött (lib/sivatag.js) */
+  const mesas=scatter(low?16:26,300,900,250);
+  mesas.forEach((t,i)=>koLista.push({x:t.x,y:t.y-6,z:t.z,r:t.rot,f:5+i%3,s:i%3===2?34+r()*26:70+r()*70,ny:.85+r()*.5}));
+  const boulders=scatter(Math.round(330*QS),18,75,16.5,20);
+  boulders.forEach(t=>{const b=.9+Math.pow(r(),2)*4.6;koLista.push({x:t.x,y:t.y-b*(t.fal?.46:.12),z:t.z,r:t.rot,f:Math.floor(r()*4),s:b});});
+  const scree=scatter(Math.round(420*QS),13,58,12.4,18);
+  scree.forEach(t=>{const b=.7+r()*1.5;koLista.push({x:t.x,y:t.y+.05-(t.fal?b*.34:0),z:t.z,r:t.rot,f:4,s:b});});
+  /* óriáskaktuszok, józsuafák, bokrok, száraz fű: a közös farendszer növényei (lib/lombok.js) */
+  const noveny=(db,ki,min,v,h0,h1)=>{const l=scatter(db,min,ki,min-1.2,5);treeInst(l.map(t=>({x:t.x,y:t.y-.05,z:t.z,h:h0+Math.pow(r(),1.6)*(h1-h0),w:1,v,c:[1,1,1]})),"desertPlants");return l.length;};
+  const cacti=noveny(low?150:260,190,15.5,24,3.2,7.4),jozsua=noveny(low?70:130,220,16.5,25,3.0,6.2),shrubs=noveny(low?900:1800,95,13.6,23,.9,2.1)+noveny(low?900:1900,52,12.8,26,.45,.95);
 
   /* villanyoszlop-sor az egyik oldalon, belógó vezetékekkel */
   const poleList=[],armList=[],wirePos=[];
@@ -5640,7 +5432,7 @@ function buildDesertHighway(def){
 
   dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);
   envStats.desertHighway={mesas:mesas.length,boulders:boulders.length,
-    scree:scree.length,cacti:cacti.length,shrubs:shrubs.length,
+    scree:scree.length,cacti:cacti+jozsua,shrubs,
     dashes:dashList.length,poles:poleList.length,chevrons:chevList.length,
     dust:pn,cliffs:cliffRanges.length};
   return envStats.desertHighway;
@@ -7070,7 +6862,7 @@ snowOn(fuves(apronMat),.92);
 /* Füves kifutó: a terep füve világléptékben (eddig zöldre festett kavics volt) */
 const fuMaps={};for(const key of["map","normal","rough"]){fuMaps[key]=grassPBR[key].clone();fuMaps[key].needsUpdate=true;}
 const fuMat=snowOn(fuves(new THREE.MeshStandardMaterial({map:fuMaps.map,normalMap:fuMaps.normal,normalScale:new THREE.Vector2(.8,.8),roughnessMap:fuMaps.rough,color:0xcfe0bd,roughness:1})),.92);
-let lombLista=null,kozelFak=[],toronyHazak=[]; /* lombLista: az építés alatt gyűlő fák; kozelFak: az út menti fák, amelyek árnyékot vethetnek az útra; toronyHazak: a sorsolt városi épületek alaprajza */
+let lombLista=null,kozelFak=[],toronyHazak=[],koLista=[]; /* lombLista: az építés alatt gyűlő fák; kozelFak: az út menti fák, amelyek árnyékot vethetnek az útra; toronyHazak: a sorsolt városi épületek alaprajza; koLista: az építés alatt gyűlő sziklák és tanúhegyek (lib/sivatag.js) */
 /* Az összegyűlt fák kirakása (lib/lombok.js): az út fölé, a folyóba, házfalnak vagy kijelző elé eső kimarad, a szűk helyen álló pálma karcsú fajta lesz */
 async function fakKirak(gen,hosszu){
   const L=lombLista;lombLista=null;if(!L||!L.length)return;const W=ROAD_W/2+p0id(currentTrack).wall,l=[],tabla=[],
@@ -22753,44 +22545,6 @@ function chunkedInst(geo,mat,list,fill,opts){
 function natureQS(){return cfg.quality==="low"?.35:cfg.quality==="medium"?.65:
   cfg.quality==="high"?1:.85;}
 
-/* ---------- 1. Szikla-textúra: rétegzett kőzet + repedések ----------
-   A tuwaiqCliff (3177) canvas-receptjének általánosítása: nem csak
-   Qiddiya fala, hanem gerinc + sivatagi szikla + mesa közös skinje.
-   1024x512 (low: 512x256), csempézhető vízszintesen. */
-function natureRockTex(seed,warm){
-  const t=canvasTex(1024,512,(x,w,h)=>{
-    const r=rng(seed);
-    const gr=x.createLinearGradient(0,0,0,h);
-    if(warm){gr.addColorStop(0,"#8a6242");gr.addColorStop(.5,"#75522f");
-      gr.addColorStop(1,"#4c3423");}
-    else{gr.addColorStop(0,"#6d6a63");gr.addColorStop(.5,"#57544e");
-      gr.addColorStop(1,"#3a3833");}
-    x.fillStyle=gr;x.fillRect(0,0,w,h);
-    for(let i=0;i<150;i++){ /* üledék-rétegek, hullámos sávhatárral */
-      const y=r()*h,amp=3+r()*9,ph=r()*6.28;
-      x.fillStyle=warm?`rgba(${130+r()*90|0},${88+r()*52|0},${50+r()*30|0},${.20+r()*.38})`
-                       :`rgba(${96+r()*70|0},${94+r()*62|0},${86+r()*52|0},${.20+r()*.36})`;
-      x.beginPath();x.moveTo(0,y);
-      for(let px=0;px<=w;px+=32)x.lineTo(px,y+Math.sin(px*.008+ph)*amp);
-      x.lineTo(w,y+4+r()*16);x.lineTo(0,y+4+r()*16);x.closePath();x.fill();}
-    x.lineCap="round";
-    for(let i=0;i<260;i++){ /* függőleges repedések / vízmosások */
-      let px=r()*w,py=r()*h*.5;
-      x.strokeStyle=`rgba(20,14,8,${.18+r()*.30})`;x.lineWidth=.8+r()*2.2;
-      x.beginPath();x.moveTo(px,py);
-      const steps=4+r()*7|0;
-      for(let s=0;s<steps;s++){px+=(r()-.5)*14;py+=14+r()*30;x.lineTo(px,py);}
-      x.stroke();}
-    for(let i=0;i<14000;i++){ /* szemcse */
-      x.fillStyle=r()<.5?`rgba(0,0,0,${r()*.20})`:`rgba(255,240,220,${r()*.13})`;
-      x.fillRect(r()*w,r()*h,2,2);}
-  },6,1,false,"rock");
-  photoLoad("rock",im=>repaint(t,(x,w,h)=>{x.globalAlpha=.8;x.drawImage(im,0,0,w/2,h);x.drawImage(im,w/2,0,w/2,h);x.globalAlpha=1;
-    x.globalCompositeOperation="multiply";x.fillStyle=warm?"#ffcfa0":"#e4e4ea";x.fillRect(0,0,w,h);
-    x.globalCompositeOperation="screen";x.fillStyle=warm?"#4a2e1c":"#2c2c30";x.fillRect(0,0,w,h);x.globalCompositeOperation="source-over";}));
-  return t;
-}
-
 /* ---------- 2. Hegygerinc v2: több soros, hósapkás, textúrázott ----------
    A jelenlegi ridgeRing (5590-5609) EGY függőleges sziluett-sáv
    (220 szegmens, 440 tri/réteg, vertex-szín gradiens, MeshBasicMaterial),
@@ -22883,9 +22637,6 @@ function jitterGeo(geo,amt,seed){
 }
 function buildDesertRocks(def){
   const QS=natureQS(), r=rng(trackSeed(def.id)^0xde57);
-  const rockTex=natureRockTex(0xde57,true);
-  const rockMat=new THREE.MeshStandardMaterial({map:rockTex,roughness:.97,
-    flatShading:true,envMapIntensity:.3});
   const clearOf=(x,z,minD)=>{
     for(let k=0;k<N;k+=4){const dx=samples[k].x-x,dz=samples[k].z-z;
       if(dx*dx+dz*dz<minD*minD)return false;}
@@ -22902,32 +22653,13 @@ function buildDesertRocks(def){
         shade:.78+r()*.42});
     }
     return out;};
-  const col=new THREE.Color();
-  const fill=(t,i,m)=>{
-    dummy.position.set(t.x,t.y+t.sy*t.base*.32,t.z);
-    dummy.rotation.set(t.lean||0,t.rot,(t.lean||0)*.6);
-    dummy.scale.set(t.sx*t.base,t.sy*t.base,t.sz*t.base);
-    dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
-    m.setColorAt(i,col.setScalar(t.shade));};
-  /* közeli sziklák: 3 geometria-variáns, hogy ne ismétlődjön a sziluett */
-  const near=place(Math.round(430*QS),26,240,23);
-  near.forEach(t=>{t.base=3.2+r()*5.5;t.lean=(r()-.5)*.22;});
-  for(let v=0;v<3;v++){
-    const sub=near.filter((t,i)=>i%3===v);
-    chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,_next9Low()?1:2) /* APEX-NEXT9 blob */,.42,700+v), /* APEX-ITER-BLOB boulder2 */
-      rockMat,sub,fill,{pad:26,cell:520,name:"desertRocks"});
-  }
-  /* mesák: távolabbi, lapos tetejű tömbök */
-  const mesas=place(Math.round(95*QS),190,620,150);
-  mesas.forEach(t=>{t.base=26+r()*46;t.sy=.34+r()*.30;});
-  chunkedInst(jitterGeo(new THREE.CylinderGeometry(.68,1,1,9,2),.10,760),
-    rockMat,mesas,fill,{shadow:false,pad:90,cell:760,name:"desertMesas"});
-  /* kövek a pálya szélén */
-  const stones=place(Math.round(950*QS),13,64,11.5);
-  stones.forEach(t=>{t.base=.35+r()*.95;});
-  chunkedInst(jitterGeo(new THREE.IcosahedronGeometry(1,1),.36,790) /* APEX-ITER-BLOB scree */,
-    rockMat,stones,fill,{shadow:false,pad:8,cell:430,name:"desertStones"});
-  dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);
+  /* sziklatömbök, távolabb tanúhegyek, a pálya szélén kőcsoportok: a modellek a lib/sivatag.js-ben */
+  const near=place(Math.round(300*QS),26,240,23);
+  near.forEach((t,i)=>koLista.push({x:t.x,y:t.y,z:t.z,r:t.rot,f:i%4,s:(1.6+r()*r()*6)*(.6+t.sx*.4),ny:.8+t.sy*.25}));
+  const mesas=place(Math.round(26*QS),240,640,190);
+  mesas.forEach((t,i)=>koLista.push({x:t.x,y:t.y-4,z:t.z,r:t.rot,f:5+i%3,s:i%3===2?26+r()*20:46+r()*50,ny:.8+r()*.5}));
+  const stones=place(Math.round(420*QS),13,64,11.5);
+  stones.forEach(t=>koLista.push({x:t.x,y:t.y+.05,z:t.z,r:t.rot,f:4,s:.7+r()*1.3}));
   envStats.desertRocks={near:near.length,mesas:mesas.length,stones:stones.length};
   return envStats.desertRocks;
 }
@@ -26853,7 +26585,7 @@ async function buildEnvironment(){ /* APEX-NEXT9 async */ /* REF10-START */
   savPalya(def.id,IS_MOBILE||reflDisabled);p0bldReset(def.id);apexIntUni.uNeon.value=look().neon;apexIntUni.uCity.value=look().street?1:.25; /* APEX-P0BLD */
   {const G=await valosBe(def),Hz=G?await hazBe(def.id):null;if(_gen!==_envBuildGen)return;hazKesz(null);valosKesz(G,samples,ROAD_W/2+p0id(def).wall,(i,dx,dz)=>bankY(i,THREE.MathUtils.clamp(dx*sides[i].x+dz*sides[i].z,-ROAD_W/2,ROAD_W/2)),segLen);if(Hz&&(nature||VAROS[def.id]))hazKesz(Hz,{samples,sides,fal:ROAD_W/2+p0id(def).wall,tr:trackLen});
    bukoTerv({id:def.id,samples,sides,tangents,curv,signedCurv,N,segLen,W2:ROAD_W/2,el:ROAD_W/2+p0id(def).wall,kerbW:p0id(def).kerbW});}
-  kozelFak=[];toronyHazak=[];lombLista=[];propCulling();planSea();planDuna();{const L=look();kerbA.value.set(L.kerb[0]);kerbB.value.set(L.kerb[1]);}
+  kozelFak=[];toronyHazak=[];lombLista=[];koLista=[];propCulling();planSea();planDuna();{const L=look();kerbA.value.set(L.kerb[0]);kerbB.value.set(L.kerb[1]);}
   buildHenrisTower(_gen,def.id); /* APEX-HENRIS-TOWER streaming csak pályával */
 /* tri4x/03: keresztprofilok — útkorona +3,5 cm középen (a tükör-réteg
    ugyanezt kapja, különben átütne), lekerekített kerb, enyhe runoff-tál. */
@@ -27496,6 +27228,7 @@ envGroup.traverse(o=>{if(!o.userData.crowd)return;o.getWorldPosition(w);o.getWor
 crossing.forEach(o=>o.removeFromParent());envStats.removedStands=crossing.length;
 envGroup.updateMatrixWorld(true);}
 await fakKirak(_gen);if(_gen!==_envBuildGen)return;
+await kovek({rangedAdd,szunet:()=>_envYield(_gen,"kovek"),el:()=>_gen===_envBuildGen,low:IS_MOBILE||cfg.quality==="low"},koLista);if(_gen!==_envBuildGen)return;
 mergeStaticEnv();
 await _envYield(_gen,"post-merge"); /* APEX-NEXT9 */
 if(typeof apexMiamiDrawEnv==="function")try{apexMiamiDrawEnv();}catch(e){console.warn("miamiDraw env",e);}
@@ -35095,15 +34828,9 @@ function applyWeather(){_idoKell=false;
   if(_crowd60){_crowd60.setWeather(w); // polished60/07 poncsó/esernyő/telefonfény
     if(/ÉJSZAKA/.test(screenVenue)&&w!=="rain")_crowd60.setNight(.85);}
   apexIntUni.uEmissiveScale.value=w==="night"?1.28 /* APEX-ITER-NIGHTCLIP volt 1.55 */:w==="rain"?1.05:.30; /* APEX-POLISHED80-REFSCENES műszerfal/kormánygomb-glow cockpitban */
-  if(currentTrack.id==="desert-highway"&&w==="golden"){ // polished60/22: déli fény, golden fizika marad
-    const dd=applyDesertDaylight();
-    baseExposure=dd.exposure;
-    if(envTex)envTex.dispose();
-    envTex=dd.envTex;scene.environment=envTex;
-  }
   if(typeof applySnowPolishedWeather==="function")applySnowPolishedWeather(w);
   if(typeof applySignsWeather==="function")applySignsWeather(w);
-  if(w!=="snow"&&currentTrack.id!=="desert-highway")apexLightGI.apply(w,currentTrack.id,{instant:true}); /* azonnal a pálya saját fénye: a rajt ne nappali ködből ússzon át éjszakába */
+  if(w!=="snow")apexLightGI.apply(w,currentTrack.id,{instant:true}); /* azonnal a pálya saját fénye: a rajt ne nappali ködből ússzon át éjszakába */
   apexSetPaintWetness(_ref10gt3Off()?(w==="rain"?1:0):(cfg.weather==="rain"?1:w==="golden"?.1:w==="snow"?.65:(_ref11glbOff()?.55:.62))); /* APEX-REF11-GLBHERO */ /* APEX-REF10-GT3 */apexSetFlakeSun(THREE,skyUni.sunDir.value,skyUni.sunCol.value.getHex());
   if(currentTrack&&currentTrack.id==="miami"&&w==="golden")cityWinMats.forEach(m=>{m.emissiveIntensity=.38;}); /* APEX-POLISHED80-SCENE: Miami fényt a GI-preset adja, LDR env-override nincs (02 P0-2) */
   if(typeof applyMiamiRound2Weather==="function")try{applyMiamiRound2Weather(w);}catch(e){}
@@ -35113,7 +34840,7 @@ function applyWeather(){_idoKell=false;
      végig megmarad). Köd/expozíció külön hunkban, a GI-blend végén. */
    kerbMat.color.set("#"+_id.kerbTint);
    runoffMat.color.multiply(new THREE.Color("#"+_id.runoffTint));if(valosVan()&&look().ground==="sand")runoffMat.color.multiply(new THREE.Color(1.75,1.85,2.1)); /* a homokos kifutó a sivatag színével egyezzen */
-   if(w==="snow"||currentTrack.id==="desert-highway"){scene.fog.density*=_id.fog;baseExposure+=_id.expo;}}
+   if(w==="snow"){scene.fog.density*=_id.fog;baseExposure+=_id.expo;}}
 }
 
 /* ================= Versenyállapot ================= */

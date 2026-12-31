@@ -1,5 +1,15 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-31 — Szépítés, 8. kör, sivatag: homokkő kanyon, tanúhegyek, térbeli kaktuszok, rendes boltfalak
+
+- **Sivatagi Hegyi Autópálya, kanyonfalak** (`lib/sivatag.js`): a lapos, csíkos szalag helyén igazi metszetű fal áll: törmeléklejtő, bordás függőleges fal, párkány, sapkakőzet, a két végén lekerekített sziklaorr.
+  A kőzet egy homokkőfotóból és magasság szerinti rétegekből áll, a falon sötét lefolyások vannak. A fal egyetlen útszakaszhoz sem ér közel.
+- **Sziklák és tanúhegyek:** Blenderben formált tömbök, kőcsoportok és tanúhegyek (`scripts/props/sivatag.py`, `s_ko.bin`) a hengerek és gömbök helyén, a Qiddiyán és a többi kitalált sivatagi pályán is.
+- **Növények:** óriáskaktusz, józsuafa, sivatagi bokor és száraz fűcsomó a közös farendszerben (`lib/lombok.js`, harmadik készlet). A bokor Bahreinben, Katarban és Abu-Dzabiban is a lapos kártyát váltja.
+- **Fény és ég:** a sivatagi pálya eddig rajzolt felhőket kapott lila foltokkal; most ugyanazt a fotós eget és fényt használja, mint a többi pálya. A háttérben zöld hegyek helyett vörös vonulatok vannak.
+- **Boltok oldalfala** (`lib/street.js`): a durva kockás minta helyén méretarányos tégla, klinker vagy vakolat, lábazat, párkány, emeleti ablakok. Minden városi pályán látszik.
+- A sivatagi pálya képenként 4–13 százalékkal kevesebb háromszöget rajzol, mint eddig, 10–22 rajzolási hívással többet; Bahreinben a háromszögek száma nem változott, a hívások száma 9–11-gyel nőtt.
+
 ## 2026-12-31 — Szépítés, 7. kör, közös elemek: térbeli pálmák és ciprusok, igazi homok és városi talaj, rácsos kijelzők
 
 - **Pálmák és ciprusok:** a régi lapos, rajzfilmszerű képek helyén Blenderben készült datolya-, kanári, legyező- és kókuszpálma, valamint lángformájú ciprus áll (`scripts/props/palma_fak.py`,

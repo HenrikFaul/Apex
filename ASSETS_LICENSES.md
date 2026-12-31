@@ -188,6 +188,8 @@ A játék Kreditek képernyője modellenként mutatja a szerzőt és licencet.
   belfast_sunset_puresky, qwantani_night_puresky.
 - `assets/tex/sky-arany.webp`, `sky-sugar.webp`, `sky-tort.webp`, `sky-homok.webp` (Poly Haven, CC0): evening_road_01_puresky, scythian_tombs_puresky,
   citrus_orchard_puresky, wasteland_clouds_puresky; saját színezés (`scripts/props/egek.py`).
+- `assets/tex/s-ko.webp` (Poly Haven, CC0): cliff_side, az átlátszóság helyén a mélységképpel; `assets/tex/s-ag.webp`, `s-fa.webp`, `s-fn.webp`,
+  `assets/props/uj/s_fak.bin`, `s_ko.bin`: saját modellek és renderek (`scripts/props/sivatag.py`).
 - `assets/tex/sky-attor.webp`, `sky-to.webp` (Poly Haven, CC0): drackenstein_quarry_puresky, quarry_04_puresky; saját színezés (`scripts/props/egek.py`).
 - `assets/props/uj/w_holeg_a|b|c`, `w_lampion`, `w_sator`, `w_feniv`: saját modellek (`scripts/props/vilag_modellek.py`).
 - `assets/tex/gnd-*.webp`, `stone-wall.webp` (Poly Haven, CC0): sand_01, withered_grass, forrest_ground_01,
