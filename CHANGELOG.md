@@ -1,5 +1,15 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-31 — Szépítés, 8. kör, sivatag: homokkő kanyon, tanúhegyek, térbeli kaktuszok, rendes boltfalak
+
+- **Sivatagi Hegyi Autópálya, kanyonfalak** (`lib/sivatag.js`): a lapos, csíkos szalag helyén igazi metszetű fal áll: törmeléklejtő, bordás függőleges fal, párkány, sapkakőzet, a két végén lekerekített sziklaorr.
+  A kőzet egy homokkőfotóból és magasság szerinti rétegekből áll, a falon sötét lefolyások vannak. A fal egyetlen útszakaszhoz sem ér közel.
+- **Sziklák és tanúhegyek:** Blenderben formált tömbök, kőcsoportok és tanúhegyek (`scripts/props/sivatag.py`, `s_ko.bin`) a hengerek és gömbök helyén, a Qiddiyán és a többi kitalált sivatagi pályán is.
+- **Növények:** óriáskaktusz, józsuafa, sivatagi bokor és száraz fűcsomó a közös farendszerben (`lib/lombok.js`, harmadik készlet). A bokor Bahreinben, Katarban és Abu-Dzabiban is a lapos kártyát váltja.
+- **Fény és ég:** a sivatagi pálya eddig rajzolt felhőket kapott lila foltokkal; most ugyanazt a fotós eget és fényt használja, mint a többi pálya. A háttérben zöld hegyek helyett vörös vonulatok vannak.
+- **Boltok oldalfala** (`lib/street.js`): a durva kockás minta helyén méretarányos tégla, klinker vagy vakolat, lábazat, párkány, emeleti ablakok. Minden városi pályán látszik.
+- A sivatagi pálya képenként 4–13 százalékkal kevesebb háromszöget rajzol, mint eddig, 10–22 rajzolási hívással többet; Bahreinben a háromszögek száma nem változott, a hívások száma 9–11-gyel nőtt.
+
 ## 2026-12-31 — Nippon: a díszletek a helyükön, szabad kilátás az öbölre
 
 - A Nippon is megkapta a `vizszintes:true` jelzőt (`lib/nippon-palya.js`, `scripts/props/nippon_palya_ki.py`): a szerpentintől kezdve az úthoz kötött díszlet, a hidak és a tokiói utcák eddig legfeljebb 10 méterrel
@@ -90,6 +100,7 @@ Minden pályát végignéztünk 7 méterenként, mi áll az út fölötti sávba
 - **Nézők éjjel:** nem világítanak fehéren, látszik a ruhájuk színe.
 - **Neon City:** a fák alatti lámpák lapos sárga kúpjai puha, fölfelé elfogyó fénnyé váltak.
 - **Fű:** a kifutón a sötét, lapos foltok helyett szétnyíló szálú, a talajhoz illő fűcsomók nőnek.
+
 ## 2026-12-30 — Nedves neonutak telefonon is, szebb Nippon, sötétebb hegyi utak
 
 - **Nedves út tükröződése telefonon:** eddig csak gépen tükröződött a nedves út, mert ahhoz az egész képet kétszer kell kirajzolni, és az a telefont melegíti. Most az utca két oldaláról előre
@@ -149,6 +160,7 @@ leíró kis programok) fordítása volt, és ezek közül sok kétszer vagy föl
 - **Rajt előtti bemelegítő kép:** a betöltőképernyő takarja, ezért telefonon csak a sarkát színezzük ki; a feltöltés ugyanúgy megtörténik.
 
 Mérve (alappálya, telefonos nézet): a menüben 28 helyett 19, az első körrel együtt összesen 118 helyett 90 árnyaló készül; a nagyokból 68 helyett 43. A rajt a mérőgépen 12,1 helyett 10,1 másodperc.
+
 ## 2026-12-29 — Verseny közben hűvösebb telefon: ugyanaz a kép, kevesebb munkával
 
 A felbontás, a részletesség, az élsimítás, az árnyék és a képkockaszám változatlan. Csak olyan számítás maradt ki, amelynek nincs nyoma a képen (`lib/takarekos.js`).
@@ -266,6 +278,7 @@ A látvány nem változott: a rajzolt minták képpontra azonosak, a menü, a ga
 - **Egy beállítás:** a név, az alcím, a cégnév és a weboldal a `lib/marka.js` tábláiból jön; a képekbe égetett nevek helyére a játék rajzolja az aktuálisat.
 - **Jel:** a pályák fölötti kapukon a régi „A” alakú jel helyén a név kezdőbetűje áll dőlt táblán, mellette az alcím.
 - **Weboldal:** www.rossaracing.com. A mentett karrier megmarad, de címenként külön tárolódik: a régi címen szerzett haladás az új címen nem jelenik meg.
+
 ## 2026-12-25 — Valódi versenypályák, 2. kör: valódi épületek, bukóterek, jellegzetes helyek
 - **Bukóterek:** a kanyarok külső ívén széles kavicságyak és aszfaltos kifutók, kijjebb tett korláttal; a szélességük az érkezési sebességhez igazodik.
 - **Épületek:** 21 pályán a térkép szerinti lelátók, boxutcák, hangárok, házak és belső utak állnak a helyükön, a valódi alaprajzukkal.
@@ -304,6 +317,7 @@ Spa, Silverstone, Monza, Suzuka, Interlagos, Austin, Zandvoort, Red Bull Ring, B
 - **Döntött kanyarok:** Daytona meredek fala és Zandvoort két döntött kanyarja.
 - **ROSSA Alpenring:** a kitalált pálya új, valódi méretű vonalat kapott egy alpesi völgyben.
 - **Mentett versenyek:** az új nyomvonalú pályákon a régi mentés nem folytatható, a játék ezt jelzi.
+
 ## 2026-12-25 — Grande Prêmio do Rio, 6. látványkör: valódi lombok, összefüggő őserdő
 - **Fák:** a korona Blenderben, valódi levelekből készült levélcsomókból áll; természetes törzsek és ágak, kevesebb háromszögből.
 - **Távoli erdő:** nyolc új, Blenderben sütött fa- és erdőkép saját felületiránnyal; a domboldalakat egybefüggő őserdő borítja a gömbölyű bokrok helyett.
