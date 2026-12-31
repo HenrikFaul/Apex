@@ -1,5 +1,14 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-31 — Nippon: a díszletek a helyükön, szabad kilátás az öbölre
+
+- A Nippon is megkapta a `vizszintes:true` jelzőt (`lib/nippon-palya.js`, `scripts/props/nippon_palya_ki.py`): a szerpentintől kezdve az úthoz kötött díszlet, a hidak és a tokiói utcák eddig legfeljebb 10 méterrel
+  a hozzájuk készült domborzat és partvonal előtt álltak. Az út vonala nem változott, a kiírt hossz 28 607 helyett 28 597 m.
+- A Hakone Turnpike cseresznyefa-alagútjából végig szabad a kilátás a Fudzsira: ami fa az út felől a hegy elé esne, hátrébb áll és alacsonyabb (`lib/nippon-falu.js`). Az alagút saját véletlen sorozatból épül,
+  így a pálya többi részének változása nem rendezi át.
+- A távoli város (`lib/nippon-varos.js`) nem tehet házat közvetlenül az út mellé a yokohamai öbölparton és a Wangan vízparti szakaszán.
+- A tokiói nedves út fényszalagja (`ts-nippon.webp`) az új méterezéssel és a mostani reklámtáblákkal újra elkészült.
+
 ## 2026-12-31 — Dolomitok és Helvetia: a díszletek a helyükön
 
 - A két pálya helyeinek táblázata vízszintesen mért méterben készült, a játék viszont az emelkedővel együtt mérte az utat. Emiatt az úthoz kötött házak, korlátok, táblák, nézők egyre korábban álltak,
