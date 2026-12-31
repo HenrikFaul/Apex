@@ -1,5 +1,17 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-31 — Szépítés, 7. kör, közös elemek: térbeli pálmák és ciprusok, igazi homok és városi talaj, rácsos kijelzők
+
+- **Pálmák és ciprusok:** a régi lapos, rajzfilmszerű képek helyén Blenderben készült datolya-, kanári, legyező- és kókuszpálma, valamint lángformájú ciprus áll (`scripts/props/palma_fak.py`,
+  `assets/props/uj/p_fak.bin`, `assets/tex/p-*.webp`). Közel térbeliek és mozognak a szélben, távol saját felületirányú képek.
+- **Minden pályán egyféle fák:** eddig csak a mért versenypályákon voltak térbeli fák. Most a Gardán, a városi és a kitalált pályákon is a `lib/lombok.js` rakja ki őket; az építés közben a `lombLista` gyűjti,
+  a végén a `fakKirak()` teszi le. Házfalnak, az út fölé vagy kijelző elé nem kerül fa; szorosan a ház mellé karcsú legyezőpálma jut.
+- **Talaj** (`lib/talaj.js`): Katarban és Bahreinben világos homok kavicsos foltokkal és szélfodrokkal, éjjel a kivilágított pályán kívül sötétebb; a homokos kifutó színe egyezik vele. A mért városi pályákon
+  járdalapok, a lejtőkön és foltokban gyep.
+- **Kijelzőtáblák:** a két rúdon álló fekete doboz helyett rácsos lábak betontalpon, esővédő tető és reflektorsor (`kijelzoAllvany`).
+- **Javítva:** Monacóban a kikötő vize, a rakpart és a medence terasza nem ég ki fehérre; a lapos tetők közelről nem elmosottak; Budapesten nem csillog víz a házak között a járda helyén.
+- A rajzolási munka mérve: a hívások száma Gardán 13–18-cal kevesebb a sűrű részeken, máshol néhány hívásnyi az eltérés; a háromszögek száma ±3 százalékon belül maradt.
+
 ## 2026-12-31 — Dolomitok és Helvetia: a díszletek a helyükön
 
 - A két pálya helyeinek táblázata vízszintesen mért méterben készült, a játék viszont az emelkedővel együtt mérte az utat. Emiatt az úthoz kötött házak, korlátok, táblák, nézők egyre korábban álltak,
