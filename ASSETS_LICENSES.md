@@ -259,3 +259,7 @@ SOFTWARE.
 - Domborzat: Terrain Tiles (Mapzen, AWS Open Data): EU-DEM – produced using Copernicus data and information funded by the European Union.
 - Erdők aránya: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0.
 - A távoli hegyek előre elkészített hálója és képei (`assets/tex/garda-hegy.bin`, `garda-hegy.webp`, `garda-hegy-n.webp`, készíti: `scripts/props/garda_hegy.py`) ugyanebből a három forrásból származnak: Terrain Tiles domborzat, ESA WorldCover 2021 felszínborítás (CC BY 4.0), OpenStreetMap/Overture tópart (ODbL 1.0).
+
+## Pálmák és ciprus (2026-12-31)
+
+- `assets/props/uj/p_fak.bin`, `assets/tex/p-ag.webp`, `assets/tex/p-fa.webp`, `assets/tex/p-fn.webp`: saját munka, Blenderben kódból modellezve (`scripts/props/palma_fak.py`). Átvett anyag nincs bennük.
