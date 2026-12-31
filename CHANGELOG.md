@@ -1,5 +1,16 @@
 # CHANGELOG — ROSSA
 
+## 2026-12-31 — Szépítés, 6. kör: igazi reklámtáblák, gumisáv az ideális íven, természetesebb fák
+
+- **Reklámtáblák és palánkok:** mind a tíz kitalált márka saját arculatot kapott (`lib/plakat.js`). A pálya melletti palánkon 8 méteres mezők váltják egymást: a pálya neve a saját színeiben és pályánként más három
+  hirdető. Az óriásplakátok vasszerkezeten, beton lábakon állnak, a hátuljuk lemez. A fényfalas éjszakai pályák képe nem változott.
+- **Gumisáv az úton:** a véletlenszerű fekete csíkok helyén egy felgumizott sáv követi az ideális ívet (`lib/gumi.js`): a féktávokon és a kanyarokban sötét, az egyenesekben halvány. Az aszfalt többi része tiszta.
+- **Fák:** a lombos fák vázágai a törzs különböző magasságából indulnak, a korona nem pamacsokból áll, a levelek feleakkorák, az ágak a lomb alatt árnyékban vannak (`scripts/props/lomb_fak.py`).
+  A riói virágzó fák és esőerdei lombok levélcsomói is finomabbak (`scripts/props/rio_fak.py`).
+- **Égbolt:** nappal a naptól távolabbi ég nem sötétedik feketéskékbe.
+- **Féktávjelzők:** új 150-100-50 táblák két oszlopon; a pálya összes ilyen táblája 42 helyett 2 rajzolási hívás.
+- A rajzolási munka mérve ugyanannyi, mint eddig: a hívások száma ±3, a háromszögeké +0–3 százalék, a képek száma kevesebb. A gumisáv képe a menü után, üresjáratban készül el.
+
 ## 2026-12-31 — Nincs többé fal az úton; „Hűvösebb telefon” beállítás
 
 Minden pályát végignéztünk 7 méterenként, mi áll az út fölötti sávban. Négy pályán volt valódi akadály, mind megszűnt:
