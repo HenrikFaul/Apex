@@ -1,0 +1,188 @@
+{
+ "id": "N04",
+ "csoport": "naptar-2027",
+ "nev_valodi": "Suzuka International Racing Course (Suzuka Circuit)",
+ "nev_munka": "Ise-öböli nyolcas pálya",
+ "orszag": "Japán",
+ "hely": "Suzuka, Mie prefektúra",
+ "adatok": {
+  "hossz_m": 5807,
+  "kanyarok": 18,
+  "irany": "óramutató szerint",
+  "szintkulonbseg_m": 40,
+  "szelesseg_m": [
+   10,
+   16
+  ],
+  "tipus": "állandó",
+  "felulet": "Két ütemben teljesen újraterített aszfalt: 2025-re a keleti, 2026-ra a nyugati rész",
+  "leghosszabb_egyenes_m": 1200
+ },
+ "karakter": "Az egyetlen nyolcas alakú nagydíjpálya: a kör első fele jobbra, a második balra csavarodik, középen saját felüljárójával. Keskeny, hullámzó és könyörtelen, a gyors S-kanyarok ritmusa az egész kört eldönti, a kavics és a fű rögtön a rázókő mögött van. Az óriáskerék, a tavaszi cseresznyevirág és a csodálatosan odaadó közönség tévedhetetlenül azonosítja.",
+ "kornyezet": {
+  "taj": "Lankás dombhát rizsföldek, kertvárosi házak és erdőfoltok között, közvetlenül mellette vidámpark",
+  "eghajlat": "Párás szubtrópusi; március végén hűvös és szeles, cseresznyevirágzással, ősszel tájfunesőkkel",
+  "novenyzet": [
+   "Somei-Yoshino cseresznye",
+   "japán vörösfenyő",
+   "japán ciprus",
+   "örökzöld tölgy",
+   "bambusz",
+   "azálea",
+   "japán pázsitfű (tavasszal még szalmasárga)"
+  ],
+  "talaj": "Vörösesbarna agyagos domboldal, világosszürke kavicságyak",
+  "hatter": [
+   "nyugat: a Suzuka-hegység kékes, 1000 m fölötti gerince",
+   "kelet: a város és mögötte az Ise-öböl világos sávja",
+   "északkelet, a főlelátó mögött: óriáskerék és vidámpark",
+   "dél: rizsföldek, családi házak, dombok"
+  ],
+  "napszak_alap": "tiszta tavaszi kora délután",
+  "valtozatok": [
+   "cseresznyevirágos naplemente ellenfényben, szirom az aszfalton",
+   "őszi tájfuneső, mély tócsák és sűrű permet",
+   "hajnali pára a rizsföldek és a felüljáró alatt",
+   "nyári esti nyolcórás verseny fényszórókkal és világító óriáskerékkel"
+  ]
+ },
+ "szinek": {
+  "rabokovek": [
+   "#D0202A",
+   "#F5F5F2"
+  ],
+  "kifutok": [
+   "#2E7D46",
+   "#B9B2A2",
+   "#4E5254"
+  ],
+  "falak": [
+   "#C9CCCD",
+   "#E9ECEC",
+   "#C8202C"
+  ],
+  "szekek": [
+   "#D43A34",
+   "#E7E9EA",
+   "#2C6DB3"
+  ],
+  "hangsuly": [
+   "#F6C4D3",
+   "#D0202A",
+   "#2A9BC7"
+  ]
+ },
+ "forrasok": [
+  "https://en.wikipedia.org/wiki/Suzuka_Circuit",
+  "https://www.racingcircuits.info/asia/japan/suzuka.html",
+  "https://f1chronicle.com/suzuka-international-racing-course-corners-guide",
+  "https://scuderiafans.com/f1-japanese-gp-suzuka-completes-total-track-resurfacing-ahead-of-march-return/",
+  "https://www.motorsportweek.com/2025/12/28/suzuka-to-undergo-changes-prior-to-2026-f1-japanese-gp/",
+  "https://motorsporttickets.com/blog/suzuka-grandstand-guide",
+  "https://www.suzukacircuit.jp/eng/park/attraction/circuit-wheel",
+  "https://www.motorsport.com/f1/news/degner-suzuka-corners-hidden-history/10709382/"
+ ],
+ "bizonytalan": [
+  "A források kivonatát láttuk a keresőben, az oldalakat és videókat nem nyitottuk meg.",
+  "A szintkülönbségre 40 és 41 m körüli értékek is szerepelnek; a legalacsonyabb pont a 2., a legmagasabb a 14. kanyar közelében van az egyik forrás szerint.",
+  "Az óriáskerék hivatalosan 100 m tengerszint feletti magasságot említ; a szerkezet saját magassága nem ismert, kb. 50 m-rel érdemes tervezni.",
+  "A 2026-os kavics- és rázókőváltozások pontos kiterjedése nem volt ellenőrizhető.",
+  "A belső víztározó, a kis szentély, a vasúti festés és az emlékfal pontos helye, kinézete bizonytalan, hangulati elemként kezelendő.",
+  "A tételekben megadott méretek és darabszámok, ha más nincs jelezve, becsült tervezési értékek, nem felmért adatok.",
+  "A színkódok hihető kiinduló értékek, nem mért színminták."
+ ],
+ "kanyarok": [
+  {"sz": 1, "nev": "Első kanyar", "jelleg": "igen gyors jobbos, lejtőn érkezve; a sebességet fokozatosan kell leépíteni", "latvany": "a lejtő végén kinyíló pálya, tiszta időben az öböl világos sávja, külső lelátó"},
+  {"sz": 2, "nev": "Második kanyar", "jelleg": "szűkülő jobbos a mélyponton, a külső íven nagy kavicságy", "latvany": "a lelátó körbeöleli a kanyart, a kijáratnál már az emelkedő S-kanyarok kezdete látszik"},
+  {"sz": 3, "nev": "S-kanyarok 1.", "jelleg": "gyors balos, emelkedőn, ritmusadó", "latvany": "jobbra-balra rázókő, fű és kavics; a domboldalon tömött lelátó"},
+  {"sz": 4, "nev": "S-kanyarok 2.", "jelleg": "jobbos irányváltás, enyhén lejtő külső íven", "latvany": "a pálya szalagként emelkedik fel az autó előtt"},
+  {"sz": 5, "nev": "S-kanyarok 3.", "jelleg": "balos, a legkisebb hiba a következő kettőben is visszajön", "latvany": "egymás fölötti rázókövek és a néződomb fala"},
+  {"sz": 6, "nev": "S-kanyarok 4. (visszafordító)", "jelleg": "hosszabb jobbos, tovább emelkedve", "latvany": "a dombtető és az ég, jobbra a boxépület háta villan fel"},
+  {"sz": 7, "nev": "Emelkedő balos", "jelleg": "hosszú, vak, felfelé tartó gyors balos, gázon", "latvany": "csak ég és rázókő látszik, a tető után fák között nyílik ki"},
+  {"sz": 8, "nev": "Degner 1", "jelleg": "nagyon gyors, keskeny jobbos, alig fékezve", "latvany": "közeli kavics, balra erdőfal, előtte lejtő"},
+  {"sz": 9, "nev": "Degner 2", "jelleg": "szűk, visszadőlő érzetű jobbos rövid fékúttal", "latvany": "szemben kavicságy és gumifal, a kijáratnál már a felüljáró árnyéka"},
+  {"sz": 10, "nev": "Felüljáró utáni törés", "jelleg": "jobbos ív gázon, a híd alól emelkedve", "latvany": "sötét hídnyílásból világosba, szemben a hajtű lelátói"},
+  {"sz": 11, "nev": "Hajtűkanyar", "jelleg": "legszűkebb balos, nagy fékezéssel, emelkedő végén", "latvany": "háromszintes emberkaréj, kivetítő, bal oldalt fű"},
+  {"sz": 12, "nev": "200-as ív", "jelleg": "hosszú, gyors jobbos emelkedőn és tető fölött", "latvany": "erdő és villanyvezeték, a pálya eltűnik a tető mögött"},
+  {"sz": 13, "nev": "Kanálkanyar bejárata", "jelleg": "gyors balos, lejtős fékezéssel", "latvany": "széles kavics, alacsony lelátó, távolban hegygerinc"},
+  {"sz": 14, "nev": "Kanálkanyar kijárata", "jelleg": "szűkülő, lejtő balos; a hátsó egyenes tempóját adja", "latvany": "a legnyugatibb pont, nyílt ég és hegyek, a kijárat után hosszú lejtő"},
+  {"sz": 15, "nev": "130R", "jelleg": "padlógázas, igen gyors balos rögtön a felüljáró után", "latvany": "a híd korlátja után hirtelen kinyíló kavicsmező és gumifal"},
+  {"sz": 16, "nev": "Sikán jobb", "jelleg": "nagyon lassú jobbos a leghosszabb féktáv végén", "latvany": "magas sárga-fehér rázókő, óriáskerék a háttérben"},
+  {"sz": 17, "nev": "Sikán bal", "jelleg": "azonnali balos, lejtős kigyorsítással", "latvany": "a célegyenes és a főlelátó tető éle előbukkan"},
+  {"sz": 18, "nev": "Utolsó kanyar", "jelleg": "lejtő jobbos ív, gyorsítás a célegyenesre", "latvany": "a főlelátó teljes tömege, mögötte óriáskerék, jobbra a boxfal"}
+ ],
+ "latvanypillanatok": [
+  {"hol": "S-kanyarok", "mit": "Magas teleobjektív: öt irányváltás egymás fölött, cseresznyefákkal és zsúfolt domblelátóval"},
+  {"hol": "Felüljáró", "mit": "Egyszerre két autó: egyik alul, másik felül halad át a képen ellenkező irányban"},
+  {"hol": "Célegyenes naplementekor", "mit": "Lejtő fölötti kamera, mögötte világító óriáskerék"},
+  {"hol": "130R", "mit": "Pályaszéli alacsony kamera: a hídról érkező autó egyetlen villanás a kavicsmező előtt"},
+  {"hol": "Hajtűkanyar", "mit": "Körbefutó kamera a karéjlelátó előtt, izzó féktárcsákkal"},
+  {"hol": "Kanálkanyar", "mit": "Autók ellenfényben a rétegzett hegygerinc előtt"},
+  {"hol": "Célegyenes a verseny után", "mit": "Zászlók, papírszalagok, meghajló pályabírók"},
+  {"hol": "7. kanyar", "mit": "Vezetői nézet: csak ég látszik, majd hirtelen kinyílik az erdő"}
+ ],
+ "tetelek": [
+  {"azonosito": "N04-001", "kat": "Pálya és útfelület", "nev": "Két árnyalatú új aszfalt", "reszlet": "A két ütemben terített keleti és nyugati rész eltérően fakult szürkéje egy éles keresztirányú varratnál találkozik.", "hol": "A keleti és nyugati rész csatlakozása", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-002", "kat": "Pálya és útfelület", "nev": "Hullámos domborzati profil", "reszlet": "A pálya kb. 40 m szintkülönbséggel folyamatosan emelkedik és lejt; a tetőknél a felület eltűnik a vezető elől.", "hol": "Teljes kör, legerősebben 3–7. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-003", "kat": "Pályaszegély és berendezés", "nev": "Piros-fehér rázókő zöld háttérsávval", "reszlet": "Lapos betonrázókő, mögötte egyméteres zöld festés, majd azonnal fű; a külső éleken fekete gumiréteg.", "hol": "S-kanyarok és 130R", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-004", "kat": "Pályaszegély és berendezés", "nev": "Magas sárga hurkafék a sikánban", "reszlet": "Két sötétsárga, kb. 10 cm magas betonborda a lapos rázókő mögött, karcolt és olajos tetővel.", "hol": "16–17. kanyar belső íve", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-005", "kat": "Pálya és útfelület", "nev": "Világosszürke mély kavicságy", "reszlet": "Szürkésfehér, apró kavics gereblyézett párhuzamos barázdákkal; a 2025–26-os felújítás óta több helyen a fű helyét vette át.", "hol": "8–9., 13–14. és 15. kanyar külső oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-006", "kat": "Növényzet", "nev": "Szalmasárga tavaszi gyep", "reszlet": "Március végén még téli színű, rövid japán fű, csak a vízelvezetők mentén zöldül; állítható évszakszínnel.", "hol": "A rázókövek és kavicságyak között", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-007", "kat": "Pályaszegély és berendezés", "nev": "Többsoros gumifal szalaggal", "reszlet": "Fehér és piros, átkötött abroncssorok fekete gumilepellel, előttük vastag acélkorlát; a védőhatás a gyors íven a legmélyebb.", "hol": "15. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-008", "kat": "Épület és építmény", "nev": "Nyolcas felüljáró", "reszlet": "Szürke betonhíd acélkorláttal, felül a hátsó egyenes, alul a kilences utáni rövid szakasz; a falon vízfoltok és mohacsík.", "hol": "9–10. kanyar fölött, 15. kanyar előtt", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-009", "kat": "Fény", "nev": "Fény-árnyék váltás a híd alatt", "reszlet": "Az alsó ágon egy pillanatra kihűlő, kékes fény, a kijáratnál túlexponált világosság; por lebeg a fénysávban.", "hol": "A felüljáró alatti szakasz", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-010", "kat": "Látványosság", "nev": "Nagy óriáskerék", "reszlet": "Fehér vázas kerék színes, 2025-ben légkondicionált kabinokkal; lassan forog, este a küllők fényfüzérként világítanak.", "hol": "A főlelátó mögött, északkeletre a célegyenestől", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-011", "kat": "Látványosság", "nev": "Vidámpark hullámvasút és pályák", "reszlet": "Alacsony, színes sínek, gyerekautópálya és pasztell pavilonok; generikus, márkajel nélküli formákkal.", "hol": "Az óriáskerék körül", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-012", "kat": "Épület és építmény", "nev": "Szálloda és fürdőépület", "reszlet": "Többszintes, világos vakolatú resortépületek kerttel, belső úttal; a verseny estéjén minden ablak világít.", "hol": "A vidámpark és a főbejárat mellett", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N04-013", "kat": "Épület és építmény", "nev": "Többemeletes boxépület", "reszlet": "Világosszürke, vízszintes tagolású épület üvegezett vendégszinttel és hosszú erkéllyel; alul egyenletes garázskapusor.", "hol": "Célegyenes jobb oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-014", "kat": "Épület és építmény", "nev": "Irányítótorony a boxsoron", "reszlet": "Sarkosan kiugró, sötétített üvegű torony a versenyirányítással, tetején antennák és szélmérő.", "hol": "A boxutca eleje, az utolsó kanyar felől", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-015", "kat": "Box és műhely", "nev": "Lejtős boxutca", "reszlet": "A célegyenessel együtt lejtő boxutca, ahol a kocsik kitámasztva állnak; fehér vonalak és fekete megállónyomok.", "hol": "Célegyenes jobb oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-016", "kat": "Box és műhely", "nev": "Szűk hátsó csapatudvar", "reszlet": "Keskeny paddock pasztell padlófestéssel, egymáshoz tolt irodákkal és rendezett gumikocsi-sorokkal.", "hol": "A boxépület mögött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-017", "kat": "Nézőtér és tömeg", "nev": "Magas fedett főlelátó", "reszlet": "Két-három szintes betonlelátó széles, előrenyúló tetővel és színblokkokra osztott székekkel; több tízezer ember falként tornyosul.", "hol": "Célegyenes bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-018", "kat": "Nézőtér és tömeg", "nev": "Első-második kanyari lelátó", "reszlet": "Ívelt, nyitott lelátósor, amelyről a mezőny lejtőn érkezése és az S-kanyar eleje is belátható.", "hol": "1–2. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-019", "kat": "Nézőtér és tömeg", "nev": "S-kanyari domblelátó", "reszlet": "A domboldalra ültetett hosszú, keskeny lelátók padsorokkal, lábuknál kerítéssel; minden irányváltás látszik.", "hol": "3–6. kanyar bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-020", "kat": "Nézőtér és tömeg", "nev": "Emelkedői fapadsorok", "reszlet": "Egyszerű, fakult padok a balos emelkedő mellett, felettük fák ágai; a nézők pokrócokkal ülnek.", "hol": "7. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-021", "kat": "Nézőtér és tömeg", "nev": "Hajtűkanyar karéjlelátója", "reszlet": "A kanyart körülölelő két nagy lelátótömb és közöttük füves rézsű; belső fényképező-állásokkal.", "hol": "11. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-022", "kat": "Nézőtér és tömeg", "nev": "Kanálkanyar alacsony lelátója", "reszlet": "Nyitott, széles padsor nagy rálátással a két balosra és a mögöttes hegyekre.", "hol": "13–14. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-023", "kat": "Nézőtér és tömeg", "nev": "Sikán melletti lelátó", "reszlet": "Magas betonlelátó, a legnagyobb féktáv és a boxbejárat fölé hajolva; a nap délután szemből süti.", "hol": "16–17. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-024", "kat": "Karakter", "nev": "Házi készítésű sisakmakettes szurkoló", "reszlet": "Papírból és habból épített autó alakú sapka működő kis hátsó szárnnyal; a formák márkasemlegesek.", "hol": "Főlelátó mögötti tér", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-025", "kat": "Karakter", "nev": "Fegyelmezett kapu előtti sor", "reszlet": "Hajnalban összehajtható székeken, egyenes sorban ülő nézők, lábuknál rendezett hátizsákokkal.", "hol": "Főkapu", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-026", "kat": "Karakter", "nev": "Integető pályabírók sora", "reszlet": "Fehér overallos bírók a verseny végén zászlókkal hajolnak meg és integetnek a mezőnynek.", "hol": "S-kanyarok és 11. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-027", "kat": "Karakter", "nev": "Gyerekcsoport egyensapkában", "reszlet": "Azonos színű sapkás óvodások papírzászlókkal, tanárokkal, kordonkötél mentén.", "hol": "Vidámpark felőli sétány", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-028", "kat": "Nézőtér és tömeg", "nev": "Kézzel varrt drukkermolinók", "reszlet": "A korlátra kötözött hosszú vászoncsíkok kézi betűkkel és rajzokkal; saját, kitalált feliratokkal.", "hol": "S-kanyari és főlelátó korlátja", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-029", "kat": "Növényzet", "nev": "Cseresznyefasor", "reszlet": "6–10 m magas, széles koronájú fák halvány rózsaszín virágfelhővel, sötét, vízszintesen repedezett törzzsel.", "hol": "Az S-kanyarok mögött, a belső utakon és a főkapu felé", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-030", "kat": "Effekt", "nev": "Sziromhullás", "reszlet": "Rózsaszínes-fehér szirmok lassú pörgése, amelyet a mezőny szívása sávba ránt; a fű szélén vékony sziromszegély gyűlik.", "hol": "3–7. kanyar, tavaszi változat", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-031", "kat": "Növényzet", "nev": "Vörösfenyő-csoportok", "reszlet": "Ferde, rozsdavörös törzsű fenyők lapos, réteges koronával, tűlevélszőnyeggel a kerítés tövében.", "hol": "7–9. kanyar és a hajtű mögött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-032", "kat": "Növényzet", "nev": "Bambuszos rézsű", "reszlet": "Sűrű, 8–12 m-es világoszöld bambusz, amely a szélben egyszerre hajlik; alatta sötét avar.", "hol": "A nyugati rész külső kerítése mentén", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-033", "kat": "Növényzet", "nev": "Nyírt azáleagömbök", "reszlet": "Félgömbre vágott cserjesor, áprilistól lila és rózsaszín virágokkal, kavicsolt ágyásban.", "hol": "Főkapu és nézői terek", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-034", "kat": "Terep és víz", "nev": "Suzuka-hegység", "reszlet": "Kékszürke, fűrészes gerinc több rétegben, hajnalban ködsávval, télvégén a csúcsokon hófoltokkal.", "hol": "Nyugati horizont, a 13–14. kanyarból", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N04-035", "kat": "Terep és víz", "nev": "Ise-öböl fénysávja", "reszlet": "Vékony, csillogó vízsáv a város tetői fölött, rajta parányi hajókkal; csak tiszta időben tűnik fel.", "hol": "Keleti horizont, az 1. kanyar fölött", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N04-036", "kat": "Terep és víz", "nev": "Elárasztott rizsföldek", "reszlet": "Tükörsima, téglalap alakú parcellák keskeny földgátakkal és betoncsatornákkal; áprilistól víz, ősszel arany kalász.", "hol": "A pályán kívül, délen és nyugaton", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N04-037", "kat": "Terep és víz", "nev": "Víztározó tó a belső térben", "reszlet": "Zöldes vízű kis tó meredek, kövezett parttal és kerítéssel, benne nádsáv; esőzéskor megemelkedik.", "hol": "A pálya belseje, a keleti rész közelében", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-038", "kat": "Terep és víz", "nev": "Rézsűs bevágások betonrácsa", "reszlet": "A domboldalt megtámasztó, négyzetes betonrács benőtt fűvel; a repedésekben moha és vízcsík.", "hol": "7. és 12. kanyar mellett", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-039", "kat": "Épület és építmény", "nev": "Kertvárosi házak kék cseréptetővel", "reszlet": "Kétszintes, szorosan álló házak fényes, sötétkék vagy szürke cseréppel, klímakültéri egységekkel és kis kertekkel.", "hol": "A keleti és déli kerítésen túl", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N04-040", "kat": "Épület és építmény", "nev": "Négyhuzalos villanyoszlopok", "reszlet": "Betonoszlopok transzformátordobbal, kábelkötegekkel; a japán utcakép jellegzetes sűrű rajzolata az égen.", "hol": "A pálya körüli utakon és a 12. kanyar mögött", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N04-041", "kat": "Épület és építmény", "nev": "Nagyfeszültségű távvezeték", "reszlet": "Magas, rácsos acéltornyok vezetéksora a dombok fölött, piros-fehér végpontokkal.", "hol": "A nyugati rész háttere", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N04-042", "kat": "Forgalom és egyéb jármű", "nev": "Ingázó motorvonat", "reszlet": "Rövid, két-három kocsis helyi vonat krém-kék festéssel, a versenyhétvégén zsúfolt peronokkal.", "hol": "A környező kisvárosi vonal, távoli háttér", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N04-043", "kat": "Forgalom és egyéb jármű", "nev": "Fehér, dobozos kisteherautók", "reszlet": "Apró, keskeny japán haszonjárművek a kiszolgáló úton, szabályos sorban parkolva.", "hol": "A belső szervizút a felüljárónál", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-044", "kat": "Forgalom és egyéb jármű", "nev": "Boxutcai robogók", "reszlet": "Kis kerekű, kosaras kerékpárok és robogók, amelyekkel a pályaszemélyzet jár; rendszámhely üres.", "hol": "Paddock és belső utak", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-045", "kat": "Épület és építmény", "nev": "Vezetősikán a nyugati körhöz", "reszlet": "Lezárt összekötő aszfaltszalag, terelőbójákkal és elhalványult rajtrács-festéssel, a rövid pályaváltozat maradványa.", "hol": "A felüljáró és a sikán közelében", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-046", "kat": "Épület és építmény", "nev": "Motoros sikán sávja", "reszlet": "Külön, vékonyabb aszfaltkitérő a hajtű előtt; versenyen elkerített, rajta régi piros-fehér szegély.", "hol": "10–11. kanyar között", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-047", "kat": "Pályaszegély és berendezés", "nev": "Lejtős pályabírói bódé", "reszlet": "Kis, kék tetős fülke a rézsűn, zászlótartóval, elektromos jelzőtáblával és homokzsákos vízelvezetővel.", "hol": "S-kanyarok, 7. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-048", "kat": "Pályaszegély és berendezés", "nev": "Nagy pozíciótorony", "reszlet": "Függőleges, fekete kijelzőoszlop a helyezéseket mutató számsorral; esőben a számok fénye a vizes pályán nyúlik.", "hol": "A célegyenes, a boxok felőli oldal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-049", "kat": "Fény", "nev": "Világító szállodai és parki fények", "reszlet": "Meleg ablaksorok és színes füzérek a főlelátó tetőéle mögött, amelyek alkony után karaktert adnak a célegyenesnek.", "hol": "Célegyenes háttere", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N04-050", "kat": "Fény", "nev": "Nyári éjszakai fényszóróoszlopok", "reszlet": "Ritkás, magas pályafények; köztük sötét szakaszok, ahol csak az autó fénykúpja és a távolságtáblák látszanak.", "hol": "Célegyenes és sikán, nyári esti változat", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-051", "kat": "Égbolt és időjárás", "nev": "Tájfun előtti felhőgát", "reszlet": "Alacsony, gyorsan hömpölygő szürkésbarna felhők, erős széllökés, a hegyek teljes eltűnése.", "hol": "Őszi változat, délnyugat felől", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N04-052", "kat": "Égbolt és időjárás", "nev": "Tavaszi tejfehér égbolt", "reszlet": "Vékony fátyolfelhő, lágy árnyék, halványkék horizont; a virágok finoman világítanak benne.", "hol": "Alap tavaszi délután", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N04-053", "kat": "Effekt", "nev": "Vízfátyol a lejtőn", "reszlet": "Esőben a hosszú lejtő alján vékony, futó vízréteg gyűlik; a kerekek kettős permetcsóvát húznak.", "hol": "1–2. és 14. kanyar kijárata", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-054", "kat": "Effekt", "nev": "Papírszalag-eső a díjátadón", "reszlet": "Szögletes, rózsaszín-fehér papírdarabok lassú hullása és lobogó kézi zászlók a pályára beengedett tömeg fölött.", "hol": "Célegyenes a verseny után", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-055", "kat": "Kis tárgy", "nev": "Halacska alakú sütemény standja", "reszlet": "Vászonnal árnyékolt kis stand öntöttvas sütőformákkal, gőzzel és papírzacskókkal; kézi árjelző tábla.", "hol": "Főlelátó mögötti tér", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-056", "kat": "Kis tárgy", "nev": "Forró-hideg italautomata", "reszlet": "Magas, világító előlapú automata kétféle hőmérséklet színjelzésével, mellette palackgyűjtő kerek nyílásokkal.", "hol": "Lelátók feljárói és parkbejárat", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-057", "kat": "Kis tárgy", "nev": "Átlátszó műanyag esernyőerdő", "reszlet": "Áttetsző, fehér nyelű esernyők egymásba érő kupolái, rajtuk esőcseppek és lelátófények; a kilátást nem takarják el.", "hol": "Lelátók esős változatban", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-058", "kat": "Kis tárgy", "nev": "Vidámparki bélyegzőállomás", "reszlet": "Kis asztalka zsinóros pecséttel és festékpárnával, füzetes gyerekekkel; japán turisztikai szokás.", "hol": "A park bejárata", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-059", "kat": "Kis tárgy", "nev": "Kis szentély piros kapuval", "reszlet": "Másfél méteres, vörös fakapu és kőlámpás a fák között, előtte pénzérmék és papírfüzér.", "hol": "A környező erdőfolt szélén, a nyugati oldalon", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N04-060", "kat": "Növényzet", "nev": "Kányák és varjak a hajtű fölött", "reszlet": "Köröző barna kányák és nagy csőrű varjak, amelyek a szemetesekre és a füves rézsűre szállnak le.", "hol": "11. kanyar és paddock", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N04-061", "kat": "Pálya és útfelület", "nev": "Vízelvezető keresztbarázdák", "reszlet": "Finoman bemart, ferde rovátkák a versenyfelületen, amelyek nedvesen sötétebben rajzolódnak ki.", "hol": "7–10. kanyar és a célegyenes alja", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N04-062", "kat": "Épület és építmény", "nev": "Üveges emléktábla-fal", "reszlet": "Alacsony kő- és üvegfal kézlenyomatokkal, évszámokkal és elhalványult fényképekkel; valódi nevek nélkül.", "hol": "A főkapu melletti sétány", "sav": "közeli", "allapot": "nincs"}
+ ]
+}

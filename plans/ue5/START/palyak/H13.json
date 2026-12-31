@@ -1,0 +1,193 @@
+{
+ "id": "H13",
+ "csoport": "hires",
+ "nev_valodi": "Circuito da Guia (Guia Circuit)",
+ "nev_munka": "Dél-kínai kikötővárosi utcai pálya",
+ "orszag": "Kína – Makaó különleges közigazgatási terület",
+ "hely": "Makaó-félsziget délkeleti része",
+ "adatok": {
+  "hossz_m": 6120,
+  "kanyarok": 22,
+  "irany": "óramutató szerint",
+  "szintkulonbseg_m": 30,
+  "szelesseg_m": [
+   7,
+   14
+  ],
+  "tipus": "utcai",
+  "felulet": "közúti aszfalt eltérő javításokkal, csatornafedelekkel és felfestésekkel; a dombon hepehupás",
+  "leghosszabb_egyenes_m": 2000
+ },
+ "karakter": "Két pálya egyben: a tengerparti sugárúton végsebességű, széles egyenesek, a dombon alig hét méterig szűkülő, korlátok közé zárt sikátorok. A dombi részen gyakorlatilag nincs előzés és nincs hibahatár, a leglassabb hajtűben ráadásul végig sárga zászló van érvényben. Kaszinótornyok aranyfénye, lakóházak erkélyei és portugál kövezet között fut.",
+ "kornyezet": {
+  "taj": "Sűrűn beépített félsziget feltöltött partszakasszal, víztározóval és egy zöld erődhegy lejtőjével.",
+  "eghajlat": "Szubtrópusi; novemberben 18–26 fok, száraz északkeleti szél, néha párás, erősebb hátszél az öböl felől.",
+  "novenyzet": [
+   "kínai fikusz (banyan)",
+   "királypálma",
+   "bauhinia",
+   "kasuarina",
+   "bambusz",
+   "murvafürt",
+   "páfrány",
+   "csüngő léggyökerek"
+  ],
+  "talaj": "vöröses mállott gránit a dombon, burkolt városi felszín a parton",
+  "hatter": [
+   "lótusz alakú aranyló kaszinótorony nyugaton",
+   "kilátótorony délnyugaton",
+   "világítótorony az erődhegyen a pálya belsejében",
+   "hosszú tengeri híd ívei és a szigetek keleten és délen",
+   "kompkikötő keleten"
+  ],
+  "napszak_alap": "novemberi késő délután, lágy párás arany fény",
+  "valtozatok": [
+   "kékóra, bekapcsoló neonokkal",
+   "borús, magas páratartalmú reggel",
+   "hirtelen zápor tükröződő aszfalttal",
+   "éjszakai városi forgalom versenyhét előtt, félig épített lelátókkal"
+  ]
+ },
+ "szinek": {
+  "rabokovek": [
+   "#D0312D",
+   "#F4F2EC",
+   "#E6BE2E"
+  ],
+  "kifutok": [
+   "#55575A",
+   "#2B6CB0",
+   "#D9C04A"
+  ],
+  "falak": [
+   "#F1C21B",
+   "#1A1A1A",
+   "#B4B9BB",
+   "#F2F2EE"
+  ],
+  "szekek": [
+   "#2767B1",
+   "#D8433B",
+   "#E8E8E4",
+   "#3A9A62"
+  ],
+  "hangsuly": [
+   "#D6A62C",
+   "#C3202F",
+   "#1E7A54"
+  ]
+ },
+ "forrasok": [
+  "https://www.fia.com/news/macau-grand-prix-circuit-focus",
+  "https://en.wikipedia.org/wiki/Guia_Circuit",
+  "https://motorsport.hyundai.com/wp-content/uploads/2023/11/2023-TCR-Macau-CHN-Track-map.pdf",
+  "https://macaudailytimes.com.mo/guia-circuit-upgrades-to-grade-2-what-changed.html",
+  "https://au.motorsport.com/f3/news/macau-track-changes-2019-race/4540107/",
+  "https://us.motorsport.com/f3/news/macau-changes-floersch-crash-corner/4596217/",
+  "https://51gt3.com/en/article/101139/street-sprint-challenge-deep-dive-into-the-guia-circuit-for-the-2025-macau-grand-prix",
+  "https://www.gcs.gov.mo/news/detail/en/N25IVTwKHP",
+  "https://racingcircuits.info/asia/macau/macau-guia.html"
+ ],
+ "bizonytalan": [
+  "A díszkapu, a mór stílusú erődkaszárnya és a kötélpálya pályához viszonyított helye térképen ellenőrizendő.",
+  "A kanyarszám forrásonként 22 vagy 24; a dombi kanyarok sorszáma és néhány íviránya (különösen a kórház melletti szakasz, az esszék, a Dona Maria, a szűk hajtű és a halászkanyar) fedélzeti felvétellel egyeztetendő, mielőtt a pályageometria elkészül.",
+  "A 2025–2026-os burkolati és korlátmódosításokról nem volt megerősített adat; a 2019-es biztonsági változások (nagyobb kifutó, új elemes gátak) ismertek.",
+  "A leghosszabb egyenes hossza becslés.",
+  "A lelátók évente ideiglenesen épülnek; színük és méretük változik.",
+  "A partszakasz feltöltése és a kikötői épületek látványa folyamatosan változik."
+ ],
+ "kanyarok": [
+  {"sz": 1, "nev": "Víztározó-kanyar", "jelleg": "enyhe jobbos törés, teljes gáz", "latvany": "jobbra a tározó vízfelülete, balra mobil lelátók"},
+  {"sz": 2, "nev": "Mandarin-kanyar", "jelleg": "nagyon gyors jobbos, emelés nélkül vagy épp csak érintve", "latvany": "közeli fal, széles sugárút, felüljáró árnyéka"},
+  {"sz": 3, "nev": "Lisboa-kanyar", "jelleg": "derékszögű jobbos, a fő előzési hely, fékezés 250 km/h felettről", "latvany": "aranyló kaszinótorony fala, piros-fehér kifutógátak, telt lelátó"},
+  {"sz": 4, "nev": "San Francisco-kanyar", "jelleg": "jobbos, emelkedőn, bukkanóval", "latvany": "gyarmati kori sárga és rózsaszín homlokzatok, fikuszok"},
+  {"sz": 5, "nev": "San Francisco-domb", "jelleg": "gyors, emelkedő balos törés, teljes gáz", "latvany": "kőtámfal jobbra, szűk utcányi ég"},
+  {"sz": 6, "nev": "Kórházkanyar", "jelleg": "gyors ív emelkedőn, vak kijárattal", "latvany": "magas fal, kórházi épületek a fák mögött"},
+  {"sz": 7, "nev": "Szülészeti kanyar", "jelleg": "lassú jobbos, fékezés bukkanó után", "latvany": "sárga-fekete csíkos gátak egyenesen szemben"},
+  {"sz": 8, "nev": "Magányos esszé 1", "jelleg": "balos, közepes sebesség", "latvany": "korlát mindkét oldalon karnyújtásnyira"},
+  {"sz": 9, "nev": "Magányos esszé 2", "jelleg": "jobbos, vak", "latvany": "lombalagút, léggyökerek az út fölött"},
+  {"sz": 10, "nev": "Magányos esszé 3", "jelleg": "balos, hullámos aszfalttal", "latvany": "öreg kőfal mohával"},
+  {"sz": 11, "nev": "Magányos esszé 4", "jelleg": "jobbos", "latvany": "lakóház erkélyei közvetlenül az út fölött"},
+  {"sz": 12, "nev": "Magányos esszé 5", "jelleg": "balos, gyorsuló", "latvany": "bírói kapu a korlátban, daru árnyéka"},
+  {"sz": 13, "nev": "Távoli domb", "jelleg": "jobbos bukkanón", "latvany": "résnyi kilátás a tengerre"},
+  {"sz": 14, "nev": "Rendőrségi kanyar", "jelleg": "szűk jobbos, nagyon keskeny, vak", "latvany": "támfal alsó sarka fekete gumicsíkokkal, itt torlódik fel a mezőny"},
+  {"sz": 15, "nev": "Mór domb", "jelleg": "balos-jobbos hullám, lejtőbe fordul", "latvany": "sárga-fehér, árkádos, keleties erődépület"},
+  {"sz": 16, "nev": "Dona Maria-kanyar", "jelleg": "gyors ív lejtőn, falközeli kijárattal", "latvany": "megnyíló kikötői panoráma, darukkal"},
+  {"sz": 17, "nev": "Dona Maria-lejtő", "jelleg": "enyhe törés fékezés közben, lejt", "latvany": "a szűk hajtű alul, sárga zászlóval"},
+  {"sz": 18, "nev": "Melco-hajtű", "jelleg": "kb. 180 fokos hajtű, legszűkebb pont 7 méterrel, teljes kormányelfordítás", "latvany": "libasorban araszoló autók, belső oszlop körül fordulva"},
+  {"sz": 19, "nev": "Kikötői lejtő", "jelleg": "gyorsuló enyhe ív", "latvany": "ipari épületek és erőmű kerítése"},
+  {"sz": 20, "nev": "Halászkanyar", "jelleg": "gyors ív a part mellett, nagyobb kifutóval", "latvany": "tenger felőli fény, nyitott horizont"},
+  {"sz": 21, "nev": "R-kanyar bejárata", "jelleg": "közepes sebességű jobbos, szűkülő", "latvany": "fehér-kék épületsarok, elemes gát"},
+  {"sz": 22, "nev": "R-kanyar kijárata", "jelleg": "jobbos, kulcskijárat a rajtegyenesre", "latvany": "előttünk a boxépület és a hosszú sugárút"}
+ ],
+ "latvanypillanatok": [
+  {"hol": "T3 az első körben", "mit": "Négy autó egymás mellett fékez az aranytorony lábánál."},
+  {"hol": "T7–T12", "mit": "Felső drónkép: szalagként tekeredő korlátpár a háztetők között."},
+  {"hol": "T14", "mit": "A saroknál centikre elhaladó autó, a támfalon gumicsík."},
+  {"hol": "T16", "mit": "A sikátorból hirtelen kinyíló tengeri panoráma lejtőn."},
+  {"hol": "T18", "mit": "Libasorban forduló teljes mezőny, magasból nézve gyöngysorként."},
+  {"hol": "T21–T22", "mit": "A fal mellett kisodródó autó, mögötte kikötő és naplemente."},
+  {"hol": "Rajtegyenes kékórában", "mit": "A tározó vizében megkettőzött lelátó- és kaszinófények."}
+ ],
+ "tetelek": [
+  {"azonosito": "H13-001", "kat": "Pálya és útfelület", "nev": "Hármas arcú közúti aszfalt", "reszlet": "A sugárúton szürke, széles, közúti festésekkel; a dombon sötétebb, foltozott; a hajtűnél fényesre csiszolt felület.", "hol": "teljes kör", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-002", "kat": "Pálya és útfelület", "nev": "Lehegesztett csatornafedelek", "reszlet": "Négyzetes és kerek öntöttvas fedelek ponthegesztéssel és friss bitumengallérral, portugál és kínai feliratok helyén semleges mintával.", "hol": "teljes kör", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-003", "kat": "Pálya és útfelület", "nev": "Kétnyelvű közúti útfelfestések", "reszlet": "Buszsáv, sávnyíl és írásjegyes lassítójelzés részben leköszörülve, amelyen a versenyvonal áthalad.", "hol": "T1–T3, T19–T22", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-004", "kat": "Pálya és útfelület", "nev": "Fehér zebra a versenyvonalon", "reszlet": "Érdesített festés, amelyen esőben megcsúszik az autó; szélén gumimorzsalék.", "hol": "T3 előtt és T4", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-005", "kat": "Pálya és útfelület", "nev": "Járdaszegély fekete-fehér csíkkal", "reszlet": "Városi szegélykő váltakozó fekete és fehér mezővel, a korlát elé kilógva; itt tör el a felni.", "hol": "dombi szakasz, belső ívek", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-006", "kat": "Pálya és útfelület", "nev": "Felüljáró árnyéksávja", "reszlet": "Betonfelüljáró keresztezi a végsebességes szakaszt, éles sötét csíkot vet az útra.", "hol": "T2 környéke", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-007", "kat": "Pálya és útfelület", "nev": "Megnövelt kifutó a jobbosnál", "reszlet": "Aszfaltzseb és kék-sárga terelőfestés, mögötte többrétegű elemes gát; 2019-ben növelték.", "hol": "T3 külső oldal", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-008", "kat": "Pályaszegély és berendezés", "nev": "Sárga-fekete csíkos korlát", "reszlet": "Három- vagy négysoros acélszalag ferde sárga-fekete mintával, amely a dombon szinte folyamatos falat ad.", "hol": "T4–T18", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-009", "kat": "Pályaszegély és berendezés", "nev": "Elemes ütközőgát", "reszlet": "Egymásba kapcsolt, élénk színű műanyag tömbök acélszalag mögöttük, foltokkal a korábbi ütközésekből.", "hol": "T3, T4 és az R-kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-010", "kat": "Pályaszegély és berendezés", "nev": "Korlát fölötti magas háló", "reszlet": "Városi oszlopok közé feszített fémháló, átlógó fikuszágakkal és beakadt levelekkel.", "hol": "T4–T17", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-011", "kat": "Pályaszegély és berendezés", "nev": "Daruval emelhető mentőnyílás", "reszlet": "Számozott korlátelem kapoccsal, mögötte utcai mobil daru, amely az autót a fal fölé emeli.", "hol": "T8–T14", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-012", "kat": "Pályaszegély és berendezés", "nev": "Állandó sárga zászló a hajtűnél", "reszlet": "Bírói emelvényen kitűzött sárga zászló és nagy előzési tilalom jelzés; a mezőny itt mindig sorban halad.", "hol": "T18", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-013", "kat": "Pályaszegély és berendezés", "nev": "Vízzel töltött terelőfalak", "reszlet": "Piros-fehér műanyag elemek a keresztutcák lezárásánál, csatlakozásuknál szivárgó vízfolttal.", "hol": "T1–T3, T20", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-014", "kat": "Box és műhely", "nev": "Állandó nagydíjépület", "reszlet": "Hosszú, többszintes, fehér betonépület garázssorral, tetőterasszal és versenyirányító szobákkal a víztározó mellett.", "hol": "rajt–cél, jobb oldal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-015", "kat": "Box és műhely", "nev": "Karcsú irányítótorony", "reszlet": "Fehér, felül kör alakú üveges szinttel, antennákkal; a rajtegyenes legmagasabb versenyépülete.", "hol": "rajt–cél, jobb oldal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-016", "kat": "Box és műhely", "nev": "Csapatpark a parkolóházban", "reszlet": "Alacsony belmagasságú betoncsarnok neonfényben, oszlopok között sorakozó autókkal és ládákkal.", "hol": "nagydíjépület mögött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-017", "kat": "Box és műhely", "nev": "Motorosok kis műhelysátrai", "reszlet": "Országúti motorok, gumimelegítők és szénabála helyett légpárnák, mellettük összetekert bőrruhák.", "hol": "csapatpark külső része", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-018", "kat": "Nézőtér és tömeg", "nev": "Tározó melletti ideiglenes lelátó", "reszlet": "Hosszú acélcsöves szerkezet kék és piros ülésekkel, háttal a víznek, ponyvával takart alvázzal.", "hol": "T22–T1", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-019", "kat": "Nézőtér és tömeg", "nev": "Lelátó a derékszögű kanyarnál", "reszlet": "Magas, meredek állványlelátó, ahonnan a végsebességről érkező fékezés szemből látszik.", "hol": "T3 külső oldal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-020", "kat": "Nézőtér és tömeg", "nev": "Erkélyről néző lakók", "reszlet": "Emeleti erkélyek, száradó ruhák, madárkalitkák és karosszékek közt könyöklő családok közvetlenül a pálya fölött.", "hol": "T4–T13", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-021", "kat": "Nézőtér és tömeg", "nev": "Fényképezők a korlát résénél", "reszlet": "Kis, számozott nyílásokban guggoló fotósok sisakkal, a kerekek magasságában.", "hol": "T3, T14, T18", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-022", "kat": "Karakter", "nev": "Papírlegyezős nézők", "reszlet": "Idősebb házaspárok legyezővel, napernyővel és hőtartó dobozzal, diákcsoportok sárga sapkában.", "hol": "lelátók", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-023", "kat": "Karakter", "nev": "Oroszlántáncosok a megnyitón", "reszlet": "Piros-arany kétszemélyes oroszlánjelmez, dobos és cintányéros kísérettel a rajtrácson.", "hol": "rajt–cél, megnyitó", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-024", "kat": "Karakter", "nev": "Hálót vontató szerelőbrigád", "reszlet": "Kék overallos munkások, akik egy éjszaka alatt visszabontják a korlátokat a reggeli forgalomhoz.", "hol": "T3, éjszakai változat", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-025", "kat": "Épület és építmény", "nev": "Lótusz alakú aranytorony", "reszlet": "Felfelé szétnyíló, sokszögletű aranyüveg szirmokkal borított, több mint 200 méteres szállodatorony, éjjel futófényekkel.", "hol": "T3 fölött, nyugat", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H13-026", "kat": "Épület és építmény", "nev": "Régi hengeres kaszinóhotel", "reszlet": "Sárga-fehér, méhkas mintájú, kerek épület a hetvenes évek díszítésével, neonkeretes bejárattal.", "hol": "T3 mellett", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-027", "kat": "Épület és építmény", "nev": "Tengerparti luxushotel barna tömbje", "reszlet": "Bronzüveges, lekerekített sarkú szálloda pálmás kerttel; a gyors kanyar régi névadójának helyén.", "hol": "T2, bal oldal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-028", "kat": "Épület és építmény", "nev": "Portugál kori árkádos házak", "reszlet": "Sárga, rózsaszín és pisztáciazöld vakolt épületek fehér párkánnyal, zsalugáterekkel és vaserkéllyel.", "hol": "T4–T5", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-029", "kat": "Épület és építmény", "nev": "Mór stílusú erődkaszárnya", "reszlet": "Alacsony, sárga-fehér árkádos épület csúcsíves nyílásokkal és kis tornyokkal, amelyet egykor keleti gyarmati őrség használt.", "hol": "T15, távolabb a domboldalon", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-030", "kat": "Épület és építmény", "nev": "Világítótorony az erődben", "reszlet": "Fehér, kerek, sárga peremű kis torony vörös lámpaházzal, mellette apró kápolna; esténként körben pásztázó fénnyel.", "hol": "a pálya belső dombtetője", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H13-031", "kat": "Épület és építmény", "nev": "Kórház és zárdafal", "reszlet": "Magas, mohás kőfal, fölötte fehér, sokablakos kórházépület keresztekkel jelölt oldalkapuval.", "hol": "T5–T7", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-032", "kat": "Épület és építmény", "nev": "Szűk lakótömbök rácserkélyekkel", "reszlet": "Húszemeletes, foltos vakolatú tornyok rozsdás ablakrácsokkal, klímadobozokkal és csöpögő csövekkel.", "hol": "T8–T14, külső oldal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-033", "kat": "Épület és építmény", "nev": "Erőmű és ipari udvar", "reszlet": "Szürke gépházak, kémény, kerítés és transzformátorok a hajtű közelében; innen ered a hajtű neve.", "hol": "T18–T19", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-034", "kat": "Épület és építmény", "nev": "Kompkikötő hullámtetője", "reszlet": "Hosszú, fehér, ívelt tetős terminál jelzőfényekkel, helikopterleszállóval a tetőn.", "hol": "T20–T22, tenger felől", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H13-035", "kat": "Épület és építmény", "nev": "Kilátótorony a szorosnál", "reszlet": "Kb. 338 méteres, karcsú betontorony gömbszerű kilátóval és hosszú csúccsal.", "hol": "délnyugat, T1–T3 felől", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H13-036", "kat": "Épület és építmény", "nev": "Geometrikus keleti díszkapu", "reszlet": "Nagy, vörös-szürke, geometrikus kőkapu a körforgalomban, parkosított szigeten.", "hol": "sugárút melletti körforgalom, T2–T3 térsége", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-037", "kat": "Épület és építmény", "nev": "Buddhista kis útszéli szentély", "reszlet": "Vörös fülke füstölőkkel, narancsokkal és aranybetűk nélküli táblával a kőfal tövében.", "hol": "T9 belső oldal", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-038", "kat": "Látványosság", "nev": "Hosszú tengeri híd hullámvonala", "reszlet": "Alacsony, két púpban megemelkedő híd piros jelzőfényekkel a szomszéd sziget felé.", "hol": "T1–T2 bal oldalán, a víz fölött", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H13-039", "kat": "Látványosság", "nev": "Kötélpályás kis kabinok a dombon", "reszlet": "Egyszerű színes kabinok rövid pályán az erődpark fái fölött.", "hol": "a pálya belső dombja, észak", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H13-040", "kat": "Terep és víz", "nev": "Víztározó szökőkúttal", "reszlet": "Négyszögletes, kővel szegélyezett tó sétánnyal és padokkal; a parti torony és lelátók visszatükröződnek benne.", "hol": "T22–T1, jobb oldal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-041", "kat": "Terep és víz", "nev": "Sárgásbarna torkolati tenger", "reszlet": "Lapos, iszapos víz bójákkal, halászhajókkal és gyorskomp fehér sodrával.", "hol": "T19–T2, bal oldal", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H13-042", "kat": "Terep és víz", "nev": "Zöld erődhegy", "reszlet": "Meredek, sűrűn fás domb ösvényekkel és támfalakkal, amelyet a pálya körbevesz.", "hol": "a pálya belseje", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H13-043", "kat": "Növényzet", "nev": "Fikusz léggyökerekkel", "reszlet": "Az útra kihajló hatalmas fa, szakállas gyökerekkel és a kőfalba nőtt törzzsel; leveleit az autók felkavarják.", "hol": "T4–T13", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-044", "kat": "Növényzet", "nev": "Királypálmasor", "reszlet": "Egyenes, szürke törzsek egyforma távolságban a sugárút középső szigetén, hálóval rögzített koronával.", "hol": "T22–T3", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-045", "kat": "Növényzet", "nev": "Murvafürtös erkélyek", "reszlet": "Bíborszínű virágfüggöny rozsdás rácsokon, lehullott szirmokkal a járdaszegélyen.", "hol": "T5–T12", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-046", "kat": "Autó", "nev": "Együléses juniorautók sora", "reszlet": "Egyforma, kis szárnyas, nyitott kerekű versenyautók, a rajtnál a boxfal előtt összetolva, élénk egyszínű festéssel.", "hol": "rajt–cél és T3", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-047", "kat": "Autó", "nev": "Összetorlódott túraautók", "reszlet": "Keresztben álló első autó mögött egymásnak nyomott lökhárítók, gőzölgő hűtők az utcán.", "hol": "T14 és T18", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-048", "kat": "Autó", "nev": "Országúti versenymotor a fal mellett", "reszlet": "Teljes idomos motor, a fal tetejével egy vonalba kerülő sisakkal, kopott térdkoptatóval.", "hol": "T2 és T21", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-049", "kat": "Forgalom és egyéb jármű", "nev": "Zöld-krém városi busz", "reszlet": "Kis termetű, sűrű járatú busz, versenyhéten ideiglenes megállóval és kígyózó sorral.", "hol": "lezáráson kívüli utcák", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-050", "kat": "Forgalom és egyéb jármű", "nev": "Fekete-krém tetejű taxik", "reszlet": "Fekete karosszériás, világos tetejű szedánok sorban a szálloda előtt.", "hol": "T3 mögötti utca", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-051", "kat": "Forgalom és egyéb jármű", "nev": "Gyorskomp a kikötőben", "reszlet": "Piros-fehér katamarán, amely fehér tajtékkal közelít a hullámtörő mögött.", "hol": "T20–T21, tenger", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H13-052", "kat": "Kis tárgy", "nev": "Tojáskrémes sütemény papírdobozban", "reszlet": "Barnára sült tetejű kis tésztakosarak, zsírfoltos dobozban a lelátó ülésén.", "hol": "T1 és T3 lelátók", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-053", "kat": "Kis tárgy", "nev": "Kék-fehér csempés utcatábla", "reszlet": "Kézzel festett csempetábla portugál és kínai kettős felirathellyel, a sarokház falán, védőfóliával.", "hol": "T4–T14", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-054", "kat": "Kis tárgy", "nev": "Fekete-fehér hullámos mozaikkő", "reszlet": "Apró mészkő- és bazaltkockákból kirakott járda, helyenként kiemelt kővel.", "hol": "T3–T5 járda", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-055", "kat": "Fény", "nev": "Aranyneon-vízesés", "reszlet": "Lefelé futó sárga és vörös fénysorok a kaszinóhomlokzaton, amelyek az autókasznikon is végigfolynak.", "hol": "T3", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H13-056", "kat": "Fény", "nev": "Zöldes utcai lámpák a dombon", "reszlet": "Ritkás, hideg fényű lámpák lombok között, a gyors autók oldalán gyorsan pergő foltokkal.", "hol": "T5–T17", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H13-057", "kat": "Égbolt és időjárás", "nev": "Párás novemberi napkorong", "reszlet": "Halvány, narancsos nap a torkolat fölötti fakó égen, élesen kirajzolódó tornyokkal.", "hol": "nyugat, délután", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "H13-058", "kat": "Effekt", "nev": "Falról visszaverődő kipufogóláng", "reszlet": "Visszaváltáskor kékes-narancs lobbanás, amely megvilágítja a sárga-fekete korlátot.", "hol": "T3 és T7", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H13-059", "kat": "Effekt", "nev": "Levélörvény a szűk utcában", "reszlet": "Száraz fikuszlevelek és papírszalagok emelkednek fel két autó hosszában.", "hol": "T8–T13", "sav": "közeli", "allapot": "nincs"}
+ ]
+}

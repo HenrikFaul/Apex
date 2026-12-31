@@ -1,0 +1,211 @@
+{
+ "id": "L07",
+ "csoport": "sajat",
+ "nev_valodi": null,
+ "nev_munka": "Sarkifény-fjord pálya",
+ "orszag": "kitalált északi ország, a sarkkörön túl",
+ "hely": "Jégöböl: keskeny fjord, a végében tengerig leérő gleccserrel és egy 400 lelkes halászkikötővel",
+ "adatok": {
+  "hossz_m": 6174,
+  "kanyarok": 17,
+  "irany": "óramutató szerint",
+  "szintkulonbseg_m": 78,
+  "szelesseg_m": [
+   12,
+   15
+  ],
+  "tipus": "vegyes",
+  "felulet": "fagyálló, durva szemcsés aszfalt fűtött ideális ívvel; a jégalagútban barázdált beton, a kikötőben kátrányos fahatású, valójában beton hídpálya",
+  "leghosszabb_egyenes_m": 1017
+ },
+ "karakter": "A kikötő cölöpjein kezdődik, a nyugati fjordparton lendületes kanyarfüzérrel kapaszkodik a gleccserig, átfúrja a jeget, majd a keleti sziklafal gerincén végighullámzik a világítótoronyig. A nehézsége a ritmus: hat gyors, összefüggő ív után hirtelen hajtű jön a szélfútta fokon. Összetéveszthetetlen a kék jégalagút és az, hogy a célegyenes fölött, a víz tükrében is táncol a sarki fény.",
+ "kornyezet": {
+  "taj": "meredek falú gleccservölgy, sötét fjordvíz, havas csúcsok, kék repedésekkel szabdalt gleccsernyelv, tengerből kiálló sziklatűk",
+  "eghajlat": "sarkvidéki óceáni; télen −12 és −2 °C, éles szél, hirtelen hózápor, a kikötőben sós pára",
+  "novenyzet": [
+   "törpenyír (Betula nana)",
+   "pehelynyír (Betula pubescens) csupasz ágakkal",
+   "fekete varjúbogyó",
+   "szürke rénzuzmó",
+   "sárga falizuzmó a sziklákon",
+   "havas sásfélék",
+   "barnamoszat az árapálysávban"
+  ],
+  "talaj": "sötétszürke gneisz és gránit, fagyott tőzeg, fújt hó, morénakavics",
+  "hatter": [
+   "észak: a gleccsernyelv és a jégmező fehér pereme",
+   "kelet: függőleges sziklafal befagyott vízesésekkel",
+   "dél: a fjord torkolata, sziklatűk, nyílt tenger",
+   "nyugat: piros házas falu, mögötte háromszögletű csúcs"
+  ],
+  "napszak_alap": "kora esti sarki éjszaka: mélykék égbolt, zöld sarki fény, narancs kikötői lámpák",
+  "valtozatok": [
+   "Aranyló délidő: a nap a láthatáron gurul, rózsaszín hó és hosszú árnyékok",
+   "Hófúvás: 60 méteres látótáv, hókotró utáni nedves nyom az íven",
+   "Nyári éjféli nap: zöld lejtők, zuhogó vízesések, köd a vízen",
+   "Viharos olvadás: tükörsima nedves út, leszakadó gleccserdarabok"
+  ]
+ },
+ "szinek": {
+  "rabokovek": [
+   "#D22B2B",
+   "#F4F7F8",
+   "#12344A"
+  ],
+  "kifutok": [
+   "#DDE7EC",
+   "#3E4A52",
+   "#2E7F92"
+  ],
+  "falak": [
+   "#EEF3F5",
+   "#1E3E50",
+   "#D9482B"
+  ],
+  "szekek": [
+   "#C8312B",
+   "#F1F4F4",
+   "#1D5C74"
+  ],
+  "hangsuly": [
+   "#3BFFB0",
+   "#8C5BFF",
+   "#FFB45A"
+  ]
+ },
+ "elozesi_helyek": [
+  "1. kanyar (több mint 1000 m-es egyenes után)",
+  "7. kanyar, a jégalagút kijárata",
+  "12. kanyar, késői fékezés a torony körül",
+  "15. kanyar, a Fjordhíd vége"
+ ],
+ "alairas_kanyar": "Világítótorony-hajtű: 139 fokos lejtős fordulat a fok hegyén, a piros torony körül",
+ "elo_elemek": [
+  "a sarki fény erőssége a verseny állásával együtt nő, az utolsó körben a legfényesebb",
+  "a fjord vízszintje apállyal csökken, előbukkan a hajóroncs",
+  "a hókotró nyoma körről körre szélesebb, tisztább ívet hagy",
+  "halászhajók befutnak a kikötőbe",
+  "a gleccser váratlanul borjadzik"
+ ],
+ "modulok": [
+  "cölöpház-készlet: 5 háztest, 4 tetőtípus, 6 homlokzatszín, lépcsők és stégelemek",
+  "jégkészlet: 8 falelem és 3 boltív egyetlen áttetsző jéganyaggal, ebből lesz az alagút, a gleccser és a vízesés",
+  "sziklakészlet: 10 gneisztömb hó- és zuzmóréteggel, a hómennyiség egyetlen csúszka",
+  "hídkészlet: a közös kábelhídelemek fehér anyaggal",
+  "a sarki fény paraméteres égbolthatás: szín, magasság, sebesség, fényerő adatfájlból"
+ ],
+ "forrasok": [],
+ "bizonytalan": [
+  "A fűtött ideális ív játékmenetbeli elem: a tapadáskülönbséget állíthatóan kell megoldani.",
+  "Saját terv: a kanyarsebességek 1,5 g oldalgyorsulásból számolt becslések, játékbeli próbával kell hangolni.",
+  "A nyomvonal síkban és magasságban ellenőrzött, a dőlésszögek és a kifutók szélessége még csak javaslat."
+ ],
+ "kanyarok": [
+  {"sz": 1, "nev": "Tőkehal-sarok", "jelleg": "jobbos kanyar, 74 fok, 28 m sugár, 2,1%-os emelkedő, GT-autóval kb. 75 km/h; főfékezés deszkahatású stégről szilárd partra, a legjobb előzési hely", "latvany": "piros halszárító csűr és havas csúcs a tengelyben", "kor_hanyada": 0.119},
+  {"sz": 2, "nev": "Csónakház-ív", "jelleg": "balos kanyar, 99 fok, 72 m sugár, 4,8%-os emelkedő, GT-autóval kb. 115 km/h; emelkedő, lendületes balos, enyhén befelé dől", "latvany": "sorban álló piros csónakházak nyitott kapukkal, meleg fénnyel", "kor_hanyada": 0.156},
+  {"sz": 3, "nev": "Nyíres jobbos", "jelleg": "jobbos kanyar, 89 fok, 102 m sugár, 6,5%-os emelkedő, GT-autóval kb. 140 km/h; hosszú, emelkedő ív, középen gázra kell állni", "latvany": "deres nyírfák között alulról világító lámpák", "kor_hanyada": 0.19},
+  {"sz": 4, "nev": "Fjordbalkon", "jelleg": "balos kanyar, 84 fok, 119 m sugár, 5,8%-os emelkedő, GT-autóval kb. 150 km/h; gyors balos, a belső falhoz tapadva", "latvany": "jobbra a fekete fjordvíz, rajta a sarki fény tükörképe", "kor_hanyada": 0.234},
+  {"sz": 5, "nev": "Morénakapu", "jelleg": "jobbos kanyar, 82 fok, 117 m sugár, 4,2%-os emelkedő, GT-autóval kb. 150 km/h; emelkedő jobbos, késői csúcsponttal", "latvany": "két óriási vándorkő, közöttük kéken derengő jégfal", "kor_hanyada": 0.273},
+  {"sz": 6, "nev": "Jégtorok", "jelleg": "jobbos kanyar, 41 fok, 214 m sugár, sík, GT-autóval kb. 200 km/h; csaknem padlógázas jobbos, amely a jégalagútba visz", "latvany": "a gleccser szája: 14 méter magas, belülről kéken izzó boltív", "kor_hanyada": 0.319},
+  {"sz": 7, "nev": "Jégkijárat", "jelleg": "jobbos kanyar, 90 fok, 42 m sugár, 1,3%-os emelkedő, GT-autóval kb. 90 km/h; vakító kilépés után azonnal fékezni kell, harmadik előzési hely", "latvany": "az alagút sötétkékje után kirobban a zöld égbolt", "kor_hanyada": 0.385},
+  {"sz": 8, "nev": "Gerinc-balos", "jelleg": "balos kanyar, 74 fok, 156 m sugár, 4,5%-os emelkedő, GT-autóval kb. 170 km/h; széles, emelkedő balos, sok sebességet enged", "latvany": "befagyott vízesés függönye a sziklafalon", "kor_hanyada": 0.434},
+  {"sz": 9, "nev": "Fényfordító", "jelleg": "jobbos kanyar, 100 fok, 113 m sugár, 1,3%-os emelkedő, GT-autóval kb. 145 km/h; a pálya legmagasabb pontja, 5 fokos döntés, mindkét irányban vak", "latvany": "csak ég: a sarki fény teljes szalagja a tető fölött", "kor_hanyada": 0.479},
+  {"sz": 10, "nev": "Rénszarvas-balos", "jelleg": "balos kanyar, 91 fok, 133 m sugár, 4,1%-os lejtő, GT-autóval kb. 160 km/h; lejtőre bukó, hosszú balos, könnyű túl korán lefordulni", "latvany": "hófoltos fennsík, a kerítésen túl rénszarvascsorda", "kor_hanyada": 0.524},
+  {"sz": 11, "nev": "Szélnyereg", "jelleg": "jobbos kanyar, 44 fok, 239 m sugár, 5,4%-os lejtő, GT-autóval kb. 215 km/h; gyors, lejtős jobbos erős oldalszélben", "latvany": "szélzsák vízszintesen, alatta 50 méteres mélység", "kor_hanyada": 0.574},
+  {"sz": 12, "nev": "Világítótorony-hajtű", "jelleg": "jobbos hajtű, 139 fok, 18 m sugár, 3,7%-os lejtő, GT-autóval kb. 60 km/h; a pálya jelképe: lejtős fékezés a fok hegyén, majdnem teljes megfordulás", "latvany": "a kanyar közepén áll a piros torony, fénynyalábja végigsöpör az úton", "kor_hanyada": 0.64},
+  {"sz": 13, "nev": "Bálnás balos", "jelleg": "balos hajtű, 119 fok, 30 m sugár, 3,1%-os lejtő, GT-autóval kb. 75 km/h; lassú, lejtős hajtű, fontos a jó kijárat", "latvany": "kiugró kőterasz, a mélyben kifújó bálnák", "kor_hanyada": 0.704},
+  {"sz": 14, "nev": "Hídra-jobbos", "jelleg": "jobbos kanyar, 70 fok, 55 m sugár, 2,9%-os lejtő, GT-autóval kb. 100 km/h; gyorsuló jobbos a fjordhídra", "latvany": "a híd fehér pilonjai és mögöttük a falu fényei", "kor_hanyada": 0.754},
+  {"sz": 15, "nev": "Kikötőfék", "jelleg": "balos kanyar, 88 fok, 28 m sugár, 1,8%-os lejtő, GT-autóval kb. 75 km/h; a híd végén kemény fékezés, második előzési hely", "latvany": "a kikötői daru piros gémje és a stégek lámpasora", "kor_hanyada": 0.861},
+  {"sz": 16, "nev": "Rakpart-ív", "jelleg": "jobbos kanyar, 92 fok, 88 m sugár, 1,0%-os lejtő, GT-autóval kb. 130 km/h; nagy sugarú jobbos a cölöpökön, dobogó illesztésekkel", "latvany": "bal oldalt közvetlenül mellettünk ringó halászhajók", "kor_hanyada": 0.903},
+  {"sz": 17, "nev": "Jégtörő-sarok", "jelleg": "jobbos kanyar, 94 fok, 24 m sugár, sík, GT-autóval kb. 70 km/h; szűk jobbos, a rajtegyenes sebességét dönti el", "latvany": "a kikötött jégtörő magas piros orra tornyosul a külső íven", "kor_hanyada": 0.946}
+ ],
+ "latvanypillanatok": [
+  {"hol": "4. kanyar kijárata", "mit": "Jobbra lent a fjord: a sarki fény az égen és a vízen egyszerre hullámzik."},
+  {"hol": "Jégalagút közepe", "mit": "A fényhullám a kocsi előtt szalad, a falban feltűnik a bezárt vitorlás árnyéka."},
+  {"hol": "7. kanyar", "mit": "Kilépés a kék jégből a zöld ég alá; a tömeg fejlámpái csillagmezőként ragyognak."},
+  {"hol": "9. kanyar, a tető", "mit": "Az autó a dombtetőn egy pillanatra a teljes sarki fény elé kerül."},
+  {"hol": "12. kanyar", "mit": "Drónkép: a mezőny a világítótorony körül fordul, a fénynyaláb átsöpör rajta."},
+  {"hol": "Fjordhíd", "mit": "A hídról balra a sziklatűk, jobbra a gleccser; ha szerencsénk van, éppen leszakad egy darab."},
+  {"hol": "16. kanyar kijárata", "mit": "Hajók fényei a kerekek magasságában, a jégtörő piros orra fölött villódzó éggel."},
+  {"hol": "Rajt", "mit": "A cölöpök alól felvett kép: a mezőny átdübörög a deszkák fölött, jégcsapok hullanak."}
+ ],
+ "tetelek": [
+  {"azonosito": "L07-001", "kat": "Pálya és útfelület", "nev": "Fűtött ideális ív", "reszlet": "Két méter széles, sötét, nedvesen csillogó sáv a deres út közepén; a szélein finom párafüggöny száll fel.", "hol": "teljes kör, a jégalagút kivételével", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-002", "kat": "Pálya és útfelület", "nev": "Cölöpös hídpálya", "reszlet": "12 méterenként acél tágulási hézag, a deszkázatot utánzó bordázott beton sötétbarna, jeges szélekkel.", "hol": "célegyenes és Rakpart", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-003", "kat": "Pálya és útfelület", "nev": "Barázdált alagútbeton", "reszlet": "Világosszürke, hosszában vágott felület, a barázdákban olvadékvíz csillog.", "hol": "Jégalagút", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-004", "kat": "Pálya és útfelület", "nev": "Hókotrók hagyta fényes nyom", "reszlet": "Halvány, ívelt karcok és elszórt sókristályok, a széleken 20 cm-es tömör hóperem.", "hol": "9–11. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-005", "kat": "Pálya és útfelület", "nev": "Fagyrepedések javítása", "reszlet": "Fekete, fényes bitumencsíkok szabálytalan hálóban, amelyek nedvesen erősen tükröznek.", "hol": "3–5. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-006", "kat": "Pályaszegély és berendezés", "nev": "Piros-fehér-mélykék rázókő", "reszlet": "Alacsony, lekerekített elemek beépített ledcsíkkal, amelyet dér tesz szórttá.", "hol": "minden kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-007", "kat": "Pályaszegély és berendezés", "nev": "Hófalas kifutó", "reszlet": "Másfél méteres, gépi maróval egyenesre vágott hófal gumiréteg előtt; ütközéskor tömbökre törik.", "hol": "2., 5. és 10. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-008", "kat": "Pályaszegély és berendezés", "nev": "Morénakavicsos ágy", "reszlet": "Szürke, ököltől borsószemig vegyes kavics, a mélyedésekben zöldeskék jéglencsékkel.", "hol": "5. kanyar külső oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-009", "kat": "Pályaszegély és berendezés", "nev": "Áttetsző szélfogó fal", "reszlet": "Három méteres, íves polikarbonát lap acélbordákkal, a felső szélén jégcsapsorral.", "hol": "11. kanyar külső oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-010", "kat": "Pályaszegély és berendezés", "nev": "Hajókötél-korlát", "reszlet": "Karvastag fehér kötél piros bójákkal a betonfal tetején, széltől leng.", "hol": "Rakpart és célegyenes", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-011", "kat": "Pályaszegély és berendezés", "nev": "Kikötőbak-sor", "reszlet": "Fekete öntöttvas bakok, tetejükön hósapka, köztük a gumifal piros takaróponyvája.", "hol": "16. kanyar külső íve", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-012", "kat": "Pályaszegély és berendezés", "nev": "Fényoszlopos nyomjelzők", "reszlet": "Másfél méteres narancs rudak fényvisszaverő gyűrűkkel, hófúvásban kigyulladó csúccsal.", "hol": "teljes külső szegély, 25 méterenként", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-013", "kat": "Pályaszegély és berendezés", "nev": "Kőlavina-védőtető", "reszlet": "Rézsútos betontető oszlopokon, nyitott fjord felőli oldalán ritmikusan villanó kilátással.", "hol": "vízesés alatti egyenes", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-014", "kat": "Box és műhely", "nev": "Halászraktár-boxsor", "reszlet": "Tizenkét összeépített, piros deszkahomlokzatú oromzatos ház, fehér ablakkeretekkel; mindegyik két modern boxot rejt.", "hol": "célegyenes jobb oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-015", "kat": "Box és műhely", "nev": "Úszó csapatközpontok", "reszlet": "Hat fehér, háromszintes bárka panorámaablakkal, meleg fénnyel, pallóval a rakparthoz kötve.", "hol": "a boxsor mögött a vízen", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-016", "kat": "Box és műhely", "nev": "Gumimelegítő faház", "reszlet": "Nyitott oldalú, gőzölgő kis épület piros hősugárzókkal és takarókba csavart kerektornyokkal.", "hol": "boxutca közepe", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-017", "kat": "Épület és építmény", "nev": "Zsilipház versenyirányító", "reszlet": "Kocka alakú, fekete fa és üveg épület 18 m magas cölöpökön, tetején forgó radarral.", "hol": "célegyenes eleje, jobb oldal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-018", "kat": "Épület és építmény", "nev": "Világítótorony", "reszlet": "34 m magas, piros, fehér gyűrűs öntöttvas torony, kőalapon; forgó, jól látható fénynyalábbal.", "hol": "12. kanyar belső íve", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-019", "kat": "Épület és építmény", "nev": "Fjordhíd", "reszlet": "Fehér, kecses kábelhíd két tűszerű pilonnal, 28 pár kábellel, alul zölden derengő tartóval.", "hol": "14–15. kanyar között", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-020", "kat": "Épület és építmény", "nev": "Fából ácsolt templom", "reszlet": "Többszörös tetejű, kátrányfekete faszerkezet sárkányfejes orommal, körülötte havas temető.", "hol": "a falu fölött, a 2. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-021", "kat": "Épület és építmény", "nev": "Halszárító állványok", "reszlet": "Hosszú, háromszög keresztmetszetű farács több ezer fejjel lefelé lógó tőkehallal.", "hol": "1. kanyar után, jobb oldal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-022", "kat": "Épület és építmény", "nev": "Piros csónakházak", "reszlet": "Tizennégy ház füves tetővel, zöld kapuval, a vízbe futó fasínekkel.", "hol": "2. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-023", "kat": "Épület és építmény", "nev": "Cölöpös halászfalu", "reszlet": "Negyvenhat piros, okker és fehér faház eltérő magasságban, sárga ablakokkal, jeges lépcsőkkel.", "hol": "a kikötő körül", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-024", "kat": "Épület és építmény", "nev": "Jégkutató állomás", "reszlet": "Narancs, lábakon álló hatszögletű modulok antennákkal és hófúvás elleni terelőszárnyakkal.", "hol": "7. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-025", "kat": "Épület és építmény", "nev": "Kikötői portáldaru", "reszlet": "28 m magas, piros-fehér daru, kampóján lassan forgó halkonténerrel.", "hol": "15. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-026", "kat": "Épület és építmény", "nev": "Kötélpálya a csúcsra", "reszlet": "Két piros kabin ellentétes irányban, vékony kábelen, a hegyállomáson fényfüzérrel.", "hol": "8. kanyartól a keleti csúcsra", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "L07-027", "kat": "Látványosság", "nev": "Gleccsernyelv", "reszlet": "A tengerig futó, 45 m magas repedezett jégfal, türkiz résekkel; időnként háztömbnyi darab szakad le.", "hol": "5–6. kanyar között", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-028", "kat": "Látványosság", "nev": "Jégalagút", "reszlet": "310 m-es, természetes hullámfalú kék boltív befagyott buborékokkal, benne fénysávokkal és jégcsapokkal.", "hol": "6–7. kanyar között", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-029", "kat": "Látványosság", "nev": "Jégbe zárt hajó", "reszlet": "Régi vitorlás árnyéka a jégfal mögött, hátulról halvány borostyánfénnyel kirajzolva.", "hol": "a jégalagút közepe, bal fal", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-030", "kat": "Látványosság", "nev": "Befagyott vízesés", "reszlet": "70 m magas, orgonasípszerű jégoszlopok, kék és fehér rétegekkel, két jégmászó lámpájával.", "hol": "8. kanyar bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-031", "kat": "Látványosság", "nev": "Sziklatűk", "reszlet": "Öt, 30–65 m magas fekete kőoszlop a tengerben, havas csúccsal és habzó tövű hullámokkal.", "hol": "12. kanyartól délre", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "L07-032", "kat": "Látványosság", "nev": "Régi hajóroncs", "reszlet": "Félig elsüllyedt, rozsdás acélhajótest, bordái között apály idején átlátni.", "hol": "a Fjordhíd alatti part", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-033", "kat": "Látványosság", "nev": "Jégszobrok sora", "reszlet": "Nyolc, 4 m magas szobor: medve, bálna, versenyautó és hajó; színváltó fénnyel alulról világítva.", "hol": "célegyenes bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-034", "kat": "Látványosság", "nev": "Lávakő gőzfürdő", "reszlet": "Kör alakú, meleg vizű medence gőzzel, benne integető fürdőzőkkel, mellette szaunakunyhó.", "hol": "16. kanyar belső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-035", "kat": "Nézőtér és tömeg", "nev": "Hajóorr-főlelátó", "reszlet": "5400 hely három óriási, fordított hajótestre emlékeztető fa héjtető alatt, fűtött piros ülésekkel.", "hol": "célegyenes jobb oldala, a boxok fölött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-036", "kat": "Nézőtér és tömeg", "nev": "Jégamfiteátrum", "reszlet": "Hóból faragott padsorok rénszarvasbőrrel, 1500 néző fejlámpával.", "hol": "7. kanyar külső íve", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-037", "kat": "Nézőtér és tömeg", "nev": "Kikötött nézőhajó", "reszlet": "Fehér, 90 m-es expedíciós hajó négy telt fedélzettel, lengő lampionokkal és kürttel.", "hol": "Rakpart bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-038", "kat": "Nézőtér és tömeg", "nev": "Tűzhordós szurkolók", "reszlet": "Csoportok lángoló hordók körül, vastag kabátban, gőzölgő poharakkal, zászlót lengetve.", "hol": "2–4. kanyar szikláin", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-039", "kat": "Nézőtér és tömeg", "nev": "Sátras fennsík", "reszlet": "Hatvan narancs és kék belülről világító sátor, elhúzott hófogó falakkal.", "hol": "10. kanyar belső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-040", "kat": "Karakter", "nev": "Prémes sapkás pályabírók", "reszlet": "Vastag narancs ruha, világító kesztyű, szíjjal rögzített zászlónyél, leheletpára.", "hol": "minden őrhely", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-041", "kat": "Karakter", "nev": "Halászok sárga viharkabátban", "reszlet": "Négy alak, akik a stégen ládákat adogatnak; a futam fordulóinál megállnak nézni.", "hol": "Rakpart", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-042", "kat": "Karakter", "nev": "Jégmászó mentőcsapat", "reszlet": "Kötélen lógó, piros ruhás pár jégcsákánnyal, fejlámpájuk a jeget kékre festi.", "hol": "8. kanyar fala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-043", "kat": "Karakter", "nev": "Sítalpas fotós", "reszlet": "Fehér álcaruhás alak hosszú objektívvel, vállán deres kamerahuzattal.", "hol": "9. kanyar külső oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-044", "kat": "Forgalom és egyéb jármű", "nev": "Piros jégtörő", "reszlet": "112 m-es hajó, zúzott jégcsatornában áll, orrán fényszórók és jégkéreg; rajtkor hatalmasat kürtöl.", "hol": "17. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-045", "kat": "Forgalom és egyéb jármű", "nev": "Hazatérő halászhajók", "reszlet": "Három kis kutter sirályfelhővel, a verseny végére fokozatosan beérnek a stéghez.", "hol": "fjord közepe", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "L07-046", "kat": "Forgalom és egyéb jármű", "nev": "Motoros szánok", "reszlet": "Két gép húzódzkodik a pályával párhuzamos lejtőn, mögöttük hópor és piros lámpa.", "hol": "8–9. kanyar között", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-047", "kat": "Forgalom és egyéb jármű", "nev": "Hómaró gép", "reszlet": "Sárga, forgócsigás gép magasra ívelő hósugárral, villogóval; lezárt mellékúton dolgozik.", "hol": "10. kanyar mögötti fennsík", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-048", "kat": "Forgalom és egyéb jármű", "nev": "Kutyaszán", "reszlet": "Nyolc husky, fénylő nyakörvvel és botladozó kölyökkel a sor végén, a fennsíkon versenyt fut.", "hol": "10–11. kanyar között", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-049", "kat": "Autó", "nev": "Deres karosszéria", "reszlet": "A rajtrácson finom kristályréteg az oldaldobozon, amely a fékek közelében elsőként olvad le.", "hol": "célegyenes", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-050", "kat": "Autó", "nev": "Vörösen izzó féktárcsa hóporban", "reszlet": "A felkavart hó a féktárcsa körül azonnal gőzgyűrűvé válik.", "hol": "1., 12. és 15. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-051", "kat": "Növényzet", "nev": "Deres nyírliget", "reszlet": "Száztíz karcsú, fehér törzsű, csupasz fa, ágain zúzmara, tövükben alulról világító hideg fény.", "hol": "2–4. kanyar belső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-052", "kat": "Növényzet", "nev": "Zuzmós sziklalapok", "reszlet": "Sárga, narancs és szürke foltok a hóból kiálló gneiszen, közelről látható textúrával.", "hol": "11–13. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-053", "kat": "Növényzet", "nev": "Törpenyíres fennsík", "reszlet": "Térdig érő, bordó ágú bozót hóbuckákkal és állatnyomokkal.", "hol": "9–11. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-054", "kat": "Növényzet", "nev": "Moszatos árapálysáv", "reszlet": "Barna, fénylő moszatfüggöny a cölöpökön és sziklákon, apály idején 3 m magasan látszik.", "hol": "kikötő és hídfő", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-055", "kat": "Terep és víz", "nev": "Tükrös fjordvíz", "reszlet": "Csaknem mozdulatlan fekete víz, amely a sarki fényt és a pályafényeket hosszú csíkokban adja vissza.", "hol": "4. kanyar és a híd kilátása", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "L07-056", "kat": "Terep és víz", "nev": "Úszó jégtáblák", "reszlet": "Fehér, kerek szélű táblák, egymáshoz koccanva lassan forognak; némelyiken fóka fekszik.", "hol": "a gleccser előtti öböl", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-057", "kat": "Terep és víz", "nev": "Háromszögletű csúcs", "reszlet": "960 m magas, meredek, hóval csíkozott gránithegy, tetején széltől elnyúló hózászlóval.", "hol": "nyugati láthatár", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "L07-058", "kat": "Terep és víz", "nev": "Lebegő jégmező pereme", "reszlet": "Vízszintes fehér vonal a sziklafalak között, amely holdfényben kéken világít.", "hol": "északi láthatár", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "L07-059", "kat": "Terep és víz", "nev": "Morénagát", "reszlet": "Szürke törmelékhalmok, házméretű vándorkövekkel és befagyott tavacskával.", "hol": "5. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-060", "kat": "Égbolt és időjárás", "nev": "Zöld-lila sarki fény", "reszlet": "Három rétegű, redőzött függöny; a futam végére lassan erősödik, alul rózsaszín szegéllyel.", "hol": "teljes égbolt, fő tengelye a célegyenes", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "L07-061", "kat": "Égbolt és időjárás", "nev": "Csillagos ég és tejút", "reszlet": "Sűrű csillagmező a fényfüggöny résein, a horizont közelében párába veszve.", "hol": "északi ég", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "L07-062", "kat": "Égbolt és időjárás", "nev": "Vándorló hófelhő", "reszlet": "Sötét fal a fjord torkolatából, két-három körig hozza a szállingózó havat, majd továbbvonul.", "hol": "déli ég", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "L07-063", "kat": "Égbolt és időjárás", "nev": "Holdgyűrű", "reszlet": "Halvány, kerek fényudvar a telihold körül jégkristályos levegőben.", "hol": "keleti ég", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "L07-064", "kat": "Fény", "nev": "Narancs kikötői lámpák", "reszlet": "Harminchat hajólámpa kovácsolt konzolon, a deres levegőben kis fényudvarral.", "hol": "célegyenes és Rakpart", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-065", "kat": "Fény", "nev": "Jégbe süllyesztett fénysávok", "reszlet": "Hideg türkiz csíkok a falak mélyén, a kocsik előtt egy másodperccel futó fényhullámmal.", "hol": "Jégalagút", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-066", "kat": "Fény", "nev": "Forgó toronyfény", "reszlet": "Hat másodperces fordulat, a hóesésben tömör sugárként látszik, a hajtűt minden körben máskor éri.", "hol": "12. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-067", "kat": "Fény", "nev": "Ablakfények a hegyoldalban", "reszlet": "Szétszórt sárga ablakok a havas lejtőn, némelyikben mozgó árnyékokkal.", "hol": "falu, nyugati part", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "L07-068", "kat": "Effekt", "nev": "Hóporcsóva", "reszlet": "A diffúzor mögött felkavart, hátulról zöldre és pirosra színezett kristályfelhő.", "hol": "8–11. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-069", "kat": "Effekt", "nev": "Leszakadó jégfal", "reszlet": "Mély robaj, lezúduló kék tömb, 15 m-es fröccsenés és a híd alatt végigfutó hullám.", "hol": "gleccserfal, futamonként egyszer-kétszer", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L07-070", "kat": "Effekt", "nev": "Kipufogólángtól felvillanó jég", "reszlet": "Gázelvételkor a boltív buborékai narancsszínben felragyognak.", "hol": "Jégalagút", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-071", "kat": "Effekt", "nev": "Szélvédő-jegesedés", "reszlet": "Az üveg peremén páfránymintás jég nő, amelyet a fűtés lassan visszaszorít.", "hol": "pilótafülke, hófúvásos változat", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-072", "kat": "Kis tárgy", "nev": "Kötött pulóveres hóember", "reszlet": "Két méteres, sisakot viselő hóember, a szája szénből, répaorral és pályabírói zászlóval.", "hol": "2. kanyar külső oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-073", "kat": "Kis tárgy", "nev": "Halas ládák", "reszlet": "Kék, fehér és narancs műanyag ládák jégkásával, feliratuk kopott, tetejükön sirály ül.", "hol": "Rakpart", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-074", "kat": "Kis tárgy", "nev": "Rénszarvasos kerítéstábla", "reszlet": "Ferdén álló, háromszög alakú tábla, széle hókotrótól horpadt, alja behavazva.", "hol": "10. kanyar előtt", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-075", "kat": "Kis tárgy", "nev": "Lefagyott postaláda-sor", "reszlet": "Hét különböző színű láda egy gerendán, hósapkával, az egyikből boríték áll ki.", "hol": "2. kanyar, falusi út", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L07-076", "kat": "Kis tárgy", "nev": "Forrócsokoládés szánkó", "reszlet": "Fa szánra szerelt rézüst, piros bögrékkel és gőzölgő fedővel.", "hol": "főlelátó bejárata", "sav": "közeli", "allapot": "nincs"}
+ ],
+ "nyomvonal_terv": {"szelesseg": 14, "elemek": [{"t": "S", "len": 712, "nev": "célegyenes"}, {"t": "C", "deg": 73.7, "R": 28, "lc": 16, "nev": "Tőkehal-sarok"}, {"t": "S", "len": 123, "nev": "Halszárító-egyenes"}, {"t": "C", "deg": -99.3, "R": 72, "lc": 25, "nev": "Csónakház-ív"}, {"t": "S", "len": 39, "nev": "nyíres emelkedő", "zaro": true}, {"t": "C", "deg": 89.0, "R": 102, "lc": 36, "nev": "Nyíres jobbos"}, {"t": "S", "len": 65, "nev": "fjordparti emelkedő"}, {"t": "C", "deg": -84.5, "R": 119, "lc": 42, "nev": "Fjordbalkon"}, {"t": "S", "len": 26, "nev": "Moréna-út"}, {"t": "C", "deg": 82.0, "R": 117, "lc": 41, "nev": "Morénakapu"}, {"t": "S", "len": 70, "nev": "gleccser-előtér"}, {"t": "C", "deg": 41.4, "R": 214, "lc": 70, "nev": "Jégtorok"}, {"t": "S", "len": 250, "nev": "Jégalagút"}, {"t": "C", "deg": 90.0, "R": 42, "lc": 22, "nev": "Jégkijárat"}, {"t": "S", "len": 130, "nev": "vízesés alatti egyenes"}, {"t": "C", "deg": -73.5, "R": 156, "lc": 55, "nev": "Gerinc-balos"}, {"t": "S", "len": 31, "nev": "gerincút"}, {"t": "C", "deg": 100.3, "R": 113, "lc": 40, "nev": "Fényfordító"}, {"t": "S", "len": 32, "nev": "tetőlejtő"}, {"t": "C", "deg": -91.3, "R": 133, "lc": 47, "nev": "Rénszarvas-balos"}, {"t": "S", "len": 49, "nev": "fennsíki egyenes"}, {"t": "C", "deg": 44.4, "R": 239, "lc": 70, "nev": "Szélnyereg"}, {"t": "S", "len": 256, "nev": "Fok-lejtő"}, {"t": "C", "deg": 139.0, "R": 18, "lc": 12, "nev": "Világítótorony-hajtű"}, {"t": "S", "len": 324, "nev": "világítótornyi egyenes"}, {"t": "C", "deg": -119.3, "R": 30, "lc": 16, "nev": "Bálnás balos"}, {"t": "S", "len": 226, "nev": "bálnakilátó lejtő", "zaro": true}, {"t": "C", "deg": 70.3, "R": 55, "lc": 25, "nev": "Hídra-jobbos"}, {"t": "S", "len": 579, "nev": "Fjordhíd"}, {"t": "C", "deg": -88.1, "R": 28, "lc": 16, "nev": "Kikötőfék"}, {"t": "S", "len": 149, "nev": "stégek közti egyenes"}, {"t": "C", "deg": 92.0, "R": 88, "lc": 31, "nev": "Rakpart-ív"}, {"t": "S", "len": 150, "nev": "Rakpart"}, {"t": "C", "deg": 93.9, "R": 24, "lc": 16, "nev": "Jégtörő-sarok"}, {"t": "S", "len": 305, "nev": "célegyenes eleje"}], "szintek": [[0, 4], [0.1195, 8], [0.1558, 14], [0.1902, 28], [0.2341, 44], [0.2728, 57], [0.3192, 64], [0.385, 60], [0.4339, 70], [0.4788, 82], [0.5242, 76], [0.5738, 60], [0.6404, 40], [0.7038, 30], [0.7545, 19], [0.8605, 9], [0.9034, 4], [0.9461, 4], [1, 4]]}
+}

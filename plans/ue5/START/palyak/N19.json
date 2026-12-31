@@ -1,0 +1,185 @@
+{
+ "id": "N19",
+ "csoport": "naptar-2027",
+ "nev_valodi": "Circuit of the Americas",
+ "nev_munka": "Texasi dombvidéki pálya",
+ "orszag": "Amerikai Egyesült Államok",
+ "hely": "Austin (Del Valle), Texas",
+ "adatok": {
+  "hossz_m": 5513,
+  "kanyarok": 20,
+  "irany": "ellentétes",
+  "szintkulonbseg_m": 41,
+  "szelesseg_m": [
+   12,
+   15
+  ],
+  "tipus": "állandó",
+  "felulet": "mozgó agyagtalajra épült, hullámos aszfalt; 2022-ben és 2024-ben nagy szakaszokon újraterítve, sötétebb foltokkal",
+  "leghosszabb_egyenes_m": 1120
+ },
+ "karakter": "Meredek, vak emelkedő az első kanyarig, utána villámgyors S-kombináció, hosszú hátsó egyenes és lassú, stadionszerű záró rész. Összetéveszthetetlen a vörös acélcsövekből font toronyívről, a hatalmas piros–fehér–kék festett kifutókról és a texasi dombtetőről.",
+ "kornyezet": {
+  "taj": "Hullámzó, nyílt közép-texasi préri kis patakvölgyekkel, elszórt tölgyesekkel és új építkezésekkel",
+  "eghajlat": "Meleg, szubtrópusi; októberben 15–33 °C, erős nap, száraz szél, néha hatalmas eső",
+  "novenyzet": [
+   "örökzöld tölgy",
+   "mesquitefa",
+   "texasi boróka",
+   "szilfa",
+   "magas prérifű",
+   "fügekaktusz",
+   "kék csillagfürt (tavasszal)"
+  ],
+  "talaj": "fekete, duzzadó agyag és fakó mészkő, száraz sárgás fűvel",
+  "hatter": [
+   "északnyugaton Austin toronysora kb. 20 km-re",
+   "északon a repülőtér leszálló gépei",
+   "keleten és délen szántók, legelők és víztornyok",
+   "a pálya nyugati sarkában vidámpark"
+  ],
+  "napszak_alap": "délután, tiszta, meleg texasi napfény",
+  "valtozatok": [
+   "lángoló narancs naplemente",
+   "trópusi jellegű özönvíz tócsákkal",
+   "hideg, párás őszi reggel a völgyben",
+   "tavaszi kék virágmezős változat"
+  ]
+ },
+ "szinek": {
+  "rabokovek": [
+   "#BF0A30",
+   "#FFFFFF",
+   "#002868"
+  ],
+  "kifutok": [
+   "#BF0A30",
+   "#002868",
+   "#F4F4F2",
+   "#5E8C4A"
+  ],
+  "falak": [
+   "#D6D3CB",
+   "#8E9499",
+   "#BF0A30"
+  ],
+  "szekek": [
+   "#8E1B24",
+   "#2B3A55",
+   "#C9CDD0"
+  ],
+  "hangsuly": [
+   "#D3122A",
+   "#F2B632",
+   "#1E6FB8"
+  ]
+ },
+ "forrasok": [
+  "https://circuitoftheamericas.com/ticket/grandstands-and-reserved-seating-f1/",
+  "https://circuitoftheamericas.com/?p=14277",
+  "https://www.gpfans.com/en/f1-news/1032655/fia-statement-major-us-gp-track-changes-cota/",
+  "https://www.autosport.com/f1/news/fake-gravel-among-new-track-limits-measures-for-us-grand-prix/10661202/",
+  "https://www.architecturalrecord.com/articles/7553-circuit-of-the-americas",
+  "https://www.nascar.com/news-media/2022/03/23/circuit-of-the-americas-turn-by-turn-analysis/",
+  "https://en.wikipedia.org/wiki/COTALAND",
+  "https://www.kut.org/austin/2026-09-28/austin-tx-cotaland-theme-park-rides-tickets-cota",
+  "https://www.si.com/onsi/f1/guides/united-states-grand-prix-circuit-of-the-americas-track-guide"
+ ],
+ "bizonytalan": [
+  "Az első kanyar emelkedője forrásokban 133–134 láb (kb. 41 m); más adatok a teljes szintkülönbséget kb. 31 m-re teszik.",
+  "A torony magassága 251 láb, a kilátószint 230 láb; a két számot a források keverik.",
+  "A 2026 októberére tervezett első kanyari kilátóterasz és a 20. kanyari étterem végleges alakja nem ismert.",
+  "A kifutók csillag- és sávmintájának pontos elhelyezése fényképről ellenőrzendő.",
+  "A box (jobb) és a főlelátó (bal) oldala a központi tér helyzetéből következtetett, térképen ellenőrzendő.",
+  "2026-ban a versenyzők további felújítást kértek; 2027-re elképzelhető újabb aszfaltozás."
+ ],
+ "kanyarok": [
+  {"sz": 1, "nev": "A nagy emelkedő hajtűje", "jelleg": "Első fokozatos, kb. 140 fokos balos meredek, mintegy 11 százalékos emelkedő tetején; vak csúcspont, széles bejárat", "latvany": "Az út az égbe tart, majd a dombtetőről hirtelen kinyílik az egész völgy"},
+  {"sz": 2, "nev": "Lejtős gyors jobbos", "jelleg": "Táguló, lejtő jobbos, egyre nagyobb sebességgel", "latvany": "Mélyen alul az S-kanyarok színes szalagja"},
+  {"sz": 3, "nev": "S-kombináció balra", "jelleg": "Nagy sebességű balos, kevés fékezéssel", "latvany": "Piros–kék festett sáv a pálya szélén, füves domboldal"},
+  {"sz": 4, "nev": "S-kombináció jobbra", "jelleg": "Gyors jobbos, azonnali súlyáthelyezés", "latvany": "Csillagos–sávos festett kifutó, távoli lelátó"},
+  {"sz": 5, "nev": "S-kombináció vissza balra", "jelleg": "Fokozatosan lassuló balos", "latvany": "Hullámzó rázókövek sorozata, fakó gyep"},
+  {"sz": 6, "nev": "Hosszú jobbos", "jelleg": "Tartott, kb. 105 fokos, szűkülő jobbos, sebességvesztéssel", "latvany": "Műfűcsíkos külső szegély, egy fasor teteje"},
+  {"sz": 7, "nev": "Dombra futó balos", "jelleg": "Közepes balos emelkedőn, rossz ív esetén a következő kettő is elvész", "latvany": "A dombhát eltakarja a folytatást"},
+  {"sz": 8, "nev": "Bukkanó jobbosa", "jelleg": "Közepes jobbos a gerincen", "latvany": "Az ég előtt a jobb oldali rázókő vége"},
+  {"sz": 9, "nev": "Lejtős balos", "jelleg": "Balos a gerincről lefelé, könnyülő autóval", "latvany": "Lelátó bal kéz felől, nyitott mezők"},
+  {"sz": 10, "nev": "Vak gyors balos", "jelleg": "Teljes gázos, bukkanós balos, a túloldalon lejtés", "latvany": "A hajtű lelátója mélyen lent tűnik fel"},
+  {"sz": 11, "nev": "Alsó hajtű", "jelleg": "Lassú, kb. 145 fokos balos, széles bejárat, sok ívválasztás", "latvany": "Gyantával kötött kavicssáv a külső szélen, utána a végtelen hátsó egyenes"},
+  {"sz": 12, "nev": "Hátsó egyenes balosa", "jelleg": "A legnagyobb fékezés 330 km/h felől, 120 fokos lassú balos", "latvany": "Hatalmas lelátó szemben, elöl széles, színes kifutó"},
+  {"sz": 13, "nev": "Stadionrész jobbosa", "jelleg": "Lassú, hosszú jobbos, szinte a következőbe folyik", "latvany": "Karnyújtásnyira a füves néződomb"},
+  {"sz": 14, "nev": "Szűkülő jobbos", "jelleg": "Lassú jobbos, féktelenül könnyű blokkolni az első kereket", "latvany": "Alacsony rázókő, műfűcsík, fal nélküli tágas tér"},
+  {"sz": 15, "nev": "Dupla balos", "jelleg": "Nagyon lassú, táguló, kb. 165 fokos balos, türelmes gázadás", "latvany": "Magas lelátó és kivetítő, fölötte a torony vörös íve"},
+  {"sz": 16, "nev": "Hosszú hármas jobbos eleje", "jelleg": "Gyorsuló jobbos egy óriási ívben", "latvany": "A torony szinte a pálya fölé hajlik"},
+  {"sz": 17, "nev": "Hosszú hármas jobbos közepe", "jelleg": "Folyamatos, nagy oldalterhelésű jobb ív", "latvany": "Vörös acélcsövek legyezője, mögötte színpad"},
+  {"sz": 18, "nev": "Hosszú hármas jobbos vége", "jelleg": "Az ív lezárása teljes gázon", "latvany": "A vidámpark hullámvasútja a kanyar végén"},
+  {"sz": 19, "nev": "Vak balos", "jelleg": "Közepes–gyors balos enyhén lejtő, elvesző csúcsponttal; csábító kifutó", "latvany": "Fedett lelátó, óriáskerék és játéktornyok a háttérben"},
+  {"sz": 20, "nev": "Utolsó balos", "jelleg": "Lassú, kb. 115 fokos balos a célegyenesre", "latvany": "Boxbejárat jobbról, a főlelátó hosszú teteje és mögötte az emelkedő"}
+ ],
+ "latvanypillanatok": [
+  {"hol": "1. kanyar", "mit": "A rajtrács aljából felfelé nézve húsz autó tör az ég felé"},
+  {"hol": "1. kanyar teteje", "mit": "Visszanéző kamera: mezőny az emelkedőn, mögötte a völgy"},
+  {"hol": "3–6. kanyar", "mit": "Drónkövetés az S-kombinációban a csillagos festés fölött"},
+  {"hol": "12. kanyar", "mit": "Három autó egymás mellett a széles fékezésnél"},
+  {"hol": "Kilátótorony", "mit": "Függőleges letekintés az üvegpadlón át a hosszú jobbosra"},
+  {"hol": "19–20. kanyar", "mit": "Előtérben versenyautó, fölötte zuhanó hullámvasútkocsi"},
+  {"hol": "Rajt előtt", "mit": "Lovasok, zenekar és füstcsíkot húzó gépek egy képben"},
+  {"hol": "Naplemente", "mit": "A torony vörös íve a lángoló ég előtt"}
+ ],
+ "tetelek": [
+  {"azonosito": "N19-001", "kat": "Látványosság", "nev": "Vörös csöves kilátótorony", "reszlet": "Mintegy 77 méter magas, karcsú, kettős lépcsős torony; egyik oldalán vörös acélcsövek kötege fut fel, felül üvegpadlós kilátószint.", "hol": "a 16–18. kanyar belső oldala, a nagy tér végén", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-002", "kat": "Látványosság", "nev": "Legyező alakú színpadtető", "reszlet": "A torony lábából szétnyíló vörös acélcső-sávok hullámos tetővé simulnak a szabadtéri színpad fölött, mint autólámpák fénycsíkjai.", "hol": "a torony lábánál", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-003", "kat": "Épület és építmény", "nev": "Szabadtéri nagyszínpad", "reszlet": "Mintegy 14 ezres, lejtős nézőterű színház fekete színpaddal, hátul füves emelkedővel.", "hol": "a 16–19. kanyar közti belső terület", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-004", "kat": "Pálya és útfelület", "nev": "Az első kanyar rámpája", "reszlet": "A rajtegyenes végén fokozatosan felgyűrődő, széles aszfaltfal: kb. 40 m szintkülönbség, lentről csak az ég látszik fölötte.", "hol": "célegyenes és 1. kanyar között", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-005", "kat": "Pálya és útfelület", "nev": "Csillagos–sávos kifutó", "reszlet": "Óriási piros, fehér, kék párhuzamos sávok és fehér csillagok az aszfalton, felülről zászlóvá állnak össze; keréknyomoktól szürkék.", "hol": "1–5. kanyar külső oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-006", "kat": "Pálya és útfelület", "nev": "Újraterített sötét szakaszok", "reszlet": "Fekete, sima új aszfalt éles keresztvarrattal csatlakozik a régi, világosabb, bordázott burkolathoz.", "hol": "16–3. és 9–12. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-007", "kat": "Pálya és útfelület", "nev": "Agyag okozta hullámok", "reszlet": "Finom, hosszú hullámzás a pályán, amelyen az autók fenéklemeze ütemesen szikrázik.", "hol": "hátsó egyenes és 2. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-008", "kat": "Pályaszegély és berendezés", "nev": "Piros–fehér–kék rázókősor", "reszlet": "Háromszínű, alacsony, széles betonkövek; a gyors kanyarokban hosszan, a külső íven is végigfutnak.", "hol": "3–9. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-009", "kat": "Pályaszegély és berendezés", "nev": "Ragasztott kavicssáv", "reszlet": "Gyantával megkötött, sárgásszürke zúzottkő-sáv a rázókő mögött, amely nem szóródik ki a pályára.", "hol": "11. kanyar kijárata", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-010", "kat": "Pályaszegély és berendezés", "nev": "Keskenyített műfűszegély", "reszlet": "Másfél méterrel befelé hozott, élénkzöld műfűcsík fehér vonal mellett, több helyen feltépett szélekkel.", "hol": "6., 13., 14. és 15. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-011", "kat": "Pályaszegély és berendezés", "nev": "Áthelyezett betonfal", "reszlet": "Friss, világos betonelemek törésszögben igazított sora, régi fal lenyomatával a gyepen.", "hol": "11–12. kanyar között", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-012", "kat": "Box és műhely", "nev": "Hosszú boxépület", "reszlet": "Háromszintes, szürke–fehér, vízszintes sávozású épület messze kinyúló lapos tetővel, két végén üvegezett vendégtermekkel.", "hol": "célegyenes jobb (külső) oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-013", "kat": "Box és műhely", "nev": "Dombtetőre néző dobogó", "reszlet": "A boxépület középső erkélye, alatta a célban megtelő pályával; háttere egyszerű, nagy csillagos kék fal.", "hol": "célegyenes, boxépület", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-014", "kat": "Box és műhely", "nev": "Csapatok telepe a völgyben", "reszlet": "Fehér sátortetejű vendégházak két sora a boxépület mögötti enyhe lejtőn, aszfaltsétánnyal.", "hol": "boxépület mögött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-015", "kat": "Nézőtér és tömeg", "nev": "Fedett főlelátó", "reszlet": "Hosszú, kétszintes, acéloszlopos lelátó sötétvörös székekkel, mögötte teraszos sétánnyal és üvegezett páholysorral.", "hol": "célegyenes bal (belső) oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-016", "kat": "Nézőtér és tömeg", "nev": "Dombtetői első kanyari lelátó", "reszlet": "Meredek tömb a legmagasabb ponton, tetejéről a pálya nagyobb része és távolban a város is látszik.", "hol": "1. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-017", "kat": "Nézőtér és tömeg", "nev": "Hátsó egyenes végi lelátó", "reszlet": "Széles, enyhén ívelt ezüst padsoros tömb a legnagyobb fékezőpontnál.", "hol": "12. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-018", "kat": "Nézőtér és tömeg", "nev": "Stadionrész lelátója", "reszlet": "Magas, félkörívű lelátó, szemből és oldalról is rálát a dupla balosra; nagy kivetítő áll előtte.", "hol": "15. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-019", "kat": "Nézőtér és tömeg", "nev": "Fedett záró lelátó", "reszlet": "Alacsonyabb, fehér tetős lelátó a tér közelében, árnyékos felső sorokkal.", "hol": "19. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-020", "kat": "Nézőtér és tömeg", "nev": "Füves néződombok", "reszlet": "Hosszú, napégette gyeplejtők plédekkel, összecsukható székekkel, ernyőkkel; a peremen taposott földút.", "hol": "2–9. és 13–14. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-021", "kat": "Épület és építmény", "nev": "Óriási gyepes központi tér", "reszlet": "Hosszú, téglalap alakú gyep fehér sétányokkal és fiatal fákkal, a torony tengelyében; büfésorok szegélyezik.", "hol": "a főlelátó és a torony között", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-022", "kat": "Látványosság", "nev": "Billenő sínű hullámvasút", "reszlet": "Mintegy 40 m magas, élénk színű acélpálya: a kocsisor a csúcson megáll, majd a sín előrebillen és függőlegesen zuhan.", "hol": "19–20. kanyar mögötti vidámpark", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-023", "kat": "Látványosság", "nev": "Vidámparki óriáskerék", "reszlet": "Karcsú küllős kerék színes kabinokkal, a pálya felé fordított síkban, lassan forog.", "hol": "19–20. kanyar mögötti vidámpark", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-024", "kat": "Látványosság", "nev": "Zuhanótorony", "reszlet": "Keskeny rácsos oszlop gyűrű alakú üléssorral, amely felkúszik, majd hirtelen lezuhan.", "hol": "vidámpark, a záró kanyarok fölött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-025", "kat": "Épület és építmény", "nev": "Vidámparki versenysétány", "reszlet": "Kockás mintájú homlokzatok, játéktermek, körhinta és farönkös vízipálya fröccsenő végével.", "hol": "19–20. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-026", "kat": "Épület és építmény", "nev": "Utolsó kanyari étterem", "reszlet": "Kétszintes, teraszos, acél–üveg épület közvetlenül a pályára néző korláttal; építés alatti és kész változatban.", "hol": "20. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-027", "kat": "Épület és építmény", "nev": "Első kanyari klubház", "reszlet": "Alacsony, elegáns, üvegfalú vendégház széles kilátóterasszal a dombtetőn.", "hol": "1. kanyar belső–külső pereme", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-028", "kat": "Épület és építmény", "nev": "Pálya fölötti gyaloghidak", "reszlet": "Két egyszerű, szürke acélrácsos híd nagy ívű lépcsőkkel, színes zászlócsíkokkal.", "hol": "a hátsó egyenes és a célegyenes fölött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-029", "kat": "Karakter", "nev": "Csizmás-kalapos nézők", "reszlet": "Széles karimájú szalma- és filckalap, bőrcsizma, farmerdzseki, nagy övcsat; zászlóköpenyek a vállon.", "hol": "főlelátó, nagy tér", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-030", "kat": "Karakter", "nev": "Lovas zászlóvivők", "reszlet": "Díszes nyergű lovakon ülő, sújtásos ruhás lovasok nagy lobogókkal a rajt előtti bevonuláson.", "hol": "célegyenes, ceremónia", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-031", "kat": "Karakter", "nev": "Egyetemi fúvószenekar", "reszlet": "Több száz fős, narancsbarna–fehér egyenruhás menetelő zenekar óriási dobbal, alakzatban a rajtrácson.", "hol": "célegyenes, ceremónia", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-032", "kat": "Karakter", "nev": "Pompomos lánycsapat", "reszlet": "Piros–fehér–kék öltözetű táncosok kétsoros díszsorfala az induló versenyzőknél.", "hol": "boxutca és rajtrács", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-033", "kat": "Karakter", "nev": "Texasi zászlós domboldal", "reszlet": "Egyetlen fehér csillagos, piros–fehér–kék állami lobogók és kézi táblák tömege.", "hol": "1. kanyar, füves domb", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-034", "kat": "Kis tárgy", "nev": "Faszenes hússütő kocsi", "reszlet": "Fekete, hengeres füstölőkamra kétkerekű utánfutón, oldalt hasábfa, papíron vastag szeletelt marhamellel.", "hol": "nagy tér büfésora", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-035", "kat": "Kis tárgy", "nev": "Rodeós fémkorlátok", "reszlet": "Hordozható, csöves, porfestett marhakarám-elemek a sorok terelésére, sárral fröcskölt aljjal.", "hol": "bejáratok és parkolók", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-036", "kat": "Kis tárgy", "nev": "Fából faragott csizmabódé", "reszlet": "Kis bolt bőrszagú polcokkal, kalapformázó gőzölővel és sorba állított kézzel varrt csizmákkal.", "hol": "nagy tér", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-037", "kat": "Növényzet", "nev": "Örökzöld tölgycsoportok", "reszlet": "Alacsony, szétterülő, görbe törzsű tölgyek apró sötét levelekkel, kerek árnyékfolttal.", "hol": "a pálya belső dombjai, 6–9. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-038", "kat": "Növényzet", "nev": "Mesquitebozót", "reszlet": "Laza, tüskés, tollas levelű bokorfák száraz fűben, közöttük kerítésoszlopok és madárfészkek.", "hol": "keleti határ, hátsó egyenes", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-039", "kat": "Növényzet", "nev": "Fügekaktusz-foltok", "reszlet": "Lapos, kékeszöld, tüskés korongok csoportjai bordó termésekkel a köves rézsűn.", "hol": "2–5. kanyar rézsűi", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-040", "kat": "Növényzet", "nev": "Fakó prérifű", "reszlet": "Térdig érő, aranybarna fűcsomók, amelyeket hullámokban fektet le a szél.", "hol": "pályán kívüli lejtők", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-041", "kat": "Növényzet", "nev": "Kék virágmező", "reszlet": "Tavaszi változatban sűrű, kék csillagfürt-szőnyeg piros ecsetvirággal keverve.", "hol": "autópálya-rézsű és a külső dombok", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-042", "kat": "Terep és víz", "nev": "Vízgyűjtő tavak", "reszlet": "Barnászöld, szabályos partú esőtavak nádszegéllyel, amelyek az alacsony részeken felhőt tükröznek.", "hol": "11. kanyar mögött és a belső területen", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-043", "kat": "Terep és víz", "nev": "Patakvölgyi galériaerdő", "reszlet": "Szil- és pekándiósáv kanyarog egy időszakos patak mentén, reggel páracsíkkal.", "hol": "a pálya déli–keleti széle", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-044", "kat": "Épület és építmény", "nev": "Austin toronysora", "reszlet": "Kicsi, éles sziluett néhány karcsú üvegtoronnyal és a kupolás állami épülettel, naplementében sötét körvonallal.", "hol": "északnyugati horizont, az 1. kanyar tetejéről", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N19-045", "kat": "Épület és építmény", "nev": "Farmépületek és víztorony", "reszlet": "Fehér gömbfejű víztorony, hullámlemez pajták, hengeres bálák a szántók között.", "hol": "keleti és déli horizont", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N19-046", "kat": "Forgalom és egyéb jármű", "nev": "Leszálló utasgépek", "reszlet": "A közeli repülőtérre tartó gépek alacsonyan, kiengedett futóval húznak át.", "hol": "északi égbolt", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N19-047", "kat": "Forgalom és egyéb jármű", "nev": "Pickup-tengernyi parkoló", "reszlet": "Magas platós kisteherautók ezrei poros füves mezőn, csomagtérajtós piknikekkel és napernyőkkel.", "hol": "a pályán kívüli füves parkolók", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-048", "kat": "Forgalom és egyéb jármű", "nev": "Helikopteres ingajárat", "reszlet": "Több kis helikopter percenként száll fel és le, porfelhőt verve a széljelzős füves helyről.", "hol": "a pálya északi oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-049", "kat": "Égbolt és időjárás", "nev": "Vörös farkú ölyv", "reszlet": "Széles szárnyú ragadozó madár köröz a domb fölött, rozsdás farka átvilágít a napon.", "hol": "1–9. kanyar fölött", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N19-050", "kat": "Égbolt és időjárás", "nev": "Végtelen texasi ég", "reszlet": "Mélykék, alul fakó ég magas, lapos aljú gomolyok ritmikus soraival; az emelkedőnél a kép kétharmadát adja.", "hol": "teljes égbolt", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N19-051", "kat": "Égbolt és időjárás", "nev": "Vörös naplemente porfátyolban", "reszlet": "Alacsony, narancssárga nap a szálló porban, bíbor alsó felhőkkel.", "hol": "nyugati horizont", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N19-052", "kat": "Effekt", "nev": "Díszkivonulás füstcsíkjai", "reszlet": "Négy repülő alakzatban piros, fehér és kék füstsávot húz az emelkedő fölé.", "hol": "célegyenes fölött, rajt előtt", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-053", "kat": "Effekt", "nev": "Domboldali vízfolyás", "reszlet": "Felhőszakadáskor agyagos, barna vízerek keresztezik a pályát, a kifutó festésén tükörsima filmréteg.", "hol": "2–9. kanyar, esős változat", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N19-054", "kat": "Fény", "nev": "Vörösen izzó torony este", "reszlet": "A csövek alulról megvilágítva mélyvörös izzó kötegnek látszanak, a kilátószint fehér gyűrűként lebeg.", "hol": "torony, kék órában", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N19-055", "kat": "Fény", "nev": "Vidámparki fényfüzérek", "reszlet": "Mozgó sárga, lila és cián lámpasorok a sínek és a kerék mentén, hosszú tükröződéssel nedves aszfalton.", "hol": "19–20. kanyar háttere", "sav": "közép", "allapot": "nincs"}
+ ]
+}

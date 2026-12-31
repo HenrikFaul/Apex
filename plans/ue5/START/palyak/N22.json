@@ -1,0 +1,185 @@
+{
+ "id": "N22",
+ "csoport": "naptar-2027",
+ "nev_valodi": "Las Vegas Strip Circuit",
+ "nev_munka": "Nevadai neonsugárút",
+ "orszag": "Amerikai Egyesült Államok",
+ "hely": "Las Vegas (Paradise), Nevada",
+ "adatok": {
+  "hossz_m": 6201,
+  "kanyarok": 17,
+  "irany": "ellentétes",
+  "szintkulonbseg_m": 10,
+  "szelesseg_m": [
+   12,
+   16
+  ],
+  "tipus": "utcai",
+  "felulet": "többrétegű, sima utcai aszfalt; hideg, csúszós, a normál közlekedés olajával és porával, sok aknafedéllel",
+  "leghosszabb_egyenes_m": 1900
+ },
+ "karakter": "Hideg novemberi éjszakában rendkívül gyors, kis leszorítóerejű utcai pálya: két hosszú egyenes, lassú sarkok, nehezen melegedő gumi. Összetéveszthetetlen a világító óriásgömb megkerülése és a szállodapaloták, szökőkutak közti közel két kilométeres száguldás.",
+ "kornyezet": {
+  "taj": "Sivatagi medencében álló, sűrű szállodaváros, széles sugárutakkal és kopár hegyekkel körben",
+  "eghajlat": "Száraz sivatagi; novemberi éjjel 6–14 °C, tiszta ég, időnként erős szél",
+  "novenyzet": [
+   "mexikói legyezőpálma",
+   "datolyapálma",
+   "ciprus",
+   "olajfa",
+   "kaliforniai mesquite",
+   "agávé",
+   "leander"
+  ],
+  "talaj": "fakó, köves sivatagi homok, betonnal és dísznövényzettel borítva",
+  "hatter": [
+   "nyugaton vöröses mészkő- és homokkőhegyek",
+   "keleten sötét, csupasz hegyvonulat",
+   "északon karcsú, magas kilátótorony",
+   "délen a repülőtér futófényei"
+  ],
+  "napszak_alap": "késő este, mélykék–fekete ég, teljes neonfény",
+  "valtozatok": [
+   "kék óra lila hegysziluettel",
+   "ritka sivatagi eső, tükröző aszfalttal",
+   "homokvihar utáni sárgás pára",
+   "nappali, napsütötte szállodaváros"
+  ]
+ },
+ "szinek": {
+  "rabokovek": [
+   "#C8102E",
+   "#FFFFFF",
+   "#1B1B1F"
+  ],
+  "kifutok": [
+   "#2B2D33",
+   "#C8102E",
+   "#6A2C91",
+   "#C9A24B"
+  ],
+  "falak": [
+   "#D8D8D6",
+   "#3A3C42",
+   "#C9A24B"
+  ],
+  "szekek": [
+   "#2F3136",
+   "#8A8D93",
+   "#C8102E"
+  ],
+  "hangsuly": [
+   "#FF2E93",
+   "#00D7FF",
+   "#FFC83D",
+   "#8A4DFF"
+  ]
+ },
+ "forrasok": [
+  "https://en.wikipedia.org/wiki/Las_Vegas_Strip_Circuit",
+  "https://www.motorsport.com/f1/news/las-vegas-f1-track-guide/10534157/",
+  "https://www.caesars.com/las-vegas/explore/entertainment/where-las-vegas-f1-track-runs",
+  "https://mercedesamgf1.com/news/las-vegas-track-guide-technical-corners-rapid-straights",
+  "https://www.motorsportmagazine.com/articles/single-seaters/f1/the-extraordinary-operation-that-turns-las-vegas-into-an-f1-circuit/",
+  "https://www.fox5vegas.com/2026/10/29/crews-closer-finishing-las-vegas-grand-prix-track-work-ahead-nov-19-21-race/",
+  "https://motorsporttickets.com/blog/it/las-vegas-grand-prix-grandstands/",
+  "https://www.formula1.com/en/latest/article/how-the-sphere-became-the-heart-of-the-las-vegas-grand-prix.1xiIUVGfOPf8kGx8oHY7V9",
+  "https://racingnews365.com/las-vegas-grand-prix-map-track-layout",
+  "https://www.gpfans.com/en/f1-news/1067868/las-vegas-grand-prix-full-track-layout-2025-f1-street-circuit/"
+ ],
+ "bizonytalan": [
+  "A teljes szintkülönbség nem ismert megbízhatóan; a 10 m saját becslés.",
+  "A kanyarok számozását a források eltérően adják; itt a 17 kanyaros változat térképvázlata az alap.",
+  "A rázókövek és falak színei kiindulási értékek.",
+  "A lelátók száma és helye évente nő vagy csökken; a szökőkút menti tribün ideiglenes.",
+  "A világítóoszlopok darabszámát nem sikerült igazolni.",
+  "A boxutca oldala (bal) a kihajtóról szóló leírásból következtetett."
+ ],
+ "kanyarok": [
+  {"sz": 1, "nev": "Nyitó hajtű", "jelleg": "Lassú, kb. 175 fokos balos nem sokkal a rajt után, hideg gumival, széles bejárat", "latvany": "Óriási lelátó ívben a külső oldalon, mögötte szállodatorony"},
+  {"sz": 2, "nev": "Második íveltebb jobbos", "jelleg": "Visszatérő, gyorsuló jobbos, a boxkijárat becsatlakozásával", "latvany": "A hosszú világító tetejű boxépület"},
+  {"sz": 3, "nev": "Jobbos folytatása", "jelleg": "Tartott jobbos egyre nagyobb sebességgel", "latvany": "Festett tágas kifutó, fehér világítóoszlopok sora"},
+  {"sz": 4, "nev": "Kivezető jobbos", "jelleg": "Jobbos az északnak tartó mellékutcára", "latvany": "Szűkülő falak, sárga utcalámpák, magasvasút pillérei"},
+  {"sz": 5, "nev": "Gömb felé jobbos", "jelleg": "Kemény fékezés, lassú, 90 fokos jobbos", "latvany": "Az óriásgömb hirtelen betölti a kép bal felét"},
+  {"sz": 6, "nev": "Gömbkerülő balos", "jelleg": "Hosszú, gyorsuló balos", "latvany": "A világító gömbfelület lassan elfordul az autó mellett"},
+  {"sz": 7, "nev": "Gömbsikán balra", "jelleg": "Lassú balos szűkülő falakkal", "latvany": "Közvetlen lelátósor, a gömb színe átfesti az autót"},
+  {"sz": 8, "nev": "Gömbsikán jobbra", "jelleg": "Lassú jobbos, átlátás a kijáratra", "latvany": "Széles festett kifutó, lila–kék fényfoltok"},
+  {"sz": 9, "nev": "Gömb elhagyása", "jelleg": "Kb. 115 fokos balos a keleti–nyugati útra", "latvany": "Sötét gyaloghidak, elöl szállodák neonfalai"},
+  {"sz": 10, "nev": "Kongresszusi jobb ív", "jelleg": "Enyhe jobb kanyarulat teljes gázon", "latvany": "Fém–üveg kiállítási épületek hosszú fala"},
+  {"sz": 11, "nev": "Északi balív", "jelleg": "Enyhe balos, gyorsulás", "latvany": "Az óriáskerék fénygyűrűje bal oldalt"},
+  {"sz": 12, "nev": "Sugárútra fordulás", "jelleg": "Fékezés közepes–lassú, kb. 80 fokos balosra, széles kigyorsítás", "latvany": "Hirtelen feltáruló, fényárban úszó sugárút"},
+  {"sz": 13, "nev": "Sugárút hajlata", "jelleg": "Teljes gázos, alig érezhető ív kb. 340 km/h mellett", "latvany": "Szökőkutak jobbra, toronymásolat balra, gyaloghidak fölöttünk"},
+  {"sz": 14, "nev": "Nagy fékezős balos", "jelleg": "A fő előzőhely: végsebességről lassú, kb. 80 fokos balos", "latvany": "Óriás kijelzők sarka, széles aszfaltkifutó"},
+  {"sz": 15, "nev": "Rövid jobbos", "jelleg": "Azonnali, közepes jobbos", "latvany": "Magas üvegtornyok közti szűk kanyon"},
+  {"sz": 16, "nev": "Keleti balos", "jelleg": "Gyorsuló enyhe balos", "latvany": "Kettős ideiglenes közúti híd fényes alja"},
+  {"sz": 17, "nev": "Célegyenes balosa", "jelleg": "Teljes gázos, enyhe balos a rajtegyenesre", "latvany": "Boxépület izzó teteje, lelátók két oldalon"}
+ ],
+ "latvanypillanatok": [
+  {"hol": "5–9. kanyar", "mit": "Légi kör a gömb körül, amelynek szeme követi az elhaladó autót"},
+  {"hol": "Sugárút", "mit": "Alacsony üldözőkamera 340 km/h-nál, szikrákkal és neonvonalakkal"},
+  {"hol": "13. kanyar", "mit": "Szökőkutak lövése pontosan a mezőny áthaladásakor"},
+  {"hol": "14. kanyar", "mit": "Három autó egymás mellett fékez az óriáskijelzők alatt"},
+  {"hol": "Boxépület teteje", "mit": "Felülnézet a világító tetőről a kirajtoló mezőnyre"},
+  {"hol": "Óriáskerék kabinja", "mit": "Belülről kifelé: sugárút, gömb és pálya egyszerre"},
+  {"hol": "Ritka eső", "mit": "Tükörfényes aszfaltban megkettőződő város"},
+  {"hol": "Kék óra", "mit": "Lila hegysziluett előtt sorban felgyulladó szállodák"}
+ ],
+ "tetelek": [
+  {"azonosito": "N22-001", "kat": "Látványosság", "nev": "Világító óriásgömb", "reszlet": "Kb. 112 m magas, 157 m széles gömb, külső felülete teljes egészében programozható fénypontokból áll; szem, sisak, bolygó vagy pislogó arc jelenik meg rajta.", "hol": "az 5–9. kanyar belső, bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-002", "kat": "Fény", "nev": "Gömbfény az aszfalton", "reszlet": "A kijelző színe 1–2 másodperces átmenetekkel elönti a pályát, falakat és karosszériákat, mint hatalmas lágyfény.", "hol": "5–9. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-003", "kat": "Épület és építmény", "nev": "Gömb gyalogos hídja", "reszlet": "Zárt, magasban futó folyosó világos burkolattal, amely a szállodával köti össze a gömböt.", "hol": "a 9. kanyar után, út fölött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-004", "kat": "Box és műhely", "nev": "Háromszintes boxépület", "reszlet": "Közel 28 ezer négyzetméteres, több száz méter hosszú, sötét üvegű tartós épület, terasszal és garázssorral.", "hol": "célegyenes bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-005", "kat": "Látványosság", "nev": "Tetőre fektetett óriáskijelző", "reszlet": "A boxépület tetején óriási, repülőgépről olvasható fényfelület, versenygrafikával és visszaszámlálással.", "hol": "célegyenes, boxépület teteje", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-006", "kat": "Box és műhely", "nev": "Tetőterasz a kijelző mellett", "reszlet": "Fekete kövezetű vendégterasz fűtőoszlopokkal, tűzasztalokkal, üvegkorláttal és teljes pályarálátással.", "hol": "boxépület legfelső szintje", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-007", "kat": "Nézőtér és tömeg", "nev": "Rajtegyenes lelátói", "reszlet": "Fekete üléses, magas csővázas tribünök hosszú, folyamatos fala, alul átvilágított kiszolgáló folyosóval.", "hol": "célegyenes jobb oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-008", "kat": "Nézőtér és tömeg", "nev": "Nyitó hajtű lelátója", "reszlet": "Íves, több tömbös tribün, felső sorából a boxok és a távoli gömb is látszik.", "hol": "1–2. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-009", "kat": "Nézőtér és tömeg", "nev": "Gömbzóna lelátói", "reszlet": "Alacsonyabb tribünök és álló szektorok nagyszínpaddal, szinte a gömb lábánál.", "hol": "6–9. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-010", "kat": "Nézőtér és tömeg", "nev": "Nyugati végfék-lelátó", "reszlet": "Meredek tömb a sugárút végén, szemben az érkező autókkal.", "hol": "14–15. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-011", "kat": "Nézőtér és tömeg", "nev": "Háromszintes szökőkúti klub", "reszlet": "Ideiglenes, üvegfalú, arany keretes vendégépület fűtött teraszokkal, hátul a tó, elöl a pálya.", "hol": "sugárút jobb oldala, 13. kanyar környéke", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-012", "kat": "Terep és víz", "nev": "Táncoló szökőkutas tó", "reszlet": "Mintegy három hektáros, sötét víztükör, amelyből ívekben akár 140 m magas vízsugarak törnek fel fehér fényben.", "hol": "sugárút jobb oldala, 13. kanyar környéke", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-013", "kat": "Épület és építmény", "nev": "Tóparti ívelt szálloda", "reszlet": "Magas, homokszínű, enyhén ívelt homlokzatú palota, sorban világító ablakokkal, előtte olaszos kis házsor.", "hol": "a szökőkutas tó mögött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-014", "kat": "Látványosság", "nev": "Fél méretarányú rácstorony", "reszlet": "Kb. 165 m magas, sötétbarna acéltorony-másolat, amelynek hátsó lábai a kaszinó tetején állnak át; éjjel arany fényfutással.", "hol": "sugárút bal oldala, a szökőkúttal szemben", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-015", "kat": "Látványosság", "nev": "Diadalív és ballonjel", "reszlet": "Kétharmados méretű kőszínű diadalív, mellette kék–arany, neonkeretes léggömb formájú tábla.", "hol": "sugárút bal oldala, a rácstorony mellett", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-016", "kat": "Épület és építmény", "nev": "Fehér császári palotasor", "reszlet": "Antik oszlopos, fehér és kék megvilágítású tornyok, ciprusokkal, szobrokkal, hosszú medencékkel.", "hol": "sugárút jobb oldala, a 12–13. kanyar között", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-017", "kat": "Látványosság", "nev": "Gitár alakú szállodatorony", "reszlet": "Hatalmas daruk között gitártest formájú, ívelt torony szerkezete; kész változatban fénycsíkokkal, építés alatti változatban hálóval.", "hol": "sugárút jobb oldala, a 12. kanyar közelében", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-018", "kat": "Látványosság", "nev": "Itáliai csatornás szálló", "reszlet": "Harangtorony, márványhíd és türkiz medence hajlított orrú csónakokkal; csíkos cölöpök, aranysárga fény.", "hol": "sugárút bal oldala, a 12. kanyar után", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-019", "kat": "Látványosság", "nev": "Mozgó óriáskerék", "reszlet": "Kb. 168 m magas megfigyelőkerék huszonnyolc gömbölyű kabinnal, peremén színváltó fényekkel.", "hol": "a sugárút és a hátsó utca között, belső terület", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-020", "kat": "Látványosság", "nev": "Rózsaszín tollas neon", "reszlet": "Óriási, hullámzó rózsaszín–narancs neonlegyezők a homlokzaton, egymás után kigyulladó csövekkel.", "hol": "sugárút bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-021", "kat": "Épület és építmény", "nev": "Ferde kék tornyok", "reszlet": "Két egymás felé dőlő, sárgás üvegű lakótorony és szabálytalan üvegszállók csoportja.", "hol": "sugárút jobb oldala, 14. kanyar előtt", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-022", "kat": "Épület és építmény", "nev": "Hármas összekötött tornyok", "reszlet": "Magas, íves üveghomlokzatok bíbor és kék élvilágítással, óriási függőleges videófelülettel.", "hol": "14–15. kanyar környéke", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-023", "kat": "Épület és építmény", "nev": "Sugárúti gyaloghidak", "reszlet": "Mozgólépcsős betonhidak fehér korláttal; versenyen a kilátás felől átlátszatlan fóliával takarva.", "hol": "sugárút fölött, több helyen", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-024", "kat": "Épület és építmény", "nev": "Ideiglenes közúti hidak", "reszlet": "Moduláris szürke acélhidak rámpákkal, betonballaszttal, amelyeken a pálya fölött autók járnak.", "hol": "az északnak tartó mellékutca és a keleti szakasz fölött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-025", "kat": "Forgalom és egyéb jármű", "nev": "Emelt egysínű vasút", "reszlet": "Fehér, áramvonalas szerelvény siklik keskeny betongerendán, oldalán világító ablaksorral.", "hol": "3–5. kanyar bal oldala, a szállodák mögött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-026", "kat": "Pálya és útfelület", "nev": "Utcai aknafedelek", "reszlet": "Kör alakú öntöttvas fedelek lehegesztve, friss aszfaltgyűrűvel körülöntve, az autók alatt villanó reflexszel.", "hol": "sugárút és mellékutcák", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-027", "kat": "Pálya és útfelület", "nev": "Hideg, tükörsima burkolat", "reszlet": "Fekete, finom szemcsés aszfalt halvány átfestett sávjelekkel, gyalogátkelők árnyékával; alacsony tapadás az ív mellett.", "hol": "teljes utcai szakasz", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-028", "kat": "Pálya és útfelület", "nev": "Boxkörzet szélesebb pályája", "reszlet": "Állandó, versenyre épített aszfalt magas, sima falakkal, festett nagy kifutókkal.", "hol": "1–4. és 17. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-029", "kat": "Pályaszegély és berendezés", "nev": "Szállítható pályafalak", "reszlet": "Szállítható, sötét ponyvával takart betonelemek magas hálóval; csúcsukon halvány biztonsági fénycsík.", "hol": "teljes utcai szakasz", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-030", "kat": "Pályaszegély és berendezés", "nev": "Leemelhető középső sávszigetek", "reszlet": "A pálma nélküli, ideiglenesen kiemelt elválasztósávok helyén sima aszfaltfolt és levágott szegélykő.", "hol": "sugárút közepén", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-031", "kat": "Pályaszegély és berendezés", "nev": "Alacsony, csavarozott rázókövek", "reszlet": "Piros–fehér, aszfaltra rögzített lapos elemek látható csavarsorral, naponta visszabontható kivitelben.", "hol": "5–9. és 14–16. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-032", "kat": "Pályaszegély és berendezés", "nev": "Széles végfék-kifutó", "reszlet": "Egyenesen továbbfutó, sötétre festett utcaszakasz átlós csíkokkal és mozgatható habtömbökkel.", "hol": "14. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-033", "kat": "Fény", "nev": "Pálya menti nagy fényerejű oszlopok", "reszlet": "Magas, ideiglenes rácsos oszlopok sűrű fehér fényfejekkel, egyenletes nappali fényt adva a sötét szállodák közt.", "hol": "teljes pálya", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-034", "kat": "Fény", "nev": "Függőleges videófalak", "reszlet": "Tízemeletes kijelzők absztrakt kockamintával, visszaszámlálással és hullámzó színfelületekkel.", "hol": "sugárút mindkét oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-035", "kat": "Fény", "nev": "Ég felé mutató fénynyaláb", "reszlet": "Fekete üvegpiramis csúcsáról induló, tömör fehér fényoszlop, amelyben porszemek és rovarok csillognak.", "hol": "déli horizont, a 14. kanyarnál látszik", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-036", "kat": "Fény", "nev": "Neonvisszfény a falakon", "reszlet": "Rózsaszín, sárga, cián villanások futnak a karosszérián és nedvesnek látszó falfestésen.", "hol": "12–14. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-037", "kat": "Karakter", "nev": "Csillogó showtáncosok", "reszlet": "Magas tollfejdísz, strasszos ruha, szoborszerű tartás, két oldalról a rajtrácsnál.", "hol": "rajtrács és dobogó", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-038", "kat": "Karakter", "nev": "Fehér ruhás rock-hasonmások", "reszlet": "Magas galléros, köves fehér kezeslábas, nagy napszemüveg, fekete pajesz; integetnek a hídról.", "hol": "gyaloghidak és vendégtéri sétány", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-039", "kat": "Karakter", "nev": "Télies öltözetű nézők", "reszlet": "Pufikabát, sapka, forró ital a sivatagi hidegben, köztük szmokingos vendégek.", "hol": "minden lelátó", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-040", "kat": "Nézőtér és tömeg", "nev": "Szállodaablakok nézői", "reszlet": "Nyitott függönyű szobák, villanó telefonok, falhoz tolt fotelek több tucat emeleten.", "hol": "a sugárút tornyai", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-041", "kat": "Box és műhely", "nev": "Kerti dobogószínpad", "reszlet": "Virágfalas, arany fényű színpad magasban, fekete limuzinok érkezésével.", "hol": "boxépület vagy szökőkút környéke", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-042", "kat": "Forgalom és egyéb jármű", "nev": "Rózsaszín régi kabrió", "reszlet": "Hosszú, uszonyos hátú, krómos nyitott autó ünnepi felvezetésen, sofőrrel és integető párral.", "hol": "rajtrács, felvonulás", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-043", "kat": "Kis tárgy", "nev": "Kis esküvői kápolna", "reszlet": "Fehér faépület hegyes tornyocskával, rácsos lugas és műrózsaív, a versenyzóna rajongói részén.", "hol": "boxterület", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-044", "kat": "Kis tárgy", "nev": "Zsetonok és kockák díszlete", "reszlet": "Emberméretű színes korongtornyok és piros dobókockák fotózkodáshoz, karcos műgyanta felülettel.", "hol": "rajongói zóna", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-045", "kat": "Növényzet", "nev": "Sugárúti legyezőpálmák", "reszlet": "Karcsú, magas törzs, kicsi kerek korona, alulról meleg fénnyel; a versenypálya mellett védőráccsal.", "hol": "sugárút két széle", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-046", "kat": "Növényzet", "nev": "Ciprusok és olajfák", "reszlet": "Sötétzöld oszlopfák és ezüstös levelű kis fák kőkaspókban a paloták bejáratánál.", "hol": "12–13. kanyar között", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-047", "kat": "Terep és víz", "nev": "Kiürített építési telkek", "reszlet": "Porral, kaviccsal borított sötét üres telkek drótkerítéssel, konténerekkel a csillogás mögött.", "hol": "a gömb és a 4–5. kanyar környéke", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N22-048", "kat": "Terep és víz", "nev": "Vöröses sziklahegyek", "reszlet": "Csíkos homokkő- és mészkőgerinc, nappal téglaszín, éjjel csak fekete kontúr a város fényfátyla fölött.", "hol": "nyugati horizont", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N22-049", "kat": "Terep és víz", "nev": "Keleti csupasz hegyvonulat", "reszlet": "Fűrészfogas, növénytelen barna hegyek egyetlen távoli adótoronnyal.", "hol": "keleti horizont", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N22-050", "kat": "Épület és építmény", "nev": "Karcsú északi kilátótorony", "reszlet": "350 méter körüli, háromlábú fehér torony, tetején pirosló kabin és apró vidámparki fények.", "hol": "északi horizont, a 4–5. és 11. kanyarból", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N22-051", "kat": "Forgalom és egyéb jármű", "nev": "Leszálló gépek fényfüzére", "reszlet": "Négy-öt fehér fénypont szabályos sorban ereszkedik a déli repülőtér felé.", "hol": "déli és keleti égbolt", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N22-052", "kat": "Forgalom és egyéb jármű", "nev": "Körözőhelikopterek", "reszlet": "Városnéző helikopterek villogó piros–zöld fényekkel, nagy körökben, a versenyzónán kívül.", "hol": "a sugárút nyugati oldala fölött", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N22-053", "kat": "Effekt", "nev": "Hoteltetők tűzijátéka", "reszlet": "Több toronyról egyszerre induló arany és bíbor rakéták, füstjük lassan nyugatra sodródik.", "hol": "sugárút fölött, rajt és cél", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N22-054", "kat": "Effekt", "nev": "Szikraeső a sugárúton", "reszlet": "Nagy sebességnél az alváz súrolása hosszú, narancsszínű szikrafarkat húz az éjszakában.", "hol": "13. kanyar, sugárút", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-055", "kat": "Effekt", "nev": "Szökőkút páraködje", "reszlet": "Szélben a vízsugarak finom permete a pálya fölé szitál, fénysugarakat rajzolva a reflektorokba.", "hol": "sugárút, 13. kanyar környéke", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N22-056", "kat": "Égbolt és időjárás", "nev": "Fényszennyezett sivatagi ég", "reszlet": "Csillagtalan, alul narancsos–lila derengésű fekete ég, néha vékony, alulról megvilágított felhővel.", "hol": "teljes égbolt", "sav": "égbolt", "allapot": "nincs"}
+ ]
+}

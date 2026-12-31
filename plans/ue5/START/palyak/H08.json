@@ -1,0 +1,188 @@
+{
+ "id": "H08",
+ "csoport": "hires",
+ "nev_valodi": "Autodromo Internazionale Enzo e Dino Ferrari",
+ "nev_munka": "Emíliai folyóparti dombpálya",
+ "orszag": "Olaszország",
+ "hely": "Imola, Emilia-Romagna, a Santerno folyó jobb partján",
+ "adatok": {
+  "hossz_m": 4909,
+  "kanyarok": 19,
+  "irany": "ellentétes",
+  "szintkulonbseg_m": 32,
+  "szelesseg_m": [
+   10,
+   15
+  ],
+  "tipus": "állandó",
+  "felulet": "régi vonalú, közepesen érdes aszfalt, javított foltokkal",
+  "leghosszabb_egyenes_m": 700
+ },
+ "karakter": "Régi vágású, keskeny, folyton emelkedő és ejtő pálya, amely egy lakott olasz város szélén, folyó és szőlődombok között fut. Magas rázókövek, közeli kavicságyak, vak kanyarok, óramutatóval ellentétes irány: ritmust kíván, és azonnal büntet.",
+ "kornyezet": {
+  "taj": "Folyóvölgy és lankás szőlődombok találkozása, közvetlenül a város mellett",
+  "eghajlat": "mérsékelt; májusban 16–25 °C, párás, tavaszi záporokkal, nyáron forró",
+  "novenyzet": [
+   "nyárfa",
+   "ciprus",
+   "platán",
+   "olajfa",
+   "szőlő",
+   "mandulafenyő",
+   "hárs",
+   "fűzfa",
+   "akác"
+  ],
+  "talaj": "világosbarna, agyagos dombföld, folyóparti kavics",
+  "hatter": [
+   "észak: a Santerno túloldalán Imola tornyai és cserepes tetői",
+   "dél és délnyugat: szőlős, ciprusos dombok, mögöttük az Appenninek",
+   "kelet: a Rivazza lakott domboldala",
+   "nyugat: a Tosa fölötti zöld dombok"
+  ],
+  "napszak_alap": "tavaszi délután, enyhén párás napfény",
+  "valtozatok": [
+   "felhőszakadás és megáradt folyó",
+   "aranyló alkony a Rivazza dombján",
+   "hajnali folyóköd",
+   "retró hétvége napsütésben, régi autókkal"
+  ]
+ },
+ "szinek": {
+  "rabokovek": [
+   "#C9252C",
+   "#F3F3EE",
+   "#2A7C45"
+  ],
+  "kifutok": [
+   "#B8AD98",
+   "#4A4C4E",
+   "#2A7C45"
+  ],
+  "falak": [
+   "#A7ABAC",
+   "#D9D9D3",
+   "#7C8386"
+  ],
+  "szekek": [
+   "#C7CBCE",
+   "#C22A2F",
+   "#2F619C",
+   "#E3B73C"
+  ],
+  "hangsuly": [
+   "#B9402B",
+   "#C98B4B",
+   "#5F7A3A",
+   "#F0D9A8"
+  ]
+ },
+ "forrasok": [
+  "https://www.wikiwand.com/en/articles/Imola_Circuit",
+  "https://www.racingcircuits.info/europe/italy/imola.html",
+  "https://sport.sky.it/formula-1/formula-1-presentazione-circuito-gp-imola-italia",
+  "https://www.alpine-cars.co.uk/f1/f1-news/imola-through-the-ages-2024.html",
+  "https://autodromoimola.it/?p=4669",
+  "https://emiliaromagnaturismo.it/en/itineraries/discover-racetrack-in-imola",
+  "https://www.motorsport.com/general/news/imola-major-facelift-f1-dream-remains-alive/10790486/",
+  "https://www.thedrive.com/news/imola-tearing-down-history-in-bid-for-f1-calendar-return",
+  "https://www.ilrestodelcarlino.it/imola/cronaca/tre-piani-e-visuale-a-cea4303b"
+ ],
+ "bizonytalan": [
+  "A Tosa melletti új háromszintes rendezvényház és a boxterasz fedésének mai készültsége, végső külseje nem igazolt.",
+  "A 19 kanyaros számozásban több ív teljes gázas töréspont; ezek leírása közelítő.",
+  "A szintkülönbség, a szélesség és a leghosszabb egyenes közelítő érték.",
+  "A lelátók székszíne és a rázókövek zöld sávjának pontos helye becsült alapérték.",
+  "A boxépületi torony jelenlegi burkolata változhat, márkajelzés nélkül építendő.",
+  "Képet, videót nem néztem meg, csak keresési kivonatokat használtam."
+ ],
+ "kanyarok": [
+  {"sz": 1, "nev": "Célegyenes töréspontja", "jelleg": "teljes gázas, enyhe balos", "latvany": "boxfal jobbra, balra tribün, elöl platánok"},
+  {"sz": 2, "nev": "Tamburello bejárata", "jelleg": "közepes-gyors balos fékezés után", "latvany": "kavicságy a külső oldalon, mögötte a park fái"},
+  {"sz": 3, "nev": "Tamburello közepe", "jelleg": "jobbos irányváltás, széles rázókövekkel", "latvany": "bal oldalt a szobros park kerítése virágokkal"},
+  {"sz": 4, "nev": "Tamburello kijárata", "jelleg": "balos kigyorsítás", "latvany": "hosszú, enyhén ívelő út, jobbra a folyót kísérő fák"},
+  {"sz": 5, "nev": "Villeneuve, balos", "jelleg": "gyors balos rövid féktáv után", "latvany": "kavicságy, sűrű lombfal"},
+  {"sz": 6, "nev": "Villeneuve, jobbos", "jelleg": "jobbos kilendülés a Tosa felé", "latvany": "szemben a domb és a lelátó emelkedik"},
+  {"sz": 7, "nev": "Tosa", "jelleg": "lassú balos hajtű, emelkedő kijárattal", "latvany": "domboldalba ágyazott lelátó, teraszok és új rendezvényház"},
+  {"sz": 8, "nev": "Tosa utáni törés", "jelleg": "enyhe jobbos teljes gázzal, meredek emelkedő", "latvany": "villák, kertek és ciprusok a kerítés mögött"},
+  {"sz": 9, "nev": "Piratella", "jelleg": "gyors, vak balos a domb tetején, 5. fokozat", "latvany": "ég és szőlősorok, aztán a völgybe eső út"},
+  {"sz": 10, "nev": "Lejtős jobb törés", "jelleg": "enyhe jobb ív erős lejtőn", "latvany": "a park fái közé merülő pálya"},
+  {"sz": 11, "nev": "Acque Minerali, első", "jelleg": "jobbos lejtő alján, közepes tempó", "latvany": "völgykatlan, kavicságy és füves néződomb"},
+  {"sz": 12, "nev": "Acque Minerali, második", "jelleg": "szűkebb jobbos, emelkedve", "latvany": "magas rázókő, sötét erdő a külső oldalon"},
+  {"sz": 13, "nev": "Acque Minerali kijárata", "jelleg": "enyhe balos meredek emelkedőn", "latvany": "a fák közt felfelé vezető alagútszerű út"},
+  {"sz": 14, "nev": "Variante Alta, jobbos", "jelleg": "kemény fékezés a dombtetőn, szűk jobbos", "latvany": "magas belső rázókő, tribün, világos kavics"},
+  {"sz": 15, "nev": "Variante Alta, balos", "jelleg": "azonnali balos, az autó felugrik", "latvany": "a túloldalon kinyíló lejtős egyenes"},
+  {"sz": 16, "nev": "Rivazza felé vezető törés", "jelleg": "teljes gázas balos, lejtős", "latvany": "a város és a folyóvölgy széles képe"},
+  {"sz": 17, "nev": "Rivazza, első", "jelleg": "erős fékezés lejtőn, balos", "latvany": "emberrel teli domboldal a külső ívnél"},
+  {"sz": 18, "nev": "Rivazza, második", "jelleg": "balos, a lejtő alján nyíló kijárattal", "latvany": "kavicságy, balra beépített domb, szemben fák"},
+  {"sz": 19, "nev": "Célegyenes előtti hajlat", "jelleg": "teljes gázas jobbos a régi sikán helyén", "latvany": "boxépület és torony a hosszú egyenes végén"}
+ ],
+ "latvanypillanatok": [
+  {"hol": "Tamburello", "mit": "Kamera a szobor válla fölött, mögötte átsuhanó versenyautó"},
+  {"hol": "Tosa", "mit": "A hajtű után a mezőny egymás mögött kapaszkodik fel a villák közé"},
+  {"hol": "Piratella", "mit": "Vak dombtető, hirtelen feltáruló völgy és szőlősorok"},
+  {"hol": "Acque Minerali", "mit": "A zöld katlan mélyéről alulról felfelé fényképezett autó"},
+  {"hol": "Variante Alta", "mit": "Rázókőn elszakadó kerekek szemmagasságból"},
+  {"hol": "Rivazza", "mit": "Zuhanó féktáv, szemben emberrel borított domb alkonyfényben"},
+  {"hol": "Légi kép", "mit": "Folyó, boxsor, kör alakban lakóházak és a terrakotta város egyetlen képen"}
+ ],
+ "tetelek": [
+  {"azonosito": "H08-001", "kat": "Pálya és útfelület", "nev": "Foltozott régi aszfalt", "reszlet": "Világosabb és sötétebb szürke javítócsíkok, finom repedéskitöltéssel; a dombokon hosszanti vízfolyásnyomokkal.", "hol": "végig a körön", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-002", "kat": "Pálya és útfelület", "nev": "Keskeny dombi egyenes", "reszlet": "A pálya két oldalán alig pár méter fű van, ezért az út keskeny szalagnak látszik a domboldal előtt.", "hol": "7. és 9. kanyar között", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-003", "kat": "Pálya és útfelület", "nev": "Szakadó lejtő", "reszlet": "Az él után az út gyorsan esik a völgybe, aszfaltján az összes kerék terhelésnyoma sötét sávként fut.", "hol": "9–11. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-004", "kat": "Pálya és útfelület", "nev": "Megszűnt sikán nyoma", "reszlet": "A hajdani lassító szerpentin helyén színeltérés, régi peremkő és lezárt aszfaltnyúlvány maradt.", "hol": "19. kanyar és a célegyenes eleje", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-005", "kat": "Pályaszegély és berendezés", "nev": "Magas dombtetői rázókő", "reszlet": "Vastag, éles emelkedésű belső rázókő, amelytől az autók két kerékre billennek; piros-fehér, gumival erősen feketített.", "hol": "14–15. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-006", "kat": "Pályaszegély és berendezés", "nev": "Olasz színű rázókövek", "reszlet": "Piros-fehér tömbök zöld hátsó sávval, a lábuknál apró kavicsokkal és lekopott szélekkel.", "hol": "2–6. és 17–18. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-007", "kat": "Pályaszegély és berendezés", "nev": "Közeli kavicságyak", "reszlet": "Világos, homokszínű kavics közvetlenül a rázókő után, mély barázdákkal; több helyen aszfaltot váltott fel.", "hol": "2–4., 9., 11–12., 14. és 17–18. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-008", "kat": "Pályaszegély és berendezés", "nev": "Több rétegű abroncsfal", "reszlet": "Fehér gumiszalaggal összefogott, több soros abroncsfal a kavicságy végén, mögötte szürke korlát.", "hol": "2., 7., 9. és 17. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-009", "kat": "Pályaszegély és berendezés", "nev": "Zajvédő falak", "reszlet": "Magas, zöldes-szürke panelsor növényfuttatással a lakóházak felé, alul fröccsenő sárral.", "hol": "a városhoz közeli szakaszok", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-010", "kat": "Pályaszegély és berendezés", "nev": "Drótháló a park felől", "reszlet": "Régi, sűrű kerítés, amelyre a látogatók zászlót, sálat, szalagot és virágot kötnek; a szál rozsdás.", "hol": "2–4. kanyar külső oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-011", "kat": "Látványosság", "nev": "Elgondolkodó versenyző szobra", "reszlet": "Kétméteres bronzalak ülve, lehajtott fejjel, overallban; talapzatát virág, levél és kis zászló lepi el.", "hol": "Tamburello belső parkja, a pályától kb. 40–60 m", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-012", "kat": "Látványosság", "nev": "Kanadai versenyző emlékműve", "reszlet": "A második kanyarcsoport névadójának kis kő- és fémemléke a járda mellett, friss virágokkal.", "hol": "5–6. kanyar közelében, a park felől", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-013", "kat": "Kis tárgy", "nev": "Kerítésre írt üzenetek", "reszlet": "Kézzel festett kövek, fakó fényképek, kis brazil és osztrák zászlók, átázott levelek műanyag tokban.", "hol": "2. kanyar kerítése", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-014", "kat": "Nézőtér és tömeg", "nev": "Rivazza domboldali tömege", "reszlet": "Meredek, füves lejtő emberrel tele, létrákkal, napernyőkkel, kötélhez rögzített székekkel és hatalmas vörös lepellel.", "hol": "17–18. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-015", "kat": "Nézőtér és tömeg", "nev": "Rivazza lelátói", "reszlet": "Domboldalba lépcsőzött csőtribünök piros, kék és szürke székekkel; közöttük keskeny földes lépcsők.", "hol": "17. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-016", "kat": "Nézőtér és tömeg", "nev": "Tosa lelátóív", "reszlet": "Betonalapú, enyhén ívelt tribün a kanyar köré húzva, felső sora már a domb útjával egy szinten.", "hol": "7. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-017", "kat": "Nézőtér és tömeg", "nev": "Célegyenes tribünje", "reszlet": "Hosszú lelátó lapos tetővel, alatta büfék és lépcsőházak; közvetlenül szemben a boxsorral.", "hol": "célegyenes bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-018", "kat": "Nézőtér és tömeg", "nev": "Sikándombi lelátó", "reszlet": "Közepes acéltribün, ahonnan a rázókőn ugráló autók szemmagasságban látszanak.", "hol": "14–15. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-019", "kat": "Nézőtér és tömeg", "nev": "Minerali néződombja", "reszlet": "Fás-füves katlan, piknikező családokkal, pokrócokkal és hűtőtáskákkal; a völgy felerősíti a motorhangot.", "hol": "11–12. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-020", "kat": "Épület és építmény", "nev": "Nézők a lakások erkélyén", "reszlet": "A pályára néző családi házak teraszán asztaltársaság, létra a kerítésnél, tetőn ülő fiatalok.", "hol": "7–8. és 17–18. kanyar környéke", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-021", "kat": "Épület és építmény", "nev": "Pályaközeli villák", "reszlet": "Okker és terrakotta vakolatú, zöld zsalus házak olajfás kerttel, alig 30–80 méterre az aszfalttól.", "hol": "8–9. és 16–18. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-022", "kat": "Box és műhely", "nev": "Megőrzött boxtorony", "reszlet": "Karcsú, magas, szögletes irányító- és jelzőtorony; az átépítés előtti boxsor egyetlen megtartott része.", "hol": "célegyenes jobb oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-023", "kat": "Box és műhely", "nev": "Hosszú új boxsor", "reszlet": "2007-re újjáépített, világos, lapos garázsépület, kiugró erkéllyel és üveges kezelőtermekkel.", "hol": "célegyenes jobb oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-024", "kat": "Box és műhely", "nev": "Boxterasz fokozatos fedése", "reszlet": "Könnyű vázas, árnyékoló tető a boxsor fölött; szerkeszthetően fedett és nyitott állapotban is szükséges.", "hol": "a boxépület teteje", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-025", "kat": "Box és műhely", "nev": "Hosszú, szűk boxutca", "reszlet": "A pályával párhuzamos, enyhén hajló boxutca; a paddock kevés mélysége miatt a kocsik szorosan állnak.", "hol": "célegyenes jobb oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-026", "kat": "Box és műhely", "nev": "Folyó és pálya közé szorult paddock", "reszlet": "Keskeny aszfaltcsík kamionokkal, magas védőfallal a víz felől, frissen aszfaltozott résszel.", "hol": "a boxsor mögött, észak felé", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-027", "kat": "Épület és építmény", "nev": "Új háromszintes dombház", "reszlet": "Világos, teraszos rendezvényház nagy üvegfelületekkel a lebontott parasztház helyén.", "hol": "7. kanyar domboldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-028", "kat": "Terep és víz", "nev": "Santerno folyó", "reszlet": "Sekély, zöldesbarna víz kavicszátonyokkal, vízlépcsővel és nádassal; esőben iszapos, gyors folyam.", "hol": "a célegyenes jobb oldalán, a paddock mögött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-029", "kat": "Terep és víz", "nev": "Áradásnyomok", "reszlet": "Magasan fennakadt ágak, iszapcsík a falon és frissen erősített partvédő kő emlékeztet a 2023-as árvízre.", "hol": "folyópart és paddockfal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-030", "kat": "Épület és építmény", "nev": "Folyóhíd a városból", "reszlet": "Hosszú, többnyílású közúti híd, amelyen gyalogos szurkolók özönlenek a főbejárat felé.", "hol": "a paddocktól keletre-északra", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-031", "kat": "Növényzet", "nev": "Vén platánok a park útján", "reszlet": "Foltos kérgű, széles koronájú fák, amelyek árnyéka eléri a pálya kerítését.", "hol": "1–4. kanyar mellett", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-032", "kat": "Növényzet", "nev": "Ásványvizes park erdeje", "reszlet": "Vegyes tölgy, hárs, akác és bükkös hatású árnyékos liget, sétányokkal, tavasszal zöldellő aljnövényzettel.", "hol": "10–13. kanyar körül", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-033", "kat": "Növényzet", "nev": "Szőlősorok a dombokon", "reszlet": "Szabályos, fakaróval támasztott sorok, tavasszal friss világoszöld levéllel, közöttük barna földsávval.", "hol": "dél, a 8–14. kanyar mögött", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H08-034", "kat": "Növényzet", "nev": "Ciprusok a villák mentén", "reszlet": "Karcsú, sötétzöld oszlopok párban vagy sorban, erős függőleges ritmust adnak a lankás háttérnek.", "hol": "8–10. és 16. kanyar külső dombjai", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-035", "kat": "Növényzet", "nev": "Folyóparti nyárfasor", "reszlet": "Magas, remegő levelű nyárfák; májusban fehér pihék úsznak a pálya fölött.", "hol": "a paddock mögött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-036", "kat": "Épület és építmény", "nev": "Imola óvárosi tornyai", "reszlet": "Terrakotta tetők fölött templomkupola és téglatornyok, egyikük karcsú harangtorony.", "hol": "észak, kb. 1–1,5 km", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H08-037", "kat": "Épület és építmény", "nev": "Négyszögletes vár", "reszlet": "Lapos, vaskos téglavár négy kerek saroktoronnyal és száraz árokkal, magas légi képen felismerhető.", "hol": "észak-északnyugat, kb. 1 km", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H08-038", "kat": "Terep és víz", "nev": "Appenninek kék hullámai", "reszlet": "Egymás mögött halványuló, lekerekített hegygerincek, tavasszal zöldek, messzebb szürkéskékek.", "hol": "délnyugat, 15–40 km", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H08-039", "kat": "Épület és építmény", "nev": "Magányos dombtetői templom", "reszlet": "Kis, világos, tornyos épület szőlősorok és ciprusok között, este meleg reflektorfénnyel.", "hol": "déli dombok", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H08-040", "kat": "Épület és építmény", "nev": "Rivazza felüljáró alagútja", "reszlet": "Szűk, beton gyalogos- és kocsialuljáró a pálya alatt, falán régi versenyplakátokkal.", "hol": "a 17–19. kanyar környéke", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-041", "kat": "Kis tárgy", "nev": "Piadina-sütő bódé", "reszlet": "Lapos kenyeret sütő fémlapos kis pavilon, sonkás táblával, papírba csomagolt szeletekkel és rövid sorral.", "hol": "főbejárat és Rivazza", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-042", "kat": "Kis tárgy", "nev": "Motorolaj szagú régiségpiac", "reszlet": "Ponyvás asztalok régi kerekekkel, programfüzetekkel, alkatrészekkel és sima makettdobozokkal.", "hol": "a pálya tere, retró változat", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-043", "kat": "Forgalom és egyéb jármű", "nev": "Parkoló robogók tömege", "reszlet": "Több száz színes robogó és kisautó szorosan a platánfák alatt, bukósisak a kormányon.", "hol": "városi bejárat és folyópart", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-044", "kat": "Karakter", "nev": "Többnemzedékes helyi családok", "reszlet": "Nagyapa régi vörös sapkában, unoka fülvédővel, közös kosárral; nyugodt, városi ünnep hangulata.", "hol": "Tosa és a dombok", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-045", "kat": "Karakter", "nev": "Virágot hozó látogatók", "reszlet": "Csendes kis csoport a szobornál, lehúzott sapkával, mobillal fényképezve, távolabb motorhanggal.", "hol": "Tamburello parkja", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-046", "kat": "Effekt", "nev": "Kavicsfröccs a sikánnál", "reszlet": "Rázókőről leváló hátsó kerék világos kőzáport terít az aszfaltra, port húz az emelkedő fölé.", "hol": "15. kanyar kijárata", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-047", "kat": "Effekt", "nev": "Fékpor és szikrazápor a lejtőn", "reszlet": "A Rivazza előtti összenyomódásnál alacsony szikracsík, a tárcsákból vékony fekete por.", "hol": "16–17. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-048", "kat": "Égbolt és időjárás", "nev": "Tavaszi záporfelhő", "reszlet": "Sötétkék felhőfal az Appenninek fölött, előtte még napos zöld dombokkal; gyors fényváltás.", "hol": "délnyugat felől", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "H08-049", "kat": "Fény", "nev": "Alkonyi dombfény", "reszlet": "Oldalról érkező, mézszínű fény, amely a lelátó nézőinek hosszú árnyékát a kavicságyra vetíti.", "hol": "17–18. kanyar, este", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-050", "kat": "Kis tárgy", "nev": "Városi lobogósor", "reszlet": "Piros-fehér és olasz háromszínű zászlók házak ablakán és lámpaoszlopon, egyes rudakon régi szalaggal.", "hol": "bejárati út és híd", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-051", "kat": "Terep és víz", "nev": "Emelkedő parkösvények", "reszlet": "Murvás, korlátos utak kötik össze a völgyet a lelátókkal; esőben sárgás patakok folynak rajtuk.", "hol": "10–14. kanyar mögött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-052", "kat": "Kis tárgy", "nev": "Városi futók a pályán", "reszlet": "Edzésnapon kívül megnyitott kapuk, kerékpárosok és futók az aszfalton; nyugodt, helyi változat.", "hol": "célegyenes és teljes kör, versenyen kívül", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-053", "kat": "Épület és építmény", "nev": "Parkbeli medence és sporttelep", "reszlet": "Alacsony pavilonok, füves pályák és kék medencefolt a versenypálya belső parkrészében, ellenőrizendő helyen.", "hol": "a pálya által körülzárt terület", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-054", "kat": "Pályaszegély és berendezés", "nev": "Tosa belső támfala", "reszlet": "Alacsony beton lábazat fűvel és piros-fehér felső sávval, régi karcolásokkal, mellette pályabírói kapu.", "hol": "7. kanyar belső oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-055", "kat": "Kis tárgy", "nev": "Kiállított régi versenyplakátok", "reszlet": "Kifakult, üveg mögé tett rajzos plakátok sora, saját tervezésű autókkal és évszámokkal, sarkukon párafolttal.", "hol": "főbejárat és gyalogos aluljáró", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H08-056", "kat": "Terep és víz", "nev": "Meredek Tosa-emelkedő töltése", "reszlet": "Rövidre nyírt, zöld földtöltés lépcsőnyomokkal és agyagos kopásokkal; tövében kis betonárok vezeti le a vizet.", "hol": "7. és 8. kanyar között, külső oldal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H08-057", "kat": "Fény", "nev": "Boxterasz esti fényei", "reszlet": "Meleg fehér lámpasor a terasz élén, amely a nedves célegyenesen hosszú csíkokban tükröződik.", "hol": "célegyenes jobb oldala, alkonyat", "sav": "közeli", "allapot": "nincs"}
+ ]
+}

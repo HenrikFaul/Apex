@@ -1,0 +1,191 @@
+{
+ "id": "H11",
+ "csoport": "hires",
+ "nev_valodi": "Hockenheimring Baden-Württemberg",
+ "nev_munka": "Rajnai stadionos erdőpálya",
+ "orszag": "Németország",
+ "hely": "Hockenheim, Baden-Württemberg, a Felső-Rajna-síkság",
+ "adatok": {
+  "hossz_m": 4574,
+  "kanyarok": 17,
+  "irany": "óramutató szerint",
+  "szintkulonbseg_m": 5,
+  "szelesseg_m": [
+   10,
+   15
+  ],
+  "tipus": "állandó",
+  "felulet": "közepesen érdes, foltokban javított aszfalt",
+  "leghosszabb_egyenes_m": 1050
+ },
+ "karakter": "Két arcú pálya: előbb erdőszélen futó nagy sebességű rész a hosszú, enyhén balra hajló Parabolikával és a szűk hajtűvel, majd a Motodrom, ahol hatalmas betonlelátók zárt stadionja fogadja a mezőnyt. Szinte teljesen sík, mégis egyedi a stadionba belövő gyors jobbos és a döntött Sachskurve. A fák között ma is ott a régi, elbontott erdei egyenesek emléke.",
+ "kornyezet": {
+  "taj": "teljesen sík Rajna-menti homokvidék telepített erdővel, közvetlenül mellette kisváros és autópálya",
+  "eghajlat": "meleg, párás; július végén 25–33 °C, délutáni zivatarok, ősszel és télen köd",
+  "novenyzet": [
+   "erdeifenyő (Pinus sylvestris)",
+   "bükk",
+   "kocsányos tölgy",
+   "vörös tölgy",
+   "nyír",
+   "gyertyán",
+   "akác",
+   "szeder, páfrány"
+  ],
+  "talaj": "szürkésbarna, laza folyami homok erdei avarral",
+  "hatter": [
+   "nyugat–délnyugat: Hockenheim háztetői és az A6-os autópálya",
+   "északkelet–kelet: egybefüggő sík erdő",
+   "kelet: az Odenwald alacsony kék gerince Heidelberg felé",
+   "nyugat: távoli Pfalzi-erdő hegylánca és Rajna-menti ipari kémények"
+  ],
+  "napszak_alap": "júliusi délután, meleg párás napfény fehér gomolyokkal",
+  "valtozatok": [
+   "hirtelen nyári felhőszakadás száraz és vizes szakaszokkal",
+   "őszi reggeli köd rozsdás lombokkal",
+   "esti rendezvény stadionfényekkel és tűzijátékkal",
+   "archív kihívás: a régi erdei pálya feltáratlan nyoma ködben"
+  ]
+ },
+ "szinek": {
+  "rabokovek": [
+   "#C9222B",
+   "#F2F2EE"
+  ],
+  "kifutok": [
+   "#77797B",
+   "#B9A47C",
+   "#3C6E47"
+  ],
+  "falak": [
+   "#BFC1BF",
+   "#ECECE7",
+   "#2B4F8C"
+  ],
+  "szekek": [
+   "#D2232A",
+   "#F0C419",
+   "#2F5DA8",
+   "#A7ABAD"
+  ],
+  "hangsuly": [
+   "#E10600",
+   "#FFCC00",
+   "#111111"
+  ]
+ },
+ "forrasok": [
+  "https://www.hockenheimring.de/wp-content/uploads/2025/01/250114_HoRi_Magazin_Lageplan_A4_eng.pdf",
+  "https://www.hockenheimring.de/wp-content/uploads/2022/03/220322_Streckenplan_DIN_A4_web.pdf",
+  "https://en.wikipedia.com/wiki/Hockenheimring",
+  "https://www.racingcircuits.info/europe/germany/hockenheimring.html",
+  "https://www.iracing.com/tracks/hockenheimring/",
+  "https://www.pistenclub.de/en/tracks/de/hhr",
+  "https://www.motorsportmagazine.com/archive/article/august-2026/23/hockenheims-forest-straights-the-circuit-formula-1-left-behind/",
+  "https://www.motorsportweek.com/?p=19101",
+  "https://world-architects.com/en/projects/view/experience-center-hockenheim",
+  "https://www.racefans.net/?p=11281",
+  "https://crash.net/track/76/hockenheimring"
+ ],
+ "bizonytalan": [
+  "A források keresési kivonatból származnak, az oldalakat, térképeket és videókat nem nyitottam meg.",
+  "A kanyarszám forrásonként eltér: az F1-es vonalra 17, más számozás 13–14 kanyart ad.",
+  "Az 5 m szintkülönbség becslés, forrásban nem találtam számot; a pálya lényegében sík.",
+  "A Parabolika hosszát a források kb. 1 km-nek adják; pontosan nem egyenes, hanem enyhe ív.",
+  "A Jim Clark-emlékhely leírása forrásonként eltér (a mai 2. kanyar külső oldala, illetve az erdő); a mai helyet térképen ellenőrizni kell.",
+  "A lelátók összkapacitása 120–130 ezer körül szerepel, lelátónként nem ellenőrzött; ülésszínek emlékezetből.",
+  "A 2025–2026-os épületfejlesztések és az aszfalt állapota nem ismert teljesen.",
+  "A középső kanyarok nevei (4–5., 7–11., 14–16.) leíró nevek, nem hivatalosak."
+ ],
+ "kanyarok": [
+  {"sz": 1, "nev": "Nordkurve", "jelleg": "gyors, közel derékszögű jobbos, keskeny kijárat, sík", "latvany": "a rajtegyenes lelátói után kinyíló erdőszél, kavicságy és széles rázókő"},
+  {"sz": 2, "nev": "Einfahrt Parabolika", "jelleg": "erős fékezés, lassú, több mint derékszögű jobb, széles bejárat", "latvany": "egyenesen előre a fák közt eltűnő régi pálya nyoma"},
+  {"sz": 3, "nev": "Kivezető balos", "jelleg": "közepes balos, a lassú jobbos után azonnali irányváltás", "latvany": "bal oldalon füves terület, jobbra fasor"},
+  {"sz": 4, "nev": "Parabolika-bevezető", "jelleg": "enyhe bal ív teljes gázon", "latvany": "összeszűkülő fakulissza, kerítés és pályabírói állás"},
+  {"sz": 5, "nev": "Parabolika", "jelleg": "kb. 1 km-es, folyamatosan enyhén balra hajló gyorsító szakasz, 320 km/h fölött", "latvany": "erdőfal balra, hosszan elforduló perspektíva, a végén távolságtáblák"},
+  {"sz": 6, "nev": "Spitzkehre (Hajtű)", "jelleg": "a legnagyobb fékezés, kb. 160 fokot forduló lassú jobb, széles bejárat", "latvany": "óriási aszfaltos kifutó, szemben lelátó"},
+  {"sz": 7, "nev": "Hajtű utáni gyors jobbos", "jelleg": "padlógázos jobb hajlat", "latvany": "távolban már a stadion tribünjei"},
+  {"sz": 8, "nev": "Aréna-balos", "jelleg": "fékezés, közepes balos, amelyből nehéz visszagyorsítani", "latvany": "közeli lelátók íve, piros-fehér rázókő"},
+  {"sz": 9, "nev": "Aréna-balos folytatása", "jelleg": "szűkülő bal, türelmes gázadás", "latvany": "belső füves domb, vendégsátrak"},
+  {"sz": 10, "nev": "Aréna-jobbos", "jelleg": "gyorsuló jobb irányváltás", "latvany": "széles aszfalt kifutó és betonlelátó"},
+  {"sz": 11, "nev": "Hosszú aréna-kijárat", "jelleg": "elnyújtott, nyíló jobb a stadion felé vezető egyenesre", "latvany": "a Motodrom betonfala fölé magasodik a tömeg"},
+  {"sz": 12, "nev": "Stadionbejáró jobbos", "jelleg": "nagyon gyors, bátorságpróba jobbos, kifelé széles rázókővel", "latvany": "az erdő helyett hirtelen körülzáró stadion és hangfal"},
+  {"sz": 13, "nev": "Sachskurve", "jelleg": "lassú, visszafordító bal, jól érezhető döntéssel", "latvany": "meredek földdomb és lelátó, mindenki közelről látja"},
+  {"sz": 14, "nev": "Motodrom átvezető jobbos", "jelleg": "enyhe gyors jobb, enyhe púp", "latvany": "bal oldalon magas betontribün"},
+  {"sz": 15, "nev": "Déli jobbos-előkészítő", "jelleg": "közepes jobb ív, fékezve bevezet", "latvany": "boxépület hátulja és paddock látszik"},
+  {"sz": 16, "nev": "Südkurve első része", "jelleg": "közepes jobb, szűk belső ív", "latvany": "déli lelátófal, kavicságy"},
+  {"sz": 17, "nev": "Südkurve kijárata", "jelleg": "gyorsuló jobbos a rajtegyenesre, betonfal közel", "latvany": "a két szemben álló lelátó közt megnyíló célegyenes"}
+ ],
+ "latvanypillanatok": [
+  {"hol": "12. kanyar", "mit": "Fedélzeti kamera: erdő, majd egyetlen pillanat alatt a zárt stadion belső fala."},
+  {"hol": "Parabolika", "mit": "Oldalsó követés fatörzsek között villódzó napfényben, 320 km/h fölött."},
+  {"hol": "Spitzkehre", "mit": "Teleobjektíves fékpárbaj az elnyíló kanyarbejáratban."},
+  {"hol": "Sachskurve", "mit": "A döntés alsó pontjáról a mezőny és a körülötte lévő teljes lelátókatlan."},
+  {"hol": "Erdőhatár esőben", "mit": "Vizes erdőszakaszból száraz stadionba érő autó, mögötte acélkék felhő."},
+  {"hol": "Régi pálya", "mit": "Drónkép a fiatal erdő egyenes korhatáráról, majd átúszás a mai mezőnyre."},
+  {"hol": "Esti futam", "mit": "Nedves aszfalton reflektorcsíkok, színes ülések és tűzijáték a lelátó fölött."}
+ ],
+ "tetelek": [
+  {"azonosito": "H11-001", "kat": "Autó", "nev": "Fényszórós amatőr pályaautók", "reszlet": "Nyílt pályanapi vegyes sor: kupék, kis sportkocsik, kopott versenyülések, ragasztott rajtszámok; jelvény nélkül.", "hol": "teljes pálya, hétköznapi változat", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-002", "kat": "Autó", "nev": "Gyorsulási versenygépek", "reszlet": "Hosszú, keskeny orrú csővázas autók óriási hátsó gumikkal, külön nyári gyorsulási rendezvényhez.", "hol": "rajtegyenes külön rendezvényváltozat", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-003", "kat": "Forgalom és egyéb jármű", "nev": "Autópálya-dugó az A6-oson", "reszlet": "Hosszú kamion- és lakókocsisor kék táblák alatt, a stadion mögött.", "hol": "délnyugati oldal", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H11-004", "kat": "Forgalom és egyéb jármű", "nev": "Lakóautó-város", "reszlet": "Több száz fehér és bézs lakóautó, öreg katonai teherautó és felállított emelvény zászlóval.", "hol": "erdőszéli kemping", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H11-005", "kat": "Forgalom és egyéb jármű", "nev": "Kisvasúti elővárosi szerelvény", "reszlet": "Piros regionális motorvonat halad a városi töltésen, eső után csillogó tetővel.", "hol": "nyugati háttér", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H11-006", "kat": "Karakter", "nev": "Kürtös, dobos stadionnézők", "reszlet": "Kézi kürt, nagydob, sálak és horgászkalapok; egy-egy tribün ritmusban válaszol a másiknak.", "hol": "Motodrom", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-007", "kat": "Karakter", "nev": "Állványépítő kempingezők", "reszlet": "Faanyagból ácsolt magánkilátó kanapéval, hordóval és kis tetővel, rajta integető csoport.", "hol": "hajtű mögötti erdőszél", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-008", "kat": "Karakter", "nev": "Esőköpenyes tömeg", "reszlet": "Másodpercek alatt átlátszó, kék és sárga esőköpenyek színezik át a lelátót, közben sokan maradnak.", "hol": "Motodrom, zivatar-változat", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-009", "kat": "Karakter", "nev": "Pályabíróváltás kézikocsival", "reszlet": "Kopott narancs overallok, piros kézikocsin seprűk és olajfelszívó zsákok.", "hol": "2., 6., 12. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-010", "kat": "Nézőtér és tömeg", "nev": "Déli óriáslelátó", "reszlet": "Hosszú, meredek, több szintes fedett betontribün, sötét árnyékos felső sorokkal és színes ülésmezőkkel.", "hol": "Südkurve és célegyenes külső oldal", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-011", "kat": "Nézőtér és tömeg", "nev": "Északi lelátó", "reszlet": "Világos betonbordákkal tagolt, magas tribün, amely a rajtegyenestől a Nordkurve felé fut.", "hol": "Nordkurve előtt", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-012", "kat": "Nézőtér és tömeg", "nev": "Keleti stadionlelátó", "reszlet": "Nagy, fedetlen lejtős ülésfal, amely az erdő felől jövő autók számára egyszer csak betölti a képet.", "hol": "12–13. kanyar külső", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-013", "kat": "Nézőtér és tömeg", "nev": "Belső tribün", "reszlet": "Alacsonyabb, a stadion füves közepén álló lelátó, ahonnan körbe lehet követni a mezőnyt.", "hol": "Motodrom belső tere", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-014", "kat": "Nézőtér és tömeg", "nev": "Hajtűlelátó", "reszlet": "Széles tribünív a legerősebb fékezőzóna mögött, üres napokon erdei madarak hangja veszi körül.", "hol": "6. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-015", "kat": "Nézőtér és tömeg", "nev": "Emelt földteraszok", "reszlet": "Füves dombra vágott betonfokok, repedezett élekkel, rövid gyeppel és mohával.", "hol": "13. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-016", "kat": "Nézőtér és tömeg", "nev": "Üres ülések mintázata", "reszlet": "Fakult piros, sárga, kék és szürke székek mozaikja, hétköznapokon visszapattanó motorhanggal.", "hol": "teljes Motodrom", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-017", "kat": "Pálya és útfelület", "nev": "Lassú ív a széles Parabolikán", "reszlet": "Alig észrevehető balos görbület több sötét gumisávval, az út széle felé egyre világosabb aszfalttal.", "hol": "5. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-018", "kat": "Pálya és útfelület", "nev": "Döntött stadionhajtű", "reszlet": "A burkolat kifelé láthatóan emelkedik, középen sötét gumisáv és aszfaltjavító téglalapok.", "hol": "13. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-019", "kat": "Pálya és útfelület", "nev": "Hajtű blokkolási nyomai", "reszlet": "Sűrű, párhuzamos fekete csíkok, amelyek a csúcsponton túlra egyenesen futnak.", "hol": "6. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-020", "kat": "Pálya és útfelület", "nev": "Gyorsulási rajtsáv ragacsos felülete", "reszlet": "Két fényes, csaknem fekete gumival bevont nyomsáv, melyen a cipő is cuppan.", "hol": "rajtegyenes, külön rendezvényváltozat", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-021", "kat": "Pálya és útfelület", "nev": "Erdőbe futó aszfaltcsonk", "reszlet": "Kiszélesedő régi ág rövid darabja mohával, gátló földsánccal; mögötte fiatal erdő zárja az egykori egyenest.", "hol": "2. kanyar külső oldal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-022", "kat": "Pálya és útfelület", "nev": "Belső kiskör csatlakozásai", "reszlet": "Többszörös aszfaltkapuk sárga leválasztóval és fehér X-szel a rövidebb pályaváltozatokhoz.", "hol": "Motodrom és 3. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-023", "kat": "Pályaszegély és berendezés", "nev": "Lapos piros-fehér rázókövek", "reszlet": "Széles, simára koptatott blokkok, kijáratnál zöld műfüves szegéllyel és fekete gumival.", "hol": "1., 12., 17. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-024", "kat": "Pályaszegély és berendezés", "nev": "Zöld kifutósáv", "reszlet": "Fakó sötétzöld festés a rázókő mögött, foltosan előbukkanó szürke aszfalttal.", "hol": "aréna-rész, 8–11. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-025", "kat": "Pályaszegély és berendezés", "nev": "Bézs homokos kavicságyak", "reszlet": "Folyami eredetű apró kavics, mély gereblyenyomokkal és fenyőtobozokkal.", "hol": "1., 12., 13. és 17. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-026", "kat": "Pályaszegély és berendezés", "nev": "Hajtű óriás aszfaltkifutója", "reszlet": "Széles egyenes továbbvezető mező merőleges piros-fehér habtömb-kapuval.", "hol": "6. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-027", "kat": "Pályaszegély és berendezés", "nev": "Erdőszéli háromsoros korlát", "reszlet": "Horganyzott szalagkorlát zöld, algás oszlopokkal, mögötte magas háló és levágott ágak.", "hol": "Parabolika bal, külső oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-028", "kat": "Pályaszegély és berendezés", "nev": "Kék-fehér gumifal", "reszlet": "Zsineggel kötött gumiköteg kék szalagtakaróval, amelyen fehér súrolásfoltok ülnek.", "hol": "13. és 16–17. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-029", "kat": "Box és műhely", "nev": "Lapos, hosszú boxépület", "reszlet": "Többszintes üveg-acél vendégsáv a garázssor fölött, vízszintes fehér panelekkel és előretolt terasszal.", "hol": "rajtegyenes belső oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-030", "kat": "Box és műhely", "nev": "Paddock konferenciaház", "reszlet": "Kocka jellegű üvegpavilon fa hatású belsővel, fogadóterasszal.", "hol": "paddock déli része", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-031", "kat": "Box és műhely", "nev": "Régi szerelőudvar", "reszlet": "Barna térkő, kis lakatosműhely, acélszekrények és gyűrött csarnokajtók őrzik a régebbi pálya hangulatát.", "hol": "paddock széle", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-032", "kat": "Box és műhely", "nev": "Széles, füves paddockparkoló", "reszlet": "Homokos altalajú gyep keréknyomokkal, versenykocsi-utánfutókkal és ideiglenes kábelhidakkal.", "hol": "3. kanyar belső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-033", "kat": "Épület és építmény", "nev": "Sportautós élményközpont", "reszlet": "Fekete-szürke modern, konzolos kétszintes épület nagy üvegfallal; saját névtelen homlokzattal, előtte kezelhetőségi kör és kis terepdomb.", "hol": "pálya keleti/belső része", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-034", "kat": "Épület és építmény", "nev": "Stadion melletti szálloda", "reszlet": "Többszintes, világos vakolatú épület pályára néző erkélyekkel, közvetlenül a lelátók mögött.", "hol": "Motodrom nyugati széle", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-035", "kat": "Épület és építmény", "nev": "Pályamúzeum csarnoka", "reszlet": "Régi versenymotorokat és autókat őrző alacsony hall ipari ablakokkal és öntött betonpadlóval.", "hol": "főbejárat környéke", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-036", "kat": "Épület és építmény", "nev": "Üveges versenyirányítás", "reszlet": "A boxépület végéből kiemelkedő torony, ferde szürke üveggel és kültéri lépcsővel.", "hol": "cél", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-037", "kat": "Épület és építmény", "nev": "Átkelőhíd a pálya fölött", "reszlet": "Zárt, szögletes acélhíd lépcsőházakkal, sima színes oldallappal.", "hol": "rajtegyenes vége", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-038", "kat": "Épület és építmény", "nev": "Hockenheim háztetői", "reszlet": "Vörös cseréptetők, templomtornyok, malomszerű raktárak és kertes sorházak.", "hol": "nyugat, 1 km", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H11-039", "kat": "Épület és építmény", "nev": "Hulladéklerakó-domb", "reszlet": "Lapos, füvesített mesterséges domb szellőzőcsövekkel, a sík táj meglepő magaslata.", "hol": "északnyugati háttér, ellenőrizendő", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H11-040", "kat": "Épület és építmény", "nev": "Rajna-menti hűtőtornyok", "reszlet": "Két széles betonhengersziluett és kémények a párában, fehér gőz nélkül vagy ritkán gomolygással.", "hol": "nyugati–délnyugati horizont", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H11-041", "kat": "Látványosság", "nev": "Motodrom-katlan", "reszlet": "A mezőny az erdőből egy zárt, több tízezres amfiteátrumba érkezik; hang és szín egyszerre erősödik.", "hol": "12–17. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-042", "kat": "Látványosság", "nev": "Emlékkő az erdőszélen", "reszlet": "Egyszerű faragott kő kis bekerített tisztáson, friss virágokkal és kis bronz felirattáblával.", "hol": "2. kanyar külső környéke, pontos hely ellenőrizendő", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-043", "kat": "Látványosság", "nev": "Eltűnt erdei egyenes nyílása", "reszlet": "A mai fiatal fák korosztályhatára egyenes folyosót rajzol, amely légi felvételen elárulja a régi pályát.", "hol": "2. kanyartól északkeletre", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H11-044", "kat": "Látványosság", "nev": "Régi sikán tisztása", "reszlet": "Megritkított, homokos térség aszfaltmorzsával és bokrok közt rozsdás korlátcsonkkal, felfedezhető titkos hely.", "hol": "északkeleti erdő, javasolt elem", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H11-045", "kat": "Növényzet", "nev": "Erdeifenyő-fal", "reszlet": "Egyenes, felül narancsvörös törzsek, magasan ülő szürkészöld koronával; a tövükben páfrány.", "hol": "Parabolika bal, külső oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-046", "kat": "Növényzet", "nev": "Újratelepített fiatal erdő", "reszlet": "Sűrű, 10–15 méteres egykorú tölgy, bükk és nyír, sorokba rendezett ültetéssel.", "hol": "régi pálya helye", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-047", "kat": "Növényzet", "nev": "Vörös tölgy őszi színei", "reszlet": "Mélyen karéjos levelek mélyvörös és rozsdabarna foltokban, nyáron fényes sötétzöldek.", "hol": "hajtű és 3. kanyar mögött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-048", "kat": "Növényzet", "nev": "Akácos-szedres szegély", "reszlet": "Tüskés fiatal akácok és sötét bozót nőnek át a drótkerítésen.", "hol": "2–5. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-049", "kat": "Terep és víz", "nev": "Kis Hardtbach-patak", "reszlet": "Keskeny, lassú csatorna egyenes partokkal, vízi növényekkel és fagerendás átereszekkel.", "hol": "régi erdei kör mentén", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H11-050", "kat": "Terep és víz", "nev": "Homokos erdei földút", "reszlet": "Szürkésbarna kétnyomú út, közepén gyep és tobozok; esőben sötét tócsák.", "hol": "külső kerítés mentén", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-051", "kat": "Karakter", "nev": "Őz az erdőnyiladékban", "reszlet": "Hajnalban két-három állat áll az egykori pálya helyén, majd motorhangra eltűnik.", "hol": "északkeleti erdő", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "H11-052", "kat": "Karakter", "nev": "Ölyv a lelátó fölött", "reszlet": "Barna, széles szárnyú ragadozó köröz a meleg betonkatlan felszálló levegőjében.", "hol": "Motodrom ege", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "H11-053", "kat": "Égbolt és időjárás", "nev": "Gyorsan sötétedő zivatarég", "reszlet": "Acélkék felhőfal az erdő fölött, előtte még napsütötte lelátó, távoli villámlással.", "hol": "északkeleti ég", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "H11-054", "kat": "Égbolt és időjárás", "nev": "Rajna-síki reggeli köd", "reszlet": "Mellmagasságú tejszerű réteg, amelyből csak a fák csúcsa és a legfelső lelátósorok látszanak.", "hol": "egész pálya", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "H11-055", "kat": "Fény", "nev": "Fatörzsek fényritmusa", "reszlet": "Alacsony napnál váltakozó világos-sötét sávok villannak át az autón nagy tempóban.", "hol": "Parabolika", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-056", "kat": "Fény", "nev": "Stadionreflektorok", "reszlet": "Magas acéloszlopok kissé hideg fehér fénnyel, nedves betonon hosszú visszfénnyel.", "hol": "Motodrom, esti változat", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "H11-057", "kat": "Effekt", "nev": "Részleges esőhatár", "reszlet": "Az erdőszakasz vízfüggöny és spray alatt, míg a stadion még száraz; a hajtűnél éles nedvességi perem halad.", "hol": "5–8. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-058", "kat": "Effekt", "nev": "Stadionba csapódó gumifüst", "reszlet": "Megcsúszó autó fehér füstje a zárt katlanban sokáig a pálya fölött lebeg.", "hol": "13. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-059", "kat": "Kis tárgy", "nev": "Kolbászos zsemle faszénről", "reszlet": "Parázsló faszénsütőn sorakozó hosszú kolbászok, a kerek zsemle két végén kilógva; mustáros vödör.", "hol": "lelátók mögötti sétány", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-060", "kat": "Kis tárgy", "nev": "Letétes műanyag pohár", "reszlet": "Átlátszó félliteres pohár piros-sárga körmintával, több egymásba rakott halomban.", "hol": "Motodrom sétánya", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "H11-061", "kat": "Kis tárgy", "nev": "Fenyőtobozok az aszfaltszélen", "reszlet": "Apró barna tobozok és tűk gyűlnek a korlát alá, autó után odébb gurulnak.", "hol": "Parabolika", "sav": "közeli", "allapot": "nincs"}
+ ]
+}

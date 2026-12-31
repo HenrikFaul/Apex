@@ -1,0 +1,179 @@
+{
+ "id": "N14",
+ "csoport": "naptar-2027",
+ "nev_valodi": "Autodromo Nazionale Monza",
+ "nev_munka": "Lombardiai királyi parki gyorspálya",
+ "orszag": "Olaszország",
+ "hely": "Monza, a királyi park északi részén, Milánótól északkeletre",
+ "adatok": {
+  "hossz_m": 5793,
+  "kanyarok": 11,
+  "irany": "óramutató szerint",
+  "szintkulonbseg_m": 13,
+  "szelesseg_m": [
+   10,
+   12
+  ],
+  "tipus": "állandó",
+  "felulet": "2024-ben teljes hosszban újraterített, sötét, sima aszfalt",
+  "leghosszabb_egyenes_m": 1120
+ },
+ "karakter": "A legrégebbi és leggyorsabb nagydíjpályák egyike: a kör túlnyomó része padlógáz, közte néhány kegyetlen fékezés. Százéves fák alagútjában, vékony szárnyakkal repülnek az autók, a fák közt pedig ott porlad a régi, döntött betonovál.",
+ "kornyezet": {
+  "taj": "Falakkal kerített, sík királyi park tölgyesekkel, rétekkel és villákkal a Lambro folyó mellett",
+  "eghajlat": "mérsékelt, párás nyárutó, szeptember elején 22–29 °C, esténként pára, időnként zivatar",
+  "novenyzet": [
+   "kocsányos tölgy",
+   "gyertyán",
+   "platán",
+   "hárs",
+   "vadgesztenye",
+   "juhar",
+   "fehér akác",
+   "borostyán"
+  ],
+  "talaj": "sötétbarna parkföld, sűrű gyep, avar",
+  "hatter": [
+   "észak és északkelet: az Alpok előhegyei, fűrészfogú gerinccel",
+   "dél: Monza tornyai, távolabb Milánó felhőkarcolói",
+   "kelet: a Lambro fás völgye",
+   "minden irányban zárt lombfal"
+  ],
+  "napszak_alap": "meleg, kissé párás szeptemberi kora délután",
+  "valtozatok": [
+   "reggeli pára a rétek és fák között",
+   "heves nyári zivatar vízfüggönnyel",
+   "aranyló kora őszi este",
+   "októberi avaros edzésnap üres lelátókkal"
+  ]
+ },
+ "szinek": {
+  "rabokovek": [
+   "#C8202B",
+   "#F4F3EE",
+   "#2B7A3F"
+  ],
+  "kifutok": [
+   "#3F4144",
+   "#B9AE98",
+   "#2C6B45",
+   "#3B6FA8"
+  ],
+  "falak": [
+   "#A8ABAC",
+   "#D9D8D2",
+   "#5F6466"
+  ],
+  "szekek": [
+   "#C5C9CC",
+   "#2B5F9E",
+   "#B5262C",
+   "#2F7D47"
+  ],
+  "hangsuly": [
+   "#C41E2A",
+   "#2B7A3F",
+   "#8B8A80",
+   "#E6B93A"
+  ]
+ },
+ "forrasok": [
+  "https://www.the-race.com/formula-1/unusual-problem-f1-drivers-monza-track-changes",
+  "https://www.motorsport.com/f1/news/how-the-controversial-kerb-changes-have-really-altered-monza/10649313/",
+  "https://www.autosport.com/f1/news/monza-begins-track-work-with-hope-to-secure-its-f1-future-/10563753/",
+  "https://www.monzanet.it/wp-content/uploads/2023/05/2023_Brochure_Experience_Monza_compressed.pdf",
+  "https://www.hertz.com/us/en/racing-gold/blog/best-viewpoints-at-monza",
+  "https://www.lautomobile.aci.it/attualita/autodromo-nazionale-monza-al-via-la-seconda-fase-dei-lavori-di-ammodernamento/",
+  "https://www.motorbox.com/auto/sport/f1/news/monza-guarda-al-futuro-come-cambiera-il-tempio-della-velocita-nel-2027",
+  "https://www.ilgiorno.it/monza-brianza/cronaca/lavori-autodromo-monza-paddock-formula-uno-drv5tilf"
+ ],
+ "bizonytalan": [
+  "A 2026–2027-es átépítés (fedett boxterasz, új médiaközpont, új fedett lelátók) végső külseje nem ismert; a források szerint 2027 júliusára készül el.",
+  "A szintkülönbség és a szélesség általánosan használt közelítő adat.",
+  "Az Ascari és a Rettifilo kavicssávjainak pontos szélessége nem igazolt.",
+  "A székszínek és kifutófestések becsült alapértékek.",
+  "A lelátók végleges neve és férőhelye 2027-ben változhat.",
+  "Képet, videót nem néztem meg, csak keresési kivonatokat használtam."
+ ],
+ "kanyarok": [
+  {"sz": 1, "nev": "Első sikán, jobbos", "jelleg": "kb. 340 km/h-ról 75-re fékezve, nagyon szűk jobbos", "latvany": "fák közé vesző egyenes után széles kifutó, szlalomsor és két lelátó"},
+  {"sz": 2, "nev": "Első sikán, balos", "jelleg": "azonnali balos ellenív, lassú kigyorsítás", "latvany": "belül kolbászelemek, kívül keskeny kavicssáv"},
+  {"sz": 3, "nev": "Curva Grande", "jelleg": "hosszú, teljes gázas jobbos a fák között", "latvany": "végtelennek tűnő lombfolyosó, balra ritkás erdő és régi földút"},
+  {"sz": 4, "nev": "Roggia, balos", "jelleg": "kemény féktáv, szűk balos", "latvany": "zöld gyep, jobbra kivetítő, a fák közt lelátó"},
+  {"sz": 5, "nev": "Roggia, jobbos", "jelleg": "gyors jobbos ellenív, sokan a belső rázókőre hajtanak", "latvany": "rövid kavicságy, előtte a Lesmo erdeje"},
+  {"sz": 6, "nev": "Első Lesmo", "jelleg": "közepes-gyors jobbos, enyhén döntött, 5. fokozat", "latvany": "sötét, árnyékos fák, kavicságy a külső oldalon"},
+  {"sz": 7, "nev": "Második Lesmo", "jelleg": "szűkebb jobbos, enyhe lejtő a kijáraton", "latvany": "a kijáraton kinyíló Serraglio-egyenes és lombalagút"},
+  {"sz": 8, "nev": "Ascari, belépő balos", "jelleg": "nagy sebességű fékezés aluljáró után, gyors balos", "latvany": "fényes tisztás a sötét erdő után, tribünökkel"},
+  {"sz": 9, "nev": "Ascari, középső jobbos", "jelleg": "jobbos irányváltás, 5. fokozat", "latvany": "kavicságy és zöld csík, hátul fasor"},
+  {"sz": 10, "nev": "Ascari, kilépő balos", "jelleg": "teljes gázas balos a hátsó egyenesre", "latvany": "messzire futó, napos egyenes, balra a régi ovál nyoma"},
+  {"sz": 11, "nev": "Parabolica", "jelleg": "hosszú, gyorsuló jobbos, táguló sugárral", "latvany": "széles külső kifutó, jobbra belső lelátó, majd feltárul a célegyenes"}
+ ],
+ "latvanypillanatok": [
+  {"hol": "1. kanyar, rajt", "mit": "Húsz autó fékezik a széles egyenesből egy szűk sikánba, vörös tribünök között"},
+  {"hol": "3. kanyar", "mit": "Alacsony kamera a lombalagútban, villódzó napsávokkal"},
+  {"hol": "Régi betonovál", "mit": "Drón emelkedik a repedezett döntött kanyar fölé, mögötte a mai pályán száguldó autók"},
+  {"hol": "Ascari", "mit": "Sötét aluljáróból napos tisztásra ugró autó, háromszoros irányváltással"},
+  {"hol": "Parabolica", "mit": "Hosszú követőkép a táguló íven, végén kitárul a célegyenes"},
+  {"hol": "Pódium", "mit": "Az emelvény alatt vörös embertenger, füst és konfetti"},
+  {"hol": "Hajnal a parkban", "mit": "Páracsík a réten, távol a hegyek, a pálya még üres"}
+ ],
+ "tetelek": [
+  {"azonosito": "N14-001", "kat": "Pálya és útfelület", "nev": "Friss sötét aszfaltszőnyeg", "reszlet": "A 2024-es új burkolat egyenletes, sötét és sima, hosszanti illesztéssel; a féktávokon párhuzamos fekete guminyomok.", "hol": "végig a körön", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-002", "kat": "Pálya és útfelület", "nev": "Széles célegyenes", "reszlet": "A pálya itt jóval szélesebb a körnél, mert a régi ovál egyenesének sávja mellette folytatódik; a két felületet festett vonal választja el.", "hol": "célegyenes és a Parabolica kijárata", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-003", "kat": "Látványosság", "nev": "Döntött betonovál", "reszlet": "Kb. 6 m magas, meredeken dőlő, szürkésbarna betonkanyar repedésekkel, mohával, rozsdás korláttal és kinőtt gyomokkal.", "hol": "a fák között az északi és déli kanyarnál", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-004", "kat": "Látványosság", "nev": "Ovál betonbordái", "reszlet": "A döntés hátoldalán ismétlődő, vékony beton támpillérek és keresztgerendák, alattuk sötét, avaros tér, falfirkák.", "hol": "az északi döntött kanyar hátoldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-005", "kat": "Épület és építmény", "nev": "Ovál alatti aluljáró", "reszlet": "A mai pálya a régi betonkanyar hídja alatt bukik át; alacsony betongerendák, hirtelen árnyék és hangvisszhang.", "hol": "7. és 8. kanyar között", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-006", "kat": "Pályaszegély és berendezés", "nev": "Laposított sikánrázókő", "reszlet": "Széles, piros-fehér, 2024-ben laposabbra épített rázókő, mögötte zöld csíkkal és rövid műfűvel.", "hol": "1–2., 4–5. és 8–10. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-007", "kat": "Pályaszegély és berendezés", "nev": "Sárga kolbászelemek", "reszlet": "Keresztben fekvő, lekerekített, élénk elemek a belső szigeten, repedt sarkokkal és abroncsnyommal.", "hol": "1–2. és 4–5. kanyar belső oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-008", "kat": "Pályaszegély és berendezés", "nev": "Szlalomos továbbhaladó út", "reszlet": "Hosszú aszfaltos menekülőút keresztbe tett habtömbökkel és nyilakkal, amelyek között lassan vissza kell térni.", "hol": "1. kanyar, egyenesen", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-009", "kat": "Pályaszegély és berendezés", "nev": "Keskeny új kavicssávok", "reszlet": "Világosszürke kavics néhány méteres sávban közvetlenül a kijárati rázókő mögött, felvert kövekkel az aszfalton.", "hol": "2. és 5. kanyar kijárata", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-010", "kat": "Pályaszegély és berendezés", "nev": "Lesmo kavicságya", "reszlet": "Mélyebb, hullámosan elgereblyézett kavics, amelybe avar hullik; mögötte közvetlenül abroncsfal és fák.", "hol": "6–7. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-011", "kat": "Pályaszegély és berendezés", "nev": "Parabolica aszfaltkifutó", "reszlet": "Nagy, ívelt szürke mező ott, ahol régen kavics volt; a külső szélén kavicssáv és színes határcsík maradt.", "hol": "11. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-012", "kat": "Nézőtér és tömeg", "nev": "Fedett központi lelátó", "reszlet": "Hosszú, régi beton tribün vékony, előreugró tetővel és karcsú oszlopokkal; alatta árkádos folyosó.", "hol": "célegyenes bal oldala, a célvonallal szemben", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-013", "kat": "Nézőtér és tömeg", "nev": "Első sikán tribünjei", "reszlet": "Magas csőlelátók mindkét oldalon, piros zászlótengerrel; a nézők a teljes féktávot látják.", "hol": "1–2. kanyar külső és belső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-014", "kat": "Nézőtér és tömeg", "nev": "Ascari lelátópárja", "reszlet": "Fehér-szürke székes, közepes tribünök a tisztás szélén, hátuk mögött tölgyfák.", "hol": "8–10. kanyar külső és belső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-015", "kat": "Nézőtér és tömeg", "nev": "Parabolica külső lelátója", "reszlet": "Ívet követő, lépcsőzetes lelátó, amelyről a teljes utolsó kanyar és a célegyenes eleje látszik.", "hol": "11. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-016", "kat": "Nézőtér és tömeg", "nev": "Parabolica belső tribünje", "reszlet": "Kisebb, az átépítéssel csökkentett férőhelyű lelátó, háta mögött látszik a döntött ovál.", "hol": "11. kanyar jobb belső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-017", "kat": "Karakter", "nev": "Vörös szurkolótenger", "reszlet": "Tetőtől talpig vörös ruhás tömeg hatalmas lepedőzászlókkal, dudával és vörös füsttel, márkajel nélkül.", "hol": "célegyenes, 1. és 11. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-018", "kat": "Effekt", "nev": "Pályára özönlő tömeg", "reszlet": "A leintés után megnyílnak a kapuk, a célegyenest ember- és zászlófolyam tölti ki, konfettivel és füsttel.", "hol": "célegyenes, a pódium alatt", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-019", "kat": "Box és műhely", "nev": "Pálya fölé nyúló pódium", "reszlet": "A boxépületből kinyúló, íves acél dobogó, amely a boxutca fölött lebeg; három fokkal és háttérfallal.", "hol": "célvonal közelében, jobbra", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-020", "kat": "Box és műhely", "nev": "240 méteres boxépület", "reszlet": "Hosszú, alacsony, vízszintes tagolású garázssor, felette végigfutó, 2027-re fedett vendégterasszal.", "hol": "célegyenes jobb oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-021", "kat": "Box és műhely", "nev": "Régi óratorony és eredményjelző", "reszlet": "Karcsú, függőleges, sávos eredményjelző oszlop helyezési számokkal; a korhű változaton kézi számlapok.", "hol": "célegyenes bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-022", "kat": "Box és műhely", "nev": "Új médiaközpont", "reszlet": "Üveg homlokzatú, lapos tetejű új épület a főpaddock mellett; a pontos forma szerkeszthető változatként kezelendő.", "hol": "a boxépület mögött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-023", "kat": "Box és műhely", "nev": "Paddock platánok alatt", "reszlet": "Csapatházak sorakoznak nagy fák között, a tetőkre levél hullik, az utak hajnalban nedvesek.", "hol": "a boxépület mögött, a belső oldal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-024", "kat": "Épület és építmény", "nev": "Régi időmérő bódé", "reszlet": "Kis, világos vakolt pavilon zöld zsalukkal és repedezett peremmel, a hajdani versenyközpont maradványa.", "hol": "a paddock régi része", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-025", "kat": "Épület és építmény", "nev": "Kővel burkolt aluljárók", "reszlet": "Rámpás gyalogos- és járműátjárók beton falakkal, világítással; versenynapon sűrű embersor halad bennük.", "hol": "célegyenes és a Parabolica előtt", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-026", "kat": "Épület és építmény", "nev": "Parkbeli majorságok", "reszlet": "Sárgás falú, zöld zsalugáteres, cserepes tetős régi gazdasági épületek íves kapukkal, udvarral.", "hol": "a pályát körülvevő park", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-027", "kat": "Épület és építmény", "nev": "Királyi villa homlokzata", "reszlet": "Hosszú, klasszikus, halvány homokszínű palota, több száz zöld zsaluval és szimmetrikus kerttel.", "hol": "dél, a park déli vége, kb. 3 km", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N14-028", "kat": "Épület és építmény", "nev": "Monzai harangtorony", "reszlet": "Csíkos márvány templomhomlokzat mellett álló téglatorony, csak magasabb kameraállásból látszik.", "hol": "dél, a belváros felé", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N14-029", "kat": "Épület és építmény", "nev": "Milánó üvegtornyai", "reszlet": "Szürkéskék felhőkarcolók csoportja, egyikük hegyes csúccsal, párába veszve a sík felett.", "hol": "dél-délnyugat, 15–20 km", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N14-030", "kat": "Terep és víz", "nev": "Fűrészfogú hegygerinc", "reszlet": "Szürke, sokcsúcsú mészkőhegy a párás sík fölött, télen és hajnalban havas foltokkal.", "hol": "északkelet, kb. 35 km", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N14-031", "kat": "Terep és víz", "nev": "Havas Alpok távoli lánca", "reszlet": "Csak eső után, tiszta időben látszó fehér csíkos hegysor, erős légköri kékséggel.", "hol": "észak és északnyugat", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N14-032", "kat": "Terep és víz", "nev": "Lambro folyó", "reszlet": "Sekély, zöldesbarna, lassú folyó köves zúgókkal, kidőlt fákkal és kis hidakkal.", "hol": "keletre a park völgyében", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-033", "kat": "Terep és víz", "nev": "Vadaspark rétje", "reszlet": "Nyílt, tágas rét magányos óriás tölgyekkel, reggel fehér páracsíkkal a fű fölött.", "hol": "az egyenesek mögötti park", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-034", "kat": "Növényzet", "nev": "Curva Grande lombfolyosója", "reszlet": "Egymás fölé hajló tölgyek és gyertyánok, törzsük között mozgó napsávok; a levelek az autók szelétől rezdülnek.", "hol": "3. kanyar, mindkét oldal", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-035", "kat": "Növényzet", "nev": "Százéves kocsányos tölgyek", "reszlet": "20–30 méteres, vastag törzsű fák borostyánnal, mély kérgű barázdákkal, alul száraz ágcsonkokkal.", "hol": "Lesmo és Serraglio", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-036", "kat": "Növényzet", "nev": "Platánfasor", "reszlet": "Foltos zöldes-krém kérgű, szabályos sorban álló nagy fák a bekötőút két oldalán.", "hol": "a park bejárati útja", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-037", "kat": "Növényzet", "nev": "Aranybarna levelek a pályán", "reszlet": "Néhány száraz platán- és gesztenyelevél gyűlik a rázókő mögött, az első autók felkapják őket.", "hol": "4–8. kanyar, szeptember", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-038", "kat": "Épület és építmény", "nev": "Park kőfala", "reszlet": "Hosszú, durva kő- és téglafal cserépfedéssel, amely a teljes parkot körülfogja; néhol kapu nyílik benne.", "hol": "a park határa, távolsági utak", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-039", "kat": "Kis tárgy", "nev": "Fára erősített régi pályajel", "reszlet": "Fakó festésű szám- és kanyartábla, rozsdás szegekkel, a mai jelzések mögött felejtve.", "hol": "Lesmo erdeje", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-040", "kat": "Kis tárgy", "nev": "Kerékpárosok a parkban", "reszlet": "Családok, futók és országúti kerékpárosok a lezárt belső utakon, ivókutakkal és padokkal.", "hol": "a pályán kívüli parkutak", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-041", "kat": "Kis tárgy", "nev": "Zöld öntöttvas ivókút", "reszlet": "Sárkányfej kifolyós, oszlop alakú utcai ivókút folyton csordogáló vízzel, kis kőmedencével.", "hol": "paddock és parkutak", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-042", "kat": "Karakter", "nev": "Szurkolók a kerítésen", "reszlet": "Lombok között fára és padra kapaszkodó nézők, kerítésre kötött hosszú lepedők, kézzel festett sima üzenetekkel.", "hol": "Roggia, Lesmo és Serraglio", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-043", "kat": "Kis tárgy", "nev": "Sátras erdei tábor", "reszlet": "Kis kupolasátrak, szárítókötél vörös pólókkal, hordozható tűzhely, kávéfőző és összecsukható asztal.", "hol": "a park szélén kijelölt tisztások", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-044", "kat": "Épület és építmény", "nev": "Kis kápolna a parkban", "reszlet": "Egyszerű, világos vakolt kápolna alacsony kőkerítéssel, elesett versenyzők emlékét idéző táblákkal.", "hol": "a versenypályához közeli parkrész, ellenőrizendő", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-045", "kat": "Látványosság", "nev": "Versenyzők bronzemlékei", "reszlet": "Sötét bronz alak és autó elemek a gyepen, friss virágcsokrokkal a talapzaton.", "hol": "paddock és bejárat környéke", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-046", "kat": "Pályaszegély és berendezés", "nev": "Régi rozsdás korlátív", "reszlet": "Kétsoros, hajlott, rozsdabarna korlát fut az elhagyott betonovál tetején, helyenként elgörbült oszlopokkal.", "hol": "döntött ovál felső pereme", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-047", "kat": "Autó", "nev": "Vékony hátsószárnyas felállás", "reszlet": "Az autók itt szokatlanul lapos első- és hátsószárnyat visznek; a beállítás a pálya látványához tartozik.", "hol": "végig, főleg az egyenesekben", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-048", "kat": "Effekt", "nev": "Szélárnyékos autóvonat", "reszlet": "Négy-hat autó egymás mögött, remegő hőfátyollal és felkavart porral, majd oldalra kirajzó féklámpák.", "hol": "célegyenes és Serraglio-egyenes", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-049", "kat": "Effekt", "nev": "Féktávok kerámiaizzása", "reszlet": "Hosszú fékezésnél narancsra izzó tárcsák és szürke fékpor-felhő, különösen árnyékban látványos.", "hol": "1., 4. és 8. kanyar előtt", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-050", "kat": "Fény", "nev": "Villódzó fák közti fény", "reszlet": "Gyors ütemű napfény-árnyék váltakozás az aszfalton és a sisaküvegen, a Curva Grandéban a legerősebb.", "hol": "3. és 7–8. kanyar között", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-051", "kat": "Égbolt és időjárás", "nev": "Párás lombardiai ég", "reszlet": "Halványkék, tejszerű ég lágy napkoronggal; délutánra magas zivatarfelhő tornyosul a hegyek felől.", "hol": "észak felől", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N14-052", "kat": "Forgalom és egyéb jármű", "nev": "Díszrepülés színes füsttel", "reszlet": "Zárt alakzatban érkező sugárhajtású gépek zöld, fehér és piros füstcsíkot húznak a célegyenes fölé.", "hol": "célegyenes, rajt előtt", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N14-053", "kat": "Kis tárgy", "nev": "Olasz háromszínű szegély", "reszlet": "Zöld-fehér-piros csík a pódiumháttéren, a hídon és a bejárati falakon, kissé kifakult nyomattal.", "hol": "célegyenes és főbejárat", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-054", "kat": "Épület és építmény", "nev": "Gyaloghíd az egyenes fölött", "reszlet": "Zárt oldalú acélhíd sima, cserélhető felülettel, alatta sötét sávot vet a pályára.", "hol": "célegyenes és hátsó egyenes", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-055", "kat": "Terep és víz", "nev": "Roggia patakmeder", "reszlet": "Keskeny, kővel bélelt öntözőcsatorna sötét vízzel; a második sikán innen kapta a nevét.", "hol": "4–5. kanyar közelében, a fák között", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N14-056", "kat": "Nézőtér és tömeg", "nev": "Lesmo melletti erdei lelátó", "reszlet": "Kis csőtribün a törzsek között, nem egyenes tetővonallal; a hátsó sorokat lomb árnyékolja.", "hol": "6–7. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N14-057", "kat": "Kis tárgy", "nev": "Erdei madarak és mókusok", "reszlet": "Szürke varjak szállnak fel az autók elől, a tölgyek törzsén mókus fut; edzésszünetben madárhang hallatszik.", "hol": "3. és 8. kanyar között", "sav": "közeli", "allapot": "nincs"}
+ ]
+}

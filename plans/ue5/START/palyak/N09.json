@@ -1,0 +1,171 @@
+{
+ "id": "N09",
+ "csoport": "naptar-2027",
+ "nev_valodi": "Autódromo Internacional do Algarve",
+ "nev_munka": "Dél-portugáliai hullámvasút-pálya",
+ "orszag": "Portugália",
+ "hely": "Mexilhoeira Grande, Portimão közelében, Algarve",
+ "adatok": {
+  "hossz_m": 4653,
+  "kanyarok": 15,
+  "irany": "óramutató szerint",
+  "szintkulonbseg_m": 29,
+  "szelesseg_m": [
+   14,
+   18
+  ],
+  "tipus": "állandó",
+  "felulet": "finom szemű, sima versenyaszfalt, a lejtőkön jól látható vízelvezető eséssel",
+  "leghosszabb_egyenes_m": 969
+ },
+ "karakter": "Olyan, mintha hullámvasútra fektettek volna egy versenypályát: vak bukkanók után eltűnik az út, a célegyenesre pedig zuhanva érkezik az autó. Széles, mégis nehéz, mert a kanyarok fele lejtőn vagy élen kezdődik. A kopár, vöröses dombok és az óceáni szél adja a hangulatát.",
+ "kornyezet": {
+  "taj": "Hullámzó, bozótos dombság az óceán és a Monchique-hegység között",
+  "eghajlat": "mediterrán, óceáni hatással; tavasszal és ősszel 17–25 °C, gyakori, erős északnyugati szél, ritka eső",
+  "novenyzet": [
+   "paratölgy",
+   "szentjánoskenyérfa",
+   "mandulafenyő",
+   "eukaliptusz",
+   "olajfa",
+   "ladános szuhar",
+   "törpe legyezőpálma",
+   "száraz fűfélék"
+  ],
+  "talaj": "vörösesbarna agyag és pala, kavicsos rézsűk",
+  "hatter": [
+   "észak: a Monchique-hegység, legmagasabb pontja a 902 m-es Fóia",
+   "dél: lapuló parti síkság, távol az Atlanti-óceán csíkja",
+   "kelet és nyugat: bozótos dombok, szélkerekek és szórt fehér házak"
+  ],
+  "napszak_alap": "tiszta délelőtt, erős oldalfény, amely kirajzolja a dombokat",
+  "valtozatok": [
+   "óceáni szélvihar gyorsan futó felhőkkel",
+   "narancs naplemente a célegyenes végén",
+   "hajnali völgyköd a dombok között",
+   "rövid zápor után csillogó lejtők"
+  ]
+ },
+ "szinek": {
+  "rabokovek": [
+   "#CE2029",
+   "#F5F5F2",
+   "#1E7A44"
+  ],
+  "kifutok": [
+   "#4A4B4D",
+   "#C9B48C",
+   "#1E7A44",
+   "#B8322F"
+  ],
+  "falak": [
+   "#C9CBCB",
+   "#EDEDEA",
+   "#8D9194"
+  ],
+  "szekek": [
+   "#D8DADB",
+   "#2F6DA8",
+   "#C93A32",
+   "#E0B838"
+  ],
+  "hangsuly": [
+   "#A9552F",
+   "#8A8F52",
+   "#1D4F91",
+   "#E8E4DA"
+  ]
+ },
+ "forrasok": [
+  "https://autodromodoalgarve.com/the-park/racing-track/",
+  "https://global.honda/en/F1/circuit/autodromo-internacional-do-algarve/",
+  "https://driver61.com/circuit-guide/portimao/",
+  "https://www.hertz.com/us/en/racing-gold/races/circuit-guide-portimao",
+  "https://lemansultimate.com/circuit/portimao",
+  "https://51gt3.com/en/track/algarve-international-circuit",
+  "https://www.motogp.com/en/calendar/2023/test/portimao-test/8d90c455-6ff9-4849-8abd-dc1e95a7d699",
+  "https://www.formula1.com/en/latest/article/formula-1-to-return-to-portugal-in-2027-and-2028.6kRRgAnvEoGiOkJMkzp1Cr"
+ ],
+ "bizonytalan": [
+  "A szintkülönbségre 24 m és 29,2 m is szerepel forrásban; itt a nagyobb áll.",
+  "A kanyarnevek pontos sorszámhoz rendelése (főleg a 8–11. és a 13–14. kanyarnál) nem egyértelmű; két kanyar szponzornevét semleges névvel helyettesítettem.",
+  "A rázókövek és kifutók festése, valamint a lelátószékek színe nem igazolt, becsült alapérték.",
+  "A 2027-es futam előtti átépítésekről nem találtam adatot.",
+  "A kisebb lelátók helye és a szélkerekek pontos helyzete általános ismeret alapján szerepel.",
+  "Videót, képet nem néztem meg, csak keresési kivonatokat használtam."
+ ],
+ "kanyarok": [
+  {"sz": 1, "nev": "Primeira", "jelleg": "gyors jobbos, lejtős rövid féktávval, 4–5. fokozat", "latvany": "a célegyenes végén az út lebukik, mögötte dombgerinc és széles kifutó"},
+  {"sz": 2, "nev": "Kettes ív", "jelleg": "jobbos folytatás, közel teljes gáz", "latvany": "bal oldali széles rázókő, előtte emelkedni kezdő út"},
+  {"sz": 3, "nev": "Lagos", "jelleg": "lassú, szűkülő jobbos, emelkedő kijárattal", "latvany": "vöröses rézsű a külső oldalon, balra kanyarodó hegyi út"},
+  {"sz": 4, "nev": "Emelkedő balos", "jelleg": "gyors balos emelkedőn, a kijáratnál vak bukkanóval", "latvany": "csak az ég látszik, a pálya eltűnik az él mögött"},
+  {"sz": 5, "nev": "Torre Vip", "jelleg": "kemény féktáv lejtőn, szűk balos hajtű", "latvany": "a karcsú VIP-torony és a boxtelep hátoldala tornyosul fel"},
+  {"sz": 6, "nev": "Belső balos", "jelleg": "enyhe, gyors balos kigyorsítás közben", "latvany": "füves töltés, balra a paddock támfala"},
+  {"sz": 7, "nev": "Hosszú jobbos első fele", "jelleg": "jobbos, emelkedik, a külső ív felé húz", "latvany": "kopár domboldal, kis állóhely a töltésen"},
+  {"sz": 8, "nev": "Hosszú jobbos második fele", "jelleg": "visszafogott jobbos, magas belső rázókővel, meredek emelkedő előtt", "latvany": "a pálya szinte falként áll fel előtte"},
+  {"sz": 9, "nev": "Craig Jones", "jelleg": "gyors balos a domb tetején, vak csúcsponttal", "latvany": "az élen átbukva mély völgy és távoli hegyek nyílnak meg"},
+  {"sz": 10, "nev": "Portimão, első rész", "jelleg": "jobbos lejtő aljában, közepes sebesség", "latvany": "kifutó mögött bozótos hegyoldal, jobbra a pálya másik szakasza"},
+  {"sz": 11, "nev": "Portimão, második rész", "jelleg": "jobbos, újra emelkedik, dupla csúcspont", "latvany": "a belső domb takarja a kijáratot"},
+  {"sz": 12, "nev": "Emelkedő gyors balos", "jelleg": "teljes gáz közeli balos, az élen könnyül az autó", "latvany": "a domb pereme fölött ég, majd lelátó"},
+  {"sz": 13, "nev": "Dombtetői lassú balos", "jelleg": "szűk balos, kifelé lejtő külső szél, könnyű blokkolás", "latvany": "széles aszfaltkifutó, a főlelátó teteje már látszik"},
+  {"sz": 14, "nev": "Sagres", "jelleg": "jobbos lejtmenetben, vak kijárattal", "latvany": "az út leesik, szemben a völgy és a célegyenes világítótestei"},
+  {"sz": 15, "nev": "Záró nagy jobbos", "jelleg": "nagyon hosszú, gyors, lefelé zuhanó jobbos a célegyenesre", "latvany": "a főtribün fala és a boxépület hirtelen tölti be a képet"}
+ ],
+ "latvanypillanatok": [
+  {"hol": "4. kanyar éle", "mit": "Az autó az ég felé fut, majd eltűnik a bukkanó mögött"},
+  {"hol": "5. kanyar", "mit": "Rajt utáni torlódás a VIP-torony tövében, lejtős féktávon"},
+  {"hol": "8–9. kanyar", "mit": "Hosszú teleobjektíves kép: az aszfalt falként áll az autó mögött"},
+  {"hol": "11–12. kanyar", "mit": "Két pályaszakasz egymás fölött, két különböző magasságban versenyző autókkal"},
+  {"hol": "14–15. kanyar", "mit": "Zuhanás a völgybe, majd kirepülés a célegyenesre"},
+  {"hol": "Főlelátó teteje", "mit": "Naplementében a teljes pálya, mögötte a hegylánc rétegei"}
+ ],
+ "tetelek": [
+  {"azonosito": "N09-001", "kat": "Pálya és útfelület", "nev": "Hullámzó célegyenes", "reszlet": "Majdnem egy kilométeres egyenes, amely középen megemelkedik, a végén lebukik; a távoli fékezőtáblák egy pillanatra eltűnnek.", "hol": "célegyenes, a 15. és 1. kanyar között", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N09-002", "kat": "Pálya és útfelület", "nev": "Vak él az emelkedő balos után", "reszlet": "Az aszfalt vízszintes vonallal végződik az ég előtt, rajta párhuzamos gumicsíkok jelzik a helyes irányt.", "hol": "4. kanyar kijárata", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N09-003", "kat": "Pálya és útfelület", "nev": "Meredek domboldali rámpa", "reszlet": "Szembeálló, több emeletnyi emelkedő, amelyen a pálya teljes szélessége látszik egyszerre. Az alján sötétebb összenyomódási nyom van.", "hol": "8. és 9. kanyar között", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N09-004", "kat": "Pálya és útfelület", "nev": "Lefelé zuhanó záróív", "reszlet": "Hosszú, széles aszfaltszalag, oldalirányú dőléssel, a külső peremen sűrű gumitörmelékkel.", "hol": "15. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N09-005", "kat": "Pálya és útfelület", "nev": "Kifelé lejtő kanyarszél", "reszlet": "A pálya külső harmada enyhén elbillen az ívtől, ezért a fehér vonal lejjebb fut, mint a versenyvonal.", "hol": "13. kanyar kijárata", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N09-006", "kat": "Pálya és útfelület", "nev": "Választható belső sikánutak", "reszlet": "Lezárt, sötétebb aszfaltágak fehér keresztcsíkkal és mobil műanyag tömbökkel; más versenysorozatok kapcsolatai.", "hol": "a 4–5. és 9–11. kanyar közötti belső rész", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N09-007", "kat": "Pályaszegély és berendezés", "nev": "Piros-fehér lapos rázókő", "reszlet": "Széles, enyhén bordázott beton rázókő zöld hátsó sávval, a kijáratoknál 30–60 m hosszan, világos porral.", "hol": "minden kanyar kijárata", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N09-008", "kat": "Pályaszegély és berendezés", "nev": "Magas belső kolbászelem", "reszlet": "Lekerekített, sárgás gerinc a belső rázókő mögött, amely a levágást bünteti; gumis kopás csak az elején van.", "hol": "8. kanyar belső íve", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N09-009", "kat": "Pályaszegély és berendezés", "nev": "Sóderágyak vöröses porral", "reszlet": "Világos bézs, gömbölyű kavics, amelyet a szél a környező agyag vörös porával szór meg. Keréknyomok húzódnak benne.", "hol": "3., 5., 10. és 14. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-010", "kat": "Pályaszegély és berendezés", "nev": "Széles aszfaltkifutó", "reszlet": "Nagy, szürke, sima mező, párhuzamos festett határcsíkokkal és söprésnyomokkal, mögötte több sor abroncsfal.", "hol": "1. és 13. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-011", "kat": "Pályaszegély és berendezés", "nev": "Mélyre vágott vízelvezető árok", "reszlet": "Rácsos betonfolyóka fut a lejtők mentén, mellette kis kavicstorlaszok az utolsó esőből.", "hol": "9–11. és 14–15. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N09-012", "kat": "Pályaszegély és berendezés", "nev": "Korlátot követő dombhajlat", "reszlet": "A szalagkorlát és a háló hullámban követi a terepet, így egymás mögött több magasságban látszik ugyanaz a kerítés.", "hol": "a belső szakasz egésze", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N09-013", "kat": "Nézőtér és tömeg", "nev": "Hosszú főlelátó", "reszlet": "A célegyenes nagy részét kísérő, meredek, fedett beton-acél tribün, kb. 16–17 ezer hellyel, világos ülésmozaikkal.", "hol": "célegyenes bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-014", "kat": "Épület és építmény", "nev": "Lelátó tetőívei", "reszlet": "Ismétlődő fehér acéltartók könnyű lemezfedéssel, amelyek éles, ritmikus árnyékot vetnek az ülésekre.", "hol": "a főlelátó teteje", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-015", "kat": "Nézőtér és tömeg", "nev": "Domboldali füves nézőtér", "reszlet": "Teraszolt, sárguló fűvel fedett lejtők, napernyőkkel és takarókkal. A nézők a pálya több szakaszát látják egyszerre.", "hol": "3–5. és 9–11. kanyar külső dombjai", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-016", "kat": "Nézőtér és tömeg", "nev": "Ideiglenes csőlelátók", "reszlet": "Kisebb acélvázas tribünök színes ülésekkel, a domb gerincén egyenetlen lábmagassággal.", "hol": "5., 11. és 13. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-017", "kat": "Karakter", "nev": "Portugál szurkolótábor", "reszlet": "Piros-zöld zászlók, sálak és kalapok, dob, énekkel kísért hullámzás; sok család és spanyol motoros vendég.", "hol": "főlelátó és füves dombok", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-018", "kat": "Látványosság", "nev": "Karcsú VIP-torony", "reszlet": "Négyszintes, üvegezett vendégtorony körbefutó teraszokkal, külön parkolóval és kb. 48 páhollyal; távolról a pálya jele.", "hol": "5. kanyar mellett, a belső oldal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-019", "kat": "Box és műhely", "nev": "Modern boxépület", "reszlet": "Hosszú, fehér-szürke, vízszintes sávokkal tagolt kétszintes épület üvegkorlátos terasszal, alatta sűrű garázssorral.", "hol": "célegyenes jobb oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-020", "kat": "Box és műhely", "nev": "Széles boxutca", "reszlet": "Világos betonmezős munkaterület a garázsok előtt, festett határvonalakkal; vége lejtőn csatlakozik vissza a pályára.", "hol": "célegyenes jobb oldala és 1. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N09-021", "kat": "Box és műhely", "nev": "Irányítótorony", "reszlet": "Üveggel körbevett felső szintű tömb antennákkal és kamerákkal, a boxépület végéhez kapcsolva.", "hol": "a célvonal közelében, jobbra", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-022", "kat": "Box és műhely", "nev": "Teraszos paddock", "reszlet": "Nagy, sík aszfaltfennsík a dombok közé vágva, támfallal és csapatházak soraival; a szél feszesen fújja a sátrakat.", "hol": "a boxépület mögött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-023", "kat": "Épület és építmény", "nev": "Pályamenti szálloda és lakások", "reszlet": "Alacsony, fehér vakolatú és üveges épületek a versenypark szélén, erkélyekkel a dombok felé.", "hol": "a főbejárat környéke", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-024", "kat": "Épület és építmény", "nev": "Gokartpálya épülete", "reszlet": "Külön kis aszfaltpálya színes gumisorokkal, alacsony klubházzal és terasszal, saját lelátóval.", "hol": "a versenypark szomszédos része", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-025", "kat": "Épület és építmény", "nev": "Terepgyakorló dombok", "reszlet": "Vörös földes próbapálya árkokkal és meredek rámpákkal, terepjárókkal és porcsíkokkal.", "hol": "a külső domboldal", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-026", "kat": "Látványosság", "nev": "Elhunyt motorversenyző szobra", "reszlet": "A pálya egyik kanyarának névadóját motoron ülve ábrázoló emlékszobor, talapzatán virágokkal.", "hol": "a versenypark látogatói része, ellenőrizendő helyen", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N09-027", "kat": "Terep és víz", "nev": "Kivágott vörös rézsűk", "reszlet": "A pálya helyén elvágott domboldalak rétegei: vörösesbarna agyag, szürke pala, eső vájta barázdák.", "hol": "3., 7. és 10. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-028", "kat": "Terep és víz", "nev": "Völgy a pálya közepén", "reszlet": "Mély, bozótos horpadás, amelyen át a túloldali szakasz autói lentebb és szemben haladnak.", "hol": "9–12. kanyar között", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-029", "kat": "Terep és víz", "nev": "Monchique hegylánca", "reszlet": "Lekerekített, kékeszöld hegygerinc fokozatosan halványuló rétegekkel, a csúcson antennákkal.", "hol": "észak, 10–20 km", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N09-030", "kat": "Terep és víz", "nev": "Atlanti-óceán csíkja", "reszlet": "Vékony, fénylő kék sáv a parti sík mögött, csak a magas pontokról és tiszta időben látszik.", "hol": "dél, kb. 12–15 km", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N09-031", "kat": "Épület és építmény", "nev": "Parti üdülőváros tornyai", "reszlet": "Fehér, lapos tetejű szállodatömbök apró foga a láthatáron, közöttük pálmák és daruk.", "hol": "dél-délkelet, 12–16 km", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N09-032", "kat": "Épület és építmény", "nev": "Szétszórt fehér majorok", "reszlet": "Fehér falú, narancs cserepes kis házak díszes kéménnyel, kék ablakkerettel, olajfák között.", "hol": "a környező dombok", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N09-033", "kat": "Forgalom és egyéb jármű", "nev": "Szélkerékpark", "reszlet": "Magas, fehér, háromlapátos szélkerekek lassú, eltérő ütemű forgással a gerincen.", "hol": "északi és nyugati dombok", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N09-034", "kat": "Növényzet", "nev": "Szürkészöld szuharbozót", "reszlet": "Derékig érő, ragacsos levelű, fehér virágú cserjék, amelyek foltokban hagyják látni a vörös földet.", "hol": "a pályán kívül mindenütt", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-035", "kat": "Növényzet", "nev": "Szentjánoskenyérfák", "reszlet": "Alacsony, széles, sötétzöld lombú, görbe törzsű fák egyesével, alattuk sötét árnyékkal és barna hüvelyekkel.", "hol": "rézsűk teteje és parkolók", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-036", "kat": "Növényzet", "nev": "Eukaliptuszfoltok", "reszlet": "Magas, vékony, kékesszürke koronák, hámló világos kérgek; a szél egyszerre dönti őket.", "hol": "északi völgyek", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "N09-037", "kat": "Növényzet", "nev": "Mandulafenyő-csoportok", "reszlet": "Ernyő alakú fenyők néhány fős csoportokban a bejárati út mentén, tűlevéllel borított talajjal.", "hol": "bejárat és paddock széle", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-038", "kat": "Növényzet", "nev": "Szélben hullámzó sárga fű", "reszlet": "Térdig érő száraz fű a korlát mögött, tavasszal pipacsokkal és sárga virágokkal keverve.", "hol": "végig a rézsűkön", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N09-039", "kat": "Kis tárgy", "nev": "Fehér gólyák", "reszlet": "Lassan köröző vagy oszlopon fészkelő nagy madarak, kelepeléssel; a térség jellegzetes állata.", "hol": "a bekötőút oszlopai és a nedves rétek", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N09-040", "kat": "Kis tárgy", "nev": "Kék-fehér csempekép", "reszlet": "Hagyományos hatású mázas csempefal autós motívummal, márkanév nélkül, vékony repedésekkel.", "hol": "a bejárati fogadórész", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N09-041", "kat": "Kis tárgy", "nev": "Grillező büfésor", "reszlet": "Kis fémkémények füstje, piripiris csirke, papírpohár és piros-fehér abrosz a domb mögött.", "hol": "a főlelátó hátoldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N09-042", "kat": "Forgalom és egyéb jármű", "nev": "Autós karaván a dombi úton", "reszlet": "Keskeny, kanyargó bekötőút, poros padkán parkoló autókkal és motorokkal.", "hol": "a déli bekötőút", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-043", "kat": "Égbolt és időjárás", "nev": "Nagy óceáni ég", "reszlet": "Mélykék, széles égbolt gyorsan vonuló, lapos aljú gomolyfelhőkkel, árnyékuk végigfut a dombokon.", "hol": "északnyugat felől", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "N09-044", "kat": "Effekt", "nev": "Vörös porörvény", "reszlet": "Kis porszalag kel fel a rézsűről, átszeli a pályát, és az autók mögött spirálba csavarodik.", "hol": "3., 9. és 14. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N09-045", "kat": "Effekt", "nev": "Szikrák a völgy alján", "reszlet": "Az összenyomódásnál rövid, fehér-narancs szikracsóva a padló alól, nyomában halvány por.", "hol": "8–9. kanyar közti rámpa alja", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "N09-046", "kat": "Fény", "nev": "Alacsony naplementefény", "reszlet": "Rézszínű oldalfény húzza meg a dombok hullámait, a főlelátó árnyéka a pályán átér a boxokig.", "hol": "célegyenes és 15. kanyar, este", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "N09-047", "kat": "Kis tárgy", "nev": "Szélzsák és feszülő zászlók", "reszlet": "Csíkos szélzsák és vízszintesen kifeszülő zászlósor jelzi az oldalszelet, a rudakon csattogó kötelekkel.", "hol": "1. kanyar és a boxépület teteje", "sav": "közeli", "allapot": "nincs"}
+ ]
+}

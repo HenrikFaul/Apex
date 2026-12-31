@@ -1,0 +1,211 @@
+{
+ "id": "L09",
+ "csoport": "sajat",
+ "nev_valodi": null,
+ "nev_munka": "Vízesés-kanyon dzsungelpálya",
+ "orszag": "kitalált trópusi ország",
+ "hely": "Smaragd-szurdok: 90 m mély folyókanyon esőerdővel, elsüllyedt templomvárossal és mészkő víznyelőkkel",
+ "adatok": {
+  "hossz_m": 6468,
+  "kanyarok": 16,
+  "irany": "ellentétes",
+  "szintkulonbseg_m": 69,
+  "szelesseg_m": [
+   11,
+   14
+  ],
+  "tipus": "vegyes",
+  "felulet": "sötét, érdes, mindig nedves szélű aszfalt; a függőhídon bordázott acél-fa hatású pályalemez, a romoknál beton, kőlap mintázattal",
+  "leghosszabb_egyenes_m": 1222
+ },
+ "karakter": "Nyolcas alakú pálya egy folyószurdokban: a rajtegyenes a víz mellett fut, majd a kör felkapaszkodik a kanyon peremére, átbújik egy vízesés mögött, és ötven méterrel feljebb, függőhídon szeli át saját magát. A felső hurok gyors és bátor, az alsó hurok a benőtt romok között technikás és árnyékos. Összetéveszthetetlen, hogy a hídról a fejünk alatt elszáguldó célegyenest látjuk, a vízesés mögött pedig pár másodpercre megszűnik a világ.",
+ "kornyezet": {
+  "taj": "mészkőfalú kanyon, zöld folyó zuhatagokkal, többszintes esőerdő, romváros, beomlott barlangok",
+  "eghajlat": "forró egyenlítői; 25–32 °C, 90% páratartalom, délutáni zivatar, reggeli völgyköd",
+  "novenyzet": [
+   "kapokfa (Ceiba pentandra) palánkgyökerekkel",
+   "fojtófüge (Ficus)",
+   "helikónia",
+   "óriás tavirózsa",
+   "broméliák és orchideák",
+   "liánok",
+   "bambusz",
+   "páfrányfa",
+   "moha minden árnyékos kövön"
+  ],
+  "talaj": "világos mészkő, vörösbarna agyag, folyami kavics, vastag avar",
+  "hatter": [
+   "kelet: 85 m magas főzuhatag és fennsíkperem",
+   "észak: ködös táblahegyek sora",
+   "nyugat: templompiramis csúcsa a lombok fölött",
+   "dél: a kanyon kapuja, mögötte végtelen esőerdő"
+  ],
+  "napszak_alap": "délelőtt, eső után: ferde fénykévék a párában, szivárvány a vízesésnél",
+  "valtozatok": [
+   "Zivatar: megduzzadt barna folyó, új kis vízesések, a pályán átfolyó erek",
+   "Szentjánosbogaras éjszaka: fáklyás romok, ezernyi zöldes fénypont",
+   "Arany alkony: hosszú fénycsíkok, papagájrajok, narancs pára",
+   "Völgyködös hajnal: az alsó hurok fehérben, a híd a felhők fölött"
+  ]
+ },
+ "szinek": {
+  "rabokovek": [
+   "#F2B01E",
+   "#F5F1E4",
+   "#0E7C5A"
+  ],
+  "kifutok": [
+   "#8A5A36",
+   "#4E7D3A",
+   "#CDBE9A"
+  ],
+  "falak": [
+   "#6F6B5C",
+   "#2E5B45",
+   "#E9A21B"
+  ],
+  "szekek": [
+   "#12805C",
+   "#F0B429",
+   "#7B3F22"
+  ],
+  "hangsuly": [
+   "#19D3B0",
+   "#FF7A3C",
+   "#FFD84A"
+  ]
+ },
+ "elozesi_helyek": [
+  "2. kanyar (1200 m-es egyenes és padlógázas törés után)",
+  "6. kanyar, emelkedő hajtű",
+  "9. kanyar, a függőhíd vége",
+  "14. kanyar, fékezés a barlangban"
+ ],
+ "alairas_kanyar": "Fátyol-balos: hosszú emelkedő balos, amelynek második fele a vízesés mögött fut",
+ "elo_elemek": [
+  "a folyó vízszintje és színe a csapadékkal változik",
+  "új kis vízesések indulnak a zivatar után",
+  "madárrajok és lepkék a mezőny hangjára reagálnak",
+  "a víznyelő fényoszlopa a nap állásával vándorol",
+  "a függőhíd a rajta lévő autók számától finoman leng"
+ ],
+ "modulok": [
+  "mészkőkészlet: 11 falelem, 4 párkány, 3 barlangív; ebből áll a kanyon, az alagút és a víznyelő",
+  "romkészlet: 24 faragott elem (oszlop, gerenda, lépcső, arc, kígyó) mohaszint-csúszkával",
+  "esőerdő-készlet: 14 növény 3 szintben, közeli, közepes és képtábla részletességgel",
+  "függőhídkészlet: pályalemez, kábel, függesztő, pilon állítható hosszal",
+  "vízesés egyetlen effektből: szélesség, magasság, vízhozam és permet adatfájlból"
+ ],
+ "forrasok": [],
+ "bizonytalan": [
+  "A pálya nyolcas alakú: az első hurok az óramutatóval ellentétes, a második azonos irányú; az „irany” mező az első hurkot írja le.",
+  "A vízesés mögötti szakasz légáramlása és vízpermetje külön effektpróbát igényel.",
+  "Saját terv: a kanyarsebességek 1,5 g oldalgyorsulásból számolt becslések, játékbeli próbával kell hangolni.",
+  "A nyomvonal síkban és magasságban ellenőrzött, a dőlésszögek és a kifutók szélessége még csak javaslat."
+ ],
+ "kanyarok": [
+  {"sz": 1, "nev": "Folyótörés", "jelleg": "balos kanyar, 19 fok, 424 m sugár, 2,2%-os emelkedő, GT-autóval kb. 260 km/h; padlógázas balos törés a célegyenes végén, a folyó ívét követi", "latvany": "a zöld folyó átbukik az első zuhatagon", "kor_hanyada": 0.149},
+  {"sz": 2, "nev": "Zuhatag-balos", "jelleg": "balos kanyar, 108 fok, 84 m sugár, 4,5%-os emelkedő, GT-autóval kb. 125 km/h; hosszú fékezés ív közben, az első és legjobb előzési hely", "latvany": "permetfelhőben álló szivárvány a kanyar kijárata fölött", "kor_hanyada": 0.197},
+  {"sz": 3, "nev": "Lián-jobbos", "jelleg": "jobbos kanyar, 62 fok, 165 m sugár, 5,6%-os emelkedő, GT-autóval kb. 175 km/h; lendületes, emelkedő jobbos", "latvany": "egymásba fonódó liánkapu, kék lepkékkel", "kor_hanyada": 0.235},
+  {"sz": 4, "nev": "Kapokfa-balos", "jelleg": "balos kanyar, 76 fok, 146 m sugár, 4,7%-os emelkedő, GT-autóval kb. 165 km/h; nagy sugarú, emelkedő balos, egyensúlyozni kell a gázzal", "latvany": "60 méter magas kapokfa, házfalnyi palánkgyökerekkel", "kor_hanyada": 0.277},
+  {"sz": 5, "nev": "Fátyol-balos", "jelleg": "balos kanyar, 93 fok, 129 m sugár, 3,3%-os emelkedő, GT-autóval kb. 155 km/h; hosszú balos, félútján a kör a vízesés mögé fut", "latvany": "a külső oldalon tömör, áttetsző vízfüggöny, rajta átderengő nap", "kor_hanyada": 0.322},
+  {"sz": 6, "nev": "Vándorsólyom-hajtű", "jelleg": "jobbos hajtű, 124 fok, 19 m sugár, 2,3%-os emelkedő, GT-autóval kb. 60 km/h; éles, emelkedő jobbos hajtű, második előzési hely", "latvany": "a kanyon teljes hossza egyetlen képben", "kor_hanyada": 0.372},
+  {"sz": 7, "nev": "Peremkanyar", "jelleg": "balos kanyar, 107 fok, 76 m sugár, sík, GT-autóval kb. 120 km/h; közepes balos a kanyon szélén, 4 fokos döntéssel", "latvany": "mélység a kerítésen túl, a mélyben a lelátók", "kor_hanyada": 0.416},
+  {"sz": 8, "nev": "Hídra-balos", "jelleg": "balos kanyar, 41 fok, 276 m sugár, 1,5%-os lejtő, GT-autóval kb. 230 km/h; gyors, a hídra kifutó balos", "latvany": "a függőhíd két kőpilonja és a túlpart zöld fala", "kor_hanyada": 0.465},
+  {"sz": 9, "nev": "Majomkapu", "jelleg": "jobbos kanyar, 69 fok, 136 m sugár, 3,0%-os lejtő, GT-autóval kb. 160 km/h; a híd utáni gyors, lejtős jobbos fékezés", "latvany": "faragott kőkapu, tetején majmok ülnek", "kor_hanyada": 0.634},
+  {"sz": 10, "nev": "Kígyólépcső-balos", "jelleg": "balos kanyar, 100 fok, 96 m sugár, 3,3%-os lejtő, GT-autóval kb. 135 km/h; lejtős, közepes balos", "latvany": "lépcsős piramis, homlokzatán két kőkígyó", "kor_hanyada": 0.674},
+  {"sz": 11, "nev": "Oszlopcsarnok", "jelleg": "jobbos kanyar, 82 fok, 124 m sugár, 2,5%-os lejtő, GT-autóval kb. 155 km/h; lendületes jobbos a ledőlt oszlopok között", "latvany": "fény-árnyék csíkok, gyökerekkel átszőtt oszlopok", "kor_hanyada": 0.712},
+  {"sz": 12, "nev": "Naptárkő", "jelleg": "jobbos kanyar, 95 fok, 99 m sugár, 1,3%-os lejtő, GT-autóval kb. 135 km/h; az előzővel összekapcsolódó, enyhén lejtős jobbos", "latvany": "óriási, kerek faragott kőtábla a külső falon", "kor_hanyada": 0.751},
+  {"sz": 13, "nev": "Mélykút-jobbos", "jelleg": "jobbos kanyar, 58 fok, 162 m sugár, 1,2%-os lejtő, GT-autóval kb. 175 km/h; gyors jobbos a barlang szájába", "latvany": "a fényből hirtelen türkiz félhomályba merül az út", "kor_hanyada": 0.805},
+  {"sz": 14, "nev": "Cseppkő-hajtű", "jelleg": "balos hajtű, 124 fok, 19 m sugár, 1,6%-os lejtő, GT-autóval kb. 60 km/h; lassú, sötét balos hajtű, a harmadik előzési hely", "latvany": "felül nyitott víznyelő, közepén egyetlen fényoszlop", "kor_hanyada": 0.849},
+  {"sz": 15, "nev": "Flamingó-jobbos", "jelleg": "jobbos kanyar, 99 fok, 95 m sugár, 1,5%-os lejtő, GT-autóval kb. 135 km/h; kinyíló jobbos ki a barlangból", "latvany": "sekély tó, felröppenő rózsaszín madarakkal", "kor_hanyada": 0.884},
+  {"sz": 16, "nev": "Gázló-jobbos", "jelleg": "jobbos kanyar, 78 fok, 138 m sugár, 1,0%-os lejtő, GT-autóval kb. 160 km/h; a célegyenest eldöntő gyors jobbos, a külső ív mindig nedves", "latvany": "a folyó a rázókő mellett, fölöttünk a függőhíd", "kor_hanyada": 0.925}
+ ],
+ "latvanypillanatok": [
+  {"hol": "2. kanyar kijárata", "mit": "A permetből kilépve a szivárvány íve alatt emelkedik el az út."},
+  {"hol": "5. kanyar", "mit": "Oldalnézet a vízesés túloldaláról: a fényszórók elmosódott foltokként úsznak a vízfüggöny mögött."},
+  {"hol": "6. kanyar kijárata", "mit": "A kanyon hosszában kinyíló kép: folyó, romok, célegyenes és függőhíd egymás alatt."},
+  {"hol": "Smaragd-függőhíd közepe", "mit": "Lefelé fordított kamera: fent a saját autónk, több mint 50 m-rel lejjebb a célegyenesen a mezőny."},
+  {"hol": "9. kanyar", "mit": "A híd végén felszálló papagájraj keretezi a gyökerekkel átfont kőkaput."},
+  {"hol": "11. kanyar", "mit": "Az oszlopok ritmusa fényként és árnyékként pörög végig a karosszérián."},
+  {"hol": "14. kanyar kijárata", "mit": "A sötét barlangban egyetlen fényoszlop, amelyen a kocsi áthajt, fölötte madárörvény."},
+  {"hol": "15. kanyar kijárata", "mit": "A világosság felé gyorsítva a tó fölött egyszerre száll fel száz flamingó."}
+ ],
+ "tetelek": [
+  {"azonosito": "L09-001", "kat": "Pálya és útfelület", "nev": "Nedves szélű dzsungelaszfalt", "reszlet": "Középen szürkére száradt, a szélein mindig fényes és sötét felület, apró levéltörmelékkel.", "hol": "teljes kör", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-002", "kat": "Pálya és útfelület", "nev": "Acélbordás hídpálya", "reszlet": "Négy méteres, sötétbarna, csúszásgátló bordás panelek; áthajtáskor hullámszerűen, enyhén besüllyednek.", "hol": "Smaragd-függőhíd", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-003", "kat": "Pálya és útfelület", "nev": "Kőlapmintás romburkolat", "reszlet": "Érdesített beton nagy, szabálytalan lapok rajzolatával, a hézagokban moha, az ideális íven simára kopva.", "hol": "9–12. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-004", "kat": "Pálya és útfelület", "nev": "Átfolyó vízerek", "reszlet": "Arasznyi széles, tiszta patakok keresztben az úton, amelyek zivatarkor kétszeresükre nőnek.", "hol": "5., 7. és 16. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-005", "kat": "Pálya és útfelület", "nev": "Agyagos felhordás", "reszlet": "Vörösbarna keréknyomok, amelyeket a kifutóból visszatérő autók hagynak, két kör alatt kopnak el.", "hol": "2. és 9. kanyar kijárata", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-006", "kat": "Pályaszegély és berendezés", "nev": "Sárga-krém-zöld rázókő", "reszlet": "Lapos fűrészfogú betonelemek, belső végükön moha, sarkaik lepattogzottak.", "hol": "minden kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-007", "kat": "Pályaszegély és berendezés", "nev": "Vörös agyagkifutó", "reszlet": "Kemény, repedezett agyag sekély pocsolyákkal, benne régi csúszásnyomok.", "hol": "2. kanyar külső oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-008", "kat": "Pályaszegély és berendezés", "nev": "Folyami kavicságy", "reszlet": "Krémszínű, tojásméretű, gömbölyű kavics, a szélén fatörzs-szegély.", "hol": "9. és 15. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-009", "kat": "Pályaszegély és berendezés", "nev": "Gyökérrel benőtt támfal", "reszlet": "Mészkőtömbökből rakott fal, amelyre karvastag gyökerek hálója kúszik; mögé rejtett betonfallal.", "hol": "10–12. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-010", "kat": "Pályaszegély és berendezés", "nev": "Kötélhálós kanyonkorlát", "reszlet": "Kettős acélfal, tetején fonott hatású, vastag kötélháló és sárga lengő szalagok.", "hol": "6–8. kanyar külső oldala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-011", "kat": "Pályaszegély és berendezés", "nev": "Bambuszburkolatú gumifal", "reszlet": "Függőleges bambuszrudak acélpántokkal a sárga gumirétegek előtt; ütközéskor szilánkokra törik.", "hol": "2. és 14. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-012", "kat": "Pályaszegély és berendezés", "nev": "Totemes fékjelzők", "reszlet": "Mohos kőfejek, homlokukon aranysárga 150, 100 és 50 számok, alulról világítva.", "hol": "2., 6. és 14. kanyar előtt", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-013", "kat": "Box és műhely", "nev": "Expedíciós boxtábor", "reszlet": "Huszonnégy box 12 nyitott, íves ponyvás faépületben, alatta kőalap, tetején esővízgyűjtő csatorna.", "hol": "célegyenes jobb oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-014", "kat": "Box és műhely", "nev": "Folyami csapatbárkák", "reszlet": "Nyolc lapos fenekű fahajó zöld ponyvával, szerszámládákkal, kötéllel a mólóhoz erősítve.", "hol": "a boxok mögötti folyóág", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-015", "kat": "Box és műhely", "nev": "Gumihordó csörlőpálya", "reszlet": "Függő drótkötélpálya, amelyen négyesével érkeznek a kerekek a túlpartról, himbálózva.", "hol": "boxutca fölött", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-016", "kat": "Épület és építmény", "nev": "Faházas versenytorony", "reszlet": "Három egymásra épült, körbeerkélyes faház egy óriásfa törzsén, 24 m magasban, spirállépcsővel.", "hol": "célegyenes, a rajtvonal bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-017", "kat": "Épület és építmény", "nev": "Függőhíd kőpilonjai", "reszlet": "Két, 46 m magas, faragott mészkő toronypár, repedéseikben növények, tetejükön jelzőtűz.", "hol": "Smaragd-függőhíd két vége", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-018", "kat": "Épület és építmény", "nev": "Lépcsős templompiramis", "reszlet": "Kilenc szintes, 42 m magas romos piramis fákkal a teraszain, homlokzatán két lefutó kőkígyóval.", "hol": "10. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-019", "kat": "Épület és építmény", "nev": "Ledőlt oszlopcsarnok", "reszlet": "Harminckét állva maradt és tizenegy fekvő oszlop, három kőgerendával, a pálya egy szélesebb sorközben halad.", "hol": "11. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-020", "kat": "Épület és építmény", "nev": "Óriás naptárkő", "reszlet": "14 m átmérőjű, ferdén megdőlt kőkorong madár- és napmotívumokkal, peremén kis vízcsurgással.", "hol": "12. kanyar külső fala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-021", "kat": "Épület és építmény", "nev": "Gyalogos függőhidak", "reszlet": "Négy vékony, deszkás kötélhíd eltérő magasságban, nézőkkel és színes kendőkkel.", "hol": "a kanyon középső szakasza", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-022", "kat": "Épület és építmény", "nev": "Vízi kutatóállomás", "reszlet": "Cölöpös fém-fa épület, mérőcsatornával, napelemekkel és forgó vízkerékkel.", "hol": "16. kanyar bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-023", "kat": "Épület és építmény", "nev": "Lombkorona-szállás", "reszlet": "Tizenkét gömb alakú, fonott kabin fák között, meleg fénnyel és kötélhágcsókkal.", "hol": "3–4. kanyar között", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-024", "kat": "Látványosság", "nev": "Főzuhatag", "reszlet": "85 m magas, 60 m széles, három ágra szakadó vízesés, folyamatosan lefelé vándorló fehér vízfátylakkal.", "hol": "2. és 5. kanyar között, a kanyon végében", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "L09-025", "kat": "Látványosság", "nev": "Vízfüggöny az út mellett", "reszlet": "A kiugró szikla alatt a pálya 80 méteren a lezúduló víz mögött fut; a fény zöldeskéken hullámzik a falon.", "hol": "5. kanyar és Vízfátyol-galéria", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-026", "kat": "Látványosság", "nev": "Kettős szivárvány", "reszlet": "A permetben álló íves fényszalag, amely a nézőpont szerint tűnik el és bukkan fel.", "hol": "2. kanyar fölött", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-027", "kat": "Látványosság", "nev": "Önmagát keresztező pálya", "reszlet": "A híd több mint 50 m-rel a célegyenes fölött halad; a felső autók árnyéka végigsiklik az alsó úton.", "hol": "célegyenes közepe és híd", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-028", "kat": "Látványosság", "nev": "Nyitott víznyelő", "reszlet": "40 m átmérőjű, kerek beszakadás, türkiz tóval, felülről belógó gyökerekkel és mozgó fényoszloppal.", "hol": "Víznyelő-alagút", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-029", "kat": "Látványosság", "nev": "Cseppkőerdő", "reszlet": "1–6 m-es sárga és fehér cseppkövek, közöttük rejtett türkiz fénnyel, csöpögő vízzel.", "hol": "14. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-030", "kat": "Látványosság", "nev": "Kőóriás arca", "reszlet": "18 m magas, félig fák borította faragott arc, szeméből vékony vízsugár folyik.", "hol": "9. kanyar bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-031", "kat": "Látványosság", "nev": "Vízköpő kígyófejek", "reszlet": "Tizenkét kőfej, zivatarban erős ívű vízsugárral, száraz időben csöpögéssel.", "hol": "10. kanyar fala", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-032", "kat": "Nézőtér és tömeg", "nev": "Kőteraszos arénalelátó", "reszlet": "6800 hely a kanyon falába vágott íves teraszokon, zöld-sárga ülésekkel, fölötte levélformájú vászonernyők.", "hol": "célegyenes bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-033", "kat": "Nézőtér és tömeg", "nev": "Csónakos folyami nézők", "reszlet": "Ötven színes, hosszú csónak kötélre fűzve, evezőkkel dobolják a ritmust.", "hol": "1. kanyar jobb oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-034", "kat": "Nézőtér és tömeg", "nev": "Függő lombkosarak", "reszlet": "Tizenöt fonott, kerek nézőkosár fákon, egyenként 12 emberrel, lengő zászlókkal.", "hol": "4. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-035", "kat": "Nézőtér és tömeg", "nev": "Piramislépcsők közönsége", "reszlet": "Kilencszáz néző az alsó négy teraszon, élénk esőkabátokkal és tollas fejdíszes maszkokkal.", "hol": "10. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-036", "kat": "Nézőtér és tömeg", "nev": "Hídfő-kilátó", "reszlet": "Üvegkorlátos félkör 70 m-rel a folyó fölött, távcsövekkel és kürtökkel.", "hol": "8. kanyar külső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-037", "kat": "Karakter", "nev": "Kalapos pályabírók", "reszlet": "Zöld ing, széles karimájú kalap, derékra kötött esőköpeny, mellettük bambuszállványon zászlók.", "hol": "minden poszt", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-038", "kat": "Karakter", "nev": "Régészcsapat", "reszlet": "Öt alak kifeszített zsinórok és ecsetek között, fehér ponyva alatt, kis földkupacokkal.", "hol": "11–12. kanyar között", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-039", "kat": "Karakter", "nev": "Kötéltechnikusok", "reszlet": "Három sárga sisakos alak a híd kábelén, karabinerek csillogásával, áthaladáskor leguggolnak.", "hol": "Smaragd-függőhíd", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-040", "kat": "Karakter", "nev": "Maszkos táncosok", "reszlet": "Tizenkettő, papagájszínű tollmaszkos előadó, bokacsörgővel a dobogó előtt.", "hol": "célegyenes", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-041", "kat": "Forgalom és egyéb jármű", "nev": "Farkas csónakok", "reszlet": "Hosszú farmotoros fahajók, magas orral, amelyek a rajtegyenessel párhuzamosan fröcskölve versenyeznek.", "hol": "folyó, célegyenes mellett", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-042", "kat": "Forgalom és egyéb jármű", "nev": "Kis hidroplán", "reszlet": "Fehér-zöld gép úszótalpakkal, futamonként egyszer a híd alatt repül át.", "hol": "a kanyon tengelye", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "L09-043", "kat": "Forgalom és egyéb jármű", "nev": "Sáros terepjárók", "reszlet": "Két krémszínű mentőautó tetőcsomagtartóval, csörlővel és légzőcsővel, sáros oldallal.", "hol": "szervizút, 7. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-044", "kat": "Forgalom és egyéb jármű", "nev": "Teherfelvonó kosár", "reszlet": "Nyitott faplató vastag kötélen, gyümölcsöt és felszerelést húz a folyótól a peremig.", "hol": "6. kanyar külső fala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-045", "kat": "Autó", "nev": "Leveles hűtőrács", "reszlet": "Széles, zöld levelek tapadnak rövid időre a hűtőnyílásra, majd leszakadva a mögöttes autó felé szállnak.", "hol": "3–5. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-046", "kat": "Autó", "nev": "Vízfüggönyből kilépő autó", "reszlet": "A karosszériáról egyenletes vízréteg húzódik hátra, amely két másodperc alatt cseppekre szakad.", "hol": "5–6. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-047", "kat": "Növényzet", "nev": "Óriás kapokfa", "reszlet": "62 m magas, 4 m törzsátmérőjű fa, 5 m magas palánkgyökerekkel, broméliákkal teli ágakkal.", "hol": "4. kanyar belső oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-048", "kat": "Növényzet", "nev": "Fojtófüge a romokon", "reszlet": "Szürke gyökérzuhatag, amely egy egész kaput körbeölel és összetart.", "hol": "Majomkapu, 9. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-049", "kat": "Növényzet", "nev": "Liánfüggönyök", "reszlet": "Húsz–harminc méter hosszú, a légörvénytől meglendülő indák, sűrűségük változó.", "hol": "3. kanyar és liános emelkedő", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-050", "kat": "Növényzet", "nev": "Helikóniaszegély", "reszlet": "Vállmagas, széles levelek között piros-sárga csüngő virágok, a rázókőtől egy méterre.", "hol": "2–5. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-051", "kat": "Növényzet", "nev": "Óriás tavirózsák", "reszlet": "Két méter átmérőjű, felhajló peremű levelek, rajtuk apró madarakkal.", "hol": "15. kanyar tava", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-052", "kat": "Növényzet", "nev": "Bambuszalagút", "reszlet": "Két oldalról összehajló 14 m-es bambusz, amely zöldre szűri a fényt és szélben kopog.", "hol": "peremút, 6–7. kanyar között", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-053", "kat": "Terep és víz", "nev": "Smaragd folyó", "reszlet": "Áttetsző zöld víz fehér zuhatagokkal, sodródó ágakkal; zivatarban barnára vált és egy métert emelkedik.", "hol": "célegyenes jobb oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-054", "kat": "Terep és víz", "nev": "Rétegzett kanyonfal", "reszlet": "Krém és szürke mészkőpadok, sötét vízcsíkokkal, barlangnyílásokkal és függő növényzettel.", "hol": "teljes alsó szakasz", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-055", "kat": "Terep és víz", "nev": "Kiugró sziklaeresz", "reszlet": "90 m hosszú, 15 m mélyen kinyúló párkány, élén csöpögő mohaszakállal.", "hol": "Vízfátyol-galéria", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-056", "kat": "Terep és víz", "nev": "Sekély flamingótó", "reszlet": "Tükörsima, tej-türkiz víz fehér mészperemmel, alig 30 cm mély.", "hol": "15. kanyar bal oldala", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-057", "kat": "Terep és víz", "nev": "Táblahegyek", "reszlet": "Öt meredek falú, lapos tetejű hegy, tövüknél felhőgyűrűvel, egyikről hajszálvékony vízesés hull.", "hol": "északi láthatár", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "L09-058", "kat": "Terep és víz", "nev": "Végtelen lombtenger", "reszlet": "Hullámzó, foltos zöld takaró kiemelkedő óriásfákkal és felszálló párafoszlányokkal.", "hol": "déli láthatár", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "L09-059", "kat": "Égbolt és időjárás", "nev": "Tornyosuló zivatarfelhő", "reszlet": "Délutánra 10 km magasra növő, alul lila felhő, szélén arany fénnyel.", "hol": "keleti ég", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "L09-060", "kat": "Égbolt és időjárás", "nev": "Völgyköd", "reszlet": "Fehér, lassan folyó réteg a kanyon alján, amelyből csak a pilonok és a fák csúcsai állnak ki.", "hol": "alsó hurok, hajnali változat", "sav": "távoli", "allapot": "nincs"},
+  {"azonosito": "L09-061", "kat": "Fény", "nev": "Fénykévék a lombon át", "reszlet": "Éles, ferde napsugarak a párában, amelyeken az autók porfelhője átvillan.", "hol": "3–5. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-062", "kat": "Fény", "nev": "Romok fáklyafénye", "reszlet": "Hatvan kőtálas láng, meleg, táncoló árnyékokkal a faragásokon.", "hol": "9–12. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-063", "kat": "Fény", "nev": "Víznyelő fényoszlopa", "reszlet": "Egyetlen, a nap állásával lassan vándorló sugár, amelyben vízcseppek és madarak csillognak.", "hol": "14. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-064", "kat": "Fény", "nev": "Hullámzó víztükörfény", "reszlet": "A tóról a barlang mennyezetére vetülő türkiz fényháló, az autók elhaladásakor megzavarodik.", "hol": "Víznyelő-alagút", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-065", "kat": "Effekt", "nev": "Papagájraj", "reszlet": "Nagyjából hatvan piros, kék és sárga madár, amely a motorhangra felszáll és ívben kíséri a mezőnyt.", "hol": "8–9. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-066", "kat": "Effekt", "nev": "Sarlósfecske-örvény", "reszlet": "Több ezer apró madár spirálban a víznyelő nyílásán át, alkonyatkor tölcsért formálnak.", "hol": "13–14. kanyar fölött", "sav": "égbolt", "allapot": "nincs"},
+  {"azonosito": "L09-067", "kat": "Effekt", "nev": "Kék lepkefelhő", "reszlet": "Kéz nagyságú, fémesen csillogó lepkék a nedves aszfaltról, a kocsi előtt szétrebbennek.", "hol": "3. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-068", "kat": "Effekt", "nev": "Vízpermet-sáv", "reszlet": "A zuhatag felől a pályára sodródó pára, amely apró cseppekkel borítja a szélvédőt.", "hol": "2. és 5. kanyar", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-069", "kat": "Effekt", "nev": "Szentjánosbogarak", "reszlet": "Sok ezer zöldes, lassan egyszerre villogó fénypont a bokrok között.", "hol": "romváros, éjszakai változat", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-070", "kat": "Kis tárgy", "nev": "Gyümölcsárus ladik", "reszlet": "Keskeny csónak mangó-, banán- és papajahalmokkal, sárga napernyővel, mérleggel.", "hol": "boxok mögötti móló", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-071", "kat": "Kis tárgy", "nev": "Majmok lopott sapkával", "reszlet": "Négytagú csapat a kőkapun, egyikük egy zöld szurkolói sapkát forgat, másik banánhéjat dob le.", "hol": "9. kanyar", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-072", "kat": "Kis tárgy", "nev": "Kopott térképtábla", "reszlet": "Fából ácsolt, tetős tábla kézzel festett nyolcas pályarajzzal, sarkában gyíkkal.", "hol": "főbejárat, arénalelátó mögött", "sav": "közeli", "allapot": "nincs"},
+  {"azonosito": "L09-073", "kat": "Kis tárgy", "nev": "Szárító ruhák a kötélen", "reszlet": "Színes pólók és overallok két fa között, a párában soha nem száradnak meg teljesen.", "hol": "csapatbárkák", "sav": "közép", "allapot": "nincs"},
+  {"azonosito": "L09-074", "kat": "Kis tárgy", "nev": "Régi motorroncs a gyökerek közt", "reszlet": "Rozsdás, páfránnyal benőtt versenyautó-váz, a kerekei helyén fácskák.", "hol": "11. kanyar belső oldala", "sav": "közeli", "allapot": "nincs"}
+ ],
+ "nyomvonal_terv": {"szelesseg": 13, "elemek": [{"t": "S", "len": 856, "nev": "célegyenes"}, {"t": "C", "deg": -19.1, "R": 424, "lc": 70, "nev": "Folyótörés"}, {"t": "S", "len": 111, "nev": "Zuhatag-egyenes"}, {"t": "C", "deg": -107.5, "R": 84, "lc": 29, "nev": "Zuhatag-balos"}, {"t": "S", "len": 34, "nev": "liános emelkedő"}, {"t": "C", "deg": 61.7, "R": 165, "lc": 58, "nev": "Lián-jobbos"}, {"t": "S", "len": 33, "nev": "lombkorona-út"}, {"t": "C", "deg": -76.3, "R": 146, "lc": 51, "nev": "Kapokfa-balos"}, {"t": "S", "len": 41, "nev": "kapokfás összekötő"}, {"t": "C", "deg": -93.2, "R": 129, "lc": 45, "nev": "Fátyol-balos"}, {"t": "S", "len": 168, "nev": "Vízfátyol-galéria"}, {"t": "C", "deg": 123.9, "R": 19, "lc": 15, "nev": "Vándorsólyom-hajtű"}, {"t": "S", "len": 175, "nev": "peremút"}, {"t": "C", "deg": -106.8, "R": 76, "lc": 27, "nev": "Peremkanyar"}, {"t": "S", "len": 97, "nev": "kanyonperem"}, {"t": "C", "deg": -41.0, "R": 276, "lc": 70, "nev": "Hídra-balos"}, {"t": "S", "len": 855, "nev": "Smaragd-függőhíd", "zaro": true}, {"t": "C", "deg": 69.0, "R": 136, "lc": 48, "nev": "Majomkapu"}, {"t": "S", "len": 51, "nev": "templomlejtő"}, {"t": "C", "deg": -99.8, "R": 96, "lc": 34, "nev": "Kígyólépcső-balos"}, {"t": "S", "len": 35, "nev": "romváros főutcája"}, {"t": "C", "deg": 82.1, "R": 124, "lc": 43, "nev": "Oszlopcsarnok"}, {"t": "S", "len": 44, "nev": "oszlopos összekötő"}, {"t": "C", "deg": 95.2, "R": 99, "lc": 35, "nev": "Naptárkő"}, {"t": "S", "len": 140, "nev": "Naptár-egyenes"}, {"t": "C", "deg": 57.8, "R": 162, "lc": 57, "nev": "Mélykút-jobbos"}, {"t": "S", "len": 144, "nev": "Víznyelő-alagút"}, {"t": "C", "deg": -123.7, "R": 19, "lc": 13, "nev": "Cseppkő-hajtű"}, {"t": "S", "len": 103, "nev": "barlangkijárat"}, {"t": "C", "deg": 99.3, "R": 95, "lc": 33, "nev": "Flamingó-jobbos"}, {"t": "S", "len": 46, "nev": "folyóparti lejtő"}, {"t": "C", "deg": 78.4, "R": 138, "lc": 48, "nev": "Gázló-jobbos"}, {"t": "S", "len": 367, "nev": "célegyenes eleje", "zaro": true}], "keresztezes": [{"alul_nev": "célegyenes", "felul_nev": "Smaragd-függőhíd"}], "szintek": [[0, 6], [0.1487, 11], [0.1966, 20], [0.2345, 34], [0.2768, 48], [0.3218, 60], [0.3718, 68], [0.4162, 74], [0.465, 71], [0.6343, 44], [0.6741, 36], [0.7121, 28], [0.7514, 24], [0.8055, 20], [0.849, 16], [0.8844, 12], [0.9251, 9], [1, 6]]}
+}
