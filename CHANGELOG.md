@@ -1,6 +1,6 @@
 # CHANGELOG — ROSSA
 
-## 2026-12-31 — Szépítés, 6. kör: igazi reklámtáblák, gumisáv az ideális íven, természetesebb fák
+## 2026-12-31 — Szépítés, 6. kör, közös elemek: igazi reklámtáblák, gumisáv az ideális íven, természetesebb fák
 
 - **Reklámtáblák és palánkok:** mind a tíz kitalált márka saját arculatot kapott (`lib/plakat.js`). A pálya melletti palánkon 8 méteres mezők váltják egymást: a pálya neve a saját színeiben és pályánként más három
   hirdető. Az óriásplakátok vasszerkezeten, beton lábakon állnak, a hátuljuk lemez. A fényfalas éjszakai pályák képe nem változott.
@@ -10,6 +10,14 @@
 - **Égbolt:** nappal a naptól távolabbi ég nem sötétedik feketéskékbe.
 - **Féktávjelzők:** új 150-100-50 táblák két oszlopon; a pálya összes ilyen táblája 42 helyett 2 rajzolási hívás.
 - A rajzolási munka mérve ugyanannyi, mint eddig: a hívások száma ±3, a háromszögeké +0–3 százalék, a képek száma kevesebb. A gumisáv képe a menü után, üresjáratban készül el.
+
+## 2026-12-31 — Szépítés, 6. kör: naplementés gerincek, melegebb ég, a tükröződés az új ablakfényekkel
+
+- **Távoli hegyek naplementében** (Spa, Nürburgring, Suzuka, Silverstone, Monza, Imola, Le Mans, Daytona): a fényképes gerinc fekete vagy szürke, sima sáv volt. Most a nap felé átvilágított, meleg pára ül rajta,
+  a hegyoldal fenyves rajzolatú, a gerincvonala fák csúcsaiból áll. Pályánként a `lib/looks.js` `hegyPara` mezője kapcsolja be, nélküle semmi nem változik (`lib/valos.js`: `GERINC…`).
+- **Ég:** Monza és Imola sárgásszürke esti ege narancsosabb (`lombard`), Daytonáé sárga helyett narancs és rózsaszín (`florida`).
+- **Nedves utak fényszalagja:** a 12 városi és éjszakai pályáé újra elkészült az új toronyházak, boxok és nézők fényeivel (`assets/tex/ts-*.webp`).
+  A riói (Sambódromo) is: a pálya méterezésének javítása után a régi szalag kb. 100 méterrel elcsúszott a házaktól.
 
 ## 2026-12-31 — Nincs többé fal az úton; „Hűvösebb telefon” beállítás
 
