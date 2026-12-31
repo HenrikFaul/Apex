@@ -1548,6 +1548,8 @@ import {JelenetPass,kepUres,lombEl,telefonSzinek,FILMES,NAPPAL,tompit} from "./l
 import {createCockpit} from "./lib/cockpit.js";
 import {mobilIndit} from "./lib/mobil.js";
 import {ivSzamol,ivFrissit,nyilak as ivNyilak} from "./lib/iv.js";
+import {MARKAK,plakatRajz,palankRajz,plakatAllvany,fektavRajz,fektavForma} from "./lib/plakat.js";
+import {gumiRajz,gumiSav,GUMI_H} from "./lib/gumi.js";
 import {szikrak,szikra,szikraKep,fenek,bukkano} from "./lib/szikra.js";
 import {loadProps,loadWonder,keepProps,propU,propMesh,propGeo,crowdMesh,buildStand,paintFacade,facade} from "./lib/props.js";
 import {GARDA,GARDA_ROVID,gardaValaszt,SZEKTOR as GARDA_SZEKTOR} from "./lib/garda-palya.js";
@@ -4907,7 +4909,7 @@ const sky=new THREE.Mesh(new THREE.SphereGeometry(2600,64,32),new THREE.ShaderMa
    "   c=mix(c,cloudCol,dens*0.92);}}",
    " if(uPhotoK>0.001&&h>-0.02){float pu=atan(vW.z,vW.x)*0.15915494+0.5+uPhotoOff;",
    "  vec3 ph=textureLod(uPhoto,vec2(fract(pu),asin(clamp(h,0.004,1.0))*0.63661977),0.0).rgb*uPhotoTint;",
-   "  if(uPol>.001){float pk=uPol*(1.-.75*pow(s,5.)),f=pk*smoothstep(.0,.42,h);ph*=clamp(pow(max(dot(ph,vec3(.299,.587,.114)),.004)/uPolK,.62*pk),.4,1.2);ph=max(vec3(0.),mix(vec3(dot(ph,vec3(.299,.587,.114))),ph,1.+.4*f+.4*uPol))*(1.-.2*f)*(1.-.48*uPol);}", // mint a polárszűrő: rajzosabb felhő, fölfelé mélyebb kék, a nap körül világos marad
+   "  if(uPol>.001){float pk=uPol*(1.-.75*pow(s,5.)),f=pk*smoothstep(.0,.42,h);ph*=clamp(pow(max(dot(ph,vec3(.299,.587,.114)),.004)/uPolK,.56*pk),.56,1.2);ph=max(vec3(0.),mix(vec3(dot(ph,vec3(.299,.587,.114))),ph,1.+.4*f+.4*uPol))*(1.-.12*f)*(1.-.44*uPol);}", // mint a polárszűrő: rajzosabb felhő, fölfelé mélyebb kék, a nap körül világos marad
    "  if(uPhoto2K>0.001){vec3 p2=textureLod(uPhoto2,vec2(fract(atan(vW.z,vW.x)*0.15915494+0.5+uPhoto2Off),asin(clamp(h,0.004,1.0))*0.63661977),0.0).rgb*uPhoto2Tint,p0=p2;float e2=1.0-smoothstep(0.0,0.46,h),a2=0.5+0.5*dot(normalize(vW.xz+1e-4),normalize(sunDir.xz+1e-4));p2*=mix(vec3(0.60,0.64,0.90),mix(vec3(1.10,0.74,0.80),vec3(1.75,1.00,0.46),a2*a2),e2);p2+=dot(p2,vec3(0.33))*e2*vec3(0.42,0.10,-0.06)*(0.4+0.6*a2);{float e3=exp(-max(h,0.0)*7.5);p2=mix(p2,vec3(1.05,0.50,0.22)*(0.55+0.75*a2)*(0.55+dot(p2,vec3(0.7))),e3*0.80);}ph=mix(ph,mix(p0,p2,uPhoto2Sz),uPhoto2K);}",
    "  float ud=pow(s,70.)*uPol;ph=mix(ph,vec3(dot(ph,vec3(.299,.587,.114)))*vec3(1.10,1.,.86),min(1.,ud*1.3))+sunCol*ud*.38;c=mix(c,ph+sunCol*pow(s,900.0)*2.0,uPhotoK);}", // napudvar: a fotó kiégett, kockás napfoltja fölött puha fény
    " if(uBor>0.001&&h>-0.05){float hb=max(h,0.03);vec2 qb=vW.xz/hb*0.35+uTime*0.004;float fb=smoothstep(0.25,0.8,fbm(qb,4.0));c=mix(c,mix(vec3(0.34,0.375,0.41),vec3(0.66,0.70,0.735),fb)*(0.86+0.3*smoothstep(0.0,0.5,h))*mix(vec3(1.0),vec3(0.40,0.43,0.50)*(0.72+0.75*smoothstep(0.30,0.75,fbm(qb*0.55+3.0,4.0))),clamp(uBor-1.0,0.0,1.0)),min(uBor,1.0)*0.96);} /* helyi borultság (Tátra, szurdok) */",
@@ -6729,11 +6731,11 @@ function asphaltMaps(){
   wrapDraw(x,S,()=>{x.beginPath();x.moveTo(pts[0][0],pts[0][1]);
    for(const pt of pts)x.lineTo(pt[0],pt[1]);x.stroke();});}
  const rubber=(ctx,style)=>{const g=ctx.createLinearGradient(0,0,ctx.canvas.width,0);
-  g.addColorStop(.18,style(0));g.addColorStop(.36,style(.20));
-  g.addColorStop(.5,style(.11));g.addColorStop(.64,style(.20));
+  g.addColorStop(.18,style(0));g.addColorStop(.36,style(.07));
+  g.addColorStop(.5,style(.05));g.addColorStop(.64,style(.07));
   g.addColorStop(.82,style(0));ctx.fillStyle=g;
   ctx.fillRect(0,0,ctx.canvas.width,ctx.canvas.height);};
- rubber(x,a=>"rgba(6,6,8,"+a+")"); // felgumizott ideális ív, két sötét sáv
+ rubber(x,a=>"rgba(6,6,8,"+a+")"); // középen kissé sötétebb; magát az ideális ívet a lib/gumi.js szalagja adja
  rubber(rx,a=>"rgba(66,66,66,"+(a*.9)+")"); // gumi = simább (alacsonyabb roughness)
  for(let i=0;i<960;i++){x.fillStyle="rgba(0,0,0,"+(r()*.3)+")"; // gumitörmelék
   x.fillRect(S*.2+r()*S*.6,r()*S,2.4*k,1.4*k);}
@@ -6897,11 +6899,9 @@ const treeInst=(list,name)=>{ // {x,y,z,w,h,v,c:[r,g,b]}; egyetlen rajzolási h�
   dummy.scale.set(1,1,1);m.frustumCulled=false;m.name=name;m.userData.noMerge=true;envGroup.add(m);});
 };
 const treeGeo=(()=>{const g=new THREE.PlaneGeometry(1,1);g.translate(0,.5,0);return g;})();
-/* Keréknyomok az úton: hosszú, ismétlődő, áttetsző sáv */
-const skidMat=new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,
-  map:canvasTex(512,2048,(x,w,h)=>{const r=rng(0x5c1d);x.clearRect(0,0,w,h);x.lineCap="round";
-    for(let i=0;i<46;i++){const cx=w*(.5+(r()<.5?-1:1)*(.08+r()*.24)),y=r()*h,l=h*(.08+r()*.34),b=(r()-.5)*w*.16,a=.05+r()*.17,lw=3+r()*5;
-      for(const o of [0,w*.125])for(const dy of [0,-h]){x.strokeStyle="rgba(8,8,10,"+a*2.1+")";x.lineWidth=lw;x.beginPath();x.moveTo(cx+o,y+dy);x.quadraticCurveTo(cx+o+b*.2,y+l*.5+dy,cx+o+b,y+l+dy);x.stroke();}}},1,1,false,"roadPaint")});
+/* Felgumizott ideális ív az úton (lib/gumi.js): egy áttetsző szalag, a jó vonalat követi, a féktávokon sötétebb */
+const skidMat=new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,vertexColors:true,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,
+  map:lustaTex(512,2048,()=>{const c=document.createElement("canvas");[c.width,c.height]=capTexSize(512,2048,"roadPaint");const x=c.getContext("2d");x.scale(c.width/512,c.height/2048);gumiRajz(x,512,2048,rng(0x5c1d));return c;},1,1,false,"roadPaint")});skidMat.map.wrapS=THREE.ClampToEdgeWrapping;
 const gravelMaps=(()=>{const S=512,rajz=mind=>{const r=rng(0x6a17e1); /* mind=false: csak a domborzat, a szín fényképről jön */
   const alb=document.createElement("canvas");alb.width=alb.height=S;
   const bmp=document.createElement("canvas");bmp.width=bmp.height=S;
@@ -26592,11 +26592,13 @@ function buildFucsomok(r){
   dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);envStats.fucsomok=l.length;
 }
 /* Reklámszalag a természeti pályák egyenesein: hol korlát, hol színes fal */
+/* a palánkon pályánként más három márka hirdet */
+const szponzorok=id=>{const q=rng(trackSeed(id)^0x6d2f),n=MARKAK.map(b=>b[0]);for(let i=n.length-1;i>0;i--){const j=Math.floor(q()*(i+1));[n[i],n[j]]=[n[j],n[i]];}return n.slice(0,3);};
 function szalagTerv(){
   if(look().wall||look().street||currentTrack.id==="desert-highway")return null;
   const r=rng(trackSeed(currentTrack.id)^0x2b1d),L=look(),C=h=>new THREE.Color(h),sot=(h,k)=>C(h).multiplyScalar(k).getHex(),ny=currentTrack.id.replace(/^apex-/,MARKA.nev+"-").replace(/-gt$/,"").replace(/-/g," ").toUpperCase();
   const M={};for(const sgn of[-1,1]){const a=M[sgn]=new Uint8Array(N+2);let i=0;while(i<N){const n=Math.round((60+r()*90)/segLen),be=r()<.62||i*segLen<150||i*segLen>trackLen-200;if(be)for(let k=i;k<Math.min(N,i+n);k++)a[k]=1;i+=n;}}
-  return{A:{bg:[sot(L.trim[0],.34),sot(L.trim[0],.8)],ink:[L.trim[1],L.kerb[1],0xffffff],text:[ny,"VELTRA","NORDWALD","OKTAN+"]},be:(i,sgn)=>!!M[sgn][i%N]};
+  return{A:{bg:[sot(L.trim[0],.34),sot(L.trim[0],.8)],ink:[L.trim[1],L.kerb[1],0xffffff],text:[ny,...szponzorok(currentTrack.id)]},be:(i,sgn)=>!!M[sgn][i%N]};
 }
 function armcoRibbon(mat,art,be){
   const rows=art?1:p0id(currentTrack).wall<4.2?3:2,pr=art?[[.12,-.14],[.02,.02],[.02,.98],[-.04,1.03],[-.3,1.03],[-.34,-.14],[-.34,-.14],[-.34,-.14]]:[[0,0],[.075,.045],[.075,.105],[.012,.15],[.012,.17],[.075,.215],[.075,.275],[0,.32]],off=ROAD_W/2+p0id(currentTrack).wall,lim=(ROAD_W/2+.8)**2;
@@ -26657,7 +26659,7 @@ async function utEpit(def,szunet=()=>{}){
 const _e0=envGroup.children.length;
 const B=def.garda||def.dolomiti?gardaUt({...savAdat(),W:ROAD_W,nap:gardaNap(),sajat:def.dolomiti?()=>[0,1,0]:null}):null;utSzin(def.id);utKapcsolo([roadMat,kerbMat],!!B);skidMat.opacity=B?.42:1;await szunet();
 ribbon(0,ROAD_W,0,roadMat,11,{profile:[0,.035,0],keepSub:true,ut:B&&B.ut});await szunet(); /* APEX-P0NEXT2-ENVSG */
-{const sk=ribbon(0,ROAD_W*.96,.008,skidMat,70,{profile:[0,.035,0],keepSub:true});sk.renderOrder=1;sk.receiveShadow=false;}await szunet();
+{const sk=ribbon(0,ROAD_W*.96,.008,skidMat,GUMI_H,{profile:[0,.035,0],keepSub:true});gumiSav(sk.geometry,{N,segLen,nyilt:NYILT,szel:ROAD_W*.96,i0:SZAV?SZAV.i0:0,sub:2,cols:3});sk.renderOrder=1;sk.receiveShadow=false;}await szunet();
 reflMesh=ribbon(0,ROAD_W+3.2,.018,reflMat,11,{profile:[0,.035,0],keepSub:true}); /* APEX-P0NEXT2-ENVSG */reflMesh.receiveShadow=false;reflMesh.renderOrder=2;await szunet();
 if(B){const g=B,o=ROAD_W/2;envStats.identity={id:def.id,...p0id(def),w:ROAD_W};envStats.kerb=[g.kerbM,g.kanyar];
   for(const sg of[-1,1]){const p=[-.004,.004,-.012,-.03],q=ribbon(sg*(o+1.21),2.42,0,g.padka,1,{cols:4,profile:sg<0?p.slice().reverse():p,ut:g.ut}),u=q.geometry.attributes.uv;for(let i=0;i<u.count;i++)u.setX(i,(sg<0?1-u.getX(i):u.getX(i))*2.42);
@@ -27202,11 +27204,7 @@ photoRidges(kind);
 /* Reklámtáblák, lelátó, boxépület, rajtgép, reflektorok */
 floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
 {
-  const brands=[["VELTRA","#10141a","#ffffff"],[MARKA.nev,"#c8102e","#ffffff"],
-    ["NORDWALD","#0c2a4a","#bfe3ff"],["OKTAN+","#f5a400","#181008"],
-    ["VOLTRIC","#0a2e1e","#7dffc4"],["STRADA","#f2f4f6","#14202e"],
-    ["MIRAGE","#083b3b","#a8fff2"],["KAVOS","#2a1245","#d8b4ff"],
-    ["HELIX","#123a5c","#ffd98a"],["TURAN","#4a1408","#ffc4a8"]];
+  const brands=MARKAK.map(b=>b.slice());
   /* Pályánként négy főszponzor, a két pályaszín az első helyen */
   {const q=rng(trackSeed(def.id)^0xb4a2d),T=look().trim.map(c=>"#"+new THREE.Color(c).getHexString());for(let i=brands.length-1;i>0;i--){const j=Math.floor(q()*(i+1));[brands[i],brands[j]]=[brands[j],brands[i]];}brands.length=4;brands[0][1]=T[0];brands[0][2]="#ffffff";}
   const br=rng(trackSeed(def.id)^0xb0a2d);
@@ -27270,16 +27268,8 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
      for(const bigPass of[true,false]){
       const list=placements.filter(p=>p.big===bigPass);
       if(!list.length)continue;
-      const srcs=brands.map(b=>bigPass?bannerTex(b[0],b[1],b[2])
-                                      :bannerTexLow(b[0],b[1],b[2]));
-      const rowW=srcs[0].image.width,rowH=srcs[0].image.height;
-      const atlas=document.createElement("canvas");
-      atlas.width=rowW;atlas.height=rowH*brands.length;
-      const ax=atlas.getContext("2d");
-      srcs.forEach((t,bi)=>ax.drawImage(t.image,0,bi*rowH,rowW,rowH));
-      const tex=new THREE.CanvasTexture(atlas);
+      const tex=canvasTex(2048,(bigPass?320:128)*brands.length,(x,w,h)=>(bigPass?plakatRajz:palankRajz)(x,w,h,brands,rng(trackSeed(def.id)^0x91a)),1,1,false,bigPass?"banner":"bannerLow");
       tex.wrapS=tex.wrapT=THREE.ClampToEdgeWrapping;
-      tex.anisotropy=srcs[0].anisotropy;tex.colorSpace=THREE.SRGBColorSpace;
       const boardMat=new THREE.MeshStandardMaterial({map:tex,roughness:.6,
         emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.16});
       const mkQuad=(backSide)=>{
@@ -27299,7 +27289,7 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
              a sorok kozti bleeding ellen */
           const vTop=1-p.brand/brands.length,
                 vBot=1-(p.brand+1)/brands.length,
-                inset=.5/atlas.height;
+                inset=.5/tex.image.height;
           uv.push(0,vBot+inset, 1,vBot+inset, 1,vTop-inset, 0,vTop-inset);
           idx.push(base,base+1,base+2, base,base+2,base+3);
           if(!backSide&&p.h>=2&&p.w>=2.5){ /* kamera-proxy, mint elotte */
@@ -27321,25 +27311,12 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
         m.userData.noMerge=true;
         if(proxies.length)m.userData.camProxyList=proxies;
         envGroup.add(m);return m;};
-      mkQuad(false);mkQuad(true);
+      mkQuad(false);if(!bigPass)mkQuad(true); /* a nagy táblák hátulja lemez és vasszerkezet (lib/plakat.js) */
      }
      envStats.boardAtlas={placements:placements.length,draws:4};
     }
     const big=placements.filter(p=>p.big);
-    chunkedInst(new THREE.BoxGeometry(1,1,.16),
-      darkMetalMat,big,
-      (p,i,m)=>{dummy.position.set(p.x-Math.sin(p.yaw)*.13,p.y-.04,p.z-Math.cos(p.yaw)*.13);
-        dummy.rotation.set(0,p.yaw,0);dummy.scale.set(p.w+.4,p.h+.4,1);
-        dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);},
-      {pad:18,cell:520,name:"boardFrames"});
-    const boardPosts=[];
-    big.forEach(p=>{[-p.w*.36,p.w*.36].forEach(dx=>
-      boardPosts.push({x:p.x+Math.cos(p.yaw)*dx,y:p.gy+.85,z:p.z-Math.sin(p.yaw)*dx}));});
-    chunkedInst(new THREE.CylinderGeometry(.09,.09,1.7,16,2),
-      new THREE.MeshStandardMaterial({color:0x3a424b,roughness:.6,metalness:.55}),boardPosts,
-      (p,i,m)=>{dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(0,0,0);
-        dummy.scale.set(1,1,1);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);},
-      {shadow:false,pad:14,cell:520,name:"boardPosts"});
+    if(big.length){const a=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.55,metalness:.35});for(let i=0;i<big.length;i+=5){const m=new THREE.Mesh(plakatAllvany(big.slice(i,i+5)),a);m.name="boardFrames";m.castShadow=true;m.userData.noMerge=true;rangedAdd(m,520);}} /* öt szomszédos tábla egy darab: ami nincs a képen vagy messze van, nem rajzolódik */
     dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);
     envStats.boards={big:big.length,lowPanels:placements.length-big.length,brands:brands.length};
   }
@@ -27348,26 +27325,12 @@ floodHeads.length=0;trackFlags.length=0;floodCones.length=0;
   for(let i=40;i<N;i+=10){
     if(curv[i]>.008&&curv[i-20]<curv[i]*.55)brakeBoards.push(i);
   }
-  brakeBoards.slice(0,7).forEach(ci=>{
-    [150,100,50].forEach((dist,k)=>{
-      const sm=sampleAt(ci*segLen-dist);
-      const sgn=(tangents[ci].x*tangents[(ci+8)%N].z-tangents[ci].z*tangents[(ci+8)%N].x>0?-1:1);
-      const tex=canvasTex(256,256,(x,w,h)=>{x.fillStyle="#f2f4f6";x.fillRect(0,0,w,h);
-        x.fillStyle="#c8102e";x.fillRect(0,0,w,44);
-        x.fillStyle="#10141a";x.font="900 118px Arial";x.textAlign="center";
-        x.fillText(String(dist),w/2,178);x.font="700 34px Arial";x.fillText("m",w/2,224);});
-      const bd=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.5),
-        new THREE.MeshStandardMaterial({map:tex,roughness:.6,side:THREE.DoubleSide,
-          emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.18}));
-      bd.position.copy(sm.pos).addScaledVector(sm.side,sgn*(ROAD_W/2+2.6));
-      bd.position.y=sm.pos.y+1.25;
-      bd.lookAt(bd.position.x-sm.tan.x*10,bd.position.y,bd.position.z-sm.tan.z*10); // az érkező autó felé néz
-      envGroup.add(bd);
-      const post=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1.1,10),
-        new THREE.MeshStandardMaterial({color:0x3a424b,roughness:.6,metalness:.6}));
-      post.position.copy(bd.position);post.position.y=sm.pos.y+.55;envGroup.add(post);
-    });
-  });
+  if(brakeBoards.length){const l=[];brakeBoards.slice(0,7).forEach(ci=>[150,100,50].forEach((dist,k)=>{
+    const sm=sampleAt(ci*segLen-dist),sgn=tangents[ci].x*tangents[(ci+8)%N].z-tangents[ci].z*tangents[(ci+8)%N].x>0?-1:1;
+    dummy.position.copy(sm.pos).addScaledVector(sm.side,sgn*(ROAD_W/2+2.6));dummy.position.y=sm.pos.y+1.35;dummy.rotation.set(0,Math.atan2(-sm.tan.x,-sm.tan.z),0);dummy.scale.set(1,1,1);dummy.updateMatrix(); // az érkező autó felé néz
+    l.push({m:dummy.matrix.clone(),k});}));
+    const tex=canvasTex(768,300,fektavRajz,1,1,false,"small"),[t,v]=fektavForma(l);
+    for(const [n,g,a] of [["fektavTablak",t,{map:tex,roughness:.6,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.18}],["fektavOszlopok",v,{vertexColors:true,roughness:.55,metalness:.4}]]){const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial(a));m.name=n;m.userData.noMerge=true;envGroup.add(m);}}
   buildSajat(standPlan,clearZones);
   if(lombLista){const l=lombLista;lombLista=null;const m=await lombok({G:envGroup,camera,anims:cinematicAnims,rangedAdd,szunet:()=>_envYield(_gen,"lombok"),el:()=>_gen===_envBuildGen,low:IS_MOBILE||cfg.quality==="low",mobil:IS_MOBILE,osz:look().autumn,nap:gardaNap()},l);if(_gen!==_envBuildGen)return;treeInst(m,"photoTrees");}
   lombArnyek(kozelFak,{samples,sides,tangents,half:ROAD_W/2+2,bank:bankY},envGroup);
