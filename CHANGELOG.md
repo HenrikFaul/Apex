@@ -10,7 +10,7 @@
   járdalapok, a lejtőkön és foltokban gyep.
 - **Kijelzőtáblák:** a két rúdon álló fekete doboz helyett rácsos lábak betontalpon, esővédő tető és reflektorsor (`kijelzoAllvany`).
 - **Javítva:** Monacóban a kikötő vize, a rakpart és a medence terasza nem ég ki fehérre; a lapos tetők közelről nem elmosottak; Budapesten nem csillog víz a házak között a járda helyén.
-- A rajzolási munka mérve: a hívások száma Gardán 17–22-vel kevesebb a sűrű részeken, máshol legfeljebb 4-gyel több; a háromszögek száma ±3 százalékon belül maradt.
+- A rajzolási munka mérve: a hívások száma Gardán 13–18-cal kevesebb a sűrű részeken, máshol néhány hívásnyi az eltérés; a háromszögek száma ±3 százalékon belül maradt.
 
 ## 2026-12-31 — Dolomitok és Helvetia: a díszletek a helyükön
 
